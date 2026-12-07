@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v222",
+ "build": "orion-web-v223",
  "notes": [
   {
-   "en": "On a portrait phone the launcher is four tiles to a row at any width, it stops above the widget stack instead of running under it, and it scrolls when the apps do not fit. Dock icons are 24px so a thumb can hit them.",
-   "ar": "على الهاتف بالوضع الرأسي المشغّل أربع أيقونات في الصف بأي عرض، ويتوقف فوق بطاقات المعلومات بدل أن يمر تحتها، ويُمرَّر عندما لا تكفي المساحة. أيقونات الشريط 24 بكسل لتناسب الإصبع."
+   "en": "The launcher on a portrait phone now stops clear of the widget cards instead of running underneath them, and the dock icons are 24px so they are the size of the rest of the touch controls.",
+   "ar": "المشغّل على الهاتف بالوضع الرأسي يتوقف قبل بطاقات المعلومات بدل أن يمر تحتها، وأيقونات الشريط 24 بكسل بحجم بقية عناصر اللمس."
   }
  ],
  "exe": {

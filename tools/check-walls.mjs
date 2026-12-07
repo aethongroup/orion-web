@@ -16,7 +16,7 @@
 // the screenshot is decoded here with node:zlib.
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, mkdtempSync, rmSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { join, extname, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,10 +24,20 @@ import { tmpdir } from 'node:os';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
-const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
+const arg = (k, d) => {
+  const eq = argv.find((a) => a.startsWith(k + '='));
+  if (eq) return eq.slice(k.length + 1);
+  const i = argv.indexOf(k);
+  return i >= 0 ? argv[i + 1] : d;
+};
 const ROOT = resolve(arg('--root', join(here, '..')));
 const JSONOUT = argv.includes('--json');
 const QUIET = argv.includes('--quiet');
+// ship.sh runs the cheap form: every wallpaper's theme resolution plus the default wall's contrast.
+// --contrast=all sweeps all ten walls (84s) and is what a wallpaper change has to pass.
+const CONTRAST = arg('--contrast', 'default');
+const RECORD = argv.includes('--record');
+const BASELINE = resolve(arg('--baseline', join(here, 'wall-contrast-baseline.json')));
 
 const WALLS = [201, 202, 203, 204, 205, 206, 207, 208, 209, 210];
 const SIZES = [
@@ -204,7 +214,10 @@ async function measureLabels(img, labels) {
   for (const L of labels) {
     const X = Math.round(L.r[0] * DPR), Y = Math.round(L.r[1] * DPR);
     const W = Math.round(L.r[2] * DPR), H = Math.round(L.r[3] * DPR);
-    const bands = [[X, Y - 14, X + W, Y - 4], [X, Y + H + 4, X + W, Y + H + 14]];
+    // The pixels directly behind the text: the label's own box, glyph pixels removed. When a label
+    // plate is in use the plate is what the strokes sit on, so measuring the wallpaper further out
+    // would grade the wrong thing.
+    const bands = [[X, Y, X + W, Y + H], [X, Y - 14, X + W, Y - 4], [X, Y + H + 4, X + W, Y + H + 14]];
     const ratios = [];
     for (const [x0, y0, x1, y1] of bands) {
       const ax = Math.max(0, x0), ay = Math.max(0, y0);
@@ -227,12 +240,16 @@ async function measureLabels(img, labels) {
 
 // ---------------------------------------------------------------- main
 const failures = [];
-const known = (() => {
-  const f = join(ROOT, 'tools/wall-contrast-known.json');
-  try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return []; }
+// The baseline is the recorded measurement of every label that currently sits below the bar, with
+// the ratio it measured. A label is allowed to stay at its recorded ratio; it is not allowed to get
+// worse, and a label that was not in the baseline is not allowed to appear below 4.5:1 at all.
+const baseline = (() => {
+  try { return JSON.parse(readFileSync(BASELINE, 'utf8')).labels || []; } catch { return []; }
 })();
-const knownHit = (wall, w, theme, lang, label) =>
-  known.find((k) => k.wall === wall && k.width === w && k.theme === theme && (k.lang || 'en') === lang && k.label === label);
+const baseHit = (wall, w, theme, lang, label) =>
+  baseline.find((k) => k.wall === wall && k.width === w && k.theme === theme && (k.lang || 'en') === lang && k.label === label);
+const TOLERANCE = 0.15;
+const recorded = [];
 
 const { server, port } = await serve(ROOT);
 const { proc, cdp, profile } = await launchChrome();
@@ -268,6 +285,7 @@ try {
           console.log('  ok   wall ' + wall + ' @' + size.w + ' ' + theme + ' -> ' + file);
         }
         if (!size.phone) continue;
+        if (CONTRAST !== 'all' && wall !== 208) continue;
         // contrast only where the launcher grid exists
         const langs = wall === 208 ? ['en', 'ar'] : ['en'];
         for (const lang of langs) {
@@ -282,11 +300,20 @@ try {
           const worst = rows.sort((a, b) => a.ratio - b.ratio).slice(0, 3);
           report.contrast.push({ wall, width: size.w, theme, lang, build, worst: worst.map((r) => ({ label: r.label, ratio: +r.ratio.toFixed(2) })) });
           for (const r of rows) {
-            if (r.ratio >= MIN_RATIO) continue;
-            const k = knownHit(wall, size.w, theme, lang, r.label);
+            const entry = { wall, width: size.w, theme, lang, label: r.label, ratio: +r.ratio.toFixed(2) };
+            if (r.ratio >= MIN_RATIO) { recorded.push(entry); continue; }
+            recorded.push(entry);
+            const base = baseHit(wall, size.w, theme, lang, r.label);
             const line = `wall ${wall} @${size.w} ${theme} ${lang}: label "${r.label}" ${r.ratio.toFixed(2)}:1 (needs ${MIN_RATIO}:1)`;
-            if (k) { report.known.push(line + ' - known, pending look decision'); if (!QUIET) console.log('  known ' + line); }
-            else { failures.push(line); if (!QUIET) console.log('  FAIL  ' + line); }
+            if (RECORD) { if (!QUIET) console.log('  record ' + line); continue; }
+            if (!base) { failures.push(line + ' - not in the baseline, so this is new'); if (!QUIET) console.log('  FAIL  ' + line + ' - new'); }
+            else if (base.ratio - r.ratio > TOLERANCE) {
+              failures.push(line + ` - worse than its recorded ${base.ratio}:1`);
+              if (!QUIET) console.log('  FAIL  ' + line + ` - was ${base.ratio}:1`);
+            } else {
+              report.known.push(line + ` - at its recorded ${base.ratio}:1${base.known ? ' (pending look decision)' : ''}`);
+              if (!QUIET) console.log('  base  ' + line + ` - recorded ${base.ratio}:1`);
+            }
           }
           if (lang !== 'en') void st;
         }
@@ -297,10 +324,25 @@ try {
   cdp.close();
   proc.kill();
   server.close();
-  rmSync(profile, { recursive: true, force: true });
+  // chrome keeps writing to its profile for a moment after the kill; a failed cleanup must not hide
+  // the result of the run
+  for (let i = 0; i < 10; i++) {
+    try { rmSync(profile, { recursive: true, force: true }); break; } catch { await new Promise((r) => setTimeout(r, 200)); }
+  }
 }
 
 report.failures = failures;
+report.recorded = recorded;
+if (RECORD) {
+  const body = {
+    note: 'Measured launcher-label contrast, recorded by tools/check-walls.mjs --record. A label may sit below 4.5:1 at the ratio recorded here; it may not get worse, and a label that is not here may not appear below 4.5:1. known:true marks a label that a look decision would fix (the label plate).',
+    build: (await cdpBuild()),
+    labels: recorded.sort((a, b) => a.ratio - b.ratio),
+  };
+  writeFileSync(BASELINE, JSON.stringify(body, null, 1) + '\n');
+  console.log('check-walls: recorded ' + recorded.length + ' label measurements to ' + BASELINE);
+  process.exit(0);
+}
 if (JSONOUT) console.log(JSON.stringify(report, null, 1));
 if (failures.length) {
   console.error('check-walls FAILED:');

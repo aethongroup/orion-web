@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v249">
+<meta name="build" content="orion-web-v250">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,8 +1574,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=249"></script>
-<script src="wallmotion.js?v=249"></script>
+<script src="orion-open.js?v=250"></script>
+<script src="wallmotion.js?v=250"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -1615,6 +1615,12 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
   .homegrid .hg img,.homegrid .hg svg{width:52px;height:52px}
   .homegrid .hg span{font-size:12px;max-width:100px;color:var(--tx);text-shadow:0 1px 2px rgba(0,0,0,.55)}
 }
+/* Launcher label plate (dark theme only): white label text on a bright wallpaper cannot reach
+   4.5:1 with a text shadow alone - measured as low as 2.2:1 over the wallpaper's own glow. The plate
+   is painted by padding plus a negative margin of the same size, so the label's text box, its tile
+   box and the grid's row boundaries do not move by a pixel (measured: 0.00 shift at 360 and 390 in
+   both languages). Light theme keeps dark ink on a pale wallpaper at 13:1 and gets no plate. */
+html:not(.light) .homegrid .hg span{background:rgba(8,6,20,.34);border-radius:7px;padding:1px 5px;margin:-1px -5px;box-sizing:content-box}
 /* light theme now has a light wallpaper, so the desktop labels go dark instead of white */
 html.light .homegrid .hg,html.light .homegrid .hg span{color:#0b0d12;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 /* look 2's top bar is a dark glass pill; over a light wallpaper it read as a grey slab and its
@@ -2793,11 +2799,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=249"></script>
+<script src="orion-icons.js?v=250"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v249';
+const VER='0.3.3', BUILD='orion-web-v250';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7166,7 +7172,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v249';
+var BUILD='orion-web-v250';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

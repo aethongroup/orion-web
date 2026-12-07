@@ -5,6 +5,10 @@ cd "$(dirname "$0")/.."
 node tools/stamp-build.mjs
 node tools/check-tree.mjs
 node tools/check-framing.mjs
+# wallpapers: every wall in both themes at three widths, plus the default wall's label contrast.
+# The full ten-wall contrast sweep is tools/check-walls.mjs --contrast=all, run before any wallpaper
+# change; it takes 88 seconds, too slow for every deploy.
+node tools/check-walls.mjs --quiet
 export CLOUDFLARE_API_TOKEN="$(cat /home/sandbox/.vault/cloudflare-pages-token-aethon-pages-deploy-b80b35/password)"
 export CLOUDFLARE_ACCOUNT_ID=958e5017e0e74e6858938ea978382ae9
 OUT=$(npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-dirty=true 2>&1)

@@ -49,3 +49,47 @@ a half-painted row reads as a missing app.
 Gate conditions this is meant to satisfy: no control hidden at rest under either card; no control
 that stays hidden after scrolling it into view; no chip overlapping a control; no empty reading.
 At 412 the correct outcome is a visible chevron plus a scrollable grid, not a shorter row.
+
+
+## Launcher label contrast: measured, not chased (2026-12-08, build orion-web-v252)
+
+White launcher labels over a bright wallpaper do not reach 4.5:1 with any shadow, and two other
+answers were tried and rejected on the user's word: a plate behind each label (reads as a form with
+twenty-one fields) and a scrim over the wallpaper (dulls his wallpapers). What ships is a stronger
+text shadow, no plate and no scrim, and the numbers below are recorded as they are.
+
+Measured by `tools/check-walls.mjs --contrast=all` at 360 and 390 in both languages and both themes,
+sampling each label's own box with glyph pixels excluded. Baseline: `tools/wall-contrast-baseline.json`
+(924 measurements, 136 under 4.5:1). Worst label per wall:
+
+| wall | dark | light |
+|---|---|---|
+| 201 | 1.14 Camera @390 | 4.34 Network @360 |
+| 202 | 3.40 Screenshot @360 | 12.75 Files @360 |
+| 203 | 2.08 Screenshot @360 | 8.97 Media player @390 |
+| 204 | 2.23 Image viewer @360 | 11.86 Files @390 |
+| 205 | 2.65 Product @390 | 10.26 Files @390 |
+| 206 | 15.65 Files @360 | 12.85 Files @360 |
+| 207 | 2.03 Screenshot @360 | 11.34 Files @360 |
+| 208 | 2.10 mushar alwasait @390 | 11.05 Files @360 |
+| 209 | 4.34 Settings @390 | 10.90 Files @360 |
+| 210 | 13.01 Files @360 | 11.00 Files @390 |
+
+Walls 206 and 210 keep their bright areas away from the label band and clear 13:1 in the dark theme;
+the low numbers are walls whose bright corner lands under the labels. That is the wallpaper's
+composition, not the label's styling, and it is why the ten wallpapers the user picks from are drawn
+with the bright part of the image away from the label bands.
+
+A future change is judged against this baseline, not against 4.5: a label may sit at its recorded
+ratio, may not get worse, and may not newly appear below 4.5.
+
+## Wallpaper rules carry html.light on every selector (2026-12-08, build orion-web-v248)
+
+Twenty wallpaper rules were written as `html.light #wall.wNNN,#wall.wxNNN,...`. Only the first
+selector was scoped to the light theme, so `#wall.wxNNN` matched unconditionally and the LIGHT
+wallpaper painted behind white labels in the dark theme. The state was never wrong: `S.settings.theme`
+read `dark` and `<html>` had no `light` class while the computed background was the light file.
+
+`tools/check-walls.mjs` now loads all ten walls in both themes at 360, 390 and 1440 and asserts the
+resolved file matches the theme, naming the wall and the file when it does not. Any new wall needs a
+dark file, a light file and, where a phone variant exists, the phone pair.

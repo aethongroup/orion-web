@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v252">
+<meta name="build" content="orion-web-v254">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,8 +1574,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=252"></script>
-<script src="wallmotion.js?v=252"></script>
+<script src="orion-open.js?v=254"></script>
+<script src="wallmotion.js?v=254"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2796,11 +2796,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=252"></script>
+<script src="orion-icons.js?v=254"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v252';
+const VER='0.3.3', BUILD='orion-web-v254';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7169,7 +7169,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v252';
+var BUILD='orion-web-v254';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8144,16 +8144,31 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
  function fit(){try{
   var g=document.querySelector('.homegrid');if(!g)return;
   g.style.maxHeight='';
-  var top=g.getBoundingClientRect().top,avail=g.clientHeight,pad=4,best=0,tiles=g.children;
+  /* The grid's box is owned by CSS (top and bottom insets), so its height comes from layout and no
+     renderer is guessing it. Two numbers are read after layout: the box the CSS gave it, and how much
+     of that box the user can actually see. The snap never exceeds the visible part, so a viewport
+     that settles smaller after this runs cannot leave a row hanging over the edge - which is what an
+     Android WebView did when it laid the grid out taller than its own visible area. */
+  var r=g.getBoundingClientRect(),vv=window.visualViewport;
+  var visible=vv?Math.max(0,vv.height-r.top):g.clientHeight;
+  var avail=Math.min(g.clientHeight,visible),pad=4,best=0,tiles=g.children;
   /* largest content boundary that still fits: a whole row's label must be inside, never a sliver */
-  for(var i=0;i<tiles.length;i++){var lab=(tiles[i].querySelector('span')||tiles[i]).getBoundingClientRect().bottom-top+pad;if(lab<=avail&&lab>best)best=lab}
+  for(var i=0;i<tiles.length;i++){var lab=(tiles[i].querySelector('span')||tiles[i]).getBoundingClientRect().bottom-r.top+pad;if(lab<=avail&&lab>best)best=lab}
   if(best>0)g.style.maxHeight=Math.round(best)+'px';
+  g.setAttribute('data-avail',Math.round(avail));
  }catch(e){}}
  function upd(){try{var g=document.querySelector('.homegrid'),m=document.getElementById('gmore');if(!g||!m)return;var more=(g.scrollHeight-g.clientHeight-g.scrollTop)>6;m.style.opacity=more?'1':'0'}catch(e){}}
  function mk(){try{if(document.getElementById('gmore'))return upd();var d=document.createElement('div');d.id='gmore';d.setAttribute('aria-hidden','true');d.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';(document.getElementById('os')||document.body).appendChild(d);upd()}catch(e){}}
  document.addEventListener('scroll',upd,true);
- addEventListener('resize',function(){fit();upd();try{if(typeof buildDock==='function')buildDock()}catch(e){}});
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){fit();mk();setTimeout(function(){fit();upd()},500)});else{fit();mk();setTimeout(function(){fit();upd()},500)}
+ function refit(){fit();upd()}
+ addEventListener('resize',function(){refit();try{if(typeof buildDock==='function')buildDock()}catch(e){}});
+ addEventListener('orientationchange',function(){setTimeout(refit,120)});
+ /* a visual viewport that changes without a resize event is the case that broke on the device */
+ if(window.visualViewport){visualViewport.addEventListener('resize',refit);visualViewport.addEventListener('scroll',refit)}
+ /* the box is CSS-owned, so watch the element that owns it rather than re-deriving the height */
+ try{if(window.ResizeObserver){var ro=new ResizeObserver(function(){refit()});var g0=document.querySelector('.homegrid');if(g0&&g0.parentElement)ro.observe(g0.parentElement)}}catch(e){}
+ function boot(){refit();mk();requestAnimationFrame(function(){requestAnimationFrame(refit)});[120,400,900,1800,3000].forEach(function(ms){setTimeout(refit,ms)})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
  setInterval(upd,2000);
 })();</script>
 </body>

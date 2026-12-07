@@ -217,12 +217,10 @@ async function measureLabels(img, labels) {
     // The pixels directly behind the text: the label's own box, glyph pixels removed. When a label
     // plate is in use the plate is what the strokes sit on, so measuring the wallpaper further out
     // would grade the wrong thing.
-    // The background a stroke actually sits on: a ring around the label box, above, below and to both
-    // sides, close enough to include the text shadow and far enough to exclude the glyphs themselves.
-    const bands = [
-      [X, Y - 16, X + W, Y - 2], [X, Y + H + 2, X + W, Y + H + 16],
-      [X - 12, Y, X - 2, Y + H], [X + W + 2, Y, X + W + 12, Y + H],
-    ];
+    // The background a stroke actually sits on: the label's own box, glyph pixels removed. A ring
+    // around the box is not usable - it reaches the icon above and the neighbouring label's shadow,
+    // which made ten different wallpapers measure identically.
+    const bands = [[X, Y, X + W, Y + H]];
     const ratios = [];
     for (const [x0, y0, x1, y1] of bands) {
       const ax = Math.max(0, x0), ay = Math.max(0, y0);
@@ -263,6 +261,7 @@ const recorded = [];
 
 const { server, port } = await serve(ROOT);
 const { proc, cdp, profile } = await launchChrome();
+let lastBuild = '';
 const report = { root: ROOT, checks: 0, wallpapers: [], contrast: [], known: [], failures: [] };
 try {
   const base = 'http://127.0.0.1:' + port + '/index.html';
@@ -274,6 +273,7 @@ try {
     await new Promise((r) => setTimeout(r, 2500));
     await cdp.js(SETUP);
     const build = await cdp.js('BUILD');
+    lastBuild = build;
     if (!QUIET) console.log('  ' + size.w + 'x' + size.h + ' ' + build);
 
     for (const theme of ['dark', 'light']) {
@@ -346,7 +346,7 @@ report.recorded = recorded;
 if (RECORD) {
   const body = {
     note: 'Measured launcher-label contrast, recorded by tools/check-walls.mjs --record. A label may sit below 4.5:1 at the ratio recorded here; it may not get worse, and a label that is not here may not appear below 4.5:1. known:true marks a label that a look decision would fix (the label plate).',
-    build: (await cdpBuild()),
+    build: lastBuild,
     labels: recorded.sort((a, b) => a.ratio - b.ratio),
   };
   writeFileSync(BASELINE, JSON.stringify(body, null, 1) + '\n');

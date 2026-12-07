@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v225",
+ "build": "orion-web-v226",
  "notes": [
   {
-   "en": "Arabic is reachable on a phone again: the tray holding the language switch was hidden under 560px, so the button measured 0x0. The bar now keeps that one control at a 40px tap size.",
-   "ar": "العربية متاحة على الهاتف مرة أخرى: شريط الأدوات الذي يحمل مفتاح اللغة كان مخفيًا تحت 560 بكسل، فكان الزر بلا حجم. الآن يحتفظ الشريط بهذا المفتاح بمساحة لمس 40 بكسل."
+   "en": "The language switch is a real 40px control on a phone: two rules were hiding the tray and every button in it under 560px. Arabic is one tap away on the device he holds.",
+   "ar": "مفتاح اللغة عنصر حقيقي بمساحة 40 بكسل على الهاتف: قاعدتان كانتا تخفيان شريط الأدوات وكل أزراره تحت 560 بكسل. العربية الآن بلمسة واحدة على الجهاز الذي يحمله."
   }
  ],
  "exe": {

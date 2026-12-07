@@ -1,5 +1,5 @@
 /* ORION service worker: versioned cache, network-first shell */
-const V='orion-web-v215';
+const V='orion-web-v216';
 const CORE=['./','./index.html','./version.json'];
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{try{const c=await caches.open(V);await c.addAll(CORE)}catch(_){}try{await self.skipWaiting()}catch(_){}})());

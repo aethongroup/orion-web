@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v232">
+<meta name="build" content="orion-web-v233">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,8 +1574,8 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=232"></script>
-<script src="wallmotion.js?v=232"></script>
+<script src="orion-open.js?v=233"></script>
+<script src="wallmotion.js?v=233"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -1621,6 +1621,9 @@ html.light .homegrid .hg,html.light .homegrid .hg span{color:#0b0d12;text-shadow
    title text (--tx2, dark in light theme) disappeared into it. Same pill, light fill, in light theme. */
 html.light[data-look="2"] .topbar{background:rgba(255,255,255,.62);border-color:rgba(10,20,50,.12)}
 html.light[data-look="2"] .topbar .tbtn{color:var(--tx)}</style>
+<style id="icfamcss">
+@media (max-width:430px){.oifam-grid{grid-template-columns:repeat(auto-fill,minmax(126px,1fr))!important}.oifam-card{padding:8px}.oifam-name{font-size:11.5px}.oifam-note{font-size:10.5px}.oifam-row{gap:3px}}
+</style>
 </head>
 <body>
 <style>@keyframes orionSplashFallback{to{opacity:0;visibility:hidden}}#orionopen-static{animation:orionSplashFallback 0s linear 9s forwards}</style>
@@ -2781,11 +2784,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=232"></script>
+<script src="orion-icons.js?v=233"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v232';
+const VER='0.3.3', BUILD='orion-web-v233';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7145,7 +7148,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v232';
+var BUILD='orion-web-v233';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

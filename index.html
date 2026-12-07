@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v257">
+<meta name="build" content="orion-web-v258">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1575,8 +1575,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=257"></script>
-<script src="wallmotion.js?v=257"></script>
+<script src="orion-open.js?v=258"></script>
+<script src="wallmotion.js?v=258"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2797,11 +2797,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=257"></script>
+<script src="orion-icons.js?v=258"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v257';
+const VER='0.3.3', BUILD='orion-web-v258';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -4009,7 +4009,11 @@ function stopListen(){try{rec&&rec.stop()}catch(e){}SF.listening=false}
 function speak(text,force){if(!(force||SF.fromMic||S.settings.speak))return;if(!('speechSynthesis' in window)){setLst(t('this_browser_has_no_speech_output'));return}
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const ar=isAr();u.lang=ar?'ar-SA':'en-US';const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang.toLowerCase().startsWith(ar?'ar':'en'));if(v)u.voice=v;else if(!vs.length)setLst(t('no_voice_is_installed_on_this_device'));u.onstart=()=>pill.on('speak');u.onend=u.onerror=()=>pill.off('speak');speechSynthesis.speak(u)}catch(e){}}
 /* ---------- updates ---------- */
-const IS_EXE=location.protocol==='file:';
+/* Inside the Android app the page is loaded from file://, where fetch refuses the scheme outright.
+   The wrapper owns updating there and exposes ORION_HOST.updateState(); the page owns it everywhere
+   else. One update path, not two. */
+const IN_APP=typeof window.ORION_HOST!=='undefined';
+const IS_EXE=!IN_APP&&location.protocol==='file:';
 const REMOTE=IS_EXE?'https://orion-2t5.pages.dev/':new URL('./',location.href).href;
 const UP={state:'idle',remote:null,at:0,err:''};
 const cmpV=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)?1:-1}return 0};
@@ -4023,7 +4027,9 @@ async function checkUpdate(manual){UP.state='checking';updUI();if(manual)pill.on
   const newer=IS_EXE?(j.exe&&cmpV(j.exe.version,VER)>0):(cmpV(j.version,VER)>0||(j.version===VER&&j.build!==BUILD));UP.state=newer?'available':'current'}
  catch(e){UP.state='error';UP.err=e.message||String(e)}pill.off('work');updUI();return UP}
 function updUI(){const e=$('#updbox');if(e)renderUpdBox(e);const b=$('#tupd');if(b)b.style.display=UP.state==='available'?'flex':'none'}
-function renderUpdBox(e){e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+UP.remote.build):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'&&UP.remote.notes?'<ul class="ml">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul>':'')+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ubc" '+(UP.state==='checking'?'disabled':'')+'>'+esc(t('check_now'))+'</button>'+(UP.state==='available'?(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>'):'')+'</div>';
+function renderUpdBox(e){if(IN_APP){try{var u=(window.ORION_HOST&&window.ORION_HOST.updateState&&window.ORION_HOST.updateState())||{};
+  var row=function(k,v){return '<div class="kv"><span>'+esc(k)+'</span><span>'+esc(v==null||v===''?'-':String(v))+'</span></div>'};
+  e.innerHTML=row(t('installed'),'ORION '+VER+' · '+BUILD)+row(t('on_the_server'),(u.remoteVersion||'')+(u.remoteBuild?' · '+u.remoteBuild:''))+(u.when?row(t('on_the_server')+' · '+u.when,''):'')+(u.error?row('error',u.error):'')+'<div class="ust '+(u.state||'')+'" id="ust">'+esc(u.state||'')+'</div>';return}catch(x){}}e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+UP.remote.build):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'&&UP.remote.notes?'<ul class="ml">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul>':'')+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ubc" '+(UP.state==='checking'?'disabled':'')+'>'+esc(t('check_now'))+'</button>'+(UP.state==='available'?(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>'):'')+'</div>';
  $('#ubc',e).onclick=()=>checkUpdate(true);const d=$('#ubd',e);if(d)d.onclick=()=>openExternal(UP.remote.exe.url);const a=$('#uba',e);if(a)a.onclick=applyUpdate}
 async function applyUpdate(){
  if(IS_EXE)return;
@@ -4170,7 +4176,7 @@ function _relangNow(){
   }
 }
 const _desktop0=desktop;
-desktop=function(){_desktop0();buildBar();SF.lmsgs=[];SF.mode='pill';if(!IS_EXE)setTimeout(()=>{checkUpdate(false)},2500);const u=sessionStorage.getItem('orion.updated');if(u){sessionStorage.removeItem('orion.updated');toast(tf('updated_to_orion',{v1:u}))}window.addEventListener('resize',()=>{const s=$('#surf');if(s){const g=geom(SF.mode);s.style.width=g.w+'px';s.style.height=g.h+'px'}})};
+desktop=function(){_desktop0();buildBar();SF.lmsgs=[];SF.mode='pill';if(!IN_APP&&!IS_EXE)setTimeout(()=>{checkUpdate(false)},2500);const u=sessionStorage.getItem('orion.updated');if(u){sessionStorage.removeItem('orion.updated');toast(tf('updated_to_orion',{v1:u}))}window.addEventListener('resize',()=>{const s=$('#surf');if(s){const g=geom(SF.mode);s.style.width=g.w+'px';s.style.height=g.h+'px'}})};
 
 const _applyTheme0=applyTheme;applyTheme=function(){_applyTheme0();document.documentElement.dataset.look=(function(v){v=String(v||'');return /^(10|[1-9])$/.test(v)?v:'2'})(S&&S.settings&&S.settings.look)};
 /* ===== looks: ?look=1..10 wins over the settings look written by v2c.js ===== */
@@ -7175,7 +7181,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v257';
+var BUILD='orion-web-v258';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

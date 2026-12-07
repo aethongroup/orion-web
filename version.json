@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v221",
+ "build": "orion-web-v222",
  "notes": [
   {
-   "en": "Every launcher tile is the same size now: 104x100 with a 52px icon, an 8px column gap and an 18px row gap, and one line per name. Three names that wrapped are short again - Clock, Archive, Network - and the app titles use the same words.",
-   "ar": "كل أيقونة في المشغّل بنفس المقاس الآن: 104×100 وأيقونة 52 بكسل، وفراغ 8 بكسل بين الأعمدة و18 بين الصفوف، وسطر واحد لكل اسم. الأسماء الثلاثة الطويلة صارت قصيرة: الساعة، الأرشيف، الشبكة، وعنوان التطبيق يستخدم نفس الكلمات."
+   "en": "On a portrait phone the launcher is four tiles to a row at any width, it stops above the widget stack instead of running under it, and it scrolls when the apps do not fit. Dock icons are 24px so a thumb can hit them.",
+   "ar": "على الهاتف بالوضع الرأسي المشغّل أربع أيقونات في الصف بأي عرض، ويتوقف فوق بطاقات المعلومات بدل أن يمر تحتها، ويُمرَّر عندما لا تكفي المساحة. أيقونات الشريط 24 بكسل لتناسب الإصبع."
   }
  ],
  "exe": {

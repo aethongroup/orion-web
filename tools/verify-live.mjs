@@ -1,0 +1,102 @@
+// After a deploy: every file the tree publishes must be the file the deployment serves, and the
+// production alias must serve that same deployment.
+//
+// This used to check index.html and version.json only, against the production alias only. Two
+// holes came out of that, and both are the shape "the gate tested bytes that were not the bytes
+// published":
+//   - a ship that changed only orion-open.js, _headers, a lang file or an asset was never checked,
+//     so a stale deploy passed;
+//   - the alias can still point at the previous deployment for a moment, and if that deployment
+//     happens to have the same index.html, the check passed against the old bytes.
+// So: hash every published file against the deployment URL this run created, then against the
+// alias, and fail loudly on any difference.
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const argOf = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
+const deployUrl = argOf('--deploy');
+const prodUrl = argOf('--prod') || 'https://orion-2t5.pages.dev';
+
+const sha = (b) => createHash('sha256').update(b).digest('hex').slice(0, 16);
+const build = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8')).build;
+
+const skip = new Set(['tools', '.git']);
+const files = [];
+(function walk(dir) {
+  for (const name of readdirSync(dir)) {
+    if (skip.has(name) || name.startsWith('.')) continue;
+    const p = join(dir, name);
+    const st = statSync(p);
+    if (st.isDirectory()) walk(p);
+    else if (name !== '_headers') files.push(relative(root, p).split('\\').join('/'));
+  }
+})(root);
+
+const fails = [];
+async function checkBase(label, base) {
+  let checked = 0;
+  const bad = [];
+  for (let i = 0; i < files.length; i += 8) {
+    const batch = files.slice(i, i + 8);
+    const res = await Promise.all(batch.map(async (f) => {
+      const want = sha(readFileSync(join(root, f)));
+      try {
+        const r = await fetch(base + '/' + f + '?x=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) return { f, why: 'HTTP ' + r.status };
+        const got = sha(Buffer.from(await r.arrayBuffer()));
+        return got === want ? null : { f, why: 'bytes differ (' + got + ' != ' + want + ')' };
+      } catch (e) { return { f, why: String(e.message || e) }; }
+    }));
+    for (const r of res) { checked++; if (r) bad.push(r); }
+  }
+  if (bad.length) {
+    fails.push(`${label} does not serve ${bad.length} of ${checked} files: ` + bad.slice(0, 8).map(b => b.f + ' ' + b.why).join('; '));
+  }
+  return checked;
+}
+
+let deployChecked = 0;
+if (deployUrl) deployChecked = await checkBase('the new deployment ' + deployUrl, deployUrl);
+const prodChecked = await checkBase('production ' + prodUrl, prodUrl);
+
+const v = await (await fetch(prodUrl + '/version.json?x=' + Date.now(), { cache: 'no-store' })).json();
+if (v.build !== build) fails.push(`production build ${v.build} != tree ${build} - the alias is not on this deployment`);
+
+// Subject check. Bytes can be right while the thing you are looking at is not the app: a stale
+// deployment behind the alias, a redirect to a holding page, an error page served with 200. Every
+// finding that quotes this run depends on the page being ORION's page, so assert that here and fail
+// rather than describe whatever answered.
+function subjectProblems(label, finalUrl, html) {
+  const out = [];
+  const wantHost = new URL(prodUrl).host;
+  let gotHost = '';
+  try { gotHost = new URL(finalUrl).host; } catch (e) { gotHost = '(unreadable url)'; }
+  if (gotHost !== wantHost) out.push(`${label}: answered from ${gotHost}, not ${wantHost} - wrong subject`);
+  if (!/<title>\s*ORION\b/i.test(html)) out.push(`${label}: no ORION <title> - wrong subject`);
+  if (!/id="desktop"/.test(html)) out.push(`${label}: no #desktop element - wrong subject`);
+  if (!html.includes(build)) out.push(`${label}: page does not carry ${build} - wrong subject`);
+  return out;
+}
+
+if (process.argv.includes('--selftest')) {
+  const control = subjectProblems('control', prodUrl + '/', '<html><head><title>Launcher</title></head><body><div id="home"></div></body></html>');
+  if (!control.length) { console.error('verify-live FAILED: the subject check did not fire on a page that is not ORION'); process.exit(1); }
+  console.log('verify-live selftest: ok (the subject check rejects a page that is not ORION, ' + control.length + ' reasons)');
+  process.exit(0);
+}
+
+const pageRes = await fetch(prodUrl + '/?x=' + Date.now(), { cache: 'no-store', redirect: 'follow' });
+const pageHtml = await pageRes.text();
+if (!pageRes.ok) fails.push(`production / answered HTTP ${pageRes.status}`);
+for (const f of subjectProblems('production /', pageRes.url, pageHtml)) fails.push(f);
+
+if (fails.length) {
+  console.error('verify-live FAILED:');
+  for (const f of fails) console.error(' - ' + f);
+  process.exit(1);
+}
+console.log(`verify-live: ok (${build}; ${deployChecked || 'no'} files on the new deployment, ${prodChecked} on production, all byte-identical to the tree)`);

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>opening-screen timing harness</title>
+<!-- Exercises the real /orion-open.js against a fake app whose chrome appears after
+     ?delay=<ms>. Records the timings the hide rule is judged by in window.__t.
+     ?noraf=1 kills requestAnimationFrame. ?src=<url> runs another build's orion-open.js.
+     Not part of the shell; nothing in index.html references it. -->
+<style>
+  html,body{margin:0;height:100%;background:#07090f;color:#cfd6e6;font:13px/1.5 system-ui,sans-serif}
+  #desktop{position:fixed;inset:0;display:none}
+  #desktop.hidden{display:none}
+  #mdock{position:absolute;left:0;right:0;bottom:0;height:56px;background:#12161f}
+  #note{position:absolute;left:12px;top:12px;opacity:.7}
+</style>
+</head>
+<body>
+<script>
+/* ?noraf=1 reproduces the Android launch hand-off: the WebView produces no frames, so no
+   requestAnimationFrame callback is ever delivered. The hide must not depend on a frame. */
+if (new URLSearchParams(location.search).get('noraf') === '1') {
+  window.requestAnimationFrame = function () { return 0; };
+}
+</script>
+<div id="desktop" class="hidden"><div id="note">fake app chrome</div><button id="hit" style="position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:180px;height:56px;font:16px system-ui">tap me</button><div id="mdock"></div></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var delay = parseInt(q.get('delay'), 10);
+  if (!(delay >= 0)) delay = 300;
+  /* ?dock=0 leaves the chrome unlaid-out, so the overlay cannot tell the app is up and stays for
+     its backstop: that is the window in which a tap must still reach the app underneath. */
+  if (q.get('dock') === '0') { var dk = document.getElementById('mdock'); if (dk) dk.style.display = 'none'; }
+  var t = window.__t = { start: performance.now(), delay: delay, seen: 0, gone: 0, desktop: 0, report: 0, samples: {}, hits: 0 };
+  document.addEventListener('click', function (e) { if (e.target && e.target.id === 'hit') t.hits++; }, true);
+
+  setInterval(function () {
+    var ov = document.getElementById('orionopen');
+    if (ov && !t.seen) t.seen = performance.now() - t.start;
+    if (!ov && t.seen && !t.gone) t.gone = performance.now() - t.start;
+  }, 16);
+
+  [400, 1000, 2000, 2600, 3400, 5200, 8200, 9000].forEach(function (ms) {
+    setTimeout(function () {
+      t.samples[ms] = !!document.getElementById('orionopen');
+    }, ms);
+  });
+
+  /* The app's own report, delivered from a timer. Not from a frame: on a starved frame loop - a
+     long task, a WebView launch hand-off - the callback carrying it never arrives, and a test that
+     delivers the report through requestAnimationFrame cannot see that fault at all. */
+  setTimeout(function () {
+    var d = document.getElementById('desktop');
+    d.classList.remove('hidden');
+    d.style.display = 'block';
+    t.desktop = t.report = performance.now() - t.start;
+    if (q.get('dock') !== '0') window.__orionUp = { what: 'fake-app', now: Math.round(performance.now()) };
+  }, delay);
+
+  /* ?src= runs a different orion-open.js, such as an older deployment's, so the same test can be
+     shown to fail on the build that came before the rule instead of only passing on this one. */
+  var sc = document.createElement('script');
+  sc.src = q.get('src') || '/orion-open.js';
+  document.body.appendChild(sc);
+})();
+</script>
+</body>
+</html>

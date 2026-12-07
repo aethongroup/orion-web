@@ -1,0 +1,692 @@
+{
+ "swept_at": "2026-12-07T11:13:56+02:00",
+ "source": "tests/lang-boot.html on https://orion-2t5.pages.dev, settle 900 ms, build orion-web-v111",
+ "languages": {
+  "af": {
+   "ok": true,
+   "up": true,
+   "settleMs": 702,
+   "bad": [],
+   "keys": 919
+  },
+  "am": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "ar": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "az": {
+   "ok": true,
+   "up": true,
+   "settleMs": 507,
+   "bad": [],
+   "keys": 919
+  },
+  "be": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "bg": {
+   "ok": true,
+   "up": true,
+   "settleMs": 903,
+   "bad": [],
+   "keys": 919
+  },
+  "bn": {
+   "ok": true,
+   "up": true,
+   "settleMs": 702,
+   "bad": [],
+   "keys": 919
+  },
+  "bs": {
+   "ok": true,
+   "up": true,
+   "settleMs": 702,
+   "bad": [],
+   "keys": 919
+  },
+  "ca": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "ceb": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "cs": {
+   "ok": true,
+   "up": true,
+   "settleMs": 804,
+   "bad": [],
+   "keys": 919
+  },
+  "cy": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "da": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "de": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "el": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "en": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "eo": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "es": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "et": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "eu": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "fa": {
+   "ok": true,
+   "up": true,
+   "settleMs": 802,
+   "bad": [],
+   "keys": 919
+  },
+  "fi": {
+   "ok": true,
+   "up": true,
+   "settleMs": 101,
+   "bad": [],
+   "keys": 919
+  },
+  "fr": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "fy": {
+   "ok": true,
+   "up": true,
+   "settleMs": 702,
+   "bad": [],
+   "keys": 919
+  },
+  "ga": {
+   "ok": true,
+   "up": true,
+   "settleMs": 803,
+   "bad": [],
+   "keys": 919
+  },
+  "gl": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "gu": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "ha": {
+   "ok": true,
+   "up": true,
+   "settleMs": 502,
+   "bad": [],
+   "keys": 919
+  },
+  "haw": {
+   "ok": true,
+   "up": true,
+   "settleMs": 502,
+   "bad": [],
+   "keys": 919
+  },
+  "he": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "hi": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "hr": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "ht": {
+   "ok": true,
+   "up": true,
+   "settleMs": 1003,
+   "bad": [],
+   "keys": 895
+  },
+  "hu": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "hy": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "id": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "ig": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 648
+  },
+  "is": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 913
+  },
+  "it": {
+   "ok": true,
+   "up": true,
+   "settleMs": 101,
+   "bad": [],
+   "keys": 919
+  },
+  "ja": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "ka": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "kk": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "km": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "kn": {
+   "ok": true,
+   "up": true,
+   "settleMs": 802,
+   "bad": [],
+   "keys": 212
+  },
+  "ko": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "ku": {
+   "ok": true,
+   "up": true,
+   "settleMs": 3410,
+   "bad": [],
+   "keys": 212
+  },
+  "ky": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "la": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "lb": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "lo": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "lt": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "lv": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "mg": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "mk": {
+   "ok": true,
+   "up": true,
+   "settleMs": 403,
+   "bad": [],
+   "keys": 212
+  },
+  "ml": {
+   "ok": true,
+   "up": true,
+   "settleMs": 201,
+   "bad": [],
+   "keys": 919
+  },
+  "mn": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "mr": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "ms": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "mt": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "my": {
+   "ok": true,
+   "up": true,
+   "settleMs": 703,
+   "bad": [],
+   "keys": 212
+  },
+  "ne": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "nl": {
+   "ok": true,
+   "up": true,
+   "settleMs": 502,
+   "bad": [],
+   "keys": 919
+  },
+  "no": {
+   "ok": true,
+   "up": true,
+   "settleMs": 301,
+   "bad": [],
+   "keys": 919
+  },
+  "ny": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "pa": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "pl": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "ps": {
+   "ok": true,
+   "up": true,
+   "settleMs": 905,
+   "bad": [],
+   "keys": 212
+  },
+  "pt": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "ro": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "ru": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "rw": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "sd": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "si": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "sk": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "sl": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "sm": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "sn": {
+   "ok": true,
+   "up": true,
+   "settleMs": 201,
+   "bad": [],
+   "keys": 212
+  },
+  "so": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "sq": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "sr": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "sv": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "sw": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "ta": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "te": {
+   "ok": true,
+   "up": true,
+   "settleMs": 1304,
+   "bad": [],
+   "keys": 212
+  },
+  "tg": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "th": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "tl": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "tr": {
+   "ok": true,
+   "up": true,
+   "settleMs": 100,
+   "bad": [],
+   "keys": 919
+  },
+  "uk": {
+   "ok": true,
+   "up": true,
+   "settleMs": 100,
+   "bad": [],
+   "keys": 919
+  },
+  "ur": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "uz": {
+   "ok": true,
+   "up": true,
+   "settleMs": 1814,
+   "bad": [],
+   "keys": 212
+  },
+  "vi": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "xh": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "yi": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "yo": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "zh-CN": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 919
+  },
+  "zh-TW": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  },
+  "zu": {
+   "ok": true,
+   "up": true,
+   "settleMs": 0,
+   "bad": [],
+   "keys": 212
+  }
+ }
+}

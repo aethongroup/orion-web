@@ -1,0 +1,17 @@
+{
+  "_note": "Ambiguous English terms and the word a language must use, with the sense spelled out. Grown from errors actually observed in a shipped pack, never guessed: an entry here overrides the translator everywhere, so a wrong entry is worse than no entry.",
+  "terms": {
+    "characters": {
+      "de": "Zeichen",
+      "sense": "glyphs in a text, not personalities"
+    },
+    "save": {
+      "de": "Speichern",
+      "sense": "the verb on a button, to keep changes"
+    },
+    "store": {
+      "de": "Store",
+      "sense": "the app store, a place to get apps - not the verb to keep something"
+    }
+  }
+}

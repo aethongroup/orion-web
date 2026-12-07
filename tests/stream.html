@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ORION slow-stream replay</title>
+<style>body{margin:0;font:13px/1.4 system-ui;background:#111;color:#eee;padding:8px}
+iframe{width:100%;height:52vh;border:1px solid #333;background:#000}
+pre{white-space:pre-wrap;font-size:11px;max-height:38vh;overflow:auto}</style></head>
+<body>
+<div id="st">starting…</div>
+<pre id="out"></pre>
+<iframe id="fr" src="about:blank"></iframe>
+<script>
+(async function(){
+  var q=new URLSearchParams(location.search);
+  var gap=Number(q.get('gap')||600);
+  var raw=await (await fetch('/index.html?replay='+Date.now(),{cache:'no-store'})).text();
+  var html=raw.replace('<head>','<head><base href="/">');
+  var sizes=[2500,40000,1e9], fr=document.getElementById('fr');
+  var d=fr.contentDocument; d.open();
+  var pos=0,i=0,st=document.getElementById('st');
+  (function write(){
+    if(pos>=html.length){ d.close(); st.textContent='complete: '+html.length+' bytes written'; return }
+    var end=Math.min(html.length,pos+sizes[Math.min(i,sizes.length-1)]), piece=html.slice(pos,end);
+    pos=end;i++; st.textContent='wrote '+pos+'/'+html.length+' bytes, gap '+gap+'ms';
+    try{ d.write(piece) }catch(e){ st.textContent+=' write error '+e }
+    setTimeout(write,gap);
+  })();
+  setInterval(function(){
+    var w=fr.contentWindow, fp=w&&w.__fp;
+    if(fp) document.getElementById('out').textContent=JSON.stringify({frames:fp.frames,splashAt:fp.splashAt,splashGoneAt:fp.splashGoneAt,appAt:fp.appAt,violations:fp.violations,postFrames:fp.postFrames,log:fp.log.slice(0,30)});
+  },200);
+})();
+</script>
+</body></html>

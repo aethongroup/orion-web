@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>safe-area probe</title>
+<!-- Loads the real shell at phone size (360x740) in an iframe and reports, from inside it, what
+     the chrome and the app frame do at the top and bottom edges: the bands the phone's status bar
+     and gesture bar occupy. Reads only; it changes nothing in the shell.
+     Not part of the shell; nothing in index.html references it. -->
+<style>
+  html,body{margin:0;height:100%;background:#14161c;color:#cfd6e6;font:12px/1.5 system-ui,sans-serif}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #sc{transform-origin:50% 50%}
+  #f{width:360px;height:740px;border:0;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#07090f}
+  #band{position:absolute;left:0;right:0;height:14px;background:rgba(255,80,80,.35);display:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="sc"><iframe id="f" src="/?sa-probe=1"></iframe></div></div>
+<script>
+window.__sa = { ready: false, err: null };
+
+function probe() {
+  var f = document.getElementById('f');
+  var w = f.contentWindow, d = f.contentDocument;
+  if (!w || !d) { window.__sa = { ready: false, err: 'no frame' }; return; }
+  var out = { ready: false, vw: w.innerWidth, vh: w.innerHeight };
+
+  /* what this browser says the safe-area insets actually are: a probe element that consumes them */
+  var p = d.createElement('div');
+  p.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;height:1px;' +
+    'padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);' +
+    'padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)';
+  d.body.appendChild(p);
+  var cs = w.getComputedStyle(p);
+  out.env = { top: cs.paddingTop, bottom: cs.paddingBottom, left: cs.paddingLeft, right: cs.paddingRight };
+  p.remove();
+
+  function box(sel) {
+    var e = d.querySelector(sel);
+    if (!e) return null;
+    var r = e.getBoundingClientRect();
+    return { sel: sel, top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height),
+             padTop: w.getComputedStyle(e).paddingTop };
+  }
+  out.chrome = { topbar: box('#topbar') || box('.topbar'), dock: box('#mdock') || box('.dock') };
+
+  /* does any window of the app reach into the top band or the bottom band? */
+  var wins = [].slice.call(d.querySelectorAll('.win')).map(function (e) {
+    var r = e.getBoundingClientRect();
+    return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height) };
+  });
+  out.windows = wins;
+  var tb = out.chrome.topbar, dk = out.chrome.dock;
+  out.overlap = {
+    windowsInTopBand: tb ? wins.filter(function (x) { return x.top < tb.bottom - 1; }).length : null,
+    windowsBelowBottom: dk ? wins.filter(function (x) { return x.bottom > dk.top + 1; }).length : null
+  };
+  out.ready = true;
+  window.__sa = out;
+}
+
+/* ?sim=44,34 simulates a phone with a 44 px status bar and a 34 px gesture bar. env() itself
+   cannot be faked from inside a page, so the simulation re-applies the shell's own formulas with
+   that number added. It is a simulation and is reported as one: what it shows is whether the
+   chrome grows into the band and whether app content stays out of it. */
+function simulate(f, top, bottom) {
+  var d = f.contentDocument;
+  var s = d.createElement('style');
+  s.id = 'sa-sim';
+  s.textContent =
+    '#topbar,#mdock,#toasts{--sa-sim:1}' +
+    '.topbar{height:calc(var(--topbar) + ' + top + 'px)!important;padding-top:' + top + 'px!important}' +
+    '#toasts{top:calc(var(--topbar) + 8px + ' + top + 'px)!important}' +
+    /* html #mdock beats the shell's own runtime-injected !important rule on specificity, which a
+       bare #mdock cannot: that one is appended after this style and wins a tie */
+    'html #mdock,html .dock{bottom:calc(10px + ' + bottom + 'px)!important}' +
+    '#launcher .sm{padding-bottom:calc(16px + ' + bottom + 'px)!important}';
+  d.head.appendChild(s);
+}
+
+if (new URLSearchParams(location.search).get('anchor') === 'bottom') document.documentElement.classList.add('anchor-bottom');
+
+var f = document.getElementById('f');
+f.addEventListener('load', function () {
+  var q = new URLSearchParams(location.search).get('sim');
+  /* the frame is 740 tall and the browser window may be shorter: scale it so the whole phone is in
+     the picture, top edge and bottom edge both, instead of cropping one of them */
+  var k = Math.min(1, (window.innerHeight - 12) / 740);
+  document.getElementById('sc').style.transform = 'scale(' + k.toFixed(3) + ')';
+  setTimeout(function () {
+    /* a simulated inset is applied before the app opens, so window placement sees it the way a real
+       device would from its first paint */
+    if (q) { var a = q.split(',').map(Number); simulate(f, a[0] || 0, a[1] || 0); }
+    setTimeout(function () { try { if (f.contentWindow.openApp) f.contentWindow.openApp('notes'); } catch (e) {} }, 400);
+    setTimeout(probe, 1200);
+  }, 2200);
+});
+</script>
+</body>
+</html>

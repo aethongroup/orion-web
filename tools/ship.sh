@@ -1,0 +1,15 @@
+#!/bin/sh
+# The only way this tree is deployed: gate, deploy, then prove the deploy landed.
+set -e
+cd "$(dirname "$0")/.."
+node tools/stamp-build.mjs
+node tools/check-tree.mjs
+node tools/check-framing.mjs
+export CLOUDFLARE_API_TOKEN="$(cat /home/sandbox/.vault/cloudflare-pages-token-aethon-pages-deploy-b80b35/password)"
+export CLOUDFLARE_ACCOUNT_ID=958e5017e0e74e6858938ea978382ae9
+OUT=$(npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-dirty=true 2>&1)
+printf '%s\n' "$OUT" | tail -4
+DEPLOY=$(printf '%s\n' "$OUT" | grep -o 'https://[a-z0-9]*\.orion-2t5\.pages\.dev' | tail -1)
+if [ -z "$DEPLOY" ]; then echo "ship: no deployment URL in the deploy output - refusing to claim this landed" >&2; exit 1; fi
+echo "ship: deployment $DEPLOY"
+node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev

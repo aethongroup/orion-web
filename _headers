@@ -1,0 +1,20 @@
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://datumhq.pages.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https: data: blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(self), display-capture=(self), payment=(), usb=(), serial=(), midi=(), interest-cohort=()
+  X-Content-Type-Options: nosniff
+
+/
+  Cache-Control: no-cache, must-revalidate
+
+/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/version.json
+  Cache-Control: no-store
+
+/sw.js
+  Cache-Control: no-cache
+
+/orion-open.js
+  Cache-Control: no-cache

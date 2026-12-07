@@ -1,0 +1,509 @@
+// Pre-deploy gate. Fails the ship if the tree cannot possibly work.
+// A string replace that deletes a chunk of the shell must not be deployable.
+import { readFileSync, writeFileSync, mkdtempSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const html = readFileSync(join(root, 'index.html'), 'utf8');
+const fails = [];
+const en = JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'));
+
+// 1. every inline script block must parse
+const blocks = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const dir = mkdtempSync(join(tmpdir(), 'orion-chk-'));
+blocks.forEach((b, i) => {
+  const p = join(dir, `b${i}.js`);
+  writeFileSync(p, b);
+  try { execFileSync(process.execPath, ['--check', p], { stdio: 'pipe' }); }
+  catch (e) { fails.push(`inline script block ${i} does not parse: ${String(e.stderr).split('\n').slice(0, 3).join(' ')}`); }
+});
+if (blocks.length < 10) fails.push(`only ${blocks.length} inline script blocks found - the shell looks truncated`);
+
+// 2. the shell's load-bearing pieces must still be there
+for (const marker of ['function langLoad', 'function langStats', 'const LOGO=', 'function desktop(', 'function firstRun(', 'function installer(', 'function langBoot', 'mdock'])
+  if (!html.includes(marker)) fails.push(`missing from index.html: ${marker}`);
+if (!html.includes('orion-open.js')) fails.push('the opening screen script tag is gone');
+if (html.length < 900000) fails.push(`index.html is only ${html.length} bytes - smaller than any working build`);
+//    a language loaded at runtime is not in L on the first tick: t() must fall back, never throw,
+//    and the runtime dictionary must load eagerly rather than on an idle callback.
+if (/const t=k=>\(L\[S&&S\.lang\|\|'en'\]\[k\]/.test(html)) fails.push('t() indexes the dictionary directly - an unloaded language crashes the desktop build');
+if (!/const d=\(L&&L\[S&&S\.lang\|\|'en'\]\)\|\|\(L&&L\.en\)\|\|\{\}/.test(html)) fails.push('t() has no fallback for a language that is not loaded yet');
+if (!/langBootOnce/.test(html)) fails.push('the runtime language load is not guarded/eager');
+if (!/function early\(\)\{try\{if\(typeof S!==\'undefined\'&&S&&S\.lang&&S\.lang!==\'en\'&&!L\[S\.lang\]\)/.test(html)) fails.push('a saved runtime language is not loaded eagerly at boot - the desktop is built with raw keys');
+
+// 3. one build string everywhere
+const build = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8')).build;
+const sw = readFileSync(join(root, 'sw.js'), 'utf8').match(/const V='([^']+)'/);
+const inHtml = html.match(/'orion-web-v(\d+)'/);
+if (!sw || sw[1] !== build) fails.push(`sw.js cache name ${sw && sw[1]} != version.json ${build}`);
+if (!inHtml || `orion-web-v${inHtml[1]}` !== build) fails.push(`index.html build ${inHtml && inHtml[0]} != version.json ${build}`);
+
+// 4. the identity assets the shell references must exist
+for (const f of ['orion-mark.png', 'orion-bar-glyph-96.png', 'favicon-32.png', 'manifest.webmanifest', 'orion-open.js', 'lang/en.json', 'lang/index.json']) {
+  try { readFileSync(join(root, f)); } catch { fails.push(`missing asset: ${f}`); }
+}
+
+
+// 5. the opening overlay must never be handed a mark file: the embedded mark is the only
+//    thing the first frame can draw, and a passed path would silently override it.
+const openTag = html.match(/<script[^>]*orion-open\.js[^>]*>/);
+if (openTag && /data-mark/.test(openTag[0])) fails.push('the opening-screen script tag passes data-mark - the embedded mark is then dead code');
+if (/ORIONOpen\.play\(\s*\{[^}]*mark\s*:/.test(html)) fails.push('an ORIONOpen.play() call site passes a mark path');
+const openJs = readFileSync(join(root, 'orion-open.js'), 'utf8');
+if (!/var THUMB = 'data:image\/webp;base64,/.test(openJs)) fails.push('orion-open.js has no embedded mark constant');
+//    the app must report its own "up" instant, and the opening screen must hide on that report:
+//    first-contentful-paint is the overlay's own fill, not the app painting.
+if (!html.includes('function appUpMark(what)')) fails.push('the shell has no app-up marker - a launch number can only be the splash painting');
+if (!html.includes("console.log('[orion] up now='")) fails.push('the app-up marker does not log now= and fp=');
+if ((html.match(/appUpMark\('/g) || []).length < 3) fails.push('the app-up marker is not called from the desktop, the login screen and the shutdown screen');
+if (!/if \(window\.__orionUp \|\| appUp\(\)\)/.test(openJs)) fails.push("the opening screen does not hide on the app's own up report");
+//    the page must dispatch its own up-event and the overlay must listen for it: a page that never
+//    reports leaves the mark sitting out the 8 s backstop on every visit, and no test can see it
+if (!html.includes("dispatchEvent(new CustomEvent('orion:app-up'")) fails.push('the shell does not dispatch its own orion:app-up event - the opening screen would wait out the 8 s backstop');
+if (!openJs.includes("addEventListener('orion:app-up'")) fails.push('the opening screen does not listen for the shell\'s orion:app-up event');
+//    the opening layer must never eat a click: it is decoration over a live app, not a gate.
+if (!/pointer-events:none/.test(openJs)) fails.push('the opening overlay can receive pointer events - it would swallow the first click');
+if (/root\.addEventListener\('(click|touchstart)'/.test(openJs)) fails.push('the opening overlay has tap-to-dismiss logic, which swallows the click the app needs');
+//    the hide must not depend on an animation frame: Android starves rAF during the launch
+//    hand-off while timers keep running, so a frame-driven hide stalls to the backstop on device.
+if (!/var poll = setInterval\(/.test(openJs)) fails.push('the opening screen does not poll for the app report on a timer');
+if (!/\[orion\] open hide frames=/.test(openJs)) fails.push('the opening screen does not report the frame count on hide - a starved frame loop is invisible');
+
+// 5b. "N of N translated" must mean the language actually boots. Every language the index claims
+//     is complete needs a passing record from tests/lang-boot.html (which boots the real shell with
+//     that language saved and checks the desktop builds and the chrome renders in it).
+try {
+  const idx = JSON.parse(readFileSync(join(root, 'lang', 'index.json'), 'utf8'));
+  let rec = { languages: {} };
+  try { rec = JSON.parse(readFileSync(join(root, 'tests', 'lang-boot-results.json'), 'utf8')); } catch { fails.push('tests/lang-boot-results.json is missing - no language may be claimed complete without a boot test'); }
+  const langs = rec.languages || {};
+  const complete = Object.keys(idx).filter(c => idx[c] && idx[c].keys >= idx[c].tot);
+  const untested = complete.filter(c => !langs[c] || langs[c].ok !== true);
+  if (untested.length) fails.push(`${untested.length} language(s) are counted complete but have no passing boot test: ${untested.slice(0, 8).join(', ')}`);
+  const bad = Object.keys(langs).filter(c => langs[c] && langs[c].ok === false);
+  if (bad.length) fails.push(`${bad.length} language(s) fail the boot test and must not be counted complete: ${bad.slice(0, 8).join(', ')}`);
+} catch (e) { fails.push('cannot check the language boot records: ' + e.message); }
+
+// 6. the page's own policy must let the embedded mark render: a CSP without data: in img-src
+//    makes the embedded mark unreachable, and something else then draws it.
+const headers = readFileSync(join(root, '_headers'), 'utf8');
+const cspLine = headers.split('\n').find(l => /Content-Security-Policy:/i.test(l));
+const metaCsp = html.match(/<meta[^>]*http-equiv=["']Content-Security-Policy["'][^>]*>/i);
+const policy = cspLine ? cspLine.split('Content-Security-Policy:')[1] : (metaCsp ? metaCsp[0] : '');
+if (policy) {
+  const imgSrc = policy.match(/img-src([^;]*)/i);
+  const dataOk = imgSrc ? /\bdata:/.test(imgSrc[1]) : /default-src[^;]*\bdata:/.test(policy);
+  if (!dataOk) fails.push('the CSP does not allow data: images - the embedded opening mark cannot render');
+  if (!/script-src[^;]*'unsafe-inline'|default-src[^;]*'unsafe-inline'/.test(policy)) fails.push('the CSP blocks inline scripts, which the whole shell is');
+}
+// the overlay must start from the tag's presence, not from an attribute that can go missing
+if (!/if \(cs\)/.test(openJs)) fails.push('orion-open.js self-start is gated on an attribute rather than the script tag');
+
+// 7. the opening screen's hide rule (the user's decision, 2026-12-07): the mark stays until the app
+//    has painted, the 2.5 s ceiling runs from that paint, an 8 s backstop covers a page that never
+//    paints, a floor stops the mark flashing, and no fixed-clock CSS animation may hide it early.
+if (!/BACKSTOP\s*=\s*8000/.test(openJs)) fails.push('orion-open.js has no 8000 ms backstop from the overlay start - a page that never paints could hold the mark forever');
+if (!/setTimeout\(finish,\s*BACKSTOP\)/.test(openJs)) fails.push('the 8000 ms backstop is declared but not used to bring the overlay down');
+for (const m of openJs.matchAll(/setTimeout\(finish,\s*(\d+)\s*\)/g)) if (+m[1] > 8000) fails.push(`a ${m[1]} ms hide timer is longer than the 8000 ms backstop`);
+if (!/FLOOR\s*=\s*(6[5-9]\d|7\d\d)/.test(openJs)) fails.push('orion-open.js has no 600-700 ms floor - the mark can flash on a fast launch');
+if (!/function painted\(/.test(openJs)) fails.push('orion-open.js does not measure its ceiling from the app paint');
+if (/setTimeout\(finish,\s*2600\)/.test(openJs)) fails.push('orion-open.js still hides on a 2600 ms timer measured from the overlay start');
+if (/animation:ae-splash-(hold|off)\b/.test(openJs)) fails.push('orion-open.js still applies a fixed-clock CSS animation that hides the overlay before the app paints');
+if (!/if \(paintedAt - START > FREEZE_AT\) settle\(\)/.test(openJs)) fails.push('orion-open.js does not freeze the mark motion when it holds past 2.5 s');
+//    the app is "up" only when a screen of it is laid out, and a login/installer/shutdown screen is
+//    a screen the person is meant to see - handOver() must not skip past it.
+if ((openJs.match(/shown\('login'\) \|\| shown\('installer'\) \|\| shown\('off'\)/g) || []).length < 2) fails.push('orion-open.js does not recognise the login, installer and shutdown screens in both the "app is up" test and the hand-over test');
+if (!/if \(!anyScreen\(\)\) handOver\(\)/.test(openJs)) fails.push('orion-open.js can hand over past a login, installer or shutdown screen');
+if (/if \(!desktopShown\(\)\) handOver\(\)/.test(openJs)) fails.push('orion-open.js still hands over on "desktop not shown", which skips the login screen');
+
+
+// 8. the legal row: one shared slot with the exact slug, the shared script included exactly once,
+//    and the row refilled after every drawer render - the drawer is rebuilt on each open, so a
+//    fill-once script leaves the row empty and deletes a link the person can see.
+if ((html.match(/data-datum-legal="orion"/g) || []).length !== 1) fails.push('the legal row is not exactly one <span data-datum-legal="orion"> - a wrong slug builds a 404 and an empty attribute falls back to the parent company document');
+if (/data-datum-legal="(?!orion")/.test(html)) fails.push('a legal slot carries a slug other than "orion"');
+if (!/class="smlegal"><span data-datum-legal="orion"><\/span>/.test(html)) fails.push('the drawer legal row is not the shared slot - hand-written labels must not come back');
+if ((html.match(/datum-account\.js/g) || []).length !== 1) fails.push('the shared DATUM account script is referenced more than once - two copies run two observers and overwrite window.DatumAccount');
+if (/<script[^>]+datum-account\.js/.test(html)) fails.push('the shared script is added as a static tag as well as the guarded loader');
+if (!/DatumAccount\.legalRow/.test(html)) fails.push('nothing calls DatumAccount.legalRow() - the legal row goes empty on every drawer re-render');
+if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLegalSync() is not called after the drawer render');
+
+
+// 9. every app in the registry must have an Arabic name of its own. A missing one renders the raw
+//    English label in the Arabic drawer, which reads as a Latin row among Arabic names.
+{
+  const start = html.indexOf('const APPDEF={');
+  const ap = html.slice(start, start + 4000);
+  const keys = [...ap.matchAll(/k:'([a-z0-9_]+)'/g)].map(m => m[1]);
+  const AR = /[\u0600-\u06FF]/;
+  for (const k of keys) {
+    const direct = new RegExp('L\\.ar\\.' + k + "\\s*=\\s*'[^']*'").exec(html);
+    let ok = !!(direct && AR.test(direct[0]));
+    if (!ok) {
+      const inDict = new RegExp("(?<![A-Za-z0-9_])" + k + "\\s*:\\s*'([^']*)'", 'g');
+      for (const m of html.matchAll(inDict)) if (AR.test(m[1])) { ok = true; break; }
+    }
+    if (!ok) fails.push('app name key "' + k + '" has no Arabic string - the Arabic drawer shows it in English');
+  }
+}
+
+
+// 10. the opening script must be cache-busted with this build: the opening screen is the first
+//     thing painted, so a stale cached copy is a stale first frame that no deploy can fix.
+{
+  const m = /<script src="orion-open\.js\?v=([^"]+)"><\/script>/.exec(html);
+  if (!m) fails.push('orion-open.js is referenced without a version query - a cached copy can survive a deploy');
+  else if (m[1] !== build.replace('orion-web-v', '')) fails.push('orion-open.js?v=' + m[1] + ' does not match build ' + build);
+}
+
+// 11. the opening screen is the first thing painted, so its mark must arrive with the document:
+//     an <img src="...png"> is a second request that can land after the splash is already on screen.
+//     And the splash must sit before the app markup, or the app paints first and gets covered.
+{
+  const a = html.indexOf('<div id="orionopen-static"');
+  const o = html.indexOf('<div id="os"');
+  if (a < 0) fails.push('the static opening screen is missing from the first HTML');
+  else if (o > -1 && a > o) fails.push('the static opening screen comes after <div id="os"> - the app would paint first');
+  if (a > -1) {
+    const seg = html.slice(a, a + 40000);
+    const img = /<img src="([^"]*)"/.exec(seg);
+    if (!img) fails.push('the static opening screen has no mark');
+    else if (!/^data:image\//.test(img[1])) fails.push('the static opening screen mark is a network request (' + img[1].slice(0, 60) + ') - it can lag behind the splash; inline it as a data URI');
+  }
+}
+
+// 12. our product names stay Latin in every language, and the old company name stays gone.
+//     The English is what people edit; the translations are what nobody looks at, so a pipeline that
+//     transliterates ORION into another script ships a wrong brand in 97 languages at once.
+{
+  const BRANDS = ['ORION','CORTEX','PRISM','EON','SENTRIX','LUCID','FORGE','REDLINE','DATUM'];
+  const en = JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'));
+  for (const fn of readdirSync(join(root, 'lang'))) {
+    if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
+    let d;
+    try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); }
+    catch (e) { fails.push('lang/' + fn + ' does not parse'); continue; }
+    for (const [k, v] of Object.entries(d)) {
+      if (typeof v !== 'string') continue;
+      if (/AETHON/i.test(v)) fails.push('lang/' + fn + ' ' + k + ': the old company name AETHON is in a translated value');
+      const e = en[k];
+      if (typeof e !== 'string') continue;
+      for (const b of BRANDS) if (e.includes(b) && !v.includes(b)) fails.push('lang/' + fn + ' ' + k + ': "' + b + '" is not Latin in the translation');
+    }
+  }
+}
+
+// 13. no placeholder glyphs and no script junk in a translation. A pipeline that loses a word can
+//     leave a run of replacement characters, and a Cyrillic run inside a language that has no Cyrillic
+//     is a mangled word, not a translation. Both ship silently because nobody reads 97 dictionaries.
+{
+  const PH = /[\uFFFD\u25A1\u25AF\u25AE\u2B1B\u2B1C\u2610\u2612]/;
+  const QS = /\?{2,}/;
+  const WORD = /\b(TODO|TBD|XXX|undefined|lorem ipsum)\b/;
+  const FMT = /%[sd]|\{\{\s*\}\}|\{\d+\}/;
+  const CYR = /[\u0400-\u04FF]/;
+  const enAll = JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'));
+  const CYR_LANGS = new Set(['ru','uk','bg','sr','mk','be','kk','ky','mn','tg','tt','ba','cv','ce','ab','os','udm','sah','kv','lez','av','ady','kbd','xal','bua','tuv','alt']);
+  for (const fn of readdirSync(join(root, 'lang'))) {
+    if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
+    const code = fn.slice(0, -5);
+    let d;
+    try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { continue; }
+    for (const [k, v] of Object.entries(d)) {
+      if (typeof v !== 'string') continue;
+      const e0 = typeof enAll[k] === 'string' ? enAll[k] : '';
+      if (PH.test(v)) fails.push('lang/' + fn + ' ' + k + ': placeholder characters in a translated value');
+      if (QS.test(v)) fails.push('lang/' + fn + ' ' + k + ': a run of question marks where a word should be');
+      if (WORD.test(v) && !WORD.test(e0)) fails.push('lang/' + fn + ' ' + k + ': an untranslated placeholder word');
+      if (FMT.test(v) && !FMT.test(e0)) fails.push('lang/' + fn + ' ' + k + ': a format token the English does not have');
+      if (!CYR_LANGS.has(code) && CYR.test(v)) fails.push('lang/' + fn + ' ' + k + ': Cyrillic characters inside a language that does not use Cyrillic');
+    }
+  }
+}
+
+// 14. a whole value in the wrong language. A gate that only knows Cyrillic misses Telugu sentences in
+//     a Gujarati file; this one decides each file's primary script and fails on anything outside it.
+//     Latin is always allowed, CJK and kana count as one family, and shared punctuation is exempt.
+{
+  const FAM = [
+    ['arab', [[0x0600,0x06FF],[0x0750,0x077F],[0x08A0,0x08FF],[0xFB50,0xFDFF],[0xFE70,0xFEFF]]],
+    ['cyrl', [[0x0400,0x04FF],[0x0500,0x052F]]], ['hebr', [[0x0590,0x05FF]]],
+    ['deva', [[0x0900,0x097F]]], ['beng', [[0x0980,0x09FF]]], ['guru', [[0x0A00,0x0A7F]]],
+    ['gujr', [[0x0A80,0x0AFF]]], ['orya', [[0x0B00,0x0B7F]]], ['taml', [[0x0B80,0x0BFF]]],
+    ['telu', [[0x0C00,0x0C7F]]], ['knda', [[0x0C80,0x0CFF]]], ['mlym', [[0x0D00,0x0D7F]]],
+    ['sinh', [[0x0D80,0x0DFF]]], ['thai', [[0x0E00,0x0E7F]]], ['laoo', [[0x0E80,0x0EFF]]],
+    ['tibt', [[0x0F00,0x0FFF]]], ['mymr', [[0x1000,0x109F],[0xA9E0,0xA9FF],[0xAA60,0xAA7F]]],
+    ['geor', [[0x10A0,0x10FF],[0x2D00,0x2D2F]]], ['ethi', [[0x1200,0x137F]]],
+    ['khmr', [[0x1780,0x17FF],[0x19E0,0x19FF]]], ['armn', [[0x0530,0x058F]]],
+    ['grek', [[0x0370,0x03FF],[0x1F00,0x1FFF]]],
+    ['cjk', [[0x3040,0x30FF],[0x3400,0x4DBF],[0x4E00,0x9FFF],[0xF900,0xFAFF]]],
+    ['hang', [[0xAC00,0xD7AF],[0x1100,0x11FF],[0x3130,0x318F]]],
+  ];
+  const SHARED = new Set([0x0964,0x0965,0x00A0,0x200B,0x200C,0x200D,0x200E,0x200F,0x202A,0x202B,0x202C,0x2010,0x2011,0x2013,0x2014,0x2018,0x2019,0x201C,0x201D,0x2026,0x00AB,0x00BB]);
+  const fam = ch => { const o = ch.codePointAt(0); for (const [n, r] of FAM) for (const [a,b] of r) if (o >= a && o <= b) return n; return null; };
+  for (const fn of readdirSync(join(root, 'lang'))) {
+    if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
+    let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { continue; }
+    const counts = {};
+    for (const v of Object.values(d)) { if (typeof v !== 'string') continue;
+      for (const ch of v) { const f = fam(ch); if (f && !SHARED.has(ch.codePointAt(0))) counts[f] = (counts[f]||0)+1; } }
+    const primary = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+    if (!primary) continue;
+    for (const [k, v] of Object.entries(d)) {
+      if (typeof v !== 'string' || !v.trim()) continue;
+      const foreign = {};
+      for (const ch of v) { if (SHARED.has(ch.codePointAt(0))) continue;
+        const f = fam(ch); if (f && f !== primary[0] && f !== 'cjk') foreign[f] = (foreign[f]||0)+1; }
+      if (Object.keys(foreign).length) fails.push('lang/' + fn + ' ' + k + ': written in ' + Object.keys(foreign).join('+') + ' inside a ' + primary[0] + ' file');
+    }
+  }
+}
+
+// 15. the mirror of the wrong-script rule: for a language that does not write in Latin, a value that is
+//     byte-identical to its English key is almost certainly untranslated, and the script rules cannot see
+//     it because Latin is always allowed. Known ones live in a baseline that must shrink, not grow.
+{
+  const BRANDS = ['ORION','CORTEX','PRISM','EON','SENTRIX','LUCID','FORGE','REDLINE','DATUM'];
+  const exempt = e => {
+    const t = e.trim();
+    if (!t) return true;
+    if (BRANDS.includes(t)) return true;
+    if (/^[\x00-\x7F]+$/.test(t) && !/[A-Za-z]{3,}/.test(t)) return true;
+    if (/^[A-Z0-9][A-Z0-9._\/:\-]*$/.test(t)) return true;              /* all-caps protocol or name token */
+    if (/^[a-z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*$/.test(t)) return true;      /* camelCase name token */
+    if (BRANDS.some(b => t.includes(b)) && /^[\sA-Za-z0-9{}\.\-·\/&]+$/.test(t)) return true;
+    return false;
+  };
+  const isLatin = c => /\p{Script=Latin}/u.test(c);
+  const baseline = new Set(JSON.parse(readFileSync(join(root, 'tools', 'lang-untranslated-baseline.json'), 'utf8')));
+  const seen = new Set();
+  for (const fn of readdirSync(join(root, 'lang'))) {
+    if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
+    const code = fn.slice(0, -5);
+    let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { continue; }
+    const letters = Object.values(d).filter(v => typeof v === 'string').join('').match(/\p{L}/gu) || [];
+    if (letters.length < 40) continue;
+    const latin = letters.filter(isLatin).length;
+    if (latin / letters.length >= 0.5) continue;
+    for (const [k, v] of Object.entries(d)) {
+      const e = en[k];
+      if (typeof v !== 'string' || typeof e !== 'string') continue;
+      if (!v.trim() || v.trim() !== e.trim() || exempt(e)) continue;
+      const id = code + '|' + k;
+      seen.add(id);
+      if (!baseline.has(id)) fails.push('lang/' + fn + ' ' + k + ': identical to the English key in a non-Latin language, so it is untranslated');
+    }
+  }
+  for (const id of baseline) if (!seen.has(id)) fails.push('lang baseline entry ' + id + ' is no longer needed - remove it so the list only shrinks');
+}
+
+// 16. a key English ships must exist in every shipped language, unless the gap is recorded.
+//     Two keys added to English and left out of 96 languages is the failure this stops. The baseline
+//     can only shrink: when strings are filled in, their entries must come out of it.
+{
+  const baseline = JSON.parse(readFileSync(join(root, 'tools', 'lang-gaps-baseline.json'), 'utf8'));
+  const allowedBy = baseline;
+  const seenBy = {};
+  for (const fn of readdirSync(join(root, 'lang'))) {
+    if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
+    const code = fn.slice(0, -5);
+    let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { fails.push('lang/' + fn + ' does not parse'); continue; }
+    const allowed = new Set(allowedBy[code] || []);
+    const present = new Set();
+    for (const k of Object.keys(en)) {
+      if (typeof d[k] === 'string' && d[k].trim()) { if (allowed.has(k)) present.add(k); continue; }
+      if (!allowed.has(k)) fails.push('lang/' + fn + ' is missing the key ' + k + ', which English ships - add the string, or record the gap in tools/lang-gaps-baseline.json');
+    }
+    seenBy[code] = { allowed, present };
+  }
+  for (const code of Object.keys(allowedBy)) {
+    const st = seenBy[code];
+    if (!st) { fails.push('lang-gaps baseline names ' + code + ', which is no longer a shipped language'); continue; }
+    for (const k of st.allowed) if (st.present.has(k)) fails.push('lang-gaps baseline entry ' + code + '|' + k + ' is no longer a gap - remove it so the list only shrinks');
+  }
+}
+
+// 17. no accessible name in the shell is a bare English literal. A control that announces
+//     "minimise window" on a German page has not been translated, however the visible chrome reads.
+//     Every aria-label must be built from t() (or a variable that is), or be a brand mark.
+{
+  const ALLOW = new Set(['LUCID']);
+  const re = /aria-label="([^"]*)"/g;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const v = m[1];
+    if (!v || v.includes('esc(t(') || v.includes("'+") || v.includes("' +")) continue;
+    if (ALLOW.has(v)) continue;
+    fails.push('index.html carries the literal aria-label "' + v + '" - route it through t() so the control speaks the page language');
+  }
+}
+
+// 18. the first-run seeds are interface too. Whatever the shell writes into the user's home folder on
+//     a fresh install is read by that person, so a sentence there goes through t() like any other.
+//     Only plain single-literal bodies are judged (markup, config and generated content are not
+//     prose); language-neutral artifacts are listed with the reason rather than silently skipped.
+{
+  const NEUTRAL = new Set([
+    '/opt/datum/README.txt',        // vendor notice, reads as a system artifact in every locale
+    '/usr/lib/orion/README',        // library notice
+    '/boot/vmlinuz-orion',          // boot placeholder
+    '/etc/fstab',                   // config comments
+  ]);
+  const start = html.indexOf("W('/etc/hostname'");
+  const end = html.indexOf('return ops}', start);
+  if (start < 0 || end < 0) fails.push('check-tree could not find the first-run seed block to scan');
+  else {
+    for (const line of html.slice(start, end).split('\n')) {
+      if (!line.includes('W(')) continue;
+      const m = line.match(/W\((?:H\+)?'([^']*)','([^']*)'/);
+      if (!m) continue;
+      const path = m[1], lit = m[2];
+      if (NEUTRAL.has(path)) continue;
+      if (lit.includes('<') || lit.includes('=') || lit.includes('{')) continue;
+      if (!/\s/.test(lit)) continue;
+      const words = lit.replace(/\\n/g, ' ').split(/\s+/).filter(w => /[A-Za-z]{2,}/.test(w));
+      if (words.length >= 4) fails.push('the first-run seed for ' + path + ' writes an English sentence instead of t(...) - a person on an Arabic install opens English');
+    }
+  }
+}
+
+// 19. the shell's English is defined inline in index.html (in more than one dictionary block);
+//     lang/en.json is what the fleet translates from. A key added to one and not the other renders as
+//     its own key name in English, which looks like a broken build. Both directions are checked here:
+//     every key English ships must be defined inline, and every key the code asks for must exist.
+{
+  for (const k of Object.keys(en)) {
+    if (!html.includes(k + ":'") && !html.includes(k + ':"'))
+      fails.push('lang/en.json carries ' + k + ' but nothing defines it inline in index.html - English would show the key name');
+  }
+  const asked = new Set();
+  for (const m of html.matchAll(/\bt\('([a-z0-9_]+)'\)/g)) asked.add(m[1]);
+  for (const m of html.matchAll(/\btn\('([a-z0-9_]+)'/g)) asked.add(m[1]);
+  for (const k of asked) if (!(k in en)) fails.push('the code asks for t(' + k + ') but lang/en.json does not carry it');
+}
+
+// 20. the build stamp in the page must be the build the artifact carries. tools/stamp-build.mjs writes
+//     it from version.json during the ship; this gate catches a page that was edited by hand afterwards,
+//     which is the only way the two can disagree.
+{
+  const v = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
+  const m = html.match(/<meta name="build" content="([^"]*)">/);
+  if (!m) fails.push('index.html carries no <meta name="build"> - the page cannot say which build a browser is holding');
+  else if (m[1] !== v.build) fails.push('the page is stamped ' + m[1] + ' but version.json says ' + v.build + ' - run tools/stamp-build.mjs');
+}
+
+// 21. the share card is referenced by the page, so the file must exist and be the size the page
+//     claims. A 404 og:image or a card whose declared size is wrong is worse than no card: the crawler
+//     keeps the stale one. The PNG header is read directly, so this needs no image library.
+{
+  const img = html.match(/<meta property="og:image" content="([^"]+)">/);
+  if (img) {
+    const file = join(root, img[1].replace(/^https?:\/\/[^/]+\//, ''));
+    try {
+      const buf = readFileSync(file);
+      const ok = buf.slice(1, 4).toString() === 'PNG';
+      const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+      const dw = html.match(/<meta property="og:image:width" content="(\d+)">/);
+      const dh = html.match(/<meta property="og:image:height" content="(\d+)">/);
+      if (!ok) fails.push('the og:image file is not a PNG');
+      if (dw && Number(dw[1]) !== w) fails.push('og:image:width says ' + dw[1] + ' but the file is ' + w + 'px wide');
+      if (dh && Number(dh[1]) !== h) fails.push('og:image:height says ' + dh[1] + ' but the file is ' + h + 'px tall');
+      if (w !== 1200 || h !== 630) fails.push('the share card is ' + w + 'x' + h + ' - social cards are 1200x630');
+    } catch (e) { fails.push('the page points og:image at ' + img[1] + ' but that file is not in the tree'); }
+  }
+}
+
+// 22. the inset listener is how the safe-area gate gets a number for this product. The shell pads with
+//     env(safe-area-inset-*) but nothing in JS could report it, so a wrapper that reserves nothing looked
+//     identical to a wrapper that was correct. Removing or renaming any of these breaks that measurement
+//     silently, so the shape is pinned here.
+{
+  const need = [
+    ['function insetLog(', 'the inset logger'],
+    ['padTop=', 'the log format the gate reads'],
+    ['env(safe-area-inset-top', 'the probe that reads the real insets'],
+    ['env(safe-area-inset-bottom', 'the probe that reads the real insets'],
+    ["addEventListener('resize'", 're-measuring on resize'],
+    ["addEventListener('orientationchange'", 're-measuring on rotation'],
+    ['window.orionInsets=', 'the callable hook for a device run'],
+    ['function insetSelftest(', 'the control that proves the probe works'],
+  ];
+  for (const [frag, why] of need) if (!html.includes(frag)) fails.push('index.html no longer carries ' + why + ' (' + frag + ')');
+}
+
+// 23. a page that can lose unsaved typing must say so before it goes. The editor marks itself dirty
+//     while a save is pending; this pins the guard so a later refactor cannot drop it silently.
+{
+  for (const [frag, why] of [['function orionDirty(', 'the dirty flag'], ['beforeunload', 'the unload guard'], ['orionDirty(true)', 'the editor marking itself dirty'], ['orionDirty(false)', 'the save clearing the flag']])
+    if (!html.includes(frag)) fails.push('index.html no longer carries ' + why + ' (' + frag + ')');
+}
+
+
+// 24. the page people sign into must say who may frame it and what it may ask the device for.
+//     Without frame-ancestors any site can put the shell in a frame and click through it; without a
+//     Permissions-Policy the camera, the microphone and display capture are open to that framed copy.
+{
+  let headers = '';
+  try { headers = readFileSync(join(root, '_headers'), 'utf8'); } catch { fails.push('_headers is missing from the tree'); }
+  if (headers) {
+    // the headers must sit on a block that matches the document people actually load. The site
+    // serves the shell at /, and a rule keyed /index.html only reaches the /index.html redirect.
+    const blocks = headers.split(/\n(?=\/)/);
+    const block = blocks.find(b => /^\/\*\s*\n/.test(b)) || blocks.find(b => /^\/\s*\n/.test(b));
+    if (!block) fails.push('_headers carries no /* or / block - the security headers would not reach the document served at /');
+    else {
+      const csp = (block.match(/Content-Security-Policy:([^\n]*)/) || [, ''])[1];
+      if (!/frame-ancestors 'self'/.test(csp)) fails.push("the /index.html CSP carries no frame-ancestors 'self' - any site can frame the shell and click through it");
+      if (!/Referrer-Policy:/.test(block)) fails.push('_headers carries no Referrer-Policy for /index.html');
+      const pp = (block.match(/Permissions-Policy:([^\n]*)/) || [, ''])[1];
+      if (!pp) fails.push('_headers carries no Permissions-Policy for /index.html');
+      else for (const f of ['camera', 'microphone', 'display-capture']) if (!pp.includes(f)) fails.push('the /index.html Permissions-Policy does not name ' + f);
+    }
+  }
+}
+
+// 25. a toast is read by a person, so it goes through the dictionary like every other string.
+//     An English sentence shown on an Arabic desktop is the same defect as an untranslated label.
+{
+  for (const m of html.matchAll(/toast\(\s*'([^']{2,})'/g)) {
+    const v = m[1];
+    if (!/[A-Za-z]{2,}/.test(v) || !/^[A-Z]/.test(v)) continue;
+    fails.push("index.html shows the literal toast '" + v + "' - route it through t() so it speaks the page language");
+  }
+}
+
+// 26. the wake lock is the only thing that stops the display sleeping mid-task. The platform drops the
+//     lock whenever the page is hidden, so asking again on return is part of the feature, not a detail.
+{
+  for (const [frag, why] of [
+    ["navigator.wakeLock.request('screen')", 'the wake lock request'],
+    ['function applyWake(', 'the wake lock controller'],
+    ["addEventListener('visibilitychange'", 'the re-request when the page comes back'],
+    ["mx('awake')", 'the setting that drives it'],
+    ["t('s3_awake_no')", 'the translated message when the browser refuses'],
+  ]) if (!html.includes(frag)) fails.push('index.html no longer carries ' + why + ' (' + frag + ')');
+}
+
+// 27. the DATUM account control is drawn by the shared host script and brings its own size. ORION may
+//     set the space around it, but a height on the control itself squeezes it: it shipped at 34 wide
+//     and 30 tall for a while, which is not the square the control asks for.
+{
+  const rules = [...html.matchAll(/\.da-host \.datum-account-btn\{([^}]*)\}/g)];
+  if (!rules.length) fails.push('index.html no longer styles the shared account control host (.da-host .datum-account-btn)');
+  for (const r of rules) {
+    // A fixed length is the defect (34 wide, 30 tall). A relative height inside ORION's own tile is
+    // the tile sizing the control, which is what the dock wants.
+    const fixed = r[1].match(/(^|;)\s*height\s*:\s*[\d.]+(px|rem|em|pt|vh|vw)/);
+    if (fixed) fails.push('ORION sets a fixed height on the shared account control (' + r[1].trim() + ') - the control brings its own, and overriding it makes the box 34x30');
+  }
+}
+
+if (fails.length) {
+  console.error('check-tree FAILED:');
+  for (const f of fails) console.error(' - ' + f);
+  process.exit(1);
+}
+console.log(`check-tree: ok (${blocks.length} inline scripts parse, build ${build}, assets present)`);

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>language boot test</title>
+<!-- Boots the real shell once per language and asserts that it builds a desktop and that its
+     chrome carries that language's own strings. A translation count is not evidence that a
+     language runs: 49 languages were at 918 of 918 and every one of them crashed the installed
+     boot into an empty login card, because English and Arabic are the only dictionaries embedded
+     in the shell. Same origin as the shell, so it shares localStorage: the language is written
+     to the saved state, then the shell is loaded cold in an iframe.
+     ?codes=fr,de  ?settle=1200  results land in window.__lb -->
+<style>
+  html,body{margin:0;background:#07090f;color:#cfd6e6;font:13px/1.5 system-ui,sans-serif;padding:16px}
+  #log{font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap}
+  #out{font-family:ui-monospace,monospace;font-size:11px;white-space:pre-wrap;color:#ffb4b4}
+  iframe{position:fixed;left:0;top:0;width:1280px;height:800px;border:0;opacity:.02;pointer-events:none;z-index:-1}
+</style>
+</head>
+<body>
+<div id="log">starting</div>
+<pre id="out"></pre>
+<script>
+(function () {
+  var KEY = 'orion.v1';
+  var q = new URLSearchParams(location.search);
+  var only = (q.get('codes') || '').split(',').filter(Boolean);
+  var settle = parseInt(q.get('settle') || '1200', 10);
+  window.__lb = { running: true, done: 0, total: 0, results: [], started: Date.now(), build: '', expectBuild: q.get('build') || '', subjectOk: null };
+  /* subject: a sweep is only evidence about the build it actually ran. Report the build the page
+     came from and, when ?build= names the build under test, fail loudly if they differ. */
+  fetch('/version.json?x=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+    window.__lb.build = v.build || '';
+    window.__lb.subjectOk = !window.__lb.expectBuild || v.build === window.__lb.expectBuild;
+    if (!window.__lb.subjectOk) window.__lb.subjectError = 'this page is ' + v.build + ', the sweep asked for ' + window.__lb.expectBuild;
+  }).catch(function (e) { window.__lb.subjectOk = false; window.__lb.subjectError = 'version.json unreadable: ' + e.message; });
+  function log(s) { document.getElementById('log').textContent = s; }
+  function state() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function setLang(c) { var st = state(); if (!st) return false; st.lang = c; localStorage.setItem(KEY, JSON.stringify(st)); return true; }
+  async function j(u) { try { var r = await fetch(u, { cache: 'no-store' }); if (!r.ok) return null; return await r.json(); } catch (e) { return null; } }
+  function wait(pred, ms) {
+    return new Promise(function (res) {
+      var t0 = Date.now();
+      (function f() {
+        var v = false; try { v = pred(); } catch (e) {}
+        if (v) return res(true);
+        if (Date.now() - t0 > ms) return res(false);
+        setTimeout(f, 50);
+      })();
+    });
+  }
+  async function one(code, en) {
+    var lang = code === 'en' ? en : ((await j('/lang/' + code + '.json')) || {});
+    function exp(k) { var v = (lang && typeof lang[k] === 'string' && lang[k].trim()) ? lang[k] : en[k]; return v; }
+    var f = document.createElement('iframe');
+    f.src = '/index.html?lb=' + encodeURIComponent(code) + '&t=' + Date.now();
+    document.body.appendChild(f);
+    var d = null;
+    var up = await wait(function () {
+      d = f.contentDocument;
+      var dd = d && d.getElementById('desktop');
+      var dock = d && d.getElementById('mdock');
+      return !!(dd && !dd.classList.contains('hidden') && dock && dock.getBoundingClientRect().width > 8);
+    }, 9000);
+    var rec = { code: code, ok: false, up: up };
+    if (up) {
+      await new Promise(function (r) { setTimeout(r, settle); });
+      d = f.contentDocument;
+      function pick(sel, attr) { var e = d.querySelector(sel); if (!e) return null; return attr ? e.getAttribute(attr) : (e.textContent || '').trim(); }
+      function snap() { return { launcher: pick('#tl', 'aria-label'), power: pick('#tpow', 'aria-label'), uptime: pick('#mwsys .mxr span'), notes: pick('#mxnote .mwh b') }; }
+      var got = snap();
+      var bad = [], drift = [];
+      var shellL = null; try { shellL = f.contentWindow.L; } catch (e) {}
+      var KEYS = [['launcher', 'launcher'], ['power', 'pw_title'], ['uptime', 's3_uptime'], ['notes', 'a_notes']];
+      function judge(g) {
+        var out = [];
+        KEYS.forEach(function (pair) {
+          var fromFile = exp(pair[1]);
+          var fromShell = null;
+          try { fromShell = shellL && shellL[code] && shellL[code][pair[1]]; } catch (e) {}
+          if (fromShell && fromFile && fromShell !== fromFile && drift.indexOf(pair[1]) < 0) drift.push(pair[1] + ': shell ' + JSON.stringify(fromShell) + ' file ' + JSON.stringify(fromFile));
+          var okv = (g[pair[0]] === fromFile) || (fromShell != null && g[pair[0]] === fromShell);
+          if (!okv) out.push(pair[0] + ': got ' + JSON.stringify(g[pair[0]]) + ' want ' + JSON.stringify(fromFile) + (fromShell && fromShell !== fromFile ? ' or shell ' + JSON.stringify(fromShell) : ''));
+        });
+        return out;
+      }
+      bad = judge(got);
+      var waitT0 = Date.now();
+      while (bad.length && Date.now() - waitT0 < 4000) {
+        await new Promise(function (r) { setTimeout(r, 100); });
+        d = f.contentDocument;
+        got = snap(); bad = judge(got);
+      }
+      rec.settleMs = Date.now() - waitT0;
+      rec.got = got; rec.bad = bad; rec.ok = bad.length === 0; if (drift.length) rec.drift = drift;
+    } else {
+      d = f.contentDocument;
+      rec.screens = d ? [].slice.call(d.querySelectorAll('.screen')).map(function (e) { return e.id + ':' + (e.classList.contains('hidden') ? 'hidden' : 'SHOWN'); }) : null;
+      var lg = d && d.getElementById('login');
+      rec.emptyLogin = !!(lg && !lg.classList.contains('hidden') && lg.innerHTML.length === 0);
+    }
+    try { f.remove(); } catch (e) {}
+    return rec;
+  }
+  (async function () {
+    var idx = await j('/lang/index.json');
+    var en = await j('/lang/en.json');
+    if (!idx || !en) { log('cannot load language data'); window.__lb.running = false; return; }
+    var codes = Object.keys(idx).sort();
+    if (only.length) codes = codes.filter(function (c) { return only.indexOf(c) >= 0; });
+    var keep = state() && state().lang;
+    window.__lb.total = codes.length;
+    for (var i = 0; i < codes.length; i++) {
+      if (!setLang(codes[i])) { log('no saved state in localStorage - nothing to boot against'); window.__lb.running = false; return; }
+      var rec = await one(codes[i], en);
+      if (!rec.ok) { rec.retried = true; rec.first = { up: rec.up, bad: rec.bad }; rec = await one(codes[i], en); }
+      rec.keys = idx[codes[i]] && idx[codes[i]].keys;
+      rec.tot = idx[codes[i]] && idx[codes[i]].tot;
+      window.__lb.results.push(rec);
+      window.__lb.done = i + 1;
+      log('[' + (i + 1) + '/' + codes.length + '] ' + codes[i] + ' ' + (rec.ok ? 'ok' : 'FAIL'));
+      document.getElementById('out').textContent = JSON.stringify(window.__lb.results.filter(function (r) { return !r.ok; }), null, 1);
+    }
+    if (keep) setLang(keep);
+    window.__lb.running = false;
+    window.__lb.finished = Date.now();
+    log('done: ' + window.__lb.results.filter(function (r) { return r.ok; }).length + ' ok of ' + codes.length);
+  })();
+})();
+</script>
+</body>
+</html>

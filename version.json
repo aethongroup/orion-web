@@ -1,0 +1,14 @@
+{
+ "version": "0.3.3",
+ "build": "orion-web-v212",
+ "notes": [
+  {
+   "en": "The DATUM account control keeps its own size in the bar: it is a square at phone width instead of being squeezed to ORION's old height.",
+   "ar": "عنصر حساب DATUM يحتفظ بحجمه في الشريط: أصبح مربعًا عند عرض الهاتف بدل أن يُضغط إلى ارتفاع ORION القديم."
+  }
+ ],
+ "exe": {
+  "version": "0.3.3",
+  "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
+ }
+}

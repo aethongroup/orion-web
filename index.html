@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v235">
+<meta name="build" content="orion-web-v236">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,8 +1574,8 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=235"></script>
-<script src="wallmotion.js?v=235"></script>
+<script src="orion-open.js?v=236"></script>
+<script src="wallmotion.js?v=236"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -1624,6 +1624,11 @@ html.light[data-look="2"] .topbar .tbtn{color:var(--tx)}</style>
 <style id="icfamcss">
 @media (max-width:430px){.oifam-grid{grid-template-columns:repeat(auto-fill,minmax(126px,1fr))!important}.oifam-card{padding:8px}.oifam-name{font-size:11.5px}.oifam-note{font-size:10.5px}.oifam-row{gap:3px}}
 @media (max-width:430px){.st3s{width:44px!important;min-width:44px!important}.st3sb,.st3nav{width:32px!important;min-width:32px!important}}
+#gmore{position:absolute;left:12px;right:12px;bottom:calc(232px + env(safe-area-inset-bottom));height:34px;display:none;align-items:flex-end;justify-content:center;padding-bottom:2px;pointer-events:none;opacity:0;transition:opacity .18s ease;color:var(--tx);z-index:4;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.22));border-radius:0 0 14px 14px}
+#gmore svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));animation:gmbob 1.8s ease-in-out infinite}
+@keyframes gmbob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+@media (max-width:430px){#gmore{display:flex}}
+@media (prefers-reduced-motion:reduce){#gmore svg{animation:none}}
 </style>
 </head>
 <body>
@@ -2785,11 +2790,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=235"></script>
+<script src="orion-icons.js?v=236"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v235';
+const VER='0.3.3', BUILD='orion-web-v236';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7154,7 +7159,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v235';
+var BUILD='orion-web-v236';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8050,7 +8055,7 @@ body{overscroll-behavior:none}
 }
 @media (max-width:560px) and (orientation:portrait){
   #mxw{max-height:152px;overflow:hidden}
-  .homegrid{bottom:calc(212px + env(safe-area-inset-bottom))}
+  .homegrid{bottom:calc(236px + env(safe-area-inset-bottom));padding-bottom:8px}
 }
 
 /* the tray is display:none under 560px, which took the language switch with it: a phone could not
@@ -8100,5 +8105,14 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
   });
 })();
 </script>
+<script>/* phone: say there is more below the desktop grid, and keep it honest while scrolling */
+(function(){
+ function upd(){try{var g=document.querySelector('.homegrid'),m=document.getElementById('gmore');if(!g||!m)return;var more=(g.scrollHeight-g.clientHeight-g.scrollTop)>6;m.style.opacity=more?'1':'0'}catch(e){}}
+ function mk(){try{if(document.getElementById('gmore'))return upd();var d=document.createElement('div');d.id='gmore';d.setAttribute('aria-hidden','true');d.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';(document.getElementById('os')||document.body).appendChild(d);upd()}catch(e){}}
+ document.addEventListener('scroll',upd,true);
+ addEventListener('resize',upd);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){mk();setTimeout(upd,500)});else{mk();setTimeout(upd,500)}
+ setInterval(upd,2000);
+})();</script>
 </body>
 </html>

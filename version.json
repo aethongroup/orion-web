@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v223",
+ "build": "orion-web-v224",
  "notes": [
   {
-   "en": "The launcher on a portrait phone now stops clear of the widget cards instead of running underneath them, and the dock icons are 24px so they are the size of the rest of the touch controls.",
-   "ar": "المشغّل على الهاتف بالوضع الرأسي يتوقف قبل بطاقات المعلومات بدل أن يمر تحتها، وأيقونات الشريط 24 بكسل بحجم بقية عناصر اللمس."
+   "en": "On a phone the bar says ORION next to the mark, and the language switch is a real 40px control instead of collapsing to nothing - so Arabic is reachable on the device he holds. The widget cards take less of the screen so the launcher is the first thing you see.",
+   "ar": "على الهاتف يظهر اسم ORION بجوار العلامة، ومفتاح اللغة عنصر حقيقي بعرض 40 بكسل بدل أن يختفي - فالعربية متاحة على الجهاز الذي يحمله. وبطاقات المعلومات تأخذ مساحة أقل ليكون المشغّل أول ما تراه."
   }
  ],
  "exe": {

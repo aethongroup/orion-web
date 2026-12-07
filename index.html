@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v223">
+<meta name="build" content="orion-web-v224">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,7 +1574,7 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=223"></script>
+<script src="orion-open.js?v=224"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2783,7 +2783,7 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v223';
+const VER='0.3.3', BUILD='orion-web-v224';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3414,7 +3414,7 @@ function tickClock(){const d=new Date();const loc=isAr()?'ar-EG-u-nu-latn':'en-G
 let battTxt='';
 function buildChrome(){
  const tb=$('#tbar');
- tb.innerHTML='<div class="l"><button class="tbtn" id="tl" aria-label="'+esc(t('launcher'))+'"><span style="width:28px;height:28px;display:block">'+LOGO+'</span></button><span class="ttl" id="tt"></span></div><div class="r"><span class="tbtn" style="padding:4px" title="network" id="tnet">'+svg('wifi',16)+'</span><span class="tbtn" id="tbat" style="padding:4px"></span><button class="tbtn" id="tlang" aria-label="'+esc(t('ins_lang'))+'" title="'+esc(t('ins_lang'))+'">'+(isAr()?'EN':'ع')+'</button><span class="clock tbtn" id="tclk"></span><button class="tbtn" id="tpow" aria-label="'+esc(t('pw_title'))+'">'+svg('power',16)+'</button></div>';
+ tb.innerHTML='<div class="l"><button class="tbtn" id="tl" aria-label="'+esc(t('launcher'))+'"><span style="width:28px;height:28px;display:block">'+LOGO+'</span></button><span class="ttl" id="tt"></span><span class="bname" aria-hidden="true">ORION</span></div><div class="r"><span class="tbtn" style="padding:4px" title="network" id="tnet">'+svg('wifi',16)+'</span><span class="tbtn" id="tbat" style="padding:4px"></span><button class="tbtn" id="tlang" aria-label="'+esc(t('ins_lang'))+'" title="'+esc(t('ins_lang'))+'">'+(isAr()?'EN':'ع')+'</button><span class="clock tbtn" id="tclk"></span><button class="tbtn" id="tpow" aria-label="'+esc(t('pw_title'))+'">'+svg('power',16)+'</button></div>';
  $('#tl').onclick=toggleLauncher;
  $('#tlang').onclick=()=>{S.lang=isAr()?'en':'ar';save();applyLang();relangAll();toast(t('lang_toast'))};
  $('#tpow').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();menu(isAr()?r.left:r.right-170,r.bottom+6,[[t('lock'),()=>login()],[t('restart'),reboot],[t('shutdown'),powerOff]].concat(isGuest()?[[t('install'),()=>{stopDesktop();bootToken++;installer(true)}]]:[]))};
@@ -4024,7 +4024,7 @@ function renderSettings(w){
 /* ---------- chrome (no dock) ---------- */
 function buildChrome(){
  const tb=$('#tbar');
- tb.innerHTML='<div class="l"><button class="tbtn" id="tl" aria-label="'+esc(t('launcher'))+'"><span style="width:28px;height:28px;display:block">'+LOGO+'</span></button><span class="ttl" id="tt"></span></div><div class="r"><button class="tbtn updb" id="tupd" style="display:none" aria-label="'+esc(t('update'))+'">'+esc(t('update'))+'</button><span class="tbtn" style="padding:4px" id="tnet">'+svg('wifi',16)+'</span><span class="tbtn" id="tbat" style="padding:4px"></span><button class="tbtn" id="tlang" aria-label="'+esc(t('ins_lang'))+'" title="'+esc(t('ins_lang'))+'">'+(isAr()?'EN':'ع')+'</button><span class="clock tbtn" id="tclk"></span><button class="tbtn" id="tpow" aria-label="'+esc(t('pw_title'))+'">'+svg('power',16)+'</button></div>';
+ tb.innerHTML='<div class="l"><button class="tbtn" id="tl" aria-label="'+esc(t('launcher'))+'"><span style="width:28px;height:28px;display:block">'+LOGO+'</span></button><span class="ttl" id="tt"></span><span class="bname" aria-hidden="true">ORION</span></div><div class="r"><button class="tbtn updb" id="tupd" style="display:none" aria-label="'+esc(t('update'))+'">'+esc(t('update'))+'</button><span class="tbtn" style="padding:4px" id="tnet">'+svg('wifi',16)+'</span><span class="tbtn" id="tbat" style="padding:4px"></span><button class="tbtn" id="tlang" aria-label="'+esc(t('ins_lang'))+'" title="'+esc(t('ins_lang'))+'">'+(isAr()?'EN':'ع')+'</button><span class="clock tbtn" id="tclk"></span><button class="tbtn" id="tpow" aria-label="'+esc(t('pw_title'))+'">'+svg('power',16)+'</button></div>';
  $('#tl').onclick=toggleLauncher;$('#tupd').onclick=()=>{openApp('set');setTimeout(()=>{const w=WINS.find(x=>x.app==='set');const u=w&&w.body.querySelector('[data-sec=upd]');if(u)u.scrollIntoView()},80)};
  $('#tlang').onclick=()=>{S.lang=isAr()?'en':'ar';save();applyLang();relangAll();buildBar();toast(t('lang_toast'))};
  $('#tpow').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();menu(isAr()?r.left:r.right-170,r.bottom+6,[[t('lock'),()=>login()],[t('restart'),reboot],[t('shutdown'),powerOff]].concat(isGuest()?[[t('install'),()=>{stopDesktop();bootToken++;installer(true)}]]:[]))};
@@ -7093,7 +7093,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v223';
+var BUILD='orion-web-v224';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -7978,6 +7978,18 @@ body{overscroll-behavior:none}
   .homegrid{grid-template-columns:repeat(4,minmax(0,1fr));bottom:calc(266px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
   .homegrid .hg{width:100%}
   #mdock .mdk img,#mdock .mdk svg{width:24px!important;height:24px!important}
+}
+
+/* the bar carries the product name on a phone, where the mark alone says nothing */
+.bname{display:none}
+@media (max-width:560px){
+  .bname{display:block;font-weight:700;font-size:13px;letter-spacing:.10em;margin-inline-start:8px;color:var(--tx);white-space:nowrap}
+  #tlang{display:flex!important;min-width:40px!important;min-height:36px!important;flex:0 0 auto!important;align-items:center;justify-content:center;padding:0 10px!important;font-weight:600}
+  .tb-tray,.tb-tray-controls{flex:0 0 auto}
+}
+@media (max-width:560px) and (orientation:portrait){
+  #mxw{max-height:152px;overflow:hidden}
+  .homegrid{bottom:calc(212px + env(safe-area-inset-bottom))}
 }
 </style>
 <script id="v52kb">

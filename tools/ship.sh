@@ -13,3 +13,6 @@ DEPLOY=$(printf '%s\n' "$OUT" | grep -o 'https://[a-z0-9]*\.orion-2t5\.pages\.de
 if [ -z "$DEPLOY" ]; then echo "ship: no deployment URL in the deploy output - refusing to claim this landed" >&2; exit 1; fi
 echo "ship: deployment $DEPLOY"
 node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev
+
+# every verified build keeps its own commit, so the history starts from the build that shipped
+sh tools/commit-build.sh

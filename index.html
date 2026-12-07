@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v255">
+<meta name="build" content="orion-web-v256">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,8 +1574,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=255"></script>
-<script src="wallmotion.js?v=255"></script>
+<script src="orion-open.js?v=256"></script>
+<script src="wallmotion.js?v=256"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2796,11 +2796,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=255"></script>
+<script src="orion-icons.js?v=256"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v255';
+const VER='0.3.3', BUILD='orion-web-v256';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3058,7 +3058,12 @@ const appGlyph=id=>{const ok=g=>!!(g&&/<(path|circle|rect|line|polyline)/.test(g
 /* the icon set ships byte-identical artwork for notes and edit; the editor is tinted
    rather than redrawn, so two tiles never look the same. Placeholder until real art. */
 const APPICONFX={edit:'hue-rotate(228deg) saturate(.92) brightness(.98)'};
-const appIcon=id=>{try{const _oi=window.OrionIcons&&window.OrionIcons.html(id);if(_oi)return _oi}catch(e){}if(!(typeof ICONURI!=='undefined'&&ICONURI[id])&&typeof window.__premIcon==='function'){try{ICONURI[id]=window.__premIcon(id)}catch(e){}}return (typeof ICONURI!=='undefined'&&ICONURI[id])?'<img class="ico" alt="" draggable="false" src="'+ICONURI[id]+'"'+(APPICONFX[id]?' style="filter:'+APPICONFX[id]+'"':'')+'>':'<div class="ico" style="background:linear-gradient(135deg,'+appCol(id)[0]+','+appCol(id)[1]+');color:#fff">'+appGlyph(id)+'</div>';}
+const appIconBase=id=>{if(!(typeof ICONURI!=='undefined'&&ICONURI[id])&&typeof window.__premIcon==='function'){try{ICONURI[id]=window.__premIcon(id)}catch(e){}}return (typeof ICONURI!=='undefined'&&ICONURI[id])?'<img class="ico" alt="" draggable="false" src="'+ICONURI[id]+'"'+(APPICONFX[id]?' style="filter:'+APPICONFX[id]+'"':'')+'>':'<div class="ico" style="background:linear-gradient(135deg,'+appCol(id)[0]+','+appCol(id)[1]+');color:#fff">'+appGlyph(id)+'</div>';};
+const appIcon=id=>{try{const _oi=window.OrionIcons&&window.OrionIcons.html(id);if(_oi)return _oi}catch(e){}return appIconBase(id)};
+/* An icon family file that cannot be fetched - a bundle without assets/, a local origin that blocks
+   the request - must fall back to the shell's own icon, never to a broken image or to the ORION mark.
+   The Android WebView showed the mark on every tile because every family SVG failed to load. */
+addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG'||!t.classList.contains('oi')||t.__fb)return;var id=t.getAttribute('data-app');if(!id)return;t.__fb=1;try{var h=document.createElement('span');h.innerHTML=appIconBase(id);var n=h.firstElementChild;if(n){n.className=t.className;t.replaceWith(n)}}catch(x){}},true);
 /* ORION system mark: four overlapping glowing orbs on glass - his own v5 artwork, the set in
    orion-mark-v5-from-his-image (framed tile for app icons, frameless orbs for the bar and dock).
    The shell never redraws it: every surface points at the approved PNG so there is one mark, not a
@@ -7169,7 +7174,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v255';
+var BUILD='orion-web-v256';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

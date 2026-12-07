@@ -180,7 +180,7 @@ const contrast = (a, b) => {
   const la = relLum(a), lb = relLum(b), hi = Math.max(la, lb), lo = Math.min(la, lb);
   return (hi + 0.05) / (lo + 0.05);
 };
-const dist = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]);
+const lum = relLum;
 
 // ---------------------------------------------------------------- measurements
 const SETUP = `
@@ -217,7 +217,12 @@ async function measureLabels(img, labels) {
     // The pixels directly behind the text: the label's own box, glyph pixels removed. When a label
     // plate is in use the plate is what the strokes sit on, so measuring the wallpaper further out
     // would grade the wrong thing.
-    const bands = [[X, Y, X + W, Y + H], [X, Y - 14, X + W, Y - 4], [X, Y + H + 4, X + W, Y + H + 14]];
+    // The background a stroke actually sits on: a ring around the label box, above, below and to both
+    // sides, close enough to include the text shadow and far enough to exclude the glyphs themselves.
+    const bands = [
+      [X, Y - 16, X + W, Y - 2], [X, Y + H + 2, X + W, Y + H + 16],
+      [X - 12, Y, X - 2, Y + H], [X + W + 2, Y, X + W + 12, Y + H],
+    ];
     const ratios = [];
     for (const [x0, y0, x1, y1] of bands) {
       const ax = Math.max(0, x0), ay = Math.max(0, y0);
@@ -226,12 +231,17 @@ async function measureLabels(img, labels) {
       const samples = [];
       for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) {
         const p = px(img, x, y);
-        if (dist(p, L.c) < 150) continue; // icon glyphs, text antialiasing
+        // per-channel: a pixel is the ink if it is close to the ink on every channel, so a bright
+        // wallpaper pixel that happens to share one channel is not mistaken for text
+        if (Math.abs(p[0] - L.c[0]) < 60 && Math.abs(p[1] - L.c[1]) < 60 && Math.abs(p[2] - L.c[2]) < 60) continue;
         samples.push(p);
       }
       if (samples.length < 30) continue;
       samples.sort((p, q) => relLum(p) - relLum(q));
-      ratios.push(contrast(L.c, samples[samples.length >> 1]));
+      // worst case: the background closest in luminance to the ink, at the 85th percentile so a single
+      // stray pixel cannot decide the verdict
+      const idx = lum(L.c) > lum(samples[samples.length >> 1]) ? Math.floor(samples.length * 0.85) : Math.floor(samples.length * 0.15);
+      ratios.push(contrast(L.c, samples[Math.min(samples.length - 1, Math.max(0, idx))]));
     }
     if (ratios.length) rows.push({ label: L.t, ratio: Math.min(...ratios) });
   }

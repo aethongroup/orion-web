@@ -1,6 +1,6 @@
 /* ORION service worker: versioned cache, network-first shell */
-const V='orion-web-v228';
-const CORE=['./','./index.html','./version.json','./manifest.webmanifest','./orion-tile-96.png','./orion-mark-96.png','./orion-bar-glyph-96.png','./orion-taskbar-orbs-48.png','./icon-256.png','./favicon-32.png','./apple-touch-icon.png'];
+const V='orion-web-v229';
+const CORE=['./','./index.html','./version.json','./manifest.webmanifest','./orion-tile-96.png','./orion-mark-96.png','./orion-bar-glyph-96.png','./orion-taskbar-orbs-48.png','./icon-256.png','./favicon-32.png','./apple-touch-icon.png','./wallmotion.js','./motion.html'];
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{try{const c=await caches.open(V);await c.addAll(CORE)}catch(_){}try{await self.skipWaiting()}catch(_){}})());
 });

@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v228",
+ "build": "orion-web-v229",
  "notes": [
   {
-   "en": "The phone bar keeps only the language switch and the clock. Numbers with units keep their order inside Arabic - 50.4 KB, not KB 50.4 - and label and value sit together in a right-to-left row. The seed note is written in the shell's language.",
-   "ar": "شريط الهاتف يحتفظ بمفتاح اللغة والساعة فقط. الأرقام مع وحداتها تحفظ ترتيبها داخل العربية - 50.4 KB لا KB 50.4 - والاسم والقيمة متجاوران في الصف من اليمين لليسار. والملاحظة الأولى تُكتب بلغة الواجهة."
+   "en": "Ten animated wallpapers are ready to look at, numbered, at /motion.html. Nothing is the default and nothing is installed - each one runs as the real wallpaper layer when the address carries ?wall=301 to ?wall=310.",
+   "ar": "عشر خلفيات متحركة جاهزة للمعاينة، مرقّمة، على /motion.html. لا شيء منها افتراضي ولا شيء منها مثبّت - كل واحدة تعمل كطبقة الخلفية الحقيقية عندما يحمل العنوان من ?wall=301 إلى ?wall=310."
   }
  ],
  "exe": {

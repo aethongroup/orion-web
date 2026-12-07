@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v228">
+<meta name="build" content="orion-web-v229">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,7 +1574,8 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=228"></script>
+<script src="orion-open.js?v=229"></script>
+<script src="wallmotion.js?v=229"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2783,7 +2784,7 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v228';
+const VER='0.3.3', BUILD='orion-web-v229';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -2959,6 +2960,8 @@ function addressState(st){
    if(ok&&st.lang!==lg){st.lang=lg;changed=true}
   }
   if(th==='light'||th==='dark'){if(st.settings.theme!==th){st.settings.theme=th;changed=true}}
+  const wq=parseInt((q.get('wall')||'').trim(),10);
+  if(wq>=0&&(wq<=3||(wq>=201&&wq<=210)||(wq>=301&&wq<=310))&&st.settings.wall!==wq){st.settings.wall=wq;changed=true}
   if(changed){try{localStorage.setItem(SKEY,JSON.stringify(st))}catch(e){}}
  }catch(e){}
  return st;
@@ -3048,7 +3051,10 @@ function orionMark(px){const s=Math.max(1,Math.round(px||24));
  const f=s<=32?'orion-taskbar-orbs-32.png?v=218':(s<=48?'orion-taskbar-orbs-48.png?v=218':'orion-mark-96.png?v=218');
  return '<img class="omk-img" alt="" draggable="false" data-orb-fallback="'+s+'" src="'+f+'" style="display:block;width:'+s+'px;height:'+s+'px;object-fit:contain">';}
 const LOGO='<img class="omk-img" alt="" draggable="false" data-orb-fallback="84" src="orion-bar-glyph-96.png?v=218" srcset="orion-bar-glyph-48.png?v=218 48w,orion-bar-glyph-96.png?v=218 96w,orion-bar-glyph-192.png?v=218 192w" sizes="28px" style="display:block;width:100%;height:100%;object-fit:contain">';
+function wmAttach(host,n){if(typeof WALLMOTION==='undefined')return;var tries=0;(function go(){if(!host.isConnected){if(tries++<60)return setTimeout(go,16);return}if(host.__wm)return;try{host.__wm=WALLMOTION.mount(host,n,{theme:(document.documentElement.classList.contains('light')?'light':'dark')})}catch(e){}})()}
 function wallEl(i){const w=document.createElement('div');w.className='wall w'+i;
+ if(i>=301&&i<=310){w.className='wall wm';w.style.background='#070a12';wmAttach(w,i-300);return w}
+
  w.innerHTML='<svg class="const" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#fff" opacity=".85"><circle cx="130" cy="110" r="3.2" fill="#ffb454"/><circle cx="270" cy="300" r="3.2" fill="#bfe6ff"/><circle cx="190" cy="205" r="2"/><circle cx="205" cy="210" r="2"/><circle cx="220" cy="215" r="2"/><circle cx="265" cy="120" r="1.6"/><circle cx="150" cy="290" r="1.6"/></g><path d="M130 110L190 205M270 300L220 215M190 205L220 215M265 120L220 215M150 290L190 205" stroke="#fff" stroke-opacity=".18" fill="none"/>'+Array.from({length:40},(_,k)=>'<circle cx="'+((k*97)%400)+'" cy="'+((k*173)%400)+'" r="'+(.4+(k%3)*.3)+'" fill="#fff" opacity="'+(.2+(k%4)*.15)+'"/>').join('')+'</svg>';return w}
 /* ---------- default system tree ---------- */
 const APPS=['files','term','notes','set','mon','calc','about','edit'];
@@ -7093,7 +7099,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v228';
+var BUILD='orion-web-v229';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

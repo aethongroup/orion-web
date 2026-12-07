@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v234">
+<meta name="build" content="orion-web-v235">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,8 +1574,8 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=234"></script>
-<script src="wallmotion.js?v=234"></script>
+<script src="orion-open.js?v=235"></script>
+<script src="wallmotion.js?v=235"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -1623,7 +1623,7 @@ html.light[data-look="2"] .topbar{background:rgba(255,255,255,.62);border-color:
 html.light[data-look="2"] .topbar .tbtn{color:var(--tx)}</style>
 <style id="icfamcss">
 @media (max-width:430px){.oifam-grid{grid-template-columns:repeat(auto-fill,minmax(126px,1fr))!important}.oifam-card{padding:8px}.oifam-name{font-size:11.5px}.oifam-note{font-size:10.5px}.oifam-row{gap:3px}}
-@media (max-width:430px){.st3s{width:44px!important}.st3sb,.st3nav{width:32px!important}}
+@media (max-width:430px){.st3s{width:44px!important;min-width:44px!important}.st3sb,.st3nav{width:32px!important;min-width:32px!important}}
 </style>
 </head>
 <body>
@@ -2785,11 +2785,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=234"></script>
+<script src="orion-icons.js?v=235"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v234';
+const VER='0.3.3', BUILD='orion-web-v235';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3504,7 +3504,7 @@ function openApp(id,opts){
 function place(w){
  /* phone: a window may not hang off the screen - both edges stay visible after any resize or rotation */
  if(innerWidth<=430&&!w.max&&typeof bounds==='function'){
-  try{const B=bounds();w.w=Math.min(w.w,B.W);w.h=Math.min(w.h,Math.max(140,B.bot-B.top));w.x=Math.max(0,Math.min(w.x,Math.max(0,B.W-w.w)));w.y=Math.max(B.top-4,Math.min(w.y,Math.max(B.top-4,B.bot-w.h)))}catch(e){}
+  try{const B=bounds(),M=6;w.w=Math.min(w.w,Math.max(200,B.W-2*M));w.h=Math.min(w.h,Math.max(140,B.bot-B.top-M));w.x=Math.max(M,Math.min(w.x,Math.max(M,B.W-w.w-M)));w.y=Math.max(B.top-4,Math.min(w.y,Math.max(B.top-4,B.bot-w.h-M)))}catch(e){}
  }
  const s=w.el.style;s.left=w.x+'px';s.top=w.y+'px';s.width=w.w+'px';s.height=w.h+'px';s.zIndex=w.z||10}
 function focus(w){zTop++;w.z=zTop;WINS.forEach(o=>o.el.classList.toggle('focus',o===w));w.el.style.zIndex=zTop;focused=w;if(w.min){}updTitle();buildDockRun()}
@@ -7154,7 +7154,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v234';
+var BUILD='orion-web-v235';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

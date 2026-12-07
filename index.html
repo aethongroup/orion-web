@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v213">
+<meta name="build" content="orion-web-v214">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=90">
 <link rel="icon" href="favicon-32.png?v=121" sizes="32x32" type="image/png">
@@ -1565,7 +1565,7 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=213"></script>
+<script src="orion-open.js?v=214"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2774,7 +2774,7 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v213';
+const VER='0.3.3', BUILD='orion-web-v214';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3291,22 +3291,12 @@ function chromeRelabel(){
  }catch(e){}
  datumRelabel();
 }
-function datumBlank(){
- try{
-  const b=document.getElementById('datumAccountBtn'),h=document.getElementById('daHost');
-  if(!b||!h)return;
-  const seen=el=>!!(el&&getComputedStyle(el).display!=='none'&&el.getBoundingClientRect().width>0);
-  const own=seen(b.querySelector('.dot'))||seen(b.querySelector('.lbl'))||seen(b.querySelector('img,svg'));
-  h.classList.toggle('da-blank',!own);
- }catch(e){}
-}
 function datumRelabel(){
  try{
   const b=document.getElementById('datumAccountBtn');if(!b)return;
   if(b.getAttribute('aria-label')==='Sign in'){const l=t('lg_in');if(l&&l!=='Sign in')b.setAttribute('aria-label',l)}
   if(b.getAttribute('title')==='DATUM account'){const a=t('st_acct');if(a&&a!=='Account')b.setAttribute('title','DATUM '+a)}
  }catch(e){}
- datumBlank();
 }
 function datumTrayHost(){
  try{
@@ -3335,8 +3325,6 @@ function datumTrayHost(){
    b.style.background='';b.style.color='';b.style.backdropFilter='';
    h.appendChild(b);
   }
-  /* the shared script settles its signed-in state after it mounts, so look again once it has */
-  setTimeout(datumBlank,300);setTimeout(datumBlank,1500);
   return h;
  }catch(e){return null}
 }
@@ -3369,14 +3357,9 @@ function datumCss(){
        so it reads as a control that was put there rather than a dot that drifted in */
     /* the dock's other controls are bare glyphs on the bar, so the account control is one too: the
        same box and radius, no surface of its own, and a surface only when it is pointed at */
-    '#mdock .da-host{width:var(--dsz);height:var(--dsz);justify-content:center;border-radius:calc(var(--dsz)*.3);background:none}'+
+    '#mdock .da-host{width:var(--dsz);height:var(--dsz);justify-content:center;border-radius:calc(var(--dsz)*.3)}'+
     '#mdock .da-host:hover{background:color-mix(in srgb,currentColor 12%,transparent)}'+
     '#mdock .da-host .datum-account-btn{width:100%;height:100%;max-width:none;padding:0;border:0;background:none;border-radius:inherit;justify-content:center}'+
-    /* signed out and compact the shared control draws neither its dot nor its label, which leaves an
-       empty tile. When that happens ORION draws the account glyph itself, and stops the moment the
-       control has anything of its own to show. */
-    '#mdock .da-host.da-blank:before{content:"";flex:0 0 auto;width:calc(var(--dsz)*.55);height:calc(var(--dsz)*.55);background:currentColor;opacity:.78;'+
-      '-webkit-mask:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278.2%27%20r%3D%273.5%27/%3E%3Cpath%20d%3D%27M4.8%2019.8c1.5-3.5%204-5.2%207.2-5.2s5.7%201.7%207.2%205.2%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278.2%27%20r%3D%273.5%27/%3E%3Cpath%20d%3D%27M4.8%2019.8c1.5-3.5%204-5.2%207.2-5.2s5.7%201.7%207.2%205.2%27/%3E%3C/svg%3E") center/contain no-repeat}'+
     '@media (max-width:420px){.da-host .datum-account-btn{padding:0;justify-content:center}'+
     '.da-host .datum-account-btn .lbl{display:none}.da-host .datum-account-btn .dot{width:10px;height:10px}}'+
     '.aam{--bg:var(--bg2);--fg:var(--tx);--mut:var(--tx2);--bd:var(--line);--c1:var(--ac);--c2:var(--ac);--c3:var(--tx);--card:color-mix(in srgb,var(--tx) 7%,transparent);--r:var(--orion-r,16px);font:inherit}'+
@@ -7093,7 +7076,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v213';
+var BUILD='orion-web-v214';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

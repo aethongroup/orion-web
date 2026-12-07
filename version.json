@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v218",
+ "build": "orion-web-v219",
  "notes": [
   {
-   "en": "ORION now wears its own mark everywhere: the four glowing orbs on glass, in the bar, the launcher, About ORION, the opening screen, the favicon, the app icon and the share card. The old ribbon is gone from the system.",
-   "ar": "أوريون الآن يحمل علامته هو في كل مكان: الكرات الأربع المتوهجة على الزجاج، في الشريط والمشغّل و«عن أوريون» وشاشة الافتتاح وأيقونة التطبيق وبطاقة المشاركة. الشريط القديم أُزيل من النظام."
+   "en": "The shell's image fallback pointed at a file the system does not ship; it now points at the ORION mark. The service worker also keeps the identity art offline, so the icon and the bar mark survive a cold start with no network.",
+   "ar": "مسار الاحتياط لصور الواجهة كان يشير إلى ملف غير موجود في النظام، والآن يشير إلى علامة أوريون. كما يحفظ عامل الخدمة صور الهوية دون اتصال، فتبقى الأيقونة وعلامة الشريط ظاهرة عند الإقلاع بدون شبكة."
   }
  ],
  "exe": {

@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v216">
+<meta name="build" content="orion-web-v217">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=90">
 <link rel="icon" href="favicon-32.png?v=121" sizes="32x32" type="image/png">
@@ -1574,7 +1574,7 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=216"></script>
+<script src="orion-open.js?v=217"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2783,7 +2783,7 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v216';
+const VER='0.3.3', BUILD='orion-web-v217';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -4575,7 +4575,12 @@ function notify(o){/* o:{app,title,body,actions:[[label,fn]],urgent} */
  const m=S.settings.mx||(S.settings.mx={});m.nl=[item,...(m.nl||[])].slice(0,100);save();
  const f=fcur();const quiet=!o.urgent&&(mx('dnd')||(f&&!f[2].includes(app)));
  if(!quiet){banner(item);chime()}
- updBell();if($('#ncp'))drawNC();return item}
+ updBell();if($('#ncp'))drawNC();
+ /* In the app, and only while the page is not the thing on screen, the same notification is
+    raised on the phone through the wrapper's bridge. The shell keeps its own copy either way,
+    so the phone's notification is a second surface, never the record. */
+ try{if(document.hidden&&window.ORION_HOST&&typeof ORION_HOST.notifyOs==='function')ORION_HOST.notifyOs(item.title,item.body)}catch(e){}
+ return item}
 function banner(it){let box=$('#nbanner');if(!box){box=document.createElement('div');box.id='nbanner';mxd().appendChild(box)}
  const b=document.createElement('div');b.className='nb glass';b.innerHTML='<span class="nbi">'+(it.app==='sys'?sv('bell',18):(APPDEF[it.app]?aic(it.app):sv('bell',18)))+'</span><div class="nbt"><b></b><span></span></div>';
  $('.nbt b',b).textContent=it.title;$('.nbt span',b).textContent=it.body;
@@ -7085,7 +7090,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v216';
+var BUILD='orion-web-v217';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

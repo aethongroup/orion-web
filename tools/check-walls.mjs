@@ -1,0 +1,311 @@
+#!/usr/bin/env node
+// Wallpaper gate. Two things it refuses to let through again:
+//
+// 1. A wallpaper rule whose light variant paints in the dark theme. That happened once: twenty
+//    selector lists carried `html.light` on the first selector only, so `#wall.wx208` matched
+//    unconditionally and the light image sat behind white launcher labels. The gate loads every
+//    wall in both themes at a phone width and a desktop width and compares the resolved file.
+//
+// 2. A launcher label whose colour does not reach 4.5:1 against the pixels the browser actually
+//    painted behind it. Measured from a real screenshot, per label, in both themes, at 360 and 390,
+//    for every wall. Labels listed in tools/wall-contrast-known.json are reported as known and do
+//    not fail the build; anything else does, with the wall and the label named.
+//
+// Usage: node tools/check-walls.mjs [--root DIR] [--json] [--quiet]
+// Needs google-chrome on PATH. No npm dependencies: the CDP client is the built-in WebSocket and
+// the screenshot is decoded here with node:zlib.
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, mkdtempSync, rmSync, statSync } from 'node:fs';
+import { inflateSync } from 'node:zlib';
+import { join, extname, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const argv = process.argv.slice(2);
+const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
+const ROOT = resolve(arg('--root', join(here, '..')));
+const JSONOUT = argv.includes('--json');
+const QUIET = argv.includes('--quiet');
+
+const WALLS = [201, 202, 203, 204, 205, 206, 207, 208, 209, 210];
+const SIZES = [
+  { w: 360, h: 800, phone: true },
+  { w: 390, h: 844, phone: true },
+  { w: 1440, h: 900, phone: false },
+];
+const MIN_RATIO = 4.5;
+const DPR = 2;
+
+// ---------------------------------------------------------------- static server
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json', '.webmanifest': 'application/manifest+json',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain',
+};
+function serve(root) {
+  const server = createServer((req, res) => {
+    let p = decodeURIComponent(req.url.split('?')[0]);
+    if (p.endsWith('/')) p += 'index.html';
+    const file = join(root, p);
+    if (!file.startsWith(root)) { res.writeHead(403).end('no'); return; }
+    let buf;
+    try { if (!statSync(file).isFile()) throw 0; buf = readFileSync(file); }
+    catch { res.writeHead(404).end('missing'); return; }
+    res.writeHead(200, { 'content-type': MIME[extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
+    res.end(buf);
+  });
+  return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok({ server, port: server.address().port })));
+}
+
+// ---------------------------------------------------------------- CDP client
+class CDP {
+  constructor(url) { this.url = url; this.id = 0; this.waiting = new Map(); }
+  open() {
+    return new Promise((ok, no) => {
+      this.ws = new WebSocket(this.url);
+      this.ws.onopen = () => ok();
+      this.ws.onerror = (e) => no(new Error('cdp socket failed: ' + (e.message || 'error')));
+      this.ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.id && this.waiting.has(msg.id)) {
+          const { ok, no } = this.waiting.get(msg.id); this.waiting.delete(msg.id);
+          msg.error ? no(new Error(msg.error.message)) : ok(msg.result);
+        }
+      };
+    });
+  }
+  send(method, params = {}) {
+    const id = ++this.id;
+    return new Promise((ok, no) => {
+      this.waiting.set(id, { ok, no });
+      this.ws.send(JSON.stringify({ id, method, params }));
+      setTimeout(() => { if (this.waiting.delete(id)) no(new Error(method + ' timed out')); }, 30000);
+    });
+  }
+  async js(expr, awaitPromise = false) {
+    const r = await this.send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise });
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+    return r.result.value;
+  }
+  close() { try { this.ws.close(); } catch {} }
+}
+
+async function launchChrome() {
+  const profile = mkdtempSync(join(tmpdir(), 'orion-wallgate-'));
+  const port = 9300 + Math.floor(Math.random() * 400);
+  const proc = spawn('google-chrome', [
+    '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
+    '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+    '--remote-debugging-port=' + port, '--user-data-dir=' + profile, 'about:blank',
+  ], { stdio: 'ignore' });
+  let list = null;
+  for (let i = 0; i < 120 && !list; i++) {
+    await new Promise((r) => setTimeout(r, 250));
+    try {
+      const res = await fetch('http://127.0.0.1:' + port + '/json/list');
+      const all = await res.json();
+      list = all.find((t) => t.type === 'page');
+    } catch {}
+  }
+  if (!list) { proc.kill(); throw new Error('chrome did not come up on port ' + port); }
+  const cdp = new CDP(list.webSocketDebuggerUrl);
+  await cdp.open();
+  await cdp.send('Page.enable');
+  await cdp.send('Runtime.enable');
+  return { proc, cdp, profile };
+}
+
+// ---------------------------------------------------------------- png decode (no deps)
+function decodePNG(buf) {
+  let p = 8, w = 0, h = 0, depth = 0, ctype = 0;
+  const idat = [];
+  while (p < buf.length) {
+    const len = buf.readUInt32BE(p), type = buf.toString('ascii', p + 4, p + 8);
+    const data = buf.subarray(p + 8, p + 8 + len);
+    if (type === 'IHDR') { w = data.readUInt32BE(0); h = data.readUInt32BE(4); depth = data[8]; ctype = data[9]; }
+    else if (type === 'IDAT') idat.push(data);
+    else if (type === 'IEND') break;
+    p += 12 + len;
+  }
+  if (depth !== 8) throw new Error('png bit depth ' + depth + ' unsupported');
+  const ch = { 0: 1, 2: 3, 4: 2, 6: 4 }[ctype];
+  if (!ch) throw new Error('png colour type ' + ctype + ' unsupported');
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = w * ch;
+  const out = Buffer.alloc(h * stride);
+  let pos = 0;
+  for (let y = 0; y < h; y++) {
+    const ft = raw[pos++];
+    const line = raw.subarray(pos, pos + stride); pos += stride;
+    const prev = y ? out.subarray((y - 1) * stride, y * stride) : null;
+    const cur = out.subarray(y * stride, (y + 1) * stride);
+    for (let x = 0; x < stride; x++) {
+      const a = x >= ch ? cur[x - ch] : 0, b = prev ? prev[x] : 0, c = prev && x >= ch ? prev[x - ch] : 0;
+      let v = line[x];
+      if (ft === 1) v = (v + a) & 255;
+      else if (ft === 2) v = (v + b) & 255;
+      else if (ft === 3) v = (v + ((a + b) >> 1)) & 255;
+      else if (ft === 4) {
+        const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c);
+        v = (v + (pa <= pb && pa <= pc ? a : pb <= pc ? b : c)) & 255;
+      } else if (ft !== 0) throw new Error('png filter ' + ft);
+      cur[x] = v;
+    }
+  }
+  return { w, h, ch, data: out };
+}
+const px = (img, x, y) => {
+  const i = (y * img.w + x) * img.ch;
+  return [img.data[i], img.data[i + 1], img.data[i + 2]];
+};
+const relLum = ([r, g, b]) => {
+  const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+};
+const contrast = (a, b) => {
+  const la = relLum(a), lb = relLum(b), hi = Math.max(la, lb), lo = Math.min(la, lb);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const dist = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]);
+
+// ---------------------------------------------------------------- measurements
+const SETUP = `
+window.__gwSet = async function(wall, theme, lang){
+  S.settings.wall = wall; S.settings.theme = theme; S.lang = lang;
+  save(); setWall(wall); applyTheme();
+  if (typeof applyLang === 'function') applyLang();
+  if (typeof relangAll === 'function') relangAll();
+  if (typeof buildDock === 'function') buildDock();
+  const w = document.getElementById('wall');
+  const url = getComputedStyle(w).backgroundImage.replace(/^url\\(["']?/, '').replace(/["']?\\)$/, '');
+  await new Promise((res) => { const i = new Image(); i.onload = i.onerror = () => res(); i.src = url; });
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return { url, light: document.documentElement.classList.contains('light'), theme: S.settings.theme };
+};
+window.__gwLabels = function(){
+  const out = [];
+  document.querySelectorAll('.homegrid .hg span').forEach((sp) => {
+    const b = sp.getBoundingClientRect();
+    if (b.width < 4 || b.height < 4) return;
+    const cs = getComputedStyle(sp);
+    const m = cs.color.match(/[\\d.]+/g).map(Number);
+    out.push({ t: sp.textContent.trim(), c: [m[0], m[1], m[2]], r: [b.x, b.y, b.width, b.height] });
+  });
+  return out;
+};
+true;`;
+
+async function measureLabels(img, labels) {
+  const rows = [];
+  for (const L of labels) {
+    const X = Math.round(L.r[0] * DPR), Y = Math.round(L.r[1] * DPR);
+    const W = Math.round(L.r[2] * DPR), H = Math.round(L.r[3] * DPR);
+    const bands = [[X, Y - 14, X + W, Y - 4], [X, Y + H + 4, X + W, Y + H + 14]];
+    const ratios = [];
+    for (const [x0, y0, x1, y1] of bands) {
+      const ax = Math.max(0, x0), ay = Math.max(0, y0);
+      const bx = Math.min(img.w - 1, x1), by = Math.min(img.h - 1, y1);
+      if (bx - ax < 3 || by - ay < 3) continue;
+      const samples = [];
+      for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) {
+        const p = px(img, x, y);
+        if (dist(p, L.c) < 150) continue; // icon glyphs, text antialiasing
+        samples.push(p);
+      }
+      if (samples.length < 30) continue;
+      samples.sort((p, q) => relLum(p) - relLum(q));
+      ratios.push(contrast(L.c, samples[samples.length >> 1]));
+    }
+    if (ratios.length) rows.push({ label: L.t, ratio: Math.min(...ratios) });
+  }
+  return rows;
+}
+
+// ---------------------------------------------------------------- main
+const failures = [];
+const known = (() => {
+  const f = join(ROOT, 'tools/wall-contrast-known.json');
+  try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return []; }
+})();
+const knownHit = (wall, w, theme, lang, label) =>
+  known.find((k) => k.wall === wall && k.width === w && k.theme === theme && (k.lang || 'en') === lang && k.label === label);
+
+const { server, port } = await serve(ROOT);
+const { proc, cdp, profile } = await launchChrome();
+const report = { root: ROOT, checks: 0, wallpapers: [], contrast: [], known: [], failures: [] };
+try {
+  const base = 'http://127.0.0.1:' + port + '/index.html';
+  for (const size of SIZES) {
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: size.w, height: size.h, deviceScaleFactor: DPR, mobile: size.phone,
+    });
+    await cdp.send('Page.navigate', { url: base });
+    await new Promise((r) => setTimeout(r, 2500));
+    await cdp.js(SETUP);
+    const build = await cdp.js('BUILD');
+    if (!QUIET) console.log('  ' + size.w + 'x' + size.h + ' ' + build);
+
+    for (const theme of ['dark', 'light']) {
+      for (const wall of WALLS) {
+        const got = await cdp.js(`window.__gwSet(${wall}, '${theme}', 'en')`, true);
+        report.checks++;
+        const file = (got.url || '').split('/').pop();
+        const want = size.phone
+          ? `${wall}-*-phone-${theme}.jpg`
+          : `${wall}-*-${theme}.jpg`;
+        const re = new RegExp('^' + want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('\\*', '[a-z-]+') + '$');
+        const themeOk = got.light === (theme === 'light');
+        if (!re.test(file) || !themeOk) {
+          const msg = `wall ${wall} @${size.w} ${theme}: resolved ${file || '(none)'}${themeOk ? '' : ', html.light=' + got.light}` +
+            `, expected ${want}${themeOk ? '' : ' and the ' + theme + ' theme class'}`;
+          failures.push(msg);
+          if (!QUIET) console.log('  FAIL ' + msg);
+        } else if (!QUIET) {
+          console.log('  ok   wall ' + wall + ' @' + size.w + ' ' + theme + ' -> ' + file);
+        }
+        if (!size.phone) continue;
+        // contrast only where the launcher grid exists
+        const langs = wall === 208 ? ['en', 'ar'] : ['en'];
+        for (const lang of langs) {
+          const st = lang === 'en' ? got : await cdp.js(`window.__gwSet(${wall}, '${theme}', 'ar')`, true);
+          const labels = await cdp.js('window.__gwLabels()');
+          const shot = await cdp.send('Page.captureScreenshot', {
+            format: 'png', clip: { x: 0, y: 0, width: size.w, height: size.h, scale: DPR },
+            captureBeyondViewport: true,
+          });
+          const img = decodePNG(Buffer.from(shot.data, 'base64'));
+          const rows = await measureLabels(img, labels);
+          const worst = rows.sort((a, b) => a.ratio - b.ratio).slice(0, 3);
+          report.contrast.push({ wall, width: size.w, theme, lang, build, worst: worst.map((r) => ({ label: r.label, ratio: +r.ratio.toFixed(2) })) });
+          for (const r of rows) {
+            if (r.ratio >= MIN_RATIO) continue;
+            const k = knownHit(wall, size.w, theme, lang, r.label);
+            const line = `wall ${wall} @${size.w} ${theme} ${lang}: label "${r.label}" ${r.ratio.toFixed(2)}:1 (needs ${MIN_RATIO}:1)`;
+            if (k) { report.known.push(line + ' - known, pending look decision'); if (!QUIET) console.log('  known ' + line); }
+            else { failures.push(line); if (!QUIET) console.log('  FAIL  ' + line); }
+          }
+          if (lang !== 'en') void st;
+        }
+      }
+    }
+  }
+} finally {
+  cdp.close();
+  proc.kill();
+  server.close();
+  rmSync(profile, { recursive: true, force: true });
+}
+
+report.failures = failures;
+if (JSONOUT) console.log(JSON.stringify(report, null, 1));
+if (failures.length) {
+  console.error('check-walls FAILED:');
+  for (const f of failures) console.error(' - ' + f);
+  process.exit(1);
+}
+console.log(`check-walls: ok (${report.checks} wallpaper resolutions across ${WALLS.length} walls, ${report.contrast.length} contrast passes, ` +
+  `${report.known.length} known label${report.known.length === 1 ? '' : 's'} pending a look decision)`);

@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v248">
+<meta name="build" content="orion-web-v249">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,8 +1574,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=248"></script>
-<script src="wallmotion.js?v=248"></script>
+<script src="orion-open.js?v=249"></script>
+<script src="wallmotion.js?v=249"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2793,11 +2793,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=248"></script>
+<script src="orion-icons.js?v=249"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v248';
+const VER='0.3.3', BUILD='orion-web-v249';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7166,7 +7166,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v248';
+var BUILD='orion-web-v249';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8114,12 +8114,19 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 </script>
 <style id="dockphone">
 @media (max-width:430px){
- /* every pinned app must be fully inside the dock at any phone width: 5 pins x 30 + gaps fits the 360 dock */
+ /* every pinned app must be fully inside the dock at any phone width: four pins at 38px with 3px gaps
+    is 161px of row, which fits the 360 dock in both languages */
  #mdock{gap:3px!important}
- #mdock .tb-pins{gap:4px!important;min-width:0}
- #mdock .mdk{width:38px!important;height:38px!important;min-width:38px!important}
- #mdock .mdk>.ico,#mdock .mdk>img{width:38px!important;height:38px!important}
+ #mdock .tb-pins{gap:3px!important;min-width:0}
+ #mdock .mdk{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important}
+ /* the art fills the button's content box, never the button's border box: an icon wider than its
+    own button is what pushed the last pin 1.5px past the row and made scrollWidth disagree. */
+ #mdock .mdk>.ico,#mdock .mdk>img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important}
  #mdock .mdk>.ico{border-radius:8px!important}
+ /* dk9 draws a white sticker edge; at a 3px edge the art inside a 38px button is 29px, which reads
+    as a mistake next to the mark. 2px keeps the edge and leaves the art 34px. */
+ body.dk9 #mdock .mdk{border-width:2px!important}
+ body.dk9 #mdock .mdk img{transform:none!important}
 }
 </style>
 <style id="hgridphone">

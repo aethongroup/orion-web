@@ -181,7 +181,7 @@
       note: { en: 'Large out-of-focus lights drift sideways at different depths, with a few sharp motes between them.',
               ar: 'أضواء كبيرة خارج نطاق التركيز تنجرف جانبياً على أعماق مختلفة، وبينها ذرات حادة قليلة.' },
       setup: function (s, p) {
-        s.b = []; s.sp = [sprite(rgba(p.ink, .8), 128), sprite(rgba(p.a, .8), 128), sprite(rgba(p.c, .8), 128)];
+        s.b = []; s.sp = [sprite(rgba(p.a, .85), 128), sprite(rgba(p.c, .85), 128), sprite(rgba(p.b, .85), 128)];
         for (var i = 0; i < 26; i++) s.b.push({ x: Math.random(), y: Math.random(), v: 0.004 + Math.random() * 0.010,
           r: 26 + Math.random() * 54, ph: Math.random() * 6.28, k: i % 3, big: true });
         for (var j = 0; j < 64; j++) s.b.push({ x: Math.random(), y: Math.random(), v: 0.006 + Math.random() * 0.018,

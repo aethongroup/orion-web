@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v230",
+ "build": "orion-web-v231",
  "notes": [
   {
-   "en": "Animated wallpapers: ten of them at /motion, numbered, each a different motion. Frame cap 30 with automatic back-off, render scale reduced, and every one pauses when hidden, off screen, idle, in battery saver or under reduced motion. Nothing is the default.",
-   "ar": "خلفيات متحركة: عشر على /motion، مرقّمة، ولكل واحدة حركة مختلفة. سقف الإطارات 30 مع تخفيض تلقائي، ومقياس الرسم مخفّض، وكل واحدة تتوقف عند إخفاء الصفحة أو خروجها من الشاشة أو الخمول أو موفّر البطارية أو طلب تقليل الحركة. لا شيء منها افتراضي."
+   "en": "Animated wallpapers: ten of them at /motion, numbered, each a different motion, every label from the dictionary in both languages. 30fps cap with automatic back-off, reduced render scale, and each one pauses when hidden, off screen, idle, in battery saver or under reduced motion. Nothing is the default.",
+   "ar": "خلفيات متحركة: عشر على /motion، مرقّمة، ولكل واحدة حركة مختلفة، وكل اسم من القاموس باللغتين. سقف 30 إطاراً مع تخفيض تلقائي، ومقياس رسم مخفّض، وكل واحدة تتوقف عند إخفاء الصفحة أو خروجها من الشاشة أو الخمول أو موفّر البطارية أو طلب تقليل الحركة. لا شيء منها افتراضي."
   }
  ],
  "exe": {

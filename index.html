@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v260">
+<meta name="build" content="orion-web-v261">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1575,8 +1575,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=260"></script>
-<script src="wallmotion.js?v=260"></script>
+<script src="orion-open.js?v=261"></script>
+<script src="wallmotion.js?v=261"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2803,11 +2803,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=260"></script>
+<script src="orion-icons.js?v=261"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v260';
+const VER='0.3.3', BUILD='orion-web-v261';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -2916,6 +2916,20 @@ function insetProbe(){
   return v;
  }catch(e){return {top:0,bottom:0,left:0,right:0}}
 }
+function geo(){
+ /* the launcher's own numbers on the same line as the insets, so a device log answers "which box took
+    the space" without a second instrument: the grid's box, the inset CSS resolved for it, and the two
+    elements it shares the bottom of the screen with. */
+ try{
+  const g=document.querySelector('.homegrid'),m=document.getElementById('mxw'),d=document.getElementById('mdock');
+  if(!g)return ' geo=none';
+  const cs=getComputedStyle(g),r=g.getBoundingClientRect();
+  return ' geo=gridH='+Math.round(g.clientHeight)+' gridTop='+Math.round(r.top)+
+   ' bottomInset='+Math.round(innerHeight-r.bottom)+' cssBottom='+cs.bottom+
+   ' scrollH='+Math.round(g.scrollHeight)+' mxw='+(m?Math.round(m.getBoundingClientRect().height):'-')+
+   ' dock='+(d?Math.round(d.getBoundingClientRect().height):'-');
+ }catch(e){return ' geo=error'}
+}
 function insetLog(tag){
  const v=insetProbe();
  let host='none';
@@ -2923,7 +2937,7 @@ function insetLog(tag){
  const line='[insets] padTop='+Math.round(v.top)+' padBottom='+Math.round(v.bottom)+
   ' padLeft='+Math.round(v.left)+' padRight='+Math.round(v.right)+
   ' vh='+Math.round(innerHeight)+' vw='+Math.round(innerWidth)+' dpr='+(window.devicePixelRatio||1)+
-  ' host='+host+(tag?(' at='+tag):'');
+  ' host='+host+geo()+(tag?(' at='+tag):'');
  try{window.__insets={top:v.top,bottom:v.bottom,left:v.left,right:v.right,line:line,at:tag||'',ts:Date.now()}}catch(e){}
  try{console.log(line)}catch(e){}
  return line;
@@ -7187,7 +7201,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v260';
+var BUILD='orion-web-v261';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

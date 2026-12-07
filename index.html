@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v256">
+<meta name="build" content="orion-web-v257">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -57,6 +57,7 @@
 :root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px}
 html.light{--bg:#eef2fb;--wallfallback:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--tx:#0e1530;--tx2:#4b5878}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:var(--fs)/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 input,textarea,button,select{font:inherit;color:inherit}
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -1574,8 +1575,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=256"></script>
-<script src="wallmotion.js?v=256"></script>
+<script src="orion-open.js?v=257"></script>
+<script src="wallmotion.js?v=257"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2796,11 +2797,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=256"></script>
+<script src="orion-icons.js?v=257"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v256';
+const VER='0.3.3', BUILD='orion-web-v257';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7174,7 +7175,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v256';
+var BUILD='orion-web-v257';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8156,10 +8157,26 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
      Android WebView did when it laid the grid out taller than its own visible area. */
   var r=g.getBoundingClientRect(),vv=window.visualViewport;
   var visible=vv?Math.max(0,vv.height-r.top):g.clientHeight;
-  var avail=Math.min(g.clientHeight,visible),pad=4,best=0,tiles=g.children;
+  /* the widget cards are in the same layout, so their top edge is a real limit even when a renderer
+     resolves the CSS bottom inset differently (a WebView laid the grid 22px lower than Chrome) */
+  var cards=document.getElementById('mxw'),cardTop=cards&&cards.getBoundingClientRect().height?cards.getBoundingClientRect().top-r.top:Infinity;
+  var avail=Math.min(g.clientHeight,visible,cardTop-8),pad=4,tiles=g.children;
+  var bounds=[];
+  for(var i=0;i<tiles.length;i++){var lab=(tiles[i].querySelector('span')||tiles[i]).getBoundingClientRect().bottom-r.top+pad;bounds.push(lab)}
   /* largest content boundary that still fits: a whole row's label must be inside, never a sliver */
-  for(var i=0;i<tiles.length;i++){var lab=(tiles[i].querySelector('span')||tiles[i]).getBoundingClientRect().bottom-r.top+pad;if(lab<=avail&&lab>best)best=lab}
+  function pick(lim){var b=0;for(var j=0;j<bounds.length;j++)if(bounds[j]<=lim&&bounds[j]>b)b=bounds[j];return b}
+  var best=pick(avail);
   if(best>0)g.style.maxHeight=Math.round(best)+'px';
+  /* self-correcting: if the rows moved after this measured them (late fonts, text autosizing), the
+     label now sitting across the edge says so, and the snap steps back a row until none does */
+  for(var pass=0;pass<6;pass++){
+    var box=g.getBoundingClientRect().bottom,partial=null;
+    for(var k=0;k<tiles.length;k++){var l=(tiles[k].querySelector('span')||tiles[k]).getBoundingClientRect();if(l.top<box-0.5&&l.bottom>box+0.5){partial=l.bottom-r.top+pad;break}}
+    if(partial===null)break;
+    var next=pick(partial-1);
+    if(!(next>0)||next>=best)break;
+    best=next;g.style.maxHeight=Math.round(best)+'px';
+  }
   g.setAttribute('data-avail',Math.round(avail));
  }catch(e){}}
  function upd(){try{var g=document.querySelector('.homegrid'),m=document.getElementById('gmore');if(!g||!m)return;var more=(g.scrollHeight-g.clientHeight-g.scrollTop)>6;m.style.opacity=more?'1':'0'}catch(e){}}
@@ -8180,7 +8197,9 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
  }catch(e){}
  /* belt for the first seconds of a slow device, then it stops */
  var _n=0,_t=setInterval(function(){refit();if(++_n>20)clearInterval(_t)},250);
- function boot(){refit();mk();requestAnimationFrame(function(){requestAnimationFrame(refit)});[120,400,900,1800,3000].forEach(function(ms){setTimeout(refit,ms)})}
+ function boot(){refit();mk();requestAnimationFrame(function(){requestAnimationFrame(refit)});[120,400,900,1800,3000].forEach(function(ms){setTimeout(refit,ms)});
+  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){refit()})}catch(e){}}
+ addEventListener('load',function(){refit()});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
  setInterval(upd,2000);
 })();</script>

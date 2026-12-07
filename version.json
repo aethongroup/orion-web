@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v220",
+ "build": "orion-web-v221",
  "notes": [
   {
-   "en": "Portrait phones get phone sizes: a 46px window title bar, window dots with a 43px thumb target, launcher labels at 11.5px, and settings rows a thumb can hit. The desktop layout is untouched.",
-   "ar": "الهاتف بالوضع الرأسي صار بمقاسات هاتف: شريط عنوان بارتفاع 46 بكسل، وأزرار النافذة بمساحة لمس 43 بكسل، وأسماء التطبيقات 11.5 بكسل، وصفوف الإعدادات تكفي لإصبع. تصميم سطح المكتب كما هو."
+   "en": "Every launcher tile is the same size now: 104x100 with a 52px icon, an 8px column gap and an 18px row gap, and one line per name. Three names that wrapped are short again - Clock, Archive, Network - and the app titles use the same words.",
+   "ar": "كل أيقونة في المشغّل بنفس المقاس الآن: 104×100 وأيقونة 52 بكسل، وفراغ 8 بكسل بين الأعمدة و18 بين الصفوف، وسطر واحد لكل اسم. الأسماء الثلاثة الطويلة صارت قصيرة: الساعة، الأرشيف، الشبكة، وعنوان التطبيق يستخدم نفس الكلمات."
   }
  ],
  "exe": {

@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v227",
+ "build": "orion-web-v228",
  "notes": [
   {
-   "en": "The three shortened app names now read short in Arabic too - الساعة, الأرشيف, الشبكة - so the Arabic launcher keeps one line per tile like the English one.",
-   "ar": "الأسماء الثلاثة القصيرة صارت قصيرة بالعربية أيضًا - الساعة، الأرشيف، الشبكة - فيبقى كل اسم في سطر واحد كما في الإنجليزية."
+   "en": "The phone bar keeps only the language switch and the clock. Numbers with units keep their order inside Arabic - 50.4 KB, not KB 50.4 - and label and value sit together in a right-to-left row. The seed note is written in the shell's language.",
+   "ar": "شريط الهاتف يحتفظ بمفتاح اللغة والساعة فقط. الأرقام مع وحداتها تحفظ ترتيبها داخل العربية - 50.4 KB لا KB 50.4 - والاسم والقيمة متجاوران في الصف من اليمين لليسار. والملاحظة الأولى تُكتب بلغة الواجهة."
   }
  ],
  "exe": {

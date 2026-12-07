@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v227">
+<meta name="build" content="orion-web-v228">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,7 +1574,7 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=227"></script>
+<script src="orion-open.js?v=228"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2783,7 +2783,7 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v227';
+const VER='0.3.3', BUILD='orion-web-v228';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -4868,7 +4868,7 @@ const MIX3AR={
  s3_search:'ابحث في الإعدادات',s3_empty:'لا يوجد إعداد يطابق بحثك.',
  s3_dev:'اسم الجهاز',s3_rename:'تغيير الاسم',s3_dev_d:'الاسم الذي يظهر به هذا الجهاز على الشبكة.',
  s3_cpu:'المعالج',s3_mem:'الذاكرة',s3_disk:'التخزين',s3_ver:'إصدار ORION',s3_uptime:'مدة التشغيل',
- s3_upd:'التحديثات',s3_upd_d:'يقارن النسخة المنشورة بهذه النسخة.',
+ s3_upd:'التحديثات',s3_upd_d:'يقارن النسخة المنشورة بهذه النسخة.',seed_note_name:'ملاحظة أولى',seed_note:'الملاحظات تُحفظ كملفات في ~/Notes.',
  s3_chk:'تحقق الآن',s3_power:'الطاقة',s3_restart:'إعادة التشغيل',s3_off:'إيقاف',
  s3_reset:'إعادة ضبط ORION',s3_reset_d:'يمسح كل ملف وملاحظة وإعداد ثم يعيد التحميل.',
  s3_reset_q:'إعادة ضبط ORION ومسح كل شيء؟',
@@ -7093,7 +7093,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v227';
+var BUILD='orion-web-v228';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8008,6 +8008,18 @@ body{overscroll-behavior:none}
   #mdock .tb-tray{display:flex!important;flex:0 0 auto!important}
   #mdock .tb-tray-controls #tlang{display:flex!important;min-width:40px!important;min-height:36px!important;padding:0 8px!important;align-items:center;justify-content:center;font-weight:600}
 }
+
+/* the phone bar carries the switch and the clock, nothing else: on a 390 screen every control costs a tile */
+@media (max-width:560px){
+  #mdock .tb-tray > *:not(.tb-tray-controls){display:none!important}
+  #mdock .tb-tray-controls > *:not(#tlang):not(.clock){display:none!important}
+  #mdock .tb-tray{display:flex!important;flex:0 0 auto!important}
+  #mdock .tb-tray-controls #tlang{display:flex!important;min-width:40px!important;min-height:36px!important;padding:0 8px!important;align-items:center;justify-content:center;font-weight:600}
+}
+/* a value with a unit keeps its own order inside an Arabic sentence: "50.4 KB", not "KB 50.4" */
+.mxr b{direction:ltr;unicode-bidi:isolate;text-align:end}
+html[dir="rtl"] .mxr{justify-content:flex-start;gap:8px}
+html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 </style>
 <script id="v52kb">
 /* keyboard inset: the visual viewport shrinks when the soft keyboard opens */

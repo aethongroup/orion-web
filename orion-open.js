@@ -112,7 +112,7 @@
       if (!mark) { /* the mark the static splash already painted: same bytes, no second fetch */
         var st = document.getElementById('orionopen-static');
         var im = st && st.querySelector('img');
-        mark = (im && im.src) || '/orion-mark.png';
+        mark = (im && im.src) || 'orion-mark.png';
       }
       var BG = o.bg || '#07090f';
 

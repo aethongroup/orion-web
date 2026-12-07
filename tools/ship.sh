@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 node tools/stamp-build.mjs
+node tools/files-list.mjs
 node tools/check-tree.mjs
 node tools/check-framing.mjs
 # wallpapers: every wall in both themes at three widths, plus the default wall's label contrast.

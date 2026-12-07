@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v224",
+ "build": "orion-web-v225",
  "notes": [
   {
-   "en": "On a phone the bar says ORION next to the mark, and the language switch is a real 40px control instead of collapsing to nothing - so Arabic is reachable on the device he holds. The widget cards take less of the screen so the launcher is the first thing you see.",
-   "ar": "على الهاتف يظهر اسم ORION بجوار العلامة، ومفتاح اللغة عنصر حقيقي بعرض 40 بكسل بدل أن يختفي - فالعربية متاحة على الجهاز الذي يحمله. وبطاقات المعلومات تأخذ مساحة أقل ليكون المشغّل أول ما تراه."
+   "en": "Arabic is reachable on a phone again: the tray holding the language switch was hidden under 560px, so the button measured 0x0. The bar now keeps that one control at a 40px tap size.",
+   "ar": "العربية متاحة على الهاتف مرة أخرى: شريط الأدوات الذي يحمل مفتاح اللغة كان مخفيًا تحت 560 بكسل، فكان الزر بلا حجم. الآن يحتفظ الشريط بهذا المفتاح بمساحة لمس 40 بكسل."
   }
  ],
  "exe": {

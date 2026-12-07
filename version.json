@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v229",
+ "build": "orion-web-v230",
  "notes": [
   {
-   "en": "Ten animated wallpapers are ready to look at, numbered, at /motion.html. Nothing is the default and nothing is installed - each one runs as the real wallpaper layer when the address carries ?wall=301 to ?wall=310.",
-   "ar": "عشر خلفيات متحركة جاهزة للمعاينة، مرقّمة، على /motion.html. لا شيء منها افتراضي ولا شيء منها مثبّت - كل واحدة تعمل كطبقة الخلفية الحقيقية عندما يحمل العنوان من ?wall=301 إلى ?wall=310."
+   "en": "Animated wallpapers: ten of them at /motion, numbered, each a different motion. Frame cap 30 with automatic back-off, render scale reduced, and every one pauses when hidden, off screen, idle, in battery saver or under reduced motion. Nothing is the default.",
+   "ar": "خلفيات متحركة: عشر على /motion، مرقّمة، ولكل واحدة حركة مختلفة. سقف الإطارات 30 مع تخفيض تلقائي، ومقياس الرسم مخفّض، وكل واحدة تتوقف عند إخفاء الصفحة أو خروجها من الشاشة أو الخمول أو موفّر البطارية أو طلب تقليل الحركة. لا شيء منها افتراضي."
   }
  ],
  "exe": {

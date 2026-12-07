@@ -20,6 +20,10 @@
 (function () {
   'use strict';
   var DPR_CAP_MOBILE = 1.5, DPR_CAP_DESKTOP = 2, IDLE_MS = 25000, SLOW_MS = 24;
+  /* a wallpaper is soft by nature: rendering it below CSS size and letting the browser scale it
+     up costs nothing visible and takes most of the pixel work out of the frame. 30fps is plenty
+     for slow motion, and halving the frames leaves the rest of the shell its budget. */
+  var SCALE_MOBILE = 0.6, SCALE_DESKTOP = 0.8, FPS_CAP = 30;
 
   function pal(theme) {
     if (theme === 'light') return {
@@ -43,6 +47,25 @@
     rg.addColorStop(0.45, color.replace(/,[^,]*\)$/, ',0.45)'));
     rg.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = rg; g.fillRect(0, 0, size, size);
+    return c;
+  }
+  /* a 4x64 vertical ramp: transparent, bright, transparent. Stretched per column it draws a curtain. */
+  function rampSprite(hex) {
+    var c = document.createElement('canvas'); c.width = 4; c.height = 64;
+    var g = c.getContext('2d');
+    var lg = g.createLinearGradient(0, 0, 0, 64);
+    lg.addColorStop(0, rgba(hex, 0)); lg.addColorStop(0.3, rgba(hex, 0.35));
+    lg.addColorStop(0.8, rgba(hex, 0.95)); lg.addColorStop(1, rgba(hex, 0));
+    g.fillStyle = lg; g.fillRect(0, 0, 4, 64);
+    return c;
+  }
+  /* a 4x64 droplet trail: nothing at the top, wet at the bottom. */
+  function dropSprite(hex) {
+    var c = document.createElement('canvas'); c.width = 4; c.height = 64;
+    var g = c.getContext('2d');
+    var lg = g.createLinearGradient(0, 0, 0, 64);
+    lg.addColorStop(0, rgba(hex, 0)); lg.addColorStop(0.7, rgba(hex, 0.26)); lg.addColorStop(1, rgba(hex, 0.6));
+    g.fillStyle = lg; g.fillRect(0, 0, 4, 64);
     return c;
   }
   function hash(i) { var x = Math.sin(i * 127.1) * 43758.5453; return x - Math.floor(x); }
@@ -72,7 +95,7 @@
     { n: 2, id: 'aurora', en: 'Slow aurora curtains', ar: 'ستائر الشفق',
       note: { en: 'Three curtains of light hang from the top of the sky and ripple sideways, brightest along the hem.',
               ar: 'ثلاث ستائر ضوء تتدلى من أعلى السماء وتتموج جانبياً، وأشد ما تكون سطوعاً عند حافتها.' },
-      draw: function (c, w, h, t, p, q) {
+      draw: function (c, w, h, t, p, q, s) {
         c.fillStyle = p.bg; c.fillRect(0, 0, w, h);
         c.globalCompositeOperation = p.mode;
         var cols = [{ col: p.c, x: 0.34, sp: 0.10, a: 0.30, hem: 0.52, span: 0.34 },
@@ -88,15 +111,14 @@
             if (prof <= 0.01) continue;
             var hem = h * (C.hem + 0.06 * Math.sin(x / w * 9 + t * 1.3 + k) + 0.025 * Math.sin(x / w * 23 - t * 0.9));
             var top = h * (0.04 + 0.02 * Math.sin(x / w * 5 - t * 0.6 + k));
-            var g = c.createLinearGradient(0, top, 0, hem);
-            g.addColorStop(0, rgba(C.col, 0));
-            g.addColorStop(0.30, rgba(C.col, C.a * prof * 0.35));
-            g.addColorStop(0.78, rgba(C.col, C.a * prof * 0.95));
-            g.addColorStop(1, rgba(C.col, 0));
-            c.fillStyle = g;
-            c.fillRect(x, top, step + 1, hem - top);
+            if (!s.ramp) s.ramp = {};
+            var sp2 = s.ramp[C.col];
+            if (!sp2) sp2 = s.ramp[C.col] = rampSprite(C.col);
+            c.globalAlpha = Math.min(1, C.a * prof * 1.9);
+            c.drawImage(sp2, x, top, step + 1, hem - top);
           }
         }
+        c.globalAlpha = 1;
         c.globalCompositeOperation = 'source-over';
       } },
     { n: 3, id: 'stars', en: 'Starfield with depth', ar: 'حقل نجوم بعمق',
@@ -234,10 +256,8 @@
           var y = ((o.y + o.v * t) % 1.1);
           var x = o.x + Math.sin(t * 0.6 + o.w) * 0.006;
           var px = x * w, py = y * h, len = o.l * h;
-          var g = c.createLinearGradient(px, py - len, px, py);
-          g.addColorStop(0, rgba(p.ink, 0)); g.addColorStop(0.7, rgba(p.ink, 0.26)); g.addColorStop(1, rgba(p.ink, 0.55));
-          c.strokeStyle = g; c.lineWidth = o.r; c.lineCap = 'round';
-          c.beginPath(); c.moveTo(px, py - len); c.lineTo(px, py); c.stroke();
+          if (!s.drop) s.drop = dropSprite(p.ink);
+          c.drawImage(s.drop, px - o.r, py - len, o.r * 2, len);
           c.fillStyle = rgba(p.ink, 0.55);
           c.beginPath(); c.arc(px, py, o.r * 0.95, 0, 6.283); c.fill();
         }
@@ -343,14 +363,14 @@
     var theme = opts.theme || 'dark';
     var p = pal(theme);
     var q = 1, w = 0, h = 0, dpr = 1;
-    var raf = 0, t0 = performance.now(), running = false, still = false;
+    var raf = 0, t0 = performance.now(), running = false, still = false, cap = FPS_CAP;
     var lastInput = performance.now(), slow = 0, fps = 60, avg = 16.7;
     var visible = true, hidden = false, saver = false;
 
     function size() {
       var r = host.getBoundingClientRect();
       w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height));
-      dpr = Math.min(window.devicePixelRatio || 1, w < 600 ? DPR_CAP_MOBILE : DPR_CAP_DESKTOP);
+      dpr = Math.min(window.devicePixelRatio || 1, w < 600 ? DPR_CAP_MOBILE : DPR_CAP_DESKTOP) * (w < 600 ? SCALE_MOBILE : SCALE_DESKTOP);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -373,13 +393,19 @@
     }
     function loop(now) {
       if (!running) return;
+      raf = requestAnimationFrame(loop);
+      if (now - (st.paintAt || 0) < 1000 / cap - 2) return;
+      st.paintAt = now;
       var dt = st.prev ? (now - st.prev) : 16.7; st.prev = now;
       avg = avg * 0.9 + Math.min(dt, 100) * 0.1;
       if (dt > SLOW_MS) slow++; else if (slow > 0) slow--;
       if (slow > 60 && q > 0.36) { q = Math.max(0.35, q * 0.75); slow = 0; }
       if (now - (st.fpsAt || 0) > 500) { fps = Math.round(1000 / Math.max(1, avg)); st.fpsAt = now; }
+      var t1 = performance.now();
       paint((now - t0) / 1000);
-      raf = requestAnimationFrame(loop);
+      var pm = performance.now() - t1;
+      st.pm = st.pm == null ? pm : st.pm * 0.9 + pm * 0.1;
+      if (st.pm > 9 && cap > 15) cap = Math.max(15, cap - 5);
     }
     function start() { if (running || still) return; running = true; st.prev = 0; raf = requestAnimationFrame(loop); }
     function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }

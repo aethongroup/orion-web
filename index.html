@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v246">
+<meta name="build" content="orion-web-v247">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,8 +1574,8 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=246"></script>
-<script src="wallmotion.js?v=246"></script>
+<script src="orion-open.js?v=247"></script>
+<script src="wallmotion.js?v=247"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2793,11 +2793,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=246"></script>
+<script src="orion-icons.js?v=247"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v246';
+const VER='0.3.3', BUILD='orion-web-v247';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -5303,7 +5303,7 @@ desktop=function(){APPSEED.forEach(f=>{try{f(S)}catch(e){console.error('seed',e)
 /* ---------- dock ---------- */
 const SPECIAL={launcher:{icon:()=>'<span class="ico dkl">'+sv('apps',26,1.6)+'</span>',label:()=>t('launcher'),run:()=>toggleLauncher()},
  lucid:{icon:()=>aic('lucid'),label:()=>'LUCID',run:()=>openLucid()}};
-function pins(){const p=mx('pins');return Array.isArray(p)&&p.length?p:DEFPINS}
+function pins(){const p=mx('pins');const a=Array.isArray(p)&&p.length?p:DEFPINS;/* phones: four pins, so each one fits at full size; System Monitor stays in the app grid */return innerWidth<=430?a.filter(function(id){return id!=='mon'}):a}
 function ensureDock(){if($('#mdock'))return;const d=document.createElement('div');d.id='mdock';d.className='glass';d.setAttribute('role','toolbar');d.setAttribute('aria-label',t('launcher'));mxd().appendChild(d);
  d.addEventListener('pointermove',e=>{if(!mx('mag'))return;d.querySelectorAll('.mdk').forEach(b=>{const q=b.getBoundingClientRect();const dx=Math.abs(e.clientX-(q.left+q.width/2));const s=1+.38*Math.max(0,1-dx/120);b.style.setProperty('--mg',s.toFixed(3))})});
  d.addEventListener('pointerleave',()=>d.querySelectorAll('.mdk').forEach(b=>b.style.removeProperty('--mg')));
@@ -7166,7 +7166,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v246';
+var BUILD='orion-web-v247';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8116,9 +8116,9 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 @media (max-width:430px){
  /* every pinned app must be fully inside the dock at any phone width: 5 pins x 30 + gaps fits the 360 dock */
  #mdock{gap:3px!important}
- #mdock .tb-pins{gap:2px!important;min-width:0}
- #mdock .mdk{width:28px!important;height:28px!important;min-width:28px!important}
- #mdock .mdk>.ico,#mdock .mdk>img{width:28px!important;height:28px!important}
+ #mdock .tb-pins{gap:4px!important;min-width:0}
+ #mdock .mdk{width:38px!important;height:38px!important;min-width:38px!important}
+ #mdock .mdk>.ico,#mdock .mdk>img{width:38px!important;height:38px!important}
  #mdock .mdk>.ico{border-radius:8px!important}
 }
 </style>
@@ -8142,7 +8142,7 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
  function upd(){try{var g=document.querySelector('.homegrid'),m=document.getElementById('gmore');if(!g||!m)return;var more=(g.scrollHeight-g.clientHeight-g.scrollTop)>6;m.style.opacity=more?'1':'0'}catch(e){}}
  function mk(){try{if(document.getElementById('gmore'))return upd();var d=document.createElement('div');d.id='gmore';d.setAttribute('aria-hidden','true');d.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';(document.getElementById('os')||document.body).appendChild(d);upd()}catch(e){}}
  document.addEventListener('scroll',upd,true);
- addEventListener('resize',function(){fit();upd()});
+ addEventListener('resize',function(){fit();upd();try{if(typeof buildDock==='function')buildDock()}catch(e){}});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){fit();mk();setTimeout(function(){fit();upd()},500)});else{fit();mk();setTimeout(function(){fit();upd()},500)}
  setInterval(upd,2000);
 })();</script>

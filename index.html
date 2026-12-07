@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v231">
+<meta name="build" content="orion-web-v232">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,8 +1574,8 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=231"></script>
-<script src="wallmotion.js?v=231"></script>
+<script src="orion-open.js?v=232"></script>
+<script src="wallmotion.js?v=232"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2781,10 +2781,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
+<script src="orion-icons.js?v=232"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v231';
+const VER='0.3.3', BUILD='orion-web-v232';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3042,7 +3043,7 @@ const appGlyph=id=>{const ok=g=>!!(g&&/<(path|circle|rect|line|polyline)/.test(g
 /* the icon set ships byte-identical artwork for notes and edit; the editor is tinted
    rather than redrawn, so two tiles never look the same. Placeholder until real art. */
 const APPICONFX={edit:'hue-rotate(228deg) saturate(.92) brightness(.98)'};
-const appIcon=id=>{if(!(typeof ICONURI!=='undefined'&&ICONURI[id])&&typeof window.__premIcon==='function'){try{ICONURI[id]=window.__premIcon(id)}catch(e){}}return (typeof ICONURI!=='undefined'&&ICONURI[id])?'<img class="ico" alt="" draggable="false" src="'+ICONURI[id]+'"'+(APPICONFX[id]?' style="filter:'+APPICONFX[id]+'"':'')+'>':'<div class="ico" style="background:linear-gradient(135deg,'+appCol(id)[0]+','+appCol(id)[1]+');color:#fff">'+appGlyph(id)+'</div>';}
+const appIcon=id=>{try{const _oi=window.OrionIcons&&window.OrionIcons.html(id);if(_oi)return _oi}catch(e){}if(!(typeof ICONURI!=='undefined'&&ICONURI[id])&&typeof window.__premIcon==='function'){try{ICONURI[id]=window.__premIcon(id)}catch(e){}}return (typeof ICONURI!=='undefined'&&ICONURI[id])?'<img class="ico" alt="" draggable="false" src="'+ICONURI[id]+'"'+(APPICONFX[id]?' style="filter:'+APPICONFX[id]+'"':'')+'>':'<div class="ico" style="background:linear-gradient(135deg,'+appCol(id)[0]+','+appCol(id)[1]+');color:#fff">'+appGlyph(id)+'</div>';}
 /* ORION system mark: four overlapping glowing orbs on glass - his own v5 artwork, the set in
    orion-mark-v5-from-his-image (framed tile for app icons, frameless orbs for the bar and dock).
    The shell never redraws it: every surface points at the approved PNG so there is one mark, not a
@@ -4007,6 +4008,49 @@ async function applyUpdate(){
   on(1);const v=await (await fetch(REMOTE+'version.json?t='+Date.now(),{cache:'no-store'})).json();if(!v.version)throw new Error('bad version file');await sleep(300);done(1);
   on(2);save(true);if(reg&&(reg.waiting||reg.installing)){const sw=reg.waiting||reg.installing;await new Promise(res=>{const go=()=>{if(sw.state==='installed'){sw.postMessage('SKIP_WAITING');res()}else if(sw.state==='activated')res()};sw.addEventListener('statechange',go);go();setTimeout(res,6000)})}await sleep(300);done(2);
   on(3);await sleep(450);done(3);sessionStorage.setItem('orion.updated',v.version);location.reload()})}catch(e){toast(t('update_failed')+e.message)}}
+/* ---------- icon families: the picker owns the art, the shell owns the repaint ---------- */
+function iconFamTheme(){try{return document.documentElement.classList.contains('light')?'l':'d'}catch(e){return 'd'}}
+function iconFamLocalize(host){
+ try{
+  if(!window.OrionIcons)return;
+  OrionIcons.families.forEach(function(f){
+   var n=t('icf_'+f.key+'_n'),d=t('icf_'+f.key+'_d');
+   if(n&&n!=='icf_'+f.key+'_n')f.name=n;
+   if(d&&d!=='icf_'+f.key+'_d')f.note=d;
+  });
+  if(!host)return;
+  host.querySelectorAll('.oifam-card').forEach(function(c){
+   var f=OrionIcons.get(c.dataset.key);if(!f)return;
+   var n=c.querySelector('.oifam-name'),d=c.querySelector('.oifam-note');
+   if(n)n.textContent=f.key+' \u00b7 '+f.name;
+   if(d)d.textContent=f.note;
+  });
+  var ft=host.querySelector('.oifam-foot');if(ft)ft.textContent=t('icf_foot');
+ }catch(e){}
+}
+function repaintIcons(){
+ try{if($('#launcher')){closeLauncher();openLauncher()}}catch(e){}
+ try{if(typeof renderDock==='function')renderDock()}catch(e){}
+ try{WINS.forEach(function(w){try{if(w.render)w.render()}catch(e){}})}catch(e){}
+ try{if(typeof buildBar==='function')buildBar()}catch(e){}
+ try{if(typeof drawWidgets==='function')drawWidgets()}catch(e){}
+}
+try{
+ if(window.OrionIcons){
+  OrionIcons.theme=iconFamTheme;
+  OrionIcons.writeSetting=function(k,v){try{S.settings.iconfam=v;save()}catch(e){}};
+  OrionIcons.onChange=function(){repaintIcons()};
+ }
+}catch(e){}
+(function(){
+ function mountIcons(){document.querySelectorAll('#iconfam').forEach(function(h){
+  if(h.dataset.m)return;h.dataset.m='1';
+  try{OrionIcons.init(S.settings.iconfam);OrionIcons.mount(h);iconFamLocalize(h)}catch(e){}
+ })}
+ try{new MutationObserver(mountIcons).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ try{new MutationObserver(function(){repaintIcons()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountIcons);else mountIcons();
+})();
 /* ---------- settings ---------- */
 function renderSettings(w){
  const b=w.body,s=S.settings;const ACC=['#7c8cff','#4ee0ff','#3ddc97','#ff8a5b','#ff5f6d','#d77bff'];
@@ -4970,6 +5014,7 @@ btn('reset','sys','s3_reset','factory reset erase',async()=>{
 seg('theme','pers','s3_theme','dark light mode',()=>S.settings.theme,v=>{setMode(v);toast(t('theme_toast'))},[['dark','st_dark'],['light','st_light']]);
 custom('look','pers','s3_look','look shape theme','looks','s3_look_d');
 custom('wall','pers','s3_wall','wallpaper background','walls');
+custom('iconfam','pers','icons','icons app art','icons');
 seg('fs','pers','s3_fs','text size font',()=>S.settings.fs,v=>{S.settings.fs=+v;save();applyTheme()},[[14,'14'],[16,'16'],[18,'18'],[20,'20']]);
 info('langcur','pers','st_lang','language locale',()=>langNative(S.lang)+' · '+(S.lang==='en'?t('lng_source'):tn('lng_cover',langStats(S.lang))));
 btn('lang','pers','lng_change','change language locale',()=>openLangPicker());
@@ -5136,6 +5181,7 @@ function rowHTML(c,showCat){
   case 'info':{const v=c.val?(typeof c.val==='function'?c.val():c.val):'';ctl='<span class="st3v" data-iv="'+c.id+'">'+esc(String(v))+'</span>';break}
   case 'bars':ctl='<div class="bars3">'+(window.AP_BARS||[]).map(function(x){var on=(+((S.settings.mx||{}).dstyle)||9)===x[0];return '<button class="br3'+(on?' on':'')+'" data-brk="'+x[0]+'" aria-pressed="'+(on?'true':'false')+'"><span class="brp" data-bar="'+x[0]+'"><i></i><i></i><i></i></span><b>'+x[0]+'</b><span class="brn">'+esc(isAr()?x[2]:x[1])+'</span></button>'}).join('')+'</div>';break;
   case 'looks':ctl='<div class="looks3">'+LOOKS.map(l=>'<button class="lk3 '+(S.settings.look===l.id?'on':'')+'" data-lk="'+l.id+'"><span class="lkw w'+l.wall+'"></span><b>'+esc(isAr()?l.ar:l.en)+'</b></button>').join('')+'</div>';break;
+  case 'icons':ctl='<div id="iconfam" class="icf3"></div>';break;
   case 'walls':ctl='<div class="wls3">'+(window.WALLPICK||[0,1,2,3]).map(i=>'<button class="wl3 '+(S.settings.wall===i?'on':'')+'" data-wl="'+i+'" aria-label="'+esc(t('s3_wall'))+' '+i+'"><span class="wall '+(i>=201?'wx wx'+i:'w'+i)+'"></span></button>').join('')+'</div>';break;
   case 'lim':ctl='<div class="lim3" id="lim3">'+limRows()+'</div>';break;
   case 'accents':ctl='<div class="acs3">'+['#7c8cff','#4ee0ff','#3ddc97','#ff8a5b','#ff5f6d','#d77bff'].map(a=>'<button class="ac3 '+(S.settings.accent===a?'on':'')+'" data-ac="'+a+'" style="background:'+a+'" aria-label="'+a+'"></button>').join('')+'</div>';break;
@@ -5145,7 +5191,7 @@ function rowHTML(c,showCat){
   case 'pw':ctl='<div class="fl3"><input class="inp" id="st3pw" type="password" autocomplete="new-password" aria-label="'+lab+'"><button class="btn sm" data-bt="pwsave">'+esc(t('s3_save'))+'</button></div>';break;
   case 'perm':ctl='<div class="pm3">'+[['camera','s3_p_cam'],['microphone','s3_p_mic'],['geolocation','s3_p_geo'],['notifications','s3_p_notif'],['clipboard-read','s3_p_clip']].map(p=>'<div class="pmr"><span>'+esc(t(p[1]))+'</span><b data-pm="'+p[0]+'">…</b></div>').join('')+'<button class="btn sm" data-bt="askperm">'+esc(t('s3_p_ask'))+'</button><div class="st3d">'+esc(t('s3_p_ask_d'))+'</div></div>';break;
  }
- return '<div class="st3row'+(c.type==='looks'||c.type==='walls'||c.type==='keys'||c.type==='perm'||c.type==='mutes'||c.type==='lim'?' wide':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
+ return '<div class="st3row'+(c.type==='looks'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='mutes'||c.type==='lim'?' wide':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
 }
 function kbKeys(s){const m=(S.settings.mx||{}).kb||{};const over=m[s.id];return s.keys.map(k=>/^Ctrl\+Alt/.test(k)&&over?over:k)}
 function permState(n){return new Promise(r=>{try{navigator.permissions.query({name:n}).then(p=>r(p.state)).catch(()=>r('na'))}catch(e){r('na')}})}
@@ -6547,7 +6593,7 @@ install_it:'Install it',
 restart_2:'Restart',
 update_failed:'Update failed: ',
 looks_and_theme:'Looks and theme',
-updates:'Updates',
+updates:'Updates',icons:'Icons',icf_foot:'Applies to the dock, app grid, taskbar and store rows. Icons are 512px drawings, so they stay sharp at any size.',icf_1_n:'Solid on a gradient tile',icf_1_d:'Glossy gradient tile, white glyph.',icf_2_n:'Monoline outline',icf_2_d:'Pale tile, drawn line glyph.',icf_3_n:'Duotone, no tile',icf_3_d:'Tinted disc, no tile.',icf_4_n:'Frosted glass, dark plate',icf_4_d:'Dark glass, solid inner plate, white glyph.',icf_4b_n:'Frosted glass, light plate',icf_4b_d:'Glass 4 with the family 1 silhouette inside.',icf_5_n:'Flat solid, bold geometry',icf_5_d:'Flat colour tile, no shading.',icf_6_n:'Soft clay',icf_6_d:'Low-contrast pastel tile.',icf_7_n:'Bare glyph, no tile',icf_7_d:'No tile, colour glyph on the wallpaper.',icf_8_n:'Line-art on card',icf_8_d:'Cream tile, black line glyph.',icf_9_n:'Dark tile, neon accent',icf_9_d:'Black tile, neon line glyph.',icf_10_n:'Sticker, die-cut',icf_10_d:'Single-hue flat glyph.',
 your_installed_system_is_erased:'Your installed system is erased.',
 every_file_and_note_in_orion_is_dele:'Every file and note in ORION is deleted.',
 settings_return_to_defaults_and_you:'Settings return to defaults and you go back to the installer.',
@@ -6727,7 +6773,7 @@ install_it:'تثبيتها',
 restart_2:'إعادة التشغيل',
 update_failed:'فشل التحديث: ',
 looks_and_theme:'المظهر والسمة',
-updates:'التحديثات',
+updates:'التحديثات',icons:'الأيقونات',icf_foot:'يطبَّق على الشريط وشبكة التطبيقات وشريط المهام وصفوف المتجر. الأيقونات رسوم 512 بكسل، فتبقى حادة بأي حجم.',icf_1_n:'بلاطة متدرّجة بلمعة',icf_1_d:'بلاطة متدرّجة لامعة ورمز أبيض.',icf_2_n:'خط أحادي رقيق',icf_2_d:'بلاطة باهتة ورمز مرسوم بخط واحد.',icf_3_n:'لونان بلا بلاطة',icf_3_d:'قرص ملوّن بلا بلاطة.',icf_4_n:'زجاج مصنفر بلوحة داكنة',icf_4_d:'زجاج داكن ولوحة داخلية صلبة ورمز أبيض.',icf_4b_n:'زجاج مصنفر بلوحة فاتحة',icf_4b_d:'زجاج العائلة 4 مع ظل العائلة الأولى في وسطه.',icf_5_n:'مسطّح صلب بهندسة جسورة',icf_5_d:'بلاطة بلون واحد بلا تظليل.',icf_6_n:'طيني ناعم',icf_6_d:'بلاطة باستيل منخفضة التباين.',icf_7_n:'رمز عارٍ بلا بلاطة',icf_7_d:'بلا بلاطة، رمز ملوّن على الخلفية.',icf_8_n:'رسم خطي على بطاقة',icf_8_d:'بطاقة كريمية ورمز خطي أسود.',icf_9_n:'بلاطة داكنة بلمسة نيون',icf_9_d:'بلاطة سوداء ورمز خطي نيون.',icf_10_n:'ملصق مقصوص',icf_10_d:'رمز مسطّح بلون واحد.',
 your_installed_system_is_erased:'يُمسح النظام المثبّت.',
 every_file_and_note_in_orion_is_dele:'تُحذف كل الملفات والملاحظات في ORION.',
 settings_return_to_defaults_and_you:'تعود الإعدادات إلى الافتراضي وترجع إلى المثبّت.',
@@ -7099,7 +7145,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v231';
+var BUILD='orion-web-v232';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v217",
+ "build": "orion-web-v218",
  "notes": [
   {
-   "en": "The DATUM account control keeps its own size in the bar: it is a square at phone width instead of being squeezed to ORION's old height.",
-   "ar": "عنصر حساب DATUM يحتفظ بحجمه في الشريط: أصبح مربعًا عند عرض الهاتف بدل أن يُضغط إلى ارتفاع ORION القديم."
+   "en": "ORION now wears its own mark everywhere: the four glowing orbs on glass, in the bar, the launcher, About ORION, the opening screen, the favicon, the app icon and the share card. The old ribbon is gone from the system.",
+   "ar": "أوريون الآن يحمل علامته هو في كل مكان: الكرات الأربع المتوهجة على الزجاج، في الشريط والمشغّل و«عن أوريون» وشاشة الافتتاح وأيقونة التطبيق وبطاقة المشاركة. الشريط القديم أُزيل من النظام."
   }
  ],
  "exe": {

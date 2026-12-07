@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v219",
+ "build": "orion-web-v220",
  "notes": [
   {
-   "en": "The shell's image fallback pointed at a file the system does not ship; it now points at the ORION mark. The service worker also keeps the identity art offline, so the icon and the bar mark survive a cold start with no network.",
-   "ar": "مسار الاحتياط لصور الواجهة كان يشير إلى ملف غير موجود في النظام، والآن يشير إلى علامة أوريون. كما يحفظ عامل الخدمة صور الهوية دون اتصال، فتبقى الأيقونة وعلامة الشريط ظاهرة عند الإقلاع بدون شبكة."
+   "en": "Portrait phones get phone sizes: a 46px window title bar, window dots with a 43px thumb target, launcher labels at 11.5px, and settings rows a thumb can hit. The desktop layout is untouched.",
+   "ar": "الهاتف بالوضع الرأسي صار بمقاسات هاتف: شريط عنوان بارتفاع 46 بكسل، وأزرار النافذة بمساحة لمس 43 بكسل، وأسماء التطبيقات 11.5 بكسل، وصفوف الإعدادات تكفي لإصبع. تصميم سطح المكتب كما هو."
   }
  ],
  "exe": {

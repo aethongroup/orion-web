@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v219">
+<meta name="build" content="orion-web-v220">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,7 +1574,7 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=219"></script>
+<script src="orion-open.js?v=220"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2783,7 +2783,7 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v219';
+const VER='0.3.3', BUILD='orion-web-v220';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7093,7 +7093,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v219';
+var BUILD='orion-web-v220';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -7940,6 +7940,31 @@ body{overscroll-behavior:none}
 #launcher .smhead{padding:15px 16px}
 #launcher .smwrap{padding:14px 14px 56px}
 @media (max-width:760px){#launcher .smcard{width:100%;border-radius:16px}}
+
+/* ---------- portrait phone: touch sizes, not desktop sizes ---------- */
+@media (max-width:560px) and (orientation:portrait){
+  /* the window dots stay 13px drawn, but the thing a thumb hits is 43px */
+  .dot:before{inset:-15px}
+  /* a title bar a thumb can grab and a finger can aim at */
+  .tb{height:46px}
+  .tb .tt{font-size:.92em}
+  /* launcher labels: 10.5px is a desktop label, not a phone label */
+  .homegrid .hg span{font-size:11.5px;line-height:1.25;max-width:80px}
+  .homegrid .hg{padding:8px 2px}
+  /* settings rows and the app's own nav rail: aimable with a thumb */
+  .st3 .st3c2{min-height:40px}
+  .st3s{width:46px}
+  .st3 .st3nav button{min-height:40px}
+  /* a window on a phone is a sheet: it uses the width it has */
+  .win{max-height:calc(100% - 96px)}
+  .win .wbody,.win .wcontent{overscroll-behavior:contain}
+  /* the dock keeps its own height but every item is a 44px target */
+  .tb-pins .mdk,.tb-tasks .mdk,.tb-start .mdk{min-width:40px;min-height:40px}
+}
+@media (max-width:400px) and (orientation:portrait){
+  .homegrid .hg span{font-size:11px;max-width:72px}
+  .tb{height:44px}
+}
 </style>
 <script id="v52kb">
 /* keyboard inset: the visual viewport shrinks when the soft keyboard opens */

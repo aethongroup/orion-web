@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v226">
+<meta name="build" content="orion-web-v227">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1574,7 +1574,7 @@ html.light #wall.w209,#wall.wx209{background-image:url(wall/209-drape-phone-ligh
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=226"></script>
+<script src="orion-open.js?v=227"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2783,7 +2783,7 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v226';
+const VER='0.3.3', BUILD='orion-web-v227';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -5544,7 +5544,7 @@ function drawPermInd(){
 setInterval(drawPermInd,1500);
 /* the log app */
 setTimeout(()=>{
- registerApp({id:'net',w:760,h:520,single:true,name:{en:'Network',ar:'نشاط الشبكة'},
+ registerApp({id:'net',w:760,h:520,single:true,name:{en:'Network',ar:'الشبكة'},
   render(win){
    const rows=NETL.log.slice(0,200);
    const fmt=ts=>new Date(ts).toLocaleTimeString(isAr()?'ar-EG-u-nu-latn':'en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -5554,7 +5554,7 @@ setTimeout(()=>{
   },
   css:'.app-net{background:var(--bg2)!important;color:var(--tx)}.app-net .nets.bad{color:var(--bad)}.app-net .nethd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.86em}.app-net .nethd span{color:var(--tx2)}.app-net .nettbl{overflow:auto;height:calc(100% - 44px)}.app-net .netr{display:grid;grid-template-columns:14px 74px 58px 1fr 50px 54px;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);font-size:.78em;font-family:ui-monospace,Menlo,monospace;align-items:center}.app-net .netu{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}.app-net .nets{text-align:end}.app-net .netk{font-weight:700;color:var(--tx2)}.app-net .netr.fail{background:repeating-linear-gradient(135deg,rgba(255,95,109,.10) 0 6px,transparent 6px 12px);box-shadow:inset 3px 0 0 var(--bad)}.app-net .netr.fail .netk{color:var(--bad)}.app-net .nets.ok{color:var(--ok)}.app-net .netd{text-align:end;color:var(--tx2)}.app-net .netempty{display:grid;place-items:center;height:calc(100% - 44px);color:var(--tx2);font-size:.9em;padding:0 24px;text-align:center}'});
  registerStrings({en:{net_title:'Network',net_entries:'entries',net_none:'No requests from the shell yet. This page records only traffic ORION itself makes; it cannot see what other tabs or apps do.'},
-  ar:{net_title:'نشاط الشبكة',net_entries:'مدخل',net_none:'لا توجد طلبات من الواجهة بعد. تسجّل هذه الصفحة حركة ORION نفسه فقط، ولا ترى ما تفعله التبويبات أو التطبيقات الأخرى.'}});
+  ar:{net_title:'الشبكة',net_entries:'مدخل',net_none:'لا توجد طلبات من الواجهة بعد. تسجّل هذه الصفحة حركة ORION نفسه فقط، ولا ترى ما تفعله التبويبات أو التطبيقات الأخرى.'}});
 },0);
 
 /* ===== ORION apps: image viewer, PDF viewer, clock and calendar, weather, browser, media player ===== */
@@ -5590,7 +5590,7 @@ setTimeout(()=>{
     ar:{
       v_title:'عارض الصور',v_none:'لا توجد صور في الملفات بعد.',v_fit:'ملاءمة',v_actual:'الحجم الحقيقي',
       pdf_title:'عارض PDF',pdf_none:'لا توجد ملفات PDF في الملفات بعد.',pdf_open:'فتح في تبويب جديد',
-      clk_title:'الساعة والتقويم',clk_today:'اليوم',
+      clk_title:'الساعة',clk_today:'اليوم',
       wx_title:'الطقس',wx_loading:'جارٍ قراءة الطقس...',wx_fail:'تعذّر الوصول إلى خدمة الطقس.',wx_retry:'إعادة المحاولة',
       wx_wind:'الريح',wx_hum:'الرطوبة',wx_feels:'الإحساس',wx_place:'القاهرة',wx_clear:'صافٍ',wx_partly:'غائم جزئيًا',wx_fog:'ضباب',wx_rain:'مطر',wx_snow:'ثلج',wx_showers:'زخات مطر',wx_storm:'عاصفة رعدية',
       br_title:'المتصفح',br_go:'اذهب',br_hint:'اكتب عنوانًا',br_ext:'فتح خارجي',br_ext_h:'لم يتم تأكيد التحميل',br_ext_d:'لم يستطع ORION تأكيد تحميل هذه الصفحة. قد يكون الموقع لا يسمح بعرضه داخل صفحة أخرى، أو قد تكون الشبكة قد تعطّلت. افتحه في تبويب متصفح كامل للتحقق.',br_ext_btn:'فتح خارجي',
@@ -5759,7 +5759,7 @@ setTimeout(()=>{
     win.clean.push(function(){try{URL.revokeObjectURL(s.url)}catch(e){}});
   },css:''});
 
-  registerApp({id:'clock',w:600,h:540,single:true,name:{en:'Clock',ar:'الساعة والتقويم'},render:function(win){
+  registerApp({id:'clock',w:600,h:540,single:true,name:{en:'Clock',ar:'الساعة'},render:function(win){
     var b=win.body,s=win.st; if(!('m' in s))s.m=null;
     function loc(){try{return document.documentElement.lang||'en'}catch(e){return 'en'}}
     function draw(){
@@ -6005,7 +6005,7 @@ setTimeout(()=>{
     all.forEach(function(x){out.set(x,q);q+=x.length});
     return out;
   }
-  registerApp({id:'arc',w:760,h:560,multi:true,name:{en:'Archive',ar:'مدير الأرشيف'},render:function(win){
+  registerApp({id:'arc',w:760,h:560,multi:true,name:{en:'Archive',ar:'الأرشيف'},render:function(win){
     var b=win.body,s=win.st;
     if(!s.list)s.list=picsWalk(home(),/\.(zip)$/i,[]);
     if(!s.src)s.src=home()+'/Documents';
@@ -6065,9 +6065,9 @@ setTimeout(()=>{
   var APPDESC={files:['File manager','متصفح الملفات'],term:['Terminal','الطرفية'],notes:['Notes','الملاحظات'],
     set:['Settings','الإعدادات'],mon:['System monitor','مراقب النظام'],calc:['Calculator','الحاسبة'],
     about:['About this system','حول النظام'],edit:['Text editor','محرر النصوص'],view:['Image viewer','عارض الصور'],
-    pdf:['PDF reader','قارئ PDF'],clock:['Clock','الساعة والتقويم'],weather:['Weather','الطقس'],
+    pdf:['PDF reader','قارئ PDF'],clock:['Clock','الساعة'],weather:['Weather','الطقس'],
     browse:['Browser','المتصفح'],media:['Media player','مشغّل الوسائط'],cam:['Camera','الكاميرا'],
-    arc:['Archive','مدير الأرشيف'],shot:['Screenshot','لقطة الشاشة'],store:['Store','المتجر']};
+    arc:['Archive','الأرشيف'],shot:['Screenshot','لقطة الشاشة'],store:['Store','المتجر']};
   registerApp({id:'store',w:760,h:580,single:true,name:{en:'Store',ar:'المتجر'},render:function(win){
     var b=win.body,s=win.st;
     if(s.q===undefined)s.q='';
@@ -7093,7 +7093,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v226';
+var BUILD='orion-web-v227';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

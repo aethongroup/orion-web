@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v226",
+ "build": "orion-web-v227",
  "notes": [
   {
-   "en": "The language switch is a real 40px control on a phone: two rules were hiding the tray and every button in it under 560px. Arabic is one tap away on the device he holds.",
-   "ar": "مفتاح اللغة عنصر حقيقي بمساحة 40 بكسل على الهاتف: قاعدتان كانتا تخفيان شريط الأدوات وكل أزراره تحت 560 بكسل. العربية الآن بلمسة واحدة على الجهاز الذي يحمله."
+   "en": "The three shortened app names now read short in Arabic too - الساعة, الأرشيف, الشبكة - so the Arabic launcher keeps one line per tile like the English one.",
+   "ar": "الأسماء الثلاثة القصيرة صارت قصيرة بالعربية أيضًا - الساعة، الأرشيف، الشبكة - فيبقى كل اسم في سطر واحد كما في الإنجليزية."
   }
  ],
  "exe": {

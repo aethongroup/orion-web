@@ -94,6 +94,13 @@ index = {}
 for code, d in langs.items():
     json.dump(d, open(os.path.join(OUT, code + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     index[code] = {'keys': len(d)}
+# This tool parses inline dictionaries, which the tree no longer carries (they live in lang/*.json now),
+# so it finds nothing and used to write {} over lang/index.json - which emptied the released language
+# picker to two languages on 2026-12-08. It refuses to write an empty index instead: the producer for
+# lang/index.json is tools/lang_index.py.
+if not index:
+    print('extract_lang: found no inline dictionaries, so it will not write lang/index.json; run tools/lang_index.py instead', file=sys.stderr)
+    sys.exit(1)
 json.dump(index, open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
 # ---- verify what landed on disk ----

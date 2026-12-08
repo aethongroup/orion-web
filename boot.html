@@ -13,14 +13,12 @@
   --ac:#7c8cff; --ac2:#4ee0ff;
   /* The four orb colours, sampled from orion-taskbar-orbs-256.png. The circles converge into the
      mark, so they carry the mark's own colours and never follow the session accent. The accent moves
-     the glow, the ring, the tile shadow and the progress bar instead. */
+     the glow, the ring and the progress bar instead. */
   --o1:#0540da; --o2:#980dc1; --o3:#029f9a; --o4:#db480d;
   --ground:#07090f; --ink:#e8ecf7; --dim:#8b93a7; --line:rgba(255,255,255,.10);
-  --tile:rgba(255,255,255,.05); --tileline:rgba(255,255,255,.13);
 }
 html[data-theme="light"]{
   --ground:#f4f6fb; --ink:#141821; --dim:#5b6376; --line:rgba(16,20,30,.10);
-  --tile:rgba(16,20,30,.035); --tileline:rgba(16,20,30,.13);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--ground);color:var(--ink);
@@ -30,10 +28,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ground);color:va
   background:radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--ac) 30%, transparent), transparent 64%);
   filter:blur(28px);opacity:0;will-change:opacity,transform}
 #mark{position:relative;width:46vmin;height:46vmin}
-#tile{position:absolute;inset:0;border-radius:26%;background:var(--tile);border:1px solid var(--tileline);
-  opacity:0;will-change:opacity,transform;
-  box-shadow:0 0 0 1px color-mix(in srgb, var(--ac) 20%, transparent) inset,
-             0 26px 90px -34px color-mix(in srgb, var(--ac) 65%, transparent)}
 .layer{position:absolute;inset:0;will-change:transform}
 #layerA{z-index:2}
 #layerB{z-index:1}
@@ -68,11 +62,10 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
 <div id="stage">
   <div id="glow"></div>
   <div id="mark" role="img" aria-label="ORION">
-    <div id="tile"></div>
     <div class="layer" id="layerA"><div class="orb" id="o1"><i></i></div><div class="orb" id="o3"><i></i></div></div>
     <div class="layer" id="layerB"><div class="orb" id="o2"><i></i></div><div class="orb" id="o4"><i></i></div></div>
     <div id="ring"></div>
-    <img id="realmark" alt="" aria-hidden="true" src="orion-mark-96.png?v=320">
+    <img id="realmark" alt="" aria-hidden="true" src="orion-mark-96.png?v=321">
   </div>
 </div>
 <div id="foot">
@@ -133,7 +126,7 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
 
   var $=function(s){return document.querySelector(s)};
   var o1=$('#o1'),o2=$('#o2'),o3=$('#o3'),o4=$('#o4'),layerA=$('#layerA'),layerB=$('#layerB'),
-      tile=$('#tile'),ring=$('#ring'),glow=$('#glow'),word=$('#wordmark'),fill=$('#fill'),status=$('#status'),
+      ring=$('#ring'),glow=$('#glow'),word=$('#wordmark'),fill=$('#fill'),status=$('#status'),
       real=$('#realmark');
 
   var anims=[];
@@ -155,8 +148,6 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
     ],{duration:1050,delay:((i-ORD+4)%4)*90});
   });
 
-  /* the mark is built, not revealed: the tile and its rim arrive as the circles land */
-  anim(tile,[{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'scale(1)'}],{duration:420,delay:760,easing:'cubic-bezier(.2,.8,.2,1)'});
   anim(ring,[{opacity:0,transform:'scale(.84)'},{opacity:1,transform:'scale(1)'}],{duration:540,delay:820,easing:'cubic-bezier(.2,.8,.2,1)'});
   anim(glow,[{opacity:0,transform:'scale(.88)'},{opacity:1,transform:'scale(1)'}],{duration:720,delay:700,easing:'ease-out'});
   anim(word,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:430,delay:950,easing:'ease-out'});

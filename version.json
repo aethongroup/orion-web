@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v320",
+ "build": "orion-web-v321",
  "notes": [
+  {
+   "en": "Opening screen: the rounded tile behind the mark is gone. The four orbs sit straight on the background, with only the ring and the glow, which are what follow the launch colour.",
+   "ar": "شاشة البدء: أُزيل المربّع المستدير خلف العلامة. الكرات الأربع تجلس على الخلفية مباشرة، ولم يبقَ سوى الحلقة والتوهّج، وهما ما يتبع لون التشغيل."
+  },
   {
    "en": "Opening screen: the four circles carry the mark's own orb colours, and the screen settles on the mark file itself, so what it rests on is what the dock and the About row draw. The colour that changes on every launch is now the glow, the ring and the order the circles arrive in.",
    "ar": "شاشة البدء: الكرات الأربع تحمل ألوان علامة ORION نفسها، والشاشة تستقرّ على ملف العلامة ذاته، فما تراه هو ما يرسمه الشريط وسطر «عن ORION». واللون الذي يتغيّر في كل تشغيل صار هو التوهّج والحلقة وترتيب وصول الكرات."

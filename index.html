@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v269">
+<meta name="build" content="orion-web-v270">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1586,8 +1586,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=269"></script>
-<script src="wallmotion.js?v=269"></script>
+<script src="orion-open.js?v=270"></script>
+<script src="wallmotion.js?v=270"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -1650,7 +1650,7 @@ html.light[data-look="2"] .topbar .tbtn{color:var(--tx)}</style>
 }
 @media (max-width:380px){
  /* 10px is the floor: below it a label stops being readable, and only there does it ellipsis */
- .homegrid .hg span{font-size:10px!important;line-height:1.2!important;max-width:100%!important}
+ .homegrid .hg span{font-size:10px;line-height:1.2;max-width:100%}
 }
 @media (max-width:430px){#gmore{display:flex}
 .homegrid{grid-auto-rows:auto;row-gap:10px;padding-bottom:10px}
@@ -2818,11 +2818,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=269"></script>
+<script src="orion-icons.js?v=270"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v269';
+const VER='0.3.3', BUILD='orion-web-v270';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7217,7 +7217,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v269';
+var BUILD='orion-web-v270';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8101,7 +8101,9 @@ body{overscroll-behavior:none}
 /* A label wraps at a space, never inside a word: a mid-word break with no hyphen reads as a typo.
    A single word that will not fit shrinks with the viewport down to a 10px floor on the narrowest
    phones, and only at that floor does it end in an ellipsis. */
-.homegrid .hg span{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:none;font-size:11px;line-height:14px;height:auto;max-height:28px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;unicode-bidi:plaintext;text-overflow:ellipsis}
+.homegrid .hg span{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:none;font-size:11px;line-height:14px;height:auto;max-height:28px;display:block;overflow:hidden;text-align:center;unicode-bidi:plaintext;text-overflow:ellipsis}
+/* the floor: a label that still will not fit at 10px ends in an ellipsis on one line, never mid-word */
+.homegrid .hg span.tight{white-space:nowrap;max-height:14px}
 
 @media (max-width:560px) and (orientation:portrait){
   /* four tiles to a row at any phone width, and the launcher stops above the widget stack
@@ -8191,7 +8193,7 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 @media (max-width:430px){
  .homegrid{grid-auto-rows:auto!important;row-gap:10px!important;padding-bottom:12px!important}
  .homegrid .hg img,.homegrid .hg svg{width:36px!important;height:36px!important}
- .homegrid .hg span{font-size:10.5px!important;line-height:1.15!important;max-width:100%!important;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .homegrid .hg span{font-size:10.5px;line-height:1.15;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
  /* a 70px label box broke German words in the middle ("Einstellunge/n", "Medienplaye/r") because the
     only way to fit them was to break anywhere. The label may use the whole tile now, and a word that
     still does not fit hyphenates at a syllable instead of being cut. */
@@ -8213,7 +8215,27 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
    that laid the box out 22px differently from Chrome turned a JS-computed max-height into four
    clipped labels. This script only says whether there is more below. */
 (function(){
- function upd(){try{var g=document.querySelector('.homegrid'),m=document.getElementById('gmore');if(!g||!m)return;var more=(g.scrollHeight-g.clientHeight-g.scrollTop)>6;m.style.opacity=more?'1':'0'}catch(e){}}
+ /* A label wraps at spaces only. If its longest word is wider than the tile, the label shrinks in
+    half-pixel steps to a 10px floor; below that it ends in an ellipsis on one line. Measuring is the
+    only way to honour both halves of that rule, so it is measured, and it re-runs whenever the grid
+    or the viewport changes. */
+ function fitLabels(){
+  try{
+   var cv=document.createElement('canvas').getContext('2d'),sp=document.querySelectorAll('.homegrid .hg span');
+   for(var i=0;i<sp.length;i++){
+    var s=sp[i];s.classList.remove('tight');s.style.fontSize='';
+    var cs=getComputedStyle(s),base=parseFloat(cs.fontSize)||11,floor=10,boxW=s.clientWidth;
+    if(!boxW)continue;
+    var words=(s.textContent||'').trim().split(/\s+/),size=base,width=0;
+    function widest(sz){cv.font=cs.fontWeight+' '+sz+'px '+cs.fontFamily;var w=0;for(var j=0;j<words.length;j++){var t=cv.measureText(words[j]).width;if(t>w)w=t}return w}
+    width=widest(size);
+    while(width>boxW+1&&size>floor){size=Math.max(floor,size-0.5);width=widest(size)}
+    if(size<base)s.style.fontSize=size+'px';
+    if(width>boxW+1)s.classList.add('tight');
+   }
+  }catch(e){}
+ }
+ function upd(){fitLabels();try{var g=document.querySelector('.homegrid'),m=document.getElementById('gmore');if(!g||!m)return;var more=(g.scrollHeight-g.clientHeight-g.scrollTop)>6;m.style.opacity=more?'1':'0'}catch(e){}}
  function mk(){try{if(document.getElementById('gmore'))return upd();var d=document.createElement('div');d.id='gmore';d.setAttribute('aria-hidden','true');d.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';(document.getElementById('os')||document.body).appendChild(d);upd()}catch(e){}}
  document.addEventListener('scroll',upd,true);
  addEventListener('resize',upd);
@@ -8221,7 +8243,7 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
  if(window.visualViewport){visualViewport.addEventListener('resize',upd);visualViewport.addEventListener('scroll',upd)}
  try{var host=document.getElementById('desktop');if(host&&window.MutationObserver)new MutationObserver(function(){upd()}).observe(host,{childList:true,subtree:true})}catch(e){}
  try{if(window.ResizeObserver){var ro=new ResizeObserver(function(){upd()}),g0=document.querySelector('.homegrid');if(g0)ro.observe(g0)}}catch(e){}
- addEventListener('load',upd);
+ addEventListener('load',function(){upd();fitLabels()});
  function boot(){mk();upd();setTimeout(upd,300);setTimeout(upd,1200)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
  setInterval(upd,2000);

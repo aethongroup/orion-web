@@ -111,8 +111,24 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
   /* Every label below is a pack key. The English literals here are only the last resort if both
      fetches fail: the strings themselves live in lang/en.json and in the packs, never in this file. */
   var T={boot:'Starting ORION…',merge:'Building the mark',load:'Loading the system',ready:'Ready'};
-  var SAID=[[0,'boot'],[0.75,'merge'],[1.45,'load'],[2.40,'ready']];
-  function labelAt(t){ var k=SAID[0][1]; for(var i=0;i<SAID.length;i++) if(t>=SAID[i][0]) k=SAID[i][1]; return T[k]; }
+  /* The opening plays in full however fast or slow the machine is, and it does not end on its own
+     clock. The motion runs to its last frame and then holds there, still saying it is loading, until
+     the system says it is up: window.orionBootReady() is that call. Ready can only ever shorten the
+     wait, never skip the motion, so a machine that boots faster than the animation still sees all of
+     it. The one thing the screen never does is invent progress: the bar stops just short and waits. */
+  var READY=(function(){ var r=parseFloat(q.get('ready')); return isFinite(r)&&r>0?r:DUR; })();
+  function done(t){ return t>=Math.max(DUR,READY); }
+  function labelAt(t){
+    if(done(t)) return T.ready;
+    if(t>=1.45) return T.load;
+    if(t>=0.75) return T.merge;
+    return T.boot;
+  }
+  function barAt(t){
+    if(done(t)) return 100;
+    if(t>=DUR) return 92;
+    return Math.round(9200*Math.min(1,t/DUR))/100;
+  }
   function strings(){
     function get(u){ return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}) }
     return Promise.all([get('lang/en.json'), LANG==='en'?Promise.resolve(null):get('lang/'+LANG+'.json')])
@@ -170,20 +186,18 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
   anim(layerA,[{opacity:1},{opacity:0}],{duration:150,delay:2250,easing:'linear'});
   anim(layerB,[{opacity:1},{opacity:0}],{duration:150,delay:2250,easing:'linear'});
 
-  /* the load itself: a real progress bar, and a status line that names the stage */
-  anim(fill,[{width:'0%'},{width:'62%'}],{duration:850,delay:1100,easing:'ease-in-out'});
-  anim(fill,[{width:'62%'},{width:'100%'}],{duration:450,delay:1950,easing:'ease-out'});
-
   /* A recorder drives the page: pause everything, set the time, write the label for that instant.
      window.__seek(t) is the whole contract. Live playback stops the moment it is used. */
   var live=true;
-  window.__seek=function(t){
-    live=false;
-    t=Math.max(0,Math.min(DUR+HOLD,t));
-    anims.forEach(function(a){ try{ a.pause(); a.currentTime=t*1000; }catch(e){} });
+  function render(t){
+    anims.forEach(function(a){ try{ a.pause(); a.currentTime=Math.min(t,DUR)*1000; }catch(e){} });
+    fill.style.width=barAt(t)+'%';
     status.textContent=labelAt(t);
-  };
-  window.__meta={dur:DUR,hold:HOLD,accent:AC,order:ORD,lang:LANG,theme:THEME,frames:Math.round((DUR+HOLD)*30)};
+  }
+  window.__seek=function(t){ live=false; render(Math.max(0,Math.min(Math.max(DUR,READY)+HOLD,t))); };
+  window.orionBootReady=function(){ READY=Math.max((performance.now()-t0)/1000,DUR); };
+  window.__meta={dur:DUR,hold:HOLD,ready:READY,accent:AC,order:ORD,lang:LANG,theme:THEME,
+                 frames:Math.round((Math.max(DUR,READY)+HOLD)*30)};
 
   /* the screen does not move until its words are here, so the label and the motion share one clock */
   anims.forEach(function(a){try{a.pause()}catch(e){}});
@@ -196,7 +210,8 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
       if(!live) return;
       var t=(now-t0)/1000;
       status.textContent=labelAt(t);
-      if(t<DUR+HOLD) requestAnimationFrame(tick);
+      fill.style.width=barAt(t)+'%';
+      if(t<Math.max(DUR,READY)+HOLD) requestAnimationFrame(tick);
     })(t0);
     window.__ready=true;
     document.documentElement.dataset.boot='running';

@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v322",
+ "build": "orion-web-v323",
  "notes": [
+  {
+   "en": "Opening screen: the animation now plays in full on every machine and then holds on the finished mark, with the bar just short of complete and the status still saying it is loading, until the system is actually up. Only then does it land on Ready. A fast machine still sees the whole sequence; nothing jumps to the end.",
+   "ar": "شاشة البدء: الحركة الآن تُكمل تسلسلها كاملًا على أي جهاز، ثم تثبت على العلامة المنتهية، والشريط قريب من الاكتمال دون أن يكتمل، وسطر الحالة ما زال يقول إن النظام يُحمَّل، إلى أن يصبح النظام جاهزًا فعلًا. حينها فقط تصل إلى «جاهز». والجهاز السريع يرى التسلسل كله أيضًا؛ لا شيء يقفز إلى النهاية."
+  },
   {
    "en": "Opening screen: the four orbs keep their places through the load. The pair that turns spins on its own centre, the two in opposite directions, so no orb ever trades corners while the system loads.",
    "ar": "شاشة البدء: الكرات الأربع تبقى في مواضعها طوال التحميل. الزوج الذي يدور يدور حول مركزه، والاثنان في اتجاهين متعاكسين، فلا تتبادل أي كرة موقعها أثناء التحميل."

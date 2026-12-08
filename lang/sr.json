@@ -409,7 +409,7 @@
  "i_do_not_understand_that_i_am_a": "Ne razumem to. Ja sam mehanizam pravila koji upoređuje obrasce, a ne jezički model. Mogu da sumiram ili brojim otvorenu belešku, opišem ekran, pronađem ili otvorim stvari, promenim temu ili jezik, radim aritmetiku, sačuvam belešku i proverim ažuriranja. Recite pomoć za primere.",
  "i_found_nothing_matching_in_your": "Nisam pronašao ništa što odgovara \"{v1}\" u vašim fajlovima, beleškama ili aplikacijama.",
  "i_heard_nothing_try_again": "Nisam ništa čuo. Pokušajte ponovo.",
- "i_read_the_window_in_front_of_yo": "Čitam prozor ispred vas i odgovaram na osnovu njega. Probajte: sumiraj ovo, koliko reči, šta je na ekranu, pronađi <ime>, otvori <aplikacija>, tamni režim, 12*7, beleška: <tekst>, proveri ažuriranja. Ja sam mehanizam pravila, a ne jezički model: upoređujem obrasce, pa ću reći kada nešto ne razumem.",
+ "i_read_the_window_in_front_of_yo": "Čitam prozor ispred vas i odgovaram na osnovu njega. Probajte: sumiraj ovo, koliko reči, šta je na ekranu, pronađi <name>, otvori <app>, tamni režim, 12*7, beleška: <text>, proveri ažuriranja. Ja sam mehanizam pravila, a ne jezički model: upoređujem obrasce, pa ću reći kada nešto ne razumem.",
  "image": "slika",
  "ins_preflight": "Provera pre leta",
  "install_it": "Instaliraj",

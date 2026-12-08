@@ -546,7 +546,10 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
         if (typeof v !== 'string' || !v.trim()) continue;
         const latin = (v.match(/[A-Za-z]/g) || []).length, all = (v.match(/\p{L}/gu) || []).length || 1;
         if (latin / all > 0.9) continue; // not a translated sentence at all; another check owns that case
-        for (const m of (v.match(/[A-Za-z][A-Za-z0-9_.:\/-]{1,}/g) || [])) {
+        // A placeholder slot is not prose: <name>, <app> and <text> are the slots themselves, and a pack
+        // that localises them (<nomen>, <ime>) is still not leaking English into a sentence. Scrub the
+        // bracketed slots before scanning, so a slot can never be reported as untranslated text.
+        for (const m of (v.replace(/<[^<>]{1,40}>/g, ' ').match(/[A-Za-z][A-Za-z0-9_.:\/-]{1,}/g) || [])) {
           if (exempt.has(m) || exemptLower.has(m.toLowerCase())) continue;
           flagged.push(f.replace('.json', '') + '|' + k + '|' + m);
         }

@@ -403,7 +403,7 @@
  "i_do_not_understand_that_i_am_a": "Mwen pa konprann sa. Mwen se yon motè règ ki matche modèl, pa yon modèl lang. Mwen ka rezime oswa konte nòt ki louvri a, dekri ekran an, jwenn oswa louvri bagay, chanje tèm oswa lang, fè aritmetik, anrejistre yon nòt, epi tcheke mizajou. Di èd pou egzanp.",
  "i_found_nothing_matching_in_your": "Mwen pa jwenn anyen ki matche \"{v1}\" nan fichye, nòt oswa aplikasyon w yo.",
  "i_heard_nothing_try_again": "Mwen pa t tande anyen. Eseye ankò.",
- "i_read_the_window_in_front_of_yo": "Mwen li fenèt ki devan w lan epi m reponn apati li. Eseye: rezime sa a, konbyen mo, kisa ki sou ekran an, jwenn <non>, louvri <aplikasyon>, mòd nwa, 12*7, nòt: <tèks>, tcheke pou mizajou. Mwen se yon motè règ, pa yon modèl lang: mwen matche modèl, kidonk m ap di sa lè m pa konprann.",
+ "i_read_the_window_in_front_of_yo": "Mwen li fenèt ki devan w lan epi m reponn apati li. Eseye: rezime sa a, konbyen mo, kisa ki sou ekran an, jwenn <name>, louvri <app>, mòd nwa, 12*7, nòt: <text>, tcheke pou mizajou. Mwen se yon motè règ, pa yon modèl lang: mwen matche modèl, kidonk m ap di sa lè m pa konprann.",
  "image": "imaj",
  "ins_preflight": "Pre-vòl",
  "install_it": "Enstale l",

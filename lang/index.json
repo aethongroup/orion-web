@@ -474,8 +474,8 @@
 "ne": {
 "keys": 966,
 "tot": 966,
-"done": 964,
-"pending": 2,
+"done": 966,
+"pending": 0,
 "cognates": 0,
 "script": "other"
 },
@@ -506,8 +506,8 @@
 "pa": {
 "keys": 966,
 "tot": 966,
-"done": 964,
-"pending": 2,
+"done": 966,
+"pending": 0,
 "cognates": 0,
 "script": "other"
 },
@@ -522,8 +522,8 @@
 "ps": {
 "keys": 966,
 "tot": 966,
-"done": 964,
-"pending": 2,
+"done": 966,
+"pending": 0,
 "cognates": 0,
 "script": "other"
 },
@@ -562,16 +562,16 @@
 "sd": {
 "keys": 966,
 "tot": 966,
-"done": 964,
-"pending": 2,
+"done": 966,
+"pending": 0,
 "cognates": 0,
 "script": "other"
 },
 "si": {
 "keys": 966,
 "tot": 966,
-"done": 964,
-"pending": 2,
+"done": 966,
+"pending": 0,
 "cognates": 0,
 "script": "other"
 },
@@ -650,24 +650,24 @@
 "ta": {
 "keys": 966,
 "tot": 966,
-"done": 964,
-"pending": 2,
+"done": 966,
+"pending": 0,
 "cognates": 0,
 "script": "other"
 },
 "te": {
 "keys": 966,
 "tot": 966,
-"done": 964,
-"pending": 2,
+"done": 966,
+"pending": 0,
 "cognates": 0,
 "script": "other"
 },
 "tg": {
 "keys": 966,
 "tot": 966,
-"done": 964,
-"pending": 2,
+"done": 966,
+"pending": 0,
 "cognates": 0,
 "script": "other"
 },
@@ -738,8 +738,8 @@
 "yi": {
 "keys": 966,
 "tot": 966,
-"done": 964,
-"pending": 2,
+"done": 966,
+"pending": 0,
 "cognates": 0,
 "script": "other"
 },

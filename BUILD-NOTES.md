@@ -165,3 +165,19 @@ The gate now measures a first-run user: tools/check-walls.mjs asserts at least t
 first phone size, in the fresh profile it launches with, before any hook runs. And the lesson that found
 this is worth more than the fix: a browser harness that reuses one profile is testing a returning user
 only, and the profile that matters most is the one nobody has used yet. Probes now run both cases.
+
+Follow-on: every versioned reference comes from the build id (2026-12-08, build orion-web-v283)
+
+Every ?v= token in index.html is written by tools/stamp-build.mjs from the build string, and it prints how
+many it stamped (21 at the time of writing). This exists because manifest.webmanifest sat at ?v=218 for
+about sixty builds: a token that nothing owns drifts, and it drifts silently because nothing reads it. If
+you add a versioned reference, write it as ?v=<anything> and let the stamp own the number; do not type one.
+
+The Latin-leak gate is a ratchet (2026-12-08, build orion-web-v283)
+
+tools/check-tree.mjs flags Latin runs inside non-Latin-script packs, whole-token, exempting the shared
+latin-exemptions.json list plus ORION's own always-Latin names. The backlog was recorded in
+tools/latin-leak-baseline.json: those entries may stay, a new one fails the build, and the list prunes
+itself as leaks are fixed so it can only tighten. The rule that keeps it honest is the audit's: a token is
+exempt only with a reason in the exemptions file, and the _not_exempt words (browser, handle, listing,
+directory, online, email, settings) are deliberately not exempt.

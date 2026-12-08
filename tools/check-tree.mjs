@@ -550,7 +550,27 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       }
     }
     const uniq = [...new Set(flagged)];
-    console.log('check-tree: latin-leak report (not a failure): ' + uniq.length + ' Latin runs outside the exemption list' + (uniq.length ? ', e.g. ' + uniq.slice(0, 8).join(', ') : ''));
+    // A ratchet, not a cleanup: the backlog is recorded and may shrink, but a new Latin leak fails the
+    // build. The list is pruned automatically when entries disappear, so it can only tighten.
+    const bl = join(root, 'tools', 'latin-leak-baseline.json');
+    let base = null;
+    try { base = JSON.parse(readFileSync(bl, 'utf8')); } catch { base = null; }
+    if (!base) {
+      writeFileSync(bl, JSON.stringify({ note: 'Latin runs flagged in non-Latin-script packs when the ratchet was recorded. A run in this list may stay; a run that is not here fails the build. The list shrinks as leaks are fixed and never grows.', build, count: uniq.length, entries: uniq.sort() }, null, 1) + '\n');
+      console.log('check-tree: latin-leak baseline recorded (' + uniq.length + ' entries, tools/latin-leak-baseline.json)');
+    } else {
+      const known = new Set(base.entries || []);
+      const fresh = uniq.filter((x) => !known.has(x));
+      const gone = (base.entries || []).filter((x) => !uniq.includes(x));
+      if (gone.length) {
+        base.entries = (base.entries || []).filter((x) => uniq.includes(x));
+        base.count = base.entries.length; base.build = build;
+        writeFileSync(bl, JSON.stringify(base, null, 1) + '\n');
+        console.log('check-tree: latin-leak baseline shrank by ' + gone.length + ' to ' + base.entries.length);
+      }
+      if (fresh.length) fails.push('new Latin leak(s) in a non-Latin pack: ' + fresh.slice(0, 6).join(', ') + (fresh.length > 6 ? ' (+' + (fresh.length - 6) + ' more)' : '') + ' - fix it, or add the token to tools/latin-exemptions.json with a reason');
+      else console.log('check-tree: latin-leak ratchet ok (' + uniq.length + ' recorded, none new)');
+    }
   } catch (e) {
     console.log('check-tree: latin-leak report skipped: ' + e.message);
   }

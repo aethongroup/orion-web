@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v308",
+ "build": "orion-web-v309",
  "notes": [
+  {
+   "en": "Android apps: a new window that connects to an Android runtime on your own machine - an emulator, or a phone over its cable - and shows its screen inside ORION with touch and keyboard passed through. With no runtime it says so plainly; ORION does not run Android itself.",
+   "ar": "تطبيقات أندرويد: نافذة جديدة تتصل بمشغّل أندرويد على جهازك — محاكي أو هاتف بالكابل — وتعرض شاشته داخل ORION مع تمرير اللمس ولوحة المفاتيح. وبدون مشغّل تقول ذلك بصراحة؛ النظام لا يشغّل أندرويد بنفسه."
+  },
   {
    "en": "Short landscape: the start menu now keeps its whole pinned row above a scrollable app list at 380 px of height, instead of drawing the row over the footer buttons.",
    "ar": "الشاشة القصيرة بالعرض: قائمة البدء تحتفظ بصف التثبيت كاملًا فوق قائمة تطبيقات قابلة للتمرير عند ارتفاع ٣٨٠ بكسل، بدلًا من رسم الصف فوق أزرار التذييل."

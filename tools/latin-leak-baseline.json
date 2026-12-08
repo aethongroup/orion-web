@@ -1,7 +1,7 @@
 {
  "note": "Latin runs flagged in non-Latin-script packs when the ratchet was recorded. A run in this list may stay; a run that is not here fails the build. The list shrinks as leaks are fixed and never grows.",
- "build": "orion-web-v283",
- "count": 2900,
+ "build": "orion-web-v309",
+ "count": 2898,
  "entries": [
   "am|a_newer_orion_exe_exists_this_ex|exe",
   "am|calculator_shows_result|v2",
@@ -2497,8 +2497,6 @@
   "tg|lic_2|Group",
   "tg|lic_2|Technology",
   "tg|lic_2|Windows-",
-  "tg|lic_3|DAUM",
-  "tg|lic_6|Reset",
   "tg|luc_sub|ORION.",
   "tg|m_cores|CPU",
   "tg|m_cpu|UI",

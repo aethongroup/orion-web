@@ -1,0 +1,3 @@
+# A missing language pack must be a 404, not the shell page served with 200. A loader that treats
+# "200 with HTML" as a loaded pack shows English for every key and looks like it worked.
+/lang/*  /404.html  404

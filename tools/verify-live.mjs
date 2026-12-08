@@ -32,7 +32,8 @@ const files = [];
     const p = join(dir, name);
     const st = statSync(p);
     if (st.isDirectory()) walk(p);
-    else if (name !== '_headers') files.push(relative(root, p).split('\\').join('/'));
+    // _headers and _redirects are consumed by the host, not served as files: there is nothing to hash.
+    else if (name !== '_headers' && name !== '_redirects') files.push(relative(root, p).split('\\').join('/'));
   }
 })(root);
 

@@ -1,7 +1,9 @@
+/404.html
 /BUILD-NOTES.md
 /LUCID-ASSISTANT.md
 /OPENING-SCREEN.md
 /_headers
+/_redirects
 /apple-touch-icon.png
 /assets/1/about-d.svg
 /assets/1/about-l.svg

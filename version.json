@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v321",
+ "build": "orion-web-v322",
  "notes": [
+  {
+   "en": "Opening screen: the four orbs keep their places through the load. The pair that turns spins on its own centre, the two in opposite directions, so no orb ever trades corners while the system loads.",
+   "ar": "شاشة البدء: الكرات الأربع تبقى في مواضعها طوال التحميل. الزوج الذي يدور يدور حول مركزه، والاثنان في اتجاهين متعاكسين، فلا تتبادل أي كرة موقعها أثناء التحميل."
+  },
   {
    "en": "Opening screen: the rounded tile behind the mark is gone. The four orbs sit straight on the background, with only the ring and the glow, which are what follow the launch colour.",
    "ar": "شاشة البدء: أُزيل المربّع المستدير خلف العلامة. الكرات الأربع تجلس على الخلفية مباشرة، ولم يبقَ سوى الحلقة والتوهّج، وهما ما يتبع لون التشغيل."

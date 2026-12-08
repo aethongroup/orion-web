@@ -65,7 +65,7 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
     <div class="layer" id="layerA"><div class="orb" id="o1"><i></i></div><div class="orb" id="o3"><i></i></div></div>
     <div class="layer" id="layerB"><div class="orb" id="o2"><i></i></div><div class="orb" id="o4"><i></i></div></div>
     <div id="ring"></div>
-    <img id="realmark" alt="" aria-hidden="true" src="orion-mark-96.png?v=321">
+    <img id="realmark" alt="" aria-hidden="true" src="orion-mark-96.png?v=322">
   </div>
 </div>
 <div id="foot">
@@ -152,20 +152,18 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
   anim(glow,[{opacity:0,transform:'scale(.88)'},{opacity:1,transform:'scale(1)'}],{duration:720,delay:700,easing:'ease-out'});
   anim(word,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:430,delay:950,easing:'ease-out'});
 
-  /* 2. the load (0.95 -> 2.4 s): the diagonal pair orbits the mark, and each of those two circles
-        spins on its own axis in the opposite direction, so the motion reads as a pair turning
-        against itself. A full turn each, so the mark lands exactly where it started for the hold. */
+  /* 2. the load (1.1 -> 2.4 s): a diagonal pair turns while the system loads, and the two turn in
+        opposite directions. They turn on their own centres, never around the mark: every orb keeps its
+        slot for the whole animation. A pair travelling round the mark would trade corners half a turn
+        in, which reads as the logo rearranging itself instead of a mark that is already built. A whole
+        turn each, so both discs come back to the angle they started at for the hold. */
   var LOAD={duration:1300,delay:1100,easing:'cubic-bezier(.45,.05,.35,1)'};
-  /* The pair lifts slightly as it swings, so it passes outside the two that hold instead of landing on
-     top of them and hiding under them: at half a turn both pairs would otherwise sit in the same two
-     corners and the moving pair would disappear. */
-  anim(layerA,[{transform:'rotate(0deg) scale(1)'},
-               {transform:'rotate(180deg) scale(1.14)',offset:.5},
-               {transform:'rotate(360deg) scale(1)'}],LOAD);
-  anim(o1.firstElementChild,[{transform:'rotate(0deg)'},{transform:'rotate(-360deg)'}],LOAD);
-  anim(o3.firstElementChild,[{transform:'rotate(0deg)'},{transform:'rotate(-360deg)'}],LOAD);
-  /* the other pair holds, with the faintest counter-move so the whole mark does not look frozen */
-  anim(layerB,[{transform:'rotate(0deg)'},{transform:'rotate(-12deg)'},{transform:'rotate(0deg)'}],{duration:1300,delay:1100,easing:'ease-in-out'});
+  anim(o1.firstElementChild,[{transform:'rotate(0deg) scale(1)'},
+                             {transform:'rotate(-180deg) scale(1.07)',offset:.5},
+                             {transform:'rotate(-360deg) scale(1)'}],LOAD);
+  anim(o3.firstElementChild,[{transform:'rotate(0deg) scale(1)'},
+                             {transform:'rotate(180deg) scale(1.07)',offset:.5},
+                             {transform:'rotate(360deg) scale(1)'}],LOAD);
 
   /* the drawn circles hand over to the shipped mark file as the pair comes to rest */
   anim(real,[{opacity:0},{opacity:1}],{duration:150,delay:2250,easing:'linear'});

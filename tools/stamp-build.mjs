@@ -20,5 +20,11 @@ let next;
 if (existing.test(html)) next = html.replace(existing, tag);
 else if (html.includes('<title>')) next = html.replace('<title>', tag + '\n<title>');
 else { console.error('stamp-build: index.html has no <title> to anchor the stamp to'); process.exit(1); }
+// Every versioned reference in the page takes its number from the same build string, so a cache-busting
+// token cannot drift from the build that carries it (manifest.webmanifest sat at v=218 for sixty builds
+// because nothing owned it). This rewrites only ?v=<digits>, never any other query.
+const num = (build.match(/(\d+)$/) || [])[1];
+let bumped = 0;
+if (num) next = next.replace(/\?v=\d+/g, (m) => { bumped++; return '?v=' + num; });
 if (next !== html) writeFileSync(file, next);
-console.log('stamp-build: ' + build);
+console.log('stamp-build: ' + build + (num ? ' (' + bumped + ' versioned references at ?v=' + num + ')' : ''));

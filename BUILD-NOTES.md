@@ -197,3 +197,21 @@ Two defects the change exposed, both fixed here rather than shipped around:
 - the grid's top was a fixed offset from the bar and put the first heading behind the bar's glass on a
   phone (measured: heading top 44, bar bottom 56). The top is measured from the bar's real bottom edge
   at every width now, 10px on a phone and 24px on a desktop.
+
+## Product windows cannot be framed (found 2026-12-08, build orion-web-v317)
+
+`_headers` sets `frame-src 'self'`, so no product window can load its own site in an iframe: the frame
+stays blank and `renderProduct`'s 8 s fallback swaps in the card. Two products refuse framing on their
+own side as well - `sentrix.aethongroup.workers.dev` and `cortex-datum.pages.dev` send
+`X-Frame-Options: SAMEORIGIN`. A product entry that shows its app inside the window needs both sides
+changed. Until then `frame:false` with `why_en`/`why_ar` is the honest entry, which is what CORTEX uses.
+
+## /api/chat is a Pages Function, and it does not proxy LUCID (2026-12-08, build orion-web-v317)
+
+LUCID inside the shell had no model: `lucidAnswer` is a rule engine. `functions/api/chat.js` gives the
+page a same-origin endpoint, and `connect-src 'self'` in `_headers` already allows that fetch.
+
+Do not point it at `https://lucid-aethon.pages.dev/api/chat`: that project deploys no functions at all
+(GET on any `/api/*` returns the app page, POST returns 405), so a proxy there would answer 405 and the
+badge would sit on "rule engine" forever. The function calls the free chain LUCID's own web app falls
+back to and returns an OpenAI-shaped body.

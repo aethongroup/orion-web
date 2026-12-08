@@ -852,6 +852,7 @@
 /manifest.webmanifest
 /motion.html
 /og.png
+/opening.html
 /orion-bar-glyph-192.png
 /orion-bar-glyph-48.png
 /orion-bar-glyph-96.png

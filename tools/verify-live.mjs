@@ -24,7 +24,8 @@ const prodUrl = argOf('--prod') || 'https://orion-2t5.pages.dev';
 const sha = (b) => createHash('sha256').update(b).digest('hex').slice(0, 16);
 const build = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8')).build;
 
-const skip = new Set(['tools', '.git']);
+// functions/ becomes a Worker at the edge: there is no static file at its path to hash.
+const skip = new Set(['tools', '.git', 'functions']);
 const files = [];
 (function walk(dir) {
   for (const name of readdirSync(dir)) {

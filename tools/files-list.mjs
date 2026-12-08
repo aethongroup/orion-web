@@ -7,7 +7,8 @@ import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const skip = new Set(['tools', '.git', 'node_modules']);
+// functions/ is compiled into a Worker by the host and is not served at a URL, like _headers.
+const skip = new Set(['tools', '.git', 'node_modules', 'functions']);
 const out = [];
 (function walk(dir) {
   for (const name of readdirSync(dir).sort()) {

@@ -53,3 +53,20 @@ promise; nothing else in the surface has to change.
    error string for "the model could not be reached" would.
 4. The reply object shape `{text, chips, act}` is what `renderLucid` renders. A model reply maps to
    `text` plus optional `chips`.
+
+## Update 2026-12-08 (build orion-web-v317): the online path exists
+
+The seam described above is now used. `lucidAnswer` marks the reply it could not answer (`unknown:true`
+on the fallback), and `lucidAsk` sends only that case to `lucidOnline(q)`, which POSTs `{messages}` to
+the shell's own `/api/chat` (a Pages Function at `functions/api/chat.js`). Everything the rules can do -
+open, note, delete, look, update, math, screen reading - stays instant and offline, and the approval
+gate is untouched because a model answer never carries `act`.
+
+The badge in the panel says which one answered: it reads `rule engine, not a language model` for a
+rules reply and disappears when a model answered. When the function or the network is missing, the rules
+answer and the badge stays. No new string was added, so no language pack gained a gap: the pending line
+uses `working`, which every pack already carries.
+
+Upstream: LUCID's own `/api/chat` is not deployed on lucid-aethon.pages.dev (GET on any `/api/*` returns
+the app page, POST returns 405), so the function cannot proxy to it. It calls the same free chain LUCID's
+web app falls back to, shaped as an OpenAI chat completion, with no key stored in the tree.

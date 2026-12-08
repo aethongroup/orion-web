@@ -960,5 +960,9 @@
  "icf_9_n": "Dark tile, neon accent",
  "icf_9_d": "Black tile, neon line glyph.",
  "icf_10_n": "Sticker, die-cut",
- "icf_10_d": "Single-hue flat glyph."
+ "icf_10_d": "Single-hue flat glyph.",
+ "grp_work": "Work",
+ "grp_tools": "Tools",
+ "grp_media": "Media",
+ "grp_system": "System"
 }

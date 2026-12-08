@@ -181,3 +181,19 @@ tools/latin-leak-baseline.json: those entries may stay, a new one fails the buil
 itself as leaks are fixed so it can only tighten. The rule that keeps it honest is the audit's: a token is
 exempt only with a reason in the exemptions file, and the _not_exempt words (browser, handle, listing,
 directory, online, email, settings) are deliberately not exempt.
+
+Launcher grouped by function, not by system (2026-12-08, build orion-web-v284)
+
+The launcher grid now draws a heading per category and the tiles sit under it: Work, Tools, Media,
+System. A tile's category is one word in APP_CAT next to the app registry, so a new app is placed by
+adding an entry there rather than editing the grid, and a category with no app is not drawn at all -
+an empty heading would claim a group the system does not have. The headings are a shadow-only label,
+no plate, like every other launcher label.
+
+Two defects the change exposed, both fixed here rather than shipped around:
+- the grid's own scroll-snap treated only tiles as snap points, so the browser snapped the first tile
+  to the top on load and scrolled the first heading out of the box (measured: heading at y=25 in a box
+  whose top was y=44). The heading is a snap point now.
+- the grid's top was a fixed offset from the bar and put the first heading behind the bar's glass on a
+  phone (measured: heading top 44, bar bottom 56). The top is measured from the bar's real bottom edge
+  at every width now, 10px on a phone and 24px on a desktop.

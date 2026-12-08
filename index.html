@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v278">
+<meta name="build" content="orion-web-v279">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1586,8 +1586,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=278"></script>
-<script src="wallmotion.js?v=278"></script>
+<script src="orion-open.js?v=279"></script>
+<script src="wallmotion.js?v=279"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2818,11 +2818,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=278"></script>
+<script src="orion-icons.js?v=279"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v278';
+const VER='0.3.3', BUILD='orion-web-v279';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3466,7 +3466,12 @@ function desktop(){
  clearSplash();document.body.classList.remove('locked');deskBuilt=true;show('desktop');const el=dsk();el.innerHTML='';WINS=[];
  const wall=wallEl(S.settings.wall);wall.id='wall';el.appendChild(wall);
  el.insertAdjacentHTML('beforeend','<div class="widget"><div class="big" id="wc"></div><div class="dt" id="wd"></div></div><div id="wins"></div><div class="topbar" id="tbar"></div><div id="bar"></div>');
- buildChrome();startLag();
+ buildChrome();
+ /* the desktop render empties #desktop (el.innerHTML='') and rebuilds the shell, which takes any
+    launcher grid built before it with it. A first-run profile builds the grid at boot, then this wiped
+    it, and nothing rebuilt it: wallpaper and no launcher. Build it here, where the shell is drawn. */
+ try{buildHomeGrid()}catch(e){console.warn('desktop: buildHomeGrid failed',e)}
+ startLag();
  dTimers.push(setInterval(tickClock,10000));tickClock();
  toast(tn('welcome_back',{n:S.user.full}));datumAccountStart();
  window.addEventListener('resize',fitAll);appUpMark('desktop')}
@@ -3506,10 +3511,12 @@ function openLauncher(){const l=document.createElement('div');l.id='launcher';ds
    desktop keeps its own icon column. */
 function buildHomeGrid(){
  try{
-  var d=document.getElementById('desktop'); if(!d) return;
+  var d=document.getElementById('desktop');
+  if(!d){console.warn('buildHomeGrid: no #desktop element, launcher grid not built');return}
   var g=document.getElementById('homegrid');
   if(!g){g=document.createElement('div');g.id='homegrid';g.className='homegrid';d.appendChild(g)}
   var ids=Object.keys(APPDEF);
+  if(!ids.length)console.warn('buildHomeGrid: APPDEF is empty, launcher grid built with no tiles');
   g.innerHTML=ids.map(function(id){var def=APPDEF[id];if(!def)return '';
    var lab='';try{lab=t(def.k)}catch(e){lab=def.k}
    return '<button class="lapp hg" data-a="'+id+'">'+appIcon(id)+'<span>'+esc(lab)+'</span></button>'}).join('');
@@ -3523,9 +3530,9 @@ function buildHomeGrid(){
     g.style.left='';g.style.right='';g.style.insetInlineStart='28px';
    }else{g.style.top='';g.style.left='';g.style.right=''}
   }catch(e){}
- }catch(e){}
+ }catch(e){console.warn('buildHomeGrid threw: '+(e&&e.message||e))}
 }
-try{if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){try{buildHomeGrid()}catch(e){}})}else{buildHomeGrid()}}catch(e){}
+try{if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){try{buildHomeGrid()}catch(e){}})}else{buildHomeGrid()}}catch(e){console.warn('buildHomeGrid boot call threw: '+(e&&e.message||e))}
 try{setTimeout(function(){try{buildHomeGrid()}catch(e){}},400)}catch(e){}
 try{window.addEventListener('resize',function(){try{buildHomeGrid()}catch(e){}},{passive:true})}catch(e){}
 /* windows */
@@ -7217,7 +7224,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v278';
+var BUILD='orion-web-v279';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */

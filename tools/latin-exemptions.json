@@ -262,10 +262,11 @@
    ]
   },
   "datum_brand_and_tagline": {
-   "reason": "DATUM's own name and tagline are never translated: Technology Group, and Video & Design Studio in the About screen.",
+   "reason": "DATUM's own name and tagline are never translated: Technology Group, and Video & Design Studio in the About screen. The licence sentence ends on the name, so the matcher sees the closing full stop as part of the token.",
    "tokens": [
     "Technology",
     "Group",
+    "Group.",
     "Video",
     "Design",
     "Studio"

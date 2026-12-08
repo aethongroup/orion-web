@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v277">
+<meta name="build" content="orion-web-v278">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1586,8 +1586,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=277"></script>
-<script src="wallmotion.js?v=277"></script>
+<script src="orion-open.js?v=278"></script>
+<script src="wallmotion.js?v=278"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2818,11 +2818,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=277"></script>
+<script src="orion-icons.js?v=278"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v277';
+const VER='0.3.3', BUILD='orion-web-v278';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7217,7 +7217,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v277';
+var BUILD='orion-web-v278';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8270,6 +8270,23 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
  function boot(){mk();upd();setTimeout(upd,300);setTimeout(upd,1200)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
  setInterval(upd,2000);
+})();</script>
+<script>/* The launcher grid is built by a boot-time call that can run before the desktop element is there: a
+   first-run profile replaces #os content during the welcome/install flow, buildHomeGrid finds no #desktop,
+   returns, and nothing retried. The result was a first-run ORION with wallpaper and no launcher at all,
+   while a returning profile looked fine. This builds the grid whenever it is missing until it exists. */
+(function(){
+ function ensure(){try{
+  if(document.getElementById('homegrid'))return true;
+  if(typeof buildHomeGrid!=='function')return false;
+  if(!document.getElementById('desktop'))return false;
+  buildHomeGrid();
+  return !!document.getElementById('homegrid');
+ }catch(e){return false}}
+ [0,120,300,600,1000,1600,2400,3600,5000,8000,12000].forEach(function(ms){setTimeout(ensure,ms)});
+ try{new MutationObserver(function(){ensure()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ addEventListener('load',ensure);
+ setInterval(ensure,1500);
 })();</script>
 </body>
 </html>

@@ -43,15 +43,32 @@
 
   /* ORION's own boot is replaced, not stacked under this screen: hide its terminal and splash panel,
      and when this screen is done, take the shell to where its boot would have ended. */
-  function hideOwnBoot() {
+  function hideOwnBoot(hideAll) {
     try {
       var st = document.createElement('style');
       st.id = 'orion-open-boot';
-      st.textContent =
-        '#boot .bios,#boot .splash,#boot .skip{display:none!important}' +
-        '#boot{background:#07090f!important}';
+      /* hideAll is the wrapper case: the platform splash has already drawn the mark, so the page
+         paints no opening at all - not the shell's boot panel, not its ribbon, not its splash. The
+         first thing the page shows is the desktop. */
+      st.textContent = hideAll
+        ? '#boot,#orionopen-static{display:none!important}'
+        : ('#boot .bios,#boot .splash,#boot .skip{display:none!important}' +
+           '#boot{background:#07090f!important}');
       (document.head || document.documentElement).appendChild(st);
     } catch (e) {}
+  }
+
+  /* Inside the Android wrapper the platform splash is the opening: it draws the mark at 83dp on the
+     same fill, and a fixed-dp system splash cannot be made to match a mark drawn at 29.6% of the short
+     side. Two openings would show the mark twice at two sizes, so in the wrapper the page paints none:
+     it hides the shell's own boot panel and hands straight to the desktop. On the web, where there is
+     no platform splash, the opening below is unchanged. */
+  function inWrapper() {
+    try {
+      if (navigator.userAgent && navigator.userAgent.indexOf('ORION-Android/') >= 0) return true;
+      if (window.ORION_HOST && typeof window.ORION_HOST.insets === 'function') return true;
+    } catch (e) {}
+    return false;
   }
 
   function desktopShown() {
@@ -392,7 +409,24 @@
 
   try {
     var cs = document.currentScript;
-    if (cs) {
+    if (inWrapper()) {
+      hideOwnBoot(true);
+      var settled = false;
+      var go = function () {
+        if (settled) return;
+        if (desktopShown()) { settled = true; return; }
+        try { if (typeof clearSplash === 'function') clearSplash(); } catch (e) {}
+        try { handOver(); } catch (e) {}
+        if (desktopShown()) settled = true;
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', go);
+      } else { go(); }
+      /* the shell's own boot may still be finishing when this script runs, so keep nudging it to the
+         desktop until it is there; nothing is drawn in the meantime */
+      setTimeout(go, 400); setTimeout(go, 1000); setTimeout(go, 2000);
+      try { console.log('[orion] opening skipped: platform splash owns the mark'); } catch (e) {}
+    } else if (cs) {
       /* no mark is passed in: the embedded THUMB is the only thing the first frame can draw */
       play({ bg: cs.getAttribute('data-bg') || undefined });
     }

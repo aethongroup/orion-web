@@ -210,6 +210,11 @@ window.__gwLabels = function(){
   document.querySelectorAll('.homegrid .hg span').forEach((sp) => {
     const b = sp.getBoundingClientRect();
     if (b.width < 4 || b.height < 4) return;
+    // A label the grid scroller has pushed below the fold is still in the DOM with a rect, and that
+    // rect lands on bare wallpaper. Measuring it grades the wallpaper, not text: the pixel dump of
+    // such a box held no glyph at all. Only a label a point in its own centre actually hits is painted.
+    const el = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+    if (!(el && (el === sp || sp.contains(el) || el.contains(sp)))) return;
     const cs = getComputedStyle(sp);
     const m = cs.color.match(/[\\d.]+/g).map(Number);
     out.push({ t: sp.textContent.trim(), c: [m[0], m[1], m[2]], r: [b.x, b.y, b.width, b.height] });

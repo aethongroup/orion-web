@@ -2,16 +2,16 @@
 "af": {
 "keys": 919,
 "tot": 966,
-"done": 906,
+"done": 901,
 "pending": 47,
-"cognates": 13,
+"cognates": 18,
 "script": "latin"
 },
 "am": {
 "keys": 919,
 "tot": 966,
-"done": 918,
-"pending": 48,
+"done": 919,
+"pending": 47,
 "cognates": 0,
 "script": "other"
 },
@@ -26,9 +26,9 @@
 "az": {
 "keys": 919,
 "tot": 966,
-"done": 909,
+"done": 905,
 "pending": 47,
-"cognates": 10,
+"cognates": 14,
 "script": "latin"
 },
 "be": {
@@ -58,36 +58,12 @@
 "bs": {
 "keys": 919,
 "tot": 966,
-"done": 898,
+"done": 892,
 "pending": 47,
-"cognates": 21,
+"cognates": 27,
 "script": "latin"
 },
 "ca": {
-"keys": 919,
-"tot": 966,
-"done": 910,
-"pending": 47,
-"cognates": 9,
-"script": "latin"
-},
-"ceb": {
-"keys": 919,
-"tot": 966,
-"done": 779,
-"pending": 47,
-"cognates": 140,
-"script": "latin"
-},
-"cs": {
-"keys": 919,
-"tot": 966,
-"done": 909,
-"pending": 47,
-"cognates": 10,
-"script": "latin"
-},
-"cy": {
 "keys": 919,
 "tot": 966,
 "done": 906,
@@ -95,60 +71,84 @@
 "cognates": 13,
 "script": "latin"
 },
+"ceb": {
+"keys": 919,
+"tot": 966,
+"done": 776,
+"pending": 47,
+"cognates": 143,
+"script": "latin"
+},
+"cs": {
+"keys": 919,
+"tot": 966,
+"done": 904,
+"pending": 47,
+"cognates": 15,
+"script": "latin"
+},
+"cy": {
+"keys": 919,
+"tot": 966,
+"done": 899,
+"pending": 47,
+"cognates": 20,
+"script": "latin"
+},
 "da": {
 "keys": 919,
 "tot": 966,
-"done": 882,
+"done": 879,
 "pending": 47,
-"cognates": 37,
+"cognates": 40,
 "script": "latin"
 },
 "de": {
 "keys": 938,
 "tot": 966,
-"done": 902,
+"done": 899,
 "pending": 28,
-"cognates": 36,
+"cognates": 39,
 "script": "latin"
 },
 "el": {
 "keys": 919,
 "tot": 966,
-"done": 918,
-"pending": 48,
+"done": 919,
+"pending": 47,
 "cognates": 0,
 "script": "other"
 },
 "eo": {
 "keys": 919,
 "tot": 966,
-"done": 917,
+"done": 913,
 "pending": 47,
-"cognates": 2,
+"cognates": 6,
 "script": "latin"
 },
 "es": {
 "keys": 919,
 "tot": 966,
-"done": 916,
+"done": 912,
 "pending": 47,
-"cognates": 3,
+"cognates": 7,
 "script": "latin"
 },
 "et": {
 "keys": 919,
 "tot": 966,
-"done": 914,
+"done": 910,
 "pending": 47,
-"cognates": 5,
+"cognates": 9,
 "script": "latin"
 },
 "eu": {
 "keys": 919,
 "tot": 966,
-"done": 917,
+"done": 913,
 "pending": 47,
-"cognates": 2,
+"cognates": 6,
 "script": "latin"
 },
 "fa": {
@@ -162,41 +162,41 @@
 "fi": {
 "keys": 919,
 "tot": 966,
-"done": 913,
+"done": 910,
 "pending": 47,
-"cognates": 6,
+"cognates": 9,
 "script": "latin"
 },
 "fr": {
 "keys": 919,
 "tot": 966,
-"done": 887,
+"done": 885,
 "pending": 47,
-"cognates": 32,
+"cognates": 34,
 "script": "latin"
 },
 "fy": {
 "keys": 919,
 "tot": 966,
-"done": 882,
+"done": 878,
 "pending": 47,
-"cognates": 37,
+"cognates": 41,
 "script": "latin"
 },
 "ga": {
 "keys": 919,
 "tot": 966,
-"done": 918,
+"done": 913,
 "pending": 47,
-"cognates": 1,
+"cognates": 6,
 "script": "latin"
 },
 "gl": {
 "keys": 919,
 "tot": 966,
-"done": 913,
+"done": 909,
 "pending": 47,
-"cognates": 6,
+"cognates": 10,
 "script": "latin"
 },
 "gu": {
@@ -210,17 +210,17 @@
 "ha": {
 "keys": 919,
 "tot": 966,
-"done": 902,
+"done": 900,
 "pending": 47,
-"cognates": 17,
+"cognates": 19,
 "script": "latin"
 },
 "haw": {
 "keys": 919,
 "tot": 966,
-"done": 899,
+"done": 894,
 "pending": 47,
-"cognates": 20,
+"cognates": 25,
 "script": "latin"
 },
 "he": {
@@ -242,25 +242,25 @@
 "hr": {
 "keys": 919,
 "tot": 966,
-"done": 898,
+"done": 894,
 "pending": 47,
-"cognates": 21,
+"cognates": 25,
 "script": "latin"
 },
 "ht": {
 "keys": 919,
 "tot": 966,
-"done": 907,
+"done": 902,
 "pending": 47,
-"cognates": 12,
+"cognates": 17,
 "script": "latin"
 },
 "hu": {
 "keys": 919,
 "tot": 966,
-"done": 913,
+"done": 912,
 "pending": 47,
-"cognates": 6,
+"cognates": 7,
 "script": "latin"
 },
 "hy": {
@@ -274,33 +274,33 @@
 "id": {
 "keys": 919,
 "tot": 966,
-"done": 899,
+"done": 894,
 "pending": 47,
-"cognates": 20,
+"cognates": 25,
 "script": "latin"
 },
 "ig": {
 "keys": 919,
 "tot": 966,
-"done": 904,
+"done": 899,
 "pending": 47,
-"cognates": 15,
+"cognates": 20,
 "script": "latin"
 },
 "is": {
 "keys": 919,
 "tot": 966,
-"done": 918,
+"done": 915,
 "pending": 47,
-"cognates": 1,
+"cognates": 4,
 "script": "latin"
 },
 "it": {
 "keys": 919,
 "tot": 966,
-"done": 889,
+"done": 885,
 "pending": 47,
-"cognates": 30,
+"cognates": 34,
 "script": "latin"
 },
 "ja": {
@@ -314,8 +314,8 @@
 "ka": {
 "keys": 919,
 "tot": 966,
-"done": 916,
-"pending": 50,
+"done": 917,
+"pending": 49,
 "cognates": 0,
 "script": "other"
 },
@@ -354,8 +354,8 @@
 "ku": {
 "keys": 919,
 "tot": 966,
-"done": 917,
-"pending": 49,
+"done": 918,
+"pending": 48,
 "cognates": 0,
 "script": "other"
 },
@@ -370,49 +370,49 @@
 "la": {
 "keys": 919,
 "tot": 966,
-"done": 860,
+"done": 859,
 "pending": 47,
-"cognates": 59,
+"cognates": 60,
 "script": "latin"
 },
 "lb": {
 "keys": 919,
 "tot": 966,
-"done": 874,
+"done": 871,
 "pending": 47,
-"cognates": 45,
+"cognates": 48,
 "script": "latin"
 },
 "lo": {
 "keys": 919,
 "tot": 966,
-"done": 918,
-"pending": 48,
+"done": 919,
+"pending": 47,
 "cognates": 0,
 "script": "other"
 },
 "lt": {
 "keys": 919,
 "tot": 966,
-"done": 919,
+"done": 914,
 "pending": 47,
-"cognates": 0,
+"cognates": 5,
 "script": "latin"
 },
 "lv": {
 "keys": 919,
 "tot": 966,
-"done": 919,
+"done": 914,
 "pending": 47,
-"cognates": 0,
+"cognates": 5,
 "script": "latin"
 },
 "mg": {
 "keys": 919,
 "tot": 966,
-"done": 900,
+"done": 897,
 "pending": 47,
-"cognates": 19,
+"cognates": 22,
 "script": "latin"
 },
 "mk": {
@@ -450,17 +450,17 @@
 "ms": {
 "keys": 894,
 "tot": 966,
-"done": 886,
+"done": 881,
 "pending": 72,
-"cognates": 8,
+"cognates": 13,
 "script": "latin"
 },
 "mt": {
 "keys": 649,
 "tot": 966,
-"done": 603,
+"done": 597,
 "pending": 317,
-"cognates": 46,
+"cognates": 52,
 "script": "latin"
 },
 "my": {
@@ -472,75 +472,75 @@
 "script": "other"
 },
 "ne": {
-"keys": 212,
+"keys": 966,
 "tot": 966,
-"done": 212,
-"pending": 754,
+"done": 964,
+"pending": 2,
 "cognates": 0,
 "script": "other"
 },
 "nl": {
 "keys": 919,
 "tot": 966,
-"done": 877,
+"done": 873,
 "pending": 47,
-"cognates": 42,
+"cognates": 46,
 "script": "latin"
 },
 "no": {
 "keys": 919,
 "tot": 966,
-"done": 900,
+"done": 897,
 "pending": 47,
-"cognates": 19,
+"cognates": 22,
 "script": "latin"
 },
 "ny": {
 "keys": 966,
 "tot": 966,
-"done": 931,
+"done": 927,
 "pending": 0,
-"cognates": 35,
+"cognates": 39,
 "script": "latin"
 },
 "pa": {
-"keys": 212,
+"keys": 966,
 "tot": 966,
-"done": 212,
-"pending": 754,
+"done": 964,
+"pending": 2,
 "cognates": 0,
 "script": "other"
 },
 "pl": {
 "keys": 919,
 "tot": 966,
-"done": 905,
+"done": 902,
 "pending": 47,
-"cognates": 14,
+"cognates": 17,
 "script": "latin"
 },
 "ps": {
-"keys": 212,
+"keys": 966,
 "tot": 966,
-"done": 212,
-"pending": 754,
+"done": 964,
+"pending": 2,
 "cognates": 0,
 "script": "other"
 },
 "pt": {
 "keys": 919,
 "tot": 966,
-"done": 910,
+"done": 907,
 "pending": 47,
-"cognates": 9,
+"cognates": 12,
 "script": "latin"
 },
 "ro": {
 "keys": 919,
 "tot": 966,
-"done": 895,
+"done": 890,
 "pending": 47,
-"cognates": 24,
+"cognates": 29,
 "script": "latin"
 },
 "ru": {
@@ -554,49 +554,49 @@
 "rw": {
 "keys": 966,
 "tot": 966,
-"done": 956,
+"done": 950,
 "pending": 0,
-"cognates": 10,
+"cognates": 16,
 "script": "latin"
 },
 "sd": {
-"keys": 212,
+"keys": 966,
 "tot": 966,
-"done": 212,
-"pending": 754,
+"done": 964,
+"pending": 2,
 "cognates": 0,
 "script": "other"
 },
 "si": {
-"keys": 212,
+"keys": 966,
 "tot": 966,
-"done": 212,
-"pending": 754,
+"done": 964,
+"pending": 2,
 "cognates": 0,
 "script": "other"
 },
 "sk": {
 "keys": 919,
 "tot": 966,
-"done": 907,
+"done": 902,
 "pending": 47,
-"cognates": 12,
+"cognates": 17,
 "script": "latin"
 },
 "sl": {
 "keys": 919,
 "tot": 966,
-"done": 911,
+"done": 906,
 "pending": 47,
-"cognates": 8,
+"cognates": 13,
 "script": "latin"
 },
 "sm": {
 "keys": 966,
 "tot": 966,
-"done": 933,
+"done": 930,
 "pending": 0,
-"cognates": 33,
+"cognates": 36,
 "script": "latin"
 },
 "sn": {
@@ -610,64 +610,64 @@
 "so": {
 "keys": 966,
 "tot": 966,
-"done": 940,
+"done": 935,
 "pending": 0,
-"cognates": 26,
+"cognates": 31,
 "script": "latin"
 },
 "sq": {
 "keys": 966,
 "tot": 966,
-"done": 934,
+"done": 933,
 "pending": 0,
-"cognates": 32,
+"cognates": 33,
 "script": "latin"
 },
 "sr": {
 "keys": 919,
 "tot": 966,
-"done": 918,
+"done": 915,
 "pending": 47,
-"cognates": 1,
+"cognates": 4,
 "script": "latin"
 },
 "sv": {
 "keys": 919,
 "tot": 966,
-"done": 895,
+"done": 892,
 "pending": 47,
-"cognates": 24,
+"cognates": 27,
 "script": "latin"
 },
 "sw": {
 "keys": 966,
 "tot": 966,
-"done": 956,
+"done": 953,
 "pending": 0,
-"cognates": 10,
+"cognates": 13,
 "script": "latin"
 },
 "ta": {
-"keys": 212,
+"keys": 966,
 "tot": 966,
-"done": 212,
-"pending": 754,
+"done": 964,
+"pending": 2,
 "cognates": 0,
 "script": "other"
 },
 "te": {
-"keys": 212,
+"keys": 966,
 "tot": 966,
-"done": 212,
-"pending": 754,
+"done": 964,
+"pending": 2,
 "cognates": 0,
 "script": "other"
 },
 "tg": {
-"keys": 212,
+"keys": 966,
 "tot": 966,
-"done": 212,
-"pending": 754,
+"done": 964,
+"pending": 2,
 "cognates": 0,
 "script": "other"
 },
@@ -682,17 +682,17 @@
 "tl": {
 "keys": 966,
 "tot": 966,
-"done": 875,
+"done": 873,
 "pending": 0,
-"cognates": 91,
+"cognates": 93,
 "script": "latin"
 },
 "tr": {
 "keys": 919,
 "tot": 966,
-"done": 915,
+"done": 912,
 "pending": 47,
-"cognates": 4,
+"cognates": 7,
 "script": "latin"
 },
 "uk": {
@@ -714,41 +714,41 @@
 "uz": {
 "keys": 966,
 "tot": 966,
-"done": 943,
+"done": 942,
 "pending": 0,
-"cognates": 23,
+"cognates": 24,
 "script": "latin"
 },
 "vi": {
 "keys": 919,
 "tot": 966,
-"done": 917,
+"done": 915,
 "pending": 47,
-"cognates": 2,
+"cognates": 4,
 "script": "latin"
 },
 "xh": {
 "keys": 966,
 "tot": 966,
-"done": 961,
+"done": 956,
 "pending": 0,
-"cognates": 5,
+"cognates": 10,
 "script": "latin"
 },
 "yi": {
-"keys": 212,
+"keys": 966,
 "tot": 966,
-"done": 212,
-"pending": 754,
+"done": 964,
+"pending": 2,
 "cognates": 0,
 "script": "other"
 },
 "yo": {
 "keys": 966,
 "tot": 966,
-"done": 954,
+"done": 950,
 "pending": 0,
-"cognates": 12,
+"cognates": 16,
 "script": "latin"
 },
 "zh-CN": {
@@ -770,9 +770,9 @@
 "zu": {
 "keys": 966,
 "tot": 966,
-"done": 964,
+"done": 961,
 "pending": 0,
-"cognates": 2,
+"cognates": 5,
 "script": "latin"
 },
 "en": {

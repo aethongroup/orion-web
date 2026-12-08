@@ -66,10 +66,35 @@ def latin_script(d):
                 other += 1
     return latin >= other
 
+# A brand or platform token is not a word to translate: a pack that writes ORION because ORION is the
+# product's name has translated everything there was to translate. So compare the two values with the
+# tokens stripped out of both, and count the pair as done when the remainder is equal - a value that
+# differs from English only by carrying the same brand tokens is not a gap. This is a rule, not a list
+# of exceptions: it holds for every pack, every token, and it cannot drift out of date.
+TOKENS = ('ORION', 'LUCID', 'DATUM', 'AETHON', 'CORTEX', 'ASTRA', 'IDENT', 'SENTRIX', 'PRISM', 'FORGE', 'EON', 'PID', 'C')
+def tokenless(v):
+    out = v
+    hit = False
+    for t in TOKENS:
+        # whole words only: stripping the letter C out of every word would compare mangled strings
+        pat = r'(?<![A-Za-z])' + re.escape(t) + r'(?![A-Za-z])'
+        if re.search(pat, out):
+            hit = True
+            out = re.sub(pat, '', out)
+    out = re.sub(r'[\s\u00a0]+', ' ', out).strip(' \u00b7:-,.()[]')
+    return out, hit
+
 index = {}
 for code, d in files.items():
     present = [k for k in ek if isinstance(d.get(k), str) and d.get(k).strip()]
-    same = [k for k in present if str(d[k]) == str(en[k])]
+    # brand-equal: the values match once the brand tokens are removed from both sides
+    brand_equal = set()
+    for k in present:
+        a, ha = tokenless(str(en[k]))
+        b, hb = tokenless(str(d[k]))
+        if (ha or hb) and a == b:
+            brand_equal.add(k)
+    same = [k for k in present if str(d[k]) == str(en[k]) and k not in brand_equal]
     exempt = [k for k in same if k in token or k in baseline.get(code, ())]
     identical = len(same) - len(exempt)
     missing = tot - len(present)

@@ -267,10 +267,13 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
 //     it because Latin is always allowed. Known ones live in a baseline that must shrink, not grow.
 {
   const BRANDS = ['ORION','CORTEX','PRISM','EON','SENTRIX','LUCID','FORGE','REDLINE','DATUM'];
+  // OS names are proper nouns too: the licence sentence names Windows, and a pack that keeps it is not
+  // untranslated, it is correct.
+  const OSNAMES = ['Windows','Linux','macOS','Android','iOS'];
   const exempt = e => {
     const t = e.trim();
     if (!t) return true;
-    if (BRANDS.includes(t)) return true;
+    if (BRANDS.includes(t) || OSNAMES.includes(t)) return true;
     if (/^[\x00-\x7F]+$/.test(t) && !/[A-Za-z]{3,}/.test(t)) return true;
     if (/^[A-Z0-9][A-Z0-9._\/:\-]*$/.test(t)) return true;              /* all-caps protocol or name token */
     if (/^[a-z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*$/.test(t)) return true;      /* camelCase name token */

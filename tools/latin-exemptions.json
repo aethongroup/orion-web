@@ -212,6 +212,81 @@
     "RC",
     "build"
    ]
+  },
+  "version_and_extension_tokens": {
+   "reason": "Version numbers and file extensions are not words and are never translated: v2..v5 in \"has {v2} words, {v3} lines\" style strings, exe in the Windows build sentences.",
+   "tokens": [
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "exe",
+    "exe."
+   ]
+  },
+  "hardware_and_web_acronyms": {
+   "reason": "Technical acronyms and markup that stay Latin in every language: CPU, UI, JS, CSS, PDF, Wi-Fi, http, manifest, the Esc key, and the &quot; entity the source string itself carries.",
+   "tokens": [
+    "CPU",
+    "CPU-",
+    "UI",
+    "JS",
+    "CSS",
+    "PDF",
+    "PDF-",
+    "Wi-Fi.",
+    "http-",
+    "manifest",
+    "Esc.",
+    "quot"
+   ]
+  },
+  "placeholder_and_field_names": {
+   "reason": "Angle-bracket placeholders and field names the assistant prompt uses literally: <name>, <app>, <text>.",
+   "tokens": [
+    "name",
+    "app",
+    "text"
+   ]
+  },
+  "product_and_feature_names": {
+   "reason": "ORION's own feature and surface names, and the OS name Windows in the licence sentence: they read the same in every language.",
+   "tokens": [
+    "Notes",
+    "Duotone",
+    "Snap",
+    "Dock",
+    "Top",
+    "Windows",
+    "Windows-"
+   ]
+  },
+  "datum_brand_and_tagline": {
+   "reason": "DATUM's own name and tagline are never translated: Technology Group, and Video & Design Studio in the About screen.",
+   "tokens": [
+    "Technology",
+    "Group",
+    "Video",
+    "Design",
+    "Studio"
+   ]
+  },
+  "punctuated_brand_forms": {
+   "reason": "The brand with the punctuation the sentence attaches to it; the whole-token matcher sees ORION- and ORION. as different tokens from ORION.",
+   "tokens": [
+    "ORION-",
+    "ORION.",
+    "ORION...",
+    "LUCID.",
+    "LUCID-",
+    "LUCID:"
+   ]
+  },
+  "filesystem_paths": {
+   "reason": "A path is a path in every language: tg sh_gallery says screenshots save in ~/Pictures, and the folder is called Pictures on the device.",
+   "tokens": [
+    "Pictures"
+   ]
   }
  },
  "_not_exempt": {

@@ -225,6 +225,7 @@ true;`;
 
 async function measureLabels(img, labels) {
   const rows = [];
+  let lastBg = null;
   for (const L of labels) {
     const X = Math.round(L.r[0] * DPR), Y = Math.round(L.r[1] * DPR);
     const W = Math.round(L.r[2] * DPR), H = Math.round(L.r[3] * DPR);
@@ -240,22 +241,37 @@ async function measureLabels(img, labels) {
       const ax = Math.max(0, x0), ay = Math.max(0, y0);
       const bx = Math.min(img.w - 1, x1), by = Math.min(img.h - 1, y1);
       if (bx - ax < 3 || by - ay < 3) continue;
+      // per-channel: a pixel is the ink if it is close to the ink on every channel, so a bright
+      // wallpaper pixel that happens to share one channel is not mistaken for text
+      const isInk = (p) => Math.abs(p[0] - L.c[0]) < 60 && Math.abs(p[1] - L.c[1]) < 60 && Math.abs(p[2] - L.c[2]) < 60;
+      // Glyph edges are ink blended with background: at DPR 2 a stroke is two or three device pixels
+      // wide, so a one-pixel exclusion still leaves dark edge pixels behind dark text. Taking the
+      // darkest surviving sample then graded near-black-on-pale-pastel Arabic labels at 1.88:1 while
+      // the box held the ink and the pale wall and nothing else. Ink and a two-pixel edge around it
+      // are text, not surface, so both are excluded.
+      const ink = new Set();
+      for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) if (isInk(px(img, x, y))) ink.add(y * 100000 + x);
+      const nearInk = (x, y) => {
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (ink.has((y + dy) * 100000 + (x + dx))) return true;
+        return false;
+      };
       const samples = [];
       for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) {
-        const p = px(img, x, y);
-        // per-channel: a pixel is the ink if it is close to the ink on every channel, so a bright
-        // wallpaper pixel that happens to share one channel is not mistaken for text
-        if (Math.abs(p[0] - L.c[0]) < 60 && Math.abs(p[1] - L.c[1]) < 60 && Math.abs(p[2] - L.c[2]) < 60) continue;
-        samples.push(p);
+        if (nearInk(x, y)) continue;
+        samples.push(px(img, x, y));
       }
       if (samples.length < 30) continue;
       samples.sort((p, q) => relLum(p) - relLum(q));
-      // worst case: the background closest in luminance to the ink, at the 85th percentile so a single
-      // stray pixel cannot decide the verdict
-      const idx = lum(L.c) > lum(samples[samples.length >> 1]) ? Math.floor(samples.length * 0.85) : Math.floor(samples.length * 0.15);
-      ratios.push(contrast(L.c, samples[Math.min(samples.length - 1, Math.max(0, idx))]));
+      // The surface the strokes sit on is what most of the box is: the median of the pixels that are
+      // not text. An extreme percentile is not a worst case here, it is the anti-aliased edge.
+      const bg = samples[samples.length >> 1];
+      if (process.env.CW_DEBUG_LABEL && L.t === process.env.CW_DEBUG_LABEL) {
+        console.log('DBG', JSON.stringify({ label: L.t, ink: L.c, box: [X, Y, W, H], samples: samples.length, bg, ratio: +contrast(L.c, bg).toFixed(2) }));
+      }
+      ratios.push(contrast(L.c, bg));
+      lastBg = bg;
     }
-    if (ratios.length) rows.push({ label: L.t, ratio: Math.min(...ratios) });
+    if (ratios.length) rows.push({ label: L.t, ratio: Math.min(...ratios), ink: L.c, bg: lastBg });
   }
   return rows;
 }
@@ -328,12 +344,29 @@ try {
         const langs = wall === 208 ? ['en', 'ar'] : ['en'];
         for (const lang of langs) {
           const st = lang === 'en' ? got : await cdp.js(`window.__gwSet(${wall}, '${theme}', 'ar')`, true);
+          // Let the frame settle before grading it: the launcher picks each label's ink from the wallpaper
+          // behind it, and that read follows the wallpaper image, so measuring in the same tick as the
+          // switch grades the previous wall's ink and reports contrast the screen never shows.
+          await new Promise((r) => setTimeout(r, 600));
           const labels = await cdp.js('window.__gwLabels()');
+          // captureBeyondViewport resizes the viewport under the clip, and the image that comes back
+          // is not the box the label rects are expressed in: label boxes then land on other pixels and
+          // Arabic labels on pale wall graded 1.9:1. The launcher is inside the viewport, so capture
+          // the viewport and prove the geometry matches the emulation before any pixel is graded.
+          // Capture the viewport itself: no clip, no beyond-viewport. A clip re-lays-out the page under
+          // the box and the frame it returns is not the one the label rects were measured in. A clip at
+          // scale 1 also painted a dark band down the right edge of the launcher that the live page does
+          // not have, and the labels in the last column graded against it. The size guard below proves the
+          // frame is the emulated viewport before any pixel is graded.
           const shot = await cdp.send('Page.captureScreenshot', {
-            format: 'png', clip: { x: 0, y: 0, width: size.w, height: size.h, scale: DPR },
-            captureBeyondViewport: true,
+            format: 'png',
+            captureBeyondViewport: false,
           });
           const img = decodePNG(Buffer.from(shot.data, 'base64'));
+          if (img.w !== Math.round(size.w * DPR) || img.h !== Math.round(size.h * DPR)) {
+            failures.push(`screenshot geometry at ${size.w}x${size.h} ${theme} ${lang}: got ${img.w}x${img.h}, expected ${size.w * DPR}x${size.h * DPR}`);
+          }
+          if (process.env.CW_DUMP) { writeFileSync(`/tmp/cw-${size.w}-${theme}-${lang}.png`, Buffer.from(shot.data, 'base64')); writeFileSync(`/tmp/cw-${size.w}-${theme}-${lang}.json`, JSON.stringify(labels)); }
           const rows = await measureLabels(img, labels);
           const worst = rows.sort((a, b) => a.ratio - b.ratio).slice(0, 3);
           report.contrast.push({ wall, width: size.w, theme, lang, build, worst: worst.map((r) => ({ label: r.label, ratio: +r.ratio.toFixed(2) })) });

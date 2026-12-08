@@ -501,6 +501,25 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   }
 }
 
+// lang/index.json is what the language picker and the APK gate read, so it has to be a real list of
+// locales with their counts. A stale tool once rewrote it to {} and the released picker dropped from 98
+// languages to two, so its shape is now a gate: an empty or count-less index cannot ship.
+{
+  try {
+    const idx = JSON.parse(readFileSync(join(root, 'lang', 'index.json'), 'utf8'));
+    if (!idx || Array.isArray(idx) || typeof idx !== 'object') {
+      fails.push('lang/index.json is not an object of locales');
+    } else {
+      const locales = Object.keys(idx);
+      if (locales.length < 90) fails.push('lang/index.json lists ' + locales.length + ' locales, which is fewer than the tree ships - it is stale or was overwritten');
+      const bad = locales.filter((k) => !idx[k] || typeof idx[k] !== 'object' || typeof idx[k].tot !== 'number');
+      if (bad.length) fails.push('lang/index.json carries no counts for: ' + bad.slice(0, 5).join(', '));
+    }
+  } catch (e) {
+    fails.push('lang/index.json is missing or unreadable: ' + e.message);
+  }
+}
+
 if (fails.length) {
   console.error('check-tree FAILED:');
   for (const f of fails) console.error(' - ' + f);

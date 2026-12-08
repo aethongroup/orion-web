@@ -43,13 +43,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ground);color:va
 #o3 i{background:radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--o3) 42%, #fff), var(--o3) 62%, color-mix(in srgb, var(--o3) 58%, #000) 100%)}
 #o4{left:4%;bottom:4%}
 #o4 i{background:radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--o4) 42%, #fff), var(--o4) 62%, color-mix(in srgb, var(--o4) 58%, #000) 100%)}
-/* the wait: one bright arc travels the ring while the system is still coming up, so the screen
-   reads as working rather than frozen. It is invisible until the motion is over. */
-#arcwrap{position:absolute;inset:-9%;border-radius:50%;pointer-events:none}
-#arc{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;opacity:0;
-  border-top-color:color-mix(in srgb, var(--ac) 88%, #fff);
-  border-right-color:color-mix(in srgb, var(--ac) 40%, transparent);
-  transition:opacity .25s linear}
 #ring{position:absolute;inset:-9%;border-radius:50%;border:1px solid color-mix(in srgb, var(--ac) 32%, transparent);
   opacity:0;will-change:opacity,transform}
 /* the last frame is the shipped mark file, so what the screen settles on is exactly what the dock and
@@ -72,8 +65,7 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
     <div class="layer" id="layerA"><div class="orb" id="o1"><i></i></div><div class="orb" id="o3"><i></i></div></div>
     <div class="layer" id="layerB"><div class="orb" id="o2"><i></i></div><div class="orb" id="o4"><i></i></div></div>
     <div id="ring"></div>
-    <div id="arcwrap"><div id="arc"></div></div>
-    <img id="realmark" alt="" aria-hidden="true" src="orion-mark-96.png?v=324">
+    <img id="realmark" alt="" aria-hidden="true" src="orion-mark-96.png?v=325">
   </div>
 </div>
 <div id="foot">
@@ -142,20 +134,23 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
   }
   /* The screen stays alive for as long as the wait lasts: an arc travels the ring and the mark breathes.
      Both are functions of t, so a recorder and a live page show the same thing. */
-  var arc=document.querySelector('#arc');
+  var _q={};
+  function el(sel){ return _q[sel]||(_q[sel]=document.querySelector(sel)); }
   function post(t){
-    var g=t-DUR, waiting=(t>=DUR)&&!done(t);
-    if(waiting){
-      arc.style.opacity='1';
-      arc.style.transform='rotate('+((g*54)%360)+'deg)';
-      real.style.transform='scale('+(1.095*(1+0.012*Math.sin(g*1.9))).toFixed(4)+')';
-    } else {
-      arc.style.opacity='0';
-      arc.style.transform='rotate(0deg)';
-      real.style.transform='scale(1.095)';
-    }
-    fill.style.width=barAt(t)+'%';
-    status.textContent=labelAt(t);
+    var g=t-DUR, waiting=(t>=DUR)&&!done(t), spin=0, swell=1;
+    var D1=el('#o1').firstElementChild, D3=el('#o3').firstElementChild,
+        la=el('#layerA'), lb=el('#layerB'), rm=el('#realmark'), fl=el('#fill'), st=el('#status');
+    if(t<=1.1){ spin=0; }
+    else if(t<=DUR){ var u=Math.min(1,(t-1.1)/(DUR-1.1)); var ee=u*u*(3-2*u); spin=360*ee; swell=1+0.07*Math.sin(Math.PI*ee); }
+    else { spin=360+(g*90); }
+    D1.style.transform='rotate('+(-spin)+'deg) scale('+swell.toFixed(4)+')';
+    D3.style.transform='rotate('+spin+'deg) scale('+swell.toFixed(4)+')';
+    var hr=done(t)?Math.min(1,Math.max(0,(t-READY)/0.15)):0;
+    la.style.opacity=String(1-hr); lb.style.opacity=String(1-hr);
+    rm.style.opacity=String(hr);
+    rm.style.transform='scale('+(1.095*(waiting?1+0.006*Math.sin(g*1.9):1)).toFixed(4)+')';
+    fl.style.width=barAt(t)+'%';
+    st.textContent=labelAt(t);
   }
   function strings(){
     function get(u){ return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}) }
@@ -202,17 +197,8 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
         in, which reads as the logo rearranging itself instead of a mark that is already built. A whole
         turn each, so both discs come back to the angle they started at for the hold. */
   var LOAD={duration:1300,delay:1100,easing:'cubic-bezier(.45,.05,.35,1)'};
-  anim(o1.firstElementChild,[{transform:'rotate(0deg) scale(1)'},
-                             {transform:'rotate(-180deg) scale(1.07)',offset:.5},
-                             {transform:'rotate(-360deg) scale(1)'}],LOAD);
-  anim(o3.firstElementChild,[{transform:'rotate(0deg) scale(1)'},
-                             {transform:'rotate(180deg) scale(1.07)',offset:.5},
-                             {transform:'rotate(360deg) scale(1)'}],LOAD);
 
   /* the drawn circles hand over to the shipped mark file as the pair comes to rest */
-  anim(real,[{opacity:0},{opacity:1}],{duration:150,delay:2250,easing:'linear'});
-  anim(layerA,[{opacity:1},{opacity:0}],{duration:150,delay:2250,easing:'linear'});
-  anim(layerB,[{opacity:1},{opacity:0}],{duration:150,delay:2250,easing:'linear'});
 
   /* A recorder drives the page: pause everything, set the time, write the label for that instant.
      window.__seek(t) is the whole contract. Live playback stops the moment it is used. */

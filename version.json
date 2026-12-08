@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v324",
+ "build": "orion-web-v325",
  "notes": [
+  {
+   "en": "Language: the launcher's app names now follow the interface language. Every tile is labelled from the same table the clock, the widgets and the category headings read, so an Arabic system shows Arabic app names instead of English ones. Every app carries an Arabic name, and an app registered without one now says so instead of shipping its English name silently. Launcher: on a wide screen the last category row no longer sits behind the dock, so every app is reachable.",
+   "ar": "اللغة: أسماء التطبيقات في المشغّل تتبع لغة الواجهة الآن. كل مربّع يُسمّى من الجدول نفسه الذي تقرأ منه الساعة والودجات وعناوين الأقسام، فالنظام العربي يعرض أسماء التطبيقات بالعربية بدل الإنجليزية. وكل تطبيق يحمل اسمًا عربيًا، وأي تطبيق يُسجَّل بلا اسم عربي يقول ذلك الآن بدل أن يُشحن باسمه الإنجليزي صامتًا. المشغّل: على الشاشة العريضة لم يعد آخر صف من الأقسام يجلس خلف شريط المهام، فكل تطبيق يمكن الوصول إليه."
+  },
   {
    "en": "Opening screen: while the system is still coming up, the ring carries a travelling arc and the mark breathes, so the screen reads as working instead of frozen. The bar creeps but never completes before the system is actually ready, and only then does it reach 100 and say Ready.",
    "ar": "شاشة البدء: ما دام النظام يُحمَّل، تحمل الحلقة قوسًا يسير حولها وتتنفّس العلامة، فتبدو الشاشة عاملة لا متجمّدة. والشريط يزحف ولا يكتمل قبل أن يصبح النظام جاهزًا فعلًا، وحينها فقط يبلغ ١٠٠ وتقول «جاهز»."

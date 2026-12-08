@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v268">
+<meta name="build" content="orion-web-v269">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1586,8 +1586,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=268"></script>
-<script src="wallmotion.js?v=268"></script>
+<script src="orion-open.js?v=269"></script>
+<script src="wallmotion.js?v=269"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -1647,6 +1647,10 @@ html.light[data-look="2"] .topbar .tbtn{color:var(--tx)}</style>
     when it scrolls: on a row boundary, never half a label */
  .homegrid{scroll-snap-type:y proximity;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
  .homegrid .hg{scroll-snap-align:start}
+}
+@media (max-width:380px){
+ /* 10px is the floor: below it a label stops being readable, and only there does it ellipsis */
+ .homegrid .hg span{font-size:10px!important;line-height:1.2!important;max-width:100%!important}
 }
 @media (max-width:430px){#gmore{display:flex}
 .homegrid{grid-auto-rows:auto;row-gap:10px;padding-bottom:10px}
@@ -2814,11 +2818,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=268"></script>
+<script src="orion-icons.js?v=269"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v268';
+const VER='0.3.3', BUILD='orion-web-v269';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7213,7 +7217,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v268';
+var BUILD='orion-web-v269';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8094,7 +8098,10 @@ body{overscroll-behavior:none}
 .homegrid{grid-auto-rows:minmax(100px,auto);column-gap:8px;row-gap:18px;align-content:start}
 .homegrid .hg{width:104px;height:auto;min-height:100px;justify-content:flex-start;align-items:center;padding:8px 2px 6px;gap:6px}
 .homegrid .hg img,.homegrid .hg svg{width:52px;height:52px;flex:none}
-.homegrid .hg span{white-space:normal;overflow-wrap:anywhere;hyphens:auto;max-width:none;font-size:11px;line-height:14px;height:auto;max-height:28px;display:block;overflow:hidden;text-align:center;unicode-bidi:plaintext}
+/* A label wraps at a space, never inside a word: a mid-word break with no hyphen reads as a typo.
+   A single word that will not fit shrinks with the viewport down to a 10px floor on the narrowest
+   phones, and only at that floor does it end in an ellipsis. */
+.homegrid .hg span{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:none;font-size:11px;line-height:14px;height:auto;max-height:28px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;unicode-bidi:plaintext;text-overflow:ellipsis}
 
 @media (max-width:560px) and (orientation:portrait){
   /* four tiles to a row at any phone width, and the launcher stops above the widget stack
@@ -8184,7 +8191,7 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 @media (max-width:430px){
  .homegrid{grid-auto-rows:auto!important;row-gap:10px!important;padding-bottom:12px!important}
  .homegrid .hg img,.homegrid .hg svg{width:36px!important;height:36px!important}
- .homegrid .hg span{font-size:10.5px!important;line-height:1.15!important;max-width:100%!important;overflow-wrap:anywhere;hyphens:auto}
+ .homegrid .hg span{font-size:10.5px!important;line-height:1.15!important;max-width:100%!important;overflow-wrap:normal;word-break:normal;hyphens:none}
  /* a 70px label box broke German words in the middle ("Einstellunge/n", "Medienplaye/r") because the
     only way to fit them was to break anywhere. The label may use the whole tile now, and a word that
     still does not fit hyphenates at a syllable instead of being cut. */

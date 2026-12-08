@@ -277,12 +277,23 @@ let lastBuild = '';
 const report = { root: ROOT, checks: 0, wallpapers: [], contrast: [], known: [], failures: [] };
 try {
   const base = 'http://127.0.0.1:' + port + '/index.html';
+  let firstPhone = true;
   for (const size of SIZES) {
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: size.w, height: size.h, deviceScaleFactor: DPR, mobile: size.phone,
     });
     await cdp.send('Page.navigate', { url: base });
     await new Promise((r) => setTimeout(r, 2500));
+    // The first phone size runs in the fresh profile this gate launches with, so it is a first-run user,
+    // and a first-run user is a different product from a returning one. v277 shipped a launcher grid that
+    // was built at boot and then wiped by the desktop render, so a fresh profile had wallpaper and no
+    // launcher at all, while every returning-user check passed. Assert it before any hook runs.
+    if (size.phone && firstPhone) {
+      firstPhone = false;
+      const tiles = await cdp.js("document.querySelectorAll('#homegrid .hg').length");
+      report.bootTiles = tiles;
+      if (!(tiles >= 10)) failures.push('launcher grid missing at ' + size.w + 'x' + size.h + ' on a first-run profile: ' + tiles + ' tiles before any hook ran');
+    }
     await cdp.js(SETUP);
     const build = await cdp.js('BUILD');
     lastBuild = build;

@@ -145,3 +145,23 @@ Follow-on, so nobody tries it: the 43 keys still empty in both Chinese packs are
 (pl_cores_one/_other, pl_f_items_*, pl_n_chars_*, pl_ws_windows_*, more, more_settings) plus pdf_blocked
 and s3_awake. Plural forms are per-language and cannot be produced by conversion, so they do not belong in
 an OpenCC pass: they go through the translation worker with Traditional Chinese's own plural categories.
+
+## The launcher grid must be built by the desktop render (2026-12-08, build orion-web-v279)
+
+A first-run profile had wallpaper and no launcher at all: no tiles, no error in the console. The cause was
+ordering. buildHomeGrid() ran at DOMContentLoaded and again at 400ms, but desktop() renders the shell by
+setting #desktop's innerHTML to empty and then appending the wall, the widget stack, #wins, the top bar and
+the bar, so on a first-run profile the grid was built first and then discarded by that render, and nothing
+rebuilt it afterwards because resize and language change never fired. A returning profile happened to build
+after the wipe, which is why every returning-user check passed and the defect survived until a fresh
+profile was measured.
+
+The fix is that buildHomeGrid() is called inside desktop(), right after buildChrome(), so the grid belongs
+to the render that owns #desktop instead of racing it; a small ensure loop rebuilds the grid whenever it is
+missing as a second layer. buildHomeGrid now logs on each failure path (no #desktop, empty APPDEF, what
+threw), because a total loss of the launcher used to produce no console output at all.
+
+The gate now measures a first-run user: tools/check-walls.mjs asserts at least ten launcher tiles at the
+first phone size, in the fresh profile it launches with, before any hook runs. And the lesson that found
+this is worth more than the fix: a browser harness that reuses one profile is testing a returning user
+only, and the profile that matters most is the one nobody has used yet. Probes now run both cases.

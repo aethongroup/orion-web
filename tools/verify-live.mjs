@@ -99,4 +99,11 @@ if (fails.length) {
   for (const f of fails) console.error(' - ' + f);
   process.exit(1);
 }
+// The build id is the identity of a build; a content fingerprint is not. They are printed as separate
+// labelled lines because the first question anyone asks a check is "which version is live", and a hash
+// that normalises the version token cannot answer it.
+{
+  const fp = createHash('sha256').update(readFileSync(join(root, 'index.html'))).digest('hex').slice(0, 16);
+  console.log('verify-live: build id ' + build + '  |  content fingerprint ' + fp + ' (sha256 of index.html, first 16 hex)');
+}
 console.log(`verify-live: ok (${build}; ${deployChecked || 'no'} files on the new deployment, ${prodChecked} on production, all byte-identical to the tree)`);

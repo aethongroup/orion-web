@@ -520,6 +520,42 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   }
 }
 
+// Latin-leak report, using the shared exemption list from the language audit instead of a local one.
+// Report-only for now: it prints what it would flag, so the list can be judged before it can block a
+// ship. The rule is the audit's: flag a Latin run only when it is in neither the exemption list nor the
+// product's own always-Latin names. Matching is whole-token, never substring.
+{
+  try {
+    const ex = JSON.parse(readFileSync(join(root, 'tools', 'latin-exemptions.json'), 'utf8'));
+    const always = ['ORION', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE'];
+    const exempt = new Set(always);
+    for (const c of Object.values(ex.classes || {})) for (const tk of (c.tokens || [])) exempt.add(tk);
+    const exemptLower = new Set([...exempt].map((tk) => tk.toLowerCase()));
+    const flagged = [];
+    // only non-Latin-script languages: in a Latin-script pack every word is Latin letters, which is not a leak
+    const idx = JSON.parse(readFileSync(join(root, 'lang', 'index.json'), 'utf8'));
+    const latinScript = new Set(Object.entries(idx).filter(([, v]) => v && v.script === 'latin').map(([k]) => k));
+    for (const f of readdirSync(join(root, 'lang'))) {
+      if (!f.endsWith('.json') || f === 'index.json' || f === 'en.json') continue;
+      if (latinScript.has(f.replace('.json', ''))) continue;
+      let pack; try { pack = JSON.parse(readFileSync(join(root, 'lang', f), 'utf8')); } catch { continue; }
+      for (const [k, v] of Object.entries(pack)) {
+        if (typeof v !== 'string' || !v.trim()) continue;
+        const latin = (v.match(/[A-Za-z]/g) || []).length, all = (v.match(/\p{L}/gu) || []).length || 1;
+        if (latin / all > 0.9) continue; // not a translated sentence at all; another check owns that case
+        for (const m of (v.match(/[A-Za-z][A-Za-z0-9_.:\/-]{1,}/g) || [])) {
+          if (exempt.has(m) || exemptLower.has(m.toLowerCase())) continue;
+          flagged.push(f.replace('.json', '') + '|' + k + '|' + m);
+        }
+      }
+    }
+    const uniq = [...new Set(flagged)];
+    console.log('check-tree: latin-leak report (not a failure): ' + uniq.length + ' Latin runs outside the exemption list' + (uniq.length ? ', e.g. ' + uniq.slice(0, 8).join(', ') : ''));
+  } catch (e) {
+    console.log('check-tree: latin-leak report skipped: ' + e.message);
+  }
+}
+
 if (fails.length) {
   console.error('check-tree FAILED:');
   for (const f of fails) console.error(' - ' + f);

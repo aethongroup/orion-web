@@ -122,3 +122,21 @@ scrollbar and no hint. Sidebar and card column are now flex children that own th
 mask fade at the bottom edge that appears only while there is more below it and drops away at the true
 end. The header's second close button was removed on the parent's instruction: the window closes from its
 traffic lights, and a second x in the content header read as closing the section.
+
+## Chinese Traditional pack: converted from the Simplified translation (2026-12-08, build orion-web-v274)
+
+zh-TW was 223 of 962 values, which is a language people pick and then find a fifth translated. It is now
+930. The 707 new values are converted from the Simplified pack with OpenCC's s2twp profile (Simplified to
+Traditional, Taiwan phrases), installed as opencc-python-reimplemented so the pass can run again instead
+of being a one-time hand edit.
+
+The honest limit, and it belongs where a reader will find it: this is converted text, not hand-written
+Traditional Chinese. Character forms and the common Taiwan terms are right (設定, 儲存, 瀏覽器, 解析度,
+剪貼簿, 檔案, 網路 rather than 網絡), but the phrasing underneath is the Simplified translator's, so some
+sentences read as converted rather than native. Two checks were run on the output before it went near a
+pack: 0 placeholder mismatches (every {n}, {p}, {v1} token survives) and 0 brand losses (ORION and the
+other Latin names stay Latin). When the Simplified pack improves, re-run the same pass.
+
+43 keys remain empty in both Chinese packs: the plural-form keys (pl_*, more, more_settings) and a handful
+of strings such as pdf_blocked and s3_awake. They are the next translation job, and they are the same
+shape as the rest of the night's work: keys the app asks for that no pack carries.

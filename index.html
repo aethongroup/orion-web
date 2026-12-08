@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v264">
+<meta name="build" content="orion-web-v266">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1094,8 +1094,8 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 .st3r{overscroll-behavior:contain;padding-bottom:52px}
 /* the ramp is a full row deep, so a row that straddles the edge has faded out before it reaches it:
    a fade shorter than the row still left half a label visible, which is the slice it was meant to fix */
-.st3nav.st3more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent calc(100% - 12px));mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent calc(100% - 12px))}
-.st3r.st3more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 52px),transparent calc(100% - 14px));mask-image:linear-gradient(to bottom,#000 calc(100% - 52px),transparent calc(100% - 14px))}
+.st3nav.st3more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 58px),transparent calc(100% - 26px));mask-image:linear-gradient(to bottom,#000 calc(100% - 58px),transparent calc(100% - 26px))}
+.st3r.st3more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 66px),transparent calc(100% - 26px));mask-image:linear-gradient(to bottom,#000 calc(100% - 66px),transparent calc(100% - 26px))}
 .st3r{overflow:auto;padding:6px 14px 18px;flex:1}
 .st3row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .st3row.wide{display:block}
@@ -1586,8 +1586,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=264"></script>
-<script src="wallmotion.js?v=264"></script>
+<script src="orion-open.js?v=266"></script>
+<script src="wallmotion.js?v=266"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2814,11 +2814,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=264"></script>
+<script src="orion-icons.js?v=266"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v264';
+const VER='0.3.3', BUILD='orion-web-v266';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7213,7 +7213,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v264';
+var BUILD='orion-web-v266';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8087,10 +8087,14 @@ body{overscroll-behavior:none}
 }
 
 /* ---------- one tile size for every app, one line per label ---------- */
-.homegrid{grid-auto-rows:100px;column-gap:8px;row-gap:18px;align-content:start}
-.homegrid .hg{width:104px;height:100px;justify-content:flex-start;align-items:center;padding:8px 2px 6px;gap:6px}
+/* the row is a floor, not a fixed height: German and Welsh app names are two to three times the
+   English key, so a tile that cannot grow either clips its label or writes it over its neighbour.
+   The row follows the label, the label takes two lines at the longest word, and the tile keeps its
+   100px minimum so the grid still reads as one rhythm in English. */
+.homegrid{grid-auto-rows:minmax(100px,auto);column-gap:8px;row-gap:18px;align-content:start}
+.homegrid .hg{width:104px;height:auto;min-height:100px;justify-content:flex-start;align-items:center;padding:8px 2px 6px;gap:6px}
 .homegrid .hg img,.homegrid .hg svg{width:52px;height:52px;flex:none}
-.homegrid .hg span{white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none;font-size:11px;line-height:14px;height:14px;display:block}
+.homegrid .hg span{white-space:normal;overflow-wrap:anywhere;hyphens:auto;max-width:none;font-size:11px;line-height:14px;height:auto;max-height:28px;display:block;overflow:hidden;text-align:center;unicode-bidi:plaintext}
 
 @media (max-width:560px) and (orientation:portrait){
   /* four tiles to a row at any phone width, and the launcher stops above the widget stack

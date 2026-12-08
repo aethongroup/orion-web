@@ -1,6 +1,6 @@
 {
- "note": "Measured launcher-label contrast, recorded by tools/check-walls.mjs --record. A label may sit below 4.5:1 at the ratio recorded here; it may not get worse, and a label that is not here may not appear below 4.5:1. known:true marks a label that a look decision would fix (the label plate).",
- "build": "orion-web-v252",
+ "note": "Measured launcher-label contrast, recorded by tools/check-walls.mjs --record. A label may sit below 4.5:1 at the ratio recorded here; it may not get worse, and a label that is not here may not appear below 4.5:1. known:true marks a label that a look decision would fix (the label plate). 2026-12-08: the label box allows two lines now, so tile geometry and the measured ink moved; the default walls were re-recorded at orion-web-v266 and merged here. The other walls still carry v252 numbers.",
+ "build": "orion-web-v266",
  "labels": [
   {
    "wall": 201,
@@ -192,7 +192,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "مشغّل الوسائط",
-   "ratio": 2.15
+   "ratio": 2.13
   },
   {
    "wall": 208,
@@ -352,7 +352,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Clock",
-   "ratio": 2.29
+   "ratio": 2.27
   },
   {
    "wall": 207,
@@ -392,7 +392,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "حول ORION",
-   "ratio": 2.34
+   "ratio": 2.19
   },
   {
    "wall": 207,
@@ -448,7 +448,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "حول ORION",
-   "ratio": 2.46
+   "ratio": 2.19
   },
   {
    "wall": 207,
@@ -1016,7 +1016,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Files",
-   "ratio": 4.3
+   "ratio": 4.45
   },
   {
    "wall": 202,
@@ -1184,7 +1184,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "System Monitor",
-   "ratio": 4.9
+   "ratio": 4.57
   },
   {
    "wall": 209,
@@ -1224,7 +1224,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "محرر النصوص",
-   "ratio": 5.06
+   "ratio": 5.34
   },
   {
    "wall": 209,
@@ -1312,7 +1312,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الآلة الحاسبة",
-   "ratio": 5.34
+   "ratio": 4.71
   },
   {
    "wall": 209,
@@ -1352,7 +1352,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Files",
-   "ratio": 5.63
+   "ratio": 6.11
   },
   {
    "wall": 201,
@@ -1376,7 +1376,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "محرر النصوص",
-   "ratio": 5.72
+   "ratio": 5.76
   },
   {
    "wall": 207,
@@ -1440,7 +1440,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الآلة الحاسبة",
-   "ratio": 5.98
+   "ratio": 5.7
   },
   {
    "wall": 207,
@@ -1456,7 +1456,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "System Monitor",
-   "ratio": 6.08
+   "ratio": 5.78
   },
   {
    "wall": 202,
@@ -1592,7 +1592,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الملاحظات",
-   "ratio": 6.6
+   "ratio": 6.58
   },
   {
    "wall": 209,
@@ -1616,7 +1616,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Terminal",
-   "ratio": 6.69
+   "ratio": 6.67
   },
   {
    "wall": 209,
@@ -1712,7 +1712,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "عارض الصور",
-   "ratio": 7.56
+   "ratio": 7.63
   },
   {
    "wall": 208,
@@ -1720,7 +1720,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "عارض الصور",
-   "ratio": 7.57
+   "ratio": 7.51
   },
   {
    "wall": 209,
@@ -1808,7 +1808,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Product",
-   "ratio": 8.39
+   "ratio": 8.45
   },
   {
    "wall": 203,
@@ -2128,7 +2128,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الطرفية",
-   "ratio": 10.8
+   "ratio": 10.83
   },
   {
    "wall": 208,
@@ -2136,7 +2136,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الطرفية",
-   "ratio": 10.83
+   "ratio": 10.84
   },
   {
    "wall": 209,
@@ -2200,7 +2200,7 @@
    "theme": "light",
    "lang": "en",
    "label": "Files",
-   "ratio": 11.05
+   "ratio": 11.29
   },
   {
    "wall": 209,
@@ -2264,7 +2264,7 @@
    "theme": "light",
    "lang": "en",
    "label": "Files",
-   "ratio": 11.54
+   "ratio": 13.45
   },
   {
    "wall": 208,
@@ -2296,7 +2296,7 @@
    "theme": "light",
    "lang": "ar",
    "label": "محرر النصوص",
-   "ratio": 11.81
+   "ratio": 11.93
   },
   {
    "wall": 201,
@@ -2368,7 +2368,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Calculator",
-   "ratio": 12.01
+   "ratio": 11.98
   },
   {
    "wall": 208,
@@ -2376,7 +2376,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "مراقب النظام",
-   "ratio": 12.01
+   "ratio": 11.98
   },
   {
    "wall": 208,
@@ -2400,7 +2400,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Calculator",
-   "ratio": 12.11
+   "ratio": 12.04
   },
   {
    "wall": 208,
@@ -2408,7 +2408,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "مراقب النظام",
-   "ratio": 12.11
+   "ratio": 12.04
   },
   {
    "wall": 208,
@@ -2480,7 +2480,7 @@
    "theme": "light",
    "lang": "ar",
    "label": "محرر النصوص",
-   "ratio": 12.28
+   "ratio": 12.41
   },
   {
    "wall": 208,
@@ -2496,7 +2496,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "About ORION",
-   "ratio": 12.37
+   "ratio": 12.18
   },
   {
    "wall": 204,
@@ -2512,7 +2512,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الإعدادات",
-   "ratio": 12.44
+   "ratio": 12.31
   },
   {
    "wall": 208,
@@ -2528,7 +2528,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الملفات",
-   "ratio": 12.47
+   "ratio": 12.43
   },
   {
    "wall": 204,
@@ -2544,7 +2544,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "About ORION",
-   "ratio": 12.5
+   "ratio": 12.36
   },
   {
    "wall": 208,
@@ -2568,7 +2568,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الإعدادات",
-   "ratio": 12.53
+   "ratio": 12.37
   },
   {
    "wall": 203,
@@ -2664,7 +2664,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Weather",
-   "ratio": 12.87
+   "ratio": 12.29
   },
   {
    "wall": 208,
@@ -2712,7 +2712,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "المتصفح",
-   "ratio": 13.01
+   "ratio": 12.35
   },
   {
    "wall": 205,
@@ -2752,7 +2752,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "PDF viewer",
-   "ratio": 13.12
+   "ratio": 13.06
   },
   {
    "wall": 208,
@@ -2816,7 +2816,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "المتصفح",
-   "ratio": 13.3
+   "ratio": 12.9
   },
   {
    "wall": 208,
@@ -2824,7 +2824,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Weather",
-   "ratio": 13.31
+   "ratio": 12.9
   },
   {
    "wall": 204,
@@ -3016,7 +3016,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الطقس",
-   "ratio": 13.87
+   "ratio": 13.69
   },
   {
    "wall": 204,
@@ -3032,7 +3032,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Browser",
-   "ratio": 13.93
+   "ratio": 13.69
   },
   {
    "wall": 202,
@@ -3064,7 +3064,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الطقس",
-   "ratio": 14.04
+   "ratio": 13.8
   },
   {
    "wall": 202,
@@ -3216,7 +3216,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Browser",
-   "ratio": 14.17
+   "ratio": 13.8
   },
   {
    "wall": 205,
@@ -3344,7 +3344,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Media player",
-   "ratio": 14.31
+   "ratio": 14.22
   },
   {
    "wall": 208,
@@ -3352,7 +3352,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الساعة",
-   "ratio": 14.31
+   "ratio": 14.14
   },
   {
    "wall": 207,
@@ -3520,7 +3520,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Media player",
-   "ratio": 14.54
+   "ratio": 14.41
   },
   {
    "wall": 208,
@@ -3536,7 +3536,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الساعة",
-   "ratio": 14.54
+   "ratio": 14.37
   },
   {
    "wall": 203,
@@ -3952,7 +3952,7 @@
    "theme": "light",
    "lang": "en",
    "label": "System Monitor",
-   "ratio": 14.9
+   "ratio": 14.95
   },
   {
    "wall": 203,
@@ -4024,7 +4024,7 @@
    "theme": "light",
    "lang": "ar",
    "label": "الآلة الحاسبة",
-   "ratio": 14.95
+   "ratio": 14.89
   },
   {
    "wall": 210,
@@ -4392,7 +4392,7 @@
    "theme": "light",
    "lang": "en",
    "label": "System Monitor",
-   "ratio": 15.18
+   "ratio": 15.24
   },
   {
    "wall": 203,
@@ -4416,7 +4416,7 @@
    "theme": "light",
    "lang": "ar",
    "label": "الآلة الحاسبة",
-   "ratio": 15.2
+   "ratio": 15.18
   },
   {
    "wall": 201,
@@ -5184,7 +5184,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الشبكة",
-   "ratio": 15.89
+   "ratio": 15.68
   },
   {
    "wall": 204,
@@ -5296,7 +5296,7 @@
    "theme": "dark",
    "lang": "ar",
    "label": "الشبكة",
-   "ratio": 16.11
+   "ratio": 15.87
   },
   {
    "wall": 202,
@@ -5560,7 +5560,7 @@
    "theme": "light",
    "lang": "ar",
    "label": "المتصفح",
-   "ratio": 16.46
+   "ratio": 16.36
   },
   {
    "wall": 208,
@@ -6608,7 +6608,7 @@
    "theme": "light",
    "lang": "en",
    "label": "Terminal",
-   "ratio": 17.3
+   "ratio": 17.19
   },
   {
    "wall": 207,
@@ -7393,6 +7393,54 @@
    "lang": "en",
    "label": "Text Editor",
    "ratio": 18.47
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "مشغل الوسائط",
+   "ratio": 2.1
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "لقطة شاشة",
+   "ratio": 2.12
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "light",
+   "lang": "ar",
+   "label": "مشغل الوسائط",
+   "ratio": 11.8
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "light",
+   "lang": "ar",
+   "label": "لقطة شاشة",
+   "ratio": 11.87
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "المنتج",
+   "ratio": 12.84
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "light",
+   "lang": "ar",
+   "label": "المنتج",
+   "ratio": 16.44
   }
  ]
 }

@@ -140,3 +140,8 @@ other Latin names stay Latin). When the Simplified pack improves, re-run the sam
 43 keys remain empty in both Chinese packs: the plural-form keys (pl_*, more, more_settings) and a handful
 of strings such as pdf_blocked and s3_awake. They are the next translation job, and they are the same
 shape as the rest of the night's work: keys the app asks for that no pack carries.
+
+Follow-on, so nobody tries it: the 43 keys still empty in both Chinese packs are the plural-form family
+(pl_cores_one/_other, pl_f_items_*, pl_n_chars_*, pl_ws_windows_*, more, more_settings) plus pdf_blocked
+and s3_awake. Plural forms are per-language and cannot be produced by conversion, so they do not belong in
+an OpenCC pass: they go through the translation worker with Traditional Chinese's own plural categories.

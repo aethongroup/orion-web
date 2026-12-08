@@ -1,7 +1,15 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v318",
+ "build": "orion-web-v319",
  "notes": [
+  {
+   "en": "Icons: the ORION mark is the four orbs alone on every surface - home screen icon, launcher, app grid, dock and installer - with no plate behind it. The launcher button in the dock no longer draws a box of its own.",
+   "ar": "الأيقونات: علامة ORION هي الكرات الأربع وحدها على كل سطح — أيقونة الشاشة الرئيسية والمشغّل وشبكة التطبيقات والشريط والمثبّت — بلا لوح خلفها. وزر المشغّل في الشريط لم يعد يرسم مربّعًا خاصًّا به."
+  },
+  {
+   "en": "Language: the picker now lists every language that has a pack, 98 of them, and each row says how much of that language is translated instead of hiding the unfinished ones.",
+   "ar": "اللغة: قائمة الاختيار تعرض الآن كل لغة لها حزمة، ٩٨ لغة، ويقول كل سطر مقدار ما ترجم منها بدل أن يخفي غير المكتمل."
+  },
   {
    "en": "Android apps: a new window that connects to an Android runtime on your own machine - an emulator, or a phone over its cable - and shows its screen inside ORION with touch and keyboard passed through. With no runtime it says so plainly; ORION does not run Android itself.",
    "ar": "تطبيقات أندرويد: نافذة جديدة تتصل بمشغّل أندرويد على جهازك — محاكي أو هاتف بالكابل — وتعرض شاشته داخل ORION مع تمرير اللمس ولوحة المفاتيح. وبدون مشغّل تقول ذلك بصراحة؛ النظام لا يشغّل أندرويد بنفسه."

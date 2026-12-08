@@ -1,5 +1,8 @@
 {
  "af": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -49,6 +52,9 @@
   "storage_full"
  ],
  "am": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -98,6 +104,9 @@
   "storage_full"
  ],
  "az": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -147,6 +156,9 @@
   "storage_full"
  ],
  "be": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -196,6 +208,9 @@
   "storage_full"
  ],
  "bg": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -245,6 +260,9 @@
   "storage_full"
  ],
  "bn": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -294,6 +312,9 @@
   "storage_full"
  ],
  "bs": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -343,6 +364,9 @@
   "storage_full"
  ],
  "ca": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -392,6 +416,9 @@
   "storage_full"
  ],
  "ceb": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -441,6 +468,9 @@
   "storage_full"
  ],
  "cs": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -490,6 +520,9 @@
   "storage_full"
  ],
  "cy": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -539,6 +572,9 @@
   "storage_full"
  ],
  "da": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -588,6 +624,9 @@
   "storage_full"
  ],
  "de": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -618,6 +657,9 @@
   "icons"
  ],
  "el": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -667,6 +709,9 @@
   "storage_full"
  ],
  "eo": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -716,6 +761,9 @@
   "storage_full"
  ],
  "es": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -765,6 +813,9 @@
   "storage_full"
  ],
  "et": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -814,6 +865,9 @@
   "storage_full"
  ],
  "eu": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -863,6 +917,9 @@
   "storage_full"
  ],
  "fa": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -904,6 +961,9 @@
   "storage_full"
  ],
  "fi": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -953,6 +1013,9 @@
   "storage_full"
  ],
  "fr": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1002,6 +1065,9 @@
   "storage_full"
  ],
  "fy": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1051,6 +1117,9 @@
   "storage_full"
  ],
  "ga": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1100,6 +1169,9 @@
   "storage_full"
  ],
  "gl": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1149,6 +1221,9 @@
   "storage_full"
  ],
  "gu": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1198,6 +1273,9 @@
   "storage_full"
  ],
  "ha": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1247,6 +1325,9 @@
   "storage_full"
  ],
  "haw": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1296,6 +1377,9 @@
   "storage_full"
  ],
  "he": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1337,6 +1421,9 @@
   "storage_full"
  ],
  "hi": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1386,6 +1473,9 @@
   "storage_full"
  ],
  "hr": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1435,6 +1525,9 @@
   "storage_full"
  ],
  "ht": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1484,6 +1577,9 @@
   "storage_full"
  ],
  "hu": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1533,6 +1629,9 @@
   "storage_full"
  ],
  "hy": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1582,6 +1681,9 @@
   "storage_full"
  ],
  "id": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1631,6 +1733,9 @@
   "storage_full"
  ],
  "ig": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1680,6 +1785,9 @@
   "storage_full"
  ],
  "is": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1729,6 +1837,9 @@
   "storage_full"
  ],
  "it": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1778,6 +1889,9 @@
   "storage_full"
  ],
  "ja": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1827,6 +1941,9 @@
   "storage_full"
  ],
  "ka": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1876,6 +1993,9 @@
   "storage_full"
  ],
  "kk": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1925,6 +2045,9 @@
   "storage_full"
  ],
  "km": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -1974,6 +2097,9 @@
   "storage_full"
  ],
  "kn": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2023,6 +2149,9 @@
   "storage_full"
  ],
  "ko": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2072,6 +2201,9 @@
   "storage_full"
  ],
  "ku": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2121,6 +2253,9 @@
   "storage_full"
  ],
  "ky": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2170,6 +2305,9 @@
   "storage_full"
  ],
  "la": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2219,6 +2357,9 @@
   "storage_full"
  ],
  "lb": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2268,6 +2409,9 @@
   "storage_full"
  ],
  "lo": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2317,6 +2461,9 @@
   "storage_full"
  ],
  "lt": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2366,6 +2513,9 @@
   "storage_full"
  ],
  "lv": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2415,6 +2565,9 @@
   "storage_full"
  ],
  "mg": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2464,6 +2617,9 @@
   "storage_full"
  ],
  "mk": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2513,6 +2669,9 @@
   "storage_full"
  ],
  "ml": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2562,6 +2721,9 @@
   "storage_full"
  ],
  "mn": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -2611,6 +2773,9 @@
   "storage_full"
  ],
  "mr": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "cat_sys",
   "cp_open",
   "grp_media",
@@ -2667,6 +2832,9 @@
   "a_shot",
   "ac_restart",
   "ac_shutdown",
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "cat_sys",
   "cb_title",
   "check_now",
@@ -2746,6 +2914,9 @@
   "ac_restart",
   "ac_shutdown",
   "ask",
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "br_ext",
   "br_title",
   "cat_cap",
@@ -3107,6 +3278,9 @@
   "ask_lucid_about_this",
   "battery_is",
   "biggest_file",
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "br_ext",
   "br_ext_btn",
   "br_ext_d",
@@ -3811,7 +3985,15 @@
   "your_files_notes_and_settings_stay_a",
   "your_installed_system_is_erased"
  ],
+ "ne": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
  "nl": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -3861,6 +4043,9 @@
   "storage_full"
  ],
  "no": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -3908,8 +4093,21 @@
   "seed_note_name",
   "seed_welcome",
   "storage_full"
+ ],
+ "ny": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "pa": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
  ],
  "pl": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -3958,7 +4156,15 @@
   "seed_welcome",
   "storage_full"
  ],
+ "ps": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
  "pt": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4008,6 +4214,9 @@
   "storage_full"
  ],
  "ro": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4057,6 +4266,9 @@
   "storage_full"
  ],
  "ru": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4105,7 +4317,25 @@
   "seed_welcome",
   "storage_full"
  ],
+ "rw": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "sd": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "si": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
  "sk": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4155,6 +4385,9 @@
   "storage_full"
  ],
  "sl": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4203,7 +4436,30 @@
   "seed_welcome",
   "storage_full"
  ],
+ "sm": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "sn": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "so": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "sq": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
  "sr": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4253,6 +4509,9 @@
   "storage_full"
  ],
  "sv": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4300,8 +4559,31 @@
   "seed_note_name",
   "seed_welcome",
   "storage_full"
+ ],
+ "sw": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "ta": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "te": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "tg": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
  ],
  "th": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4350,7 +4632,15 @@
   "seed_welcome",
   "storage_full"
  ],
+ "tl": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
  "tr": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4400,6 +4690,9 @@
   "storage_full"
  ],
  "uk": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4449,6 +4742,9 @@
   "storage_full"
  ],
  "ur": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4489,7 +4785,15 @@
   "seed_welcome",
   "storage_full"
  ],
+ "uz": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
  "vi": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4538,7 +4842,25 @@
   "seed_welcome",
   "storage_full"
  ],
+ "xh": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "yi": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
+ "yo": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
+ ],
  "zh-CN": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "grp_media",
   "grp_system",
   "grp_tools",
@@ -4588,6 +4910,9 @@
   "storage_full"
  ],
  "zh-TW": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready",
   "c_clear",
   "d_sys",
   "grp_media",
@@ -4640,5 +4965,10 @@
   "seed_note_name",
   "seed_welcome",
   "storage_full"
+ ],
+ "zu": [
+  "boot_load",
+  "boot_merge",
+  "boot_ready"
  ]
 }

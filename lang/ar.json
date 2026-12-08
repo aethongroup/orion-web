@@ -991,5 +991,8 @@
  "grp_work": "العمل",
  "grp_tools": "الأدوات",
  "grp_media": "الوسائط",
- "grp_system": "النظام"
+ "grp_system": "النظام",
+ "boot_merge": "تجميع الشعار",
+ "boot_load": "تحميل النظام",
+ "boot_ready": "جاهز"
 }

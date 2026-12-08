@@ -964,5 +964,8 @@
  "grp_work": "Work",
  "grp_tools": "Tools",
  "grp_media": "Media",
- "grp_system": "System"
+ "grp_system": "System",
+ "boot_merge": "Building the mark",
+ "boot_load": "Loading the system",
+ "boot_ready": "Ready"
 }

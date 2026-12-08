@@ -43,6 +43,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ground);color:va
 #o3 i{background:radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--o3) 42%, #fff), var(--o3) 62%, color-mix(in srgb, var(--o3) 58%, #000) 100%)}
 #o4{left:4%;bottom:4%}
 #o4 i{background:radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--o4) 42%, #fff), var(--o4) 62%, color-mix(in srgb, var(--o4) 58%, #000) 100%)}
+/* the wait: one bright arc travels the ring while the system is still coming up, so the screen
+   reads as working rather than frozen. It is invisible until the motion is over. */
+#arcwrap{position:absolute;inset:-9%;border-radius:50%;pointer-events:none}
+#arc{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;opacity:0;
+  border-top-color:color-mix(in srgb, var(--ac) 88%, #fff);
+  border-right-color:color-mix(in srgb, var(--ac) 40%, transparent);
+  transition:opacity .25s linear}
 #ring{position:absolute;inset:-9%;border-radius:50%;border:1px solid color-mix(in srgb, var(--ac) 32%, transparent);
   opacity:0;will-change:opacity,transform}
 /* the last frame is the shipped mark file, so what the screen settles on is exactly what the dock and
@@ -65,7 +72,8 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
     <div class="layer" id="layerA"><div class="orb" id="o1"><i></i></div><div class="orb" id="o3"><i></i></div></div>
     <div class="layer" id="layerB"><div class="orb" id="o2"><i></i></div><div class="orb" id="o4"><i></i></div></div>
     <div id="ring"></div>
-    <img id="realmark" alt="" aria-hidden="true" src="orion-mark-96.png?v=323">
+    <div id="arcwrap"><div id="arc"></div></div>
+    <img id="realmark" alt="" aria-hidden="true" src="orion-mark-96.png?v=324">
   </div>
 </div>
 <div id="foot">
@@ -126,8 +134,28 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
   }
   function barAt(t){
     if(done(t)) return 100;
-    if(t>=DUR) return 92;
+    if(t>=DUR){
+      /* it creeps while the system works, and it cannot arrive: 100 belongs to readiness only */
+      return Math.round((92+6.5*(1-Math.exp(-(t-DUR)/6)))*100)/100;
+    }
     return Math.round(9200*Math.min(1,t/DUR))/100;
+  }
+  /* The screen stays alive for as long as the wait lasts: an arc travels the ring and the mark breathes.
+     Both are functions of t, so a recorder and a live page show the same thing. */
+  var arc=document.querySelector('#arc');
+  function post(t){
+    var g=t-DUR, waiting=(t>=DUR)&&!done(t);
+    if(waiting){
+      arc.style.opacity='1';
+      arc.style.transform='rotate('+((g*54)%360)+'deg)';
+      real.style.transform='scale('+(1.095*(1+0.012*Math.sin(g*1.9))).toFixed(4)+')';
+    } else {
+      arc.style.opacity='0';
+      arc.style.transform='rotate(0deg)';
+      real.style.transform='scale(1.095)';
+    }
+    fill.style.width=barAt(t)+'%';
+    status.textContent=labelAt(t);
   }
   function strings(){
     function get(u){ return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}) }
@@ -191,8 +219,7 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
   var live=true;
   function render(t){
     anims.forEach(function(a){ try{ a.pause(); a.currentTime=Math.min(t,DUR)*1000; }catch(e){} });
-    fill.style.width=barAt(t)+'%';
-    status.textContent=labelAt(t);
+    post(t);
   }
   window.__seek=function(t){ live=false; render(Math.max(0,Math.min(Math.max(DUR,READY)+HOLD,t))); };
   window.orionBootReady=function(){ READY=Math.max((performance.now()-t0)/1000,DUR); };
@@ -209,8 +236,7 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
     (function tick(now){
       if(!live) return;
       var t=(now-t0)/1000;
-      status.textContent=labelAt(t);
-      fill.style.width=barAt(t)+'%';
+      post(t);
       if(t<Math.max(DUR,READY)+HOLD) requestAnimationFrame(tick);
     })(t0);
     window.__ready=true;

@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v323",
+ "build": "orion-web-v324",
  "notes": [
+  {
+   "en": "Opening screen: while the system is still coming up, the ring carries a travelling arc and the mark breathes, so the screen reads as working instead of frozen. The bar creeps but never completes before the system is actually ready, and only then does it reach 100 and say Ready.",
+   "ar": "شاشة البدء: ما دام النظام يُحمَّل، تحمل الحلقة قوسًا يسير حولها وتتنفّس العلامة، فتبدو الشاشة عاملة لا متجمّدة. والشريط يزحف ولا يكتمل قبل أن يصبح النظام جاهزًا فعلًا، وحينها فقط يبلغ ١٠٠ وتقول «جاهز»."
+  },
   {
    "en": "Opening screen: the animation now plays in full on every machine and then holds on the finished mark, with the bar just short of complete and the status still saying it is loading, until the system is actually up. Only then does it land on Ready. A fast machine still sees the whole sequence; nothing jumps to the end.",
    "ar": "شاشة البدء: الحركة الآن تُكمل تسلسلها كاملًا على أي جهاز، ثم تثبت على العلامة المنتهية، والشريط قريب من الاكتمال دون أن يكتمل، وسطر الحالة ما زال يقول إن النظام يُحمَّل، إلى أن يصبح النظام جاهزًا فعلًا. حينها فقط تصل إلى «جاهز». والجهاز السريع يرى التسلسل كله أيضًا؛ لا شيء يقفز إلى النهاية."

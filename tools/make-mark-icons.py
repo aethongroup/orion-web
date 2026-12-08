@@ -33,6 +33,8 @@ TARGETS = [
     ('apple-touch-icon.png', 180, ANY),
     ('favicon-16.png', 16, ANY), ('favicon-32.png', 32, ANY),
     ('icon-maskable-512.png', 512, MASKABLE),
+    ('orion-bar-glyph-48.png', 48, ANY), ('orion-bar-glyph-96.png', 96, ANY),
+    ('orion-bar-glyph-192.png', 192, ANY),
     ('orion-mark-16.png', 16, ANY), ('orion-mark-24.png', 24, ANY), ('orion-mark-32.png', 32, ANY),
     ('orion-mark-48.png', 48, ANY), ('orion-mark-64.png', 64, ANY), ('orion-mark-96.png', 96, ANY),
     ('orion-mark-128.png', 128, ANY), ('orion-mark-192.png', 192, ANY),

@@ -1,7 +1,15 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v319",
+ "build": "orion-web-v320",
  "notes": [
+  {
+   "en": "Opening screen: the four circles carry the mark's own orb colours, and the screen settles on the mark file itself, so what it rests on is what the dock and the About row draw. The colour that changes on every launch is now the glow, the ring and the order the circles arrive in.",
+   "ar": "شاشة البدء: الكرات الأربع تحمل ألوان علامة ORION نفسها، والشاشة تستقرّ على ملف العلامة ذاته، فما تراه هو ما يرسمه الشريط وسطر «عن ORION». واللون الذي يتغيّر في كل تشغيل صار هو التوهّج والحلقة وترتيب وصول الكرات."
+  },
+  {
+   "en": "Taskbar: the ORION mark in bar mode is the four orbs alone as well, with no tile behind it.",
+   "ar": "شريط المهام: علامة ORION في وضع الشريط هي الكرات الأربع وحدها أيضًا، بلا مربّع خلفها."
+  },
   {
    "en": "Icons: the ORION mark is the four orbs alone on every surface - home screen icon, launcher, app grid, dock and installer - with no plate behind it. The launcher button in the dock no longer draws a box of its own.",
    "ar": "الأيقونات: علامة ORION هي الكرات الأربع وحدها على كل سطح — أيقونة الشاشة الرئيسية والمشغّل وشبكة التطبيقات والشريط والمثبّت — بلا لوح خلفها. وزر المشغّل في الشريط لم يعد يرسم مربّعًا خاصًّا به."

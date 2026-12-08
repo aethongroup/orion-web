@@ -11,6 +11,10 @@
    what is happening. Colour comes from the session accent and changes on every launch. */
 :root{
   --ac:#7c8cff; --ac2:#4ee0ff;
+  /* The four orb colours, sampled from orion-taskbar-orbs-256.png. The circles converge into the
+     mark, so they carry the mark's own colours and never follow the session accent. The accent moves
+     the glow, the ring, the tile shadow and the progress bar instead. */
+  --o1:#0540da; --o2:#980dc1; --o3:#029f9a; --o4:#db480d;
   --ground:#07090f; --ink:#e8ecf7; --dim:#8b93a7; --line:rgba(255,255,255,.10);
   --tile:rgba(255,255,255,.05); --tileline:rgba(255,255,255,.13);
 }
@@ -38,15 +42,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ground);color:va
    one element cannot hold both transforms without the second wiping out the first */
 .orb i{position:absolute;inset:0;border-radius:50%;display:block;will-change:transform}
 #o1{left:4%;top:4%}
-#o1 i{background:radial-gradient(circle at 34% 30%, #8fbcff, #1a6bff 60%, #0a2f9e 100%)}
+#o1 i{background:radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--o1) 42%, #fff), var(--o1) 62%, color-mix(in srgb, var(--o1) 58%, #000) 100%)}
 #o2{right:4%;top:4%}
-#o2 i{background:radial-gradient(circle at 34% 30%, #e2a6ff, #b23cff 58%, #4b1a8a 100%)}
+#o2 i{background:radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--o2) 42%, #fff), var(--o2) 62%, color-mix(in srgb, var(--o2) 58%, #000) 100%)}
 #o3{right:4%;bottom:4%}
-#o3 i{background:radial-gradient(circle at 34% 30%, #a8f6ec, #22c9c0 60%, #0a6a70 100%)}
+#o3 i{background:radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--o3) 42%, #fff), var(--o3) 62%, color-mix(in srgb, var(--o3) 58%, #000) 100%)}
 #o4{left:4%;bottom:4%}
-#o4 i{background:radial-gradient(circle at 34% 30%, #ffd27a, #ff8a3d 60%, #a8390c 100%)}
+#o4 i{background:radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--o4) 42%, #fff), var(--o4) 62%, color-mix(in srgb, var(--o4) 58%, #000) 100%)}
 #ring{position:absolute;inset:-9%;border-radius:50%;border:1px solid color-mix(in srgb, var(--ac) 32%, transparent);
   opacity:0;will-change:opacity,transform}
+/* the last frame is the shipped mark file, so what the screen settles on is exactly what the dock and
+   the About row draw; the drawn circles hand over to it as the pair comes to rest */
+#realmark{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.095);
+  opacity:0;pointer-events:none;z-index:3;will-change:opacity}
 #foot{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 36px);
   display:grid;justify-items:center;gap:14px;padding:0 28px}
 #wordmark{font-size:15px;letter-spacing:.42em;text-transform:uppercase;opacity:0;will-change:opacity}
@@ -64,6 +72,7 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
     <div class="layer" id="layerA"><div class="orb" id="o1"><i></i></div><div class="orb" id="o3"><i></i></div></div>
     <div class="layer" id="layerB"><div class="orb" id="o2"><i></i></div><div class="orb" id="o4"><i></i></div></div>
     <div id="ring"></div>
+    <img id="realmark" alt="" aria-hidden="true" src="orion-mark-96.png?v=320">
   </div>
 </div>
 <div id="foot">
@@ -93,6 +102,10 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
     try{ sessionStorage.setItem('orion.boot.ac',pick); }catch(e){}
     AC=pick;
   }
+  /* the other half of the per-launch change: the order the four circles arrive in */
+  var ORD=q.get('order');
+  ORD=(ORD!==null&&/^[0-3]$/.test(ORD))?parseInt(ORD,10):Math.floor(Math.random()*4);
+
   document.documentElement.style.setProperty('--ac',AC);
   document.documentElement.style.setProperty('--ac2',lighten(AC,0.35));
 
@@ -120,7 +133,8 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
 
   var $=function(s){return document.querySelector(s)};
   var o1=$('#o1'),o2=$('#o2'),o3=$('#o3'),o4=$('#o4'),layerA=$('#layerA'),layerB=$('#layerB'),
-      tile=$('#tile'),ring=$('#ring'),glow=$('#glow'),word=$('#wordmark'),fill=$('#fill'),status=$('#status');
+      tile=$('#tile'),ring=$('#ring'),glow=$('#glow'),word=$('#wordmark'),fill=$('#fill'),status=$('#status'),
+      real=$('#realmark');
 
   var anims=[];
   function anim(el,frames,opts){ var a=el.animate(frames,Object.assign({fill:'both',easing:'linear'},opts)); anims.push(a); return a; }
@@ -138,7 +152,7 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
        easing:'cubic-bezier(.25,.8,.3,1)'},
       {transform:'translate(0,0) scale(1.045)',offset:.88,easing:'cubic-bezier(.3,.7,.3,1)'},
       {transform:'translate(0,0) scale(1)',offset:1}
-    ],{duration:1050,delay:i*55});
+    ],{duration:1050,delay:((i-ORD+4)%4)*90});
   });
 
   /* the mark is built, not revealed: the tile and its rim arrive as the circles land */
@@ -162,6 +176,11 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
   /* the other pair holds, with the faintest counter-move so the whole mark does not look frozen */
   anim(layerB,[{transform:'rotate(0deg)'},{transform:'rotate(-12deg)'},{transform:'rotate(0deg)'}],{duration:1300,delay:1100,easing:'ease-in-out'});
 
+  /* the drawn circles hand over to the shipped mark file as the pair comes to rest */
+  anim(real,[{opacity:0},{opacity:1}],{duration:150,delay:2250,easing:'linear'});
+  anim(layerA,[{opacity:1},{opacity:0}],{duration:150,delay:2250,easing:'linear'});
+  anim(layerB,[{opacity:1},{opacity:0}],{duration:150,delay:2250,easing:'linear'});
+
   /* the load itself: a real progress bar, and a status line that names the stage */
   anim(fill,[{width:'0%'},{width:'62%'}],{duration:850,delay:1100,easing:'ease-in-out'});
   anim(fill,[{width:'62%'},{width:'100%'}],{duration:450,delay:1950,easing:'ease-out'});
@@ -175,7 +194,7 @@ html[dir="rtl"] #wordmark{letter-spacing:.3em}
     anims.forEach(function(a){ try{ a.pause(); a.currentTime=t*1000; }catch(e){} });
     status.textContent=labelAt(t);
   };
-  window.__meta={dur:DUR,hold:HOLD,accent:AC,lang:LANG,theme:THEME,frames:Math.round((DUR+HOLD)*30)};
+  window.__meta={dur:DUR,hold:HOLD,accent:AC,order:ORD,lang:LANG,theme:THEME,frames:Math.round((DUR+HOLD)*30)};
 
   /* the screen does not move until its words are here, so the label and the motion share one clock */
   anims.forEach(function(a){try{a.pause()}catch(e){}});

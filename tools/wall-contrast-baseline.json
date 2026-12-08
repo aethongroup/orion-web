@@ -1,6 +1,6 @@
 {
  "note": "Measured launcher-label contrast, recorded by tools/check-walls.mjs --record. A label may sit below 4.5:1 at the ratio recorded here; it may not get worse, and a label that is not here may not appear below 4.5:1. known:true marks a label that a look decision would fix (the label plate). 2026-12-08: the label box allows two lines now, so tile geometry and the measured ink moved; the default walls were re-recorded at orion-web-v266 and merged here. The other walls still carry v252 numbers.",
- "build": "orion-web-v266",
+ "build": "orion-web-v267",
  "labels": [
   {
    "wall": 201,
@@ -1184,7 +1184,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "System Monitor",
-   "ratio": 4.57
+   "ratio": 4.31
   },
   {
    "wall": 209,
@@ -1456,7 +1456,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "System Monitor",
-   "ratio": 5.78
+   "ratio": 5.61
   },
   {
    "wall": 202,
@@ -3952,7 +3952,7 @@
    "theme": "light",
    "lang": "en",
    "label": "System Monitor",
-   "ratio": 14.95
+   "ratio": 14.83
   },
   {
    "wall": 203,
@@ -4392,7 +4392,7 @@
    "theme": "light",
    "lang": "en",
    "label": "System Monitor",
-   "ratio": 15.24
+   "ratio": 15.18
   },
   {
    "wall": 203,

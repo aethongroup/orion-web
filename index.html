@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="orion-web-v261">
+<meta name="build" content="orion-web-v262">
 <title>ORION | DATUM Technology Group</title>
 <link rel="manifest" href="manifest.webmanifest?v=218">
 <link rel="icon" href="favicon-32.png?v=218" sizes="32x32" type="image/png">
@@ -1085,6 +1085,14 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 .st3m{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 .st3h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .st3h h3{font-size:.95em;margin:0}
+/* A settings window must never look sliced. The sidebar is the case that showed it: it scrolled, but
+   nothing constrained it, so the last rows ran under the window's edge with no scrollbar and no hint.
+   Both columns now own their own scrolling, and each carries a fade at its bottom edge that is only
+   there while there is more below it - a fade that is always on would lie about the end of the list.
+   The fade is a mask on the content, not a colour plate, so it reads the same in both themes. */
+.st3nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:20px}
+.st3r{overscroll-behavior:contain;padding-bottom:28px}
+.st3nav.st3more,.st3r.st3more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),transparent)}
 .st3r{overflow:auto;padding:6px 14px 18px;flex:1}
 .st3row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .st3row.wide{display:block}
@@ -1575,8 +1583,8 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
 .wls3 .wl3.on{outline:2px solid var(--ac);outline-offset:1px}
 
 </style>
-<script src="orion-open.js?v=261"></script>
-<script src="wallmotion.js?v=261"></script>
+<script src="orion-open.js?v=262"></script>
+<script src="wallmotion.js?v=262"></script>
 <style id="i18n-fit">
 /* widget rows: cut at a word boundary and let each line take its own direction */
 .mwc .mxn,.mwc .mwh{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
@@ -2803,11 +2811,11 @@ html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}
  #shelf .hrow{padding-bottom:2px}
 }
 </style>
-<script src="orion-icons.js?v=261"></script>
+<script src="orion-icons.js?v=262"></script>
 <script>
 
 'use strict';
-const VER='0.3.3', BUILD='orion-web-v261';
+const VER='0.3.3', BUILD='orion-web-v262';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -5261,12 +5269,13 @@ function renderSettings3(w){
    '<button class="st3c2 '+(!q&&st.cat==='all'?'on':'')+'" data-cat="all" role="tab" aria-selected="'+(!q&&st.cat==='all')+'">'+s3i('grid')+'<span>'+esc(t('cat_all'))+'</span></button>'+
    SCAT.map(c=>'<button class="st3c2 '+(st.cat===c&&!q?'on':'')+'" data-cat="'+c+'" role="tab" aria-selected="'+(st.cat===c&&!q)+'">'+s3i(SCATIC[c])+'<span>'+esc(t('cat_'+c))+'</span></button>').join('')+'</div>';
  const body=list.length?list.map(c=>rowHTML(c,q&&st.cat!=='all')).join(''):'<p class="st3n">'+esc(t('s3_empty'))+'</p>';
- w.body.innerHTML='<div class="st3"><aside class="st3s"><div class="st3sb">'+s3i('srch',16)+'<input id="st3q" class="st3q" placeholder="'+esc(t('s3_search'))+'" value="'+esc(q)+'" aria-label="'+esc(t('s3_search'))+'"></div>'+nav+'</aside><section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3><span class="grow"></span><button class="btn sm" id="st3x" aria-label="'+esc(t('close'))+'">✕</button></header><div class="st3r" id="st3rows">'+body+'</div></section></div>';
+ w.body.innerHTML='<div class="st3"><aside class="st3s"><div class="st3sb">'+s3i('srch',16)+'<input id="st3q" class="st3q" placeholder="'+esc(t('s3_search'))+'" value="'+esc(q)+'" aria-label="'+esc(t('s3_search'))+'"></div>'+nav+'</aside><section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3><span class="grow"></span></header><div class="st3r" id="st3rows">'+body+'</div></section></div>';
  const root=w.body;
  root.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;st.q='';st.sec=null;w.render()});
  const qi=$('#st3q',root);
  qi.oninput=()=>{st.q=qi.value;const keep=qi.selectionStart;w.render();const n=$('#st3q',w.body);if(n){n.focus();try{n.setSelectionRange(keep,keep)}catch(e){}}};
- $('#st3x',root).onclick=()=>closeWin(w);
+ /* the window closes from its traffic lights; the header used to carry a second x, which read as
+  closing the section rather than the window */
  root.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const c=SCTL.find(x=>x.id===b.dataset.tg);c.set(!c.get());b.classList.toggle('on',!!c.get());b.setAttribute('aria-checked',c.get()?'true':'false')});
  root.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{const c=SCTL.find(x=>x.id===b.dataset.sg);c.set(b.dataset.v);b.parentNode.querySelectorAll('[data-sg]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')})});
  root.querySelectorAll('[data-rg]').forEach(r=>{const c=SCTL.find(x=>x.id===r.dataset.rg);r.oninput=()=>{c.set(+r.value);const v=root.querySelector('[data-rv="'+c.id+'"]');if(v)v.textContent=r.value}});
@@ -7201,7 +7210,7 @@ html.light #updb .updt span{color:#5a6478}
 /* ===== ORION v18 layer: mark, mixed icons, image guard, update prompt ===== */
 (function(){
 'use strict';
-var BUILD='orion-web-v261';
+var BUILD='orion-web-v262';
 var R=document.documentElement;
 
 /* ---- four-orb mark, drawn (no file, cannot 404) ---- */
@@ -8171,6 +8180,16 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
  .homegrid .hg span{font-size:10.5px!important;line-height:1.15!important;max-width:70px!important}
 }
 </style>
+<script>/* settings: each scrolling column shows its fade only while there is more below it */
+(function(){
+ function mark(el){try{if(!el)return;var more=(el.scrollHeight-el.clientHeight-el.scrollTop)>4;el.classList.toggle('st3more',more)}catch(e){}}
+ function all(){try{document.querySelectorAll('.st3nav,.st3r').forEach(mark)}catch(e){}}
+ document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains&&(t.classList.contains('st3nav')||t.classList.contains('st3r')))mark(t)},true);
+ addEventListener('resize',all);
+ try{new MutationObserver(all).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ setInterval(all,1500);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+})();</script>
 <script>/* phone: the grid's box is owned by CSS alone. Its height comes from the top and bottom insets in
    the stylesheet, it scrolls when the tiles are taller than that box, and scroll-snap puts a row
    boundary at the edge instead of a half row. No JS number is written into the layout: a renderer

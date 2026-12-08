@@ -39,7 +39,16 @@ const CONTRAST = arg('--contrast', 'default');
 const RECORD = argv.includes('--record');
 const BASELINE = resolve(arg('--baseline', join(here, 'wall-contrast-baseline.json')));
 
-const WALLS = [201, 202, 203, 204, 205, 206, 207, 208, 209, 210];
+const ALL_WALLS = [201, 202, 203, 204, 205, 206, 207, 208, 209, 210];
+// --walls=201,202 lets the full record run in halves: the sweep for ten walls does not fit inside one
+// command window, and a half-written baseline is worse than none. A --record run merges its entries
+// into the existing baseline instead of replacing it, so two halves make one complete record.
+const WALLS = (() => {
+  const v = arg('--walls', '');
+  if (!v) return ALL_WALLS;
+  const want = v.split(',').map((n) => Number(n.trim())).filter((n) => ALL_WALLS.includes(n));
+  return want.length ? want : ALL_WALLS;
+})();
 const SIZES = [
   { w: 360, h: 800, phone: true },
   { w: 390, h: 844, phone: true },
@@ -365,6 +374,11 @@ if (RECORD) {
     build: lastBuild,
     labels: recorded.sort((a, b) => a.ratio - b.ratio),
   };
+  let prev = [];
+  try { prev = JSON.parse(readFileSync(BASELINE, 'utf8')).labels || []; } catch { prev = []; }
+  const key = (r) => JSON.stringify(Object.keys(r).filter((k) => k !== 'ratio').sort().map((k) => [k, r[k]]));
+  const fresh = new Set(recorded.map(key));
+  body.labels = recorded.concat(prev.filter((r) => !fresh.has(key(r)))).sort((a, b) => a.ratio - b.ratio);
   writeFileSync(BASELINE, JSON.stringify(body, null, 1) + '\n');
   console.log('check-walls: recorded ' + recorded.length + ' label measurements to ' + BASELINE);
   process.exit(0);

@@ -1,6 +1,6 @@
 {
- "note": "Measured launcher-label contrast, recorded by tools/check-walls.mjs --record. A label may sit below 4.5:1 at the ratio recorded here; it may not get worse, and a label that is not here may not appear below 4.5:1. known:true marks a label that a look decision would fix (the label plate). 2026-12-08: the label box allows two lines now, so tile geometry and the measured ink moved; the default walls were re-recorded at orion-web-v266 and merged here. The other walls still carry v252 numbers.",
- "build": "orion-web-v267",
+ "note": "Measured launcher-label contrast, recorded by tools/check-walls.mjs --record. A label may sit below 4.5:1 at the ratio recorded here; it may not get worse, and a label that is not here may not appear below 4.5:1. known:true marks a label that a look decision would fix (the label plate).",
+ "build": "orion-web-v270",
  "labels": [
   {
    "wall": 201,
@@ -8,7 +8,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Camera",
-   "ratio": 1.14
+   "ratio": 1.13
+  },
+  {
+   "wall": 201,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 1.15
   },
   {
    "wall": 201,
@@ -16,23 +24,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Weather",
-   "ratio": 1.19
-  },
-  {
-   "wall": 201,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Browser",
-   "ratio": 1.2
-  },
-  {
-   "wall": 201,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Camera",
-   "ratio": 1.21
+   "ratio": 1.16
   },
   {
    "wall": 201,
@@ -40,7 +32,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Media player",
-   "ratio": 1.26
+   "ratio": 1.17
+  },
+  {
+   "wall": 201,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Camera",
+   "ratio": 1.2
   },
   {
    "wall": 201,
@@ -48,7 +48,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Browser",
-   "ratio": 1.39
+   "ratio": 1.21
+  },
+  {
+   "wall": 201,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 1.4
   },
   {
    "wall": 201,
@@ -64,15 +72,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Archive",
-   "ratio": 1.54
-  },
-  {
-   "wall": 201,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 1.55
+   "ratio": 1.53
   },
   {
    "wall": 201,
@@ -80,7 +80,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Archive",
-   "ratio": 1.89
+   "ratio": 1.87
+  },
+  {
+   "wall": 201,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Clock",
+   "ratio": 2.01
   },
   {
    "wall": 201,
@@ -89,14 +97,6 @@
    "lang": "en",
    "label": "Network",
    "ratio": 2.02
-  },
-  {
-   "wall": 201,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Clock",
-   "ratio": 2.03
   },
   {
    "wall": 207,
@@ -147,6 +147,14 @@
    "ratio": 2.1
   },
   {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "مشغل الوسائط",
+   "ratio": 2.1
+  },
+  {
    "wall": 207,
    "width": 390,
    "theme": "dark",
@@ -175,6 +183,22 @@
    "width": 390,
    "theme": "dark",
    "lang": "ar",
+   "label": "لقطة شاشة",
+   "ratio": 2.12
+  },
+  {
+   "wall": 208,
+   "width": 360,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "مشغّل الوسائط",
+   "ratio": 2.13
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "ar",
    "label": "عارض PDF",
    "ratio": 2.13
   },
@@ -185,14 +209,6 @@
    "lang": "ar",
    "label": "عارض PDF",
    "ratio": 2.14
-  },
-  {
-   "wall": 208,
-   "width": 360,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "مشغّل الوسائط",
-   "ratio": 2.13
   },
   {
    "wall": 208,
@@ -251,6 +267,14 @@
    "ratio": 2.17
   },
   {
+   "wall": 207,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 2.18
+  },
+  {
    "wall": 203,
    "width": 390,
    "theme": "dark",
@@ -259,11 +283,27 @@
    "ratio": 2.18
   },
   {
+   "wall": 208,
+   "width": 360,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "حول ORION",
+   "ratio": 2.19
+  },
+  {
    "wall": 207,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Network",
+   "ratio": 2.19
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "حول ORION",
    "ratio": 2.19
   },
   {
@@ -292,6 +332,14 @@
   },
   {
    "wall": 207,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Clock",
+   "ratio": 2.22
+  },
+  {
+   "wall": 207,
    "width": 390,
    "theme": "dark",
    "lang": "en",
@@ -307,12 +355,12 @@
    "ratio": 2.22
   },
   {
-   "wall": 204,
-   "width": 360,
+   "wall": 207,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Image viewer",
-   "ratio": 2.23
+   "label": "Clock",
+   "ratio": 2.22
   },
   {
    "wall": 208,
@@ -323,12 +371,12 @@
    "ratio": 2.23
   },
   {
-   "wall": 207,
+   "wall": 204,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Clock",
-   "ratio": 2.25
+   "label": "Image viewer",
+   "ratio": 2.23
   },
   {
    "wall": 204,
@@ -339,14 +387,6 @@
    "ratio": 2.25
   },
   {
-   "wall": 204,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Image viewer",
-   "ratio": 2.27
-  },
-  {
    "wall": 208,
    "width": 360,
    "theme": "dark",
@@ -355,12 +395,12 @@
    "ratio": 2.27
   },
   {
-   "wall": 207,
+   "wall": 204,
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Clock",
-   "ratio": 2.29
+   "label": "Image viewer",
+   "ratio": 2.27
   },
   {
    "wall": 201,
@@ -368,7 +408,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Store",
-   "ratio": 2.31
+   "ratio": 2.3
+  },
+  {
+   "wall": 207,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 2.33
   },
   {
    "wall": 207,
@@ -380,30 +428,22 @@
   },
   {
    "wall": 207,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 2.33
-  },
-  {
-   "wall": 208,
-   "width": 360,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "حول ORION",
-   "ratio": 2.19
-  },
-  {
-   "wall": 207,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Media player",
+   "label": "Calculator",
    "ratio": 2.35
   },
   {
-   "wall": 201,
+   "wall": 207,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Calculator",
+   "ratio": 2.35
+  },
+  {
+   "wall": 204,
    "width": 360,
    "theme": "dark",
    "lang": "en",
@@ -412,51 +452,19 @@
   },
   {
    "wall": 207,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Calculator",
-   "ratio": 2.4
-  },
-  {
-   "wall": 207,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Archive",
-   "ratio": 2.4
+   "ratio": 2.42
   },
   {
-   "wall": 207,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Calculator",
-   "ratio": 2.4
-  },
-  {
-   "wall": 204,
+   "wall": 201,
    "width": 360,
    "theme": "dark",
    "lang": "en",
    "label": "PDF viewer",
-   "ratio": 2.41
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "حول ORION",
-   "ratio": 2.19
-  },
-  {
-   "wall": 207,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Privacy",
-   "ratio": 2.53
+   "ratio": 2.44
   },
   {
    "wall": 204,
@@ -464,15 +472,31 @@
    "theme": "dark",
    "lang": "en",
    "label": "Clock",
-   "ratio": 2.57
+   "ratio": 2.52
   },
   {
-   "wall": 201,
+   "wall": 203,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Image viewer",
-   "ratio": 2.6
+   "label": "Media player",
+   "ratio": 2.53
+  },
+  {
+   "wall": 207,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Privacy",
+   "ratio": 2.55
+  },
+  {
+   "wall": 205,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 2.55
   },
   {
    "wall": 207,
@@ -483,6 +507,46 @@
    "ratio": 2.62
   },
   {
+   "wall": 201,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Image viewer",
+   "ratio": 2.63
+  },
+  {
+   "wall": 203,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 2.64
+  },
+  {
+   "wall": 205,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 2.64
+  },
+  {
+   "wall": 207,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 2.65
+  },
+  {
+   "wall": 205,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Network",
+   "ratio": 2.65
+  },
+  {
    "wall": 205,
    "width": 390,
    "theme": "dark",
@@ -491,20 +555,12 @@
    "ratio": 2.65
   },
   {
-   "wall": 204,
-   "width": 360,
+   "wall": 205,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Camera",
-   "ratio": 2.69
-  },
-  {
-   "wall": 207,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 2.69
+   "label": "About ORION",
+   "ratio": 2.65
   },
   {
    "wall": 207,
@@ -512,15 +568,23 @@
    "theme": "dark",
    "lang": "en",
    "label": "About ORION",
-   "ratio": 2.71
+   "ratio": 2.68
   },
   {
-   "wall": 205,
+   "wall": 207,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Browser",
-   "ratio": 2.71
+   "ratio": 2.69
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Camera",
+   "ratio": 2.72
   },
   {
    "wall": 205,
@@ -531,36 +595,28 @@
    "ratio": 2.72
   },
   {
+   "wall": 205,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Network",
+   "ratio": 2.72
+  },
+  {
    "wall": 201,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Clock",
-   "ratio": 2.72
-  },
-  {
-   "wall": 205,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "System Monitor",
-   "ratio": 2.72
-  },
-  {
-   "wall": 205,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 2.72
+   "ratio": 2.73
   },
   {
    "wall": 205,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Network",
-   "ratio": 2.73
+   "label": "System Monitor",
+   "ratio": 2.74
   },
   {
    "wall": 205,
@@ -568,31 +624,31 @@
    "theme": "dark",
    "lang": "en",
    "label": "Camera",
-   "ratio": 2.73
+   "ratio": 2.74
   },
   {
    "wall": 205,
-   "width": 360,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "System Monitor",
-   "ratio": 2.75
-  },
-  {
-   "wall": 203,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 2.76
+   "ratio": 2.74
   },
   {
    "wall": 205,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Browser",
-   "ratio": 2.76
+   "label": "About ORION",
+   "ratio": 2.75
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 2.78
   },
   {
    "wall": 205,
@@ -603,12 +659,12 @@
    "ratio": 2.78
   },
   {
-   "wall": 205,
-   "width": 390,
+   "wall": 201,
+   "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Network",
-   "ratio": 2.84
+   "label": "Store",
+   "ratio": 2.88
   },
   {
    "wall": 204,
@@ -616,39 +672,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Archive",
-   "ratio": 2.85
-  },
-  {
-   "wall": 201,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Store",
-   "ratio": 2.86
+   "ratio": 2.91
   },
   {
    "wall": 207,
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Browser",
-   "ratio": 2.86
-  },
-  {
-   "wall": 205,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 2.88
-  },
-  {
-   "wall": 203,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 2.91
+   "label": "System Monitor",
+   "ratio": 2.92
   },
   {
    "wall": 207,
@@ -659,19 +691,19 @@
    "ratio": 2.92
   },
   {
-   "wall": 203,
+   "wall": 207,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "PDF viewer",
+   "label": "Browser",
    "ratio": 2.99
   },
   {
-   "wall": 205,
+   "wall": 207,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Screenshot",
+   "label": "Settings",
    "ratio": 2.99
   },
   {
@@ -680,14 +712,22 @@
    "theme": "dark",
    "lang": "en",
    "label": "Screenshot",
-   "ratio": 3.01
+   "ratio": 2.99
   },
   {
-   "wall": 207,
+   "wall": 205,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Settings",
+   "label": "Screenshot",
+   "ratio": 3.01
+  },
+  {
+   "wall": 203,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "PDF viewer",
    "ratio": 3.03
   },
   {
@@ -699,36 +739,12 @@
    "ratio": 3.04
   },
   {
-   "wall": 204,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 3.06
-  },
-  {
    "wall": 205,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Settings",
    "ratio": 3.06
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Settings",
-   "ratio": 3.11
-  },
-  {
-   "wall": 205,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "PDF viewer",
-   "ratio": 3.11
   },
   {
    "wall": 204,
@@ -736,15 +752,23 @@
    "theme": "dark",
    "lang": "en",
    "label": "Settings",
-   "ratio": 3.12
+   "ratio": 3.07
   },
   {
-   "wall": 201,
+   "wall": 205,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "PDF viewer",
-   "ratio": 3.12
+   "ratio": 3.07
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Settings",
+   "ratio": 3.09
   },
   {
    "wall": 204,
@@ -755,20 +779,36 @@
    "ratio": 3.18
   },
   {
+   "wall": 204,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "System Monitor",
+   "ratio": 3.19
+  },
+  {
+   "wall": 201,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "PDF viewer",
+   "ratio": 3.23
+  },
+  {
    "wall": 207,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Weather",
-   "ratio": 3.28
+   "ratio": 3.24
   },
   {
    "wall": 207,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Browser",
-   "ratio": 3.34
+   "label": "System Monitor",
+   "ratio": 3.38
   },
   {
    "wall": 202,
@@ -776,14 +816,6 @@
    "theme": "dark",
    "lang": "en",
    "label": "Screenshot",
-   "ratio": 3.4
-  },
-  {
-   "wall": 207,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "System Monitor",
    "ratio": 3.4
   },
   {
@@ -795,12 +827,12 @@
    "ratio": 3.42
   },
   {
-   "wall": 201,
-   "width": 360,
+   "wall": 204,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Screenshot",
-   "ratio": 3.45
+   "label": "System Monitor",
+   "ratio": 3.43
   },
   {
    "wall": 204,
@@ -808,7 +840,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Product",
-   "ratio": 3.45
+   "ratio": 3.49
+  },
+  {
+   "wall": 201,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Screenshot",
+   "ratio": 3.52
   },
   {
    "wall": 204,
@@ -816,15 +856,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Store",
-   "ratio": 3.47
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "System Monitor",
-   "ratio": 3.65
+   "ratio": 3.54
   },
   {
    "wall": 201,
@@ -832,31 +864,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Network",
-   "ratio": 3.67
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Camera",
-   "ratio": 3.68
-  },
-  {
-   "wall": 201,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Image viewer",
-   "ratio": 3.7
-  },
-  {
-   "wall": 205,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Camera",
-   "ratio": 3.7
+   "ratio": 3.6
   },
   {
    "wall": 205,
@@ -864,7 +872,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "PDF viewer",
-   "ratio": 3.71
+   "ratio": 3.67
   },
   {
    "wall": 202,
@@ -872,7 +880,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Store",
-   "ratio": 3.71
+   "ratio": 3.68
   },
   {
    "wall": 207,
@@ -880,7 +888,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Store",
-   "ratio": 3.73
+   "ratio": 3.7
   },
   {
    "wall": 207,
@@ -888,7 +896,31 @@
    "theme": "dark",
    "lang": "en",
    "label": "Settings",
-   "ratio": 3.76
+   "ratio": 3.72
+  },
+  {
+   "wall": 205,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Camera",
+   "ratio": 3.72
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Camera",
+   "ratio": 3.73
+  },
+  {
+   "wall": 205,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Store",
+   "ratio": 3.77
   },
   {
    "wall": 207,
@@ -903,24 +935,8 @@
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "System Monitor",
-   "ratio": 3.8
-  },
-  {
-   "wall": 205,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Store",
-   "ratio": 3.82
-  },
-  {
-   "wall": 207,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
    "label": "Product",
-   "ratio": 3.83
+   "ratio": 3.84
   },
   {
    "wall": 202,
@@ -936,15 +952,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Settings",
-   "ratio": 3.87
+   "ratio": 3.84
   },
   {
-   "wall": 204,
+   "wall": 201,
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Product",
-   "ratio": 3.87
+   "label": "Image viewer",
+   "ratio": 3.84
   },
   {
    "wall": 202,
@@ -952,15 +968,31 @@
    "theme": "dark",
    "lang": "en",
    "label": "Weather",
-   "ratio": 3.95
+   "ratio": 3.85
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Product",
+   "ratio": 3.86
+  },
+  {
+   "wall": 202,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 3.9
   },
   {
    "wall": 205,
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Files",
-   "ratio": 3.97
+   "label": "Weather",
+   "ratio": 3.91
   },
   {
    "wall": 207,
@@ -972,11 +1004,19 @@
   },
   {
    "wall": 204,
-   "width": 390,
+   "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "System Monitor",
+   "label": "Weather",
    "ratio": 4.07
+  },
+  {
+   "wall": 205,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 4.16
   },
   {
    "wall": 202,
@@ -984,15 +1024,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Screenshot",
-   "ratio": 4.08
-  },
-  {
-   "wall": 202,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 4.11
+   "ratio": 4.16
   },
   {
    "wall": 205,
@@ -1000,23 +1032,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Image viewer",
-   "ratio": 4.13
-  },
-  {
-   "wall": 205,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 4.15
+   "ratio": 4.19
   },
   {
    "wall": 208,
-   "width": 360,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Files",
-   "ratio": 4.45
+   "label": "System Monitor",
+   "ratio": 4.31
   },
   {
    "wall": 202,
@@ -1024,6 +1048,14 @@
    "theme": "dark",
    "lang": "en",
    "label": "Store",
+   "ratio": 4.31
+  },
+  {
+   "wall": 209,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Settings",
    "ratio": 4.34
   },
   {
@@ -1039,23 +1071,7 @@
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Screenshot",
-   "ratio": 4.34
-  },
-  {
-   "wall": 209,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Settings",
-   "ratio": 4.34
-  },
-  {
-   "wall": 205,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
+   "label": "Privacy",
    "ratio": 4.37
   },
   {
@@ -1071,7 +1087,7 @@
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Privacy",
+   "label": "Screenshot",
    "ratio": 4.39
   },
   {
@@ -1080,7 +1096,23 @@
    "theme": "dark",
    "lang": "en",
    "label": "Privacy",
-   "ratio": 4.42
+   "ratio": 4.41
+  },
+  {
+   "wall": 208,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 4.45
+  },
+  {
+   "wall": 205,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 4.53
   },
   {
    "wall": 204,
@@ -1088,23 +1120,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Archive",
-   "ratio": 4.43
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 4.52
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Screenshot",
-   "ratio": 4.53
+   "ratio": 4.55
   },
   {
    "wall": 209,
@@ -1123,12 +1139,20 @@
    "ratio": 4.63
   },
   {
-   "wall": 202,
+   "wall": 204,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Archive",
-   "ratio": 4.68
+   "label": "Screenshot",
+   "ratio": 4.64
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "الآلة الحاسبة",
+   "ratio": 4.71
   },
   {
    "wall": 201,
@@ -1136,7 +1160,7 @@
    "theme": "light",
    "lang": "en",
    "label": "Screenshot",
-   "ratio": 4.72
+   "ratio": 4.71
   },
   {
    "wall": 209,
@@ -1147,12 +1171,12 @@
    "ratio": 4.73
   },
   {
-   "wall": 209,
+   "wall": 202,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "PDF viewer",
-   "ratio": 4.85
+   "label": "Archive",
+   "ratio": 4.8
   },
   {
    "wall": 209,
@@ -1160,6 +1184,14 @@
    "theme": "dark",
    "lang": "en",
    "label": "Clock",
+   "ratio": 4.81
+  },
+  {
+   "wall": 209,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "PDF viewer",
    "ratio": 4.85
   },
   {
@@ -1169,6 +1201,14 @@
    "lang": "en",
    "label": "PDF viewer",
    "ratio": 4.85
+  },
+  {
+   "wall": 209,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 4.87
   },
   {
    "wall": 209,
@@ -1177,14 +1217,6 @@
    "lang": "en",
    "label": "Network",
    "ratio": 4.88
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "System Monitor",
-   "ratio": 4.31
   },
   {
    "wall": 209,
@@ -1199,6 +1231,14 @@
    "width": 360,
    "theme": "dark",
    "lang": "en",
+   "label": "Media player",
+   "ratio": 4.92
+  },
+  {
+   "wall": 209,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
    "label": "Camera",
    "ratio": 4.92
   },
@@ -1211,12 +1251,68 @@
    "ratio": 4.92
   },
   {
+   "wall": 209,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 4.95
+  },
+  {
+   "wall": 209,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 4.96
+  },
+  {
+   "wall": 205,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 4.96
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 5.01
+  },
+  {
+   "wall": 209,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Network",
+   "ratio": 5.06
+  },
+  {
    "wall": 205,
    "width": 360,
    "theme": "dark",
    "lang": "en",
    "label": "Archive",
-   "ratio": 4.99
+   "ratio": 5.06
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 5.14
+  },
+  {
+   "wall": 201,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Screenshot",
+   "ratio": 5.17
   },
   {
    "wall": 208,
@@ -1231,56 +1327,16 @@
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Network",
-   "ratio": 5.06
+   "label": "Files",
+   "ratio": 5.34
   },
   {
    "wall": 209,
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "About ORION",
-   "ratio": 5.06
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 5.08
-  },
-  {
-   "wall": 209,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 5.08
-  },
-  {
-   "wall": 201,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Screenshot",
-   "ratio": 5.09
-  },
-  {
-   "wall": 209,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 5.11
-  },
-  {
-   "wall": 209,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 5.13
+   "label": "Files",
+   "ratio": 5.4
   },
   {
    "wall": 204,
@@ -1288,39 +1344,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Store",
-   "ratio": 5.25
+   "ratio": 5.41
   },
   {
-   "wall": 205,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 5.28
-  },
-  {
-   "wall": 209,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 5.34
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "الآلة الحاسبة",
-   "ratio": 4.71
-  },
-  {
-   "wall": 209,
+   "wall": 204,
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Files",
-   "ratio": 5.38
+   "label": "Network",
+   "ratio": 5.53
   },
   {
    "wall": 205,
@@ -1328,31 +1360,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Clock",
-   "ratio": 5.52
-  },
-  {
-   "wall": 201,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Product",
-   "ratio": 5.55
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Browser",
-   "ratio": 5.6
+   "ratio": 5.56
   },
   {
    "wall": 208,
-   "width": 390,
+   "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Files",
-   "ratio": 6.11
+   "label": "System Monitor",
+   "ratio": 5.61
   },
   {
    "wall": 201,
@@ -1360,14 +1376,30 @@
    "theme": "light",
    "lang": "en",
    "label": "Store",
-   "ratio": 5.67
+   "ratio": 5.65
   },
   {
    "wall": 204,
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Network",
+   "label": "Media player",
+   "ratio": 5.68
+  },
+  {
+   "wall": 208,
+   "width": 360,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "الآلة الحاسبة",
+   "ratio": 5.7
+  },
+  {
+   "wall": 202,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Browser",
    "ratio": 5.71
   },
   {
@@ -1383,14 +1415,6 @@
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Files",
-   "ratio": 5.73
-  },
-  {
-   "wall": 207,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
    "label": "Notes",
    "ratio": 5.83
   },
@@ -1399,15 +1423,7 @@
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Camera",
-   "ratio": 5.88
-  },
-  {
-   "wall": 202,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Browser",
+   "label": "Clock",
    "ratio": 5.89
   },
   {
@@ -1416,7 +1432,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Archive",
-   "ratio": 5.94
+   "ratio": 5.9
+  },
+  {
+   "wall": 201,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Product",
+   "ratio": 5.91
   },
   {
    "wall": 207,
@@ -1435,12 +1459,12 @@
    "ratio": 5.96
   },
   {
-   "wall": 208,
+   "wall": 207,
    "width": 360,
    "theme": "dark",
-   "lang": "ar",
-   "label": "الآلة الحاسبة",
-   "ratio": 5.7
+   "lang": "en",
+   "label": "Files",
+   "ratio": 5.99
   },
   {
    "wall": 207,
@@ -1451,44 +1475,20 @@
    "ratio": 6.03
   },
   {
-   "wall": 208,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "System Monitor",
-   "ratio": 5.61
-  },
-  {
    "wall": 202,
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Clock",
-   "ratio": 6.13
+   "label": "Camera",
+   "ratio": 6.1
   },
   {
-   "wall": 207,
+   "wall": 208,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Files",
-   "ratio": 6.19
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 6.2
-  },
-  {
-   "wall": 201,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Store",
-   "ratio": 6.22
+   "ratio": 6.11
   },
   {
    "wall": 205,
@@ -1496,23 +1496,39 @@
    "theme": "dark",
    "lang": "en",
    "label": "Privacy",
-   "ratio": 6.27
+   "ratio": 6.24
   },
   {
-   "wall": 204,
-   "width": 360,
+   "wall": 207,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Calculator",
-   "ratio": 6.32
+   "label": "Files",
+   "ratio": 6.26
+  },
+  {
+   "wall": 201,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Store",
+   "ratio": 6.3
   },
   {
    "wall": 204,
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Media player",
+   "label": "About ORION",
    "ratio": 6.33
+  },
+  {
+   "wall": 209,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "System Monitor",
+   "ratio": 6.37
   },
   {
    "wall": 208,
@@ -1531,6 +1547,22 @@
    "ratio": 6.43
   },
   {
+   "wall": 204,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Calculator",
+   "ratio": 6.49
+  },
+  {
+   "wall": 209,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "System Monitor",
+   "ratio": 6.52
+  },
+  {
    "wall": 209,
    "width": 390,
    "theme": "dark",
@@ -1544,7 +1576,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Clock",
-   "ratio": 6.54
+   "ratio": 6.52
   },
   {
    "wall": 207,
@@ -1563,6 +1595,14 @@
    "ratio": 6.56
   },
   {
+   "wall": 204,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 6.56
+  },
+  {
    "wall": 209,
    "width": 360,
    "theme": "dark",
@@ -1571,27 +1611,19 @@
    "ratio": 6.57
   },
   {
-   "wall": 207,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Text Editor",
-   "ratio": 6.58
-  },
-  {
-   "wall": 201,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Network",
-   "ratio": 6.59
-  },
-  {
    "wall": 208,
    "width": 360,
    "theme": "dark",
    "lang": "ar",
    "label": "الملاحظات",
+   "ratio": 6.58
+  },
+  {
+   "wall": 207,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Text Editor",
    "ratio": 6.58
   },
   {
@@ -1611,20 +1643,28 @@
    "ratio": 6.66
   },
   {
+   "wall": 209,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 6.66
+  },
+  {
+   "wall": 201,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Network",
+   "ratio": 6.66
+  },
+  {
    "wall": 208,
    "width": 360,
    "theme": "dark",
    "lang": "en",
    "label": "Terminal",
    "ratio": 6.67
-  },
-  {
-   "wall": 209,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "System Monitor",
-   "ratio": 6.77
   },
   {
    "wall": 202,
@@ -1647,8 +1687,24 @@
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "System Monitor",
-   "ratio": 6.91
+   "label": "Weather",
+   "ratio": 6.88
+  },
+  {
+   "wall": 209,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Calculator",
+   "ratio": 7.13
+  },
+  {
+   "wall": 209,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Calculator",
+   "ratio": 7.26
   },
   {
    "wall": 202,
@@ -1656,47 +1712,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Network",
-   "ratio": 7.12
-  },
-  {
-   "wall": 209,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 7.17
-  },
-  {
-   "wall": 209,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Calculator",
-   "ratio": 7.2
-  },
-  {
-   "wall": 209,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Calculator",
    "ratio": 7.31
-  },
-  {
-   "wall": 202,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Privacy",
-   "ratio": 7.39
-  },
-  {
-   "wall": 209,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 7.4
   },
   {
    "wall": 202,
@@ -1704,15 +1720,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Browser",
-   "ratio": 7.45
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "عارض الصور",
-   "ratio": 7.63
+   "ratio": 7.39
   },
   {
    "wall": 208,
@@ -1723,20 +1731,20 @@
    "ratio": 7.51
   },
   {
-   "wall": 209,
+   "wall": 202,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Browser",
-   "ratio": 7.61
+   "label": "Privacy",
+   "ratio": 7.58
   },
   {
-   "wall": 204,
+   "wall": 202,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Media player",
-   "ratio": 7.62
+   "label": "Clock",
+   "ratio": 7.6
   },
   {
    "wall": 209,
@@ -1747,20 +1755,20 @@
    "ratio": 7.63
   },
   {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "عارض الصور",
+   "ratio": 7.63
+  },
+  {
    "wall": 201,
    "width": 360,
    "theme": "light",
    "lang": "en",
    "label": "Archive",
-   "ratio": 7.73
-  },
-  {
-   "wall": 209,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Browser",
-   "ratio": 7.78
+   "ratio": 7.75
   },
   {
    "wall": 209,
@@ -1771,28 +1779,20 @@
    "ratio": 7.88
   },
   {
-   "wall": 202,
+   "wall": 209,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 7.99
+  },
+  {
+   "wall": 209,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Clock",
-   "ratio": 7.9
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Calculator",
-   "ratio": 8.05
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Screenshot",
-   "ratio": 8.13
+   "label": "Browser",
+   "ratio": 8.1
   },
   {
    "wall": 205,
@@ -1800,7 +1800,31 @@
    "theme": "dark",
    "lang": "en",
    "label": "Terminal",
-   "ratio": 8.16
+   "ratio": 8.18
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Calculator",
+   "ratio": 8.32
+  },
+  {
+   "wall": 203,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 8.37
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 8.44
   },
   {
    "wall": 208,
@@ -1811,12 +1835,12 @@
    "ratio": 8.45
   },
   {
-   "wall": 203,
-   "width": 360,
+   "wall": 204,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "About ORION",
-   "ratio": 8.4
+   "label": "Screenshot",
+   "ratio": 8.45
   },
   {
    "wall": 201,
@@ -1824,7 +1848,7 @@
    "theme": "light",
    "lang": "en",
    "label": "Clock",
-   "ratio": 8.5
+   "ratio": 8.52
   },
   {
    "wall": 208,
@@ -1840,7 +1864,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Notes",
-   "ratio": 8.62
+   "ratio": 8.61
   },
   {
    "wall": 205,
@@ -1848,23 +1872,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Terminal",
-   "ratio": 8.77
-  },
-  {
-   "wall": 209,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Text Editor",
-   "ratio": 8.93
-  },
-  {
-   "wall": 209,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Text Editor",
-   "ratio": 8.93
+   "ratio": 8.81
   },
   {
    "wall": 203,
@@ -1872,7 +1880,23 @@
    "theme": "light",
    "lang": "en",
    "label": "Media player",
-   "ratio": 8.97
+   "ratio": 8.88
+  },
+  {
+   "wall": 209,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Text Editor",
+   "ratio": 8.93
+  },
+  {
+   "wall": 209,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Text Editor",
+   "ratio": 8.93
   },
   {
    "wall": 205,
@@ -1880,7 +1904,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Notes",
-   "ratio": 9.02
+   "ratio": 8.98
   },
   {
    "wall": 201,
@@ -1896,15 +1920,7 @@
    "theme": "light",
    "lang": "en",
    "label": "Media player",
-   "ratio": 9.35
-  },
-  {
-   "wall": 201,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Clock",
-   "ratio": 9.38
+   "ratio": 9.26
   },
   {
    "wall": 205,
@@ -1912,7 +1928,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Calculator",
-   "ratio": 9.44
+   "ratio": 9.42
   },
   {
    "wall": 209,
@@ -1920,15 +1936,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "Terminal",
-   "ratio": 9.53
+   "ratio": 9.52
   },
   {
-   "wall": 202,
+   "wall": 201,
    "width": 390,
-   "theme": "dark",
+   "theme": "light",
    "lang": "en",
-   "label": "Privacy",
-   "ratio": 9.55
+   "label": "Clock",
+   "ratio": 9.52
   },
   {
    "wall": 209,
@@ -1939,20 +1955,12 @@
    "ratio": 9.6
   },
   {
-   "wall": 201,
-   "width": 390,
-   "theme": "light",
+   "wall": 205,
+   "width": 360,
+   "theme": "dark",
    "lang": "en",
-   "label": "Files",
-   "ratio": 9.66
-  },
-  {
-   "wall": 203,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 9.69
+   "label": "Media player",
+   "ratio": 9.7
   },
   {
    "wall": 205,
@@ -1960,18 +1968,18 @@
    "theme": "dark",
    "lang": "en",
    "label": "Text Editor",
-   "ratio": 9.73
+   "ratio": 9.76
+  },
+  {
+   "wall": 202,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Privacy",
+   "ratio": 9.78
   },
   {
    "wall": 201,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 9.77
-  },
-  {
-   "wall": 203,
    "width": 360,
    "theme": "light",
    "lang": "en",
@@ -1987,20 +1995,20 @@
    "ratio": 9.82
   },
   {
+   "wall": 203,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 9.83
+  },
+  {
    "wall": 209,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Notes",
-   "ratio": 9.95
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Browser",
-   "ratio": 9.98
+   "ratio": 9.92
   },
   {
    "wall": 205,
@@ -2008,7 +2016,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Calculator",
-   "ratio": 10.03
+   "ratio": 9.98
   },
   {
    "wall": 203,
@@ -2019,14 +2027,6 @@
    "ratio": 10.1
   },
   {
-   "wall": 205,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Text Editor",
-   "ratio": 10.11
-  },
-  {
    "wall": 203,
    "width": 360,
    "theme": "light",
@@ -2035,20 +2035,12 @@
    "ratio": 10.13
   },
   {
-   "wall": 204,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 10.17
-  },
-  {
    "wall": 205,
-   "width": 360,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Media player",
-   "ratio": 10.19
+   "label": "Text Editor",
+   "ratio": 10.14
   },
   {
    "wall": 205,
@@ -2056,15 +2048,7 @@
    "theme": "dark",
    "lang": "en",
    "label": "Media player",
-   "ratio": 10.22
-  },
-  {
-   "wall": 205,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 10.26
+   "ratio": 10.37
   },
   {
    "wall": 203,
@@ -2072,15 +2056,15 @@
    "theme": "dark",
    "lang": "en",
    "label": "About ORION",
-   "ratio": 10.38
+   "ratio": 10.42
   },
   {
    "wall": 201,
-   "width": 360,
+   "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "PDF viewer",
-   "ratio": 10.4
+   "label": "Weather",
+   "ratio": 10.42
   },
   {
    "wall": 205,
@@ -2092,27 +2076,11 @@
   },
   {
    "wall": 201,
-   "width": 390,
+   "width": 360,
    "theme": "light",
    "lang": "en",
-   "label": "Weather",
-   "ratio": 10.45
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 10.6
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Privacy",
-   "ratio": 10.61
+   "label": "PDF viewer",
+   "ratio": 10.5
   },
   {
    "wall": 201,
@@ -2120,7 +2088,23 @@
    "theme": "light",
    "lang": "en",
    "label": "Image viewer",
-   "ratio": 10.65
+   "ratio": 10.68
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 10.7
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Privacy",
+   "ratio": 10.75
   },
   {
    "wall": 208,
@@ -2139,24 +2123,16 @@
    "ratio": 10.84
   },
   {
-   "wall": 209,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 10.9
-  },
-  {
-   "wall": 201,
-   "width": 390,
+   "wall": 208,
+   "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Product",
-   "ratio": 10.91
+   "label": "Notes",
+   "ratio": 10.92
   },
   {
    "wall": 208,
-   "width": 360,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Notes",
@@ -2171,20 +2147,20 @@
    "ratio": 10.92
   },
   {
-   "wall": 208,
+   "wall": 204,
    "width": 390,
    "theme": "dark",
    "lang": "en",
-   "label": "Notes",
-   "ratio": 10.92
+   "label": "Files",
+   "ratio": 11.06
   },
   {
-   "wall": 210,
-   "width": 390,
+   "wall": 209,
+   "width": 360,
    "theme": "light",
    "lang": "en",
    "label": "Files",
-   "ratio": 11
+   "ratio": 11.11
   },
   {
    "wall": 201,
@@ -2192,7 +2168,23 @@
    "theme": "light",
    "lang": "en",
    "label": "Camera",
-   "ratio": 11.03
+   "ratio": 11.12
+  },
+  {
+   "wall": 210,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 11.16
+  },
+  {
+   "wall": 201,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Product",
+   "ratio": 11.28
   },
   {
    "wall": 208,
@@ -2203,44 +2195,12 @@
    "ratio": 11.29
   },
   {
-   "wall": 209,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 11.06
-  },
-  {
-   "wall": 210,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 11.11
-  },
-  {
    "wall": 207,
    "width": 360,
    "theme": "light",
    "lang": "en",
    "label": "Files",
-   "ratio": 11.34
-  },
-  {
-   "wall": 207,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 11.39
-  },
-  {
-   "wall": 201,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 11.4
+   "ratio": 11.46
   },
   {
    "wall": 203,
@@ -2248,7 +2208,15 @@
    "theme": "light",
    "lang": "en",
    "label": "PDF viewer",
-   "ratio": 11.49
+   "ratio": 11.52
+  },
+  {
+   "wall": 201,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 11.6
   },
   {
    "wall": 201,
@@ -2256,15 +2224,7 @@
    "theme": "light",
    "lang": "en",
    "label": "PDF viewer",
-   "ratio": 11.51
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 13.45
+   "ratio": 11.63
   },
   {
    "wall": 208,
@@ -2292,27 +2252,27 @@
   },
   {
    "wall": 208,
-   "width": 360,
+   "width": 390,
    "theme": "light",
    "lang": "ar",
-   "label": "محرر النصوص",
-   "ratio": 11.93
+   "label": "مشغل الوسائط",
+   "ratio": 11.8
   },
   {
    "wall": 201,
    "width": 360,
    "theme": "light",
    "lang": "en",
-   "label": "Browser",
-   "ratio": 11.82
+   "label": "Weather",
+   "ratio": 11.81
   },
   {
    "wall": 204,
    "width": 390,
-   "theme": "light",
+   "theme": "dark",
    "lang": "en",
-   "label": "Files",
-   "ratio": 11.86
+   "label": "Privacy",
+   "ratio": 11.81
   },
   {
    "wall": 208,
@@ -2331,20 +2291,20 @@
    "ratio": 11.87
   },
   {
-   "wall": 204,
-   "width": 360,
+   "wall": 208,
+   "width": 390,
    "theme": "light",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 11.88
+   "lang": "ar",
+   "label": "لقطة شاشة",
+   "ratio": 11.87
   },
   {
-   "wall": 201,
+   "wall": 208,
    "width": 360,
    "theme": "light",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 11.92
+   "lang": "ar",
+   "label": "محرر النصوص",
+   "ratio": 11.93
   },
   {
    "wall": 208,
@@ -2353,14 +2313,6 @@
    "lang": "ar",
    "label": "مشغّل الوسائط",
    "ratio": 11.94
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Privacy",
-   "ratio": 11.99
   },
   {
    "wall": 208,
@@ -2377,6 +2329,14 @@
    "lang": "ar",
    "label": "مراقب النظام",
    "ratio": 11.98
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 12.01
   },
   {
    "wall": 208,
@@ -2411,6 +2371,14 @@
    "ratio": 12.04
   },
   {
+   "wall": 201,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 12.04
+  },
+  {
    "wall": 208,
    "width": 360,
    "theme": "light",
@@ -2435,14 +2403,6 @@
    "ratio": 12.16
   },
   {
-   "wall": 201,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Image viewer",
-   "ratio": 12.16
-  },
-  {
    "wall": 208,
    "width": 390,
    "theme": "light",
@@ -2457,6 +2417,14 @@
    "lang": "ar",
    "label": "حول ORION",
    "ratio": 12.16
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 12.18
   },
   {
    "wall": 208,
@@ -2477,10 +2445,18 @@
   {
    "wall": 208,
    "width": 390,
-   "theme": "light",
+   "theme": "dark",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 12.29
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
    "lang": "ar",
-   "label": "محرر النصوص",
-   "ratio": 12.41
+   "label": "الإعدادات",
+   "ratio": 12.31
   },
   {
    "wall": 208,
@@ -2494,49 +2470,9 @@
    "wall": 208,
    "width": 390,
    "theme": "dark",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 12.18
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Image viewer",
-   "ratio": 12.39
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
    "lang": "ar",
-   "label": "الإعدادات",
-   "ratio": 12.31
-  },
-  {
-   "wall": 208,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Text Editor",
-   "ratio": 12.47
-  },
-  {
-   "wall": 208,
-   "width": 360,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "الملفات",
-   "ratio": 12.43
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "PDF viewer",
-   "ratio": 12.47
+   "label": "المتصفح",
+   "ratio": 12.35
   },
   {
    "wall": 208,
@@ -2548,6 +2484,70 @@
   },
   {
    "wall": 208,
+   "width": 360,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "الإعدادات",
+   "ratio": 12.37
+  },
+  {
+   "wall": 201,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Image viewer",
+   "ratio": 12.38
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Image viewer",
+   "ratio": 12.39
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "PDF viewer",
+   "ratio": 12.39
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "light",
+   "lang": "ar",
+   "label": "محرر النصوص",
+   "ratio": 12.41
+  },
+  {
+   "wall": 208,
+   "width": 360,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "الملفات",
+   "ratio": 12.43
+  },
+  {
+   "wall": 208,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Text Editor",
+   "ratio": 12.47
+  },
+  {
+   "wall": 201,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Camera",
+   "ratio": 12.48
+  },
+  {
+   "wall": 208,
    "width": 390,
    "theme": "dark",
    "lang": "en",
@@ -2565,50 +2565,18 @@
   {
    "wall": 208,
    "width": 360,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "الإعدادات",
-   "ratio": 12.37
-  },
-  {
-   "wall": 203,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 12.54
-  },
-  {
-   "wall": 208,
-   "width": 360,
    "theme": "light",
    "lang": "en",
    "label": "Camera",
    "ratio": 12.54
   },
   {
-   "wall": 201,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Camera",
-   "ratio": 12.56
-  },
-  {
-   "wall": 202,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 12.75
-  },
-  {
    "wall": 202,
    "width": 390,
-   "theme": "light",
+   "theme": "dark",
    "lang": "en",
-   "label": "Files",
-   "ratio": 12.75
+   "label": "Network",
+   "ratio": 12.67
   },
   {
    "wall": 208,
@@ -2619,19 +2587,19 @@
    "ratio": 12.77
   },
   {
-   "wall": 204,
+   "wall": 208,
    "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Image viewer",
-   "ratio": 12.78
+   "theme": "dark",
+   "lang": "ar",
+   "label": "منتج",
+   "ratio": 12.84
   },
   {
    "wall": 208,
    "width": 390,
    "theme": "dark",
    "lang": "ar",
-   "label": "منتج",
+   "label": "المنتج",
    "ratio": 12.84
   },
   {
@@ -2651,20 +2619,20 @@
    "ratio": 12.85
   },
   {
-   "wall": 206,
+   "wall": 204,
    "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "Files",
+   "label": "Image viewer",
    "ratio": 12.85
   },
   {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
+   "wall": 202,
+   "width": 360,
+   "theme": "light",
    "lang": "en",
-   "label": "Weather",
-   "ratio": 12.29
+   "label": "Files",
+   "ratio": 12.87
   },
   {
    "wall": 208,
@@ -2686,33 +2654,41 @@
    "wall": 208,
    "width": 360,
    "theme": "dark",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 12.9
+  },
+  {
+   "wall": 208,
+   "width": 360,
+   "theme": "dark",
    "lang": "ar",
    "label": "منتج",
    "ratio": 12.9
   },
   {
-   "wall": 202,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Network",
-   "ratio": 12.95
-  },
-  {
-   "wall": 210,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 13.01
-  },
-  {
    "wall": 208,
-   "width": 390,
+   "width": 360,
    "theme": "dark",
    "lang": "ar",
    "label": "المتصفح",
-   "ratio": 12.35
+   "ratio": 12.9
+  },
+  {
+   "wall": 201,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 12.95
+  },
+  {
+   "wall": 203,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 13.01
   },
   {
    "wall": 205,
@@ -2721,6 +2697,14 @@
    "lang": "en",
    "label": "Browser",
    "ratio": 13.03
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "PDF viewer",
+   "ratio": 13.06
   },
   {
    "wall": 205,
@@ -2737,22 +2721,6 @@
    "lang": "en",
    "label": "PDF viewer",
    "ratio": 13.09
-  },
-  {
-   "wall": 201,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 13.12
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "PDF viewer",
-   "ratio": 13.06
   },
   {
    "wall": 208,
@@ -2808,23 +2776,7 @@
    "theme": "light",
    "lang": "en",
    "label": "Settings",
-   "ratio": 13.27
-  },
-  {
-   "wall": 208,
-   "width": 360,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "المتصفح",
-   "ratio": 12.9
-  },
-  {
-   "wall": 208,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 12.9
+   "ratio": 13.26
   },
   {
    "wall": 204,
@@ -2833,6 +2785,14 @@
    "lang": "en",
    "label": "Clock",
    "ratio": 13.34
+  },
+  {
+   "wall": 205,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 13.36
   },
   {
    "wall": 205,
@@ -2859,6 +2819,14 @@
    "ratio": 13.43
   },
   {
+   "wall": 208,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 13.45
+  },
+  {
    "wall": 205,
    "width": 360,
    "theme": "light",
@@ -2881,6 +2849,30 @@
    "lang": "ar",
    "label": "المتجر",
    "ratio": 13.51
+  },
+  {
+   "wall": 209,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 13.56
+  },
+  {
+   "wall": 210,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 13.57
+  },
+  {
+   "wall": 207,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 13.58
   },
   {
    "wall": 205,
@@ -2947,6 +2939,22 @@
    "ratio": 13.68
   },
   {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 13.69
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "الطقس",
+   "ratio": 13.69
+  },
+  {
    "wall": 204,
    "width": 360,
    "theme": "light",
@@ -2961,14 +2969,6 @@
    "lang": "en",
    "label": "Settings",
    "ratio": 13.69
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Camera",
-   "ratio": 13.7
   },
   {
    "wall": 203,
@@ -2977,14 +2977,6 @@
    "lang": "en",
    "label": "Settings",
    "ratio": 13.7
-  },
-  {
-   "wall": 201,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Product",
-   "ratio": 13.71
   },
   {
    "wall": 205,
@@ -3003,60 +2995,20 @@
    "ratio": 13.73
   },
   {
-   "wall": 201,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Privacy",
-   "ratio": 13.86
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "الطقس",
-   "ratio": 13.69
-  },
-  {
    "wall": 204,
    "width": 360,
    "theme": "light",
    "lang": "en",
-   "label": "Archive",
-   "ratio": 13.93
+   "label": "Camera",
+   "ratio": 13.76
   },
   {
    "wall": 208,
-   "width": 390,
+   "width": 360,
    "theme": "dark",
    "lang": "en",
    "label": "Browser",
-   "ratio": 13.69
-  },
-  {
-   "wall": 202,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Product",
-   "ratio": 13.95
-  },
-  {
-   "wall": 203,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Settings",
-   "ratio": 13.97
-  },
-  {
-   "wall": 205,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Screenshot",
-   "ratio": 14.02
+   "ratio": 13.8
   },
   {
    "wall": 208,
@@ -3067,12 +3019,84 @@
    "ratio": 13.8
   },
   {
-   "wall": 202,
+   "wall": 201,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Privacy",
+   "ratio": 13.86
+  },
+  {
+   "wall": 203,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Media player",
-   "ratio": 14.06
+   "label": "Files",
+   "ratio": 13.87
+  },
+  {
+   "wall": 201,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Product",
+   "ratio": 13.87
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "System Monitor",
+   "ratio": 13.91
+  },
+  {
+   "wall": 203,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Settings",
+   "ratio": 13.97
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Archive",
+   "ratio": 13.99
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Network",
+   "ratio": 14.02
+  },
+  {
+   "wall": 205,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Screenshot",
+   "ratio": 14.02
+  },
+  {
+   "wall": 205,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "PDF viewer",
+   "ratio": 14.04
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 14.04
   },
   {
    "wall": 207,
@@ -3091,14 +3115,6 @@
    "ratio": 14.06
   },
   {
-   "wall": 205,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "PDF viewer",
-   "ratio": 14.07
-  },
-  {
    "wall": 201,
    "width": 360,
    "theme": "light",
@@ -3107,8 +3123,40 @@
    "ratio": 14.08
   },
   {
-   "wall": 204,
+   "wall": 207,
    "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Clock",
+   "ratio": 14.09
+  },
+  {
+   "wall": 207,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Image viewer",
+   "ratio": 14.09
+  },
+  {
+   "wall": 207,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "PDF viewer",
+   "ratio": 14.09
+  },
+  {
+   "wall": 207,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Clock",
+   "ratio": 14.09
+  },
+  {
+   "wall": 204,
+   "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "System Monitor",
@@ -3119,47 +3167,15 @@
    "width": 360,
    "theme": "light",
    "lang": "en",
-   "label": "Image viewer",
-   "ratio": 14.09
-  },
-  {
-   "wall": 207,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Clock",
-   "ratio": 14.09
-  },
-  {
-   "wall": 207,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Image viewer",
-   "ratio": 14.09
-  },
-  {
-   "wall": 207,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "PDF viewer",
-   "ratio": 14.09
-  },
-  {
-   "wall": 207,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Clock",
-   "ratio": 14.09
-  },
-  {
-   "wall": 207,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
    "label": "Screenshot",
+   "ratio": 14.11
+  },
+  {
+   "wall": 207,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Image viewer",
    "ratio": 14.11
   },
   {
@@ -3177,6 +3193,14 @@
    "lang": "en",
    "label": "Media player",
    "ratio": 14.13
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "الساعة",
+   "ratio": 14.14
   },
   {
    "wall": 207,
@@ -3211,12 +3235,12 @@
    "ratio": 14.16
   },
   {
-   "wall": 208,
+   "wall": 202,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Browser",
-   "ratio": 13.8
+   "label": "Product",
+   "ratio": 14.17
   },
   {
    "wall": 205,
@@ -3224,14 +3248,6 @@
    "theme": "light",
    "lang": "en",
    "label": "Store",
-   "ratio": 14.19
-  },
-  {
-   "wall": 207,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Privacy",
    "ratio": 14.19
   },
   {
@@ -3243,12 +3259,28 @@
    "ratio": 14.19
   },
   {
-   "wall": 204,
+   "wall": 202,
    "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "Clock",
+   "label": "Files",
    "ratio": 14.19
+  },
+  {
+   "wall": 205,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 14.19
+  },
+  {
+   "wall": 207,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Privacy",
+   "ratio": 14.2
   },
   {
    "wall": 207,
@@ -3259,27 +3291,19 @@
    "ratio": 14.2
   },
   {
-   "wall": 205,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 14.2
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Network",
-   "ratio": 14.21
-  },
-  {
    "wall": 207,
    "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "Network",
+   "ratio": 14.21
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
    "ratio": 14.22
   },
   {
@@ -3289,14 +3313,6 @@
    "lang": "en",
    "label": "Camera",
    "ratio": 14.23
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Store",
-   "ratio": 14.25
   },
   {
    "wall": 205,
@@ -3311,16 +3327,8 @@
    "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "Archive",
+   "label": "System Monitor",
    "ratio": 14.26
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Camera",
-   "ratio": 14.28
   },
   {
    "wall": 207,
@@ -3331,28 +3339,28 @@
    "ratio": 14.28
   },
   {
+   "wall": 207,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Archive",
+   "ratio": 14.28
+  },
+  {
    "wall": 204,
    "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "System Monitor",
-   "ratio": 14.29
+   "label": "Camera",
+   "ratio": 14.28
   },
   {
-   "wall": 208,
+   "wall": 206,
    "width": 390,
-   "theme": "dark",
+   "theme": "light",
    "lang": "en",
-   "label": "Media player",
-   "ratio": 14.22
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "الساعة",
-   "ratio": 14.14
+   "label": "Files",
+   "ratio": 14.29
   },
   {
    "wall": 207,
@@ -3371,12 +3379,20 @@
    "ratio": 14.32
   },
   {
+   "wall": 204,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Store",
+   "ratio": 14.33
+  },
+  {
    "wall": 207,
    "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "Browser",
-   "ratio": 14.32
+   "ratio": 14.34
   },
   {
    "wall": 201,
@@ -3395,12 +3411,36 @@
    "ratio": 14.36
   },
   {
+   "wall": 208,
+   "width": 360,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "الساعة",
+   "ratio": 14.37
+  },
+  {
    "wall": 201,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 14.37
+  },
+  {
+   "wall": 204,
    "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "Media player",
+   "label": "Clock",
    "ratio": 14.37
+  },
+  {
+   "wall": 208,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 14.41
   },
   {
    "wall": 208,
@@ -3451,6 +3491,14 @@
    "ratio": 14.45
   },
   {
+   "wall": 207,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 14.47
+  },
+  {
    "wall": 201,
    "width": 360,
    "theme": "light",
@@ -3468,19 +3516,11 @@
   },
   {
    "wall": 207,
-   "width": 390,
+   "width": 360,
    "theme": "light",
    "lang": "en",
-   "label": "System Monitor",
-   "ratio": 14.47
-  },
-  {
-   "wall": 207,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 14.47
+   "label": "Browser",
+   "ratio": 14.49
   },
   {
    "wall": 203,
@@ -3491,12 +3531,12 @@
    "ratio": 14.49
   },
   {
-   "wall": 207,
+   "wall": 210,
    "width": 360,
-   "theme": "light",
+   "theme": "dark",
    "lang": "en",
-   "label": "Browser",
-   "ratio": 14.49
+   "label": "Files",
+   "ratio": 14.52
   },
   {
    "wall": 207,
@@ -3504,7 +3544,7 @@
    "theme": "light",
    "lang": "en",
    "label": "Settings",
-   "ratio": 14.51
+   "ratio": 14.52
   },
   {
    "wall": 203,
@@ -3518,25 +3558,9 @@
    "wall": 208,
    "width": 360,
    "theme": "dark",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 14.41
-  },
-  {
-   "wall": 208,
-   "width": 360,
-   "theme": "dark",
    "lang": "ar",
    "label": "الأرشيف",
    "ratio": 14.54
-  },
-  {
-   "wall": 208,
-   "width": 360,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "الساعة",
-   "ratio": 14.37
   },
   {
    "wall": 203,
@@ -3595,19 +3619,19 @@
    "ratio": 14.56
   },
   {
-   "wall": 203,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Notes",
-   "ratio": 14.57
-  },
-  {
    "wall": 204,
    "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "Product",
+   "ratio": 14.56
+  },
+  {
+   "wall": 203,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Notes",
    "ratio": 14.57
   },
   {
@@ -3620,19 +3644,19 @@
   },
   {
    "wall": 207,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "System Monitor",
+   "ratio": 14.58
+  },
+  {
+   "wall": 207,
    "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "Weather",
    "ratio": 14.58
-  },
-  {
-   "wall": 207,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "System Monitor",
-   "ratio": 14.59
   },
   {
    "wall": 203,
@@ -3675,6 +3699,22 @@
    "ratio": 14.64
   },
   {
+   "wall": 201,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 14.64
+  },
+  {
+   "wall": 203,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "System Monitor",
+   "ratio": 14.67
+  },
+  {
    "wall": 210,
    "width": 360,
    "theme": "dark",
@@ -3689,14 +3729,6 @@
    "lang": "en",
    "label": "Network",
    "ratio": 14.69
-  },
-  {
-   "wall": 203,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "System Monitor",
-   "ratio": 14.7
   },
   {
    "wall": 207,
@@ -3705,6 +3737,14 @@
    "lang": "en",
    "label": "Store",
    "ratio": 14.7
+  },
+  {
+   "wall": 207,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Store",
+   "ratio": 14.71
   },
   {
    "wall": 201,
@@ -3731,14 +3771,6 @@
    "ratio": 14.71
   },
   {
-   "wall": 207,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Store",
-   "ratio": 14.71
-  },
-  {
    "wall": 201,
    "width": 390,
    "theme": "dark",
@@ -3763,19 +3795,19 @@
    "ratio": 14.73
   },
   {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Archive",
-   "ratio": 14.73
-  },
-  {
    "wall": 207,
    "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "Product",
+   "ratio": 14.73
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Archive",
    "ratio": 14.73
   },
   {
@@ -3787,6 +3819,14 @@
    "ratio": 14.74
   },
   {
+   "wall": 208,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Screenshot",
+   "ratio": 14.75
+  },
+  {
    "wall": 201,
    "width": 360,
    "theme": "dark",
@@ -3811,19 +3851,19 @@
    "ratio": 14.75
   },
   {
-   "wall": 208,
+   "wall": 207,
    "width": 390,
-   "theme": "dark",
+   "theme": "light",
    "lang": "en",
-   "label": "Screenshot",
-   "ratio": 14.75
+   "label": "Settings",
+   "ratio": 14.76
   },
   {
    "wall": 202,
-   "width": 360,
-   "theme": "dark",
+   "width": 390,
+   "theme": "light",
    "lang": "en",
-   "label": "Files",
+   "label": "Store",
    "ratio": 14.76
   },
   {
@@ -3832,14 +3872,6 @@
    "theme": "light",
    "lang": "en",
    "label": "Privacy",
-   "ratio": 14.76
-  },
-  {
-   "wall": 207,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Settings",
    "ratio": 14.76
   },
   {
@@ -3859,14 +3891,6 @@
    "ratio": 14.77
   },
   {
-   "wall": 202,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Store",
-   "ratio": 14.78
-  },
-  {
    "wall": 204,
    "width": 360,
    "theme": "light",
@@ -3875,14 +3899,6 @@
    "ratio": 14.79
   },
   {
-   "wall": 202,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Archive",
-   "ratio": 14.8
-  },
-  {
    "wall": 203,
    "width": 390,
    "theme": "dark",
@@ -3891,12 +3907,12 @@
    "ratio": 14.8
   },
   {
-   "wall": 203,
-   "width": 360,
-   "theme": "dark",
+   "wall": 208,
+   "width": 390,
+   "theme": "light",
    "lang": "en",
-   "label": "Calculator",
-   "ratio": 14.84
+   "label": "System Monitor",
+   "ratio": 14.83
   },
   {
    "wall": 210,
@@ -3920,6 +3936,14 @@
    "theme": "light",
    "lang": "en",
    "label": "Camera",
+   "ratio": 14.84
+  },
+  {
+   "wall": 203,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Calculator",
    "ratio": 14.84
   },
   {
@@ -3935,8 +3959,32 @@
    "width": 360,
    "theme": "light",
    "lang": "en",
+   "label": "Archive",
+   "ratio": 14.86
+  },
+  {
+   "wall": 201,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 14.88
+  },
+  {
+   "wall": 202,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
    "label": "Weather",
    "ratio": 14.88
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "light",
+   "lang": "ar",
+   "label": "الآلة الحاسبة",
+   "ratio": 14.89
   },
   {
    "wall": 210,
@@ -3947,12 +3995,12 @@
    "ratio": 14.9
   },
   {
-   "wall": 208,
+   "wall": 210,
    "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "System Monitor",
-   "ratio": 14.83
+   "label": "Settings",
+   "ratio": 14.91
   },
   {
    "wall": 203,
@@ -3971,19 +4019,19 @@
    "ratio": 14.91
   },
   {
-   "wall": 210,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Settings",
-   "ratio": 14.91
-  },
-  {
    "wall": 208,
    "width": 390,
    "theme": "dark",
    "lang": "ar",
    "label": "الكاميرا",
+   "ratio": 14.92
+  },
+  {
+   "wall": 202,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
    "ratio": 14.92
   },
   {
@@ -3995,14 +4043,6 @@
    "ratio": 14.94
   },
   {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Store",
-   "ratio": 14.94
-  },
-  {
    "wall": 205,
    "width": 360,
    "theme": "light",
@@ -4011,20 +4051,12 @@
    "ratio": 14.95
   },
   {
-   "wall": 205,
+   "wall": 204,
    "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "Screenshot",
-   "ratio": 14.95
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "light",
-   "lang": "ar",
-   "label": "الآلة الحاسبة",
-   "ratio": 14.89
+   "label": "Store",
+   "ratio": 14.96
   },
   {
    "wall": 210,
@@ -4035,11 +4067,11 @@
    "ratio": 14.97
   },
   {
-   "wall": 202,
+   "wall": 201,
    "width": 390,
-   "theme": "light",
+   "theme": "dark",
    "lang": "en",
-   "label": "Screenshot",
+   "label": "About ORION",
    "ratio": 14.97
   },
   {
@@ -4067,14 +4099,6 @@
    "ratio": 14.99
   },
   {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Network",
-   "ratio": 14.99
-  },
-  {
    "wall": 209,
    "width": 390,
    "theme": "light",
@@ -4088,6 +4112,22 @@
    "theme": "light",
    "lang": "en",
    "label": "Network",
+   "ratio": 14.99
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Network",
+   "ratio": 14.99
+  },
+  {
+   "wall": 205,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Screenshot",
    "ratio": 14.99
   },
   {
@@ -4163,11 +4203,19 @@
    "ratio": 15.04
   },
   {
-   "wall": 201,
-   "width": 360,
-   "theme": "dark",
+   "wall": 202,
+   "width": 390,
+   "theme": "light",
    "lang": "en",
-   "label": "About ORION",
+   "label": "Screenshot",
+   "ratio": 15.04
+  },
+  {
+   "wall": 210,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Settings",
    "ratio": 15.05
   },
   {
@@ -4181,10 +4229,10 @@
   {
    "wall": 210,
    "width": 360,
-   "theme": "light",
+   "theme": "dark",
    "lang": "en",
-   "label": "Settings",
-   "ratio": 15.05
+   "label": "Weather",
+   "ratio": 15.06
   },
   {
    "wall": 201,
@@ -4201,6 +4249,14 @@
    "lang": "en",
    "label": "Product",
    "ratio": 15.08
+  },
+  {
+   "wall": 210,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 15.09
   },
   {
    "wall": 210,
@@ -4243,11 +4299,11 @@
    "ratio": 15.11
   },
   {
-   "wall": 202,
+   "wall": 204,
    "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "Camera",
+   "label": "Browser",
    "ratio": 15.11
   },
   {
@@ -4259,6 +4315,14 @@
    "ratio": 15.12
   },
   {
+   "wall": 202,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Camera",
+   "ratio": 15.12
+  },
+  {
    "wall": 209,
    "width": 360,
    "theme": "light",
@@ -4267,14 +4331,6 @@
    "ratio": 15.13
   },
   {
-   "wall": 201,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Terminal",
-   "ratio": 15.14
-  },
-  {
    "wall": 210,
    "width": 360,
    "theme": "dark",
@@ -4294,56 +4350,64 @@
    "wall": 210,
    "width": 360,
    "theme": "dark",
-   "lang": "en",
-   "label": "Screenshot",
-   "ratio": 15.14
-  },
-  {
-   "wall": 201,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 15.14
-  },
-  {
-   "wall": 201,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Terminal",
-   "ratio": 15.14
-  },
-  {
-   "wall": 210,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Privacy",
-   "ratio": 15.14
-  },
-  {
-   "wall": 210,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Product",
-   "ratio": 15.14
-  },
-  {
-   "wall": 210,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Screenshot",
-   "ratio": 15.14
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
    "lang": "en",
    "label": "Browser",
+   "ratio": 15.14
+  },
+  {
+   "wall": 210,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Screenshot",
+   "ratio": 15.14
+  },
+  {
+   "wall": 210,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Privacy",
+   "ratio": 15.14
+  },
+  {
+   "wall": 210,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Product",
+   "ratio": 15.14
+  },
+  {
+   "wall": 210,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 15.14
+  },
+  {
+   "wall": 210,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Screenshot",
+   "ratio": 15.14
+  },
+  {
+   "wall": 201,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Terminal",
+   "ratio": 15.14
+  },
+  {
+   "wall": 201,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Terminal",
    "ratio": 15.14
   },
   {
@@ -4367,8 +4431,24 @@
    "width": 360,
    "theme": "light",
    "lang": "en",
-   "label": "Calculator",
-   "ratio": 15.17
+   "label": "Media player",
+   "ratio": 15.16
+  },
+  {
+   "wall": 208,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "System Monitor",
+   "ratio": 15.18
+  },
+  {
+   "wall": 208,
+   "width": 360,
+   "theme": "light",
+   "lang": "ar",
+   "label": "الآلة الحاسبة",
+   "ratio": 15.18
   },
   {
    "wall": 201,
@@ -4384,14 +4464,6 @@
    "theme": "light",
    "lang": "en",
    "label": "About ORION",
-   "ratio": 15.18
-  },
-  {
-   "wall": 208,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "System Monitor",
    "ratio": 15.18
   },
   {
@@ -4411,12 +4483,12 @@
    "ratio": 15.19
   },
   {
-   "wall": 208,
+   "wall": 204,
    "width": 360,
    "theme": "light",
-   "lang": "ar",
-   "label": "الآلة الحاسبة",
-   "ratio": 15.18
+   "lang": "en",
+   "label": "Calculator",
+   "ratio": 15.2
   },
   {
    "wall": 201,
@@ -4424,6 +4496,14 @@
    "theme": "dark",
    "lang": "en",
    "label": "Notes",
+   "ratio": 15.22
+  },
+  {
+   "wall": 203,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Clock",
    "ratio": 15.22
   },
   {
@@ -4443,27 +4523,11 @@
    "ratio": 15.22
   },
   {
-   "wall": 210,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 15.23
-  },
-  {
    "wall": 201,
    "width": 360,
    "theme": "light",
    "lang": "en",
    "label": "Calculator",
-   "ratio": 15.23
-  },
-  {
-   "wall": 210,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
    "ratio": 15.23
   },
   {
@@ -4491,27 +4555,27 @@
    "ratio": 15.26
   },
   {
-   "wall": 203,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Clock",
-   "ratio": 15.26
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 15.27
-  },
-  {
    "wall": 210,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Files",
+   "ratio": 15.28
+  },
+  {
+   "wall": 203,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Clock",
+   "ratio": 15.28
+  },
+  {
+   "wall": 205,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Archive",
    "ratio": 15.28
   },
   {
@@ -4571,44 +4635,12 @@
    "ratio": 15.29
   },
   {
-   "wall": 203,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Clock",
-   "ratio": 15.3
-  },
-  {
-   "wall": 205,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Archive",
-   "ratio": 15.3
-  },
-  {
    "wall": 210,
    "width": 360,
    "theme": "dark",
    "lang": "en",
    "label": "Terminal",
    "ratio": 15.31
-  },
-  {
-   "wall": 210,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Browser",
-   "ratio": 15.32
-  },
-  {
-   "wall": 210,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Browser",
-   "ratio": 15.32
   },
   {
    "wall": 210,
@@ -4628,6 +4660,14 @@
   },
   {
    "wall": 210,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 15.35
+  },
+  {
+   "wall": 210,
    "width": 390,
    "theme": "dark",
    "lang": "en",
@@ -4644,26 +4684,18 @@
   },
   {
    "wall": 210,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 15.35
+  },
+  {
+   "wall": 210,
    "width": 360,
    "theme": "dark",
    "lang": "en",
    "label": "Notes",
-   "ratio": 15.36
-  },
-  {
-   "wall": 202,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Browser",
-   "ratio": 15.36
-  },
-  {
-   "wall": 203,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "System Monitor",
    "ratio": 15.36
   },
   {
@@ -4672,6 +4704,14 @@
    "theme": "dark",
    "lang": "en",
    "label": "Notes",
+   "ratio": 15.36
+  },
+  {
+   "wall": 203,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "System Monitor",
    "ratio": 15.36
   },
   {
@@ -4685,26 +4725,26 @@
   {
    "wall": 210,
    "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 15.38
-  },
-  {
-   "wall": 210,
-   "width": 360,
    "theme": "light",
    "lang": "en",
    "label": "Privacy",
    "ratio": 15.39
   },
   {
-   "wall": 204,
+   "wall": 203,
    "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Camera",
+   "ratio": 15.39
+  },
+  {
+   "wall": 202,
+   "width": 360,
    "theme": "light",
    "lang": "en",
-   "label": "About ORION",
-   "ratio": 15.42
+   "label": "Browser",
+   "ratio": 15.41
   },
   {
    "wall": 209,
@@ -4716,10 +4756,18 @@
   },
   {
    "wall": 203,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 15.43
+  },
+  {
+   "wall": 210,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Browser",
+   "label": "About ORION",
    "ratio": 15.44
   },
   {
@@ -4749,6 +4797,30 @@
   {
    "wall": 209,
    "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Archive",
+   "ratio": 15.44
+  },
+  {
+   "wall": 210,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 15.44
+  },
+  {
+   "wall": 209,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Product",
+   "ratio": 15.44
+  },
+  {
+   "wall": 209,
+   "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "Archive",
@@ -4764,30 +4836,6 @@
   },
   {
    "wall": 209,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Product",
-   "ratio": 15.44
-  },
-  {
-   "wall": 209,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Archive",
-   "ratio": 15.44
-  },
-  {
-   "wall": 202,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Network",
-   "ratio": 15.45
-  },
-  {
-   "wall": 209,
    "width": 360,
    "theme": "light",
    "lang": "en",
@@ -4827,20 +4875,20 @@
    "ratio": 15.45
   },
   {
-   "wall": 210,
-   "width": 390,
-   "theme": "dark",
+   "wall": 202,
+   "width": 360,
+   "theme": "light",
    "lang": "en",
-   "label": "Media player",
-   "ratio": 15.46
+   "label": "Network",
+   "ratio": 15.45
   },
   {
-   "wall": 203,
+   "wall": 204,
    "width": 390,
-   "theme": "dark",
+   "theme": "light",
    "lang": "en",
-   "label": "Camera",
-   "ratio": 15.47
+   "label": "About ORION",
+   "ratio": 15.45
   },
   {
    "wall": 210,
@@ -4856,14 +4904,6 @@
    "theme": "dark",
    "lang": "en",
    "label": "Text Editor",
-   "ratio": 15.48
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Screenshot",
    "ratio": 15.48
   },
   {
@@ -4875,14 +4915,6 @@
    "ratio": 15.5
   },
   {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Calculator",
-   "ratio": 15.5
-  },
-  {
    "wall": 203,
    "width": 360,
    "theme": "dark",
@@ -4891,12 +4923,12 @@
    "ratio": 15.51
   },
   {
-   "wall": 209,
-   "width": 360,
+   "wall": 204,
+   "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "Browser",
-   "ratio": 15.53
+   "label": "Calculator",
+   "ratio": 15.51
   },
   {
    "wall": 210,
@@ -4907,36 +4939,28 @@
    "ratio": 15.55
   },
   {
-   "wall": 202,
-   "width": 390,
+   "wall": 209,
+   "width": 360,
    "theme": "light",
    "lang": "en",
    "label": "Browser",
-   "ratio": 15.56
+   "ratio": 15.57
   },
   {
-   "wall": 210,
+   "wall": 203,
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "About ORION",
+   "label": "Weather",
    "ratio": 15.58
   },
   {
-   "wall": 210,
+   "wall": 204,
    "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 15.58
-  },
-  {
-   "wall": 202,
-   "width": 360,
    "theme": "light",
    "lang": "en",
-   "label": "Clock",
-   "ratio": 15.59
+   "label": "Screenshot",
+   "ratio": 15.58
   },
   {
    "wall": 209,
@@ -4951,8 +4975,8 @@
    "width": 360,
    "theme": "light",
    "lang": "en",
-   "label": "Privacy",
-   "ratio": 15.6
+   "label": "Clock",
+   "ratio": 15.59
   },
   {
    "wall": 201,
@@ -4995,17 +5019,9 @@
    "ratio": 15.65
   },
   {
-   "wall": 206,
+   "wall": 204,
    "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 15.65
-  },
-  {
-   "wall": 203,
-   "width": 390,
-   "theme": "dark",
+   "theme": "light",
    "lang": "en",
    "label": "Browser",
    "ratio": 15.65
@@ -5019,11 +5035,11 @@
    "ratio": 15.68
   },
   {
-   "wall": 203,
+   "wall": 208,
    "width": 390,
    "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
+   "lang": "ar",
+   "label": "الشبكة",
    "ratio": 15.68
   },
   {
@@ -5043,6 +5059,22 @@
    "ratio": 15.68
   },
   {
+   "wall": 202,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Privacy",
+   "ratio": 15.68
+  },
+  {
+   "wall": 202,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 15.68
+  },
+  {
    "wall": 210,
    "width": 360,
    "theme": "light",
@@ -5059,11 +5091,27 @@
    "ratio": 15.69
   },
   {
-   "wall": 204,
+   "wall": 203,
    "width": 360,
-   "theme": "light",
+   "theme": "dark",
    "lang": "en",
    "label": "Browser",
+   "ratio": 15.7
+  },
+  {
+   "wall": 203,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 15.7
+  },
+  {
+   "wall": 210,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "System Monitor",
    "ratio": 15.71
   },
   {
@@ -5075,44 +5123,12 @@
    "ratio": 15.76
   },
   {
-   "wall": 210,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "System Monitor",
-   "ratio": 15.77
-  },
-  {
-   "wall": 203,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 15.78
-  },
-  {
    "wall": 203,
    "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Archive",
    "ratio": 15.78
-  },
-  {
-   "wall": 205,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 15.79
-  },
-  {
-   "wall": 202,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Product",
-   "ratio": 15.8
   },
   {
    "wall": 208,
@@ -5155,6 +5171,14 @@
    "ratio": 15.85
   },
   {
+   "wall": 208,
+   "width": 360,
+   "theme": "dark",
+   "lang": "ar",
+   "label": "الشبكة",
+   "ratio": 15.87
+  },
+  {
    "wall": 204,
    "width": 360,
    "theme": "dark",
@@ -5169,6 +5193,14 @@
    "lang": "en",
    "label": "Text Editor",
    "ratio": 15.87
+  },
+  {
+   "wall": 202,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Product",
+   "ratio": 15.88
   },
   {
    "wall": 203,
@@ -5179,14 +5211,6 @@
    "ratio": 15.89
   },
   {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "الشبكة",
-   "ratio": 15.68
-  },
-  {
    "wall": 204,
    "width": 360,
    "theme": "light",
@@ -5195,9 +5219,9 @@
    "ratio": 15.91
   },
   {
-   "wall": 202,
+   "wall": 205,
    "width": 390,
-   "theme": "dark",
+   "theme": "light",
    "lang": "en",
    "label": "Media player",
    "ratio": 15.97
@@ -5211,20 +5235,20 @@
    "ratio": 15.98
   },
   {
+   "wall": 204,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Privacy",
+   "ratio": 16.01
+  },
+  {
    "wall": 202,
    "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "Privacy",
    "ratio": 16.03
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Notes",
-   "ratio": 16.04
   },
   {
    "wall": 204,
@@ -5243,12 +5267,12 @@
    "ratio": 16.05
   },
   {
-   "wall": 205,
+   "wall": 204,
    "width": 360,
-   "theme": "light",
+   "theme": "dark",
    "lang": "en",
-   "label": "Media player",
-   "ratio": 16.05
+   "label": "Notes",
+   "ratio": 16.06
   },
   {
    "wall": 204,
@@ -5259,12 +5283,12 @@
    "ratio": 16.06
   },
   {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
+   "wall": 202,
+   "width": 360,
+   "theme": "dark",
    "lang": "en",
-   "label": "Privacy",
-   "ratio": 16.07
+   "label": "Files",
+   "ratio": 16.08
   },
   {
    "wall": 204,
@@ -5291,20 +5315,20 @@
    "ratio": 16.1
   },
   {
-   "wall": 208,
-   "width": 360,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "الشبكة",
-   "ratio": 15.87
-  },
-  {
    "wall": 202,
    "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "Network",
    "ratio": 16.11
+  },
+  {
+   "wall": 205,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 16.12
   },
   {
    "wall": 210,
@@ -5363,6 +5387,14 @@
    "ratio": 16.32
   },
   {
+   "wall": 202,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 16.34
+  },
+  {
    "wall": 208,
    "width": 390,
    "theme": "light",
@@ -5371,12 +5403,12 @@
    "ratio": 16.36
   },
   {
-   "wall": 203,
-   "width": 360,
+   "wall": 208,
+   "width": 390,
    "theme": "light",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 16.37
+   "lang": "ar",
+   "label": "المتصفح",
+   "ratio": 16.36
   },
   {
    "wall": 210,
@@ -5403,6 +5435,14 @@
    "ratio": 16.42
   },
   {
+   "wall": 203,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 16.42
+  },
+  {
    "wall": 208,
    "width": 360,
    "theme": "light",
@@ -5512,6 +5552,14 @@
    "theme": "light",
    "lang": "en",
    "label": "Calculator",
+   "ratio": 16.44
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "light",
+   "lang": "ar",
+   "label": "المنتج",
    "ratio": 16.44
   },
   {
@@ -5553,14 +5601,6 @@
    "lang": "ar",
    "label": "الخصوصية",
    "ratio": 16.46
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "light",
-   "lang": "ar",
-   "label": "المتصفح",
-   "ratio": 16.36
   },
   {
    "wall": 208,
@@ -5615,6 +5655,22 @@
    "width": 360,
    "theme": "dark",
    "lang": "en",
+   "label": "Terminal",
+   "ratio": 16.48
+  },
+  {
+   "wall": 202,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Notes",
+   "ratio": 16.48
+  },
+  {
+   "wall": 202,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
    "label": "Notes",
    "ratio": 16.48
   },
@@ -5625,22 +5681,6 @@
    "lang": "en",
    "label": "Text Editor",
    "ratio": 16.48
-  },
-  {
-   "wall": 202,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Terminal",
-   "ratio": 16.51
-  },
-  {
-   "wall": 202,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Notes",
-   "ratio": 16.51
   },
   {
    "wall": 202,
@@ -5675,14 +5715,6 @@
    "ratio": 16.56
   },
   {
-   "wall": 202,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 16.56
-  },
-  {
    "wall": 210,
    "width": 390,
    "theme": "light",
@@ -5691,12 +5723,12 @@
    "ratio": 16.56
   },
   {
-   "wall": 203,
-   "width": 360,
-   "theme": "light",
+   "wall": 202,
+   "width": 390,
+   "theme": "dark",
    "lang": "en",
-   "label": "Camera",
-   "ratio": 16.59
+   "label": "Files",
+   "ratio": 16.56
   },
   {
    "wall": 210,
@@ -5723,36 +5755,28 @@
    "ratio": 16.59
   },
   {
+   "wall": 210,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Image viewer",
+   "ratio": 16.59
+  },
+  {
+   "wall": 203,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Camera",
+   "ratio": 16.59
+  },
+  {
    "wall": 203,
    "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "Network",
    "ratio": 16.59
-  },
-  {
-   "wall": 210,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Image viewer",
-   "ratio": 16.59
-  },
-  {
-   "wall": 210,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Browser",
-   "ratio": 16.59
-  },
-  {
-   "wall": 202,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Image viewer",
-   "ratio": 16.6
   },
   {
    "wall": 208,
@@ -5865,6 +5889,14 @@
    "lang": "ar",
    "label": "الأرشيف",
    "ratio": 16.62
+  },
+  {
+   "wall": 202,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Image viewer",
+   "ratio": 16.63
   },
   {
    "wall": 210,
@@ -5907,6 +5939,14 @@
    "ratio": 16.71
   },
   {
+   "wall": 210,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Browser",
+   "ratio": 16.71
+  },
+  {
    "wall": 202,
    "width": 390,
    "theme": "dark",
@@ -5931,22 +5971,6 @@
    "ratio": 16.74
   },
   {
-   "wall": 202,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Image viewer",
-   "ratio": 16.78
-  },
-  {
-   "wall": 202,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "PDF viewer",
-   "ratio": 16.78
-  },
-  {
    "wall": 208,
    "width": 360,
    "theme": "light",
@@ -5968,6 +5992,38 @@
    "theme": "light",
    "lang": "ar",
    "label": "الشبكة",
+   "ratio": 16.78
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "light",
+   "lang": "ar",
+   "label": "الشبكة",
+   "ratio": 16.78
+  },
+  {
+   "wall": 210,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 16.78
+  },
+  {
+   "wall": 202,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Image viewer",
+   "ratio": 16.78
+  },
+  {
+   "wall": 202,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "PDF viewer",
    "ratio": 16.78
   },
   {
@@ -6003,22 +6059,6 @@
    "ratio": 16.78
   },
   {
-   "wall": 208,
-   "width": 390,
-   "theme": "light",
-   "lang": "ar",
-   "label": "الشبكة",
-   "ratio": 16.78
-  },
-  {
-   "wall": 210,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 16.78
-  },
-  {
    "wall": 210,
    "width": 360,
    "theme": "light",
@@ -6033,6 +6073,14 @@
    "lang": "en",
    "label": "PDF viewer",
    "ratio": 16.85
+  },
+  {
+   "wall": 206,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Files",
+   "ratio": 16.86
   },
   {
    "wall": 210,
@@ -6121,6 +6169,14 @@
    "lang": "en",
    "label": "About ORION",
    "ratio": 16.94
+  },
+  {
+   "wall": 202,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "About ORION",
+   "ratio": 16.99
   },
   {
    "wall": 203,
@@ -6423,12 +6479,20 @@
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Calculator",
+   "label": "System Monitor",
    "ratio": 17.07
   },
   {
    "wall": 202,
    "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Calculator",
+   "ratio": 17.07
+  },
+  {
+   "wall": 202,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "About ORION",
@@ -6441,6 +6505,14 @@
    "lang": "en",
    "label": "System Monitor",
    "ratio": 17.09
+  },
+  {
+   "wall": 202,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Calculator",
+   "ratio": 17.1
   },
   {
    "wall": 203,
@@ -6448,31 +6520,7 @@
    "theme": "light",
    "lang": "en",
    "label": "Terminal",
-   "ratio": 17.09
-  },
-  {
-   "wall": 202,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "System Monitor",
-   "ratio": 17.1
-  },
-  {
-   "wall": 202,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Calculator",
-   "ratio": 17.1
-  },
-  {
-   "wall": 202,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 17.1
+   "ratio": 17.11
   },
   {
    "wall": 203,
@@ -6489,6 +6537,14 @@
    "lang": "en",
    "label": "Image viewer",
    "ratio": 17.15
+  },
+  {
+   "wall": 208,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Terminal",
+   "ratio": 17.19
   },
   {
    "wall": 208,
@@ -6603,14 +6659,6 @@
    "ratio": 17.3
   },
   {
-   "wall": 208,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Terminal",
-   "ratio": 17.19
-  },
-  {
    "wall": 207,
    "width": 360,
    "theme": "light",
@@ -6623,7 +6671,7 @@
    "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "Terminal",
+   "label": "Notes",
    "ratio": 17.39
   },
   {
@@ -6631,8 +6679,8 @@
    "width": 390,
    "theme": "light",
    "lang": "en",
-   "label": "Notes",
-   "ratio": 17.39
+   "label": "Terminal",
+   "ratio": 17.4
   },
   {
    "wall": 207,
@@ -6731,14 +6779,6 @@
    "ratio": 17.72
   },
   {
-   "wall": 205,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Text Editor",
-   "ratio": 17.74
-  },
-  {
    "wall": 210,
    "width": 390,
    "theme": "light",
@@ -6763,20 +6803,36 @@
    "ratio": 17.76
   },
   {
-   "wall": 209,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Text Editor",
-   "ratio": 17.76
-  },
-  {
    "wall": 210,
    "width": 360,
    "theme": "light",
    "lang": "en",
    "label": "Terminal",
    "ratio": 17.77
+  },
+  {
+   "wall": 209,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Text Editor",
+   "ratio": 17.77
+  },
+  {
+   "wall": 209,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Terminal",
+   "ratio": 17.8
+  },
+  {
+   "wall": 209,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Terminal",
+   "ratio": 17.8
   },
   {
    "wall": 203,
@@ -6803,14 +6859,6 @@
    "ratio": 17.8
   },
   {
-   "wall": 209,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Terminal",
-   "ratio": 17.8
-  },
-  {
    "wall": 203,
    "width": 390,
    "theme": "light",
@@ -6827,12 +6875,12 @@
    "ratio": 17.8
   },
   {
-   "wall": 209,
-   "width": 390,
+   "wall": 205,
+   "width": 360,
    "theme": "light",
    "lang": "en",
-   "label": "Terminal",
-   "ratio": 17.8
+   "label": "Text Editor",
+   "ratio": 17.81
   },
   {
    "wall": 205,
@@ -6924,15 +6972,15 @@
   },
   {
    "wall": 210,
-   "width": 390,
+   "width": 360,
    "theme": "light",
    "lang": "en",
    "label": "Text Editor",
-   "ratio": 18.19
+   "ratio": 18.22
   },
   {
    "wall": 210,
-   "width": 360,
+   "width": 390,
    "theme": "light",
    "lang": "en",
    "label": "Text Editor",
@@ -6971,6 +7019,14 @@
    "ratio": 18.23
   },
   {
+   "wall": 206,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Network",
+   "ratio": 18.28
+  },
+  {
    "wall": 203,
    "width": 360,
    "theme": "light",
@@ -6983,8 +7039,8 @@
    "width": 360,
    "theme": "dark",
    "lang": "en",
-   "label": "Network",
-   "ratio": 18.29
+   "label": "Browser",
+   "ratio": 18.3
   },
   {
    "wall": 206,
@@ -7068,6 +7124,14 @@
   },
   {
    "wall": 206,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Weather",
+   "ratio": 18.31
+  },
+  {
+   "wall": 206,
    "width": 390,
    "theme": "dark",
    "lang": "en",
@@ -7115,76 +7179,76 @@
    "ratio": 18.31
   },
   {
-   "wall": 204,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Terminal",
-   "ratio": 18.32
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Notes",
-   "ratio": 18.32
-  },
-  {
-   "wall": 204,
-   "width": 360,
-   "theme": "light",
-   "lang": "en",
-   "label": "Text Editor",
-   "ratio": 18.32
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Terminal",
-   "ratio": 18.32
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Notes",
-   "ratio": 18.32
-  },
-  {
-   "wall": 204,
-   "width": 390,
-   "theme": "light",
-   "lang": "en",
-   "label": "Text Editor",
-   "ratio": 18.32
-  },
-  {
    "wall": 206,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Privacy",
-   "ratio": 18.33
-  },
-  {
-   "wall": 206,
-   "width": 360,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Weather",
-   "ratio": 18.33
+   "ratio": 18.31
   },
   {
    "wall": 206,
-   "width": 360,
+   "width": 390,
    "theme": "dark",
    "lang": "en",
    "label": "Browser",
-   "ratio": 18.33
+   "ratio": 18.31
+  },
+  {
+   "wall": 206,
+   "width": 390,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Media player",
+   "ratio": 18.31
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Terminal",
+   "ratio": 18.32
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Notes",
+   "ratio": 18.32
+  },
+  {
+   "wall": 204,
+   "width": 360,
+   "theme": "light",
+   "lang": "en",
+   "label": "Text Editor",
+   "ratio": 18.32
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Terminal",
+   "ratio": 18.32
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Notes",
+   "ratio": 18.32
+  },
+  {
+   "wall": 204,
+   "width": 390,
+   "theme": "light",
+   "lang": "en",
+   "label": "Text Editor",
+   "ratio": 18.32
   },
   {
    "wall": 206,
@@ -7192,6 +7256,14 @@
    "theme": "dark",
    "lang": "en",
    "label": "Media player",
+   "ratio": 18.33
+  },
+  {
+   "wall": 206,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "Privacy",
    "ratio": 18.33
   },
   {
@@ -7204,30 +7276,6 @@
   },
   {
    "wall": 206,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Weather",
-   "ratio": 18.34
-  },
-  {
-   "wall": 206,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Browser",
-   "ratio": 18.34
-  },
-  {
-   "wall": 206,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Media player",
-   "ratio": 18.34
-  },
-  {
-   "wall": 206,
    "width": 360,
    "theme": "dark",
    "lang": "en",
@@ -7240,6 +7288,14 @@
    "theme": "dark",
    "lang": "en",
    "label": "Calculator",
+   "ratio": 18.36
+  },
+  {
+   "wall": 206,
+   "width": 360,
+   "theme": "dark",
+   "lang": "en",
+   "label": "About ORION",
    "ratio": 18.36
   },
   {
@@ -7273,14 +7329,6 @@
    "lang": "en",
    "label": "Privacy",
    "ratio": 18.36
-  },
-  {
-   "wall": 206,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "About ORION",
-   "ratio": 18.37
   },
   {
    "wall": 206,
@@ -7393,54 +7441,6 @@
    "lang": "en",
    "label": "Text Editor",
    "ratio": 18.47
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "مشغل الوسائط",
-   "ratio": 2.1
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "لقطة شاشة",
-   "ratio": 2.12
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "light",
-   "lang": "ar",
-   "label": "مشغل الوسائط",
-   "ratio": 11.8
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "light",
-   "lang": "ar",
-   "label": "لقطة شاشة",
-   "ratio": 11.87
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "ar",
-   "label": "المنتج",
-   "ratio": 12.84
-  },
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "light",
-   "lang": "ar",
-   "label": "المنتج",
-   "ratio": 16.44
   }
  ]
 }

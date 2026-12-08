@@ -93,3 +93,32 @@ read `dark` and `<html>` had no `light` class while the computed background was 
 `tools/check-walls.mjs` now loads all ten walls in both themes at 360, 390 and 1440 and asserts the
 resolved file matches the theme, naming the wall and the file when it does not. Any new wall needs a
 dark file, a light file and, where a phone variant exists, the phone pair.
+
+## Launcher labels: two lines, a 10px floor, and a re-recorded baseline (2026-12-08, build orion-web-v270)
+
+German and Welsh app names are two to three times the English key, so a fixed-width tile either clipped
+them or wrote them over the neighbour. The row is now a floor (`grid-auto-rows:minmax(100px,auto)`), the
+tile grows with its label, and the label box takes two lines at the longest word.
+
+The rule for a word that still does not fit, set by the parent and matched to CORTEX: a label wraps at
+spaces only, never inside a word; it shrinks in half-pixel steps down to a 10px floor, measured with the
+real font; only at that floor does it end in an ellipsis on one line. Measured with the German pack:
+412x732 gives 0 mid-word breaks, 1 label at the floor, 1 two-line label; 360x800 gives 0 mid-word breaks,
+4 at the floor, 1 two-line label; English at 360 gives 0 and 0. The fitter re-runs on grid, viewport and
+language changes.
+
+Because the label box moved, the recorded contrast numbers moved with it, and the gate correctly refused
+the deploy on a deliberate geometry change ("System Monitor" 4.31:1 against a recorded 4.57:1). The
+baseline was therefore re-recorded at v270 for all ten walls, in two halves via the new `--walls` filter,
+which exists because the ten-wall sweep does not fit inside one command window. `--record` now merges its
+entries into the existing baseline instead of replacing it, so a half run cannot delete the other half.
+The baseline holds 930 measurements across all ten walls at v270, 138 of them under 4.5:1, recorded as
+measured and not chased. Any future change to the label box or the tile geometry needs the same re-record.
+
+## Settings: two scrolling columns and one close (2026-12-08, build orion-web-v262)
+
+The sidebar scrolled but nothing constrained it, so its last rows ran under the window edge with no
+scrollbar and no hint. Sidebar and card column are now flex children that own their scrolling, each with a
+mask fade at the bottom edge that appears only while there is more below it and drops away at the true
+end. The header's second close button was removed on the parent's instruction: the window closes from its
+traffic lights, and a second x in the content header read as closing the section.

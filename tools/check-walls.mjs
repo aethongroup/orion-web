@@ -478,7 +478,7 @@ try {
           if (process.env.CW_DUMP) { writeFileSync(`/tmp/cw-${size.w}-${theme}-${lang}.png`, Buffer.from(shot.data, 'base64')); writeFileSync(`/tmp/cw-${size.w}-${theme}-${lang}.json`, JSON.stringify(labels)); }
           const rows = await measureLabels(img, labels);
           const worst = rows.sort((a, b) => a.ratio - b.ratio).slice(0, 3);
-          report.contrast.push({ wall, width: size.w, theme, lang, build, worst: worst.map((r) => ({ label: r.label, ratio: +r.ratio.toFixed(2) })) });
+          report.contrast.push({ wall, width: size.w, theme, lang, build, worst: worst.map((r) => ({ label: r.label, ratio: +r.ratio.toFixed(2), branch: r.branch })) });
           for (const r of rows) {
             const entry = { wall, width: size.w, theme, lang, label: r.label, ratio: +r.ratio.toFixed(2) };
             // Only a label that sits below the bar is licensed by this file, so only one of those is
@@ -589,5 +589,24 @@ if (failures.length) {
   for (const f of failures) console.error(' - ' + f);
   process.exit(1);
 }
+// The verdict must carry the number it judged. A cell that printed "ok" while its worst pair sat
+// under the bar is how 4.31:1 went through a green gate: the sweep knew the pair and the line said ok.
+if (!QUIET) {
+  for (const c of report.contrast) {
+    const rows = (c.worst || []).map((w) => `${w.label} ${w.ratio}:1 via ${w.branch}`);
+    console.log(`  cell wall ${c.wall} @${c.width} ${c.theme} ${c.lang}: ${rows.join(' | ')}`);
+  }
+}
+// A run killed before its verdict must not be readable as a pass, and the ok line is only true if
+// every requested wall produced a contrast pass. A wall asked for and never reached fails by name.
+const reached = new Set(report.contrast.map((c) => c.wall));
+const missing = WALLS.filter((w) => !reached.has(w));
+if (missing.length) {
+  console.error('check-walls: INCOMPLETE - never reached wall ' + missing.join(', '));
+  process.exit(1);
+}
 console.log(`check-walls: ok (${report.checks} wallpaper resolutions across ${WALLS.length} walls, ${report.contrast.length} contrast passes, ` +
   `${report.known.length} known label${report.known.length === 1 ? '' : 's'} pending a look decision)`);
+// Exit on the verdict: a hang in browser teardown after a green line used to turn a finished
+// sweep into exit 124, which reads to a caller as a gate timeout when the gate had already passed.
+process.exit(0);

@@ -993,10 +993,15 @@
   "prog_installed": "Installed program",
   "prog_kind": "Kind",
   "prog_exec": "Runs from",
-  "prog_size": "Size",
-  "prog_where": "On disk",
+  "prog_size": "File size",
+  "prog_where": "Folder",
   "prog_open_folder": "Open its folder",
   "prog_run": "Run",
   "prog_runs_elsewhere": "This program runs on the installed system. This build can show it and open its folder, but it cannot start it.",
-  "prog_gone": "This program is no longer on disk."
+  "prog_gone": "This program is no longer on disk.",
+  "prog_kind_app": "App",
+  "prog_kind_cmd": "Command",
+  "prog_kind_media": "Media app",
+  "prog_kind_system": "System tool",
+  "prog_kind_other": "Program"
 }

@@ -1112,10 +1112,15 @@
   "prog_installed": "برنامج مثبَّت",
   "prog_kind": "النوع",
   "prog_exec": "يشتغل من",
-  "prog_size": "الحجم",
-  "prog_where": "مكانه على القرص",
+  "prog_size": "حجم الملف",
+  "prog_where": "المجلد",
   "prog_open_folder": "افتح مجلده",
   "prog_run": "تشغيل",
   "prog_runs_elsewhere": "هذا البرنامج يعمل على النظام المثبَّت. هذه النسخة تعرضه وتفتح مجلده، لكنها لا تشغّله.",
-  "prog_gone": "هذا البرنامج لم يعد على القرص."
+  "prog_gone": "هذا البرنامج لم يعد على القرص.",
+  "prog_kind_app": "تطبيق",
+  "prog_kind_cmd": "أمر",
+  "prog_kind_media": "تطبيق وسائط",
+  "prog_kind_system": "أداة نظام",
+  "prog_kind_other": "برنامج"
 }

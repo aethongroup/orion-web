@@ -1,10 +1,10 @@
 {
  "version": "0.3.15",
- "build": "orion-web-v440",
+ "build": "orion-web-v441",
  "notes": [
   {
-   "en": "The home grid's bottom edge dissolves instead of cutting. While there is more to scroll, the grid fades out over its last 26 px, so a section heading that reaches the edge sinks into it rather than being sliced by the scroll box, and the scroll hint below wears the panel's own glass, ends exactly on that edge and carries a hairline along it.",
-   "ar": "حافة شبكة الرئيسية تذوب بدل أن تقطع. ما دام ثمّة مزيد للتمرير تتلاشى الشبكة في آخر ٢٦ بكسل منها، فيهبط عنوان القسم الذي يبلغ الحافة داخلها بدل أن يقطعه صندوق التمرير، ويحمل زرّ التمرير تحتها زجاج اللوحة نفسه وينتهي على تلك الحافة تمامًا ويمرّ عليها خطّ شعريّ."
+   "en": "The home grid's bottom edge dissolves instead of cutting. While there is more to scroll, the grid fades out over its last 44 px, so a section heading that reaches the edge sinks into it rather than being sliced by the scroll box, and the scroll hint below wears the panel's own glass, ends exactly on that edge and carries a hairline along it.",
+   "ar": "حافة شبكة الرئيسية تذوب بدل أن تقطع. ما دام ثمّة مزيد للتمرير تتلاشى الشبكة في آخر ٤٤ بكسل منها، فيهبط عنوان القسم الذي يبلغ الحافة داخلها بدل أن يقطعه صندوق التمرير، ويحمل زرّ التمرير تحتها زجاج اللوحة نفسه وينتهي على تلك الحافة تمامًا ويمرّ عليها خطّ شعريّ."
   },
   {
    "en": "Monograms keep their marks. The tile letter was drawn in whichever system font the machine had first, at 15px, with no Arabic family named and no language on the element, so a letter carrying a hamza or dots could lose them: إيون and إكسكيب drew a bare stroke. The monogram now names Arabic-capable families first, carries its own language and direction, and takes its letter as one whole character instead of half of one. Measured at the monogram size, every mark got more ink: the dots on ظ and غ from 3 and 2 pixels to 7, ش from 10 to 16, and the hamza on إ from 9 to 13.",
@@ -263,9 +263,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "c031aef0a379a09b0b17fda2b1bf3654d28c0ac15b04ac1e131f22bbe1b3791b",
- "indexBytes": 1388147,
- "stamp": "orion-web-v440",
- "buildDigest": "6c6ead98b669",
+ "indexSha256": "e080d8f446ad261748a8d270579fb64a8c676b1bf7729738b02db3be231bb9b7",
+ "indexBytes": 1388399,
+ "stamp": "orion-web-v441",
+ "buildDigest": "3be0f2bfe51c",
  "updated": "2026-12-09T12:21:00.732Z"
 }

@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v390",
+ "build": "orion-web-v391",
  "notes": [
+  {
+   "en": "Three traps are written down in BUILD-NOTES.md so the next change cannot quietly repeat them: a string built once at boot is built before its language pack exists (the greeting's hole, and a class that covers any one-shot notice); a clock's convention belongs to the shell's 24-hour setting, not to the locale's default; and a key declared inline but absent from lang/en.json is invisible to every gate, which is how the Appearance panel's Wallpaper row shipped in English to 97 languages on a green build.",
+   "ar": "ثلاث مصائد كُتبت في BUILD-NOTES.md فلا يعيدها تغييرٌ لاحق بصمت: النصّ الذي يُبنى مرة واحدة عند الإقلاع يُبنى قبل أن توجد حزمة لغته (ثغرة التحية، وهي فئة تشمل كل إشعار يُبنى مرة واحدة)؛ وعُرف الساعة يخصّ إعداد الأربع والعشرين ساعة في النظام لا عُرف اللغة الافتراضي؛ ومفتاح مُعلَن في الصفحة وغائب عن lang/en.json لا تراه أي بوابة، وهكذا شُحن سطر «الخلفية» في لوحة المظهر بالإنجليزية إلى ٩٧ لغة وبناءٌ أخضر."
+  },
   {
    "en": "A clock reads the same in every language now. The shell has a 24-hour setting and it is on by default, but three of the four clocks ignored it and took the language's own convention instead, so the same minute read 14:05 on a French desktop and 02:05 on an Arabic one. Every clock follows the setting now, and when the setting is off the morning and evening marker is drawn as its own element at its own size: it sat at the digits' size in a face that draws Arabic small, so at 56px the marker was barely there. The Arabic Appearance panel's Wallpaper row reads الخلفية.",
    "ar": "الساعة تُقرأ قراءة واحدة في كل لغة الآن. في النظام إعداد للساعة على أربع وعشرين ساعة، وهو مفعّل افتراضيًا، لكن ثلاثًا من الساعات الأربع كانت تتجاهله وتأخذ عُرف اللغة، فكانت الدقيقة نفسها تُقرأ 14:05 على سطح مكتب فرنسي و02:05 على عربي. وكل الساعات تتبع الإعداد الآن، وحين يكون مغلقًا يُرسم مؤشّر الصباح والمساء عنصرًا مستقلًا بحجمه: كان يجلس بحجم الأرقام في خط يرسم العربية صغيرة، فكان في 56 بكسل لا يكاد يُرى. وسطر «الخلفية» في لوحة المظهر العربية يقول الخلفية."
@@ -171,8 +175,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "a898384d89cbd1803dbb9d73b8fae6129ab5f3989212ea89896c7b40dfc6dc07",
+ "indexSha256": "9d3363cf9fadf3df599243af863af676d8aef60afee75afc7ffdb0133fb7a565",
  "indexBytes": 1362113,
- "stamp": "orion-web-v390",
+ "stamp": "orion-web-v391",
  "buildDigest": "69e78e04c2cd"
 }

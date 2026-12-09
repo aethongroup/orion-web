@@ -3,6 +3,44 @@
 Facts about the artifact that a later change can quietly break. One entry per trap, with the reason
 written out, so nobody has to rediscover it by shipping the mistake.
 
+## A string built once at boot is built before its language pack exists
+
+The desktop's greeting is built once, at the desktop's first paint, and never redrawn. A non-English
+pack is fetched at runtime, so at that instant the page still holds English: a French system greeted
+"Welcome, Abdelrhman Kotb" and kept it for the pill's whole life. Arabic was right only because Arabic
+also ships inline in `index.html`, which is why the defect looked like "French is broken" instead of
+"the greeting is early".
+
+The greeting now waits on the boot pack promise (`langBootOnce()`, one promise, so nothing fetches a
+second copy). The class of defect is wider than the greeting: **any** string built once during boot and
+never re-rendered has this hole. If a future notice, banner or first-run card is built at first paint
+and its text comes from `t()`, it needs the same wait, or it will show English on 97 languages.
+
+## A clock's convention is the shell's setting, not the locale's default
+
+`toLocaleTimeString` without `hour12` takes the convention from the locale: en-GB and fr are 24-hour,
+ar-EG is 12-hour. The same minute therefore read 14:05 on a French desktop and 02:05 on an Arabic one,
+and nothing in the shell said which was right. The shell has its own 24-hour setting (`clk24`, on by
+default) and three of the four clocks ignored it.
+
+Every clock now goes through `clockParts()` / `clockText()` / `clockHTML()` beside `dtLoc()`. When the
+setting is off, the morning/evening marker is emitted as its own element (`<span class="ampm">`) rather
+than left inside the formatted string: at the digits' size in a monospace face that draws Arabic small,
+the marker was a smudge at 56px. Its size is 1.15em with a .72 line box, so it is legible without
+growing the clock's line.
+
+## A key declared inline but missing from `lang/en.json` is invisible to every gate
+
+`ap_wallpaper` (the Appearance panel's Wallpaper row) existed in the shell's inline English table and
+not in `lang/en.json`. Gate 16 compares packs against `en.json`, so no pack was ever required to carry
+it, and the fleet never saw it to translate: English everywhere, in all 97 languages, with a green
+build. `L.en` - the dictionary the page actually merges packs over - is the declared set; read it from
+the page when in doubt (`Object.keys(L.en)`), and keep `en.json` equal to it.
+
+A key the shell builds dynamically (`t('ap_'+x)`, `t('grp_'+x)`, `t('cat_'+x)`) never appears as a
+`t('literal')` call, so the "the code asks for a key that en.json does not carry" half of gate 19 cannot
+see it either. When adding a family, add its members to `en.json` in the same change.
+
 ## The share card is cached by URL, not by content
 
 `og:image` and `twitter:image` point at `/og.png`. Crawlers (WhatsApp, Slack, X, iMessage) keep their

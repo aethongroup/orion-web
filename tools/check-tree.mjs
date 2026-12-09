@@ -1351,3 +1351,15 @@ if (fails.length) {
   process.exit(1);
 }
 console.log(`check-tree: ok (${blocks.length} inline scripts parse, build ${build}, assets present)`);
+// 27. A gate that has to be dispatched by hand is a gate that stops existing the moment the person who
+//     dispatched it moves on. The ORION origin migration gate (aethon-desktop, android-migration-gate.yml)
+//     went red twice on 2026-12-08, at "Install, migrate, read back", and then nothing ran it for a day
+//     while main kept moving. The question it answers - did the move from file:// to https carry the
+//     user's saved settings across - stayed unanswered not because the answer was hard but because
+//     running it took a person remembering to. A red gate is a fact; a gate nobody ran is not even that,
+//     and "it has not failed since" reads exactly like a pass to anyone who was not watching.
+//     So: a gate that judges every build belongs on every build. While a gate has never been green it
+//     runs on request, because a red gate on every commit teaches people to ignore red. From the moment
+//     it is green it runs on every commit that can move the thing it judges - never on someone's memory
+//     of it. The same rule covers probes: a camera or microphone probe that only runs when asked has
+//     told nobody anything since the last time somebody asked.

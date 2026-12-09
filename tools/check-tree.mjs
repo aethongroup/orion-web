@@ -507,12 +507,16 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
          lives in tools/templated-slots-wanted.json with a ceiling that only falls. */
       let want = null; try { want = JSON.parse(readFileSync(join(root, 'tools', 'templated-slots-wanted.json'), 'utf8')); } catch (e) { want = null; }
       if (!want) fails.push('tools/templated-slots-wanted.json is missing - a slot a pack filled with a literal has no record, so the work would live in a chat');
-      const broken = d.templates.filter((t) => t.slotMissing || t.slotWrong);
+      /* A pair the shell only ever renders in the one case its literal is right for is not broken: it is a slot a
+         pack may fill, and the entry that says so carries the call site. Flagging it would teach everyone to
+         ignore this line, which is the same failure as a line that never fires. */
+      const byConstruction = new Set(((want && want.correct_by_construction) || []).map((x) => x.key + '|' + x.token));
+      const broken = d.templates.filter((t) => (t.slotMissing || t.slotWrong) && !byConstruction.has(t.key + '|' + t.token));
       const totalBroken = broken.reduce((a, t) => a + t.slotMissing + t.slotWrong, 0);
       if (want) {
         if (totalBroken > want.ceiling) fails.push('templated slots are broken in ' + totalBroken + ' pack(s), above the recorded ceiling of ' + want.ceiling + ': ' + broken.slice(0, 4).map((t) => t.key + ' ' + t.token + ' x' + (t.slotMissing + t.slotWrong)).join(', ') + ' - restore the slot, or raise the ceiling with the reason');
         else if (totalBroken < want.ceiling) fails.push('templated slots are broken in ' + totalBroken + ' pack(s), down from ' + want.ceiling + ' - lower the ceiling in tools/templated-slots-wanted.json in this same commit and remove the entries that landed');
-        else console.log('check-tree: templated slots - ' + d.templates.length + ' slot/key pair(s) across the packs, ' + (d.templates.length - broken.length) + ' well-formed, ' + totalBroken + ' pack(s) still baking a literal, at the recorded ceiling (' + broken.map((t) => t.key + ' ' + t.token).join(', ') + ')');
+        else console.log('check-tree: templated slots - ' + d.templates.length + ' slot/key pair(s) across the packs, ' + (d.templates.length - broken.length) + ' well-formed or correct by construction' + (byConstruction.size ? ' (' + [...byConstruction].map((x) => x.replace('|', ' ')).join(', ') + ')' : '') + ', ' + totalBroken + ' pack(s) still baking a literal, at the recorded ceiling');
       }
     }
   }

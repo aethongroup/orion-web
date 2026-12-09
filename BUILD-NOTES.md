@@ -415,3 +415,21 @@ past what was opened.
 The Arabic and Hebrew one-and-two exception is left exactly where it was. It is the same idea hardcoded,
 and collapsing it into the new rule is a behaviour change in a counter every list uses: its own change,
 its own proof, not a passenger on this one.
+
+## A whole-line plural form is a key, not a character in a value (2026-12-09)
+
+The first version of this used {n} inside the value: a form carrying it is the whole line. It could not
+express the three forms that matter, because none of them contains a number - "Dim creiddiau", "Nav logu"
+and "لا توجد عنوية" are complete negative phrases, and inventing a digit placement they do not have puts
+us back where we started.
+
+So a whole-line form is a key of its own: pl_<key>_<category>_whole. The counter reads it first and
+returns it as written, unless it carries {n}, which is where the number goes when the phrase wants one.
+The suffix is the marker: a translator reading lang/cy.json can see what the key is for, nothing has to
+be stripped at render time, and no runtime file lookup is involved - the counter has the pack value and
+nothing else. check-tree holds every such key to tools/plural-whole-lines.json in both directions.
+
+Proven on the real surface: with ar pl_f_items_zero_whole = "لا توجد عناصر" the count renders as that
+sentence with no numeral, while one still reads عنصر واحد and four still reads ٤ عناصر; with cy
+pl_f_items_zero_whole = "Dim creiddiau" the zero reads as the sentence while one and four keep their
+numerals. Both stand-ins were removed, and the shipped tree carries no such key yet.

@@ -1,77 +1,89 @@
 {
- "why": "A zero form is a grammatical decision, not a translation, and it is the one string a machine gets wrong in a way no gate can see: the value looks like a word, the count looks like a number, and the pack is complete. These twelve are wanted from a native reader, not from the shell. Arabic's four were blanked on 2026-12-09 because the pack answered with its plural word and that is the one thing a zero form cannot be; Welsh and Latvian have a zero category in Intl and never had a form at all. This file is the work list: check-tree fails if a language with a zero category is missing a form and is not listed here, and fails if a line here names a form the pack now carries. It closes with twelve words.",
+ "why": "A zero form is a grammatical decision, not a translation, and it is the one string a machine gets wrong in a way no gate can see: the value looks like a word, the count looks like a number, and the pack is complete. These twelve are wanted from a native reader, not from the shell. Arabic's four were blanked on 2026-12-09 because the pack answered with its plural word and that is the one thing a zero form cannot be; Welsh and Latvian have a zero category in Intl and never had a form at all. This file is the work list: check-tree fails if a language with a zero category is missing a form and is not listed here, and fails if a line here names a form the pack now carries. It closes with twelve words. When a zero form is a complete negative phrase with no number in it - which is the normal shape in all three of these languages - write it as pl_<key>_zero_whole instead of pl_<key>_zero, and list that key in tools/plural-whole-lines.json in the same commit; the counter reads it first and renders it as written.",
  "wanted": [
   {
    "lang": "ar",
    "key": "pl_cores_zero",
    "english": "cores",
-   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر"
+   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر",
+   "as": "pl_cores_zero_whole"
   },
   {
    "lang": "ar",
    "key": "pl_f_items_zero",
    "english": "items",
-   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر"
+   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر",
+   "as": "pl_f_items_zero_whole"
   },
   {
    "lang": "ar",
    "key": "pl_n_chars_zero",
    "english": "characters",
-   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر"
+   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر",
+   "as": "pl_n_chars_zero_whole"
   },
   {
    "lang": "ar",
    "key": "pl_ws_windows_zero",
    "english": "windows",
-   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر"
+   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر",
+   "as": "pl_ws_windows_zero_whole"
   },
   {
    "lang": "cy",
    "key": "pl_cores_zero",
    "english": "cores",
-   "note": "zero category in Intl, never had a form"
+   "note": "zero category in Intl, never had a form",
+   "as": "pl_cores_zero_whole"
   },
   {
    "lang": "cy",
    "key": "pl_f_items_zero",
    "english": "items",
-   "note": "zero category in Intl, never had a form"
+   "note": "zero category in Intl, never had a form",
+   "as": "pl_f_items_zero_whole"
   },
   {
    "lang": "cy",
    "key": "pl_n_chars_zero",
    "english": "characters",
-   "note": "zero category in Intl, never had a form"
+   "note": "zero category in Intl, never had a form",
+   "as": "pl_n_chars_zero_whole"
   },
   {
    "lang": "cy",
    "key": "pl_ws_windows_zero",
    "english": "windows",
-   "note": "zero category in Intl, never had a form"
+   "note": "zero category in Intl, never had a form",
+   "as": "pl_ws_windows_zero_whole"
   },
   {
    "lang": "lv",
    "key": "pl_cores_zero",
    "english": "cores",
-   "note": "zero category in Intl, never had a form"
+   "note": "zero category in Intl, never had a form",
+   "as": "pl_cores_zero_whole"
   },
   {
    "lang": "lv",
    "key": "pl_f_items_zero",
    "english": "items",
-   "note": "zero category in Intl, never had a form"
+   "note": "zero category in Intl, never had a form",
+   "as": "pl_f_items_zero_whole"
   },
   {
    "lang": "lv",
    "key": "pl_n_chars_zero",
    "english": "characters",
-   "note": "zero category in Intl, never had a form"
+   "note": "zero category in Intl, never had a form",
+   "as": "pl_n_chars_zero_whole"
   },
   {
    "lang": "lv",
    "key": "pl_ws_windows_zero",
    "english": "windows",
-   "note": "zero category in Intl, never had a form"
+   "note": "zero category in Intl, never had a form",
+   "as": "pl_ws_windows_zero_whole"
   }
  ],
  "opened_with": 12

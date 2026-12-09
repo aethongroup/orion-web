@@ -377,15 +377,15 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     const found = [];
     for (const c of packs) {
       let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', c + '.json'), 'utf8')); } catch (e) { continue; }
-      for (const [k, v] of Object.entries(d)) if (k.startsWith('pl_') && typeof v === 'string' && v.includes('{n}')) found.push(c + '|' + k);
+      for (const [k, v] of Object.entries(d)) if (/^pl_.+_(zero|one|two|few|many|other)_whole$/.test(k) && typeof v === 'string' && v.trim()) found.push(c + '|' + k);
     }
     let wl = null; try { wl = JSON.parse(readFileSync(join(root, 'tools', 'plural-whole-lines.json'), 'utf8')); } catch (e) { wl = null; }
     if (!wl || !Array.isArray(wl.keys)) fails.push('tools/plural-whole-lines.json is missing or has no keys list - a plural form that renders as a whole line is a decision, and an undecided one changes every count in the shell');
     else {
       const undecided = found.filter((x) => !wl.keys.includes(x));
       const staleW = wl.keys.filter((x) => !found.includes(x));
-      for (const x of undecided) fails.push('lang/' + x.split('|')[0] + '.json has {n} in ' + x.split('|')[1] + ', which renders that count as a whole line: record it in tools/plural-whole-lines.json with the reason, or take the {n} out');
-      for (const x of staleW) fails.push('tools/plural-whole-lines.json lists ' + x + ' as a whole-line form, and it no longer carries {n} - delete the line so the record stays true');
+      for (const x of undecided) fails.push('lang/' + x.split('|')[0] + '.json carries ' + x.split('|')[1] + ', which renders that count as a whole line with no number in front: record it in tools/plural-whole-lines.json with the reason, or move the phrase into the ordinary form');
+      for (const x of staleW) fails.push('tools/plural-whole-lines.json lists ' + x + ' as a whole-line form, and lang/' + x.split('|')[0] + '.json no longer carries it - delete that line so the record stays true');
       if (found.length) console.log('check-tree: plural whole lines - ' + found.length + ' recorded: ' + found.slice(0, 6).join(', '));
     }
   }

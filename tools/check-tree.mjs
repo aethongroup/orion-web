@@ -334,11 +334,13 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { fails.push('lang/' + fn + ' does not parse'); continue; }
     const allowed = new Set(allowedBy[code] || []);
     const present = new Set();
+    let miss = 0;
     for (const k of Object.keys(en)) {
       if (typeof d[k] === 'string' && d[k].trim()) { if (allowed.has(k)) present.add(k); continue; }
+      miss++;
       if (!allowed.has(k)) fails.push('lang/' + fn + ' is missing the key ' + k + ', which English ships - add the string, or record the gap in tools/lang-gaps-baseline.json');
     }
-    seenBy[code] = { allowed, present };
+    seenBy[code] = { allowed, present, miss };
   }
   for (const code of Object.keys(allowedBy)) {
     const st = seenBy[code];
@@ -351,6 +353,10 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   // ceiling is how "temporarily English" quietly becomes the shipped state.
   const packs = Object.keys(allowedBy).filter((c) => seenBy[c]);
   const total = packs.reduce((n, c) => n + (allowedBy[c] || []).length, 0);
+  // One line that names the lag per pack, so "French is showing English group names" arrives as
+  // "fr 118" instead of as a hundred lines of missing keys, or as a bug report from a screenshot.
+  const lag = packs.map((c) => [c, seenBy[c].miss || 0]).filter((x) => x[1] > 0).sort((x, y) => y[1] - x[1]);
+  if (lag.length) console.log('check-tree: pack lag - ' + lag.length + ' of ' + packs.length + ' packs are short: ' + lag.slice(0, 6).map((x) => x[0] + ' ' + x[1]).join(', ') + (lag.length > 6 ? ' (+' + (lag.length - 6) + ' more)' : ''));
   let lim = null;
   try { lim = JSON.parse(readFileSync(join(root, 'tools', 'lang-gaps-limit.json'), 'utf8')); } catch (e) { lim = null; }
   if (!lim || typeof lim.limit !== 'number') {

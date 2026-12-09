@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v388",
+ "build": "orion-web-v389",
  "notes": [
+  {
+   "en": "The greeting and the clock follow the language now. Dates and times are formatted in the language's own locale instead of English or Arabic only, so a French desktop says «mercredi 9 décembre» where it used to say «Wednesday 9 December». And the greeting waits for the language pack before it speaks: it was built at the first paint, while a non-English pack was still being fetched, so a French system greeted in English. The Appearance panel's Wallpaper label was declared by the shell and missing from the list the languages translate from; it is in that list now, and every build prints how far each pack lags behind it.",
+   "ar": "التحية والساعة تتبعان اللغة الآن. صارت التواريخ والأوقات تُنسَّق بمنطقة اللغة نفسها بدل الإنجليزية أو العربية وحدهما، فسطح المكتب الفرنسي يقول «mercredi 9 décembre» حيث كان يقول «Wednesday 9 December». والتحية تنتظر حزمة اللغة قبل أن تتكلم: كانت تُبنى عند أول رسم والحزمة غير الإنجليزية ما زالت تُجلب، فكان النظام الفرنسي يحيّي بالإنجليزية. وعنوان «الخلفية» في لوحة المظهر كان يعلنه النظام ويغيب عن القائمة التي تُترجم منها اللغات؛ وهو في القائمة الآن، وكل بناء يطبع مقدار تأخّر كل حزمة عنها."
+  },
   {
    "en": "The list of strings a language still shows in English now has a ceiling. Every build prints how many gaps are left, a build that adds one fails, and the number only moves down: it was 8,189 entries across 97 languages when the ceiling was set, and the run says how far it can come down as translations land.",
    "ar": "قائمة النصوص التي لا تزال لغةٌ ما تعرضها بالإنجليزية صار لها سقف. كل بناء يطبع عدد الفجوات الباقية، والبناء الذي يضيف فجوة يفشل، والعدد لا يزيد: كان ٨١٨٩ مدخلًا في ٩٧ لغة حين ضُبط السقف، ويقول البناء كم ينزل مع كل دفعة تُترجم."
@@ -163,8 +167,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "a70805311155353a81e3a930e9c9fe29ac7d2f16dd1d637e39848fe7a7106f6e",
- "indexBytes": 1360308,
- "stamp": "orion-web-v388",
- "buildDigest": "25ca1553cf95"
+ "indexSha256": "268b4cb4ee3032632b6d6b51b277afe0c5b93b14b7e7b57e7820db9fee98fbc6",
+ "indexBytes": 1361546,
+ "stamp": "orion-web-v389",
+ "buildDigest": "c2bc3d228ec2"
 }

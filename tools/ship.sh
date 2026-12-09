@@ -3,6 +3,10 @@
 set -e
 cd "$(dirname "$0")/.."
 node tools/stamp-build.mjs
+python3 tools/lang_index.py
+# per-string provenance: fails the ship when a string has no record of who wrote it, then merges the
+# per-language summary the picker labels a language from into lang/index.json
+python3 tools/provenance.py --lang-dir lang --index lang/index.json
 node tools/files-list.mjs
 node tools/check-tree.mjs
 node tools/check-framing.mjs

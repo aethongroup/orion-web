@@ -1,7 +1,11 @@
 {
- "version": "0.3.3",
- "build": "orion-web-v427",
+ "version": "0.3.4",
+ "build": "orion-web-v428",
  "notes": [
+  {
+   "en": "The language list now counts a string as translated only when the language actually wrote one: a value that is nothing but a placeholder such as {n} no longer counts, so the number beside a language is a number that can be defended. Each language also carries a label saying who wrote it - machine translation, seeded from another product, or an English word that is the same word in that language - recorded string by string at build time, so a pack an engine produced says so instead of passing for written work.",
+   "ar": "قائمة اللغات صارت تحسب النص مترجمًا فقط إذا كتبت اللغة نصًّا فعلًا: القيمة التي ليست إلا عنصرًا مثل {n} لم تعد تُحسب، فالرقم الذي بجانب كل لغة صار رقمًا يمكن الدفاع عنه. وكل لغة صارت تحمل وسمًا يقول من كتبها — ترجمة آلية، أو منسوخ من منتج آخر، أو كلمة إنجليزية هي نفسها في تلك اللغة — مسجَّلًا نصًّا نصًّا عند البناء، فالحزمة التي أنتجها محرك تقول ذلك بدل أن تمرّ عملًا مكتوبًا."
+  },
   {
    "en": "The launcher now shows the programs the installed system ships, not only its own built-ins: a build that is not the image reads the image's own program list from a copy shipped beside the page, and each of those tiles says it runs on the installed system instead of offering a Run button that cannot work. A scan that finds no list now says so where a person can see it instead of only in a console. The more-below hint is a fade on the grid's own bottom edge with the chevron inside it, so it belongs to the grid at any window width.",
    "ar": "المشغّل صار يعرض برامج النظام المثبَّت لا تطبيقاته المدمجة وحدها: النسخة التي ليست الصورة تقرأ قائمة برامج الصورة نفسها من نسخة مرافقة للصفحة، وكل بطاقة منها تقول إنها تعمل على النظام المثبَّت بدل زر تشغيل لا يستطيع العمل. والفحص الذي لا يجد قائمة صار يقول ذلك حيث يراه إنسان لا في الطرفية وحدها. وتلميح «المزيد في الأسفل» صار تلاشيًا على حدّ الشبكة السفلي والسهم داخله، فينتمي إلى الشبكة عند أي عرض نافذة."
@@ -215,9 +219,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "5dd0d6d0223296d31b3a7fcd02576a76faf2b287bd5017e8d0726ed68125a7b5",
- "indexBytes": 1383441,
- "stamp": "orion-web-v427",
- "buildDigest": "51ce4ef6405a",
+ "indexSha256": "20e04580650c923f906c9510cda5d3409975a0f44e36ccf437238d5e3afea2e0",
+ "indexBytes": 1385388,
+ "stamp": "orion-web-v428",
+ "buildDigest": "d2c2b6d33889",
  "updated": "2026-12-09T12:21:00.732Z"
 }

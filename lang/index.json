@@ -1,786 +1,2051 @@
 {
 "af": {
 "keys": 975,
-"tot": 1049,
+"tot": 1052,
 "done": 952,
-"pending": 74,
+"pending": 77,
+"pending_total": 100,
 "cognates": 23,
-"script": "latin"
+"script": "latin",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 939,
+"seeded": 0,
+"english-copy": 27
+}
+}
 },
 "am": {
 "keys": 974,
-"tot": 1049,
-"done": 973,
-"pending": 76,
+"tot": 1052,
+"done": 974,
+"pending": 78,
+"pending_total": 78,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 959,
+"seeded": 0,
+"english-copy": 6
+}
+}
 },
 "ar": {
-"keys": 1045,
-"tot": 1049,
-"done": 1044,
+"keys": 1048,
+"tot": 1052,
+"done": 1047,
 "pending": 5,
+"pending_total": 5,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 4,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "human",
+"counts": {
+"human": 1159,
+"machine": 0,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "az": {
 "keys": 977,
-"tot": 1049,
-"done": 961,
-"pending": 72,
+"tot": 1052,
+"done": 960,
+"pending": 76,
+"pending_total": 92,
 "cognates": 16,
-"script": "latin"
+"script": "latin",
+"blank": 75,
+"placeholder_only": 1,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 947,
+"seeded": 0,
+"english-copy": 21
+}
+}
 },
 "be": {
 "keys": 976,
-"tot": 1049,
-"done": 975,
-"pending": 74,
+"tot": 1052,
+"done": 976,
+"pending": 76,
+"pending_total": 76,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 3,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 961,
+"seeded": 0,
+"english-copy": 6
+}
+}
 },
 "bg": {
 "keys": 977,
-"tot": 1049,
-"done": 974,
-"pending": 75,
+"tot": 1052,
+"done": 975,
+"pending": 77,
+"pending_total": 77,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 75,
+"placeholder_only": 0,
+"identical_allowlisted": 5,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 957,
+"seeded": 0,
+"english-copy": 11
+}
+}
 },
 "bn": {
 "keys": 927,
-"tot": 1049,
-"done": 926,
-"pending": 123,
+"tot": 1052,
+"done": 927,
+"pending": 125,
+"pending_total": 125,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 125,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 914,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "bs": {
 "keys": 975,
-"tot": 1049,
+"tot": 1052,
 "done": 947,
-"pending": 74,
+"pending": 77,
+"pending_total": 105,
 "cognates": 28,
-"script": "latin"
+"script": "latin",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 934,
+"seeded": 0,
+"english-copy": 32
+}
+}
 },
 "ca": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 960,
-"pending": 73,
+"pending": 76,
+"pending_total": 92,
 "cognates": 16,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 7,
+"machine": 949,
+"seeded": 0,
+"english-copy": 20
+}
+}
 },
 "ceb": {
 "keys": 971,
-"tot": 1049,
+"tot": 1052,
 "done": 816,
-"pending": 78,
+"pending": 81,
+"pending_total": 236,
 "cognates": 155,
-"script": "latin"
+"script": "latin",
+"blank": 81,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 8,
+"machine": 802,
+"seeded": 0,
+"english-copy": 161
+}
+}
 },
 "cs": {
 "keys": 975,
-"tot": 1049,
+"tot": 1052,
 "done": 959,
-"pending": 74,
+"pending": 77,
+"pending_total": 93,
 "cognates": 16,
-"script": "latin"
+"script": "latin",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 947,
+"seeded": 0,
+"english-copy": 19
+}
+}
 },
 "cy": {
 "keys": 974,
-"tot": 1049,
+"tot": 1052,
 "done": 953,
-"pending": 75,
+"pending": 78,
+"pending_total": 99,
 "cognates": 21,
-"script": "latin"
+"script": "latin",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 944,
+"seeded": 0,
+"english-copy": 25
+}
+}
 },
 "da": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 934,
-"pending": 73,
+"pending": 76,
+"pending_total": 118,
 "cognates": 42,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 920,
+"seeded": 0,
+"english-copy": 47
+}
+}
 },
 "de": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 932,
-"pending": 73,
+"pending": 76,
+"pending_total": 120,
 "cognates": 44,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 6,
+"machine": 922,
+"seeded": 0,
+"english-copy": 48
+}
+}
 },
 "el": {
 "keys": 977,
-"tot": 1049,
-"done": 976,
-"pending": 73,
+"tot": 1052,
+"done": 977,
+"pending": 75,
+"pending_total": 75,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 75,
+"placeholder_only": 0,
+"identical_allowlisted": 4,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 960,
+"seeded": 0,
+"english-copy": 8
+}
+}
 },
 "eo": {
 "keys": 974,
-"tot": 1049,
+"tot": 1052,
 "done": 967,
-"pending": 75,
+"pending": 78,
+"pending_total": 85,
 "cognates": 7,
-"script": "latin"
+"script": "latin",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 956,
+"seeded": 0,
+"english-copy": 9
+}
+}
 },
 "es": {
 "keys": 927,
-"tot": 1049,
+"tot": 1052,
 "done": 919,
-"pending": 122,
+"pending": 125,
+"pending_total": 133,
 "cognates": 8,
-"script": "latin"
+"script": "latin",
+"blank": 125,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 907,
+"seeded": 0,
+"english-copy": 11
+}
+}
 },
 "et": {
 "keys": 977,
-"tot": 1049,
+"tot": 1052,
 "done": 967,
-"pending": 72,
+"pending": 75,
+"pending_total": 85,
 "cognates": 10,
-"script": "latin"
+"script": "latin",
+"blank": 75,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 954,
+"seeded": 0,
+"english-copy": 14
+}
+}
 },
 "eu": {
 "keys": 977,
-"tot": 1049,
+"tot": 1052,
 "done": 970,
-"pending": 72,
+"pending": 75,
+"pending_total": 82,
 "cognates": 7,
-"script": "latin"
+"script": "latin",
+"blank": 75,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 956,
+"seeded": 0,
+"english-copy": 12
+}
+}
 },
 "fa": {
 "keys": 977,
-"tot": 1049,
-"done": 976,
-"pending": 73,
+"tot": 1052,
+"done": 977,
+"pending": 75,
+"pending_total": 75,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 75,
+"placeholder_only": 0,
+"identical_allowlisted": 5,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 960,
+"seeded": 0,
+"english-copy": 8
+}
+}
 },
 "fi": {
 "keys": 977,
-"tot": 1049,
+"tot": 1052,
 "done": 966,
-"pending": 72,
+"pending": 75,
+"pending_total": 86,
 "cognates": 11,
-"script": "latin"
+"script": "latin",
+"blank": 75,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 952,
+"seeded": 0,
+"english-copy": 16
+}
+}
 },
 "fr": {
 "keys": 923,
-"tot": 1049,
+"tot": 1052,
 "done": 890,
-"pending": 126,
+"pending": 129,
+"pending_total": 162,
 "cognates": 33,
-"script": "latin"
+"script": "latin",
+"blank": 129,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 8,
+"machine": 879,
+"seeded": 0,
+"english-copy": 36
+}
+}
 },
 "fy": {
 "keys": 924,
-"tot": 1049,
+"tot": 1052,
 "done": 881,
-"pending": 125,
+"pending": 128,
+"pending_total": 171,
 "cognates": 43,
-"script": "latin"
+"script": "latin",
+"blank": 128,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 8,
+"machine": 868,
+"seeded": 0,
+"english-copy": 48
+}
+}
 },
 "ga": {
 "keys": 974,
-"tot": 1049,
+"tot": 1052,
 "done": 967,
-"pending": 75,
+"pending": 78,
+"pending_total": 85,
 "cognates": 7,
-"script": "latin"
+"script": "latin",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 955,
+"seeded": 0,
+"english-copy": 10
+}
+}
 },
 "gl": {
 "keys": 977,
-"tot": 1049,
+"tot": 1052,
 "done": 966,
-"pending": 72,
+"pending": 75,
+"pending_total": 86,
 "cognates": 11,
-"script": "latin"
+"script": "latin",
+"blank": 75,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 953,
+"seeded": 0,
+"english-copy": 15
+}
+}
 },
 "gu": {
 "keys": 976,
-"tot": 1049,
-"done": 975,
-"pending": 74,
+"tot": 1052,
+"done": 976,
+"pending": 76,
+"pending_total": 76,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 963,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "ha": {
 "keys": 971,
-"tot": 1049,
+"tot": 1052,
 "done": 945,
-"pending": 78,
+"pending": 81,
+"pending_total": 107,
 "cognates": 26,
-"script": "latin"
+"script": "latin",
+"blank": 81,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 931,
+"seeded": 0,
+"english-copy": 31
+}
+}
 },
 "haw": {
 "keys": 924,
-"tot": 1049,
+"tot": 1052,
 "done": 898,
-"pending": 125,
+"pending": 128,
+"pending_total": 154,
 "cognates": 26,
-"script": "latin"
+"script": "latin",
+"blank": 128,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 8,
+"machine": 886,
+"seeded": 0,
+"english-copy": 30
+}
+}
 },
 "he": {
 "keys": 975,
-"tot": 1049,
-"done": 974,
-"pending": 75,
+"tot": 1052,
+"done": 975,
+"pending": 77,
+"pending_total": 77,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 969,
+"seeded": 0,
+"english-copy": 5
+}
+}
 },
 "hi": {
 "keys": 976,
-"tot": 1049,
-"done": 975,
-"pending": 74,
+"tot": 1052,
+"done": 976,
+"pending": 76,
+"pending_total": 76,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 963,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "hr": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 950,
-"pending": 73,
+"pending": 76,
+"pending_total": 102,
 "cognates": 26,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 935,
+"seeded": 0,
+"english-copy": 32
+}
+}
 },
 "ht": {
 "keys": 925,
-"tot": 1049,
+"tot": 1052,
 "done": 907,
-"pending": 124,
+"pending": 127,
+"pending_total": 145,
 "cognates": 18,
-"script": "latin"
+"script": "latin",
+"blank": 127,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 894,
+"seeded": 0,
+"english-copy": 22
+}
+}
 },
 "hu": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 968,
-"pending": 73,
+"pending": 76,
+"pending_total": 84,
 "cognates": 8,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 954,
+"seeded": 0,
+"english-copy": 13
+}
+}
 },
 "hy": {
 "keys": 974,
-"tot": 1049,
-"done": 973,
-"pending": 76,
+"tot": 1052,
+"done": 974,
+"pending": 78,
+"pending_total": 78,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 4,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 958,
+"seeded": 0,
+"english-copy": 7
+}
+}
 },
 "id": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 947,
-"pending": 73,
+"pending": 76,
+"pending_total": 105,
 "cognates": 29,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 8,
+"machine": 935,
+"seeded": 0,
+"english-copy": 33
+}
+}
 },
 "ig": {
 "keys": 926,
-"tot": 1049,
+"tot": 1052,
 "done": 905,
-"pending": 123,
+"pending": 126,
+"pending_total": 147,
 "cognates": 21,
-"script": "latin"
+"script": "latin",
+"blank": 126,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 892,
+"seeded": 0,
+"english-copy": 25
+}
+}
 },
 "is": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 971,
-"pending": 73,
+"pending": 76,
+"pending_total": 81,
 "cognates": 5,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 958,
+"seeded": 0,
+"english-copy": 9
+}
+}
 },
 "it": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 939,
-"pending": 73,
+"pending": 76,
+"pending_total": 113,
 "cognates": 37,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 928,
+"seeded": 0,
+"english-copy": 39
+}
+}
 },
 "ja": {
 "keys": 975,
-"tot": 1049,
-"done": 974,
-"pending": 75,
+"tot": 1052,
+"done": 975,
+"pending": 77,
+"pending_total": 77,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 3,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 959,
+"seeded": 0,
+"english-copy": 7
+}
+}
 },
 "ka": {
 "keys": 974,
-"tot": 1049,
-"done": 971,
-"pending": 78,
+"tot": 1052,
+"done": 972,
+"pending": 80,
+"pending_total": 80,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 4,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 954,
+"seeded": 0,
+"english-copy": 11
+}
+}
 },
 "kk": {
 "keys": 971,
-"tot": 1049,
-"done": 970,
-"pending": 79,
+"tot": 1052,
+"done": 971,
+"pending": 81,
+"pending_total": 81,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 81,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 956,
+"seeded": 0,
+"english-copy": 6
+}
+}
 },
 "km": {
 "keys": 972,
-"tot": 1049,
-"done": 971,
-"pending": 78,
+"tot": 1052,
+"done": 972,
+"pending": 80,
+"pending_total": 80,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 80,
+"placeholder_only": 0,
+"identical_allowlisted": 5,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 955,
+"seeded": 0,
+"english-copy": 8
+}
+}
 },
 "kn": {
 "keys": 972,
-"tot": 1049,
-"done": 971,
-"pending": 78,
+"tot": 1052,
+"done": 972,
+"pending": 80,
+"pending_total": 80,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 80,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 958,
+"seeded": 0,
+"english-copy": 5
+}
+}
 },
 "ko": {
 "keys": 975,
-"tot": 1049,
-"done": 974,
-"pending": 75,
+"tot": 1052,
+"done": 975,
+"pending": 77,
+"pending_total": 77,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 3,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 960,
+"seeded": 0,
+"english-copy": 6
+}
+}
 },
 "ku": {
 "keys": 915,
-"tot": 1049,
-"done": 913,
-"pending": 136,
+"tot": 1052,
+"done": 914,
+"pending": 138,
+"pending_total": 138,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 137,
+"placeholder_only": 0,
+"identical_allowlisted": 7,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 4,
+"machine": 898,
+"seeded": 0,
+"english-copy": 13
+}
+}
 },
 "ky": {
 "keys": 972,
-"tot": 1049,
-"done": 971,
-"pending": 78,
+"tot": 1052,
+"done": 972,
+"pending": 80,
+"pending_total": 80,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 80,
+"placeholder_only": 0,
+"identical_allowlisted": 3,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 956,
+"seeded": 0,
+"english-copy": 7
+}
+}
 },
 "la": {
 "keys": 924,
-"tot": 1049,
+"tot": 1052,
 "done": 863,
-"pending": 125,
+"pending": 128,
+"pending_total": 189,
 "cognates": 61,
-"script": "latin"
+"script": "latin",
+"blank": 128,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 848,
+"seeded": 0,
+"english-copy": 67
+}
+}
 },
 "lb": {
 "keys": 926,
-"tot": 1049,
+"tot": 1052,
 "done": 875,
-"pending": 123,
+"pending": 126,
+"pending_total": 177,
 "cognates": 51,
-"script": "latin"
+"script": "latin",
+"blank": 126,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 7,
+"machine": 864,
+"seeded": 0,
+"english-copy": 55
+}
+}
 },
 "lo": {
 "keys": 967,
-"tot": 1049,
-"done": 966,
-"pending": 83,
+"tot": 1052,
+"done": 967,
+"pending": 85,
+"pending_total": 85,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 85,
+"placeholder_only": 0,
+"identical_allowlisted": 4,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 950,
+"seeded": 0,
+"english-copy": 8
+}
+}
 },
 "lt": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 970,
-"pending": 73,
+"pending": 76,
+"pending_total": 82,
 "cognates": 6,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 958,
+"seeded": 0,
+"english-copy": 9
+}
+}
 },
 "lv": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 970,
-"pending": 73,
+"pending": 76,
+"pending_total": 82,
 "cognates": 6,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 962,
+"seeded": 0,
+"english-copy": 9
+}
+}
 },
 "mg": {
 "keys": 923,
-"tot": 1049,
+"tot": 1052,
 "done": 900,
-"pending": 126,
+"pending": 129,
+"pending_total": 152,
 "cognates": 23,
-"script": "latin"
+"script": "latin",
+"blank": 129,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 885,
+"seeded": 0,
+"english-copy": 29
+}
+}
 },
 "mk": {
 "keys": 972,
-"tot": 1049,
-"done": 971,
-"pending": 78,
+"tot": 1052,
+"done": 972,
+"pending": 80,
+"pending_total": 80,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 80,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 958,
+"seeded": 0,
+"english-copy": 5
+}
+}
 },
 "ml": {
 "keys": 975,
-"tot": 1049,
-"done": 974,
-"pending": 75,
+"tot": 1052,
+"done": 975,
+"pending": 77,
+"pending_total": 77,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 962,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "mn": {
 "keys": 970,
-"tot": 1049,
-"done": 968,
-"pending": 81,
+"tot": 1052,
+"done": 969,
+"pending": 83,
+"pending_total": 83,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 82,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 954,
+"seeded": 0,
+"english-copy": 7
+}
+}
 },
 "mr": {
 "keys": 974,
-"tot": 1049,
-"done": 973,
-"pending": 76,
+"tot": 1052,
+"done": 974,
+"pending": 78,
+"pending_total": 78,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 961,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "ms": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 959,
-"pending": 73,
+"pending": 76,
+"pending_total": 93,
 "cognates": 17,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 8,
+"machine": 947,
+"seeded": 0,
+"english-copy": 21
+}
+}
 },
 "mt": {
 "keys": 700,
-"tot": 1049,
+"tot": 1052,
 "done": 646,
-"pending": 349,
+"pending": 352,
+"pending_total": 406,
 "cognates": 54,
-"script": "latin"
+"script": "latin",
+"blank": 352,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 8,
+"machine": 636,
+"seeded": 0,
+"english-copy": 56
+}
+}
 },
 "my": {
 "keys": 558,
-"tot": 1049,
+"tot": 1052,
 "done": 556,
-"pending": 493,
+"pending": 496,
+"pending_total": 496,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 494,
+"placeholder_only": 1,
+"identical_allowlisted": 4,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 541,
+"seeded": 0,
+"english-copy": 8
+}
+}
 },
 "ne": {
 "keys": 972,
-"tot": 1049,
-"done": 971,
-"pending": 78,
+"tot": 1052,
+"done": 972,
+"pending": 80,
+"pending_total": 80,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 80,
+"placeholder_only": 0,
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 959,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "nl": {
 "keys": 975,
-"tot": 1049,
+"tot": 1052,
 "done": 925,
-"pending": 74,
+"pending": 77,
+"pending_total": 127,
 "cognates": 50,
-"script": "latin"
+"script": "latin",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 8,
+"machine": 914,
+"seeded": 0,
+"english-copy": 53
+}
+}
 },
 "no": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 951,
-"pending": 73,
+"pending": 76,
+"pending_total": 101,
 "cognates": 25,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 937,
+"seeded": 0,
+"english-copy": 30
+}
+}
 },
 "ny": {
 "keys": 964,
-"tot": 1049,
+"tot": 1052,
 "done": 924,
-"pending": 85,
+"pending": 88,
+"pending_total": 128,
 "cognates": 40,
-"script": "latin"
+"script": "latin",
+"blank": 88,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 909,
+"seeded": 0,
+"english-copy": 46
+}
+}
 },
 "pa": {
 "keys": 973,
-"tot": 1049,
-"done": 972,
-"pending": 77,
+"tot": 1052,
+"done": 973,
+"pending": 79,
+"pending_total": 79,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 79,
+"placeholder_only": 0,
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 961,
+"seeded": 0,
+"english-copy": 3
+}
+}
 },
 "pl": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 956,
-"pending": 73,
+"pending": 76,
+"pending_total": 96,
 "cognates": 20,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 943,
+"seeded": 0,
+"english-copy": 24
+}
+}
 },
 "ps": {
 "keys": 974,
-"tot": 1049,
-"done": 973,
-"pending": 76,
+"tot": 1052,
+"done": 974,
+"pending": 78,
+"pending_total": 78,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 961,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "pt": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 962,
-"pending": 73,
+"pending": 76,
+"pending_total": 90,
 "cognates": 14,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 949,
+"seeded": 0,
+"english-copy": 18
+}
+}
 },
 "ro": {
 "keys": 974,
-"tot": 1049,
+"tot": 1052,
 "done": 942,
-"pending": 75,
+"pending": 78,
+"pending_total": 110,
 "cognates": 32,
-"script": "latin"
+"script": "latin",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 8,
+"machine": 930,
+"seeded": 0,
+"english-copy": 36
+}
+}
 },
 "ru": {
 "keys": 974,
-"tot": 1049,
-"done": 973,
-"pending": 76,
+"tot": 1052,
+"done": 974,
+"pending": 78,
+"pending_total": 78,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 3,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 960,
+"seeded": 0,
+"english-copy": 5
+}
+}
 },
 "rw": {
 "keys": 964,
-"tot": 1049,
+"tot": 1052,
 "done": 948,
-"pending": 85,
+"pending": 88,
+"pending_total": 104,
 "cognates": 16,
-"script": "latin"
+"script": "latin",
+"blank": 88,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 936,
+"seeded": 0,
+"english-copy": 19
+}
+}
 },
 "sd": {
 "keys": 970,
-"tot": 1049,
-"done": 969,
-"pending": 80,
+"tot": 1052,
+"done": 970,
+"pending": 82,
+"pending_total": 82,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 82,
+"placeholder_only": 0,
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 958,
+"seeded": 0,
+"english-copy": 3
+}
+}
 },
 "si": {
 "keys": 972,
-"tot": 1049,
-"done": 971,
-"pending": 78,
+"tot": 1052,
+"done": 972,
+"pending": 80,
+"pending_total": 80,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 80,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 958,
+"seeded": 0,
+"english-copy": 5
+}
+}
 },
 "sk": {
 "keys": 975,
-"tot": 1049,
+"tot": 1052,
 "done": 957,
-"pending": 74,
+"pending": 77,
+"pending_total": 95,
 "cognates": 18,
-"script": "latin"
+"script": "latin",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 944,
+"seeded": 0,
+"english-copy": 22
+}
+}
 },
 "sl": {
 "keys": 977,
-"tot": 1049,
+"tot": 1052,
 "done": 963,
-"pending": 72,
+"pending": 75,
+"pending_total": 89,
 "cognates": 14,
-"script": "latin"
+"script": "latin",
+"blank": 75,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 951,
+"seeded": 0,
+"english-copy": 17
+}
+}
 },
 "sm": {
 "keys": 961,
-"tot": 1049,
+"tot": 1052,
 "done": 925,
-"pending": 88,
+"pending": 91,
+"pending_total": 127,
 "cognates": 36,
-"script": "latin"
+"script": "latin",
+"blank": 91,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 909,
+"seeded": 0,
+"english-copy": 43
+}
+}
 },
 "sn": {
 "keys": 960,
-"tot": 1049,
+"tot": 1052,
 "done": 720,
-"pending": 89,
+"pending": 92,
+"pending_total": 332,
 "cognates": 240,
-"script": "latin"
+"script": "latin",
+"blank": 92,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 703,
+"seeded": 0,
+"english-copy": 248
+}
+}
 },
 "so": {
 "keys": 960,
-"tot": 1049,
+"tot": 1052,
 "done": 930,
-"pending": 89,
+"pending": 92,
+"pending_total": 122,
 "cognates": 30,
-"script": "latin"
+"script": "latin",
+"blank": 92,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 916,
+"seeded": 0,
+"english-copy": 35
+}
+}
 },
 "sq": {
 "keys": 963,
-"tot": 1049,
+"tot": 1052,
 "done": 931,
-"pending": 86,
+"pending": 89,
+"pending_total": 121,
 "cognates": 32,
-"script": "latin"
+"script": "latin",
+"blank": 89,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 917,
+"seeded": 0,
+"english-copy": 37
+}
+}
 },
 "sr": {
 "keys": 977,
-"tot": 1049,
+"tot": 1052,
 "done": 972,
-"pending": 72,
+"pending": 75,
+"pending_total": 80,
 "cognates": 5,
-"script": "latin"
+"script": "latin",
+"blank": 75,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 961,
+"seeded": 0,
+"english-copy": 7
+}
+}
 },
 "sv": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 946,
-"pending": 73,
+"pending": 76,
+"pending_total": 106,
 "cognates": 30,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 932,
+"seeded": 0,
+"english-copy": 35
+}
+}
 },
 "sw": {
 "keys": 962,
-"tot": 1049,
+"tot": 1052,
 "done": 948,
-"pending": 87,
+"pending": 90,
+"pending_total": 104,
 "cognates": 14,
-"script": "latin"
+"script": "latin",
+"blank": 90,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 935,
+"seeded": 0,
+"english-copy": 18
+}
+}
 },
 "ta": {
 "keys": 972,
-"tot": 1049,
-"done": 971,
-"pending": 78,
+"tot": 1052,
+"done": 972,
+"pending": 80,
+"pending_total": 80,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 80,
+"placeholder_only": 0,
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 959,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "te": {
 "keys": 974,
-"tot": 1049,
-"done": 973,
-"pending": 76,
+"tot": 1052,
+"done": 974,
+"pending": 78,
+"pending_total": 78,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 961,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "tg": {
 "keys": 974,
-"tot": 1049,
-"done": 973,
-"pending": 76,
+"tot": 1052,
+"done": 974,
+"pending": 78,
+"pending_total": 78,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 960,
+"seeded": 0,
+"english-copy": 5
+}
+}
 },
 "th": {
 "keys": 975,
-"tot": 1049,
-"done": 974,
-"pending": 75,
+"tot": 1052,
+"done": 975,
+"pending": 77,
+"pending_total": 77,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 4,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 960,
+"seeded": 0,
+"english-copy": 6
+}
+}
 },
 "tl": {
 "keys": 959,
-"tot": 1049,
+"tot": 1052,
 "done": 866,
-"pending": 90,
+"pending": 93,
+"pending_total": 186,
 "cognates": 93,
-"script": "latin"
+"script": "latin",
+"blank": 93,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 8,
+"machine": 852,
+"seeded": 0,
+"english-copy": 99
+}
+}
 },
 "tr": {
 "keys": 977,
-"tot": 1049,
+"tot": 1052,
 "done": 969,
-"pending": 72,
+"pending": 75,
+"pending_total": 83,
 "cognates": 8,
-"script": "latin"
+"script": "latin",
+"blank": 75,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 956,
+"seeded": 0,
+"english-copy": 12
+}
+}
 },
 "uk": {
 "keys": 974,
-"tot": 1049,
-"done": 973,
-"pending": 76,
+"tot": 1052,
+"done": 974,
+"pending": 78,
+"pending_total": 78,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 4,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 957,
+"seeded": 0,
+"english-copy": 8
+}
+}
 },
 "ur": {
 "keys": 975,
-"tot": 1049,
-"done": 974,
-"pending": 75,
+"tot": 1052,
+"done": 975,
+"pending": 77,
+"pending_total": 77,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 77,
+"placeholder_only": 0,
+"identical_allowlisted": 3,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 961,
+"seeded": 0,
+"english-copy": 5
+}
+}
 },
 "uz": {
 "keys": 963,
-"tot": 1049,
+"tot": 1052,
 "done": 939,
-"pending": 86,
+"pending": 89,
+"pending_total": 113,
 "cognates": 24,
-"script": "latin"
+"script": "latin",
+"blank": 89,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 924,
+"seeded": 0,
+"english-copy": 30
+}
+}
 },
 "vi": {
 "keys": 976,
-"tot": 1049,
+"tot": 1052,
 "done": 971,
-"pending": 73,
+"pending": 76,
+"pending_total": 81,
 "cognates": 5,
-"script": "latin"
+"script": "latin",
+"blank": 76,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 958,
+"seeded": 0,
+"english-copy": 9
+}
+}
 },
 "xh": {
 "keys": 961,
-"tot": 1049,
+"tot": 1052,
 "done": 950,
-"pending": 88,
+"pending": 91,
+"pending_total": 102,
 "cognates": 11,
-"script": "latin"
+"script": "latin",
+"blank": 91,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 937,
+"seeded": 0,
+"english-copy": 15
+}
+}
 },
 "yi": {
 "keys": 970,
-"tot": 1049,
-"done": 969,
-"pending": 80,
+"tot": 1052,
+"done": 970,
+"pending": 82,
+"pending_total": 82,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 82,
+"placeholder_only": 0,
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 957,
+"seeded": 0,
+"english-copy": 4
+}
+}
 },
 "yo": {
 "keys": 959,
-"tot": 1049,
+"tot": 1052,
 "done": 942,
-"pending": 90,
+"pending": 93,
+"pending_total": 110,
 "cognates": 17,
-"script": "latin"
+"script": "latin",
+"blank": 93,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 928,
+"seeded": 0,
+"english-copy": 22
+}
+}
 },
 "zh-CN": {
 "keys": 974,
-"tot": 1049,
-"done": 973,
-"pending": 76,
+"tot": 1052,
+"done": 974,
+"pending": 78,
+"pending_total": 78,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 78,
+"placeholder_only": 0,
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 959,
+"seeded": 0,
+"english-copy": 6
+}
+}
 },
 "zh-TW": {
 "keys": 923,
-"tot": 1049,
-"done": 922,
-"pending": 127,
+"tot": 1052,
+"done": 923,
+"pending": 129,
+"pending_total": 129,
 "cognates": 0,
-"script": "other"
+"script": "other",
+"blank": 129,
+"placeholder_only": 0,
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 913,
+"seeded": 0,
+"english-copy": 1
+}
+}
 },
 "zu": {
 "keys": 962,
-"tot": 1049,
+"tot": 1052,
 "done": 956,
-"pending": 87,
+"pending": 90,
+"pending_total": 96,
 "cognates": 6,
-"script": "latin"
+"script": "latin",
+"blank": 90,
+"placeholder_only": 0,
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"counts": {
+"human": 9,
+"machine": 945,
+"seeded": 0,
+"english-copy": 8
+}
+}
 },
 "en": {
-"keys": 1049,
-"tot": 1049,
-"done": 1049,
+"keys": 1052,
+"tot": 1052,
+"done": 1052,
 "pending": 0,
+"pending_total": 0,
 "cognates": 0,
-"script": "latin"
+"script": "latin",
+"blank": 0,
+"placeholder_only": 0,
+"identical_allowlisted": 0
 }
 }

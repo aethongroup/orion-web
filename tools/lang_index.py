@@ -1,31 +1,56 @@
 #!/usr/bin/env python3
 """Rebuild lang/index.json: per-language coverage against the English key set.
 
-Counting rule (fleet standard): a string counts as translated only when the language
-carries it AND its value is not byte-identical to the English. Presence alone is not
-coverage.
+Counting rule (fleet standard, ported 2026-12-09 from the language lane's lang-index-honest.py):
+a string counts as translated only when the language carries it, its value is not byte-identical to
+the English, and the value is not only a token. Presence alone is not coverage.
+
+Why the token rule exists. A value like "{n}" passed the old test - present, non-empty, different
+from English - and counted as done, so a pack that had never written that string reported one more
+finished string than it had. The picker shows this number to the owner and it has to be a number he
+can defend, so a token-only value is now pending, not done.
 
 Two kinds of string can never differ and must not be counted against a language:
   - brand and protocol tokens: keys whose English value is identical in at least 60% of the
     languages that carry every key. The set is derived from the corpus on every run rather
     than typed in, so it follows the data.
   - the pairs listed in tools/lang-untranslated-baseline.json, which are per-language cases
-    already reviewed by hand.
-Both count as done and are left out of pending.
+    already reviewed by hand, plus any pair in tools/identical-allow.json, which carries a
+    written reason per entry.
+Every exemption is printed with its count on every run, so the exception stays visible and small
+instead of becoming a silent hole in the denominator.
 
-index.json carries, per language: keys (present), tot, done, pending.
+Script decides what an identical value means. In a non-Latin language a string that is byte-identical
+to English is untranslated, full stop, and lands in pending. In a Latin-script language it is usually a
+cognate the language really uses (Terminal, Browser, PDF), so it is counted in its own column and counts
+as neither done nor pending.
+
+index.json carries, per language: keys (present), tot, done, pending, cognates, script, and the three
+audit fields blank, placeholder_only and identical_allowlisted. A locale that loses strings against the
+index it is replacing is named in a drift table before the file is written, so a drop is a fact with a
+locale attached rather than a number that moved.
+
 Never run tools/extract_lang.py to do this - it rewrites every lang file from the
 embedded dictionaries and would wipe the translations.
 """
-import json, os, re
+import json, os, re, sys
+
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 lang = os.path.join(root, 'lang')
 en = json.load(open(os.path.join(lang, 'en.json'), encoding='utf-8'))
 ek = list(en)
 tot = len(ek)
+
+# A value that is only placeholders, punctuation and space carries no word in any script.
+PLACEHOLDER = re.compile(r'\{[a-zA-Z0-9_]+\}')
+def placeholder_only(value):
+    if not isinstance(value, str):
+        return False
+    return not any(ch.isalnum() for ch in PLACEHOLDER.sub('', value))
+
 files = {}
 for fn in sorted(os.listdir(lang)):
-    if not fn.endswith('.json') or fn == 'index.json' or fn == 'en.json':
+    if not fn.endswith('.json') or fn in ('index.json', 'en.json', 'provenance.json'):
         continue
     d = json.load(open(os.path.join(lang, fn), encoding='utf-8'))
     if isinstance(d, dict):
@@ -47,10 +72,21 @@ try:
 except FileNotFoundError:
     pass
 
-# Script decides what an identical value means. In a non-Latin language a string that is byte-identical
-# to English is untranslated, full stop. In a Latin-script language it is usually a cognate the language
-# really uses (Terminal, Browser, Music, PDF), so counting it as a gap overstates the work and counting
-# it as translated overstates the coverage. Cognates get their own column and count as neither.
+# The explicit allowlist: {"locale::key": "why the value is English on purpose"}. A reason is required,
+# and the file is the only place a new exception can be added, so every one of them is a decision
+# somebody wrote down instead of a hole.
+allow = {}
+try:
+    raw = json.load(open(os.path.join(root, 'tools', 'identical-allow.json'), encoding='utf-8'))
+    for pair, reason in raw.items():
+        if pair.startswith('_') or pair == 'note':
+            continue
+        if not isinstance(reason, str) or len(reason.strip()) < 8:
+            sys.exit('identical-allow.json: %r has no written reason - an exemption without a reason is a hole' % pair)
+        allow[pair] = reason.strip()
+except FileNotFoundError:
+    pass
+
 LATIN = re.compile(r'[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]')
 def latin_script(d):
     latin = other = 0
@@ -84,7 +120,15 @@ def tokenless(v):
     out = re.sub(r'[\s\u00a0]+', ' ', out).strip(' \u00b7:-,.()[]')
     return out, hit
 
+old = {}
+try:
+    old = json.load(open(os.path.join(lang, 'index.json'), encoding='utf-8'))
+except FileNotFoundError:
+    pass
+
 index = {}
+drift = []
+audit = {'derived_token': 0, 'reviewed_baseline': 0, 'explicit': 0, 'placeholder_only': 0}
 for code, d in files.items():
     present = [k for k in ek if isinstance(d.get(k), str) and d.get(k).strip()]
     # brand-equal: the values match once the brand tokens are removed from both sides
@@ -95,22 +139,62 @@ for code, d in files.items():
         if (ha or hb) and a == b:
             brand_equal.add(k)
     same = [k for k in present if str(d[k]) == str(en[k]) and k not in brand_equal]
-    exempt = [k for k in same if k in token or k in baseline.get(code, ())]
-    identical = len(same) - len(exempt)
+    exempt = []
+    for k in same:
+        if k in token:
+            audit['derived_token'] += 1
+            exempt.append(k)
+        elif k in baseline.get(code, ()):
+            audit['reviewed_baseline'] += 1
+            exempt.append(k)
+        elif ('%s::%s' % (code, k)) in allow:
+            audit['explicit'] += 1
+            exempt.append(k)
+    identical = [k for k in same if k not in exempt]
+    tokonly = [k for k in present if placeholder_only(d[k]) and k not in identical]
+    audit['placeholder_only'] += len(tokonly)
     missing = tot - len(present)
     latin = latin_script(d)
+    # Two remainders, because they answer two different questions. `pending` is the work: strings the
+    # language does not carry, strings that are only a token, and (outside Latin script) strings that are
+    # the English text. `pending_total` is arithmetic: tot - done, so an audit can add two numbers and
+    # reach the key set. They differ by `cognates`, words that really are the same in a Latin-script
+    # language - counting those as work overstates the job, and counting them as done overstates the
+    # coverage, so they get their own column and the picker does not call such a pack partial.
     if latin:
-        cognates = identical
-        pending = missing
+        cognates = len(identical)
+        pending = missing + len(tokonly)
     else:
         cognates = 0
-        pending = missing + identical
-    index[code] = {'keys': len(present), 'tot': tot, 'done': tot - pending - cognates,
-                   'pending': pending, 'cognates': cognates, 'script': 'latin' if latin else 'other'}
-index['en'] = {'keys': tot, 'tot': tot, 'done': tot, 'pending': 0, 'cognates': 0, 'script': 'latin'}
+        pending = missing + len(identical) + len(tokonly)
+    done = tot - pending - cognates
+    pending_total = tot - done
+    index[code] = {'keys': len(present), 'tot': tot, 'done': done, 'pending': pending,
+                   'pending_total': pending_total,
+                   'cognates': cognates, 'script': 'latin' if latin else 'other',
+                   'blank': missing, 'placeholder_only': len(tokonly),
+                   'identical_allowlisted': len(exempt)}
+    was = old.get(code)
+    if was and was.get('done') is not None and was['done'] != done:
+        drift.append((code, was['done'], done, was.get('pending'), pending, len(tokonly)))
+index['en'] = {'keys': tot, 'tot': tot, 'done': tot, 'pending': 0, 'pending_total': 0, 'cognates': 0, 'script': 'latin',
+               'blank': 0, 'placeholder_only': 0, 'identical_allowlisted': 0}
+
 json.dump(index, open(os.path.join(lang, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+
+if drift:
+    print('DRIFT: %d locales lost or gained done against the index being replaced' % len(drift))
+    print('%-6s %8s %8s %8s %8s %6s' % ('loc', 'done was', 'done now', 'pend was', 'pend now', 'tokonly'))
+    for code, wd, dn, wp, pn, tk in sorted(drift, key=lambda r: r[1] - r[2], reverse=True):
+        print('%-6s %8d %8d %8s %8s %6d' % (code, wd, dn, wp, pn, tk))
+    print('fleet: %d strings moved from done to pending' % sum(wd - dn for _c, wd, dn, _a, _b, _t in drift))
+else:
+    print('DRIFT: none - every locale keeps the number it had')
 complete = [c for c, v in index.items() if c != 'en' and v['pending'] == 0]
 partial = sorted(((c, v['done']) for c, v in index.items() if c != 'en' and v['pending'] > 0), key=lambda r: r[1])
 cog = sum(v.get('cognates', 0) for c, v in index.items() if c != 'en')
-print('languages %d, tot %d, token keys %d, complete %d, partial %d, cognates %d' % (len(index) - 1, tot, len(token), len(complete), len(partial), cog))
+print('languages %d, tot %d, token keys %d, complete %d, partial %d, cognates %d'
+      % (len(index) - 1, tot, len(token), len(complete), len(partial), cog))
+print('exemptions printed on purpose: derived brand tokens %(derived_token)d, reviewed baseline %(reviewed_baseline)d, '
+      'explicit allowlist %(explicit)d; placeholder-only strings now pending %(placeholder_only)d' % audit)
 print('weakest:', partial[:5])

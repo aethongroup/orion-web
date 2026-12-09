@@ -1,0 +1,3 @@
+{
+ "note": "English-identical values a person decided to keep. Key is \"locale::key\", value is the written reason. tools/lang_index.py refuses an entry with no reason, and prints how many it exempted on every run."
+}

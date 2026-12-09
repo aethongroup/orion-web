@@ -390,7 +390,7 @@
 "microphone_permission_was_denied": "تم رفض إذن الميكروفون.",
 "more": "المزيد",
 "more_settings": "إعدادات أكثر",
-"n_ago": "منذ {n} دقيقة",
+"n_ago": "منذ {n}",
 "n_batt_b": "{n} متبقية. قم بالتوصيل بالشاحن قريباً.",
 "n_batt_low": "البطارية منخفضة",
 "n_cal": "التقويم",
@@ -1165,5 +1165,12 @@
 "pl_cores_zero": "أنوية",
 "pl_f_items_zero": "عناصر",
 "pl_n_chars_zero": "أحرف",
-"pl_ws_windows_zero": "نوافذ"
+"pl_ws_windows_zero": "نوافذ",
+"plf_mins_zero": "لحظات",
+"plf_mins_one": "دقيقة واحدة",
+"plf_mins_two": "دقيقتين",
+"plf_mins_two_p": "دقيقتين",
+"plf_mins_few": "{n} دقائق",
+"plf_mins_many": "{n} دقيقة",
+"plf_mins_other": "{n} دقيقة"
 }

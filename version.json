@@ -1,7 +1,11 @@
 {
- "version": "0.3.9",
- "build": "orion-web-v433",
+ "version": "0.3.10",
+ "build": "orion-web-v434",
  "notes": [
+  {
+   "en": "The relative time follows Arabic's plural families: منذ دقيقة واحدة, منذ دقيقتين, منذ ٥ دقائق, منذ ١١ دقيقة. The digits were right and the noun was in the wrong family, which is why a check that only counts digits let it through. Two counted strings were in the genitive dual where Arabic needs the nominative: فيه عنصران and فيه كلمتان, not عنصرين and كلمتين.",
+   "ar": "الوقت النسبي صار يتبع صيغ الجمع العربية: منذ دقيقة واحدة، منذ دقيقتين، منذ ٥ دقائق، منذ ١١ دقيقة. كانت الأرقام صحيحة والاسم في صيغة خاطئة، ولهذا نجا من فحص لا يعدّ إلا الأرقام. ونصّان كانا بالمثنى المجرور حيث تحتاج العربية المرفوع: فيه عنصران وفيه كلمتان، لا عنصرين وكلمتين."
+  },
   {
    "en": "One numeral rule in Arabic: a count inside an Arabic sentence now uses Arabic-Indic digits in every place it can appear, so a folder reads ٤ عناصر in its header and فيه ٤ عناصر in the sentence beside it, and a workspace reads مساحة العمل ١. Versions, file paths, pixel sizes and brand names stay Latin. The wallpaper choices are drawn larger, so sixteen choices read as sixteen.",
    "ar": "قاعدة واحدة للأرقام في العربية: المعدود داخل جملة عربية صار بالأرقام العربية-الهندية في كل موضع يظهر فيه، فالمجلد يقرأ ٤ عناصر في رأسه وفيه ٤ عناصر في الجملة بجانبه، ومساحة العمل تقرأ مساحة العمل ١. وتبقى الإصدارات ومسارات الملفات والقياسات بالبكسل وأسماء العلامات باللاتينية. وخيارات الخلفية تُرسم أكبر، فتقرأ الستة عشر خيارًا كستة عشر."
@@ -239,9 +243,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "fb487679adbb1ebbc20f173d2af3d6fe5884602938ef4a87c57f18f098af4cfc",
- "indexBytes": 1386475,
- "stamp": "orion-web-v433",
- "buildDigest": "daa52585b38e",
+ "indexSha256": "740bf80c36b9c98a9fb96ae7e592d79d31c9432699f07448ad16b577ca5e4331",
+ "indexBytes": 1386521,
+ "stamp": "orion-web-v434",
+ "buildDigest": "d0a3fee0cba7",
  "updated": "2026-12-09T12:21:00.732Z"
 }

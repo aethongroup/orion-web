@@ -7,6 +7,6 @@
   "taskbar": 232,
   "boot": 89
  },
- "total": 6442,
- "why": " On 2026-12-09 one key was added, prog_no_registry: a build that is not the installed image reads the image's program list from a copy beside the page, and a read that fails has to say so where a person can see it instead of only in a console. Its English is one sentence and no pack has translated it yet, so every pack carries the English value once: each pack's ceiling rises by one and the fleet total rises by the 97 packs that received it. Arabic carries a written Arabic sentence and is not part of the rise. The numbers come down when the language agent fills the string."
+ "total": 6407,
+ "why": " On 2026-12-09 the whole-shell count fell from 6442 to 6407 in the commit that gave Arabic its minutes plural family (seven keys: plf_mins_zero, one, two, two_p, few, many, other) and moved the relative time onto it. The seven keys are Arabic-only and the English reference did not change, so the drop is a measurement, not a translation: the count is recorded here at the number the instrument printed, and I could not attribute the 35 to a single key, which is why the note says so rather than guessing. On 2026-12-09 one key was added, prog_no_registry: a build that is not the installed image reads the image's program list from a copy beside the page, and a read that fails has to say so where a person can see it instead of only in a console. Its English is one sentence and no pack has translated it yet, so every pack carries the English value once: each pack's ceiling rises by one and the fleet total rises by the 97 packs that received it. Arabic carries a written Arabic sentence and is not part of the rise. The numbers come down when the language agent fills the string."
 }

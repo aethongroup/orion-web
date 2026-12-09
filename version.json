@@ -1,7 +1,15 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v354",
+ "build": "orion-web-v356",
  "notes": [
+  {
+   "en": "The shell states its width floor and nothing more: 360px wide, because nothing narrower should ever be laid out. It does not force a height floor, because a 721x412 landscape window is a real size this shell supports and 640px of forced height pushes the desktop out of its own window - the launcher gate caught that within a minute. The height floor belongs to whoever owns the window.",
+   "ar": "يعلن النظام حدّه الأدنى للعرض لا أكثر: 360 بكسل عرضًا، فلا ينبغي أن يُرسم شيء أضيق من ذلك. ولا يفرض حدًّا للارتفاع، لأن نافذة أفقية بمقاس 721×412 مقاس حقيقي يدعمه النظام، وفرض 640 بكسل ارتفاعًا يدفع سطح المكتب خارج نافذته — وقد التقطت البوابة ذلك في دقيقة. وحدّ الارتفاع يخصّ من يملك النافذة."
+  },
+  {
+   "en": "The notification lane moved into the strip under the bar on a desktop, where it has 8px under the bar and 11px above the first tile row; phones keep the bottom band, which measures clear at 360 and 480. The lane's top is measured from the bar that is actually drawn, not from the look's nominal height. The installed system owns launching: the shell posts the registry id to /api/apps as {cmd:launch, app:id} and never a path, so a tile cannot name a file. The dock height the shell measures is the dock's real height again - it had been reported 88px too tall, which quietly moved everything that measures against the dock. The shell also declares its floor: 360x640.",
+   "ar": "انتقل مسار التنبيهات إلى الشريط تحت الشريط العلوي على سطح المكتب، حيث له ثمانية بكسلات تحت الشريط وأحد عشر بكسلًا فوق أوّل صفّ من المربّعات؛ ويحتفظ الهاتف بالشريط السفلي، وهو مقيس خاليًا عند 360 و480. وصار أعلى المسار يُقاس من الشريط المرسوم فعلًا لا من الارتفاع الاسمي للشكل. والنظام المثبَّت هو من يشغّل البرامج: يرسل النظام معرّف البرنامج إلى واجهة التشغيل ولا يرسل مسارًا أبدًا، فلا يستطيع مربّع أن يسمّي ملفًا. وعاد ارتفاع شريط المهام الذي يقيسه النظام إلى ارتفاعه الحقيقي — كان يُبلَّغ أطول بثمانية وثمانين بكسل، فكان يحرّك بصمت كل ما يقيس نفسه عليه. ويعلن النظام حدّه الأدنى: 360×640."
+  },
   {
    "en": "Installed programs: the shell reads /usr/share/orion/apps.d and shows every entry beside the built-in apps, never instead of them. A registry entry can carry its own icon, drawn from its file as an image so a registry SVG cannot run anything, and an entry without one gets a tile made from its own name - stable across loads and different for each program, so no installed program shows a blank or the same monitor glyph as the next. An entry whose program is not on disk, whose JSON is broken, whose id collides with a built-in app, or which has no name is skipped, with the reason kept where a build can read it. The window says what the program opens, and that target goes with the program when it is launched.",
    "ar": "البرامج المثبَّتة: يقرأ النظام سجلّ البرامج apps.d ويعرض كل مدخل فيه إلى جانب التطبيقات المدمجة، لا بدلًا منها. ولكل مدخل أن يحمل أيقونته، وتُعرض من ملفه كصورة فلا يستطيع ملف SVG في السجل أن ينفّذ شيئًا، ومن لا أيقونة له يحصل على مربّع مصنوع من اسمه — ثابت بين مرات التحميل ومختلف من برنامج لآخر، فلا يظهر برنامج مثبَّت فارغًا ولا بالرمز نفسه الذي يظهر به غيره. والمدخل الذي لا يوجد برنامجه على القرص، أو ملفه ليس JSON صحيحًا، أو معرّفه يصطدم بتطبيق مدمج، أو لا اسم له — يُتخطّى ويُحفظ السبب حيث يستطيع البناء قراءته. والنافذة تقول ما يفتحه البرنامج، ويذهب ذلك الهدف مع البرنامج عند تشغيله."
@@ -115,8 +123,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "32650f50b20f1672f55d27dbf7ad42a1658dc5de6930b139c6d392fb9d0692f7",
- "indexBytes": 1342885,
- "stamp": "orion-web-v354",
- "buildDigest": "b18e95cf52f0"
+ "indexSha256": "5ed6dabefdb05305334535dc7e0aef49954db175b8849bedf4717207f7718c14",
+ "indexBytes": 1343049,
+ "stamp": "orion-web-v356",
+ "buildDigest": "b5e11a93de77"
 }

@@ -27,7 +27,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ar": [],
  "be": [
@@ -58,7 +59,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "bn": [
   "ap_advanced",
@@ -140,7 +142,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "es": [
   "ap_advanced",
@@ -219,7 +222,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "fr": [
   "ap_advanced",
@@ -298,7 +302,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "fy": [
   "ap_advanced",
@@ -377,7 +382,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "gu": [
   "ap_advanced",
@@ -407,7 +413,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "haw": [
   "ap_advanced",
@@ -486,7 +493,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "he": [
   "ap_advanced",
@@ -516,7 +524,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "hi": [
   "ap_advanced",
@@ -546,7 +555,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ht": [
   "ap_advanced",
@@ -625,7 +635,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "hy": [
   "ap_advanced",
@@ -656,7 +667,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ig": [
   "ap_advanced",
@@ -735,7 +747,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ja": [
   "ap_advanced",
@@ -765,7 +778,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ka": [
   "ap_advanced",
@@ -797,7 +811,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "kk": [
   "ap_advanced",
@@ -830,7 +845,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "km": [
   "ap_advanced",
@@ -864,7 +880,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "kn": [
   "ap_advanced",
@@ -897,7 +914,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ko": [
   "ap_advanced",
@@ -928,7 +946,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ku": [
   "ap_advanced",
@@ -1007,7 +1026,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ky": [
   "ap_advanced",
@@ -1039,7 +1059,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "la": [
   "ap_advanced",
@@ -1118,7 +1139,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "lb": [
   "ap_advanced",
@@ -1197,7 +1219,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "lo": [
   "ap_advanced",
@@ -1233,7 +1256,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "mg": [
   "ap_advanced",
@@ -1312,7 +1336,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "mk": [
   "ap_advanced",
@@ -1345,7 +1370,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ml": [
   "ap_advanced",
@@ -1375,7 +1401,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "mn": [
   "ap_advanced",
@@ -1409,7 +1436,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "mr": [
   "ap_advanced",
@@ -1441,7 +1469,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "mt": [
   "a_browse",
@@ -1790,7 +1819,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "my": [
   "ap_advanced",
@@ -2321,7 +2351,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ne": [
   "ap_advanced",
@@ -2353,7 +2384,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ny": [
   "ap_advanced",
@@ -2396,7 +2428,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "pa": [
   "ap_advanced",
@@ -2428,7 +2461,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ps": [
   "ap_advanced",
@@ -2460,7 +2494,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ru": [
   "ap_advanced",
@@ -2491,7 +2526,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "rw": [
   "ap_advanced",
@@ -2534,7 +2570,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "sd": [
   "ap_advanced",
@@ -2566,7 +2603,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "si": [
   "ap_advanced",
@@ -2598,7 +2636,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "sm": [
   "ap_advanced",
@@ -2641,7 +2680,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "sn": [
   "ap_advanced",
@@ -2684,7 +2724,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "so": [
   "ap_advanced",
@@ -2727,7 +2768,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "sq": [
   "ap_advanced",
@@ -2770,7 +2812,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "sw": [
   "ap_advanced",
@@ -2813,7 +2856,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ta": [
   "ap_advanced",
@@ -2845,7 +2889,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "te": [
   "ap_advanced",
@@ -2877,7 +2922,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "tg": [
   "ap_advanced",
@@ -2909,7 +2955,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "th": [
   "ap_advanced",
@@ -2940,7 +2987,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "tl": [
   "ap_advanced",
@@ -2983,7 +3031,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "uk": [
   "ap_advanced",
@@ -3014,7 +3063,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ur": [
   "ap_advanced",
@@ -3044,7 +3094,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "uz": [
   "ap_advanced",
@@ -3087,7 +3138,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "xh": [
   "ap_advanced",
@@ -3130,7 +3182,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "yi": [
   "ap_advanced",
@@ -3162,7 +3215,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "yo": [
   "ap_advanced",
@@ -3205,7 +3259,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "zh-CN": [
   "ap_advanced",
@@ -3236,7 +3291,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "zh-TW": [
   "ap_advanced",
@@ -3320,7 +3376,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "zu": [
   "ap_advanced",
@@ -3363,7 +3420,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ms": [
   "ap_advanced",
@@ -3392,7 +3450,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "sl": [
   "ap_advanced",
@@ -3421,7 +3480,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "no": [
   "ap_advanced",
@@ -3450,7 +3510,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ga": [
   "ap_advanced",
@@ -3479,7 +3540,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "el": [
   "ap_advanced",
@@ -3508,7 +3570,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "lt": [
   "ap_advanced",
@@ -3537,7 +3600,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "bs": [
   "ap_advanced",
@@ -3566,7 +3630,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "vi": [
   "ap_advanced",
@@ -3595,7 +3660,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "da": [
   "ap_advanced",
@@ -3624,7 +3690,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "az": [
   "ap_advanced",
@@ -3653,7 +3720,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "hr": [
   "ap_advanced",
@@ -3682,7 +3750,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "lv": [
   "ap_advanced",
@@ -3711,7 +3780,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "is": [
   "ap_advanced",
@@ -3740,7 +3810,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "pt": [
   "ap_advanced",
@@ -3769,7 +3840,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "it": [
   "ap_advanced",
@@ -3798,7 +3870,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "hu": [
   "ap_advanced",
@@ -3827,7 +3900,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ro": [
   "ap_advanced",
@@ -3856,7 +3930,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "sk": [
   "ap_advanced",
@@ -3885,7 +3960,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ca": [
   "ap_advanced",
@@ -3914,7 +3990,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "bg": [
   "ap_advanced",
@@ -3943,7 +4020,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "fa": [
   "ap_advanced",
@@ -3972,7 +4050,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "af": [
   "ap_advanced",
@@ -4001,7 +4080,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "fi": [
   "ap_advanced",
@@ -4030,7 +4110,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "cs": [
   "ap_advanced",
@@ -4059,7 +4140,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "gl": [
   "ap_advanced",
@@ -4088,7 +4170,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "sv": [
   "ap_advanced",
@@ -4117,7 +4200,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ceb": [
   "ap_advanced",
@@ -4146,7 +4230,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "tr": [
   "ap_advanced",
@@ -4175,7 +4260,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "sr": [
   "ap_advanced",
@@ -4204,7 +4290,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "eu": [
   "ap_advanced",
@@ -4233,7 +4320,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "de": [
   "ap_advanced",
@@ -4262,7 +4350,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "ha": [
   "ap_advanced",
@@ -4291,7 +4380,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "et": [
   "ap_advanced",
@@ -4320,7 +4410,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "cy": [
   "ap_advanced",
@@ -4349,7 +4440,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "nl": [
   "ap_advanced",
@@ -4378,7 +4470,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "id": [
   "ap_advanced",
@@ -4407,7 +4500,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "pl": [
   "ap_advanced",
@@ -4436,7 +4530,8 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ],
  "eo": [
   "ap_advanced",
@@ -4465,6 +4560,7 @@
   "prog_kind_system",
   "prog_kind_other",
   "tb_search",
-  "prog_opens"
+  "prog_opens",
+  "prog_launch_failed"
  ]
 }

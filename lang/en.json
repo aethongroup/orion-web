@@ -1005,5 +1005,6 @@
   "prog_kind_system": "System tool",
   "prog_kind_other": "Program",
   "tb_search": "Search apps and files",
-  "prog_opens": "Opens"
+  "prog_opens": "Opens",
+  "prog_launch_failed": "The installed system did not answer, so this build cannot start it."
 }

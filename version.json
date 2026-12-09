@@ -1,6 +1,6 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v419",
+ "build": "orion-web-v420",
  "notes": [
   {
    "en": "The language gap list and its ceiling are now the same number in both directions. A batch that lands has to bring the number down in the same commit, and a build that adds a gap has to raise it with the reason written in the file, so the count can never sit still while the packs move underneath it.",
@@ -189,15 +189,19 @@
   {
    "en": "Four records in the build stopped being claims nothing checked. The English for the language count now carries its word, so the installer reads \"97 languages\" instead of a bare number in the language the source is written in. A hardcoded table of 97 languages words is gone: the packs already carry the right values and the table disagreed with 39 of them, kept out of sight only by load order. Three checks joined check-tree: the folder-name records must reach every language and key they name and cover every shipped pack, a counted noun reached through the plain dictionary call must carry its own English word, and the language names inline in the page must equal tools/lang-endonyms.json.",
    "ar": "أربعة سجلات في البناء لم تعد ادعاءات لا يفحصها شيء. صار للعدد في اللغة الإنجليزية كلمته، فيقرأ المثبِّت «97 languages» بدل رقم وحده في اللغة التي كُتب بها المصدر. وحُذفت جدولًا صلبًا فيه كلمات 97 لغة: الحزم تحمل القيم الصحيحة أصلًا، والجدول كان يخالف 39 منها، ولم يبقَ خفيًا إلا بترتيب التحميل. وانضمت ثلاثة فحوص إلى check-tree: سجلات أسماء المجلدات يجب أن تبلغ كل لغة ومفتاح تذكرهما وتغطي كل حزمة مشحونة، والاسم المعدود الذي يُقرأ بالدالة العادية يجب أن يحمل كلمته الإنجليزية، وأسماء اللغات داخل الصفحة يجب أن تساوي tools/lang-endonyms.json."
+  },
+  {
+   "en": "The English for the Performance note in Settings was the stale copy: the page and the Arabic pack already described the app reading the processors, the governor, the clock ceiling and turbo off the device, while the reference sentence still described a page that shows only what a browser can measure. The reference now carries the page's sentence, and the sentence now opens on \"On the computer\", so the paragraph cannot be read as a claim about the machine the browser is running on.",
+   "ar": "كانت الصيغة الإنجليزية لملاحظة الأداء في الإعدادات هي النسخة المتأخرة: الصفحة وحزمة العربية كانتا تصفان التطبيق وهو يقرأ المعالجات والحاكم وسقف التردد والتيربو من الجهاز، بينما ظلّت جملة المرجع تصف صفحة لا تُظهر إلا ما يستطيع المتصفح قياسه. صار المرجع يحمل جملة الصفحة، وصارت الجملة تبدأ بـ«على الحاسوب»، فلا يمكن قراءة الفقرة كادعاء عن الجهاز الذي يعمل عليه المتصفح."
   }
  ],
  "exe": {
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "df8886de300accbbd4871b8decee28b1dc576dba9f56f88018a53f188e667481",
+ "indexSha256": "07d9675d6b4ab02dde479bc3175e9544700b449c9a9599ecef2e2c0a240ed0eb",
  "indexBytes": 1372268,
- "stamp": "orion-web-v419",
- "buildDigest": "787652bcc546",
+ "stamp": "orion-web-v420",
+ "buildDigest": "e7a46b4a698b",
  "updated": "2026-12-09T12:21:00.732Z"
 }

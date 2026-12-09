@@ -496,13 +496,24 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   {
     let out = '';
     try {
-      out = execFileSync(process.execPath, [join(root, 'tools', 'lang-english-survivors.mjs'), '--packs', join(root, 'lang'), '--base', join(root, 'lang', 'en.json'), '--keys', 'cam_photos,sh_gallery', '--templates', 'cam_photos={dir},sh_gallery={dir}', '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+      out = execFileSync(process.execPath, [join(root, 'tools', 'lang-english-survivors.mjs'), '--packs', join(root, 'lang'), '--base', join(root, 'lang', 'en.json'), '--keys', 'cam_photos', '--templates', 'auto', '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
     } catch (e) { out = ''; }
     let d = null; try { d = JSON.parse(out); } catch (e) { d = null; }
     if (!d || !Array.isArray(d.templates)) fails.push('the templated-key check did not run - a check that skips is a gate that lies');
-    else for (const t of d.templates) {
-      if (t.slotMissing || t.slotWrong || t.absent) fails.push(t.key + ': ' + t.slotMissing + ' pack(s) with the ' + t.token + ' slot missing (' + (t.missingLanguages || []).slice(0, 6).join(', ') + '), ' + t.slotWrong + ' with the wrong slot count, ' + t.absent + ' absent - a value that bakes the thing the slot exists to substitute is as broken as no value at all');
-      else console.log('check-tree: ' + t.key + ' - ' + t.wellFormed + ' pack(s) well-formed, every one carrying ' + t.token + ' once');
+    else {
+      /* The whole set, derived from en.json rather than listed by hand: a flag that names keys protects exactly
+         the strings somebody remembered. A key whose only non-well-formed state is "absent" is the gap counter's
+         business, not this one. Anything else is a slot that a pack filled with a literal, and the count of those
+         lives in tools/templated-slots-wanted.json with a ceiling that only falls. */
+      let want = null; try { want = JSON.parse(readFileSync(join(root, 'tools', 'templated-slots-wanted.json'), 'utf8')); } catch (e) { want = null; }
+      if (!want) fails.push('tools/templated-slots-wanted.json is missing - a slot a pack filled with a literal has no record, so the work would live in a chat');
+      const broken = d.templates.filter((t) => t.slotMissing || t.slotWrong);
+      const totalBroken = broken.reduce((a, t) => a + t.slotMissing + t.slotWrong, 0);
+      if (want) {
+        if (totalBroken > want.ceiling) fails.push('templated slots are broken in ' + totalBroken + ' pack(s), above the recorded ceiling of ' + want.ceiling + ': ' + broken.slice(0, 4).map((t) => t.key + ' ' + t.token + ' x' + (t.slotMissing + t.slotWrong)).join(', ') + ' - restore the slot, or raise the ceiling with the reason');
+        else if (totalBroken < want.ceiling) fails.push('templated slots are broken in ' + totalBroken + ' pack(s), down from ' + want.ceiling + ' - lower the ceiling in tools/templated-slots-wanted.json in this same commit and remove the entries that landed');
+        else console.log('check-tree: templated slots - ' + d.templates.length + ' slot/key pair(s) across the packs, ' + (d.templates.length - broken.length) + ' well-formed, ' + totalBroken + ' pack(s) still baking a literal, at the recorded ceiling (' + broken.map((t) => t.key + ' ' + t.token).join(', ') + ')');
+      }
     }
   }
   /* The folder names are records in the repo, not tables in a chat: five keys from one record and four from

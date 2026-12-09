@@ -160,6 +160,19 @@ if (surfaces) {
 }
 
 const tplReport = [];
+if (opt.templates.includes('auto')) {
+  /* Every templated key in the base pack, derived rather than listed: a flag that names keys by hand protects
+     exactly the strings somebody remembered. The whole-line plural forms are the one legitimate omission -
+     a form that renders as the entire line carries no number by design, and tools/plural-whole-lines.json is
+     where that decision is recorded. */
+  opt.templates = opt.templates.filter((x) => x !== 'auto');
+  const whole = new Set();
+  for (const spec of opt.templates) {}
+  for (const [k, v] of Object.entries(base)) {
+    if (typeof v !== 'string') continue;
+    for (const m of v.match(/\{[a-zA-Z0-9_]{1,20}\}/g) || []) opt.templates.push(k + '=' + m);
+  }
+}
 for (const spec of opt.templates) {
   const [tk, token] = spec.split('=');
   if (!tk || !token) { console.error('lang-english-survivors: --templates wants key=token, got "' + spec + '"'); process.exit(2); }

@@ -1,10 +1,10 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v329",
+ "build": "orion-web-v330",
  "notes": [
   {
-   "en": "Sign-in: ORION now has its own /auth page, the address the DATUM authorize flow comes back to. It captures the code, clears it out of the address bar, exchanges it with the key this browser kept, and then lands back in ORION signed in. Opened with nothing in progress it says so and offers a way back instead of failing. The account button in the tray starts the flow; until ORION's address is registered with the provider the button says the address cannot sign in, which is the honest state.",
-   "ar": "تسجيل الدخول: صار لـ ORION صفحة /auth خاصة به، وهي العنوان الذي يعود إليه مسار التفويض في DATUM. تلتقط الرمز، وتمسحه من شريط العنوان، وتستبدله بالمفتاح الذي احتفظ به هذا المتصفح، ثم تعود إلى ORION مسجَّلًا. وإذا فُتحت بلا عملية جارية تقول ذلك وتقدّم طريقًا للعودة بدل أن تفشل. زر الحساب في الشريط يبدأ المسار؛ وإلى أن يُسجَّل عنوان ORION عند المزوّد يقول الزر إن هذا العنوان لا يستطيع تسجيل الدخول، وهي الحالة الصادقة."
+   "en": "Sign-in: the /auth page no longer shows the provider's error code. A failure is one plain sentence and the way back, and the code goes to the console for us. Having nothing to finish is its own state, not an error: opening /auth by hand says there is no sign-in in progress and offers the way back, in both languages.",
+   "ar": "تسجيل الدخول: صفحة /auth لم تعد تعرض رمز الخطأ القادم من المزوّد. الفشل صار جملة واحدة واضحة وطريقًا للعودة، والرمز يذهب إلى الطرفية لنا. وليس هناك ما يُنهى في حالة مستقلة ليست خطأً: فتح /auth يدويًا يقول إنه لا توجد عملية تسجيل دخول جارية ويقدّم طريق العودة، باللغتين."
   },
   {
    "en": "LUCID can be opened again. Its card, and the command list beside it, live inside the bar the dock mix had switched off outright, so every way into LUCID built a card inside a hidden container and nothing appeared. The bar now only stays hidden while it is closed, and the card floats above the dock. LUCID also has an entry in the launcher search, so typing its name finds it, and the empty middle of the top bar, which looked like a search field and answered nothing, now opens the launcher. LUCID now asks LUCID's own chat endpoint instead of the pollinations hops this site carried, which were dead; the badge still says which engine answered.",

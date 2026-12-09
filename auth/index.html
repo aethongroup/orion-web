@@ -45,15 +45,19 @@
  * the PKCE verifier the browser kept, because a code spent twice fails and a code left in the
  * address bar leaks into history, screenshots and shared links.
  *
- * With no code it is still a real page: a person who lands on /auth directly, or after a cancelled
- * sign-in, gets the state of things and a way back into ORION instead of a 404.
+ * Three states, each its own sentence in both languages:
+ *   - nothing in progress: a person who opened /auth by hand is not in an error, they just have
+ *     nothing to finish, so they get that and a way back.
+ *   - a failure: a plain sentence and the way back. The provider's code (no_verifier, invalid_grant,
+ *     state_mismatch) is a diagnostic for us, never something a person reads on a screen, so it goes
+ *     to the console.
+ *   - success: who they are, then straight back into ORION.
  */
 (function(){
   'use strict';
   var q = new URLSearchParams(location.search);
   var got = { code:q.get('code')||'', state:q.get('state')||'', error:q.get('error')||'', error_description:q.get('error_description')||'' };
-  var hadQuery = location.search.length>1;
-  if(hadQuery){ try{ history.replaceState(null,'',location.pathname); }catch(e){} }
+  if(location.search.length>1){ try{ history.replaceState(null,'',location.pathname); }catch(e){} }
 
   var H=document.getElementById('h'), ST=document.getElementById('st'), STT=document.getElementById('stt'),
       SUB=document.getElementById('sub'), BACK=document.getElementById('back');
@@ -71,38 +75,46 @@
   function T(en,arl){ return ar?arl:en }
 
   if(ar){ document.documentElement.lang='ar'; document.documentElement.dir='rtl'; }
-  H.textContent = T('Signing in','جارٍ تسجيل الدخول');
-  STT.textContent = T('Finishing the sign-in…','إتمام تسجيل الدخول…');
   BACK.textContent = T('Back to ORION','العودة إلى ORION');
 
-  function done(ok, msg, detail){
+  /* kind: 'ok' | 'info' | 'err'. Only 'err' is red; having nothing to finish is not a failure. */
+  function done(kind, heading, line){
     var sp=ST.querySelector('.spin'); if(sp) sp.remove();
-    H.textContent = ok ? T('You are signed in','تم تسجيل الدخول')
-                       : T('Sign-in did not finish','لم يكتمل تسجيل الدخول');
-    STT.textContent = msg;
-    ST.className = 'st' + (ok?'':' err');
-    if(detail){ SUB.textContent = detail; }
+    H.textContent = heading;
+    STT.textContent = line;
+    ST.className = 'st' + (kind==='err' ? ' err' : '');
     BACK.hidden = false;
-    if(ok){ setTimeout(function(){ location.replace('/'); }, 900); }
+    if(kind==='ok') setTimeout(function(){ location.replace('/'); }, 900);
   }
+  var NOCODE_H = T('Sign in to ORION','تسجيل الدخول إلى ORION'),
+      NOCODE   = T('No sign-in is in progress on this page. Start it from the account button in ORION.',
+                   'لا توجد عملية تسجيل دخول جارية على هذه الصفحة. ابدأها من زر الحساب في ORION.'),
+      FAIL_H   = T('Sign-in did not finish','لم يكتمل تسجيل الدخول'),
+      FAIL     = T('Go back to ORION and start again.','ارجع إلى ORION وابدأ من جديد.'),
+      OK_H     = T('You are signed in','تم تسجيل الدخول'),
+      BUSY     = T('Finishing the sign-in…','إتمام تسجيل الدخول…'),
+      UNREACH  = T('The sign-in service could not be reached. Check the connection and try again.',
+                   'تعذّر الوصول إلى خدمة تسجيل الدخول. تحقّق من الاتصال وحاول مرة أخرى.');
 
-  if(!got.code && !got.error){
-    done(false, T('No sign-in is in progress on this page. Start it from the account button in ORION.','لا توجد عملية تسجيل دخول جارية في هذه الصفحة. ابدأها من زر الحساب داخل ORION.'));
-    return;
-  }
+  H.textContent = T('Signing in','جارٍ تسجيل الدخول');
+  STT.textContent = BUSY;
+
+  if(!got.code && !got.error){ done('info', NOCODE_H, NOCODE); return; }
   if(!window.DATUM_OAUTH || typeof window.DATUM_OAUTH.finish !== 'function'){
-    done(false, T('The sign-in service could not be reached. Check the connection and try again.','تعذّر الوصول إلى خدمة تسجيل الدخول. تحقّق من الاتصال وحاول مرة أخرى.'));
-    return;
+    try{ console.warn('[ORION auth] DATUM_OAUTH did not load'); }catch(e){}
+    done('err', FAIL_H, UNREACH); return;
   }
   window.DATUM_OAUTH.finish(got).then(function(r){
     if(r && r.ok){
-      done(true, T('Signed in as ','تم تسجيل الدخول باسم ')+(r.email||''));
-    }else{
-      var why=(r&&(r.error||r.description))||'unknown';
-      done(false, T('The sign-in was not completed. ','لم يكتمل تسجيل الدخول. ')+why);
+      done('ok', OK_H, T('Signed in as ','تم تسجيل الدخول باسم ')+(r.email||''));
+      return;
     }
+    var code=(r&&(r.error||r.description))||'unknown';
+    try{ console.warn('[ORION auth] sign-in failed:', code, (r&&r.description)||''); }catch(e){}
+    done('err', FAIL_H, FAIL);
   }).catch(function(e){
-    done(false, T('The sign-in was not completed. ','لم يكتمل تسجيل الدخول. ')+(e&&e.message||'error'));
+    try{ console.warn('[ORION auth] sign-in threw:', (e&&e.message)||e); }catch(x){}
+    done('err', FAIL_H, FAIL);
   });
 })();
 </script>

@@ -4624,17 +4624,8 @@ const MIXEN={
  sc_switch:'Switch window',sc_desk:'Show desktop',sc_lock:'Lock',sc_close:'Close window',sc_cat_win:'Windows',sc_cat_ws:'Workspaces',sc_cat_sys:'System',
  sw_title:'Switch window'
 };
-const MIXAR={
- ws_n:'مساحة العمل {n}',ws_add:'مساحة عمل جديدة',ws_ov:'نظرة عامة',ws_search:'اكتب لتصفية النوافذ والتطبيقات والإعدادات',ws_none:'لا توجد نوافذ في مساحة العمل هذه',ws_move:'انقل إلى مساحة العمل',
- sn_left:'النصف الأيسر',sn_right:'النصف الأيمن',sn_max:'تكبير',sn_tl:'أعلى اليسار',sn_tr:'أعلى اليمين',sn_bl:'أسفل اليسار',sn_br:'أسفل اليمين',sn_l3:'الثلث الأيسر',sn_c3:'الثلث الأوسط',sn_r3:'الثلث الأيمن',
- sn_assist:'اختر نافذة للجانب الآخر',sn_lay:'تخطيطات التثبيت',sn_unsnap:'استعادة الحجم',
- sc_title:'اختصارات لوحة المفاتيح',sc_super:'سوبر',sc_alt:'أو',
- sc_overview:'نظرة عامة',sc_snapl:'تثبيت على النصف الأيسر',sc_snapr:'تثبيت على النصف الأيمن',sc_max:'تكبير أو استعادة',sc_min:'تصغير النافذة',sc_tl:'تثبيت أعلى اليسار',sc_tr:'تثبيت أعلى اليمين',sc_bl:'تثبيت أسفل اليسار',sc_br:'تثبيت أسفل اليمين',
- sc_t1:'تثبيت على الثلث الأيسر',sc_t2:'تثبيت على الثلث الأوسط',sc_t3:'تثبيت على الثلث الأيمن',sc_wsn:'اذهب إلى مساحة العمل 1 إلى 9',sc_wsprev:'مساحة العمل السابقة',sc_wsnext:'مساحة العمل التالية',sc_mvn:'انقل النافذة إلى مساحة العمل 1 إلى 9',sc_mvprev:'انقل النافذة إلى المساحة السابقة',sc_mvnext:'انقل النافذة إلى المساحة التالية',
- sc_switch:'تبديل النوافذ',sc_desk:'إظهار سطح المكتب',sc_lock:'قفل',sc_close:'إغلاق النافذة',sc_cat_win:'النوافذ',sc_cat_ws:'مساحات العمل',sc_cat_sys:'النظام',
- sw_title:'تبديل النوافذ'
-};
-Object.assign(L.en,MIXEN);Object.assign(L.ar,MIXAR);
+
+Object.assign(L.en,MIXEN);
 const tn=(k,o)=>cnts(k,o);
 /* plural helper: English one/other, Arabic zero/one/two/few/many/other via Intl.PluralRules, other languages use their own rules, falling back to the 'other' form */
 
@@ -5321,53 +5312,8 @@ const MIX3EN={
  s3_limits:'Limits',s3_limits_d:'What ORION does not pretend to do, and what it does instead.',
  s3_lim_body:'ORION runs in a browser, so a few things belong to the browser and not to it. It cannot change the screen resolution or refresh rate, format a disk, install a driver, or keep running after the tab closes. It cannot record a window outside the page, and it cannot read the clipboard without your click. What it does instead: it remembers your settings and restores them before the first frame, it keeps every file and note in its own storage with export, it shows the real permission state instead of pretending, and it saves work as you type so a closed tab loses nothing.'
 };
-const MIX3AR={
- cat_sys:'النظام',cat_pers:'التخصيص',cat_win:'النوافذ وسطح المكتب',cat_dock:'الشريط العلوي والدوك',
- cat_srch:'البحث والمشغّل',cat_notif:'الإشعارات والتركيز',cat_keys:'لوحة المفاتيح والاختصارات',
- cat_files:'الملفات والحافظة',cat_cap:'التقاط الشاشة',cat_disp:'الشاشة والصوت',cat_acct:'الحساب والخصوصية',
- cat_acc:'إمكانية الوصول',cat_all:'كل الإعدادات',
- s3_search:'ابحث في الإعدادات',s3_empty:'لا يوجد إعداد يطابق بحثك.',
- s3_dev:'اسم الجهاز',s3_rename:'تغيير الاسم',s3_dev_d:'الاسم الذي يظهر به هذا الجهاز على الشبكة.',
- s3_cpu:'المعالج',s3_mem:'الذاكرة',s3_disk:'التخزين',s3_ver:'إصدار ORION',s3_uptime:'مدة التشغيل',
- s3_upd:'التحديثات',s3_upd_d:'يقارن النسخة المنشورة بهذه النسخة.',seed_note_name:'ملاحظة أولى',seed_note:'الملاحظات تُحفظ كملفات في ~/Notes.',
- s3_chk:'تحقق الآن',s3_power:'الطاقة',s3_restart:'إعادة التشغيل',s3_off:'إيقاف',
- s3_reset:'إعادة ضبط ORION',s3_reset_d:'يمسح كل ملف وملاحظة وإعداد ثم يعيد التحميل.',
- s3_reset_q:'إعادة ضبط ORION ومسح كل شيء؟',
- s3_theme:'المظهر',s3_look:'الشكل',s3_look_d:'شكل النظام وعمقه بالكامل.',
- s3_wall:'الخلفية',s3_fs:'حجم النص',s3_acc:'لون التمييز',
- s3_snap:'تثبيت النوافذ',s3_snap_d:'اسحب النافذة إلى حافة أو زاوية لتثبتها.',
- s3_assist:'مساعدة التثبيت',s3_assist_d:'تقترح النوافذ الأخرى للجانب الفارغ.',
- s3_fly:'تخطيطات التثبيت',s3_fly_d:'مرّر فوق زر التكبير لاختيار تخطيط.',
- s3_minws:'مساحات العمل',s3_minws_d:'يبقى هذا العدد على الأقل متاحًا.',
- s3_anim:'الحركة',s3_anim_d:'حركة النوافذ واللوحات.',
- s3_dsize:'حجم الدوك',s3_hide:'إخفاء الدوك تلقائيًا',s3_badges:'شارات الدوك',s3_mag:'التكبير',s3_mag_d:'تكبر الأيقونات تحت المؤشر.',
- s3_src_apps:'التطبيقات',s3_src_win:'النوافذ المفتوحة',s3_src_set:'الإعدادات',s3_src_files:'الملفات',
- s3_src_notes:'الملاحظات',s3_src_clip:'الحافظة',s3_src_act:'الإجراءات',s3_src_calc:'الحاسبة والوحدات',s3_src_cmd:'أوامر الطرفية',
- s3_dnd:'عدم الإزعاج',s3_focus:'وضع التركيز',s3_focus_d:'ساعات هادئة لكل وضع؛ القائمة تقول أي تطبيقات يُسمح لها.',
- s3_mute:'إشعارات التطبيقات',s3_test:'أرسل إشعارًا تجريبيًا',s3_nclear:'مسح سجل الإشعارات',
- s3_keys_d:'اضغط اختصارًا ثم اضغط المفاتيح الجديدة. صيغة Super تبقى كما هي، وصيغة Ctrl+Alt لك.',
- s3_kreset:'إعادة ضبط الاختصارات',s3_kpress:'اضغط الاختصار الجديد، أو Esc للإلغاء.',
- s3_clip:'سجل الحافظة',s3_clipmax:'حجم السجل',s3_cbclear:'مسح سجل الحافظة',
- s3_fused:'المساحة المستخدمة',s3_open:'فتح',
- s3_capfmt:'صيغة الصورة',s3_capsave:'تُحفظ الصور في',s3_shot:'التقط الشاشة',
- s3_capnote:'تسجيل الشاشة يحتاج مصدرًا تختاره في نافذة المتصفح. لا يستطيع المتصفح تسجيل نافذة خارج هذه الصفحة.',
- s3_bright:'السطوع',s3_night:'الإضاءة الليلية',s3_warm:'الدفء',s3_vol:'الصوت',s3_snd:'الأصوات',
- s3_awake:'إبقاء الشاشة مضاءة',s3_awake_d:'يمنع الشاشة من الدخول في السكون ما دامت الواجهة مفتوحة. يحتاج متصفحًا يدعم قفل الإيقاظ.',s3_awake_no:'هذا المتصفح لا يستطيع إبقاء الشاشة مضاءة.',
- storage_full:'الذاكرة ممتلئة، لم يُحفظ هذا التغيير.',
- s3_screen:'الشاشة',s3_screen_d:'المتصفح يبلّغ بهذا الحجم ولا يستطيع تغيير دقة الشاشة أو معدل تحديثها.',
- s3_name:'اسمك',s3_save:'حفظ',s3_pw:'كلمة مرور جديدة',s3_pw_d:'اتركها فارغة للإبقاء على الحالية.',
- s3_lock:'اقفل الآن',s3_signout:'تسجيل الخروج',
- s3_perm:'الأذونات',s3_perm_d:'ما منحه هذا المتصفح لهذه الصفحة الآن.',
- s3_p_cam:'الكاميرا',s3_p_mic:'الميكروفون',s3_p_geo:'الموقع',s3_p_notif:'الإشعارات',s3_p_clip:'قراءة الحافظة',
- s3_p_granted:'مسموح',s3_p_denied:'محجوب',s3_p_prompt:'يسأل',s3_p_na:'لا يبلّغ عنه المتصفح',
- s3_p_ask:'اسأل المتصفح',s3_p_ask_d:'يفتح طلب المتصفح للكاميرا والميكروفون.',
- s3_hc:'تباين عالٍ',s3_bigcur:'مؤشر كبير',s3_rm:'تقليل الحركة',s3_rm_d:'يوقف الحركة غير الضرورية، بما فيها الإطار الأول.',
- s3_clk24:'ساعة 24',s3_secs:'إظهار الثواني',
- s3_accnote:'قارئات الشاشة تقرأ الصفحة عبر المتصفح؛ كل عنصر هنا له اسم ودور.',
- s3_limits:'الحدود',s3_limits_d:'ما لا يدّعي ORION أنه يفعله، وما يفعله بدلًا منه.',
- s3_lim_body:'ORION يعمل داخل متصفح، فبعض الأشياء ملك المتصفح لا ملكه. لا يستطيع تغيير دقة الشاشة أو معدل تحديثها، ولا تهيئة قرص، ولا تثبيت تعريف، ولا البقاء بعد إغلاق التبويب. لا يسجّل نافذة خارج الصفحة، ولا يقرأ الحافظة دون ضغطتك. وما يفعله بدلًا من ذلك: يحفظ إعداداتك ويعيدها قبل أول إطار، ويحفظ كل ملف وملاحظة في مساحته مع تصدير، ويعرض حالة الأذونات الحقيقية بدل ادّعاء غيرها، ويحفظ عملك أثناء الكتابة فلا يضيع شيء بإغلاق التبويب.'
-};
-Object.assign(L.en,MIX3EN);Object.assign(L.ar,MIX3AR);
+
+Object.assign(L.en,MIX3EN);
 
 /* ---- small guards so the Settings switches are real, not stored and ignored ---- */
 const _rb3=rebuildKB;rebuildKB=function(){const m=(S.settings.mx||{}).kb||{};KB.length=0;SC.forEach(s=>{const ks=s.keys.map(k=>/^Ctrl\+Alt/.test(k)&&m[s.id]?m[s.id]:k);ks.forEach(c=>{if(c==='Super')return;KB.push({c:c.replace('Shift+Shift+','Shift+'),s})})})};
@@ -5866,23 +5812,8 @@ const MIX5EN={
  dr_recovered:'Unsaved text was recovered',dr_restore:'Restore',dr_discard:'Discard',
  upd_manual:'Update available. ORION will not restart on its own; apply it when you are ready.'
 };
-const MIX5AR={
- s3_storage:'تفاصيل التخزين',s3_storage_d:'ما تستهلكه كل مجلداتك بالبايت الحقيقي.',
- s3_snapmake:'احفظ نسخة من الإعدادات',s3_snapmake_d:'يحفظ الشكل والdock والتفضيلات الحالية لتعود إليها.',
- s3_snaprest:'استعد نسخة',s3_snaprest_d:'اختر واحدة من آخر خمس نسخ.',
- s3_repair:'إصلاح ORION',s3_repair_d:'يفحص مجلد المستخدم والملاحظات والإعدادات والمسودات ويصلح ما يستطيع.',
- stg_title:'التخزين',stg_total:'المستخدم في هذا المتصفح',stg_free:'متاح',stg_none:'لا يوجد شيء محفوظ بعد.',
- stg_close:'إغلاق',stg_quota:'حصة المتصفح',
- sn_title:'النسخ',sn_none:'لا نسخ بعد. احفظ واحدة أولًا.',
- sn_saved:'تم حفظ النسخة',sn_restored:'تم الاسترجاع',sn_restore:'استعادة',sn_when:'الوقت',
- rp_title:'الإصلاح',rp_run:'افحص الآن',rp_none:'لا مشاكل.',rp_fixed:'تم الإصلاح',rp_ok:'سليم',rp_need:'يحتاج انتباه',
- rp_home:'مجلد المستخدم',rp_notes:'مجلد الملاحظات',rp_set:'قيم الإعدادات',rp_win:'قائمة النوافذ',rp_draft:'المسودات المحفوظة',rp_store:'تخزين المتصفح',rp_okbtn:'تم',
- crash_title:'هذا التطبيق توقف',crash_body:'حدث خطأ فأُغلق وحده وبقي بقية النظام يعمل. لم يتأثر شيء آخر.',
- crash_restart:'أعد تشغيل التطبيق',crash_close:'أغلق النافذة',
- dr_recovered:'تم استرجاع نص غير محفوظ',dr_restore:'استرجاع',dr_discard:'تجاهل',
- upd_manual:'يوجد تحديث. ORION لا يعيد التشغيل من نفسه؛ طبّقه عندما تكون جاهزًا.'
-};
-Object.assign(L.en,MIX5EN);Object.assign(L.ar,MIX5AR);
+
+Object.assign(L.en,MIX5EN);
 
 const _cp5=closePanels;closePanels=function(){_cp5();['stgp','snp','rpp'].forEach(id=>{const e=$('#'+id);if(e)e.remove()})};
 /* ---------- 1. app crash isolation ---------- */

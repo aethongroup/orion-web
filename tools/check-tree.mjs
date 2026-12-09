@@ -623,6 +623,36 @@ try {
 } catch (e) {
   fails.push('build.json is missing or unreadable: ' + e.message);
 }
+// The page still carries Arabic literals, but they are no longer a second source: every one of them
+// must equal the pack's value for the same key. A string fixed in one copy and not the other is how the
+// page came to have two different Arabics in it, so drift fails here rather than in his eyes.
+try {
+  const arPack = JSON.parse(readFileSync(join(root, 'lang', 'ar.json'), 'utf8'));
+  let inline = 0, drift = [];
+  const re = /\bar\s*:\s*\{/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const start = html.indexOf('{', m.index);
+    let depth = 0, i = start;
+    for (; i < html.length; i++) {
+      if (html[i] === '{') depth++;
+      else if (html[i] === '}') { depth--; if (!depth) break; }
+    }
+    const body = html.slice(start, i + 1);
+    const pair = /([A-Za-z_][A-Za-z0-9_]*)\s*:\s*'((?:[^'\\]|\\.)*)'/g;
+    let pm;
+    while ((pm = pair.exec(body))) {
+      const k = pm[1], v = pm[2];
+      if (!(k in arPack)) continue;
+      inline++;
+      if (arPack[k] !== v) drift.push(k);
+    }
+  }
+  if (drift.length) fails.push('inline Arabic has drifted from lang/ar.json in ' + drift.length + ' keys (' + drift.slice(0, 5).join(', ') + ') - fix the pack, then regenerate the inline copy');
+  else console.log('check-tree: inline Arabic agrees with lang/ar.json (' + inline + ' values)');
+} catch (e) {
+  fails.push('inline Arabic check could not run: ' + e.message);
+}
 if (fails.length) {
   console.error('check-tree FAILED:');
   for (const f of fails) console.error(' - ' + f);

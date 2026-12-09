@@ -2546,7 +2546,14 @@ html.light[data-glass] #launcher{background:linear-gradient(180deg,rgba(255,255,
    the appearance keys pos and grp; drives the appended CSS.
    ============================================================ */
 (function(){
-function apTr(en,ar){try{return (S&&S.lang)==='ar'?ar:en}catch(e){return en}}
+/* One source for every language, not an Arabic literal beside an English one.
+   apTr used to return the Arabic literal when the language was Arabic and plain English for everyone
+   else, so 96 languages read English from these call sites however complete their pack was. It asks the
+   dictionary now: the English string is looked up to its key, the key is read from the current language,
+   and only a key the language does not carry falls back to English. */
+var __EN2KEY=null;
+function enKey(s){try{if(!__EN2KEY){__EN2KEY=Object.create(null);for(var k in L.en){var v=L.en[k];if(typeof v==='string'&&!(v in __EN2KEY))__EN2KEY[v]=k}}return __EN2KEY[s]||null}catch(e){return null}}
+function apTr(en,ar){try{var k=enKey(en);if(k){var d=(L&&L[S&&S.lang||'en'])||{};var v=d[k];if(typeof v==='string'&&v&&v!==en)return v}return en}catch(e){return en}}
 var tr=apTr;
 var AP_BARS=[[1,'Square','مربّع'],[2,'Pill','كبسولة'],[3,'Daylight','نهاري'],[4,'Mono','أحادي'],[5,'OLED','أسود'],[6,'Neumorph','ناعم'],[7,'Brutalist','خشن'],[8,'Glass','زجاج'],[9,'Paper','ورقي'],[10,'Chrome','معدني'],[11,'Slab','بلاطة'],[12,'Cloud','سحابة'],[13,'Linen','كتّان'],[14,'Mist','ضباب'],[15,'Dusk','غسق'],[16,'Pearl','لؤلؤ'],[20,'Ink','حبر']];
 var AP_WINS=[[1,'Toolbar row','صفّ أدوات'],[2,'Sidebar + content','شريط جانبي'],[3,'Tabs in the title bar','تبويبات'],[4,'Breadcrumb + list','مسار وقائمة'],[5,'Menu bar + status','قائمة وحالة'],[6,'Icon rail + list','شريط أيقونات'],[7,'List + preview','قائمة ومعاينة'],[8,'Floating toolbar','أدوات عائمة'],[9,'Settings split','إعدادات مقسّمة'],[10,'Card grid','شبكة بطاقات'],[11,'Tabs + sidebar','تبويبات وشريط'],[12,'Rail + reading','أيقونات وقراءة'],[13,'Menu + toolbar','قائمة وأدوات'],[14,'Sidebar + cards','شريط وبطاقات'],[15,'Breadcrumb + preview','مسار ومعاينة'],[16,'Toolbar + list','أدوات وقائمة'],[17,'Tabs + toolbar','تبويبات وأدوات'],[18,'Rail + list + preview','ثلاثة أعمدة'],[19,'Menu + sidebar','قائمة وشريط'],[20,'Cards + inspector','بطاقات وتفصيل']];
@@ -2944,7 +2951,7 @@ const L={en:{
  i_title:'جارٍ تثبيت ORION',i_sub:'أبقِ هذه الصفحة مفتوحة. سيستغرق الأمر لحظات.',
  s1:'تجهيز القرص',s2:'إنشاء الأقسام',s3:'تهيئة قسم النظام',s4:'نسخ ملفات النظام',s5:'تثبيت التطبيقات',s6:'إنشاء حسابك',s7:'ضبط اللغة',s8:'تثبيت محمّل الإقلاع',
  f_title:'تم تثبيت ORION',f_sub:'كل شيء جاهز. أعد التشغيل لبدء ORION من القرص الذي جهّزته.',f_rs:'إعادة التشغيل الآن',
- undo_title:'جارٍ التراجع عن التغييرات…',cancel:'إلغاء',back:'رجوع',next:'التالي',install:'تثبيت',ok:'حسنًا',save:'حفظ',delete:'حذف',rename:'إعادة تسمية',open:'فتح',close:'إغلاق',create:'إنشاء',
+ undo_title:'جارٍ التراجع عن التغييرات…',cancel:'إلغاء',back:'رجوع',next:'التالي',install:'تثبيت',ok:'حسنًا',save:'حفظ',delete:'حذف',rename:'إعادة تسمية',open:'{v1} فتح',close:'إغلاق',create:'إنشاء',
  q_title:'الخروج من المثبّت؟',q_body:'لن يتم تثبيت شيء. يمكنك البدء من جديد في أي وقت.',q_yes:'خروج',q_no:'متابعة',q_body2:'يتوقف التثبيت وتُزال التغييرات التي تمت حتى الآن.',
  cancelled:'أُلغي التثبيت. لم يتغيّر شيء.',
  lg_title:'أهلًا بعودتك',lg_pass:'كلمة المرور',lg_in:'تسجيل الدخول',lg_bad:'كلمة المرور غير صحيحة.',lg_hint:'لا توجد كلمة مرور. سجّل الدخول مباشرة.',
@@ -2957,11 +2964,11 @@ const L={en:{
  st_namechg:'الاسم المعروض',st_passchg:'كلمة مرور جديدة (اتركها فارغة لإزالتها)',st_apply:'تطبيق',st_saved:'تم الحفظ',st_reset:'إعادة ضبط ORION',st_reset_q:'سيُمسح التثبيت وملفاتك وملاحظاتك وإعداداتك ويعود النظام إلى المثبّت.',st_reset_s:'مسح كل شيء والبدء من جديد',
  w_nebula:'سديم',w_aurora:'شفق',w_ember:'جمر',w_void:'فراغ',
  m_cpu:'حِمل الواجهة (تأخر حلقة الأحداث)',m_mem:'الذاكرة',m_disk:'القرص',m_net:'الشبكة',m_proc:'العمليات',m_sys:'النظام',m_cores:'أنوية المعالج',m_ram:'ذاكرة الجهاز',m_heap:'ذاكرة جافاسكربت',m_batt:'البطارية',m_up:'مدة التشغيل',m_boots:'مرات الإقلاع',m_disk_used:'المستخدم من ORION',m_quota:'حصة المتصفح',m_end:'إنهاء',m_na:'غير متاح',m_online:'متصل',m_offline:'غير متصل',m_charging:'قيد الشحن',m_ver:'الإصدار',m_host:'الجهاز',m_pid:'المعرّف',
- ab_sub:'استوديو الفيديو والتصميم · منتج من مجموعة DATUM التقنية',ab_ver:'الإصدار',ab_real:'معاينة داخل المتصفح لسطح مكتب ORION. تعمل بالكامل على جهازك.',
+ ab_sub:'استوديو الفيديو والتصميم · منتج من DATUM Technology Group',ab_ver:'الإصدار',ab_real:'معاينة داخل المتصفح لسطح مكتب ORION. تعمل بالكامل على جهازك.',
  c_clear:'C',
  pw_title:'الطاقة',on:'يعمل',off:'متوقف',
  lang_toast:'تم تغيير اللغة',theme_toast:'تم تغيير السمة',saved_toast:'تم الحفظ',
- sess:'الجلسة',welcome_back:'أهلًا، {n}'
+ sess:'الجلسة',welcome_back:'أهلاً بك، {n}'
 }};
 let S=null;
 /* a language loaded at runtime is not in L yet on the first tick: fall back to English, then to the key,
@@ -5493,16 +5500,16 @@ registerStrings({
  },
  ar:{
   cat_perf:'الأداء',
-  s3_p_prof:'الوضع',s3_p_prof_d:'الافتراضي في كل تنصيب ORION، وORION بيطبقه على الكمبيوتر وقت التشغيل',
+  s3_p_prof:'الملف الشخصي',s3_p_prof_d:'افتراضي في كل تثبيت لـ ORION؛ يطبقه ORION عند الإقلاع على الكمبيوتر',
   s3_p_max:'أقصى أداء',
-  s3_p_state:'الحالة على الكمبيوتر ده',s3_p_state_d:'مقروءة من ORION نفسه، مش سويتش محفوظ',
-  s3_p_reading:'بيقرأ...',s3_p_unread:'مش مقروءة من تاب المتصفح ده',
-  s3_p_nofreq:'النواة مش بتعرض تحكم في التردد',
-  s3_p_turbo:'التيربو',s3_p_on:'شغال',s3_p_off:'مقفول',
-  s3_p_cores:'أنوية المعالج',s3_p_cores_d:'رقم المتصفح ده عن الجهاز، مش قراءة من الماكينة',
-  s3_p_mem:'الذاكرة',s3_p_mem_d:'رقم المتصفح ده عن الجهاز، مش قراءة من الماكينة',
-  s3_p_verify:'تحقق من الحالة',s3_p_check:'افحص دلوقتي',s3_p_checking:'بيفحص الكمبيوتر',
-  s3_p_note:'ORION بيشتغل بأقصى أداء افتراضيًا: كل أنوية المعالج شغالة، التردد على أعلى حاجة المعالج يقدر عليها، التيربو مفتوح، ومفيش سياسة توفير طاقة بتبطّأه. الوضع ده ORION بيطبقه على الكمبيوتر وقت التشغيل. تاب المتصفح مش يقدر يقرأ أو يغيّر معالج الجهاز اللي شغال عليه، فجوه المتصفح الصفحة دي بتعرض بس اللي تقدر تقيسه.'
+  s3_p_state:'الحالة على هذا الكمبيوتر',s3_p_state_d:'مقروءة من ORION نفسه، وليست مفتاحاً مخزناً',
+  s3_p_reading:'جاري القراءة...',s3_p_unread:'غير قابل للقراءة من علامة تبويب المتصفح هذه',
+  s3_p_nofreq:'النواة لا تكشف عن التحكم في التردد',
+  s3_p_turbo:'تيربو',s3_p_on:'تشغيل',s3_p_off:'إيقاف',
+  s3_p_cores:'المعالجات المنطقية',s3_p_cores_d:'رقم هذا المتصفح للجهاز، وليس قراءة للجهاز نفسه',
+  s3_p_mem:'الذاكرة',s3_p_mem_d:'رقم هذا المتصفح للجهاز، وليس قراءة للجهاز نفسه',
+  s3_p_verify:'التحقق من الحالة',s3_p_check:'تحقق الآن',s3_p_checking:'جاري فحص الكمبيوتر',
+  s3_p_note:'يعمل ORION بأقصى أداء افتراضياً: كل نواة في المعالج تعمل، ويبقى التردد عند أعلى مستوى يسمح به المعالج، ووضع التيربو مفعل، ولا توجد سياسة توفير طاقة تبطئه. يتم تطبيق هذا الملف الشخصي بواسطة ORION على الكمبيوتر عند بدء التشغيل. لا يمكن لعلامة تبويب المتصفح قراءة أو تغيير معالج الجهاز الذي تعمل عليه، لذا في المتصفح تعرض هذه الصفحة فقط ما يمكنها قياسه.'
  }
 });
 
@@ -6020,7 +6027,7 @@ setTimeout(()=>{
   },
   css:'.app-net{background:var(--bg2)!important;color:var(--tx)}.app-net .nets.bad{color:var(--bad)}.app-net .nethd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.86em}.app-net .nethd span{color:var(--tx2)}.app-net .nettbl{overflow:auto;height:calc(100% - 44px)}.app-net .netr{display:grid;grid-template-columns:14px 74px 58px 1fr 50px 54px;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);font-size:.78em;font-family:ui-monospace,Menlo,monospace;align-items:center}.app-net .netu{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}.app-net .nets{text-align:end}.app-net .netk{font-weight:700;color:var(--tx2)}.app-net .netr.fail{background:repeating-linear-gradient(135deg,rgba(255,95,109,.10) 0 6px,transparent 6px 12px);box-shadow:inset 3px 0 0 var(--bad)}.app-net .netr.fail .netk{color:var(--bad)}.app-net .nets.ok{color:var(--ok)}.app-net .netd{text-align:end;color:var(--tx2)}.app-net .netempty{display:grid;place-items:center;height:calc(100% - 44px);color:var(--tx2);font-size:.9em;padding:0 24px;text-align:center}'});
  registerStrings({en:{net_title:'Network',net_entries:'entries',net_none:'No requests from the shell yet. This page records only traffic ORION itself makes; it cannot see what other tabs or apps do.'},
-  ar:{net_title:'الشبكة',net_entries:'مدخل',net_none:'لا توجد طلبات من الواجهة بعد. تسجّل هذه الصفحة حركة ORION نفسه فقط، ولا ترى ما تفعله التبويبات أو التطبيقات الأخرى.'}});
+  ar:{net_title:'الاتصال بالشبكة',net_entries:'إدخالات',net_none:'لا توجد طلبات من الصدفة بعد. تسجل هذه الصفحة حركة المرور التي يقوم بها ORION فقط؛ ولا يمكنها رؤية ما تفعله علامات التبويب أو التطبيقات الأخرى.'}});
 },0);
 
 /* ===== ORION apps: image viewer, PDF viewer, clock and calendar, weather, browser, media player ===== */
@@ -6054,14 +6061,14 @@ setTimeout(()=>{
       br_frame_note:'Some sites do not allow themselves to be shown inside another page. If the area stays empty, use Open externally.',
       md_title:'Media player',md_none:'No audio or video in Files yet.'},
     ar:{
-      v_title:'عارض الصور',v_none:'لا توجد صور في الملفات بعد.',v_fit:'ملاءمة',v_actual:'الحجم الحقيقي',
-      pdf_title:'عارض PDF',pdf_none:'لا توجد ملفات PDF في الملفات بعد.',pdf_open:'فتح في تبويب جديد',
+      v_title:'عارض الصور',v_none:'لا توجد صور في الملفات بعد.',v_fit:'ملاءمة',v_actual:'الحجم الفعلي',
+      pdf_title:'عارض PDF',pdf_none:'لا توجد ملفات PDF في الملفات بعد.',pdf_open:'فتح في علامة تبويب جديدة',
       clk_title:'الساعة',clk_today:'اليوم',
-      wx_title:'الطقس',wx_loading:'جارٍ قراءة الطقس...',wx_fail:'تعذّر الوصول إلى خدمة الطقس.',wx_retry:'إعادة المحاولة',
-      wx_wind:'الريح',wx_hum:'الرطوبة',wx_feels:'الإحساس',wx_place:'القاهرة',wx_clear:'صافٍ',wx_partly:'غائم جزئيًا',wx_fog:'ضباب',wx_rain:'مطر',wx_snow:'ثلج',wx_showers:'زخات مطر',wx_storm:'عاصفة رعدية',
-      br_title:'المتصفح',br_go:'اذهب',br_hint:'اكتب عنوانًا',br_ext:'فتح خارجي',br_ext_h:'لم يتم تأكيد التحميل',br_ext_d:'لم يستطع ORION تأكيد تحميل هذه الصفحة. قد يكون الموقع لا يسمح بعرضه داخل صفحة أخرى، أو قد تكون الشبكة قد تعطّلت. افتحه في تبويب متصفح كامل للتحقق.',br_ext_btn:'فتح خارجي',
-      br_frame_note:'بعض المواقع لا تسمح بعرضها داخل صفحة أخرى. إن بقيت المساحة فارغة فاستخدم الفتح الخارجي.',
-      md_title:'مشغّل الوسائط',md_none:'لا يوجد صوت أو فيديو في الملفات بعد.'}});
+      wx_title:'الطقس',wx_loading:'جاري قراءة الطقس...',wx_fail:'تعذر الوصول إلى خدمة الطقس.',wx_retry:'حاول مجدداً',
+      wx_wind:'الرياح',wx_hum:'الرطوبة',wx_feels:'درجة الحرارة المحسوسة',wx_place:'القاهرة',wx_clear:'صافٍ',wx_partly:'غائم جزئياً',wx_fog:'ضباب',wx_rain:'مطر',wx_snow:'ثلج',wx_showers:'زخات مطر',wx_storm:'عاصفة رعدية',
+      br_title:'المتصفح',br_go:'انتقال',br_hint:'اكتب عنواناً',br_ext:'فتح خارجياً',br_ext_h:'لم يتم تأكيد التحميل',br_ext_d:'لم يتمكن ORION من تأكيد تحميل هذه الصفحة. قد لا يسمح الموقع بعرضه داخل صفحة أخرى، أو قد يكون هناك فشل في الشبكة. افتحه في علامة تبويب متصفح كاملة للتحقق.',br_ext_btn:'فتح خارجياً',
+      br_frame_note:'بعض المواقع لا تسمح بعرضها داخل صفحة أخرى. إذا ظلت المنطقة فارغة، استخدم فتح خارجياً.',
+      md_title:'مشغل الوسائط',md_none:'لا يوجد صوت أو فيديو في الملفات بعد.'}});
 
   var CSS='.app-view,.app-pdf,.app-clock,.app-weather,.app-browse,.app-media{display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--bg2);color:var(--tx);box-sizing:border-box}'+
    '.app-view{flex-direction:row}'+
@@ -6607,21 +6614,21 @@ setTimeout(()=>{
       st_pin:'Pin to dock',st_unpin:'Unpin',st_open:'Open',st_search:'Search applications',st_count:'{n}',
       sh_full:'Full screen',sh_area:'Area',sh_win:'Window',sh_delay:'Delay',sh_note:'The capture is drawn from the page itself, so it shows ORION exactly as it is on screen.',
       sh_gallery:'Screenshots in ~/Pictures',sh_none:'No screenshots yet.'},
-    ar:{cam_start:'تشغيل الكاميرا',cam_stop:'إيقاف الكاميرا',cam_shot:'التقاط صورة',cam_switch:'تبديل الكاميرا',
-      cam_off:'الكاميرا متوقفة.',cam_off2:'شغّلها لترى صورة حيّة. يطلب ORION الجهاز من المتصفح، ولا يُسجَّل شيء قبل أن تلتقط صورة.',
-      cam_nocam:'تعذّر فتح الكاميرا.',cam_why:'اسمح بالكاميرا لهذه الصفحة عندما يسأل المتصفح. الصفحة على http غير المشفّر لا تستطيع استخدام الكاميرا.',
-      cam_unsup:'هذا المتصفح لا يمنح الصفحات وصولًا إلى الكاميرا.',cam_denied:'منع المتصفح الوصول إلى الكاميرا. اسمح بها لهذه الصفحة ثم حاول مجددًا.',
-      cam_insecure:'هذه الصفحة على http غير المشفّر، لذا لن يفتح المتصفح كاميرا عليها.',
-      cam_wait:'الكاميرا ما زالت تعمل.',cam_saved:'حُفظت {p}',cam_savefail:'تعذّر حفظ الصورة.',
-      cam_photos:'الصور في ‎~/Pictures',cam_none:'لا صور بعد.',
-      arc_new:'أرشيف جديد',arc_extract:'استخراج',arc_none:'لا أرشيفات في مجلدك الرئيسي.',arc_pick:'اختر أرشيفًا لترى ما بداخله.',
-      arc_working:'جارٍ العمل...',arc_err:'تعذّرت قراءة الأرشيف.',arc_empty:'لا يوجد ما يُؤرشف في هذا المجلد.',
-      arc_created:'كُتب {p} وفيه {n} ملفًا',arc_extracted:'استُخرج {n} ملفًا إلى {p}',
-      arc_name:'العنصر',arc_size:'الحجم',arc_meth:'الطريقة',arc_defl:'مضغوط',arc_store:'مخزّن',
-      st_note:'كل التطبيقات هنا مثبّتة على هذا الجهاز. التثبيت في الشريط يضعها في الشريط فقط؛ لا يُنزَّل شيء ولا يُحذف شيء.',
-      st_pin:'تثبيت في الشريط',st_unpin:'إلغاء التثبيت',st_open:'فتح',st_search:'ابحث في التطبيقات',st_count:'{n} تطبيقًا',
-      sh_full:'الشاشة كاملة',sh_area:'منطقة',sh_win:'نافذة',sh_delay:'تأخير',sh_note:'تُرسم اللقطة من الصفحة نفسها، فتُظهر ORION كما هو على الشاشة.',
-      sh_gallery:'اللقطات في ‎~/Pictures',sh_none:'لا لقطات بعد.'}});
+    ar:{cam_start:'بدء الكاميرا',cam_stop:'إيقاف الكاميرا',cam_shot:'التقاط صورة',cam_switch:'تبديل الكاميرا',
+      cam_off:'الكاميرا متوقفة.',cam_off2:'ابدأها لرؤية صورة حية. يطلب ORION من المتصفح الوصول للجهاز؛ لا يتم تسجيل أي شيء حتى تلتقط صورة.',
+      cam_nocam:'تعذر فتح الكاميرا.',cam_why:'اسمح للكاميرا لهذه الصفحة عندما يطلب المتصفح ذلك. الصفحة المقدمة عبر http عادي لا يمكنها استخدام الكاميرا.',
+      cam_unsup:'هذا المتصفح لا يمنح الصفحات حق الوصول إلى الكاميرا.',cam_denied:'حظر المتصفح الوصول إلى الكاميرا. اسمح للكاميرا لهذه الصفحة، ثم حاول مرة أخرى.',
+      cam_insecure:'يتم تقديم هذه الصفحة عبر http عادي، لذا لن يفتح المتصفح الكاميرا عليها.',
+      cam_wait:'الكاميرا لا تزال قيد التشغيل.',cam_saved:'تم حفظ {p}',cam_savefail:'تعذر حفظ الصورة.',
+      cam_photos:'الصور في ~/Pictures',cam_none:'لا توجد صور بعد.',
+      arc_new:'أرشيف جديد',arc_extract:'استخراج',arc_none:'لا توجد أرشيفات في مجلدك الرئيسي.',arc_pick:'اختر أرشيفاً لرؤية ما بداخله.',
+      arc_working:'جاري العمل...',arc_err:'تعذر قراءة الأرشيف.',arc_empty:'لا يوجد شيء لأرشفته في هذا المجلد.',
+      arc_created:'تم إنشاء {p} بـ {n}',arc_extracted:'تم استخراج {n} إلى {p}',
+      arc_name:'العنصر',arc_size:'الحجم',arc_meth:'الطريقة',arc_defl:'ضغط',arc_store:'مخزن',
+      st_note:'كل تطبيق هنا مثبت بالفعل على هذا الجهاز. التثبيت يضعه في الشريط؛ لا يتم تنزيل أو إزالة أي شيء.',
+      st_pin:'تثبيت في الشريط',st_unpin:'إلغاء التثبيت من الشريط',st_open:'فتح',st_search:'البحث في التطبيقات',st_count:'{n}',
+      sh_full:'ملء الشاشة',sh_area:'منطقة',sh_win:'نافذة',sh_delay:'تأخير',sh_note:'يتم سحب الالتقاط من الصفحة نفسها، لذا فهو يظهر ORION تماماً كما هو على الشاشة.',
+      sh_gallery:'لقطات الشاشة في ~/Pictures',sh_none:'لا توجد لقطات شاشة بعد.'}});
 
   /* ================= language picker ================= */
   function langCodes(){
@@ -6729,9 +6736,9 @@ setTimeout(()=>{
   registerStrings({en:{lng_title:'Language',lng_close:'Close',lng_search:'Search languages',
       lng_total:'{n} · {m} with a translation',lng_total2:'{n} · {f} complete · {p} partial',lng_source:'Source language',
       lng_cover:'{n} of {m} strings translated',lng_set:'Language set to {l}',lng_change:'Change language'},
-    ar:{lng_title:'اللغة',lng_close:'إغلاق',lng_search:'ابحث في اللغات',
-      lng_total:'{n} لغة · {m} منها مترجمة',lng_total2:'{n} لغة · {f} مكتملة · {p} جزئية',lng_source:'اللغة الأصلية',
-      lng_cover:'{n} من {m} نصًا مترجمة',lng_set:'تم ضبط اللغة على {l}',lng_change:'تغيير اللغة'}});
+    ar:{lng_title:'اللغة',lng_close:'إغلاق',lng_search:'البحث في اللغات',
+      lng_total:'{n} · منها {m} مترجمة',lng_total2:'{n} · مكتملة: {f} · جزئية: {p}',lng_source:'اللغة المصدر',
+      lng_cover:'ترجمة {n} من {m}',lng_set:'تم ضبط اللغة على {l}',lng_change:'تغيير اللغة'}});
 
 
   /* ---------- language data: loaded on demand, English fallback ---------- */
@@ -6836,9 +6843,9 @@ registerStrings({
   rc_norm:'Start normally',rc_norm_d:'Clears safe mode and returns to the usual desktop.',
   rc_reset:'Reset this device',rc_reset_d:'Erases the local profile, files and settings and returns to setup. ORION has no account server, so a forgotten password can only be solved this way.',
   rc_reset_q:'Erase everything on this device and return to setup?'},
- ar:{rc_open:'خيارات الاستعادة',rc_safe:'البدء في الوضع الآمن',rc_safe_d:'يبدأ التشغيل مع إيقاف عمود الودجات وتكبير الشريط، عندما يتعطل شيء على سطح المكتب.',
-  rc_norm:'البدء بشكل طبيعي',rc_norm_d:'يلغي الوضع الآمن ويعود لسطح المكتب المعتاد.',
-  rc_reset:'إعادة ضبط الجهاز',rc_reset_d:'يمسح الملف الشخصي والملفات والإعدادات ويعيدك إلى الإعداد. لا يوجد خادم حساب في ORION، لذا كلمة المرور المنسية لا تُحل إلا بهذه الطريقة.',
+ ar:{rc_open:'خيارات الاسترداد',rc_safe:'ابدأ في الوضع الآمن',rc_safe_d:'يعمل مع إيقاف تشغيل عمود الأدوات وتكبير الرصيف، في حال حدوث خلل في سطح المكتب.',
+  rc_norm:'ابدأ بشكل طبيعي',rc_norm_d:'يمسح الوضع الآمن ويعود إلى سطح المكتب المعتاد.',
+  rc_reset:'إعادة تعيين هذا الجهاز',rc_reset_d:'يمسح الملف الشخصي المحلي والملفات والإعدادات ويعود إلى الإعداد. لا يملك ORION خادم حسابات، لذا لا يمكن حل مشكلة نسيان كلمة المرور إلا بهذه الطريقة.',
   rc_reset_q:'مسح كل شيء على هذا الجهاز والعودة إلى الإعداد؟'}});
 
 /* ---------- install preflight: real checks before anything is written ---------- */
@@ -6854,12 +6861,12 @@ registerStrings({
    pf_css:'Rendering features',pf_css_ok:'backdrop blur and CSS grid are supported',pf_css_bad:'no backdrop blur, surfaces will look flat',
    pf_stage:'Install manifest',pf_stage_ok:'staged and read back, ready to commit',pf_stage_bad:'could not be staged, so install stays disabled',pf_net:'Network',pf_net_on:'online',pf_net_off:'offline, install still works',
    pf_lang:'Browser language'},
-  ar:{pf_title:'قبل كتابة أي شيء',pf_sub:'فحوص حقيقية على هذا المتصفح. لا يتم التثبيت حتى تنجح كل الفحوص المانعة.',
-   pf_ok:'ناجح',pf_warn:'ملاحظة',pf_fail:'مانع',pf_rerun:'افحص مرة أخرى',pf_blocked:'فشل فحص مانع، لذا يبقى التثبيت معطلاً.',
-   pf_store:'تخزين الملف الشخصي',pf_store_ok:'يكتب ويقرأ بشكل صحيح',pf_store_bad:'هذا المتصفح يرفض التخزين المحلي، فلا يمكن حفظ أي شيء',
-   pf_quota:'المساحة المتاحة',pf_quota_d:'من الحصة متاحة للملفات والإعدادات',
-   pf_css:'خصائص العرض',pf_css_ok:'تمويه الخلفية وشبكة CSS مدعومان',pf_css_bad:'لا يوجد تمويه خلفية، ستبدو الأسطح مسطحة',
-   pf_stage:'بيان التثبيت',pf_stage_ok:'جُهّز وقُرئ مرة أخرى، جاهز للتثبيت',pf_stage_bad:'تعذّر تجهيزه، لذا يبقى التثبيت معطلاً',pf_net:'الشبكة',pf_net_on:'متصل',pf_net_off:'غير متصل، والتثبيت يعمل',
+  ar:{pf_title:'قبل أن نكتب أي شيء',pf_sub:'فحوصات حقيقية مقابل هذا المتصفح. لا يتم تثبيت أي شيء حتى يتم اجتياز كل فحوصات الحظر.',
+   pf_ok:'اجتياز',pf_warn:'ملاحظة',pf_fail:'محظور',pf_rerun:'تحقق مرة أخرى',pf_blocked:'فشل فحص الحظر، لذا يظل التثبيت معطلاً.',
+   pf_store:'تخزين الملف الشخصي',pf_store_ok:'تتم الكتابة والقراءة بشكل صحيح',pf_store_bad:'يرفض هذا المتصفح التخزين المحلي، لذا لا يمكن حفظ أي شيء',
+   pf_quota:'المساحة المتاحة',pf_quota_d:'من الحصة التخزينية المتاحة للملفات والإعدادات',
+   pf_css:'ميزات العرض',pf_css_ok:'يتم دعم ضبابية الخلفية وشبكة CSS',pf_css_bad:'لا يوجد ضبابية للخلفية، ستبدو الأسطح مسطحة',
+   pf_stage:'بيان التثبيت',pf_stage_ok:'تم التجهيز والقراءة، جاهز للالتزام',pf_stage_bad:'تعذر التجهيز، لذا يظل التثبيت معطلاً',pf_net:'الشبكة',pf_net_on:'متصل',pf_net_off:'غير متصل، التثبيت لا يزال يعمل',
    pf_lang:'لغة المتصفح'}});
  const prev=window.instExtra;
  window.instExtra=function(K,ib,foot){
@@ -6894,7 +6901,7 @@ registerStrings({
 (function(){
  if(typeof runInstall!=='function')return;
  registerStrings({en:{st_rollback:'Install did not complete cleanly, so the previous profile was restored.',st_stage_bad:'Could not stage the install manifest, so install is disabled.'},
-  ar:{st_rollback:'لم يكتمل التثبيت بشكل سليم، لذا تمت استعادة الملف الشخصي السابق.',st_stage_bad:'تعذّر تجهيز بيان التثبيت، لذا التثبيت معطّل.'}});
+  ar:{st_rollback:'لم يكتمل التثبيت بشكل نظيف، لذا تمت استعادة الملف الشخصي السابق.',st_stage_bad:'تعذر تجهيز بيان التثبيت، لذا تم تعطيل التثبيت.'}});
  const prev=runInstall;
  window.runInstall=async function(){
   let before=null;try{before=localStorage.getItem('orion.v1')}catch(e){}
@@ -6934,18 +6941,18 @@ registerStrings({
   lim_y4:'Recover instead of losing work',lim_y4d:'Safe mode, draft restore, settings snapshots and a verified install with rollback.',
   lim_y5:'Say no in the UI where it cannot act',lim_y5d:'No switch is drawn that does nothing; unsupported controls are not rendered.'},
  ar:{
-  lim_no:'ليس من عمل ORION',lim_yes:'ما يفعله ORION بدلًا من ذلك',
-  lim_r1:'تغيير دقة الشاشة أو معدل تحديثها',lim_r1d:'المتصفح يرسم داخل التبويب، والشاشة ملك النظام.',
-  lim_r2:'تهيئة قرص أو تقسيم وحدة تخزين',lim_r2d:'القرص الافتراضي مساحة تخزين حقيقية في المتصفح وليس جهازًا فعليًا.',
-  lim_r3:'تثبيت تعريف أو وحدة نواة',lim_r3d:'لا شيء يعمل تحت عزل المتصفح.',
-  lim_r4:'البقاء بعد إغلاق التبويب',lim_r4d:'لا توجد خدمة في الخلفية؛ يُحفظ العمل أثناء الكتابة فلا يضيع شيء.',
-  lim_r5:'تسجيل نافذة خارج الصفحة',lim_r5d:'التسجيل يتوقف عند حدود المتصفح نفسه.',
-  lim_r6:'قراءة الحافظة دون ضغطة',lim_r6d:'اللصق إذن يطلبه المتصفح، ويعرض ORION هذا الطلب بدل إخفائه.',
-  lim_y1:'استعادة السمة واللوحة والمظهر قبل أول إطار',lim_y1d:'تُطبَّق في سكربت قبل الرسم، فلا يظهر الافتراضي ولو للحظة.',
-  lim_y2:'حفظ الملفات والملاحظات والإعدادات في مساحته مع تصدير',lim_y2d:'كل ما تصنعه يمكن أخذه خارج النظام، لا يُحبس.',
-  lim_y3:'عرض حالة الأذونات الحقيقية ومؤشر حي',lim_y3d:'تظهر النقطة فقط عندما يكون الكاميرا أو الميكروفون أو الموقع قيد الاستخدام فعلاً.',
-  lim_y4:'الاستعادة بدل فقدان العمل',lim_y4d:'وضع آمن، واستعادة المسودات، ولقطات إعدادات، وتثبيت موثّق مع تراجع.',
-  lim_y5:'القول لا في الواجهة حيث لا يستطيع التصرف',lim_y5d:'لا يُرسم مفتاح لا يفعل شيئًا؛ الخيارات غير المدعومة لا تُعرض.'}});
+  lim_no:'ليست من مهام ORION',lim_yes:'ما يفعله ORION بدلاً من ذلك',
+  lim_r1:'تغيير دقة الشاشة أو معدل التحديث',lim_r1d:'المتصفح يرسم داخل علامة التبويب؛ الشاشة تابعة للنظام.',
+  lim_r2:'تهيئة قرص أو تقسيم محرك أقراص',lim_r2d:'القرص الافتراضي هو مساحة تخزين داخل المتصفح، وليس جهازاً فيزيائياً.',
+  lim_r3:'تثبيت تعريف أو وحدة نواة',lim_r3d:'لا شيء يعمل تحت بيئة المتصفح المعزولة.',
+  lim_r4:'الاستمرار في العمل بعد إغلاق علامة التبويب',lim_r4d:'لا يوجد برنامج خلفي؛ يتم حفظ العمل أثناء الكتابة لضمان عدم فقدانه.',
+  lim_r5:'تسجيل نافذة خارج الصفحة',lim_r5d:'يتوقف التقاط الشاشة عند حدود المتصفح نفسه.',
+  lim_r6:'قراءة الحافظة بدون نقرة',lim_r6d:'اللصق هو إذن يطلبه المتصفح، وORION يظهر هذا الطلب بدلاً من إخفائه.',
+  lim_y1:'استعادة السمة ولوحة الألوان والمظهر قبل الإطار الأول',lim_y1d:'يتم تطبيقه في نص برمجي قبل الرسم، لذا لا يوجد وميض للمظهر الافتراضي.',
+  lim_y2:'الاحتفاظ بالملفات والملاحظات والإعدادات في مساحة تخزين خاصة مع التصدير',lim_y2d:'كل ما تنشئه يمكن إخراجه، وليس مقفلاً.',
+  lim_y3:'إظهار حالة الإذن الحقيقية ومؤشر مباشر',lim_y3d:'تظهر النقطة فقط أثناء استخدام الكاميرا أو الميكروفون أو الموقع فعلياً.',
+  lim_y4:'الاستعادة بدلاً من فقدان العمل',lim_y4d:'الوضع الآمن، استعادة المسودات، لقطات الإعدادات، وتثبيت موثق مع إمكانية التراجع.',
+  lim_y5:'قول لا في واجهة المستخدم حيث لا يمكنها العمل',lim_y5d:'لا يتم رسم مفتاح لا يفعل شيئاً؛ عناصر التحكم غير المدعومة لا يتم عرضها.'}});
 function limRows(){
  const no=[1,2,3,4,5,6].map(i=>'<div class="limr no"><span class="limk">×</span><div><b>'+esc(t('lim_r'+i))+'</b><span>'+esc(t('lim_r'+i+'d'))+'</span></div></div>').join('');
  const yes=[1,2,3,4,5].map(i=>'<div class="limr yes"><span class="limk">✓</span><div><b>'+esc(t('lim_y'+i))+'</b><span>'+esc(t('lim_y'+i+'d'))+'</span></div></div>').join('');

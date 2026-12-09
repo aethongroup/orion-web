@@ -136,17 +136,15 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
 // 9. every app in the registry must have an Arabic name of its own. A missing one renders the raw
 //    English label in the Arabic drawer, which reads as a Latin row among Arabic names.
 {
+  const arPack = JSON.parse(readFileSync(new URL('../lang/ar.json', import.meta.url), 'utf8'));
   const start = html.indexOf('const APPDEF={');
   const ap = html.slice(start, start + 4000);
   const keys = [...ap.matchAll(/k:'([a-z0-9_]+)'/g)].map(m => m[1]);
   const AR = /[\u0600-\u06FF]/;
   for (const k of keys) {
-    const direct = new RegExp('L\\.ar\\.' + k + "\\s*=\\s*'[^']*'").exec(html);
-    let ok = !!(direct && AR.test(direct[0]));
-    if (!ok) {
-      const inDict = new RegExp("(?<![A-Za-z0-9_])" + k + "\\s*:\\s*'([^']*)'", 'g');
-      for (const m of html.matchAll(inDict)) if (AR.test(m[1])) { ok = true; break; }
-    }
+    // The Arabic for an app name lives in the pack now, not inline: the eleven inline tables were
+    // deleted so the pack is the only copy. Ask the pack, and ask the page not to grow a second one.
+    let ok = !!(AR.test(arPack[k] || ''));
     if (!ok) fails.push('app name key "' + k + '" has no Arabic string - the Arabic drawer shows it in English');
   }
 }

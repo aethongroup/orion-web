@@ -2553,7 +2553,13 @@ html.light[data-glass] #launcher{background:linear-gradient(180deg,rgba(255,255,
    and only a key the language does not carry falls back to English. */
 var __EN2KEY=null;
 function enKey(s){try{if(!__EN2KEY){__EN2KEY=Object.create(null);for(var k in L.en){var v=L.en[k];if(typeof v==='string'&&!(v in __EN2KEY))__EN2KEY[v]=k}}return __EN2KEY[s]||null}catch(e){return null}}
-function apTr(en,ar){try{var k=enKey(en);if(k){var d=(L&&L[S&&S.lang||'en'])||{};var v=d[k];if(typeof v==='string'&&v&&v!==en)return v}return en}catch(e){return en}}
+function apTr(en,ar){try{var k=enKey(en);if(k){var d=(L&&L[S&&S.lang||'en'])||{};var v=d[k];if(typeof v==='string'&&v)return v}}catch(e){}
+ /* the pack is asked first, for every language. Only where the language has no key does the Arabic
+    literal stand in, and only for Arabic: the appearance panel's strings are not in L.en yet, so a
+    lookup-only apTr rendered them in English inside an Arabic panel - caught by rendering the panel
+    rather than by reading the code. Registering those strings as keys is the next step; until then the
+    literal is a fallback, never the source. */
+ return ((S&&S.lang)==='ar'&&typeof ar==='string'&&ar)?ar:en}
 var tr=apTr;
 var AP_BARS=[[1,'Square','مربّع'],[2,'Pill','كبسولة'],[3,'Daylight','نهاري'],[4,'Mono','أحادي'],[5,'OLED','أسود'],[6,'Neumorph','ناعم'],[7,'Brutalist','خشن'],[8,'Glass','زجاج'],[9,'Paper','ورقي'],[10,'Chrome','معدني'],[11,'Slab','بلاطة'],[12,'Cloud','سحابة'],[13,'Linen','كتّان'],[14,'Mist','ضباب'],[15,'Dusk','غسق'],[16,'Pearl','لؤلؤ'],[20,'Ink','حبر']];
 var AP_WINS=[[1,'Toolbar row','صفّ أدوات'],[2,'Sidebar + content','شريط جانبي'],[3,'Tabs in the title bar','تبويبات'],[4,'Breadcrumb + list','مسار وقائمة'],[5,'Menu bar + status','قائمة وحالة'],[6,'Icon rail + list','شريط أيقونات'],[7,'List + preview','قائمة ومعاينة'],[8,'Floating toolbar','أدوات عائمة'],[9,'Settings split','إعدادات مقسّمة'],[10,'Card grid','شبكة بطاقات'],[11,'Tabs + sidebar','تبويبات وشريط'],[12,'Rail + reading','أيقونات وقراءة'],[13,'Menu + toolbar','قائمة وأدوات'],[14,'Sidebar + cards','شريط وبطاقات'],[15,'Breadcrumb + preview','مسار ومعاينة'],[16,'Toolbar + list','أدوات وقائمة'],[17,'Tabs + toolbar','تبويبات وأدوات'],[18,'Rail + list + preview','ثلاثة أعمدة'],[19,'Menu + sidebar','قائمة وشريط'],[20,'Cards + inspector','بطاقات وتفصيل']];

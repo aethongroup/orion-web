@@ -1,6 +1,6 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v416",
+ "build": "orion-web-v417",
  "notes": [
   {
    "en": "The language gap list and its ceiling are now the same number in both directions. A batch that lands has to bring the number down in the same commit, and a build that adds a gap has to raise it with the reason written in the file, so the count can never sit still while the packs move underneath it.",
@@ -177,15 +177,19 @@
   {
    "en": "Animated wallpapers: ten of them at /motion, numbered, each a different motion, every label from the dictionary in both languages. 30fps cap with automatic back-off, reduced render scale, and each one pauses when hidden, off screen, idle, in battery saver or under reduced motion. Nothing is the default.",
    "ar": "خلفيات متحركة: عشر على /motion، مرقّمة، ولكل واحدة حركة مختلفة، وكل اسم من القاموس باللغتين. سقف 30 إطاراً مع تخفيض تلقائي، ومقياس رسم مخفّض، وكل واحدة تتوقف عند إخفاء الصفحة أو خروجها من الشاشة أو الخمول أو موفّر البطارية أو طلب تقليل الحركة. لا شيء منها افتراضي."
+  },
+  {
+   "en": "Two icon families were reaching the picker with no name of their own: their labels came straight from the art bundle, so an Arabic desktop showed \"Glyph only (window sheet 6)\" and \"Dot texture (window sheet 18)\" in English, with the sheet numbers the art was drawn on. Both now have names and detail lines in the dictionary in both languages, and the sheet numbers are gone. Thirteen families in the picker, every one of them named in the language the shell is set to.",
+   "ar": "عائلتان من الأيقونات كانتا تصلان إلى قائمة الاختيار بلا اسم لهما: جاءت تسميتاهما من حزمة الرسوم مباشرة، فظهرت على سطح مكتب عربي «Glyph only (window sheet 6)» و«Dot texture (window sheet 18)» بالإنجليزية، مع أرقام اللوحات التي رُسمت عليها. صار لكل منهما اسم وسطر تفصيل في القاموس باللغتين، واختفت أرقام اللوحات. ثلاث عشرة عائلة في القائمة، كلها مسماة باللغة التي عليها الواجهة."
   }
  ],
  "exe": {
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "04ec3646dd3cbeeee3b6ccf46dc517cc4c76911277d7ba1c0e724044db1ac9fd",
- "indexBytes": 1374136,
- "stamp": "orion-web-v416",
- "buildDigest": "2e2685fb70c3",
+ "indexSha256": "3d45face238a781e44f0993909e59d318394786d12feab8c83be57c39aaa87c1",
+ "indexBytes": 1374622,
+ "stamp": "orion-web-v417",
+ "buildDigest": "f94780e5de83",
  "updated": "2026-12-09T12:21:00.732Z"
 }

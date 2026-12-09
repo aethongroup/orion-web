@@ -22,6 +22,12 @@
 //                      with its reason and is printed separately, never silently dropped
 //   --brands LIST      extra brand tokens that are correct in every language (repeatable)
 //   --min-token N      shortest surviving token that counts (default 3)
+//   --templates LIST   key=token pairs, comma-separated, for a string that carries a slot the shell fills in
+//                      (cam_photos={dir}). Each pack is then reported in one of four states: absent, present but
+//                      the token is missing (a path or a word baked in where the slot belongs), present but the
+//                      token appears the wrong number of times, or well-formed. A pack that hard-codes the thing
+//                      the slot exists to substitute is as broken as one with no value, and a same/different test
+//                      against English can only call both of them "not English" - so they are counted apart.
 //   --json             machine-readable output
 //
 // The token test, precisely: the English value is scrubbed of placeholder slots (<name>), paths (~/x,
@@ -33,7 +39,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const argv = process.argv.slice(2);
-const opt = { packs: '', base: '', keys: [], keysFile: '', all: false, allow: '', brands: [], minToken: 3, json: false };
+const opt = { packs: '', base: '', keys: [], keysFile: '', all: false, allow: '', brands: [], minToken: 3, json: false, templates: [] };
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   const next = () => argv[++i];
@@ -45,6 +51,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--allow') opt.allow = next();
   else if (a === '--brands') opt.brands.push(...String(next()).split(',').map((s) => s.trim()).filter(Boolean));
   else if (a === '--min-token') opt.minToken = +next();
+  else if (a === '--templates') opt.templates.push(...String(next()).split(',').map((x) => x.trim()).filter(Boolean));
   else if (a === '--json') opt.json = true;
   else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url)).toString().split('\n').slice(0, 34).join('\n')); process.exit(0); }
   else { console.error('unknown option: ' + a); process.exit(2); }
@@ -152,8 +159,27 @@ if (surfaces) {
   }
 }
 
+const tplReport = [];
+for (const spec of opt.templates) {
+  const [tk, token] = spec.split('=');
+  if (!tk || !token) { console.error('lang-english-survivors: --templates wants key=token, got "' + spec + '"'); process.exit(2); }
+  const e = base[tk];
+  if (typeof e !== 'string' || !e.includes(token)) { console.error('lang-english-survivors: the base value of ' + tk + ' does not carry ' + token + ', so the token cannot be the slot'); process.exit(2); }
+  const want = e.split(token).length - 1;
+  const st = { key: tk, token, want, absent: [], missing: [], wrong: [], ok: [] };
+  for (const [lang, pack] of Object.entries(packs)) {
+    const v = pack[tk];
+    if (typeof v !== 'string' || !v.trim()) { st.absent.push(lang); continue; }
+    const got = v.split(token).length - 1;
+    if (got === 0) st.missing.push({ lang, value: v });
+    else if (got !== want) st.wrong.push({ lang, value: v, count: got });
+    else st.ok.push(lang);
+  }
+  tplReport.push(st);
+}
+
 if (opt.json) {
-  console.log(JSON.stringify({ keys: keys.length, languages: Object.keys(packs).length, whole: wholeCount, partial: partialCount, total: rows.length, perLanguage: perLang, perSurface: perSurface || undefined, rows, allowed: allowedRows }, null, 1));
+  console.log(JSON.stringify({ templates: tplReport.map((st) => ({ key: st.key, token: st.token, want: st.want, wellFormed: st.ok.length, slotMissing: st.missing.length, slotWrong: st.wrong.length, absent: st.absent.length, missingLanguages: st.missing.map((x) => x.lang), wrongLanguages: st.wrong.map((x) => x.lang + ' x' + x.count), absentLanguages: st.absent })), keys: keys.length, languages: Object.keys(packs).length, whole: wholeCount, partial: partialCount, total: rows.length, perLanguage: perLang, perSurface: perSurface || undefined, rows, allowed: allowedRows }, null, 1));
 } else {
   console.log('lang-english-survivors: ' + keys.length + ' key(s) against ' + Object.keys(packs).length + ' pack(s); min token ' + opt.minToken);
   if (surfaces) for (const [name, s] of Object.entries(perSurface)) console.log('  surface "' + name + '": ' + s.keys + ' keys, ' + s.whole + ' whole + ' + s.partial + ' partial English values across ' + s.languages + ' language(s)');
@@ -170,4 +196,9 @@ if (opt.json) {
   if (rows.length > 40) console.log('   ... ' + (rows.length - 40) + ' more (use --json)');
   if (allow.length) console.log('  allowed by the list (' + allow.length + ' entries): ' + allow.map((a) => (a.lang ? a.lang + '/' + a.key + '/' : '') + a.token).join(', '));
   if (allowedRows.length) console.log('  values kept out of the count by that list: ' + allowedRows.length);
+  for (const st of tplReport) {
+    console.log('  template ' + st.key + ' (slot ' + st.token + ', ' + st.want + ' per string): ' + st.ok.length + ' well-formed, ' + st.missing.length + ' present with the slot missing, ' + st.wrong.length + ' with the wrong slot count, ' + st.absent.length + ' absent');
+    if (st.missing.length) console.log('    slot missing: ' + st.missing.slice(0, 10).map((x) => x.lang + ' ' + JSON.stringify(x.value).slice(0, 40)).join(' | ') + (st.missing.length > 10 ? ' (+' + (st.missing.length - 10) + ')' : ''));
+    if (st.wrong.length) console.log('    wrong slot count: ' + st.wrong.map((x) => x.lang + ' x' + x.count).join(', '));
+  }
 }

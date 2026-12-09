@@ -48,10 +48,10 @@
 "script": "other"
 },
 "bn": {
-"keys": 923,
+"keys": 925,
 "tot": 1042,
-"done": 923,
-"pending": 119,
+"done": 925,
+"pending": 117,
 "cognates": 0,
 "script": "other"
 },
@@ -456,18 +456,18 @@
 "script": "latin"
 },
 "mt": {
-"keys": 697,
+"keys": 698,
 "tot": 1042,
-"done": 644,
-"pending": 345,
+"done": 645,
+"pending": 344,
 "cognates": 53,
 "script": "latin"
 },
 "my": {
-"keys": 555,
+"keys": 556,
 "tot": 1042,
-"done": 553,
-"pending": 489,
+"done": 554,
+"pending": 488,
 "cognates": 0,
 "script": "other"
 },

@@ -487,6 +487,24 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     }
   }
 
+  /* A string with a slot is not complete because it has a value. cam_photos and sh_gallery carry {dir}, the
+     pack's own word for the Pictures folder, filled in at render time; a pack that bakes a path or a word where
+     the slot belongs renders fine in English and wrong in its own language, and a "does this pack have a value"
+     test calls it complete. 93 of 97 packs held a literal ~/ path and every counter passed them. So the four
+     states are counted apart - well-formed, slot missing, wrong slot count, absent - and any of the last three
+     fails the run. */
+  {
+    let out = '';
+    try {
+      out = execFileSync(process.execPath, [join(root, 'tools', 'lang-english-survivors.mjs'), '--packs', join(root, 'lang'), '--base', join(root, 'lang', 'en.json'), '--keys', 'cam_photos,sh_gallery', '--templates', 'cam_photos={dir},sh_gallery={dir}', '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    } catch (e) { out = ''; }
+    let d = null; try { d = JSON.parse(out); } catch (e) { d = null; }
+    if (!d || !Array.isArray(d.templates)) fails.push('the templated-key check did not run - a check that skips is a gate that lies');
+    else for (const t of d.templates) {
+      if (t.slotMissing || t.slotWrong || t.absent) fails.push(t.key + ': ' + t.slotMissing + ' pack(s) with the ' + t.token + ' slot missing (' + (t.missingLanguages || []).slice(0, 6).join(', ') + '), ' + t.slotWrong + ' with the wrong slot count, ' + t.absent + ' absent - a value that bakes the thing the slot exists to substitute is as broken as no value at all');
+      else console.log('check-tree: ' + t.key + ' - ' + t.wellFormed + ' pack(s) well-formed, every one carrying ' + t.token + ' once');
+    }
+  }
   /* The folder names are records in the repo, not tables in a chat: five keys from one record and four from
      another, 98 languages each. Three things are held here that no counter holds - that every pack's name
      agrees with its record (or with the pack's own word, where a shipping translation was kept and recorded),

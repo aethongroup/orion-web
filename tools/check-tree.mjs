@@ -399,7 +399,94 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
      Android WebView has fewer. Printed as a number so it is a known list rather than a mystery in a screenshot. */
   const noDate = packs.filter((c) => { try { return Intl.DateTimeFormat.supportedLocalesOf([c]).length === 0; } catch (e) { return true; } });
   if (noDate.length) console.log('check-tree: date locale unsupported - ' + noDate.length + ' pack languages have no date data in this runtime, so their dates render in the default locale: ' + noDate.join(', '));
-  const hasZero = (c) => { try { return new Intl.PluralRules(c).resolvedOptions().pluralCategories.includes('zero'); } catch (e) { return false; } };
+  /* Which languages have a zero category is now read from this build's own CLDR table rather than from the runtime,
+     for the same reason the selection moved: a runtime without data for a language answers as if that language were
+     English, and English has no zero form, so the question would come back "no" without ever having been asked. The
+     set is identical to what Intl reports on this machine (ar, cy, lv), so the number the line prints does not move. */
+  const PLR_RULES = (() => { try { return JSON.parse(readFileSync(join(root, 'tools', 'plural-rules.json'), 'utf8')).rules || {}; } catch (e) { return null; } })();
+  const hasZero = (c) => !!(PLR_RULES && PLR_RULES[c] && Object.prototype.hasOwnProperty.call(PLR_RULES[c], 'zero'));
+  /* The plural category is computed from a table this build owns, not from the runtime's Intl. Intl answers in en-US
+     when it has no data for a language and never fails, so ht, la, ny and sm were selecting English plural rules with
+     nothing on screen saying so. The table is generated from CLDR (tools/cldr-plurals.json) into
+     tools/plural-rules.json, and index.html carries a copy so a category never depends on a fetch at boot.
+     Held in four directions, because a table checked only against itself is a table nobody can trust:
+       1. every pack language has an entry - a missing entry reads "other" forever, silently;
+       2. the trimmed table is exactly what the CLDR source regenerates to, so it cannot be hand-edited;
+       3. the page's copy is identical to the file, so the page cannot drift from the table;
+       4. the shipped pluralCat, run against CLDR's own example numbers, returns the category CLDR assigns each one.
+     A language absent from CLDR has only "other" (ht, la, rw, sm). That is a fact about the language, not a gap. */
+  {
+    const sortKeys = (o) => { const r = {}; for (const k of Object.keys(o).sort()) { const v = o[k]; r[k] = (v && typeof v === 'object' && !Array.isArray(v)) ? sortKeys(v) : v; } return r; };
+    let plr = null, cldr = null, html = '';
+    try { plr = JSON.parse(readFileSync(join(root, 'tools', 'plural-rules.json'), 'utf8')); } catch (e) { plr = null; }
+    try { cldr = JSON.parse(readFileSync(join(root, 'tools', 'cldr-plurals.json'), 'utf8')); } catch (e) { cldr = null; }
+    try { html = readFileSync(join(root, 'index.html'), 'utf8'); } catch (e) { html = ''; }
+    if (!plr || !plr.rules) fails.push('tools/plural-rules.json is missing or has no rules map - plural categories would fall back to the runtime, which answers in English without saying so');
+    else {
+      const langs = packs.filter((c) => c !== 'index');
+      for (const c of langs.filter((x) => !plr.rules[x])) fails.push('lang/' + c + '.json has no entry in tools/plural-rules.json - every count in that language would silently take the "other" form; add the language and regenerate the table');
+      const src = cldr && cldr.supplemental && cldr.supplemental['plurals-type-cardinal'];
+      if (!src) fails.push('tools/cldr-plurals.json is missing - the table cannot be re-derived, so its provenance is a claim rather than a check');
+      else {
+        const regen = {};
+        for (const [lang, cats] of Object.entries(src)) {
+          const out = {};
+          for (const [k, v] of Object.entries(cats)) {
+            const cat = k.replace('pluralRule-count-', '');
+            const rule = String(v).split('@')[0].trim();
+            if (cat === 'other' || rule) out[cat] = rule;
+          }
+          regen[lang] = out;
+        }
+        /* Compared language by language against the CLDR source, not set against set: the table is deliberately
+           trimmed to the languages the shell ships (plus the two Chinese aliases), so a whole-file equality would be
+           wrong. What must hold is that every entry is exactly what CLDR says for that language, and that an entry
+           CLDR has no rule for says only "other" - a language with no rule in CLDR has no plural distinction, and
+           inventing one would be worse than the English fallback this table replaces. */
+        let fromCldr = 0; const noRule = [];
+        for (const [lang, entry] of Object.entries(plr.rules)) {
+          if (regen[lang]) {
+            fromCldr++;
+            if (JSON.stringify(sortKeys(entry)) !== JSON.stringify(sortKeys(regen[lang]))) fails.push('tools/plural-rules.json ' + lang + ' does not match the CLDR source (' + JSON.stringify(sortKeys(entry)) + ' vs ' + JSON.stringify(sortKeys(regen[lang])) + ') - regenerate the table instead of editing it');
+          } else {
+            noRule.push(lang);
+            if (JSON.stringify(sortKeys(entry)) !== JSON.stringify({ other: '' })) fails.push('tools/plural-rules.json ' + lang + ' has rules, and CLDR has none for that language - a language with no CLDR rule has only "other"; do not invent categories for it');
+          }
+        }
+        console.log('check-tree: plural rules source - ' + fromCldr + ' language(s) match CLDR, ' + noRule.length + ' have no CLDR rule and carry only "other"' + (noRule.length ? ': ' + noRule.join(', ') : ''));
+      }
+      const pm = /const PLR=(\{.*?\});\nfunction pluralCat/.exec(html);
+      const fm = /const PLR=\{[^\n]*\};?\n(function pluralCat[\s\S]*?\n\}\n)/.exec(html);
+      if (!pm || !fm) fails.push('index.html has no PLR table with pluralCat beside it - the page is asking the runtime for plural categories again');
+      else {
+        let page = null; try { page = JSON.parse(pm[1]); } catch (e) { page = null; }
+        if (!page) fails.push('index.html PLR is not valid JSON');
+        else if (JSON.stringify(sortKeys(page)) !== JSON.stringify(sortKeys(plr.rules))) fails.push('index.html PLR does not match tools/plural-rules.json - regenerate the inline copy so the page and the table agree');
+        let fn = null;
+        try { fn = new Function('const PLR=' + pm[1] + ';' + fm[1] + ';return pluralCat;')(); } catch (e) { fn = null; }
+        if (!fn) fails.push('the pluralCat in index.html could not be evaluated - the rule evaluator is broken, and every count in the shell depends on it');
+        else if (src) {
+          const bad = []; let checked = 0;
+          for (const [lang, cats] of Object.entries(src)) {
+            if (!plr.rules[lang]) continue;
+            for (const [k, v] of Object.entries(cats)) {
+              const cat = k.replace('pluralRule-count-', '');
+              const ex = /@integer ([^@]*)/.exec(String(v)); if (!ex) continue;
+              for (const tok of ex[1].split(',')) {
+                const t = tok.trim(); if (!t || /…|\.\.\./.test(t)) continue;
+                const r = /^(-?\d+)(?:~(-?\d+))?$/.exec(t); if (!r) continue;
+                const lo = +r[1], hi = r[2] !== undefined ? Math.min(+r[2], lo + 40) : lo;
+                for (let n = lo; n <= hi; n++) { checked++; const got = fn(lang, n); if (got !== cat) bad.push(lang + ' n=' + n + ' want ' + cat + ' got ' + got); }
+              }
+            }
+          }
+          if (bad.length) fails.push('the shipped plural rules disagree with CLDR on ' + bad.length + ' of ' + checked + ' example numbers: ' + bad.slice(0, 6).join('; '));
+          else console.log('check-tree: plural rules - ' + checked + ' CLDR example numbers across ' + Object.keys(plr.rules).length + ' languages all select the category CLDR gives them');
+        }
+      }
+    }
+  }
+
   /* Which plural forms are whole lines. A {n} in a pl_ form changes how every list in the shell renders that count,
      so the set is a decision recorded in a file, and it is held in both directions: an unlisted {n} is a render
      nobody decided on, and a listed form that lost its {n} is a decision that quietly stopped being true. */
@@ -421,9 +508,9 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   }
   const carriesWhole = (c) => { try { const d = JSON.parse(readFileSync(join(root, 'lang', c + '.json'), 'utf8')); return PL0.some((k) => typeof d[k + '_whole'] === 'string' && d[k + '_whole'].trim()); } catch (e) { return false; } };
   const noZero = packs.filter((c) => hasZero(c) && !carriesWhole(c) && PL0.some((k) => (allowedBy[c] || []).includes(k)));
-  const unread = packs.filter((c) => { try { new Intl.PluralRules(c); return false; } catch (e) { return true; } });
-  if (noZero.length) console.log('check-tree: zero forms missing - ' + noZero.length + ' languages that have a zero category carry no zero form: ' + noZero.join(', ') + (unread.length ? ' (' + unread.length + ' pack code(s) Intl did not recognise, so their category is unknown, not absent: ' + unread.join(', ') + ')' : ''));
-  else if (unread.length) console.log('check-tree: zero forms - none missing, but ' + unread.length + ' pack code(s) Intl did not recognise: ' + unread.join(', '));
+  const unread = packs.filter((c) => !(PLR_RULES && PLR_RULES[c]));
+  if (noZero.length) console.log('check-tree: zero forms missing - ' + noZero.length + ' languages that have a zero category carry no zero form: ' + noZero.join(', ') + (unread.length ? ' (' + unread.length + ' pack code(s) with no entry in tools/plural-rules.json, so their category is unknown, not absent: ' + unread.join(', ') + ')' : ''));
+  else if (unread.length) console.log('check-tree: zero forms - none missing, but ' + unread.length + ' pack code(s) have no plural rule entry: ' + unread.join(', '));
   /* The wanted list is the work item, and it has to match the missing set in both directions: a language missing a
      form and not listed is work nobody will pick up, and a line for a form the pack now carries is a list that lies
      about its own length. */

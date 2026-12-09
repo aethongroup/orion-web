@@ -449,3 +449,30 @@ languages will read an English date and why, which is more than a screenshot can
 
 The same rule as the rest: a fallback that works silently is indistinguishable from a translation that
 never happened, so the fallback gets a count.
+
+## A plural category from the runtime is a category you did not ask for (2026-12-09)
+
+`new Intl.PluralRules(lang).select(n)` does not throw when the runtime has no plural data for a language.
+It answers with the default locale's rules, which in this build is English. So a Haitian, Latin, Nyungar
+or Samoan count was being decided by English grammar, on screen, in that language, with nothing saying so.
+The detector line named those four (and tg, which has data but whose rule the runtime answered for) as
+constructors that come back in a different locale than the pack asked for.
+
+The fix is not a bigger ICU. The shell owns the table now: `tools/plural-rules.json` holds CLDR's cardinal
+rules per category for the 98 languages the shell ships, generated from the full CLDR source kept beside it
+at `tools/cldr-plurals.json`, and `index.html` carries a copy so a category never depends on a fetch at boot.
+`pluralCat(lang, n)` evaluates the rule text against n (with i, v, f, e, t, c, so a decimal rule still reads
+correctly) and returns the category. A language CLDR has no rule for (ht, la, rw, sm, plus the zh aliases)
+has only `other`: that is a fact about the language, not a gap, and inventing a category for it would be
+worse than the English fallback this replaces.
+
+check-tree holds the table in four directions, because a table checked only against itself is worth nothing:
+every pack language has an entry; every entry equals what the CLDR source regenerates to (so it cannot be
+hand-edited); the page's copy equals the file (so the page cannot drift); and the shipped `pluralCat`, run
+against CLDR's own example numbers, selects the category CLDR assigns each one - 2,442 numbers across 98
+languages, every run. The zero-category question (which languages have a zero form) reads from the same
+table now, and its answer is identical to what Intl reported (ar, cy, lv), so the number on that line did
+not move.
+
+The Vietnamese case is worth recording: CLDR's current rule gives vi a `one` category for 0 and 1, and this
+runtime's ICU does not. The table follows CLDR, not the runtime, which is the whole point of owning it.

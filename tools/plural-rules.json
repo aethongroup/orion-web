@@ -1,0 +1,425 @@
+{
+ "fetched": "2026-12-09",
+ "note": "CLDR cardinal plural rules, trimmed to the rule text per category for every pack language. English is included because the source strings are English. A language absent from CLDR has only the other category: that is a fact about the language, not a gap in the data.",
+ "rules": {
+  "af": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "am": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "ar": {
+   "few": "n % 100 = 3..10",
+   "many": "n % 100 = 11..99",
+   "one": "n = 1",
+   "other": "",
+   "two": "n = 2",
+   "zero": "n = 0"
+  },
+  "az": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "be": {
+   "few": "n % 10 = 2..4 and n % 100 != 12..14",
+   "many": "n % 10 = 0 or n % 10 = 5..9 or n % 100 = 11..14",
+   "one": "n % 10 = 1 and n % 100 != 11",
+   "other": ""
+  },
+  "bg": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "bn": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "bs": {
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14 or f % 10 = 2..4 and f % 100 != 12..14",
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11",
+   "other": ""
+  },
+  "ca": {
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "ceb": {
+   "one": "v = 0 and i = 1,2,3 or v = 0 and i % 10 != 4,6,9 or v != 0 and f % 10 != 4,6,9",
+   "other": ""
+  },
+  "cs": {
+   "few": "i = 2..4 and v = 0",
+   "many": "v != 0",
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "cy": {
+   "few": "n = 3",
+   "many": "n = 6",
+   "one": "n = 1",
+   "other": "",
+   "two": "n = 2",
+   "zero": "n = 0"
+  },
+  "da": {
+   "one": "n = 1 or t != 0 and i = 0,1",
+   "other": ""
+  },
+  "de": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "el": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "en": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "eo": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "es": {
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "one": "n = 1",
+   "other": ""
+  },
+  "et": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "eu": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "fa": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "fi": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "fr": {
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "one": "i = 0..1",
+   "other": ""
+  },
+  "fy": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "ga": {
+   "few": "n = 3..6",
+   "many": "n = 7..10",
+   "one": "n = 1",
+   "other": "",
+   "two": "n = 2"
+  },
+  "gl": {
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "gu": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "ha": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "haw": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "he": {
+   "one": "i = 1 and v = 0 or i = 0 and v != 0",
+   "other": "",
+   "two": "i = 2 and v = 0"
+  },
+  "hi": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "hr": {
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14 or f % 10 = 2..4 and f % 100 != 12..14",
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11",
+   "other": ""
+  },
+  "ht": {
+   "other": ""
+  },
+  "hu": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "hy": {
+   "one": "i = 0,1",
+   "other": ""
+  },
+  "id": {
+   "other": ""
+  },
+  "ig": {
+   "other": ""
+  },
+  "is": {
+   "one": "t = 0 and i % 10 = 1 and i % 100 != 11 or t % 10 = 1 and t % 100 != 11",
+   "other": ""
+  },
+  "it": {
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "ja": {
+   "other": ""
+  },
+  "ka": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "kk": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "km": {
+   "other": ""
+  },
+  "kn": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "ko": {
+   "other": ""
+  },
+  "ku": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ky": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "la": {
+   "other": ""
+  },
+  "lb": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "lo": {
+   "other": ""
+  },
+  "lt": {
+   "few": "n % 10 = 2..9 and n % 100 != 11..19",
+   "many": "f != 0",
+   "one": "n % 10 = 1 and n % 100 != 11..19",
+   "other": ""
+  },
+  "lv": {
+   "one": "n % 10 = 1 and n % 100 != 11 or v = 2 and f % 10 = 1 and f % 100 != 11 or v != 2 and f % 10 = 1",
+   "other": "",
+   "zero": "n % 10 = 0 or n % 100 = 11..19 or v = 2 and f % 100 = 11..19"
+  },
+  "mg": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "mk": {
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11",
+   "other": ""
+  },
+  "ml": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "mn": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "mr": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ms": {
+   "other": ""
+  },
+  "mt": {
+   "few": "n = 0 or n % 100 = 3..10",
+   "many": "n % 100 = 11..19",
+   "one": "n = 1",
+   "other": "",
+   "two": "n = 2"
+  },
+  "my": {
+   "other": ""
+  },
+  "ne": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "nl": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "no": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ny": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "pa": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "pl": {
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14",
+   "many": "v = 0 and i != 1 and i % 10 = 0..1 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 12..14",
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "ps": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "pt": {
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "one": "i = 0..1",
+   "other": ""
+  },
+  "ro": {
+   "few": "v != 0 or n = 0 or n != 1 and n % 100 = 1..19",
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "ru": {
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14",
+   "many": "v = 0 and i % 10 = 0 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14",
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11",
+   "other": ""
+  },
+  "rw": {
+   "other": ""
+  },
+  "sd": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "si": {
+   "one": "n = 0,1 or i = 0 and f = 1",
+   "other": ""
+  },
+  "sk": {
+   "few": "i = 2..4 and v = 0",
+   "many": "v != 0",
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "sl": {
+   "few": "v = 0 and i % 100 = 3..4 or v != 0",
+   "one": "v = 0 and i % 100 = 1",
+   "other": "",
+   "two": "v = 0 and i % 100 = 2"
+  },
+  "sm": {
+   "other": ""
+  },
+  "sn": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "so": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "sq": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "sr": {
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14 or f % 10 = 2..4 and f % 100 != 12..14",
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11",
+   "other": ""
+  },
+  "sv": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "sw": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "ta": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "te": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "tg": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "th": {
+   "other": ""
+  },
+  "tl": {
+   "one": "v = 0 and i = 1,2,3 or v = 0 and i % 10 != 4,6,9 or v != 0 and f % 10 != 4,6,9",
+   "other": ""
+  },
+  "tr": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "uk": {
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14",
+   "many": "v = 0 and i % 10 = 0 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14",
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11",
+   "other": ""
+  },
+  "ur": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "uz": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "vi": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "xh": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "yi": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "yo": {
+   "other": ""
+  },
+  "zh-CN": {
+   "other": ""
+  },
+  "zh-TW": {
+   "other": ""
+  },
+  "zu": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  }
+ },
+ "source": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-core/supplemental/plurals.json"
+}

@@ -2,7 +2,8 @@
 // itself. The APK packer reads this instead of inferring the pack list from markup, so the pack list
 // cannot drift from the tree. Same walk rules as tools/verify-live.mjs (which proves the deploy), so
 // the list is exactly the set of files the deploy carries. files.txt does not list itself.
-import { writeFileSync, readdirSync, statSync } from 'node:fs';
+import { writeFileSync, readdirSync, statSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,9 +17,32 @@ const out = [];
     const p = join(dir, name);
     const st = statSync(p);
     if (st.isDirectory()) walk(p);
-    else if (name !== 'files.txt') out.push('/' + relative(root, p).split(sep).join('/'));
+    // files.txt and manifest-files.json describe the tree, so neither is part of it: listing either
+    // one in the other makes a second run of this tool produce a different answer from the first.
+    else if (name !== 'files.txt' && name !== 'manifest-files.json') out.push('/' + relative(root, p).split(sep).join('/'));
   }
 })(root);
 out.sort();
 writeFileSync(join(root, 'files.txt'), out.join('\n') + '\n');
-console.log('files-list: ' + out.length + ' paths -> /files.txt');
+
+// /manifest-files.json is the same walk with the bytes attached, in the shape CORTEX publishes so a
+// packaging step can mirror this tree from one document instead of a hand-kept list. The hand-kept
+// list is what drifted: the Android rebuild asked this bundle for favicon-16.png?v=332 and friends,
+// the site served them 200, and the list did not mention them. A path with its sha256 cannot drift
+// silently - a file that changes changes its hash, and a file that is missing is absent by name.
+// The manifest does not list itself, for the same reason files.txt does not.
+const version = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
+const files = {};
+for (const abs of out) {
+  const rel = abs.replace(/^\//, '');
+  if (rel === 'manifest-files.json') continue;
+  files[rel] = createHash('sha256').update(readFileSync(join(root, rel))).digest('hex');
+}
+// fingerprint: one hash over the sorted path:hash lines, so a change to any byte in the tree changes
+// it, and two builds with the same fingerprint serve the same bytes.
+const fingerprint = createHash('sha256')
+  .update(Object.keys(files).sort().map((k) => k + ':' + files[k] + '\n').join(''))
+  .digest('hex');
+const manifest = { build: version.build || null, fingerprint, count: Object.keys(files).length, files };
+writeFileSync(join(root, 'manifest-files.json'), JSON.stringify(manifest, null, 0) + '\n');
+console.log('files-list: ' + out.length + ' paths -> /files.txt, ' + manifest.count + ' hashed -> /manifest-files.json (build ' + manifest.build + ', fingerprint ' + fingerprint.slice(0, 12) + ')');

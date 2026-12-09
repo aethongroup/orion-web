@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(join(root, 'index.html'), 'utf8');
@@ -582,6 +583,23 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   }
 }
 
+// The published manifest is what a packaging step mirrors this tree from, so it has to agree with the
+// tree it ships with or it is worse than no manifest. Missing, stale or self-inconsistent fails here,
+// before a deploy, instead of in someone else's build.
+try {
+  const man = JSON.parse(readFileSync(join(root, 'manifest-files.json'), 'utf8'));
+  const ver = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
+  const listed = readFileSync(join(root, 'files.txt'), 'utf8').trim().split('\n').map((l) => l.replace(/^\//, '')).filter(Boolean);
+  const keys = Object.keys(man.files || {});
+  if (man.build !== ver.build) fails.push('manifest build ' + man.build + ' does not match version.json build ' + ver.build);
+  if (man.count !== keys.length) fails.push('manifest count ' + man.count + ' does not match its ' + keys.length + ' entries');
+  if (keys.length !== listed.length) fails.push('manifest lists ' + keys.length + ' files, files.txt lists ' + listed.length);
+  if (!man.files || man.files['index.html'] !== ver.indexSha256) fails.push('manifest index.html sha256 does not match version.json indexSha256');
+  const fp = createHash('sha256').update(keys.slice().sort().map((k) => k + ':' + man.files[k] + '\n').join('')).digest('hex');
+  if (fp !== man.fingerprint) fails.push('manifest fingerprint does not recompute from its own entries');
+} catch (e) {
+  fails.push('manifest-files.json is missing or unreadable: ' + e.message);
+}
 if (fails.length) {
   console.error('check-tree FAILED:');
   for (const f of fails) console.error(' - ' + f);

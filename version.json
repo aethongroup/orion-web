@@ -1,7 +1,23 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v331",
+ "build": "orion-web-v332",
  "notes": [
+  {
+   "en": "Launcher: the grid's rows are the tiles' own height now, so a row and the tile inside it cannot disagree, and a tile can no longer be taller than the space it was given. When the tiles do not fit the box the grid scrolls inside it and the hint at its edge says there is more below; when they fit, the hint is gone. Nothing is clipped in silence.",
+   "ar": "المشغّل: صفوف الشبكة صارت بارتفاع المربّعات نفسها، فلا يختلف الصف عن المربّع الذي فيه، ولا يعود المربّع أطول من المساحة المخصّصة له. وحين لا تتّسع المساحة للمربّعات تتمرّر الشبكة داخل صندوقها ويقول المؤشّر على طرفها إن تحتَها المزيد؛ وحين تتّسع يغيب المؤشّر. ولا شيء يُقصّ بصمت."
+  },
+  {
+   "en": "Launcher: the hint that more tiles sit below belongs to the grid on every screen size now, not only on phones, and it sits at the grid's own edge instead of on top of a tile.",
+   "ar": "المشغّل: مؤشّر وجود مزيد من المربّعات تحت صار يخصّ الشبكة على كل مقاس شاشة، لا على الهاتف وحده، ويجلس على طرف الشبكة نفسها بدل أن يجلس فوق مربّع."
+  },
+  {
+   "en": "Launcher labels: the ink behind each label is read from the wallpaper that is actually on screen, at the size it is shown, so a label never keeps the ink chosen for the wallpaper before it or for another screen size. Where the wallpaper is still being read, the label waits a frame rather than show an ink nobody can read.",
+   "ar": "أسماء المشغّل: لون الكتابة خلف كل اسم يُقرأ الآن من الخلفية المعروضة فعلًا وبالمقاس المعروض، فلا يحتفظ الاسم بلون اختير لخلفية سابقة أو لمقاس شاشة آخر. وحين تكون الخلفية قيد القراءة ينتظر الاسم إطارًا واحدًا بدل أن يظهر بلون لا يُقرأ."
+  },
+  {
+   "en": "English counts follow the rule Arabic already had: one file, two files, three files, eleven files. A sentence that counts files, folders, items, words, characters, lines, languages, strings, cores, boots, applications or windows no longer takes the plural after one.",
+   "ar": "الأعداد في الإنجليزية صارت على القاعدة التي أخذتها العربية: ملف واحد، وملفان، وثلاثة ملفات، وأحد عشر ملفًا. فلم تعد الجملة التي تعدّ الملفات أو المجلدات أو العناصر أو الكلمات أو الأحرف أو الأسطر أو اللغات أو النصوص أو الأنوية أو مرات الإقلاع أو التطبيقات أو النوافذ تأخذ صيغة الجمع بعد الواحد."
+  },
   {
    "en": "Arabic counts: every sentence that counts files, folders, items, words, characters, lines, languages, strings, cores, boots, applications or windows now takes the form the number calls for - «لا ملفات» at zero, «ملف واحد» at one, «ملفين» at two, «3 ملفات» from three to ten, «11 ملفًا» above that - instead of one plural form for every number. Zero is its own sentence, not a noun, and the two sentences that count three things at once are composed from the same table.",
    "ar": "الأعداد في العربية: كل جملة تعدّ ملفات أو مجلدات أو عناصر أو كلمات أو أحرفًا أو أسطرًا أو لغات أو نصوصًا أو أنوية أو مرات إقلاع أو تطبيقات أو نوافذ تأخذ الآن الصيغة التي يطلبها العدد — «لا ملفات» عند الصفر، و«ملف واحد» عند الواحد، و«ملفين» عند الاثنين، و«3 ملفات» من ثلاثة إلى عشرة، و«11 ملفًا» فوق ذلك — بدل صيغة جمع واحدة لكل عدد. والصفر جملة مستقلة لا صيغة اسم، والجملتان اللتان تعدّان ثلاثة أشياء معًا تُركّبان من الجدول نفسه."

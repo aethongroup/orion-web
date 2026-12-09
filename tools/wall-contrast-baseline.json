@@ -1,22 +1,5 @@
 {
  "note": "Measured launcher-label contrast. Every entry here was written by tools/check-walls.mjs --record from a pixel measurement in that run, and only labels that measured below 4.5:1 are kept: this file is a set of measured floors, not a cache of passing numbers. A label may sit at its recorded ratio; it may not get worse, and a label that is not here may not appear below 4.5:1 at all. known:true marks a label that a look decision would fix (the label plate).",
- "build": "orion-web-v331",
- "labels": [
-  {
-   "wall": 208,
-   "width": 390,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Files",
-   "ratio": 4.2
-  },
-  {
-   "wall": 210,
-   "width": 360,
-   "theme": "dark",
-   "lang": "en",
-   "label": "Screenshot",
-   "ratio": 4.45
-  }
- ]
+ "build": "orion-web-v332",
+ "labels": []
 }

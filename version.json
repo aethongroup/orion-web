@@ -1,7 +1,11 @@
 {
- "version": "0.3.6",
- "build": "orion-web-v430",
+ "version": "0.3.7",
+ "build": "orion-web-v431",
  "notes": [
+  {
+   "en": "The count beside a language no longer charges it for a string that only carries a number. One key in the shell is a bare placeholder by design - the word for what is counted comes from the language's own plural family - so a pack carrying that placeholder was being told it had one string left to write that no pack can write. Arabic's line now reads 1,048 of 1,052, and the four that remain are the four zero forms it has no words for yet.",
+   "ar": "العدد الذي بجانب كل لغة لم يعد يحاسبها على نصٍّ لا يحمل إلا رقمًا. مفتاح واحد في النظام عنصر نائب وحده بالتصميم — وكلمة المعدود تأتي من عائلة الجمع الخاصة باللغة — فكانت الحزمة التي تحمله تُحسب عليها سلسلة لا تستطيع أي حزمة كتابتها. سطر العربية صار 1048 من 1052، والأربع الباقية هي صيغ الصفر الأربع التي لا كلمات لها بعد."
+  },
   {
    "en": "A language's label now says two separate things instead of one: whether its strings were written for the app or produced by a translation engine, and whether a person has checked them. Arabic was written for this app, so it no longer carries a machine-translation label - it carries no origin label at all, because no engine produced it and no person has checked it either. The other ninety-six packs are engine output and say so. The count beside a language is unchanged: it states how many strings are written, not who wrote them.",
    "ar": "وسم اللغة صار يقول شيئين منفصلين بدل شيء واحد: هل كُتبت نصوصها لهذا التطبيق أم أنتجها محرك ترجمة، وهل راجعها إنسان. العربية كُتبت لهذا التطبيق، فلم تعد تحمل وسم ترجمة آلية، ولا تحمل وسم أصل آخر: لا محرك أنتجها ولا إنسان راجعها. والحزم الست والتسعون الأخرى من إنتاج محرك وتقول ذلك. والعدد الذي بجانب كل لغة لم يتغيّر: يقول كم نصًّا مكتوب، لا من كتبه."
@@ -227,9 +231,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "6f0d9299a2016ae84e95f454206af87a3682dd91661b2f609651dc8c82fcac7c",
+ "indexSha256": "dc6f61e39df0a15c3639790a90bb4ec6b1acd3a7f494bb64c73b82b2bda12855",
  "indexBytes": 1385993,
- "stamp": "orion-web-v430",
+ "stamp": "orion-web-v431",
  "buildDigest": "96de98c4fafe",
  "updated": "2026-12-09T12:21:00.732Z"
 }

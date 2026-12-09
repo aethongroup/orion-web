@@ -156,8 +156,16 @@ for code, d in files.items():
         elif ('%s::%s' % (code, k)) in allow:
             audit['explicit'] += 1
             exempt.append(k)
-    identical = [k for k in same if k not in exempt]
-    tokonly = [k for k in present if placeholder_only(d[k]) and k not in identical]
+    # ... and the same holds when the pack carries that placeholder: a string whose English is only a
+    # token is not an English copy either, because there is no English word in it to copy.
+    identical = [k for k in same if k not in exempt and not placeholder_only(en.get(k))]
+    # A key whose English value is only a placeholder has no word to translate: st_count is "{n}" in
+    # English and the count's noun comes from the plural family, so Arabic renders "3 تطبيقات" from a
+    # value of "{n}" (measured in the shell, not inferred). Counting that as a gap charged every pack a
+    # string none of them can write. The test is the English shape, not a list of keys, so a new
+    # placeholder-only string is exempt the day it appears.
+    tokonly = [k for k in present if placeholder_only(d[k]) and k not in identical
+               and not placeholder_only(en.get(k))]
     audit['placeholder_only'] += len(tokonly)
     missing = tot - len(present)
     latin = latin_script(d)
@@ -193,7 +201,8 @@ if drift:
     print('%-6s %8s %8s %8s %8s %6s' % ('loc', 'done was', 'done now', 'pend was', 'pend now', 'tokonly'))
     for code, wd, dn, wp, pn, tk in sorted(drift, key=lambda r: r[1] - r[2], reverse=True):
         print('%-6s %8d %8d %8s %8s %6d' % (code, wd, dn, wp, pn, tk))
-    print('fleet: %d strings moved from done to pending' % sum(wd - dn for _c, wd, dn, _a, _b, _t in drift))
+    net = sum(dn - wd for _c, wd, dn, _a, _b, _t in drift)
+    print('fleet: done %s%d across the %d locales that moved' % ('+' if net > 0 else '', net, len(drift)))
 else:
     print('DRIFT: none - every locale keeps the number it had')
 complete = [c for c, v in index.items() if c != 'en' and v['pending'] == 0]

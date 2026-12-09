@@ -292,39 +292,32 @@ async function measureLabels(img, labels) {
     }
     const strokePx = 2 * maxd - 1;               // widest stroke in device pixels
     const connectedFrac = connected / F.length;   // a stroke the outline ate shows up here as speckle
-    // (a) fill against the worst wallpaper pixel near it
-    let a = Infinity, aBg = null;
+    // The rule is applied per glyph pixel, because that is how the eye reads it: a label that crosses a
+    // boundary between a pale band and a dark one is legible on each side for a different reason - the fill
+    // carries it on the pale side, the outline carries it on the dark side - and grading the cell with one
+    // number per branch asks a single ink to be right about two backgrounds at once. So for every fill
+    // pixel: it passes if the fill clears the floor against the worst wall pixel beside it, OR the outline
+    // separates it from that wall (fill against outline, and outline against the wall). The cell's number is
+    // the worst pixel in it, and the branch is the reason that pixel passed.
+    const fillVsStroke = S.length ? contrast(L.c, L.s) : 0;
+    let worst = -1, aWorst = Infinity, bWorst = Infinity, worstBg = null, branch = 'a';
     for (const [x, y] of F) {
+      let aP = Infinity, bP = Infinity, aBg = null;
       for (let dy = -wallR; dy <= wallR; dy++) for (let dx = -wallR; dx <= wallR; dx++) {
         const qx = x + dx, qy = y + dy;
         if (!inBox(qx, qy) || !oset.has(qy * 100000 + qx)) continue;
-        const r = contrast(L.c, px(img, qx, qy));
-        if (r < a) { a = r; aBg = px(img, qx, qy); }
+        const w = px(img, qx, qy);
+        const ra = contrast(L.c, w);
+        if (ra < aP) { aP = ra; aBg = w; }
+        if (S.length) { const rb = contrast(L.s, w); if (rb < bP) bP = rb; }
       }
+      const bTot = S.length ? Math.min(fillVsStroke, bP) : 0;
+      const v = Math.max(aP, bTot);
+      if (worst < 0 || v < worst) { worst = v; branch = aP >= bTot ? 'a' : 'b'; worstBg = aBg; }
+      if (aP < aWorst) aWorst = aP;
+      if (bTot < bWorst) bWorst = bTot;
     }
-    // (b) fill against its outline, and the outline against the worst wallpaper pixel beside it
-    let b1 = Infinity, b2 = Infinity, bBg = null;
-    if (S.length) {
-      const sset = new Set(S.map(([x, y]) => y * 100000 + x));
-      for (const [x, y] of F) {
-        let best = Infinity;
-        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
-          if (sset.has((y + dy) * 100000 + (x + dx))) { const r = contrast(L.c, L.s); if (r < best) best = r; }
-        }
-        if (best < b1) b1 = best;
-      }
-      for (const [x, y] of S) {
-        for (let dy = -nearR; dy <= nearR; dy++) for (let dx = -nearR; dx <= nearR; dx++) {
-          const qx = x + dx, qy = y + dy;
-          if (!inBox(qx, qy) || !oset.has(qy * 100000 + qx)) continue;
-          const r = contrast(L.s, px(img, qx, qy));
-          if (r < b2) { b2 = r; bBg = px(img, qx, qy); }
-        }
-      }
-    }
-    const b = Math.min(b1, b2);
-    const branch = a >= MIN_RATIO ? 'a' : (b >= MIN_RATIO ? 'b' : (a >= b ? 'a' : 'b'));
-    const worst = Math.max(a, b);
+    const a = aWorst, b = bWorst;
     // the blend band: pixels that are neither fill nor outline sitting close to the fill
     const blendSet = new Set();
     for (const [x, y] of F) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
@@ -333,9 +326,9 @@ async function measureLabels(img, labels) {
     }
     const blend = blendSet.size;
     if (process.env.CW_DEBUG_LABEL && L.t === process.env.CW_DEBUG_LABEL) {
-      console.log('DBG', JSON.stringify({ label: L.t, ink: L.c, stroke: L.s, a: +a.toFixed(2), b: +b.toFixed(2), branch, strokePx, connectedFrac: +connectedFrac.toFixed(2) }));
+      console.log('DBG', JSON.stringify({ label: L.t, ink: L.c, stroke: L.s, worst: +worst.toFixed(2), a: +a.toFixed(2), b: +b.toFixed(2), branch, strokePx, connectedFrac: +connectedFrac.toFixed(2), blend }));
     }
-    rows.push({ label: L.t, ratio: worst, branch, a, b, ink: L.c, bg: aBg || bBg, strokePx, connectedFrac });
+    rows.push({ label: L.t, ratio: worst, branch, a, b, ink: L.c, bg: worstBg, strokePx, connectedFrac, blend });
   }
   return rows;
 }
@@ -431,6 +424,20 @@ try {
           // behind it, and that read follows the wallpaper image, so measuring in the same tick as the
           // switch grades the previous wall's ink and reports contrast the screen never shows.
           await new Promise((r) => setTimeout(r, 600));
+          // Wait for the page to say its own ink has settled: a fixed wait read the labels while the grid
+          // was still on the CSS ink with no outline at all, which made every outline test in the grade
+          // vacuous and reported the fill against the wallpaper for labels that had an outline.
+          await cdp.js(`new Promise(function(res){
+            var t0=Date.now();
+            (function tick(){
+              var g=document.getElementById('homegrid');
+              var spans=[].slice.call(document.querySelectorAll('.homegrid .hg span'));
+              var ready = g && !g.hasAttribute('data-inkpending') && spans.length>0 &&
+                spans.every(function(sp){ return getComputedStyle(sp).webkitTextStrokeWidth !== '0px'; });
+              if (ready || Date.now()-t0 > 6000) return res(ready ? 1 : 0);
+              setTimeout(tick, 100);
+            })();
+          })`, true);
           const labels = await cdp.js('window.__gwLabels()');
           // captureBeyondViewport resizes the viewport under the clip, and the image that comes back
           // is not the box the label rects are expressed in: label boxes then land on other pixels and

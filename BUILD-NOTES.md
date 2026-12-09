@@ -330,3 +330,40 @@ came from, because a known issue left in a chat message is the same as unknown i
 fails if the list grows past its ceiling, if the ceiling is lowered without the list, or if a line
 names a key the pack now carries. Any one a native reader settles lands as a fill and its line leaves
 the file.
+
+## A folder's name on screen is translated; its path is not (2026-12-09)
+
+The home folders were English literals in two places at once: the tree really is `/home/<user>/Documents`,
+and the list drew that name straight from the path, so an Arabic session showed "Documents" beside
+Arabic chrome and it read like a missing translation. It was not. There was no indirection to translate.
+
+Now there is: `dirLabel(nm)` asks the packs for `dir_documents` and falls back to the name, and the row
+keeps the real name in `data-n` so clicking it, opening it and every absolute path behind it still
+resolve to `/home/<user>/Documents`. The nine labels are keys in `en.json` and hand-written Arabic in
+`ar.json`, not a table of literals beside them, because a special-case table becomes the next
+English-only surface and nobody notices until a user does.
+
+The two halves are tied by a user-dirs map, written once at first boot as `/home/<user>/.config/user-dirs.dirs`
+in the shape xdg uses, and read back if it is already there. That is what makes the label and the path
+agree instead of drifting: the label comes from the pack, the path comes from the map, and neither is
+derived from the other. The proof is the one that catches the real bug: Arabic shows المستندات, then the
+session is switched to English and back through the lock screen's own language control, and the paths
+resolve to the same directories throughout. A label that followed the path, or a path that followed the
+label, fails that third step and passes the first two.
+
+Dotfiles are also hidden from the list now. A home folder that opens with a Latin `.config` above the
+Arabic labels is the same defect wearing a different hat, and no file manager on a finished system shows
+its dotfiles by default.
+
+## A ledger that can only shrink fails on a legitimate refresh (2026-12-09)
+
+The gap ceiling is keyed by the size of the reference it was measured against:
+`ceiling_by_ref: {"1038": 8601}`. A refresh that changes the key universe is a new key with its own
+number, which is the one honest way to raise this ceiling. The same key may only ever come down, and
+check-tree fails in both directions.
+
+The reason is the failure mode, not the tidiness: a bigger reference means a bigger gap through no fault
+of anyone's work, and a gate that turns red on a correct change is the gate someone switches off. The
+escape is explicit and mechanical, so the ratchet keeps its teeth for everything except the one case
+where raising it is honest. A reference that grows without a ceiling recorded for it fails the build
+with the new size named, which is also how the next person learns the reference moved.

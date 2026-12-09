@@ -359,17 +359,25 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   if (lag.length) console.log('check-tree: pack lag - ' + lag.length + ' of ' + packs.length + ' packs are short: ' + lag.slice(0, 6).map((x) => x[0] + ' ' + x[1]).join(', ') + (lag.length > 6 ? ' (+' + (lag.length - 6) + ' more)' : ''));
   let lim = null;
   try { lim = JSON.parse(readFileSync(join(root, 'tools', 'lang-gaps-limit.json'), 'utf8')); } catch (e) { lim = null; }
-  if (!lim || typeof lim.limit !== 'number') {
-    fails.push('tools/lang-gaps-limit.json is missing or has no numeric limit - the gap list has no ceiling, and a list with no ceiling never closes');
-  } else if (total > lim.limit) {
-    fails.push('the language gap list grew to ' + total + ' entries, above its ceiling of ' + lim.limit + ' - adding a gap is not how a string gets translated: fill it in, or raise the ceiling in tools/lang-gaps-limit.json in a commit that says why');
-  } else if (total < lim.limit) {
+  /* A ledger that can only shrink fails on a legitimate reference refresh: a bigger key universe is a bigger gap
+     through no fault of anyone's work, and a gate that turns red on a correct change is the gate someone switches
+     off. So the ceiling is keyed by the size of the reference it was measured against. A refresh brings a new key
+     and may carry a bigger number with it; the same key may only ever come down. */
+  let refN = 0;
+  try { refN = Object.keys(JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'))).length; } catch (e) { refN = 0; }
+  const byRef = (lim && lim.ceiling_by_ref) || null;
+  const lim0 = byRef ? byRef[String(refN)] : undefined;
+  if (!byRef || typeof lim0 !== 'number') {
+    fails.push('tools/lang-gaps-limit.json carries no ceiling for a ' + refN + '-key reference: the reference changed, so record the new size in ceiling_by_ref with a number for it, and say in the file which reference changed and why. A ceiling that only ever comes down fails on a legitimate refresh, and a gate that goes red on a correct change is a gate that gets switched off');
+  } else if (total > lim0) {
+    fails.push('the language gap list grew to ' + total + ' entries, above its ceiling of ' + lim0 + ' for a ' + refN + '-key reference - adding a gap is not how a string gets translated: fill it in, or raise the ceiling in tools/lang-gaps-limit.json in a commit that says why');
+  } else if (total < lim0) {
     // A ceiling that is only ever set once becomes a gate that accepts a gap forever. So a landed batch
     // fails the build until it brings the number down with it: the total and the ceiling are the same
     // number, in both directions, and the reason for any raise is written in the file it raises.
-    fails.push('the language gap list is down to ' + total + ' entries but the ceiling still says ' + lim.limit + ' - lower "limit" to ' + total + ' in tools/lang-gaps-limit.json in this same commit, so a batch that lands always brings the number down with it');
+    fails.push('the language gap list is down to ' + total + ' entries but the ceiling still says ' + lim0 + ' - lower the ' + refN + ' entry to ' + total + ' in tools/lang-gaps-limit.json in this same commit, so a batch that lands always brings the number down with it');
   } else {
-    console.log('check-tree: lang gaps ' + total + ' entries across ' + packs.length + ' packs, at the ceiling of ' + lim.limit + ' - nothing may be added');
+    console.log('check-tree: lang gaps ' + total + ' entries across ' + packs.length + ' packs, at the ceiling of ' + lim0 + ' for a ' + refN + '-key reference - nothing may be added');
   }
 }
 

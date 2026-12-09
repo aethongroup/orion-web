@@ -253,7 +253,10 @@ async function measureLabels(img, labels) {
   const rows = [];
   // wallR is in device pixels: an outline one CSS pixel wide is two device pixels at DPR 2, so the wall
   // sits two or three device pixels out from a fill pixel and a radius of one never reaches it.
-  const fillTol = 20, strokeTol = 30, blendTol = 45, wallR = 3, nearR = 3;
+  // Five device pixels out: a one CSS pixel outline is two device pixels at DPR 2, and its own anti-aliased
+  // edge is another two, so at three the sampler was still reading blends of the outline with itself - a
+  // neutral 120 grey counted as wallpaper, and a neutral mid grey is the one tone no solid ink can clear.
+  const fillTol = 20, strokeTol = 30, blendTol = 45, wallR = 5, nearR = 5;
   for (const L of labels) {
     const X = Math.round(L.r[0] * DPR), Y = Math.round(L.r[1] * DPR);
     const W = Math.round(L.r[2] * DPR), H = Math.round(L.r[3] * DPR);
@@ -300,23 +303,29 @@ async function measureLabels(img, labels) {
     // separates it from that wall (fill against outline, and outline against the wall). The cell's number is
     // the worst pixel in it, and the branch is the reason that pixel passed.
     const fillVsStroke = S.length ? contrast(L.c, L.s) : 0;
-    let worst = -1, aWorst = Infinity, bWorst = Infinity, worstBg = null, branch = 'a';
-    for (const [x, y] of F) {
-      let aP = Infinity, bP = Infinity, aBg = null;
+    // The rule is applied per BACKGROUND pixel next to the glyph, not per glyph pixel. Per glyph pixel it
+    // took the worst of each branch separately, so a glyph sitting where a pale band and a dark band meet
+    // was failed by the dark band (fill unreadable there) and by the pale band (outline invisible there)
+    // even though it is legible on each: the fill carries it on the pale side, the outline on the dark side.
+    // Paired per background pixel, each side is judged by the reason it actually works.
+    const fNear = (x, y) => {
       for (let dy = -wallR; dy <= wallR; dy++) for (let dx = -wallR; dx <= wallR; dx++) {
-        const qx = x + dx, qy = y + dy;
-        if (!inBox(qx, qy) || !oset.has(qy * 100000 + qx)) continue;
-        const w = px(img, qx, qy);
-        const ra = contrast(L.c, w);
-        if (ra < aP) { aP = ra; aBg = w; }
-        if (S.length) { const rb = contrast(L.s, w); if (rb < bP) bP = rb; }
+        if (fset.has((y + dy) * 100000 + (x + dx))) return true;
       }
-      const bTot = S.length ? Math.min(fillVsStroke, bP) : 0;
-      const v = Math.max(aP, bTot);
-      if (worst < 0 || v < worst) { worst = v; branch = aP >= bTot ? 'a' : 'b'; worstBg = aBg; }
-      if (aP < aWorst) aWorst = aP;
-      if (bTot < bWorst) bWorst = bTot;
+      return false;
+    };
+    let worst = -1, aWorst = Infinity, bWorst = Infinity, worstBg = null, branch = 'a';
+    for (const [x, y] of O) {
+      if (!fNear(x, y)) continue;
+      const w = px(img, x, y);
+      const aW = contrast(L.c, w);
+      const bW = S.length ? Math.min(fillVsStroke, contrast(L.s, w)) : 0;
+      const v = Math.max(aW, bW);
+      if (worst < 0 || v < worst) { worst = v; branch = aW >= bW ? 'a' : 'b'; worstBg = w; }
+      if (aW < aWorst) aWorst = aW;
+      if (bW < bWorst) bWorst = bW;
     }
+    if (worst < 0) { worst = fillVsStroke; branch = 'b'; }   // glyph fully enclosed by its outline
     const a = aWorst, b = bWorst;
     // the blend band: pixels that are neither fill nor outline sitting close to the fill
     const blendSet = new Set();
@@ -326,7 +335,7 @@ async function measureLabels(img, labels) {
     }
     const blend = blendSet.size;
     if (process.env.CW_DEBUG_LABEL && L.t === process.env.CW_DEBUG_LABEL) {
-      console.log('DBG', JSON.stringify({ label: L.t, ink: L.c, stroke: L.s, worst: +worst.toFixed(2), a: +a.toFixed(2), b: +b.toFixed(2), branch, strokePx, connectedFrac: +connectedFrac.toFixed(2), blend }));
+      console.log('DBG', JSON.stringify({ label: L.t, ink: L.c, stroke: L.s, worst: +worst.toFixed(2), a: +a.toFixed(2), b: +b.toFixed(2), branch, strokePx, connectedFrac: +connectedFrac.toFixed(2), blend, F: F.length, S: S.length, O: O.length, sw: L.sw, bg: worstBg }));
     }
     rows.push({ label: L.t, ratio: worst, branch, a, b, ink: L.c, bg: worstBg, strokePx, connectedFrac, blend });
   }

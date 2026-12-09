@@ -215,3 +215,41 @@ Do not point it at `https://lucid-aethon.pages.dev/api/chat`: that project deplo
 (GET on any `/api/*` returns the app page, POST returns 405), so a proxy there would answer 405 and the
 badge would sit on "rule engine" forever. The function calls the free chain LUCID's own web app falls
 back to and returns an OpenAI-shaped body.
+
+## A toast lands on a window's title bar (found 2026-12-09, not fixed yet)
+
+The toast lane is the strip across the top of the desktop, and it does not ask whether a window is under
+it. A window opened near the top centre (Settings opens at `B.top + 10 + (n % 6) * 28`) has its title bar
+in that strip, so a toast fired while it is open covers the window's own title, including the traffic
+lights' neighbours. Seen at 1440x900 with the Settings window at y=150 and the boot greeting at y=152.
+
+It is the same trap as the chevron over the installer and the update toast over the welcome screen: a
+piece of screen furniture that draws without asking what is already there. The fix belongs in the lane,
+not in each window: before placing a toast, ask whether any visible window's title bar intersects the
+lane, and drop the toast to the strip below the lowest such window (or queue it, as `toastWhenFree`
+already does for the palette).
+
+## The Settings window is a share of the work area, and the fold fades (2026-12-09)
+
+`registerApp({id:'set',hvh:0.90})` makes the window take 90% of the work area at desktop sizes, with
+`h` as the floor; the phone keeps its own geometry in `openApp`. At 1440x900 the work area is 598px, so
+the window is 538px instead of the old fixed 520, and the performance panel shows four rows where it
+used to show three.
+
+The edge of that list cuts a row, and that is left alone on purpose. A row boundary cannot be hit: the
+row height depends on the language, on how long the reason string is, on whether the device answered at
+all, and on the window size. The Arabic panel lands cleanly where the English one does not, in the same
+build. A height tuned to one of those cases is wrong for the others and goes wrong again the first time
+a row is added, so the goal itself was wrong, not the arithmetic.
+
+What the edge does instead is fade: `.st3r.fade-b` masks the last 28px of the scroll body, `fade-t` masks
+the first 28px once the list is scrolled away from the top, and `st3Fade()` sets those classes from
+scrollTop and scrollHeight. The category list gets the same two classes because it has the same cut item.
+Percentages, so nothing needs re-tuning after a resize, a language change or a new row. A half-row then
+reads as "there is more below" in every case.
+
+Before this, a row-boundary snap was written three times and removed three times, each for a different
+measurement error, and none of it shipped: viewport rects taken during the opening scale animation are
+short by the scale factor; the list's scroll position clamps when the window changes height, so a
+measurement taken before the change does not describe the layout after it; and `offsetTop` walked to the
+list does not stop there, because the list is not the rows' offsetParent. Do not start a fourth.

@@ -293,6 +293,19 @@
    "tokens": [
     "Pictures"
    ]
+  },
+  "kernel_file_names": {
+   "reason": "The performance panel names the kernel files it read. A file name is typed and compared, not read, so it stays Latin: translating one would stop the reader finding it on the device.",
+   "tokens": [
+    "cpuinfo_max_freq",
+    "scaling_max_freq",
+    "scaling_min_freq",
+    "scaling_cur_freq",
+    "scaling_governor",
+    "scaling_available_governors",
+    "online",
+    "boost"
+   ]
   }
  },
  "_not_exempt": {

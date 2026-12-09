@@ -9,7 +9,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "seed_welcome"
  ],
@@ -26,7 +25,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "seed_welcome"
  ],
@@ -40,7 +38,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -106,7 +103,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -169,7 +165,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -232,7 +227,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -295,7 +289,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "seed_welcome"
  ],
@@ -309,7 +302,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -372,7 +364,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "seed_welcome"
  ],
@@ -386,7 +377,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "seed_welcome"
  ],
@@ -400,7 +390,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -463,7 +452,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "s3_awake_d",
   "seed_welcome"
@@ -478,7 +466,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -541,7 +528,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "seed_welcome"
  ],
@@ -555,7 +541,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "icf_foot",
   "s3_awake_d",
@@ -571,7 +556,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_merge",
   "icf_foot",
@@ -588,7 +572,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_merge",
   "icf_6_d",
@@ -606,7 +589,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_merge",
   "icf_foot",
@@ -623,7 +605,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "s3_awake_d",
   "seed_welcome"
@@ -638,7 +619,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -701,7 +681,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "icf_foot",
   "s3_awake_d",
@@ -717,7 +696,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -780,7 +758,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -843,7 +820,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_merge",
   "icf_1_d",
@@ -863,7 +839,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -926,7 +901,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_merge",
   "icf_foot",
@@ -943,7 +917,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "seed_welcome"
  ],
@@ -957,7 +930,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_merge",
   "icf_4b_d",
@@ -975,7 +947,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "icf_foot",
   "s3_awake_d",
@@ -999,7 +970,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "ask",
   "boot_load",
@@ -1324,7 +1294,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "arc_defl",
   "boot_load",
@@ -1839,7 +1808,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -1855,7 +1823,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -1871,7 +1838,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -1887,7 +1853,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -1903,7 +1868,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "s3_awake_d",
   "seed_welcome"
@@ -1918,7 +1882,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -1934,7 +1897,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -1950,7 +1912,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -1966,7 +1927,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -1982,7 +1942,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -1998,7 +1957,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2014,7 +1972,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2030,7 +1987,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2046,7 +2002,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2062,7 +2017,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2078,7 +2032,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2094,7 +2047,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "s3_awake_d",
   "seed_welcome"
@@ -2109,7 +2061,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2125,7 +2076,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "s3_awake_d",
   "seed_welcome"
@@ -2140,7 +2090,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "seed_welcome"
  ],
@@ -2154,7 +2103,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2170,7 +2118,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2186,7 +2133,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2202,7 +2148,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2218,7 +2163,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "s3_awake_d",
   "seed_welcome"
@@ -2233,7 +2177,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2301,7 +2244,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior",
   "boot_load",
   "boot_merge",
@@ -2317,7 +2259,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "sl": [
@@ -2330,7 +2271,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "no": [
@@ -2343,7 +2283,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "ga": [
@@ -2356,7 +2295,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "el": [
@@ -2369,7 +2307,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "lt": [
@@ -2382,7 +2319,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "bs": [
@@ -2395,7 +2331,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "vi": [
@@ -2408,7 +2343,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "da": [
@@ -2421,7 +2355,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "az": [
@@ -2434,7 +2367,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "hr": [
@@ -2447,7 +2379,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "lv": [
@@ -2460,7 +2391,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "is": [
@@ -2473,7 +2403,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "pt": [
@@ -2486,7 +2415,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "it": [
@@ -2499,7 +2427,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "hu": [
@@ -2512,7 +2439,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "ro": [
@@ -2525,7 +2451,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "sk": [
@@ -2538,7 +2463,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "ca": [
@@ -2551,7 +2475,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "bg": [
@@ -2564,7 +2487,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "fa": [
@@ -2577,7 +2499,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "af": [
@@ -2590,7 +2511,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "fi": [
@@ -2603,7 +2523,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "cs": [
@@ -2616,7 +2535,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "gl": [
@@ -2629,7 +2547,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "sv": [
@@ -2642,7 +2559,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "ceb": [
@@ -2655,7 +2571,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "tr": [
@@ -2668,7 +2583,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "sr": [
@@ -2681,7 +2595,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "eu": [
@@ -2694,7 +2607,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "de": [
@@ -2707,7 +2619,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "ha": [
@@ -2720,7 +2631,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "et": [
@@ -2733,7 +2643,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "cy": [
@@ -2746,7 +2655,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "nl": [
@@ -2759,7 +2667,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "id": [
@@ -2772,7 +2679,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "pl": [
@@ -2785,7 +2691,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ],
  "eo": [
@@ -2798,7 +2703,6 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_wallpaper",
   "ap_window_interior"
  ]
 }

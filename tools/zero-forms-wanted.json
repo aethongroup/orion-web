@@ -1,0 +1,77 @@
+{
+ "why": "A zero form is a grammatical decision, not a translation, and it is the one string a machine gets wrong in a way no gate can see: the value looks like a word, the count looks like a number, and the pack is complete. These twelve are wanted from a native reader, not from the shell. Arabic's four were blanked on 2026-12-09 because the pack answered with its plural word and that is the one thing a zero form cannot be; Welsh and Latvian have a zero category in Intl and never had a form at all. This file is the work list: check-tree fails if a language with a zero category is missing a form and is not listed here, and fails if a line here names a form the pack now carries. It closes with twelve words.",
+ "wanted": [
+  {
+   "lang": "ar",
+   "key": "pl_cores_zero",
+   "english": "cores",
+   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر"
+  },
+  {
+   "lang": "ar",
+   "key": "pl_f_items_zero",
+   "english": "items",
+   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر"
+  },
+  {
+   "lang": "ar",
+   "key": "pl_n_chars_zero",
+   "english": "characters",
+   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر"
+  },
+  {
+   "lang": "ar",
+   "key": "pl_ws_windows_zero",
+   "english": "windows",
+   "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر"
+  },
+  {
+   "lang": "cy",
+   "key": "pl_cores_zero",
+   "english": "cores",
+   "note": "zero category in Intl, never had a form"
+  },
+  {
+   "lang": "cy",
+   "key": "pl_f_items_zero",
+   "english": "items",
+   "note": "zero category in Intl, never had a form"
+  },
+  {
+   "lang": "cy",
+   "key": "pl_n_chars_zero",
+   "english": "characters",
+   "note": "zero category in Intl, never had a form"
+  },
+  {
+   "lang": "cy",
+   "key": "pl_ws_windows_zero",
+   "english": "windows",
+   "note": "zero category in Intl, never had a form"
+  },
+  {
+   "lang": "lv",
+   "key": "pl_cores_zero",
+   "english": "cores",
+   "note": "zero category in Intl, never had a form"
+  },
+  {
+   "lang": "lv",
+   "key": "pl_f_items_zero",
+   "english": "items",
+   "note": "zero category in Intl, never had a form"
+  },
+  {
+   "lang": "lv",
+   "key": "pl_n_chars_zero",
+   "english": "characters",
+   "note": "zero category in Intl, never had a form"
+  },
+  {
+   "lang": "lv",
+   "key": "pl_ws_windows_zero",
+   "english": "windows",
+   "note": "zero category in Intl, never had a form"
+  }
+ ]
+}

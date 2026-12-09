@@ -371,7 +371,22 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
      that never moves is a number nobody looks at. */
   const hasZero = (c) => { try { return new Intl.PluralRules(c).resolvedOptions().pluralCategories.includes('zero'); } catch (e) { return false; } };
   const noZero = packs.filter((c) => hasZero(c) && PL0.some((k) => (allowedBy[c] || []).includes(k)));
-  if (noZero.length) console.log('check-tree: zero forms missing - ' + noZero.length + ' languages that have a zero category carry no zero form: ' + noZero.join(', '));
+  const unread = packs.filter((c) => { try { new Intl.PluralRules(c); return false; } catch (e) { return true; } });
+  if (noZero.length) console.log('check-tree: zero forms missing - ' + noZero.length + ' languages that have a zero category carry no zero form: ' + noZero.join(', ') + (unread.length ? ' (' + unread.length + ' pack code(s) Intl did not recognise, so their category is unknown, not absent: ' + unread.join(', ') + ')' : ''));
+  else if (unread.length) console.log('check-tree: zero forms - none missing, but ' + unread.length + ' pack code(s) Intl did not recognise: ' + unread.join(', '));
+  /* The wanted list is the work item, and it has to match the missing set in both directions: a language missing a
+     form and not listed is work nobody will pick up, and a line for a form the pack now carries is a list that lies
+     about its own length. */
+  let zw = null; try { zw = JSON.parse(readFileSync(join(root, 'tools', 'zero-forms-wanted.json'), 'utf8')); } catch (e) { zw = null; }
+  if (!zw || !Array.isArray(zw.wanted)) fails.push('tools/zero-forms-wanted.json is missing or has no wanted list - a zero form wanted from a native reader has to live in the repo, not in a chat');
+  else {
+    const listed = [...new Set(zw.wanted.map((x) => x.lang))];
+    const unlisted = noZero.filter((c) => !listed.includes(c));
+    if (unlisted.length) fails.push('languages with a zero category and no zero form, not listed in tools/zero-forms-wanted.json: ' + unlisted.join(', ') + ' - add them so the work is named');
+    const stale = zw.wanted.filter((x) => { try { const d = JSON.parse(readFileSync(join(root, 'lang', x.lang + '.json'), 'utf8')); return typeof d[x.key] === 'string' && d[x.key].trim(); } catch (e) { return false; } });
+    if (stale.length) fails.push('tools/zero-forms-wanted.json names ' + stale.length + ' forms the pack now carries (' + stale.slice(0, 4).map((x) => x.lang + '/' + x.key).join(', ') + ') - remove those lines so the list only shrinks');
+    console.log('check-tree: zero forms wanted - ' + zw.wanted.length + ' strings from a native reader across ' + listed.length + ' languages: ' + listed.join(', '));
+  }
   if (noPl.length) console.log('check-tree: plural families missing - ' + noPl.length + ' packs carry none of the 8 (a count there reads in the plain form or in English): ' + noPl.slice(0, 8).join(', ') + (noPl.length > 8 ? ' (+' + (noPl.length - 8) + ' more)' : ''));
   if (lag.length) console.log('check-tree: pack lag - ' + lag.length + ' of ' + packs.length + ' packs are short: ' + lag.slice(0, 6).map((x) => x[0] + ' ' + x[1]).join(', ') + (lag.length > 6 ? ' (+' + (lag.length - 6) + ' more)' : ''));
   let lim = null;

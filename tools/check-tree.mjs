@@ -336,7 +336,12 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     const present = new Set();
     let miss = 0;
     for (const k of Object.keys(en)) {
-      if (typeof d[k] === 'string' && d[k].trim()) { if (allowed.has(k)) present.add(k); continue; }
+      /* A zero form may be written as a whole-line key instead of the ordinary one: pl_<key>_zero_whole holds the
+         complete phrase. Either satisfies the reference, so the ledger and the missing-form report both read it that
+         way rather than counting a language as short while it has the words. */
+      const whole = k.endsWith('_zero') ? (k + '_whole') : null;
+      const hasForm = (typeof d[k] === 'string' && d[k].trim()) || (whole && typeof d[whole] === 'string' && d[whole].trim());
+      if (hasForm) { if (allowed.has(k)) present.add(k); continue; }
       miss++;
       if (!allowed.has(k)) fails.push('lang/' + fn + ' is missing the key ' + k + ', which English ships - add the string, or record the gap in tools/lang-gaps-baseline.json');
     }
@@ -389,7 +394,8 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       if (found.length) console.log('check-tree: plural whole lines - ' + found.length + ' recorded: ' + found.slice(0, 6).join(', '));
     }
   }
-  const noZero = packs.filter((c) => hasZero(c) && PL0.some((k) => (allowedBy[c] || []).includes(k)));
+  const carriesWhole = (c) => { try { const d = JSON.parse(readFileSync(join(root, 'lang', c + '.json'), 'utf8')); return PL0.some((k) => typeof d[k + '_whole'] === 'string' && d[k + '_whole'].trim()); } catch (e) { return false; } };
+  const noZero = packs.filter((c) => hasZero(c) && !carriesWhole(c) && PL0.some((k) => (allowedBy[c] || []).includes(k)));
   const unread = packs.filter((c) => { try { new Intl.PluralRules(c); return false; } catch (e) { return true; } });
   if (noZero.length) console.log('check-tree: zero forms missing - ' + noZero.length + ' languages that have a zero category carry no zero form: ' + noZero.join(', ') + (unread.length ? ' (' + unread.length + ' pack code(s) Intl did not recognise, so their category is unknown, not absent: ' + unread.join(', ') + ')' : ''));
   else if (unread.length) console.log('check-tree: zero forms - none missing, but ' + unread.length + ' pack code(s) Intl did not recognise: ' + unread.join(', '));

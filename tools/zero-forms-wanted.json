@@ -28,62 +28,6 @@
    "english": "windows",
    "note": "zero category; the pack answered with its plural word until 2026-12-09, which is why the empty Desktop read ٠ عنصر",
    "as": "pl_ws_windows_zero_whole"
-  },
-  {
-   "lang": "cy",
-   "key": "pl_cores_zero",
-   "english": "cores",
-   "note": "zero category in Intl, never had a form",
-   "as": "pl_cores_zero_whole"
-  },
-  {
-   "lang": "cy",
-   "key": "pl_f_items_zero",
-   "english": "items",
-   "note": "zero category in Intl, never had a form",
-   "as": "pl_f_items_zero_whole"
-  },
-  {
-   "lang": "cy",
-   "key": "pl_n_chars_zero",
-   "english": "characters",
-   "note": "zero category in Intl, never had a form",
-   "as": "pl_n_chars_zero_whole"
-  },
-  {
-   "lang": "cy",
-   "key": "pl_ws_windows_zero",
-   "english": "windows",
-   "note": "zero category in Intl, never had a form",
-   "as": "pl_ws_windows_zero_whole"
-  },
-  {
-   "lang": "lv",
-   "key": "pl_cores_zero",
-   "english": "cores",
-   "note": "zero category in Intl, never had a form",
-   "as": "pl_cores_zero_whole"
-  },
-  {
-   "lang": "lv",
-   "key": "pl_f_items_zero",
-   "english": "items",
-   "note": "zero category in Intl, never had a form",
-   "as": "pl_f_items_zero_whole"
-  },
-  {
-   "lang": "lv",
-   "key": "pl_n_chars_zero",
-   "english": "characters",
-   "note": "zero category in Intl, never had a form",
-   "as": "pl_n_chars_zero_whole"
-  },
-  {
-   "lang": "lv",
-   "key": "pl_ws_windows_zero",
-   "english": "windows",
-   "note": "zero category in Intl, never had a form",
-   "as": "pl_ws_windows_zero_whole"
   }
  ],
  "opened_with": 12

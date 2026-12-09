@@ -1,4 +1,79 @@
 {
  "why": "A whole-line plural form is a key of its own: pl_<key>_<category>_whole, holding a complete phrase such as\nDim creiddiau, Nav logu or لا توجد أنوية. It is read before the ordinary form and returned as written, unless it\ncarries {n}, which is where the number goes when the phrase wants one. The marker is a key suffix rather than a\ncharacter inside the value: a translator reading lang/cy.json can see what the key is for, and nothing has to be\nstripped at render time or looked up from a file the page cannot read. The counter has the pack value and nothing\nelse, so the signal lives in the pack. check-tree fails when a pack carries such a key that is not listed here,\nand when a listed key is gone. Empty today: no pack uses it yet, and that emptiness is what makes the change a\nno-op for every language that keeps a bare noun.",
- "keys": []
+ "keys": [
+  "cy|pl_cores_zero_whole",
+  "cy|pl_f_items_zero_whole",
+  "cy|pl_n_chars_zero_whole",
+  "cy|pl_ws_windows_zero_whole",
+  "lv|pl_cores_zero_whole",
+  "lv|pl_f_items_zero_whole",
+  "lv|pl_n_chars_zero_whole",
+  "lv|pl_ws_windows_zero_whole"
+ ],
+ "decisions": [
+  {
+   "lang": "cy",
+   "key": "pl_cores_zero_whole",
+   "value": "Dim creiddiau",
+   "reason": "Dim creiddiau: complete negative sentence for the zero category, carries no numeral, so the counter renders it whole",
+   "warrant": "pack",
+   "source": "the cy pack negates with Dim + plural (Dim hysbysiadau, Dim nodiadau eto); noun from m_cores, \"creiddiau CPU\""
+  },
+  {
+   "lang": "cy",
+   "key": "pl_f_items_zero_whole",
+   "value": "Dim eitemau",
+   "reason": "Dim eitemau: complete negative sentence for the zero category, carries no numeral, so the counter renders it whole",
+   "warrant": "pack",
+   "source": "same pattern; noun from f_items, \"eitemau\""
+  },
+  {
+   "lang": "cy",
+   "key": "pl_n_chars_zero_whole",
+   "value": "Dim cymeriadau",
+   "reason": "Dim cymeriadau: complete negative sentence for the zero category, carries no numeral, so the counter renders it whole",
+   "warrant": "pack",
+   "source": "same pattern; noun from n_chars, \"cymeriadau\""
+  },
+  {
+   "lang": "cy",
+   "key": "pl_ws_windows_zero_whole",
+   "value": "Dim ffenestri",
+   "reason": "Dim ffenestri: complete negative sentence for the zero category, carries no numeral, so the counter renders it whole",
+   "warrant": "pack",
+   "source": "same pattern; noun from cat_win, \"Ffenestri a Bwrdd Gwaith\""
+  },
+  {
+   "lang": "lv",
+   "key": "pl_cores_zero_whole",
+   "value": "Nav kodolu",
+   "reason": "Nav kodolu: complete negative sentence for the zero category, carries no numeral, so the counter renders it whole",
+   "warrant": "pack + my genitive plural",
+   "source": "lv negates with Nav + genitive plural (Nav paziņojumu); noun from m_cores, \"CPU kodoli\", put in the genitive plural by me"
+  },
+  {
+   "lang": "lv",
+   "key": "pl_f_items_zero_whole",
+   "value": "Nav vienumu",
+   "reason": "Nav vienumu: complete negative sentence for the zero category, carries no numeral, so the counter renders it whole",
+   "warrant": "pack + my genitive plural",
+   "source": "same pattern; noun from items_here_folders_and_files, \"vienumi\", genitive plural by me"
+  },
+  {
+   "lang": "lv",
+   "key": "pl_n_chars_zero_whole",
+   "value": "Nav rakstzīmju",
+   "reason": "Nav rakstzīmju: complete negative sentence for the zero category, carries no numeral, so the counter renders it whole",
+   "warrant": "pack + my genitive plural",
+   "source": "same pattern; noun from n_chars, \"rakstzīmes\", genitive plural by me"
+  },
+  {
+   "lang": "lv",
+   "key": "pl_ws_windows_zero_whole",
+   "value": "Nav logu",
+   "reason": "Nav logu: complete negative sentence for the zero category, carries no numeral, so the counter renders it whole",
+   "warrant": "pack + my genitive plural",
+   "source": "same pattern; noun from cp_window, \"Logs\", genitive plural by me"
+  }
+ ]
 }

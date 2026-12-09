@@ -448,7 +448,7 @@
   {
    "lang": "he",
    "key": "dir_home",
-   "pack": "בַּיִת",
+   "pack": "בית",
    "record": "בית",
    "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
   },
@@ -1082,5 +1082,6 @@
    "value": "Desktop",
    "note": "Maltese keeps Desktop and Proġetti, which is the Maltese convention but reads as an oversight in a diff. Recorded as a loan and listed for a native reader."
   }
- ]
+ ],
+ "why": "2026-12-09: he dir_home recorded here as the pointed form; the pack is now unpointed (v418 Hebrew niqqud strip), so the record follows the pack. Yiddish entries are untouched."
 }

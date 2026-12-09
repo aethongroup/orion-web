@@ -1,6 +1,6 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v417",
+ "build": "orion-web-v418",
  "notes": [
   {
    "en": "The language gap list and its ceiling are now the same number in both directions. A batch that lands has to bring the number down in the same commit, and a build that adds a gap has to raise it with the reason written in the file, so the count can never sit still while the packs move underneath it.",
@@ -181,15 +181,19 @@
   {
    "en": "Two icon families were reaching the picker with no name of their own: their labels came straight from the art bundle, so an Arabic desktop showed \"Glyph only (window sheet 6)\" and \"Dot texture (window sheet 18)\" in English, with the sheet numbers the art was drawn on. Both now have names and detail lines in the dictionary in both languages, and the sheet numbers are gone. Thirteen families in the picker, every one of them named in the language the shell is set to.",
    "ar": "عائلتان من الأيقونات كانتا تصلان إلى قائمة الاختيار بلا اسم لهما: جاءت تسميتاهما من حزمة الرسوم مباشرة، فظهرت على سطح مكتب عربي «Glyph only (window sheet 6)» و«Dot texture (window sheet 18)» بالإنجليزية، مع أرقام اللوحات التي رُسمت عليها. صار لكل منهما اسم وسطر تفصيل في القاموس باللغتين، واختفت أرقام اللوحات. ثلاث عشرة عائلة في القائمة، كلها مسماة باللغة التي عليها الواجهة."
+  },
+  {
+   "en": "Hebrew is unpointed across ORION: 77 values in the Hebrew pack carried niqqud and now carry none. The marks are stripped by language, never by code point, because the points that are optional in Hebrew are letters in Yiddish - the 712 Yiddish values in the same tree are untouched and byte-identical. A pointed label beside unpointed ones reads as a typo, or as text pasted in from somewhere else.",
+   "ar": "العبرية في ORION بلا تشكيل: 77 قيمة في حزمة العبرية كانت تحمل نقاط التشكيل ولم تعد تحملها. تُزال العلامات بحسب اللغة لا بحسب المحرف، لأن ما هو اختياري في العبرية حرفٌ في اليديشية - وقيم اليديشية الـ712 في الشجرة نفسها لم تُمسّ وبقيت كما هي حرفًا بحرف. فالتسمية المشكَّلة بين تسميات غير مشكَّلة تُقرأ خطأً مطبعيًا، أو نصًّا ملصقًا من مكان آخر."
   }
  ],
  "exe": {
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "3d45face238a781e44f0993909e59d318394786d12feab8c83be57c39aaa87c1",
+ "indexSha256": "d3b309f4d2ccd310dee9da7a18d4fc382242d72b8ba9e59be088665bb56cd6b8",
  "indexBytes": 1374622,
- "stamp": "orion-web-v417",
+ "stamp": "orion-web-v418",
  "buildDigest": "f94780e5de83",
  "updated": "2026-12-09T12:21:00.732Z"
 }

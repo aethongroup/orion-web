@@ -8486,7 +8486,7 @@ body{overscroll-behavior:none}
    100px minimum so the grid still reads as one rhythm in English. */
 /* the floor lives on the tile, not on the row: a row floor of 100px made every category heading cost a
    whole tile row on the launcher's wide layout, so a heading sat 90px above its own tiles. */
-.homegrid{grid-auto-rows:minmax(0,auto);column-gap:8px;row-gap:10px;align-content:start}
+.homegrid{grid-auto-rows:max-content;column-gap:8px;row-gap:10px;align-content:start}
 .homegrid .hg{width:104px;height:auto;min-height:100px;justify-content:flex-start;align-items:center;padding:8px 2px 6px;gap:6px}
 .homegrid .hg img,.homegrid .hg svg{width:52px;height:52px;flex:none}
 /* A label wraps at a space, never inside a word: a mid-word break with no hyphen reads as a typo.

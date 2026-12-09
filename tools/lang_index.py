@@ -10,6 +10,12 @@ from English - and counted as done, so a pack that had never written that string
 finished string than it had. The picker shows this number to the owner and it has to be a number he
 can defend, so a token-only value is now pending, not done.
 
+Two figures circulate for what this rule moved, and they answer different questions. The language lane
+measured 429 strings fleet-wide against packs whose index counted English copies as done; this tree's
+index already kept byte-identical values out of done, so here only the token rule was new and it moved
+2 strings (az and my). Neither number is wrong and neither may be quoted against the other: the first
+describes a fleet whose counting was looser, the second describes this tree.
+
 Two kinds of string can never differ and must not be counted against a language:
   - brand and protocol tokens: keys whose English value is identical in at least 60% of the
     languages that carry every key. The set is derived from the corpus on every run rather

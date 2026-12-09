@@ -9,6 +9,8 @@ python3 tools/lang_index.py
 python3 tools/provenance.py --lang-dir lang --index lang/index.json
 node tools/files-list.mjs
 node tools/check-tree.mjs
+# the language ratchet: no pack below its baseline, and the English reference cannot grow unnoticed
+node tools/check-packs.mjs
 node tools/check-framing.mjs
 # wallpapers: every wall in both themes at three widths, plus the default wall's label contrast.
 # The full ten-wall contrast sweep is tools/check-walls.mjs --contrast=all, run before any wallpaper

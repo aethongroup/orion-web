@@ -51,10 +51,16 @@ provenance is exactly the case the label is supposed to catch.
 --seed derives a mark only from evidence that is in this tree, and prints which route each locale used:
   a value byte-identical to the English           -> english-copy
   a value that is only a token ("{n}")            -> machine  (nobody wrote a word there)
-  a key the language lane wrote by hand           -> human    (tools/dir-labels-confidence.json names them)
-  Arabic                                          -> human    (the standing rule is Arabic is hand-written)
-  anything else                                   -> machine  (engine output nobody has checked)
+  anything else                                   -> machine  (no person is on record as its author)
 It never overwrites a mark that is already recorded, so a hand correction survives the next seed.
+
+Nothing in the fleet is marked human, and that is a finding rather than an omission. The writers on record
+are engines and agents: the engine pipeline's own log says it translated 96 languages (98 minus English and
+Arabic), and the nine folder-label families the language lane wrote by hand (tools/dir-labels-confidence.json)
+were written by that agent, not by a person. "human" means a person wrote the sentence, and no person can be
+named for any single string, so claiming it would be the plausible-but-unchecked claim this whole file exists
+to stop - Arabic included, where the standing rule that Arabic is hand-written says how it was produced, not
+who produced it. A string a person writes or checks is marked human when that happens, one key at a time.
 
 Exit codes: 0 clean, 1 violations, 2 unusable input, 3 nothing checked.
 """
@@ -159,7 +165,7 @@ def hand_written_keys(root):
     return keys
 
 
-def seed_marks(root, locale, pack, en, prov, hand):
+def seed_marks(root, locale, pack, en, prov):
     """Fill marks that are not recorded yet, from evidence in this tree. Existing marks win."""
     added = {'human': 0, 'machine': 0, 'english-copy': 0}
     for key, value in pack.items():
@@ -167,12 +173,6 @@ def seed_marks(root, locale, pack, en, prov, hand):
             continue
         if locale != 'en' and en.get(key) is not None and value == en.get(key):
             mark = 'english-copy'
-        elif placeholder_only(value):
-            mark = 'machine'
-        elif key in hand:
-            mark = 'human'
-        elif locale == 'ar':
-            mark = 'human'
         else:
             mark = 'machine'
         prov[key] = mark
@@ -211,7 +211,6 @@ def main():
         return 3
 
     if args.init or args.seed:
-        hand = hand_written_keys(root)
         for locale in locales:
             if locale not in packs:
                 print('UNUSABLE: no %s.json in %s' % (locale, args.lang_dir))
@@ -223,7 +222,7 @@ def main():
                 for k, v in pack.items():
                     if written(v):
                         prov.setdefault(k, args.default)
-            added = seed_marks(root, locale, pack, en, prov, hand)
+            added = seed_marks(root, locale, pack, en, prov)
             with open(path, 'w', encoding='utf-8') as fh:
                 json.dump(prov, fh, ensure_ascii=False, indent=0, sort_keys=True)
                 fh.write('\n')

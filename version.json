@@ -1,7 +1,11 @@
 {
- "version": "0.3.4",
- "build": "orion-web-v428",
+ "version": "0.3.5",
+ "build": "orion-web-v429",
  "notes": [
+  {
+   "en": "A language no longer carries a label claiming a person wrote it. The record now says what is true of every pack in the fleet: the strings were written by an engine or by an agent, and no person has checked them, so every language - Arabic included - shows the same label instead of one pack being trusted on a rule rather than on a record.",
+   "ar": "لم تعد لغة تحمل وسمًا يدّعي أن إنسانًا كتبها. السجل يقول الآن ما هو صحيح في كل الحزم: النصوص كتبها محرك أو وكيل، ولم يراجعها إنسان، فكل لغة — العربية بينها — تحمل الوسم نفسه بدل أن تُستثنى حزمة بقاعدة لا بسجل."
+  },
   {
    "en": "The language list now counts a string as translated only when the language actually wrote one: a value that is nothing but a placeholder such as {n} no longer counts, so the number beside a language is a number that can be defended. Each language also carries a label saying who wrote it - machine translation, seeded from another product, or an English word that is the same word in that language - recorded string by string at build time, so a pack an engine produced says so instead of passing for written work.",
    "ar": "قائمة اللغات صارت تحسب النص مترجمًا فقط إذا كتبت اللغة نصًّا فعلًا: القيمة التي ليست إلا عنصرًا مثل {n} لم تعد تُحسب، فالرقم الذي بجانب كل لغة صار رقمًا يمكن الدفاع عنه. وكل لغة صارت تحمل وسمًا يقول من كتبها — ترجمة آلية، أو منسوخ من منتج آخر، أو كلمة إنجليزية هي نفسها في تلك اللغة — مسجَّلًا نصًّا نصًّا عند البناء، فالحزمة التي أنتجها محرك تقول ذلك بدل أن تمرّ عملًا مكتوبًا."
@@ -219,9 +223,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "20e04580650c923f906c9510cda5d3409975a0f44e36ccf437238d5e3afea2e0",
+ "indexSha256": "f4b5afd5a37a5cbf1df10c08ddb816d1a8c51986e0e12444d14f876b7f49522d",
  "indexBytes": 1385388,
- "stamp": "orion-web-v428",
+ "stamp": "orion-web-v429",
  "buildDigest": "d2c2b6d33889",
  "updated": "2026-12-09T12:21:00.732Z"
 }

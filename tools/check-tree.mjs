@@ -585,23 +585,23 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     let base = null;
     try { base = JSON.parse(readFileSync(bl, 'utf8')); } catch { base = null; }
     if (!base) {
-      writeFileSync(bl, JSON.stringify({ note: 'Latin runs flagged in non-Latin-script packs when the ratchet was recorded. A run in this list may stay; a run that is not here fails the build. The list shrinks as leaks are fixed and never grows.', build, count: uniq.length, entries: uniq.sort() }, null, 1) + '\n');
-      console.log('check-tree: latin-leak baseline recorded (' + uniq.length + ' entries, tools/latin-leak-baseline.json)');
+      fails.push('tools/latin-leak-baseline.json is missing or unreadable - the Latin-leak ratchet cannot run, and a build must not pass on a check that did not run');
     } else {
       const known = new Set(base.entries || []);
       const fresh = uniq.filter((x) => !known.has(x));
       const gone = (base.entries || []).filter((x) => !uniq.includes(x));
+      // The gate never writes the baseline: its bytes are pinned by hash, so a rewrite here would fail
+      // the pin on the next run, and a write that throws (a read-only file, a full disk) used to take the
+      // whole ratchet down with it - the skip below swallowed it and the build passed. Shrinking is a
+      // deliberate act with its own commit, so it is reported, not performed.
       if (gone.length) {
-        base.entries = (base.entries || []).filter((x) => uniq.includes(x));
-        base.count = base.entries.length; base.build = build;
-        writeFileSync(bl, JSON.stringify(base, null, 1) + '\n');
-        console.log('check-tree: latin-leak baseline shrank by ' + gone.length + ' to ' + base.entries.length);
+        console.log('check-tree: latin-leak baseline can shrink by ' + gone.length + ' (now ' + uniq.length + '); re-pin with: node tools/pin-leak-baseline.mjs');
       }
       if (fresh.length) fails.push('new Latin leak(s) in a non-Latin pack: ' + fresh.slice(0, 6).join(', ') + (fresh.length > 6 ? ' (+' + (fresh.length - 6) + ' more)' : '') + ' - fix it, or add the token to tools/latin-exemptions.json with a reason');
       else console.log('check-tree: latin-leak ratchet ok (' + uniq.length + ' recorded, none new)');
     }
   } catch (e) {
-    console.log('check-tree: latin-leak report skipped: ' + e.message);
+    fails.push('the Latin-leak report could not run: ' + e.message);
   }
 }
 

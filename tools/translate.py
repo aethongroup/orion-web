@@ -38,6 +38,57 @@ def call(prompt, key):
 def tokens(s):
     return sorted(TOKEN.findall(s))
 
+# --- the native check, applied before anything is written -------------------
+# A batch is written only where the result passes the same rules check-tree enforces: a value identical
+# to its English key in a non-Latin pack is not a translation, and a Latin word left inside an otherwise
+# translated sentence is a leak. Without this, a fill pass re-adds exactly the strings the leak ratchet
+# just made us withdraw, and the two run forever.
+ALWAYS = {'ORION', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE'}
+_SLOT = re.compile(r'<[^<>]{1,40}>')
+_PATH = re.compile(r'~?/[^\s]*')
+_CODE = re.compile(r'`[^`]{1,60}`')
+_TOK = re.compile(r'[A-Za-z][A-Za-z0-9_.:/-]{1,}')
+
+
+def _exempt():
+    ex = set(ALWAYS)
+    try:
+        d = json.load(open(os.path.join(ROOT, 'tools', 'latin-exemptions.json'), encoding='utf-8'))
+        for c in (d.get('classes') or {}).values():
+            for t in (c.get('tokens') or []):
+                ex.add(t)
+    except Exception:
+        pass
+    return ex, {t.lower() for t in ex}
+
+
+EX, EXL = _exempt()
+
+
+def _latin_script():
+    try:
+        idx = json.load(open(os.path.join(LANGDIR, 'index.json'), encoding='utf-8'))
+        return {k for k, v in idx.items() if isinstance(v, dict) and v.get('script') == 'latin'}
+    except Exception:
+        return set()
+
+
+LATIN_SCRIPT = _latin_script()
+
+
+def native_ok(code, value, src):
+    if code in LATIN_SCRIPT:
+        return True
+    if value.strip() == (src or '').strip():
+        return False
+    letters = re.findall(r'[^\W\d_]', value, re.UNICODE) or []
+    latin = re.findall(r'[A-Za-z]', value)
+    if not letters or len(latin) / len(letters) > 0.9:
+        return True
+    s = _PATH.sub(' ', _CODE.sub(' ', _SLOT.sub(' ', value)))
+    return not [m for m in _TOK.findall(s) if m not in EX and m.lower() not in EXL]
+
+
 def main():
     code = sys.argv[1]
     name = sys.argv[2]
@@ -79,16 +130,19 @@ def main():
             got = json.loads(t)
         except Exception as e:
             print('bad json on batch', i, str(e)[:200], t[:200]); break
-        ok = bad = 0
+        ok = bad = rejected = 0
         for k, v in got.items():
             if k not in en or not isinstance(v, str) or not v.strip():
                 continue
             if tokens(v) != tokens(en[k]):
                 bad += 1
                 continue
+            if not native_ok(code, v, en[k]):
+                rejected += 1
+                continue
             cur[k] = v; ok += 1
         done += ok
-        print(f'  batch {i//batch+1}: +{ok} ok, {bad} token-mismatch, {secs:.1f}s, tokens in/out {usage.get("promptTokenCount")}/{usage.get("candidatesTokenCount")}')
+        print(f'  batch {i//batch+1}: +{ok} ok, {bad} token-mismatch, {rejected} failed the native check, {secs:.1f}s, tokens in/out {usage.get("promptTokenCount")}/{usage.get("candidatesTokenCount")}')
         json.dump(cur, open(os.path.join(LANGDIR, code + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     tr = sum(1 for k in en if isinstance(cur.get(k), str) and cur[k].strip())
     print(f'{code}: {tr} of {len(en)} translated (+{done} this run)')

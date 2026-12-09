@@ -1,6 +1,6 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v386",
+ "build": "orion-web-v387",
  "notes": [
   {
    "en": "The performance panel now reads the processor of the device it runs on instead of saying it cannot: the processors online, the governor that is set, the governors the kernel offers, the clock ceiling against the hardware maximum, and turbo. Every value it cannot read arrives with its reason rather than a placeholder, and a browser tab still says plainly that it cannot read the machine it runs on.",
@@ -159,8 +159,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "34203749240b848d9ebce5d639f2a1681682bc7dde26659380cd4c43d3610ff2",
- "indexBytes": 1359861,
- "stamp": "orion-web-v386",
- "buildDigest": "a09a3bce49eb"
+ "indexSha256": "0d958002b4c6a0d08f2f39053dbfe52814e7958c34b60d6286049dbe6d717f8b",
+ "indexBytes": 1360308,
+ "stamp": "orion-web-v387",
+ "buildDigest": "25ca1553cf95"
 }

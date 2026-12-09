@@ -605,6 +605,47 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   }
 }
 
+// 17. a string translated in halves: the sentence in its own language with a run of the English source
+//     left inside it. The launcher's help line shipped its command list untranslated in twelve packs, so
+//     a French user read French prose and then nine English commands. Whole sentence or whole English,
+//     never half of each; a whole English value is allowed only when it is recorded as a route gap, and
+//     a kept run is allowed only with the reason it must stay.
+{
+  const WORDRE = /[A-Za-z][A-Za-z'\u2019-]{2,}/g;
+  const words = (s) => (String(s || '').match(WORDRE) || []).map((w) => w.toLowerCase());
+  const base = JSON.parse(readFileSync(join(root, 'tools', 'lang-half-baseline.json'), 'utf8'));
+  const untr = base.untranslated || {}, allowHalf = base.allowHalf || {};
+  const seenUntr = new Set(), seenHalf = new Set();
+  for (const fn of readdirSync(join(root, 'lang'))) {
+    if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
+    const code = fn.slice(0, -5);
+    let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { fails.push('lang/' + fn + ' does not parse, so the half-string check skipped it: ' + e.message); continue; }
+    for (const [k, v] of Object.entries(d)) {
+      const e = en[k];
+      if (typeof v !== 'string' || typeof e !== 'string' || e.split(/\s+/).length < 6) continue;
+      if (v.trim() === e.trim()) {
+        if ((untr[code] || []).includes(k)) seenUntr.add(code + '|' + k);
+        else fails.push('lang/' + fn + ' ' + k + ' is the whole English sentence - translate it, or record the route gap in tools/lang-half-baseline.json');
+        continue;
+      }
+      const vw = words(v), ew = words(e);
+      let best = 0, at = '';
+      for (let i = 0; i < vw.length; i++) for (let j = 0; j < ew.length; j++) {
+        let n = 0;
+        while (i + n < vw.length && j + n < ew.length && vw[i + n] === ew[j + n]) n++;
+        if (n > best) { best = n; at = vw.slice(i, i + n).join(' '); }
+      }
+      if (best >= 5) {
+        if ((allowHalf[code] || {})[k]) { seenHalf.add(code + '|' + k); continue; }
+        fails.push('lang/' + fn + ' ' + k + ' keeps ' + best + ' English words inside the translation ("' + at + '") - translate them, or record why they must stay in tools/lang-half-baseline.json');
+      }
+    }
+  }
+  for (const code of Object.keys(untr)) for (const k of untr[code]) if (!seenUntr.has(code + '|' + k)) fails.push('lang-half baseline entry ' + code + '|' + k + ' is no longer an English fallback - remove it so the list only shrinks');
+  for (const code of Object.keys(allowHalf)) for (const k of Object.keys(allowHalf[code])) if (!seenHalf.has(code + '|' + k)) fails.push('lang-half baseline entry ' + code + '|' + k + ' no longer keeps an English run - remove it so the list only shrinks');
+}
+
+
 // The published manifest is what a packaging step mirrors this tree from, so it has to agree with the
 // tree it ships with or it is worse than no manifest. Missing, stale or self-inconsistent fails here,
 // before a deploy, instead of in someone else's build.

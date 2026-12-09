@@ -403,7 +403,7 @@
  "i_do_not_understand_that_i_am_a": "Je ne comprends pas. Je suis un moteur de règles qui fait correspondre des modèles, pas un modèle de langage. Je peux résumer ou compter la note ouverte, décrire l'écran, trouver ou ouvrir des éléments, changer le thème ou la langue, faire des calculs, enregistrer une note et vérifier les mises à jour. Dites help pour des exemples.",
  "i_found_nothing_matching_in_your": "Je n'ai rien trouvé correspondant à \"{v1}\" dans vos fichiers, notes ou applications.",
  "i_heard_nothing_try_again": "Je n'ai rien entendu. Réessayez.",
- "i_read_the_window_in_front_of_yo": "Je lis la fenêtre devant vous et je réponds à partir de celle-ci. Essayez : summarize this, how many words, what is on screen, find <name>, open <app>, dark mode, 12*7, note: <text>, check for updates. Je suis un moteur de règles, pas un modèle de langage : je fais correspondre des modèles, donc je vous le dirai quand je ne comprends pas.",
+ "i_read_the_window_in_front_of_yo": "Je lis la fenêtre devant vous et je réponds à partir de celle-ci. Essayez : résumer ceci, combien de mots, qu'y a-t-il à l'écran, rechercher <name>, ouvrir <app>, mode sombre, 12*7, note: <text>, rechercher des mises à jour. Je suis un moteur de règles, pas un modèle de langage : je fais correspondre des modèles, donc je vous le dirai quand je ne comprends pas.",
  "ins_preflight": "Vérification",
  "install_it": "Installer",
  "installed": "Installé",

@@ -364,7 +364,10 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   } else if (total > lim.limit) {
     fails.push('the language gap list grew to ' + total + ' entries, above its ceiling of ' + lim.limit + ' - adding a gap is not how a string gets translated: fill it in, or raise the ceiling in tools/lang-gaps-limit.json in a commit that says why');
   } else if (total < lim.limit) {
-    console.log('check-tree: lang gaps ' + total + ' entries across ' + packs.length + ' packs; the ceiling can come down by ' + (lim.limit - total) + ' - set "limit" to ' + total + ' in tools/lang-gaps-limit.json');
+    // A ceiling that is only ever set once becomes a gate that accepts a gap forever. So a landed batch
+    // fails the build until it brings the number down with it: the total and the ceiling are the same
+    // number, in both directions, and the reason for any raise is written in the file it raises.
+    fails.push('the language gap list is down to ' + total + ' entries but the ceiling still says ' + lim.limit + ' - lower "limit" to ' + total + ' in tools/lang-gaps-limit.json in this same commit, so a batch that lands always brings the number down with it');
   } else {
     console.log('check-tree: lang gaps ' + total + ' entries across ' + packs.length + ' packs, at the ceiling of ' + lim.limit + ' - nothing may be added');
   }

@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v392",
+ "build": "orion-web-v393",
  "notes": [
+  {
+   "en": "The language gap list and its ceiling are now the same number in both directions. A batch that lands has to bring the number down in the same commit, and a build that adds a gap has to raise it with the reason written in the file, so the count can never sit still while the packs move underneath it.",
+   "ar": "قائمة فجوات اللغة وسقفها صارا الرقم نفسه في الاتجاهين. فالدفعة التي تصل تُنزل الرقم في الإيداع نفسه، والبناء الذي يضيف فجوة يرفع السقف والسبب مكتوب في الملف، فلا يقف العدد ساكنًا والحزم تتحرك تحته."
+  },
   {
    "en": "636 strings a person had already written in another product now speak in ORION: every fill is copied from an existing human translation of the same English string, none generated. 96 languages gained between one and fifteen of them, and the recorded gap fell from 8,285 rows to 7,649. Four Kurdish fills were held back rather than landed: Kurdish here is Sorani, written in Arabic script, and the corpus supplied Kurmanji in Latin letters (Medya, Peldank, Cîh, Mîkrofon), which would have put the wrong script in the middle of a Sorani sentence. Nothing was filled from a machine.",
    "ar": "٦٣٦ نصًّا كتبها إنسانٌ في منتج آخر صارت تتكلم في ORION: كل تعبئة منسوخة من ترجمة بشرية موجودة للنص الإنجليزي نفسه، ولا شيء منها مولَّد. و٩٦ لغة كسبت من واحد إلى خمسة عشر نصًّا، ونزلت الفجوة المسجّلة من ٨٢٨٥ سطرًا إلى ٧٦٤٩. وأُبقيت أربع تعبئات كردية خارج الحزمة بدل أن تُشحن: الكردية هنا سورانية بحرف عربي، والمصدر جاء بالكرمانجية بحروف لاتينية، فكان ذلك يضع حرفًا آخر في وسط جملة سورانية. ولم تُملأ أيّة سلسلة من آلة."
@@ -179,8 +183,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "6a0b1be1c69cafce4437868a8c9ca0e67376099072945be391ad076358377661",
+ "indexSha256": "40c101fcccc5fd32ffa566fee7450cd318cff37fdca2f304c08fa10db6cde6d0",
  "indexBytes": 1362113,
- "stamp": "orion-web-v392",
+ "stamp": "orion-web-v393",
  "buildDigest": "69e78e04c2cd"
 }

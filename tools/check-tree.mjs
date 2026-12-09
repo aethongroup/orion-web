@@ -8,6 +8,25 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+// The leak baseline is the standard the gate measures against. A script that can rewrite it can
+// silence the gate, so its bytes are pinned here: any edit that is not accompanied by a deliberate
+// update to tools/latin-leak-baseline.sha256 fails loudly instead of quietly lowering the bar.
+{
+  const blPath = join(root, 'tools', 'latin-leak-baseline.json');
+  const pinPath = join(root, 'tools', 'latin-leak-baseline.sha256');
+  let want = '', got = '';
+  try { want = readFileSync(pinPath, 'utf8').trim().split(/\s+/)[0]; } catch (e) { want = ''; }
+  try { got = createHash('sha256').update(readFileSync(blPath)).digest('hex'); } catch (e) { got = ''; }
+  if (!want || !got || want !== got) {
+    console.error('check-tree FAILED:');
+    console.error(' - tools/latin-leak-baseline.json does not match its pinned hash in tools/latin-leak-baseline.sha256');
+    console.error('   (' + (got || 'unreadable') + ' vs ' + (want || 'unpinned') + ').');
+    console.error('   The baseline is the standard, not an output. If the change is intended, say why in the');
+    console.error('   commit and regenerate the pin with: node tools/pin-leak-baseline.mjs');
+    process.exit(1);
+  }
+}
+
 const html = readFileSync(join(root, 'index.html'), 'utf8');
 const fails = [];
 const en = JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'));

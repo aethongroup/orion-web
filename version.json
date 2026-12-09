@@ -1,7 +1,11 @@
 {
- "version": "0.3.10",
- "build": "orion-web-v434",
+ "version": "0.3.11",
+ "build": "orion-web-v435",
  "notes": [
+  {
+   "en": "The clock's date now carries Arabic-Indic digits in Arabic, الأربعاء، ٩ ديسمبر ٢٠٢٦, and so does the time beside it. The locale had been pinned to Latin digits since the first build, which contradicted the rule the rest of the interface follows: prose goes Arabic-Indic, readouts stay Latin. Percentages, uptime, sizes, versions and paths are unchanged.",
+   "ar": "تاريخ الساعة صار بالأرقام العربية-الهندية في العربية، الأربعاء، ٩ ديسمبر ٢٠٢٦، وكذلك الوقت بجانبه. كان الإعداد مثبَّتًا على الأرقام اللاتينية منذ أول بناء، وذلك يخالف القاعدة التي تتبعها بقية الواجهة: النص العربي بالأرقام العربية-الهندية، والقراءات تبقى لاتينية. والنسب ومدة التشغيل والأحجام والإصدارات والمسارات لم تتغير."
+  },
   {
    "en": "The relative time follows Arabic's plural families: منذ دقيقة واحدة, منذ دقيقتين, منذ ٥ دقائق, منذ ١١ دقيقة. The digits were right and the noun was in the wrong family, which is why a check that only counts digits let it through. Two counted strings were in the genitive dual where Arabic needs the nominative: فيه عنصران and فيه كلمتان, not عنصرين and كلمتين.",
    "ar": "الوقت النسبي صار يتبع صيغ الجمع العربية: منذ دقيقة واحدة، منذ دقيقتين، منذ ٥ دقائق، منذ ١١ دقيقة. كانت الأرقام صحيحة والاسم في صيغة خاطئة، ولهذا نجا من فحص لا يعدّ إلا الأرقام. ونصّان كانا بالمثنى المجرور حيث تحتاج العربية المرفوع: فيه عنصران وفيه كلمتان، لا عنصرين وكلمتين."
@@ -243,9 +247,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "740bf80c36b9c98a9fb96ae7e592d79d31c9432699f07448ad16b577ca5e4331",
- "indexBytes": 1386521,
- "stamp": "orion-web-v434",
- "buildDigest": "d0a3fee0cba7",
+ "indexSha256": "fc2a680433bde6d340f2bc0211440a23f5edd15aa8180d90931c6b5843f00f4d",
+ "indexBytes": 1386511,
+ "stamp": "orion-web-v435",
+ "buildDigest": "7722d1e7c1c4",
  "updated": "2026-12-09T12:21:00.732Z"
 }

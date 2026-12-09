@@ -1,0 +1,7 @@
+{
+ "settings-system": ["s3_*"],
+ "settings-nav": ["cat_*"],
+ "files-app": ["f_*", "dir_*"],
+ "taskbar": ["sp_*", "tb_*"],
+ "boot": ["bios_*", "boot_*", "tap_*", "lock_*"]
+}

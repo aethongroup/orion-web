@@ -487,6 +487,132 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     }
   }
 
+  /* The five folder names are a record in the repo, not a table in a chat. Two things are held here that no
+     other counter can hold: that every pack's five names agree with the record (with a named override where
+     ORION's own word wins), and that the languages whose name nobody has confirmed are listed as such - a
+     best-effort word ships, but it may never be read as verified. */
+  {
+    let raw = '';
+    try { raw = readFileSync(join(root, 'tools', 'dir-labels-source.csv'), 'utf8'); } catch (e) { raw = ''; }
+    let conf = null;
+    try { conf = JSON.parse(readFileSync(join(root, 'tools', 'dir-labels-confidence.json'), 'utf8')); } catch (e) { conf = null; }
+    if (!raw) fails.push('tools/dir-labels-source.csv is missing - the five folder names came from a record, and a record that is not in the repo is a claim');
+    if (!conf) fails.push('tools/dir-labels-confidence.json is missing - the unconfirmed folder names and the loans have no record, so a best-effort word would read as verified');
+    if (raw && conf) {
+      // a small CSV reader: the notes carry commas, so a split on ',' would shift every column after them
+      const parseCsv = (txt) => {
+        const rows = []; let row = [], cell = '', q = false;
+        for (let i = 0; i < txt.length; i++) {
+          const ch = txt[i];
+          if (q) { if (ch === '"' && txt[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+          else if (ch === '"') q = true;
+          else if (ch === ',') { row.push(cell); cell = ''; }
+          else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+          else if (ch !== '\r') cell += ch;
+        }
+        if (cell || row.length) { row.push(cell); rows.push(row); }
+        return rows;
+      };
+      const rows = parseCsv(raw).filter((r) => r.length > 5);
+      const head = rows.shift().map((h) => h.trim());
+      const col = {}; head.forEach((h, i) => { col[h] = i; });
+      const need = ['lang', 'Documents', 'Pictures', 'Downloads', 'Music', 'Videos', 'confidence'];
+      for (const n of need) if (col[n] === undefined) fails.push('tools/dir-labels-source.csv has no "' + n + '" column - the record cannot be checked against the packs without it');
+      if (need.every((n) => col[n] !== undefined)) {
+        const PAIRS = [['Documents', 'dir_documents'], ['Pictures', 'dir_pictures'], ['Downloads', 'dir_downloads'], ['Music', 'dir_music'], ['Videos', 'dir_videos']];
+        const ov = {}; for (const o of (conf.overrides || [])) ov[o.lang + '|' + o.key] = o;
+        const rejected0 = new Set();
+        for (const rj of (conf.rejected || [])) for (const k of (rj.keys || [])) rejected0.add(rj.lang + '|' + k);
+        let checked = 0, fromRecord = 0, overrides = 0;
+        for (const r of rows) {
+          const lang = (r[col.lang] || '').trim(); if (!lang) continue;
+          let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', lang + '.json'), 'utf8')); } catch (e) { d = null; }
+          if (!d) { fails.push('lang/' + lang + '.json is missing for a row in tools/dir-labels-source.csv'); continue; }
+          for (const [con, key] of PAIRS) {
+            const want = (r[col[con]] || '').trim(); if (!want) continue;
+            if (rejected0.has(lang + '|' + key)) continue;
+            const got = typeof d[key] === 'string' ? d[key].trim() : '';
+            checked++;
+            if (!got) { fails.push('lang/' + lang + '.json has no ' + key + ' - the folder row would read in English on that desktop'); continue; }
+            const o = ov[lang + '|' + key];
+            if (o) {
+              overrides++;
+              if (got !== o.pack) fails.push('lang/' + lang + '.json ' + key + ' is "' + got + '", and tools/dir-labels-confidence.json records the override as "' + o.pack + '" - one of the two is stale');
+              else if (want !== o.csv) fails.push('tools/dir-labels-confidence.json records the ' + lang + ' ' + key + ' override against CSV value "' + o.csv + '", and the record now says "' + want + '" - the override was written for a different word');
+              continue;
+            }
+            if (got === want) fromRecord++;
+            else fails.push('lang/' + lang + '.json ' + key + ' is "' + got + '" and tools/dir-labels-source.csv says "' + want + '" - land the record value, or record an override with the reason if ORION already had its own word');
+          }
+        }
+        // the unconfirmed set is held both ways: a name nobody confirmed must be listed, and a listed name
+        // that the record now marks confirmed is a list that has stopped being true
+        const recUnconf = [...new Set(rows.filter((r) => (r[col.confidence] || '').trim().toUpperCase() !== 'H').map((r) => (r[col.lang] || '').trim()))].sort();
+        const listed = [...(conf.unconfirmed || [])].sort();
+        for (const l of recUnconf) if (!listed.includes(l)) fails.push('the folder name for ' + l + ' is marked unconfirmed in tools/dir-labels-source.csv and is not listed in tools/dir-labels-confidence.json - a best-effort word would read as verified');
+        for (const l of listed) if (!recUnconf.includes(l)) fails.push('tools/dir-labels-confidence.json lists ' + l + ' as unconfirmed and the record now marks it confirmed - delete that line so the list stays true');
+        // a loan is a deliberate English word, and it must be recorded or it is a miss
+        const loanSet = new Set((conf.loans || []).map((x) => x.lang + '|' + x.key));
+        const enPack = JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'));
+        const rejected = new Set();
+        for (const rj of (conf.rejected || [])) for (const k of (rj.keys || [])) rejected.add(rj.lang + '|' + k);
+        for (const r of rows) {
+          const lang = (r[col.lang] || '').trim(); if (!lang || lang === 'en') continue;
+          let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', lang + '.json'), 'utf8')); } catch (e) { continue; }
+          for (const [, key] of PAIRS) {
+            if (rejected.has(lang + '|' + key)) {
+              // a refused value is a decision: it must not be in the pack, and it must be recorded with its reason
+              const got0 = typeof d[key] === 'string' ? d[key].trim() : '';
+              if (got0) fails.push('lang/' + lang + '.json ' + key + ' carries "' + got0 + '" and tools/dir-labels-confidence.json records that value as refused - one of the two is wrong');
+              continue;
+            }
+            const got = typeof d[key] === 'string' ? d[key].trim() : '';
+            if (got && got === (enPack[key] || '').trim() && !loanSet.has(lang + '|' + key)) fails.push('lang/' + lang + '.json ' + key + ' is the English word "' + got + '" with no record - if the language keeps the loanword, list it in tools/dir-labels-confidence.json with its reason; otherwise translate it');
+          }
+        }
+        console.log('check-tree: folder labels - ' + fromRecord + ' of ' + checked + ' from the record, ' + overrides + ' override, ' + recUnconf.length + ' unconfirmed (best-effort, not verified), ' + loanSet.size + ' loan(s), ' + rejected0.size + ' refused (recorded with the reason)');
+      }
+    }
+  }
+  /* English words still inside a translated string, per surface. The script-gated leak scan cannot see them:
+     it skips every Latin-script pack, so German, French, Samoan and most of the 98 were never examined, and a
+     half-translated "Keyboard & 'Alu" was in no count at all. This measures the question a reader asks, through
+     a product-neutral instrument (tools/lang-english-survivors.mjs), and prints the per-surface number every run
+     so the number that has to fall is the one on the screen, not a fleet total nobody can close. */
+  {
+    const cpath = join(root, 'tools', 'english-survivors-ceiling.json');
+    let cel = null; try { cel = JSON.parse(readFileSync(cpath, 'utf8')); } catch (e) { cel = null; }
+    if (!cel || !cel.surfaces) fails.push('tools/english-survivors-ceiling.json is missing or has no surfaces - the English-survivors count has no ceiling, so it can only grow');
+    else {
+      let out = '';
+      try {
+        out = execFileSync(process.execPath, [join(root, 'tools', 'lang-english-survivors.mjs'), '--packs', join(root, 'lang'), '--base', join(root, 'lang', 'en.json'), '--keys-file', join(root, 'tools', 'surfaces.json'), '--allow', join(root, 'tools', 'english-survivors-allow.json'), '--json'], { encoding: 'utf8', maxBuffer: 1 << 28 });
+      } catch (e) { out = ''; }
+      let d = null; try { d = JSON.parse(out); } catch (e) { d = null; }
+      if (!d || !d.perSurface) fails.push('the English-survivors instrument did not run - a check that skips is a gate that lies, so this fails instead of printing nothing');
+      else {
+        for (const [name, s] of Object.entries(d.perSurface)) {
+          const now = s.whole + s.partial, was = cel.surfaces[name];
+          if (was === undefined) fails.push('tools/english-survivors-ceiling.json has no ceiling for surface "' + name + '" - add it with the number and the reason');
+          else if (now > was) fails.push('surface "' + name + '" now carries ' + now + ' values with English in them, above its recorded ' + was + ' - translate them, or raise the entry in tools/english-survivors-ceiling.json with the reason written in the file');
+          else if (now < was) fails.push('surface "' + name + '" is down to ' + now + ' from ' + was + ' - lower that entry in tools/english-survivors-ceiling.json in this same commit');
+        }
+        for (const name of Object.keys(cel.surfaces)) if (!d.perSurface[name]) fails.push('tools/english-survivors-ceiling.json names surface "' + name + '" and tools/surfaces.json no longer has it - delete the ceiling or restore the surface');
+        /* The per-surface run only selects the named keys, so the whole-shell number is measured on its own:
+           one run answers "how does this screen read", the other answers "how does the shell read". */
+        let all = null;
+        try { all = JSON.parse(execFileSync(process.execPath, [join(root, 'tools', 'lang-english-survivors.mjs'), '--packs', join(root, 'lang'), '--base', join(root, 'lang', 'en.json'), '--all', '--allow', join(root, 'tools', 'english-survivors-allow.json'), '--json'], { encoding: 'utf8', maxBuffer: 1 << 28 })); } catch (e) { all = null; }
+        if (!all) fails.push('the English-survivors instrument did not run over the whole shell - the total would be a number nobody measured');
+        const tot = Object.values(d.perSurface).reduce((a, s) => a + s.whole + s.partial, 0);
+        const lines = Object.entries(d.perSurface).map(([n, s]) => n + ' ' + (s.whole + s.partial)).join(', ');
+        console.log('check-tree: English survivors - ' + lines + ' (' + tot + ' across the named surfaces; ' + (all ? all.total + ' across the whole shell, ' + Object.keys(all.perLanguage).length + ' languages' : 'whole-shell total unmeasured') + ')');
+        if (all && cel.total !== undefined) {
+          if (all.total > cel.total) fails.push('the whole shell now carries ' + all.total + ' values with English in them, above the recorded ' + cel.total + ' - raise that entry with the reason, or translate them');
+          else if (all.total < cel.total) fails.push('the whole shell is down to ' + all.total + ' English-carrying values from ' + cel.total + ' - lower that entry in tools/english-survivors-ceiling.json in this same commit');
+        }
+      }
+    }
+  }
   /* Which plural forms are whole lines. A {n} in a pl_ form changes how every list in the shell renders that count,
      so the set is a decision recorded in a file, and it is held in both directions: an unlisted {n} is a render
      nobody decided on, and a listed form that lost its {n} is a decision that quietly stopped being true. */

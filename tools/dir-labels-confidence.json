@@ -1,0 +1,111 @@
+{
+ "source": "tools/dir-labels-source.csv - 490 values across 98 languages, hand-written by the language agent, one row per language with a confidence column and a note.",
+ "rule": "A name here is a best-effort native word unless a native reader has confirmed it. The 23 unconfirmed languages ship, because English is certainly wrong and a best-effort native word is probably right, and they stay listed here so a later native pass can find them: nothing in this file may ever be read as verified. The loans are the languages that keep the loanword itself, and ORION's own word wins where it already has one.",
+ "unconfirmed": [
+  "ceb",
+  "eo",
+  "fy",
+  "ha",
+  "haw",
+  "ht",
+  "ig",
+  "ku",
+  "la",
+  "lb",
+  "mg",
+  "ny",
+  "ps",
+  "rw",
+  "sd",
+  "sm",
+  "sn",
+  "so",
+  "tl",
+  "xh",
+  "yi",
+  "yo",
+  "zu"
+ ],
+ "loans": [
+  {
+   "lang": "ca",
+   "key": "dir_documents",
+   "value": "Documents",
+   "reason": "the language keeps the loanword itself; the language agent named it as a deliberate loan rather than a miss, and the source record says so in its note column"
+  },
+  {
+   "lang": "de",
+   "key": "dir_downloads",
+   "value": "Downloads",
+   "reason": "the language keeps the loanword itself; the language agent named it as a deliberate loan rather than a miss, and the source record says so in its note column"
+  },
+  {
+   "lang": "de",
+   "key": "dir_videos",
+   "value": "Videos",
+   "reason": "the language keeps the loanword itself; the language agent named it as a deliberate loan rather than a miss, and the source record says so in its note column"
+  },
+  {
+   "lang": "fr",
+   "key": "dir_documents",
+   "value": "Documents",
+   "reason": "the language keeps the loanword itself; the language agent named it as a deliberate loan rather than a miss, and the source record says so in its note column"
+  },
+  {
+   "lang": "fy",
+   "key": "dir_downloads",
+   "value": "Downloads",
+   "reason": "the language keeps the loanword itself; the language agent named it as a deliberate loan rather than a miss, and the source record says so in its note column"
+  },
+  {
+   "lang": "lb",
+   "key": "dir_downloads",
+   "value": "Downloads",
+   "reason": "the language keeps the loanword itself; the language agent named it as a deliberate loan rather than a miss, and the source record says so in its note column"
+  },
+  {
+   "lang": "nl",
+   "key": "dir_downloads",
+   "value": "Downloads",
+   "reason": "the language keeps the loanword itself; the language agent named it as a deliberate loan rather than a miss, and the source record says so in its note column"
+  }
+ ],
+ "overrides": [
+  {
+   "lang": "ar",
+   "key": "dir_videos",
+   "pack": "الفيديوهات",
+   "csv": "مقاطع الفيديو",
+   "reason": "ORION already names Videos this way in lang/ar.json. Consistency inside the product beats matching an external OS, so the pack's word wins and the CSV value is recorded here rather than landed."
+  }
+ ],
+ "counts": {
+  "languages": 98,
+  "values": 490,
+  "written": 484,
+  "overrides": 1,
+  "unconfirmed": 23,
+  "loans": 7,
+  "rejected": 5
+ },
+ "rejected": [
+  {
+   "lang": "ku",
+   "keys": [
+    "dir_documents",
+    "dir_pictures",
+    "dir_downloads",
+    "dir_music",
+    "dir_videos"
+   ],
+   "record_values": [
+    "Belge",
+    "Wêne",
+    "Dakêşan",
+    "Muzîk",
+    "Vîdyo"
+   ],
+   "reason": "The record supplies Kurmanji in Latin letters and this pack is Sorani in Arabic script - the same mismatch that made four Kurdish fills be taken back out on 2026-12-09. Nothing landed: the five rows stay gaps until the language agent writes them in the pack's own script. A Kurdish folder name in the wrong alphabet is worse than an English one, because it looks finished."
+  }
+ ]
+}

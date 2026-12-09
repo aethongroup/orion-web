@@ -1,0 +1,315 @@
+{
+ "note": "The unambiguous half of the allowance: keyboard key names and technical abbreviations. These are not translation decisions - they are printed the same everywhere, and a translated one would be wrong rather than local. Nothing here is a product noun: dock, snap, turbo, shell and tile stay in the count until the user says whether they are ORION's own names for things or ordinary words to translate. Every entry carries its reason, and the instrument reads the list out on every run so an allowance is never silent.",
+ "tokens": [
+  {
+   "token": "esc",
+   "class": "key",
+   "reason": "printed on the key itself; a translated key name would not match the keyboard in front of the person"
+  },
+  {
+   "token": "ctrl",
+   "class": "key",
+   "reason": "printed on the key itself"
+  },
+  {
+   "token": "alt",
+   "class": "key",
+   "reason": "printed on the key itself"
+  },
+  {
+   "token": "super",
+   "class": "key",
+   "reason": "printed on the key itself"
+  },
+  {
+   "token": "shift",
+   "class": "key",
+   "reason": "printed on the key itself"
+  },
+  {
+   "token": "fn",
+   "class": "key",
+   "reason": "printed on the key itself"
+  },
+  {
+   "token": "backspace",
+   "class": "key",
+   "reason": "printed on the key itself"
+  },
+  {
+   "token": "caps",
+   "class": "key",
+   "reason": "printed on the key itself"
+  },
+  {
+   "token": "pdf",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "exe",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "http",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "https",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "url",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "api",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "json",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "png",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "svg",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "html",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "css",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "cpu",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "gpu",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "ram",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "usb",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "wifi",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "ip",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "dns",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "pid",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "gb",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "mb",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "kb",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "tb",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "ghz",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "mhz",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "fps",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "px",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "ms",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "sdk",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "ssh",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "tcp",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "udp",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "ftp",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "gif",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "jpg",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "jpeg",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "webp",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "txt",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "zip",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "csv",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "xml",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "yaml",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "sha",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "iso",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "sata",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "nvme",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "bios",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "uefi",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "dpi",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "hdr",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "vpn",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "smtp",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "imap",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  },
+  {
+   "token": "utf",
+   "class": "abbreviation",
+   "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  }
+ ]
+}

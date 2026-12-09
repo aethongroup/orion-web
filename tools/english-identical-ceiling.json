@@ -1,5 +1,5 @@
 {
- "why": "A pack that carries the English word itself is claiming a language it is not speaking. It is a count, not a failure, because a loanword and an untranslated word look identical to a machine (ORION, OK, PID, Data in Afrikaans) and an allowlist for those becomes a rubber stamp. Per pack, so no pack hides inside a fleet total. The number and the ceiling are the same in both directions: a translation that lands lowers it in the same commit, and a value that adds one raises it with the reason written here. Seven folder names are deliberate loanwords - ca and fr Documents, de Downloads (its Videos row was already the English word before the batch landed, so its ceiling rose by one, not two), fy, lb and nl Downloads - and each pack's ceiling rose by one when they landed on 2026-12-09, because the language agent named them as loans in tools/dir-labels-source.csv and a recorded loan is not a miss. The four extra folder names brought fourteen recorded loans (Desktop in ceb, de, id, lb, ms, mt, ro and tl; Home in ceb, haw, it and tl; Notes in ca and fr), each of which raises its pack's ceiling by one.",
+ "why": "A pack that carries the English word itself is claiming a language it is not speaking. It is a count, not a failure, because a loanword and an untranslated word look identical to a machine (ORION, OK, PID, Data in Afrikaans) and an allowlist for those becomes a rubber stamp. Per pack, so no pack hides inside a fleet total. The number and the ceiling are the same in both directions: a translation that lands lowers it in the same commit, and a value that adds one raises it with the reason written here. Seven folder names are deliberate loanwords - ca and fr Documents, de Downloads (its Videos row was already the English word before the batch landed, so its ceiling rose by one, not two), fy, lb and nl Downloads - and each pack's ceiling rose by one when they landed on 2026-12-09, because the language agent named them as loans in tools/dir-labels-source.csv and a recorded loan is not a miss. The four extra folder names brought fourteen recorded loans (Desktop in ceb, de, id, lb, ms, mt, ro and tl; Home in ceb, haw, it and tl; Notes in ca and fr), each of which raises its pack's ceiling by one. On 2026-12-09 the English for `languages` gained its word (\"{n} languages\"): Burmese carried the bare slot, which matched English exactly, and it no longer does, so the Burmese entry comes down by one.",
  "packs": {
   "af": 25,
   "am": 5,
@@ -59,7 +59,7 @@
   "mr": 3,
   "ms": 20,
   "mt": 55,
-  "my": 8,
+  "my": 7,
   "ne": 3,
   "nl": 52,
   "no": 29,

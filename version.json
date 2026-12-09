@@ -1,6 +1,6 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v418",
+ "build": "orion-web-v419",
  "notes": [
   {
    "en": "The language gap list and its ceiling are now the same number in both directions. A batch that lands has to bring the number down in the same commit, and a build that adds a gap has to raise it with the reason written in the file, so the count can never sit still while the packs move underneath it.",
@@ -185,15 +185,19 @@
   {
    "en": "Hebrew is unpointed across ORION: 77 values in the Hebrew pack carried niqqud and now carry none. The marks are stripped by language, never by code point, because the points that are optional in Hebrew are letters in Yiddish - the 712 Yiddish values in the same tree are untouched and byte-identical. A pointed label beside unpointed ones reads as a typo, or as text pasted in from somewhere else.",
    "ar": "العبرية في ORION بلا تشكيل: 77 قيمة في حزمة العبرية كانت تحمل نقاط التشكيل ولم تعد تحملها. تُزال العلامات بحسب اللغة لا بحسب المحرف، لأن ما هو اختياري في العبرية حرفٌ في اليديشية - وقيم اليديشية الـ712 في الشجرة نفسها لم تُمسّ وبقيت كما هي حرفًا بحرف. فالتسمية المشكَّلة بين تسميات غير مشكَّلة تُقرأ خطأً مطبعيًا، أو نصًّا ملصقًا من مكان آخر."
+  },
+  {
+   "en": "Four records in the build stopped being claims nothing checked. The English for the language count now carries its word, so the installer reads \"97 languages\" instead of a bare number in the language the source is written in. A hardcoded table of 97 languages words is gone: the packs already carry the right values and the table disagreed with 39 of them, kept out of sight only by load order. Three checks joined check-tree: the folder-name records must reach every language and key they name and cover every shipped pack, a counted noun reached through the plain dictionary call must carry its own English word, and the language names inline in the page must equal tools/lang-endonyms.json.",
+   "ar": "أربعة سجلات في البناء لم تعد ادعاءات لا يفحصها شيء. صار للعدد في اللغة الإنجليزية كلمته، فيقرأ المثبِّت «97 languages» بدل رقم وحده في اللغة التي كُتب بها المصدر. وحُذفت جدولًا صلبًا فيه كلمات 97 لغة: الحزم تحمل القيم الصحيحة أصلًا، والجدول كان يخالف 39 منها، ولم يبقَ خفيًا إلا بترتيب التحميل. وانضمت ثلاثة فحوص إلى check-tree: سجلات أسماء المجلدات يجب أن تبلغ كل لغة ومفتاح تذكرهما وتغطي كل حزمة مشحونة، والاسم المعدود الذي يُقرأ بالدالة العادية يجب أن يحمل كلمته الإنجليزية، وأسماء اللغات داخل الصفحة يجب أن تساوي tools/lang-endonyms.json."
   }
  ],
  "exe": {
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "d3b309f4d2ccd310dee9da7a18d4fc382242d72b8ba9e59be088665bb56cd6b8",
- "indexBytes": 1374622,
- "stamp": "orion-web-v418",
- "buildDigest": "f94780e5de83",
+ "indexSha256": "df8886de300accbbd4871b8decee28b1dc576dba9f56f88018a53f188e667481",
+ "indexBytes": 1372268,
+ "stamp": "orion-web-v419",
+ "buildDigest": "787652bcc546",
  "updated": "2026-12-09T12:21:00.732Z"
 }

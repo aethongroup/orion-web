@@ -547,6 +547,8 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       { file: 'dir-labels-source.csv', cols: { dir_documents: 'Documents', dir_pictures: 'Pictures', dir_downloads: 'Downloads', dir_music: 'Music', dir_videos: 'Videos' }, unconfField: 'unconfirmed', loanField: 'loans', overrideField: 'overrides' },
       { file: 'dir-labels-source-extra.csv', cols: { dir_projects: 'dir_projects', dir_desktop: 'dir_desktop', dir_home: 'dir_home', dir_notes: 'dir_notes' }, unconfField: 'extra_unconfirmed', loanField: 'extra_loans', overrideField: 'kept_pack' },
     ];
+    const visited = new Set();
+    const csvLangs = new Set();
     for (const rec of RECORDS) {
       let raw = '';
       try { raw = readFileSync(join(root, 'tools', rec.file), 'utf8'); } catch (e) { raw = ''; }
@@ -569,6 +571,8 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
         for (const key of keys) {
           const want = (r[col[rec.cols[key]]] || '').trim(); if (!want) continue;
           checked++;
+          visited.add(lang + '|' + key);
+          csvLangs.add(lang);
           const got = typeof d[key] === 'string' ? d[key].trim() : '';
           if (rejected.has(lang + '|' + key)) {
             refused++;
@@ -605,6 +609,16 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       }
       console.log('check-tree: ' + rec.file + ' - ' + agreed + ' of ' + checked + ' agree, ' + keptPack + ' kept the pack\'s own word, ' + refused + ' refused, ' + recUnconf.length + ' unconfirmed (best-effort, not verified), ' + loanSet.size + ' loan(s)');
     }
+    /* The gate has to know how many things it should be checking. It walks the CSV rows, so a record entry
+       whose language or key fell out of the CSV, or a shipped pack with no row at all, would be checked by
+       nothing and the run would still say ok. Both directions fail here instead: every pair the record names
+       must have been visited, and every pack that ships must have a row. */
+    const recordPairs = [];
+    for (const field of ['kept_pack', 'loans', 'overrides']) for (const o of (conf[field] || [])) if (o && o.lang && o.key) recordPairs.push(o.lang + '|' + o.key);
+    for (const p of recordPairs) if (!visited.has(p)) fails.push('tools/dir-labels-confidence.json names ' + p + ' and no row in the folder-name records reaches it - the record entry is checked by nothing');
+    const shipped = readdirSync(join(root, 'lang')).filter((fn) => fn.endsWith('.json') && fn !== 'index.json' && fn !== 'en.json').map((fn) => fn.slice(0, -5));
+    for (const l of shipped) if (!csvLangs.has(l)) fails.push('lang/' + l + '.json ships and no row in the folder-name records covers it - its folder names are checked against nothing');
+    console.log('check-tree: folder-name records reach ' + visited.size + ' language-key pair(s) and cover ' + csvLangs.size + ' of ' + shipped.length + ' shipped packs');
   }
   /* English words still inside a translated string, per surface. The script-gated leak scan cannot see them:
      it skips every Latin-script pack, so German, French, Samoan and most of the 98 were never examined, and a
@@ -1199,6 +1213,49 @@ try {
   else console.log('check-tree: inline Arabic agrees with lang/ar.json (' + inline + ' values)');
 } catch (e) {
   fails.push('inline Arabic check could not run: ' + e.message);
+}
+// 24. A counted noun must go through tn(). CNT says which slot holds the count and which family of noun
+//     it is; tn() fills that slot and picks the phrase for the number. A bare t('languages') renders the
+//     template with the number pushed into it and no word at all in English, where the phrase lives in
+//     ENP rather than in the pack - which is exactly how the installer's language step came to read as a
+//     bare number in the one language the source is written in.
+{
+  const cntM = /const CNT=\{([\s\S]*?)\};/.exec(html);
+  if (!cntM) fails.push('index.html has no CNT table - the counted-noun keys cannot be checked');
+  else {
+    const keys = [...cntM[1].matchAll(/([A-Za-z_][A-Za-z0-9_]*)\s*:\s*\{/g)].map((m) => m[1]);
+    let bare = 0;
+    for (const k of keys) {
+      const re = new RegExp("\\bt\\(\\s*'" + k + "'\\s*\\)", 'g');
+      if (![...html.matchAll(re)].length) continue;
+      bare++;
+      /* A counted noun may go through t() when the English value is the whole phrase - the pack's own
+         word sits in the string and only the number is pushed in. It may not when the English value is
+         the bare slot, because then English renders a number with no noun while every other language
+         renders a sentence, which is what the installer's language step did. */
+      const v = typeof en[k] === 'string' ? en[k].replace('{n}', '').replace(/[\s\p{P}]/gu, '') : '';
+      if (!v) fails.push('index.html calls t(\'' + k + '\') and lang/en.json carries "' + en[k] + '" - the English is only the slot, so that line reads as a bare number; carry the word in the English or call tn()');
+    }
+    console.log('check-tree: counted nouns - ' + keys.length + ' key(s) in CNT, ' + bare + ' reached through bare t(), every one carrying its own English word');
+  }
+}
+// 25. The language names have one source: tools/lang-endonyms.json. The page carries a copy because the
+//     switcher needs the names at boot, before any pack is fetched, and a fetch would flash codes on a cold
+//     start. A copy that nothing compares is a second source, so the copy is compared here, value by value.
+{
+  let endoFile = null, endoInline = null;
+  try { endoFile = JSON.parse(readFileSync(join(root, 'tools', 'lang-endonyms.json'), 'utf8')); } catch (e) { endoFile = null; }
+  const em = /var LANG_ENDONYM=(\{[\s\S]*?\});/.exec(html);
+  if (em) { try { endoInline = JSON.parse(em[1]); } catch (e) { endoInline = null; } }
+  if (!endoFile) fails.push('tools/lang-endonyms.json is missing - the language names have no record');
+  else if (!endoInline) fails.push('index.html carries no LANG_ENDONYM table that parses - the switcher has no names');
+  else {
+    const drift = Object.keys(endoFile).filter((c) => endoInline[c] !== endoFile[c]);
+    const extra = Object.keys(endoInline).filter((c) => !(c in endoFile));
+    if (drift.length) fails.push('the inline LANG_ENDONYM copy has drifted from tools/lang-endonyms.json in ' + drift.length + ' language(s) (' + drift.slice(0, 5).join(', ') + ') - the file is the source, so copy it in');
+    if (extra.length) fails.push('the inline LANG_ENDONYM copy names ' + extra.join(', ') + ' which tools/lang-endonyms.json does not - one of the two is stale');
+    console.log('check-tree: language names agree with tools/lang-endonyms.json (' + Object.keys(endoFile).length + ' languages)');
+  }
 }
 if (fails.length) {
   console.error('check-tree FAILED:');

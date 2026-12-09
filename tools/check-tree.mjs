@@ -388,7 +388,12 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
        through two files at three in the morning. Each line says which wanted entry to delete and which gap row it
        leaves behind, because those are the two edits the commit needs. */
     for (const x of stale) fails.push('tools/zero-forms-wanted.json still asks for ' + x.key + ' in ' + x.lang + ', and lang/' + x.lang + '.json now carries it: delete the wanted line for ' + x.lang + '/' + x.key + ', and delete the gap row ' + x.lang + '|' + x.key + ' from tools/lang-gaps-baseline.json, then lower that ceiling in the same commit');
-    console.log('check-tree: zero forms wanted - ' + zw.wanted.length + ' strings from a native reader across ' + listed.length + ' languages: ' + listed.join(', '));
+    /* Print the fall against what was opened, not just today's number: twelve becoming eight when Welsh and Latvian
+       land is progress, and a bare 8 reads as "a smaller problem" rather than "two languages finished". Arabic stays
+       in the count because Arabic is not done, and the line says so by naming it. */
+    const opened = typeof zw.opened_with === 'number' ? zw.opened_with : zw.wanted.length;
+    if (zw.wanted.length > opened) fails.push('tools/zero-forms-wanted.json asks for ' + zw.wanted.length + ' strings but only ' + opened + ' were opened - a wanted list grows only by a decision, and the decision goes in opened_with with the reason in the file');
+    console.log('check-tree: zero forms wanted - ' + zw.wanted.length + ' of the ' + opened + ' opened still waiting, across ' + listed.length + ' language' + (listed.length === 1 ? '' : 's') + ': ' + listed.join(', '));
   }
   if (noPl.length) console.log('check-tree: plural families missing - ' + noPl.length + ' packs carry none of the 8 (a count there reads in the plain form or in English): ' + noPl.slice(0, 8).join(', ') + (noPl.length > 8 ? ' (+' + (noPl.length - 8) + ' more)' : ''));
   if (lag.length) console.log('check-tree: pack lag - ' + lag.length + ' of ' + packs.length + ' packs are short: ' + lag.slice(0, 6).map((x) => x[0] + ' ' + x[1]).join(', ') + (lag.length > 6 ? ' (+' + (lag.length - 6) + ' more)' : ''));

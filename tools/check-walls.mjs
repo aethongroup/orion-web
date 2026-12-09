@@ -599,8 +599,12 @@ if (!QUIET) {
 }
 // A run killed before its verdict must not be readable as a pass, and the ok line is only true if
 // every requested wall produced a contrast pass. A wall asked for and never reached fails by name.
+// Only the walls this run meant to grade. A default run grades the default wall alone (ship.sh's
+// call), so judging completeness against all ten would fail a run that did exactly what it was asked
+// and would turn the deploy gate red for a reason that is not about the surface.
+const wantContrast = CONTRAST === 'all' ? WALLS : [208];
 const reached = new Set(report.contrast.map((c) => c.wall));
-const missing = WALLS.filter((w) => !reached.has(w));
+const missing = wantContrast.filter((w) => !reached.has(w));
 if (missing.length) {
   console.error('check-walls: INCOMPLETE - never reached wall ' + missing.join(', '));
   process.exit(1);

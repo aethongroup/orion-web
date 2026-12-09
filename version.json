@@ -1,6 +1,6 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v421",
+ "build": "orion-web-v422",
  "notes": [
   {
    "en": "The language gap list and its ceiling are now the same number in both directions. A batch that lands has to bring the number down in the same commit, and a build that adds a gap has to raise it with the reason written in the file, so the count can never sit still while the packs move underneath it.",
@@ -203,9 +203,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "b362d8e978b5ece1d1d8441b049ead48666fca9cd9d3b64a28707068d8d2599f",
- "indexBytes": 1372309,
- "stamp": "orion-web-v421",
- "buildDigest": "dcdd3104e66d",
+ "indexSha256": "d1244af2395796f418a7bb8c473520a968933d0661c586900d5e2bc5c4479412",
+ "indexBytes": 1375025,
+ "stamp": "orion-web-v422",
+ "buildDigest": "23d60eeb2f95",
  "updated": "2026-12-09T12:21:00.732Z"
 }

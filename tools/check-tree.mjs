@@ -1257,6 +1257,89 @@ try {
     console.log('check-tree: language names agree with tools/lang-endonyms.json (' + Object.keys(endoFile).length + ' languages)');
   }
 }
+// 26. The inline English must equal lang/en.json, value by value, over the dictionary the page actually
+//     builds. The presence check above only proves a key appears somewhere in the page, which is how the
+//     reference sentence for the Performance note sat a whole release behind the sentence the page renders.
+//     A regex over every en:{} block is not the answer either: `open` is a key in thirteen different objects
+//     in this page with different meanings, so the only honest comparison is the merged result - L.en, then
+//     every overlay in the page's own order - which is what the shell reads.
+//     Every overlay form has to be followed, or the parser quietly compares less than the shell reads and
+//     reports the rest as agreement. The page merges English in three ways: Object.assign(L.en,{...}) with a
+//     literal, Object.assign(L.en,IDENT) where IDENT is a const object literal earlier in the same script,
+//     and registerStrings({en:{...}}). The named blocks are not a detail: MIXEN, MX2EN, MIX3EN and MIX5EN
+//     carry the quick settings, shortcuts and clip surfaces, and on 2026-12-09 a parser that stopped at the
+//     literals compared 423 of 1,047 keys and called `open` drifting while the shell was rendering
+//     'Open {v1}' out of MX2EN - the drift was in the parser, not the page. So an identifier that cannot be
+//     resolved is a FAILURE here, never a skip: a skipped overlay produces the same green as a compared one.
+//     The line printed below reports how many keys were compared, how many overlays were merged, how many
+//     named blocks were resolved, and how many inline keys the pack does not carry, so a run that silently
+//     drops a block cannot look like a clean one.
+{
+  const enPack = JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'));
+  const objAt = (src, i) => { let d = 0, j = i; for (; j < src.length; j++) { if (src[j] === '{') d++; else if (src[j] === '}') { d--; if (!d) break; } } return src.slice(i, j + 1); };
+  const pairs = (body) => {
+    const out = new Map(); let d = 0;
+    for (let i = 0; i < body.length; i++) {
+      const ch = body[i];
+      if (ch === '{' || ch === '[' || ch === '(') { d++; continue; }
+      if (ch === '}' || ch === ']' || ch === ')') { d--; continue; }
+      if (d !== 1 || !/[A-Za-z_$]/.test(ch)) continue;
+      if (i > 0 && /[A-Za-z0-9_$]/.test(body[i - 1])) continue;
+      const km = /^([A-Za-z_$][\w$]*)\s*:\s*(['"])/.exec(body.slice(i));
+      if (!km) continue;
+      const q = km[2]; let v = '', j = i + km[0].length;
+      for (; j < body.length; j++) {
+        const c = body[j];
+        if (c === '\\') { v += body[j] + body[j + 1]; j++; continue; }
+        if (c === q) break;
+        v += c;
+      }
+      out.set(km[1], v);
+      i = j;
+    }
+    return out;
+  };
+  const unesc = (v) => v.replace(/\\n/g, '\n').replace(/\\t/g, '\t').replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+  const merged = new Map();
+  const overlays = [];
+  let namedResolved = 0;
+  const namedBlock = (id) => {
+    const m = new RegExp('(?:const|let|var)\\s+' + id + '\\s*=\\s*\\{').exec(html);
+    return m ? pairs(objAt(html, m.index + m[0].length - 1)) : null;
+  };
+  const lStart = html.indexOf('const L={en:{');
+  if (lStart < 0) fails.push('index.html has no const L={en:{ dictionary - the inline English cannot be found');
+  else {
+    const enAt = html.indexOf('{', html.indexOf('en:', lStart) + 3);
+    for (const [k, v] of pairs(objAt(html, enAt))) merged.set(k, v);
+    for (const m of html.matchAll(/Object\.assign\(L\.en,\s*/g)) {
+      const at = m.index + m[0].length;
+      if (html[at] === '{') { overlays.push({ at: m.index, map: pairs(objAt(html, at)) }); continue; }
+      const idm = /^([A-Za-z_$][\w$]*)/.exec(html.slice(at));
+      const map = idm ? namedBlock(idm[1]) : null;
+      if (!map) fails.push('index.html merges Object.assign(L.en,' + (idm ? idm[1] : html.slice(at, at + 24)) + ') and that block could not be parsed - the inline English comparison would skip it and read as agreement, so the parser stops here instead');
+      else { overlays.push({ at: m.index, map }); namedResolved++; }
+    }
+    for (const m of html.matchAll(/registerStrings\(\s*\{/g)) {
+      const body = objAt(html, html.indexOf('{', m.index));
+      const enIdx = body.search(/\ben\s*:\s*\{/);
+      if (enIdx < 0) continue;
+      overlays.push({ at: m.index, map: pairs(objAt(body, body.indexOf('{', enIdx))) });
+    }
+    overlays.sort((a, b) => a.at - b.at);
+    for (const o of overlays) for (const [k, v] of o.map) merged.set(k, v);
+  }
+  let compared = 0; const drift = [];
+  for (const [k, v] of merged) {
+    if (!(k in enPack)) continue;
+    compared++;
+    if (unesc(v) !== enPack[k]) drift.push(k);
+  }
+  const inlineOnly = [...merged.keys()].filter((k) => !(k in enPack)).length;
+  if (!compared) fails.push('the inline English compared 0 keys against lang/en.json - the parser found nothing, which reads the same as agreement and is not');
+  console.log('check-tree: inline English - ' + compared + ' of ' + Object.keys(enPack).length + ' keys compared on the merged dictionary, ' + drift.length + ' drifting (' + overlays.length + ' overlays in page order, ' + namedResolved + ' named blocks resolved, ' + inlineOnly + ' inline keys the pack does not carry)');
+  if (drift.length) fails.push('inline English has drifted from lang/en.json in ' + drift.length + ' key(s) (' + drift.slice(0, 6).join(', ') + ') - the pack is the reference, so land the page copy or the pack, whichever is right');
+}
 if (fails.length) {
   console.error('check-tree FAILED:');
   for (const f of fails) console.error(' - ' + f);

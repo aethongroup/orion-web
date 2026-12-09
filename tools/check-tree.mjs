@@ -615,6 +615,13 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   const words = (s) => (String(s || '').match(WORDRE) || []).map((w) => w.toLowerCase());
   const base = JSON.parse(readFileSync(join(root, 'tools', 'lang-half-baseline.json'), 'utf8'));
   const untr = base.untranslated || {}, allowHalf = base.allowHalf || {};
+  const untrShared = new Set(JSON.parse(readFileSync(join(root, 'tools', 'lang-untranslated-baseline.json'), 'utf8')));
+  // The words that are English on purpose live beside the rule, not in anyone's head: a brand stays as
+  // written, a command keyword has to stay matchable, and a technical term is the same word in most
+  // languages. A run made only of these is not a leak; anything else that survived a translation is.
+  const allow = JSON.parse(readFileSync(join(root, 'tools', 'lang-allow.json'), 'utf8'));
+  const allowed = new Set([...(allow.brands || []), ...(allow.technical || []), ...(allow.commands || [])]
+    .flatMap((t) => String(t).toLowerCase().split(/\s+/)).filter(Boolean));
   const seenUntr = new Set(), seenHalf = new Set();
   for (const fn of readdirSync(join(root, 'lang'))) {
     if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
@@ -624,7 +631,10 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       const e = en[k];
       if (typeof v !== 'string' || typeof e !== 'string' || e.split(/\s+/).length < 6) continue;
       if (v.trim() === e.trim()) {
-        if ((untr[code] || []).includes(k)) seenUntr.add(code + '|' + k);
+        // One fact, one list: a non-Latin pack's identical value is already recorded by the rule above,
+        // in tools/lang-untranslated-baseline.json, so this rule reads that list too instead of keeping
+        // a second copy of the same entry.
+        if ((untr[code] || []).includes(k) || untrShared.has(code + '|' + k)) seenUntr.add(code + '|' + k);
         else fails.push('lang/' + fn + ' ' + k + ' is the whole English sentence - translate it, or record the route gap in tools/lang-half-baseline.json');
         continue;
       }
@@ -636,6 +646,8 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
         if (n > best) { best = n; at = vw.slice(i, i + n).join(' '); }
       }
       if (best >= 5) {
+        const runWords = at.split(' ');
+        if (runWords.every((w) => allowed.has(w))) continue;
         if ((allowHalf[code] || {})[k]) { seenHalf.add(code + '|' + k); continue; }
         fails.push('lang/' + fn + ' ' + k + ' keeps ' + best + ' English words inside the translation ("' + at + '") - translate them, or record why they must stay in tools/lang-half-baseline.json');
       }

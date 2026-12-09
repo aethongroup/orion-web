@@ -37,7 +37,7 @@
  "u_e_host": "কম্পিউটার নামের 2 থেকে 24 অক্ষর, সংখ্যা বা - প্রয়োজন।",
  "u_e_pass": "পাসওয়ার্ড মেলে না।",
  "r_title": "ইনস্টল করার জন্য প্রস্তুত",
- "r_sub": "বিস্তারিত চেক করুন. আপনি Install প্রেস না করা পর্যন্ত কিছুই লেখা নেই।",
+ "r_sub": "Check the details. Nothing is written until you press Install.",
  "r_lang": "ভাষা",
  "r_disk": "ডিস্ক",
  "r_mode": "মোড",

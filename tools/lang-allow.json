@@ -1,0 +1,6 @@
+{
+ "note": "Words that are English on purpose, beside the half-string rule in check-tree. A run of the English source made only of these tokens is not a leak: a brand stays as written, a command keyword has to stay matchable, and a technical term is the same word in most languages. Anything else that survives a translation is a gap and belongs in lang-half-baseline.json with a reason.",
+ "brands": ["ORION", "DATUM", "LUCID", "SENTRIX", "EON", "PRISM", "FORGE", "CORTEX", "AETHON"],
+ "commands": ["summarize this", "how many words", "what is on screen", "find", "open", "dark mode", "note", "check for updates"],
+ "technical": ["GHz", "MHz", "KB", "MB", "GB", "TB", "ms", "px", "DPI", "CPU", "GPU", "RAM", "SSD", "USB", "URL", "HTML", "CSS", "JSON", "API", "PDF", "PNG", "SVG", "Wi-Fi", "Bluetooth"]
+}

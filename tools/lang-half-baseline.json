@@ -1,5 +1,5 @@
 {
- "note": "Recorded routes for strings that are not fully in their own language. 'untranslated' is a value that is the whole English sentence: allowed, but it is a route gap and the list may only shrink. 'allowHalf' is a value that keeps a run of English inside a translation, with the reason it must: the two Chinese glosses name each command in both languages on purpose, and ceb, lb and mt compose their list from chips their own pack has not translated, so composing would copy the defect rather than fix it.",
+ "note": "Recorded routes for strings that are not fully in their own language. 'untranslated' holds whole-English values in Latin-script packs, which the identical-value rule in check-tree does not reach; the same fact for a non-Latin pack is recorded in tools/lang-untranslated-baseline.json and nowhere else. 'allowHalf' is a value that keeps a run of English inside a translation, with the reason it must: the two Chinese glosses name each command in both languages on purpose, and ceb, lb, mt and so keep their list because the chip they would compose from is itself untranslated.",
  "untranslated": {
   "uz": [
    "lim_r5d",

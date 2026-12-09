@@ -1,7 +1,11 @@
 {
- "version": "0.3.7",
- "build": "orion-web-v431",
+ "version": "0.3.8",
+ "build": "orion-web-v432",
  "notes": [
+  {
+   "en": "Arabic now has its four zero forms, so a count of zero reads in Arabic instead of English: ٠ أنوية, ٠ عناصر, ٠ أحرف, ٠ نوافذ. Arabic reads 1,052 of 1,052 with nothing pending - every string the interface can show is written in the language, and the only other marks on the row say where the strings came from, not whether they exist.",
+   "ar": "العربية صار لها صيغ الصفر الأربع، فالصفر يُقرأ بالعربية لا بالإنجليزية: ٠ أنوية، ٠ عناصر، ٠ أحرف، ٠ نوافذ. والعربية 1052 من 1052 وليس فيها شيء معلّق — كل نص يستطيع الواجهة عرضه مكتوب بالعربية، وما تبقّى من وسوم على السطر يقول من أين جاءت النصوص، لا هل هي موجودة."
+  },
   {
    "en": "The count beside a language no longer charges it for a string that only carries a number. One key in the shell is a bare placeholder by design - the word for what is counted comes from the language's own plural family - so a pack carrying that placeholder was being told it had one string left to write that no pack can write. Arabic's line now reads 1,048 of 1,052, and the four that remain are the four zero forms it has no words for yet.",
    "ar": "العدد الذي بجانب كل لغة لم يعد يحاسبها على نصٍّ لا يحمل إلا رقمًا. مفتاح واحد في النظام عنصر نائب وحده بالتصميم — وكلمة المعدود تأتي من عائلة الجمع الخاصة باللغة — فكانت الحزمة التي تحمله تُحسب عليها سلسلة لا تستطيع أي حزمة كتابتها. سطر العربية صار 1048 من 1052، والأربع الباقية هي صيغ الصفر الأربع التي لا كلمات لها بعد."
@@ -231,9 +235,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "dc6f61e39df0a15c3639790a90bb4ec6b1acd3a7f494bb64c73b82b2bda12855",
+ "indexSha256": "b849efcd0c1b9f480880b83fe06fea2ba1ded2a3af2668e95707ce0020bd4f55",
  "indexBytes": 1385993,
- "stamp": "orion-web-v431",
+ "stamp": "orion-web-v432",
  "buildDigest": "96de98c4fafe",
  "updated": "2026-12-09T12:21:00.732Z"
 }

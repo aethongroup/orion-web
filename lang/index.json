@@ -42,21 +42,21 @@
 }
 },
 "ar": {
-"keys": 1048,
+"keys": 1052,
 "tot": 1052,
-"done": 1048,
-"pending": 4,
-"pending_total": 4,
+"done": 1052,
+"pending": 0,
+"pending_total": 0,
 "cognates": 0,
 "script": "other",
-"blank": 4,
+"blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
+"identical_allowlisted": 1,
 "provenance": {
 "default": "authored",
 "origin": {
 "english-copy": 4,
-"authored": 1159,
+"authored": 1163,
 "machine": 0
 },
 "reviewed_person": 0

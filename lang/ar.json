@@ -1161,5 +1161,9 @@
 "prog_no_registry": "تعذّرت قراءة قائمة البرامج المثبَّتة، فهذه النسخة تعرض تطبيقاتها وحدها.",
 "lng_prov_machine": "ترجمة آلية",
 "lng_prov_english_copy": "بالإنجليزية، الكلمة نفسها في هذه اللغة",
-"lng_prov_reviewed": "راجعها إنسان"
+"lng_prov_reviewed": "راجعها إنسان",
+"pl_cores_zero": "أنوية",
+"pl_f_items_zero": "عناصر",
+"pl_n_chars_zero": "أحرف",
+"pl_ws_windows_zero": "نوافذ"
 }

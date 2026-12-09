@@ -5196,6 +5196,7 @@ async function capture(kind){
 let recSt=null;
 async function toggleRec(){
  if(recSt){recSt.rec.stop();return}
+ if(!mediaOK())return;
  if(!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&window.MediaRecorder)){toast(t('cp_norec'));return}
  try{const st=await navigator.mediaDevices.getDisplayMedia({video:true});const rec=new MediaRecorder(st);const ch=[];rec.ondataavailable=e=>ch.push(e.data);
   rec.onstop=async()=>{st.getTracks().forEach(x=>x.stop());const bl=new Blob(ch,{type:rec.mimeType||'video/webm'});recSt=null;$('#recind')&&$('#recind').remove();
@@ -5638,7 +5639,7 @@ function renderSettings3(w){
    const id=b.dataset.bt;const c=SCTL.find(x=>x.id===id);
    if(id==='namesave'){const n=$('#st3nm',root).value.trim();if(n){S.user.full=n;save();buildChrome();toast(t('st_saved'))}return}
    if(id==='pwsave'){const p=$('#st3pw',root).value;if(!p)return;S.user.ph=await hashPw(p);save();$('#st3pw',root).value='';toast(t('st_saved'));return}
-   if(id==='askperm'){try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});s.getTracks().forEach(t2=>t2.stop());toast(t('s3_p_granted'))}catch(e){toast(t('s3_p_denied'))}paintPerms(root);return}
+   if(id==='askperm'){if(!mediaOK())return;try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});s.getTracks().forEach(t2=>t2.stop());toast(t('s3_p_granted'))}catch(e){toast(t('s3_p_denied'))}paintPerms(root);return}
    if(c&&c.run)c.run()});
  root.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{setLook(b.dataset.lk);w.render();toast(t('theme_toast'))});
  root.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{setWall(+b.dataset.wl);w.render()});
@@ -5691,7 +5692,12 @@ function registerStrings(o){for(const lg in o){if(L[lg])Object.assign(L[lg],o[lg
    later in the file is in its temporal dead zone here - the first attempt sat above it and took
    the whole script down, which the render check caught as 'apDraw is not defined'. */
 registerStrings({en:{ap_start_from:"Start from",ap_wallpaper:"Wallpaper",ap_show_fewer:"Show fewer",ap_all_sixteen:"All sixteen",ap_advanced:"Advanced",ap_taskbar_position:"Taskbar position",ap_grouping:"Grouping",ap_taskbar_skin:"Taskbar skin",ap_glass:"Glass",ap_orion_window:"ORION window",ap_window_interior:"Window interior"}});
-function registerApp(d){
+
+/* A page that is not a secure context cannot be granted camera or microphone at all - the
+   browser refuses and the call throws, which reads as a broken app rather than as the wrong
+   address. This says so in one sentence and points at the https address. */
+registerStrings({en:{perm_https:"Camera and microphone need this page opened over https. Use the https address."},ar:{perm_https:"الكاميرا والميكروفون يحتاجان أن تُفتح هذه الصفحة على https، فافتح عنوان https بدلًا من العنوان الحالي."}});
+function mediaOK(){if(window.isSecureContext)return true;toast(t('perm_https'));return false}function registerApp(d){
  const k='a_'+d.id;
  if(!d.name||!d.name.en){console.error('registerApp: '+d.id+' was registered with no English name')}
  L.en[k]=(d.name&&d.name.en)||d.id;
@@ -6321,7 +6327,7 @@ setTimeout(()=>{
     var b=win.body,s=win.st;
     b.innerHTML='<div class="bar"><input id="addr" type="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="'+esc(t('br_hint'))+'" value="'+esc(s.url||'')+'"><button id="go">'+esc(t('br_go'))+'</button>'+
       '<button id="ext">'+esc(t('br_ext'))+'</button></div>'+
-      '<div class="stage"><iframe id="fr" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" onload="try{this.setAttribute(\'data-loaded\',\'1\');var s=this.closest(\'.app-browse\');if(s){var e=s.querySelector(\'.ext\');if(e)e.hidden=true}}catch(e){}" onerror="try{var s=this.closest(\'.app-browse\');if(s){var e=s.querySelector(\'.ext\');if(e)e.hidden=false}}catch(e){}"></iframe>'+
+      '<div class="stage"><iframe id="fr" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" allow="camera; microphone" onload="try{this.setAttribute(\'data-loaded\',\'1\');var s=this.closest(\'.app-browse\');if(s){var e=s.querySelector(\'.ext\');if(e)e.hidden=true}}catch(e){}" onerror="try{var s=this.closest(\'.app-browse\');if(s){var e=s.querySelector(\'.ext\');if(e)e.hidden=false}}catch(e){}"></iframe>'+
       '<div class="ext" id="extbox" hidden><b>'+esc(t('br_ext_h'))+'</b><p>'+esc(t('br_ext_d'))+'</p><button id="ext2">'+esc(t('br_ext_btn'))+'</button></div></div>'+
       '<div class="note">'+esc(t('br_frame_note'))+'</div>';
     var fr=b.querySelector('#fr'),addr=b.querySelector('#addr'),box=b.querySelector('#extbox');
@@ -6390,6 +6396,7 @@ setTimeout(()=>{
     b.querySelector('#cst').onclick=function(){
       if(s.stream){s.stream.getTracks().forEach(function(x){x.stop()});s.stream=null;s.err='';win.render();return}
       s.err='';
+      if(!mediaOK()){s.err=t('perm_https');win.render();return}
       if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
         s.err=t('cam_unsup');win.render();return}
       navigator.mediaDevices.getUserMedia({video:s.dev?{deviceId:{exact:s.dev}}:{facingMode:'user'},audio:false})

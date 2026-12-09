@@ -1106,5 +1106,6 @@
  "ap_taskbar_skin": "شكل شريط المهام",
  "ap_glass": "الزجاج",
  "ap_orion_window": "نافذة ORION",
- "ap_window_interior": "داخل النافذة"
+ "ap_window_interior": "داخل النافذة",
+ "perm_https": "الكاميرا والميكروفون يحتاجان أن تُفتح هذه الصفحة على https، فافتح عنوان https بدلًا من العنوان الحالي."
 }

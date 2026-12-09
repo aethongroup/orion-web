@@ -10,6 +10,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "seed_welcome"
  ],
  "ar": [
@@ -26,6 +27,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "seed_welcome"
  ],
  "bn": [
@@ -75,6 +77,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -138,6 +141,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -200,6 +204,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -262,6 +267,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -290,6 +296,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "seed_welcome"
  ],
  "haw": [
@@ -337,6 +344,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -365,6 +373,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "seed_welcome"
  ],
  "hi": [
@@ -378,6 +387,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "seed_welcome"
  ],
  "ht": [
@@ -425,6 +435,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -453,6 +464,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -501,6 +513,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -529,6 +542,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "seed_welcome"
  ],
  "ka": [
@@ -543,6 +557,7 @@
   "ap_taskbar_skin",
   "ap_window_interior",
   "icf_foot",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -559,6 +574,7 @@
   "ap_window_interior",
   "boot_merge",
   "icf_foot",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -576,6 +592,7 @@
   "boot_merge",
   "icf_6_d",
   "icf_foot",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -592,6 +609,7 @@
   "ap_window_interior",
   "boot_merge",
   "icf_foot",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -606,6 +624,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -654,6 +673,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -683,6 +703,7 @@
   "ap_taskbar_skin",
   "ap_window_interior",
   "icf_foot",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -731,6 +752,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -793,6 +815,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -826,6 +849,7 @@
   "icf_1_n",
   "icf_4b_d",
   "icf_foot",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -874,6 +898,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -904,6 +929,7 @@
   "ap_window_interior",
   "boot_merge",
   "icf_foot",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -918,6 +944,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "seed_welcome"
  ],
  "mn": [
@@ -934,6 +961,7 @@
   "boot_merge",
   "icf_4b_d",
   "icf_foot",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -949,6 +977,7 @@
   "ap_taskbar_skin",
   "ap_window_interior",
   "icf_foot",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -1024,6 +1053,7 @@
   "note",
   "open_3",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -1386,6 +1416,7 @@
   "pdf_none",
   "pdf_open",
   "pdf_title",
+  "perm_https",
   "pf_blocked",
   "pf_css",
   "pf_css_bad",
@@ -1811,7 +1842,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "ny": [
   "ap_advanced",
@@ -1826,7 +1858,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "pa": [
   "ap_advanced",
@@ -1841,7 +1874,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "ps": [
   "ap_advanced",
@@ -1856,7 +1890,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "ru": [
   "ap_advanced",
@@ -1869,6 +1904,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -1885,7 +1921,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "sd": [
   "ap_advanced",
@@ -1900,7 +1937,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "si": [
   "ap_advanced",
@@ -1915,7 +1953,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "sm": [
   "ap_advanced",
@@ -1930,7 +1969,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "sn": [
   "ap_advanced",
@@ -1945,7 +1985,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "so": [
   "ap_advanced",
@@ -1960,7 +2001,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "sq": [
   "ap_advanced",
@@ -1975,7 +2017,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "sw": [
   "ap_advanced",
@@ -1990,7 +2033,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "ta": [
   "ap_advanced",
@@ -2005,7 +2049,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "te": [
   "ap_advanced",
@@ -2020,7 +2065,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "tg": [
   "ap_advanced",
@@ -2035,7 +2081,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "th": [
   "ap_advanced",
@@ -2048,6 +2095,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -2064,7 +2112,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "uk": [
   "ap_advanced",
@@ -2077,6 +2126,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -2091,6 +2141,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "seed_welcome"
  ],
  "uz": [
@@ -2106,7 +2157,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "xh": [
   "ap_advanced",
@@ -2121,7 +2173,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "yi": [
   "ap_advanced",
@@ -2136,7 +2189,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "yo": [
   "ap_advanced",
@@ -2151,7 +2205,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "zh-CN": [
   "ap_advanced",
@@ -2164,6 +2219,7 @@
   "ap_taskbar_position",
   "ap_taskbar_skin",
   "ap_window_interior",
+  "perm_https",
   "s3_awake_d",
   "seed_welcome"
  ],
@@ -2216,6 +2272,7 @@
   "more",
   "more_settings",
   "pdf_blocked",
+  "perm_https",
   "pl_cores_one",
   "pl_cores_other",
   "pl_f_items_one",
@@ -2247,7 +2304,8 @@
   "ap_window_interior",
   "boot_load",
   "boot_merge",
-  "boot_ready"
+  "boot_ready",
+  "perm_https"
  ],
  "ms": [
   "ap_advanced",
@@ -2259,7 +2317,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "sl": [
   "ap_advanced",
@@ -2271,7 +2330,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "no": [
   "ap_advanced",
@@ -2283,7 +2343,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "ga": [
   "ap_advanced",
@@ -2295,7 +2356,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "el": [
   "ap_advanced",
@@ -2307,7 +2369,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "lt": [
   "ap_advanced",
@@ -2319,7 +2382,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "bs": [
   "ap_advanced",
@@ -2331,7 +2395,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "vi": [
   "ap_advanced",
@@ -2343,7 +2408,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "da": [
   "ap_advanced",
@@ -2355,7 +2421,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "az": [
   "ap_advanced",
@@ -2367,7 +2434,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "hr": [
   "ap_advanced",
@@ -2379,7 +2447,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "lv": [
   "ap_advanced",
@@ -2391,7 +2460,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "is": [
   "ap_advanced",
@@ -2403,7 +2473,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "pt": [
   "ap_advanced",
@@ -2415,7 +2486,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "it": [
   "ap_advanced",
@@ -2427,7 +2499,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "hu": [
   "ap_advanced",
@@ -2439,7 +2512,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "ro": [
   "ap_advanced",
@@ -2451,7 +2525,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "sk": [
   "ap_advanced",
@@ -2463,7 +2538,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "ca": [
   "ap_advanced",
@@ -2475,7 +2551,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "bg": [
   "ap_advanced",
@@ -2487,7 +2564,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "fa": [
   "ap_advanced",
@@ -2499,7 +2577,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "af": [
   "ap_advanced",
@@ -2511,7 +2590,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "fi": [
   "ap_advanced",
@@ -2523,7 +2603,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "cs": [
   "ap_advanced",
@@ -2535,7 +2616,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "gl": [
   "ap_advanced",
@@ -2547,7 +2629,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "sv": [
   "ap_advanced",
@@ -2559,7 +2642,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "ceb": [
   "ap_advanced",
@@ -2571,7 +2655,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "tr": [
   "ap_advanced",
@@ -2583,7 +2668,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "sr": [
   "ap_advanced",
@@ -2595,7 +2681,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "eu": [
   "ap_advanced",
@@ -2607,7 +2694,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "de": [
   "ap_advanced",
@@ -2619,7 +2707,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "ha": [
   "ap_advanced",
@@ -2631,7 +2720,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "et": [
   "ap_advanced",
@@ -2643,7 +2733,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "cy": [
   "ap_advanced",
@@ -2655,7 +2746,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "nl": [
   "ap_advanced",
@@ -2667,7 +2759,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "id": [
   "ap_advanced",
@@ -2679,7 +2772,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "pl": [
   "ap_advanced",
@@ -2691,7 +2785,8 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ],
  "eo": [
   "ap_advanced",
@@ -2703,6 +2798,7 @@
   "ap_start_from",
   "ap_taskbar_position",
   "ap_taskbar_skin",
-  "ap_window_interior"
+  "ap_window_interior",
+  "perm_https"
  ]
 }

@@ -977,5 +977,6 @@
  "ap_taskbar_skin": "Taskbar skin",
  "ap_glass": "Glass",
  "ap_orion_window": "ORION window",
- "ap_window_interior": "Window interior"
+ "ap_window_interior": "Window interior",
+ "perm_https": "Camera and microphone need this page opened over https. Use the https address."
 }

@@ -58,7 +58,12 @@ def main():
             f'Translate the values of this JSON object from English into {name}. '
             'Return only a JSON object with exactly the same keys, values translated. '
             'Rules: keep every placeholder token exactly as it appears, including {v1}, {v2}, {name}, %s; '
-            'never translate or alter product names ORION, AETHON, DATUM, LUCID, Forge; '
+            'never translate or alter product names ORION, AETHON, DATUM, LUCID, PRISM, CORTEX, EON, Forge; '
+            # App names are translated, not carried: Arabic already renders Files as الملفات, so an
+            # English word left inside a translated sentence is a leak the Latin ratchet catches and a
+            # user reads as a broken language. Name the ones that kept coming back.
+            'translate every ordinary word, including lock, wake, help, mark, store, files, notes, terminal and shell - '
+            'the only words that may stay in Latin letters are the product names above, placeholders, file extensions and shortcuts; '
             'keep file extensions, keyboard shortcuts, code and numbers with units unchanged; '
             'use short natural UI wording, no explanation, no added punctuation.\n\n'
             + json.dumps(src, ensure_ascii=False)

@@ -8734,7 +8734,19 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
   }catch(e){}},140)}
   else{m.style.opacity='0';m.style.display='none'}
  }catch(e){}}
- function mk(){try{if(document.getElementById('gmore'))return upd();var d=document.createElement('div');d.id='gmore';d.setAttribute('aria-hidden','true');d.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';(document.getElementById('os')||document.body).appendChild(d);upd()}catch(e){}}
+ function mk(){try{if(document.getElementById('gmore'))return upd();var d=document.createElement('div');d.id='gmore';d.setAttribute('aria-hidden','true');d.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';(document.getElementById('os')||document.body).appendChild(d);
+  /* The chevron must follow the grid, not the events that happen to reach it. A renderer that draws
+     the launcher after this runs, or that never fires a resize, leaves the measurement taken here
+     standing forever: the packaged page on a 1280x740 window scrolled 308 px and showed no chevron,
+     while the same bytes in a desktop browser showed it, because there the grid happened to be laid
+     out before the first measurement. So the grid itself is observed: its size, and its children. */
+  try{var gg=document.querySelector('.homegrid');
+   if(gg){
+    try{if(window.ResizeObserver)new ResizeObserver(function(){upd()}).observe(gg)}catch(e){}
+    try{new MutationObserver(function(){upd()}).observe(gg,{childList:true,subtree:true})}catch(e){}
+    requestAnimationFrame(function(){upd()});setTimeout(upd,120);setTimeout(upd,600);setTimeout(upd,1500);
+   }}catch(e){}
+  upd()}catch(e){}}
  document.addEventListener('scroll',upd,true);
  addEventListener('resize',upd);
  addEventListener('orientationchange',function(){setTimeout(upd,120)});

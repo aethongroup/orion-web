@@ -550,7 +550,10 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
         // A placeholder slot is not prose: <name>, <app> and <text> are the slots themselves, and a pack
         // that localises them (<nomen>, <ime>) is still not leaking English into a sentence. Scrub the
         // bracketed slots before scanning, so a slot can never be reported as untranslated text.
-        for (const m of (v.replace(/<[^<>]{1,40}>/g, ' ').match(/[A-Za-z][A-Za-z0-9_.:\/-]{1,}/g) || [])) {
+        // A path is not prose either. "Notes are stored in ~/Notes." is a translated sentence whose
+        // only Latin is a directory name, and flagging it teaches the next person to add an exemption
+        // instead of translating. Paths are scrubbed the same way placeholder slots are.
+        for (const m of (v.replace(/<[^<>]{1,40}>/g, ' ').replace(/[~]?\/[^\s]*/g, ' ').match(/[A-Za-z][A-Za-z0-9_.:\/-]{1,}/g) || [])) {
           if (exempt.has(m) || exemptLower.has(m.toLowerCase())) continue;
           flagged.push(f.replace('.json', '') + '|' + k + '|' + m);
         }

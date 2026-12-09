@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v327",
+ "build": "orion-web-v328",
  "notes": [
+  {
+   "en": "LUCID can be opened again. Its card, and the command list beside it, live inside the bar the dock mix had switched off outright, so every way into LUCID built a card inside a hidden container and nothing appeared. The bar now only stays hidden while it is closed, and the card floats above the dock. LUCID also has an entry in the launcher search, so typing its name finds it, and the empty middle of the top bar, which looked like a search field and answered nothing, now opens the launcher. LUCID now asks LUCID's own chat endpoint instead of the pollinations hops this site carried, which were dead; the badge still says which engine answered.",
+   "ar": "صار بالإمكان فتح LUCID من جديد. بطاقته، وقائمة الأوامر بجانبها، تسكن داخل الشريط الذي كان قد أُخفي كليًا عند الانتقال إلى الشريط السفلي، فكان كل طريق إلى LUCID يبني بطاقة داخل حاوية مخفيّة ولا يظهر شيء. الآن لا يبقى الشريط مخفيًا إلا وهو مغلق، والبطاقة تطفو فوق الشريط السفلي. ولـ LUCID أيضًا سطر في بحث المشغّل، فكتابة اسمه تجده، ووسط الشريط العلوي الفارغ، الذي كان يبدو حقل بحث ولا يجيب شيئًا، يفتح المشغّل الآن. و LUCID يسأل الآن نقطة محادثته الخاصة بدل مسارات pollinations التي كانت ميتة على هذا الموقع؛ والشعار ما زال يقول أي محرّك أجاب."
+  },
   {
    "en": "LUCID: a question the rules cannot answer used to leave a Working bubble on screen for good, because the name sent with the request was read from a helper that is not in scope there. The request now carries the name it means to send, and if the model cannot be reached the answer falls back to the rule reply and the badge says which one spoke.",
    "ar": "LUCID: السؤال الذي لا تجيبه القواعد كان يترك فقاعة «جارٍ العمل» على الشاشة إلى الأبد، لأن الاسم الذي يُرسل مع الطلب كان يُقرأ من دالة ليست في نطاقه. الآن يُرسل الطلب الاسم المقصود، وإذا تعذّر الوصول إلى النموذج يعود الجواب إلى ردّ القواعد ويقول الشعار أيّهما تكلّم."

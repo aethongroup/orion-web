@@ -4439,7 +4439,7 @@ const _applyTheme0=applyTheme;applyTheme=function(){_applyTheme0();document.docu
    paradigm builds replace the blocks. Nothing else about the default look changes here. */
 
 /* ===== ORION 0.3: setup flow, greeting lock screen ===== */
-Object.assign(L.en,{skip:'Skip',ins_license:'License',ins_network:'Network',ins_personal:'Make it yours',ins_lucid:'LUCID',step_of:'Step {n} of {m}',phase_of:'Phase {n} of {m}',languages:'{n} languages',
+Object.assign(L.en,{skip:'Skip',ins_license:'License',ins_network:'Network',ins_personal:'Make it yours',ins_lucid:'LUCID',step_of:'Step {n} of {m}',phase_of:'Phase {n} of {m}',languages:'{n}',
  lic_title:'License agreement',lic_sub:'Read this before you continue.',lic_accept:'I accept the terms',
  net_title:'Connect to a network',net_sub:'ORION lists sample networks. This step is a simulation: it does not change your real device Wi-Fi.',net_skip:'You can skip this step.',net_connect:'Connect',net_ok:'Connected (simulated)',net_pass:'Network password (not stored)',net_sec:'Secured',net_open:'Open',
  per_title:'Make it yours',per_sub:'Pick a look and what you use ORION for. This changes the shelf and the theme right now.',per_look:'Look',per_int:'Interests (optional)',
@@ -4623,11 +4623,21 @@ const CNT={arc_created:{n:'files:p'},arc_extracted:{n:'files:p'},is_a_folder_wit
 const CNT0={arc_created:'n',arc_extracted:'n',is_a_folder_with_items:'v2',lucid_files_many:'v2',lucid_files_one:'v3',
  orion_has_been_running_for_this:'v2',has_words_characters_and_lines:'v2',
  items_here_folders_and_files:'v1',lucid_note_empty:'v2',lucid_note_starts:'v2',lucid_summary:'v2',lucid_summary_top:'v2'};
+/* English is the source language and its words live inline in this page, not in a pack: a phrase
+   table in en.json would have to exist in all 97 packs (the gate's key rule) or grow the gaps
+   baseline, and neither is worth it for 26 phrases. So English carries its own table here, chosen
+   by the same band. A pack written before this change still keeps its own noun and gets the number. */
+const ENP={files:['1 file','{n} files'],folders:['1 folder','{n} folders'],items:['1 item','{n} items'],
+ words:['1 word','{n} words'],chars:['1 character','{n} characters'],lines:['1 line','{n} lines'],
+ langs:['1 language','{n} languages'],strings:['1 string','{n} strings'],cores:['1 core','{n} cores'],
+ boots:['1 boot','{n} boots'],apps:['1 application','{n} applications'],windows:['1 window','{n} windows'],
+ secs:['1 s','{n} s']};
 function cph(n,fam){
  const lang=(S&&S.lang)||'en',P=L[lang]||{},f=String(fam||''),p=f.split(':')[0],prep=f.indexOf(':p')>0;
  let cat='other';try{cat=new Intl.PluralRules(lang).select(n)}catch(e){}
  let s=(cat==='two'&&prep&&P['plf_'+p+'_two_p'])?P['plf_'+p+'_two_p']:P['plf_'+p+'_'+cat];
  if(!s)s=P['plf_'+p+'_other']||P['plf_'+p+'_one'];
+ if(!s&&lang==='en'&&ENP[p])s=ENP[p][n===1?0:1];
  if(!s)return String(n);
  return String(s).split('{n}').join(String(n));
 }
@@ -6562,10 +6572,10 @@ setTimeout(()=>{
       cam_photos:'Photos in ~/Pictures',cam_none:'No photos yet.',
       arc_new:'New archive',arc_extract:'Extract',arc_none:'No archives in your home folder.',arc_pick:'Choose an archive to see what is inside.',
       arc_working:'Working...',arc_err:'The archive could not be read.',arc_empty:'There is nothing to archive in this folder.',
-      arc_created:'Wrote {p} with {n} files',arc_extracted:'Extracted {n} files to {p}',
+      arc_created:'Wrote {p} with {n}',arc_extracted:'Extracted {n} to {p}',
       arc_name:'Entry',arc_size:'Size',arc_meth:'Method',arc_defl:'Deflate',arc_store:'Stored',
       st_note:'Every application here is already installed on this device. Pinning puts it on the dock; nothing is downloaded or removed.',
-      st_pin:'Pin to dock',st_unpin:'Unpin',st_open:'Open',st_search:'Search applications',st_count:'{n} applications',
+      st_pin:'Pin to dock',st_unpin:'Unpin',st_open:'Open',st_search:'Search applications',st_count:'{n}',
       sh_full:'Full screen',sh_area:'Area',sh_win:'Window',sh_delay:'Delay',sh_note:'The capture is drawn from the page itself, so it shows ORION exactly as it is on screen.',
       sh_gallery:'Screenshots in ~/Pictures',sh_none:'No screenshots yet.'},
     ar:{cam_start:'تشغيل الكاميرا',cam_stop:'إيقاف الكاميرا',cam_shot:'التقاط صورة',cam_switch:'تبديل الكاميرا',
@@ -6688,7 +6698,7 @@ setTimeout(()=>{
   window.openLangPicker=openLangPicker;
 
   registerStrings({en:{lng_title:'Language',lng_close:'Close',lng_search:'Search languages',
-      lng_total:'{n} languages · {m} with a translation',lng_total2:'{n} languages · {f} complete · {p} partial',lng_source:'Source language',
+      lng_total:'{n} · {m} with a translation',lng_total2:'{n} · {f} complete · {p} partial',lng_source:'Source language',
       lng_cover:'{n} of {m} strings translated',lng_set:'Language set to {l}',lng_change:'Change language'},
     ar:{lng_title:'اللغة',lng_close:'إغلاق',lng_search:'ابحث في اللغات',
       lng_total:'{n} لغة · {m} منها مترجمة',lng_total2:'{n} لغة · {f} مكتملة · {p} جزئية',lng_source:'اللغة الأصلية',
@@ -7067,7 +7077,7 @@ contact_the_update_server_to_che:'Contact the update server to check the latest 
 checking_the_deployed_version:'Checking the deployed version.',
 you_are_offline_orion_itself_sti:'You are offline. ORION itself still works.',
 you_are_online:'You are online.',
-orion_has_been_running_for_this:'ORION has been running for {v1} this boot ({v2} boots in total).',
+orion_has_been_running_for_this:'ORION has been running for {v1} this boot ({v2} in total).',
 this_browser_does_not_report_bat:'This browser does not report battery.',
 battery_is:'Battery is {v1}.',
 switch_orion_to_light_mode:'Switch ORION to light mode',
@@ -7082,8 +7092,8 @@ the_last_error_was:'The last error was: "{v1}".{v2}',
 did_you_mean:' Did you mean "{v1}"?',
 there_are_no_files_here_only_fol:'There are no files here, only folders.',
 the_largest_file_here_is:'The largest file here is {v1} ({v2}).',
-items_here_folders_and_files:'{v1} items here: {v2} folders and {v3} files.',
-has_words_characters_and_lines:'"{v1}" has {v2} words, {v3} characters and {v4} lines.',
+items_here_folders_and_files:'{v1} here: {v2} and {v3}.',
+has_words_characters_and_lines:'"{v1}" has {v2}, {v3} and {v4}.',
 no_text_on_screen_to_count:'No text on screen to count.',
 there_is_no_text_in_front_of_me:'There is no text in front of me to summarize. Open a note or file first.',
 i_read_the_window_in_front_of_yo:'I read the window in front of you and answer from it. Try: summarize this, how many words, what is on screen, find <name>, open <app>, dark mode, 12*7, note: <text>, check for updates. I am a rule engine, not a language model: I match patterns, so I will say so when I do not understand.',
@@ -7092,7 +7102,7 @@ is_selected:'"{v1}" is selected.',
 is_showing_its_info_panel_the_ap:'{v1} is showing its info panel; the app itself opens in your browser.',
 is_open_in_a_window_the_browser:'{v1} is open in a window. The browser does not let me read inside another site, so I can see that it is open but not what it shows.',
 calculator_shows_result:'Calculator shows {v1} (result {v2}).',
-is_a_folder_with_items:'"{v1}" is a folder with {v2} items.',
+is_a_folder_with_items:'"{v1}" is a folder with {v2}.',
 files_is_showing_the_image:'Files is showing the image {v1}.',
 is_selected_2:'"{v1}" is selected.',
 loading:'Loading {v1}…'
@@ -7280,7 +7290,7 @@ loading:'جارٍ تحميل {v1}…'
 
 L.en.a_prod='Product';L.ar.a_prod='منتج';
 
-Object.assign(L.en,{lucid_note_starts:"You have \"{v1}\" open: {v2} words. It starts: \"{v3}\"",lucid_note_empty:"You have \"{v1}\" open: {v2} words, and it is empty.",lucid_files_one:"Files is in {v1} with {v3} item: {v2}",lucid_files_many:"Files is in {v1} with {v2} items: {v3}",lucid_files_empty:"Files is in {v1} with no items.",lucid_term_last:"Terminal is in {v1}. Your last command was \"{v2}\".",lucid_term_idle:"Terminal is in {v1}. No commands run yet.",lucid_settings:"Settings is open. Mode: {v1}, look: {v2}, language: {v3}, ORION {v4}.",lucid_monitor:"System Monitor is open: {v1} cores, {v2} s of uptime, {v3} running.",lucid_desktop_recents:"No window is open. Recent things: {v1}.",lucid_desktop_empty:"No window is open. Open something and I will read it.",lucid_summary:"\"{v1}\": {v2} words, {v3} lines. Main points: {v4}",lucid_summary_top:"\"{v1}\": {v2} words, {v3} lines. Main points: {v4} Most used words: {v5}.",lucid_no_error:"The last output in the terminal has no error. Last command: {v1}.",lucid_found:"Found {v1}: {v2}.",lucid_applying_look:"Applying the {v1} look.",lucid_change_look:"Change the look to {v1}",lucid_time:"It is {v1}.",lucid_date:"Today is {v1}.",lucid_storage:"ORION files use {v1} of browser storage. Device memory: {v2}.",lucid_mem_at_least:"at least {v1} GB",lucid_mem_not_reported:"not reported"});
+Object.assign(L.en,{lucid_note_starts:"You have \"{v1}\" open: {v2}. It starts: \"{v3}\"",lucid_note_empty:"You have \"{v1}\" open: {v2}, and it is empty.",lucid_files_one:"Files is in {v1} with {v3}: {v2}",lucid_files_many:"Files is in {v1} with {v2}: {v3}",lucid_files_empty:"Files is in {v1} with no items.",lucid_term_last:"Terminal is in {v1}. Your last command was \"{v2}\".",lucid_term_idle:"Terminal is in {v1}. No commands run yet.",lucid_settings:"Settings is open. Mode: {v1}, look: {v2}, language: {v3}, ORION {v4}.",lucid_monitor:"System Monitor is open: {v1}, {v2} of uptime, {v3} running.",lucid_desktop_recents:"No window is open. Recent things: {v1}.",lucid_desktop_empty:"No window is open. Open something and I will read it.",lucid_summary:"\"{v1}\": {v2}, {v3}. Main points: {v4}",lucid_summary_top:"\"{v1}\": {v2}, {v3}. Main points: {v4} Most used words: {v5}.",lucid_no_error:"The last output in the terminal has no error. Last command: {v1}.",lucid_found:"Found {v1}: {v2}.",lucid_applying_look:"Applying the {v1} look.",lucid_change_look:"Change the look to {v1}",lucid_time:"It is {v1}.",lucid_date:"Today is {v1}.",lucid_storage:"ORION files use {v1} of browser storage. Device memory: {v2}.",lucid_mem_at_least:"at least {v1} GB",lucid_mem_not_reported:"not reported"});
 Object.assign(L.ar,{lucid_note_starts:"عندك \"{v1}\" مفتوح: {v2} كلمة. يبدأ بـ: \"{v3}\"",lucid_note_empty:"عندك \"{v1}\" مفتوح: {v2} كلمة، وهو فارغ.",lucid_files_one:"الملفات في {v1} وفيه عنصر واحد: {v2}",lucid_files_many:"الملفات في {v1} وفيه {v2} عنصر: {v3}",lucid_files_empty:"الملفات في {v1} وهي فارغة.",lucid_term_last:"الطرفية في {v1}. آخر أمر كان \"{v2}\".",lucid_term_idle:"الطرفية في {v1}. لم يُنفَّذ أي أمر بعد.",lucid_settings:"الإعدادات مفتوحة. الوضع: {v1}، المظهر: {v2}، اللغة: {v3}، ORION {v4}.",lucid_monitor:"مراقب النظام مفتوح: {v1} أنوية، مدة التشغيل {v2} ثانية، {v3} تعمل.",lucid_desktop_recents:"لا توجد نافذة مفتوحة. أشياء حديثة: {v1}.",lucid_desktop_empty:"لا توجد نافذة مفتوحة. افتح شيئًا وسأقرأه.",lucid_summary:"\"{v1}\": {v2} كلمة، {v3} سطر. أهم ما فيه: {v4}",lucid_summary_top:"\"{v1}\": {v2} كلمة، {v3} سطر. أهم ما فيه: {v4} أكثر الكلمات تكرارًا: {v5}.",lucid_no_error:"آخر ناتج في الطرفية بلا أخطاء. آخر أمر: {v1}.",lucid_found:"وجدت {v1}: {v2}.",lucid_applying_look:"أطبّق مظهر {v1}.",lucid_change_look:"تغيير المظهر إلى {v1}",lucid_time:"الساعة الآن {v1}.",lucid_date:"اليوم {v1}.",lucid_storage:"ملفات ORION تستخدم {v1} من تخزين المتصفح. ذاكرة الجهاز: {v2}.",lucid_mem_at_least:"لا تقل عن {v1} جيجابايت",lucid_mem_not_reported:"غير معروضة"});
 
 /* Shell anatomy shared by all skins. The launcher renderer is replaceable. */

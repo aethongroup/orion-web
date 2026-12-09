@@ -1096,5 +1096,16 @@
  "plz_lucid_note_empty": "لديك \"{v1}\" مفتوح، وهو فارغ.",
  "plz_lucid_note_starts": "لديك \"{v1}\" مفتوح، وهو بلا كلمات.",
  "plz_lucid_summary": "\"{v1}\" بلا كلمات.",
- "plz_lucid_summary_top": "\"{v1}\" بلا كلمات."
+ "plz_lucid_summary_top": "\"{v1}\" بلا كلمات.",
+ "ap_start_from": "ابدأ من",
+ "ap_wallpaper": "الخلفية",
+ "ap_show_fewer": "أقل",
+ "ap_all_sixteen": "كل الـ16",
+ "ap_advanced": "متقدم",
+ "ap_taskbar_position": "موضع شريط المهام",
+ "ap_grouping": "التجميع",
+ "ap_taskbar_skin": "شكل شريط المهام",
+ "ap_glass": "الزجاج",
+ "ap_orion_window": "نافذة ORION",
+ "ap_window_interior": "داخل النافذة"
 }

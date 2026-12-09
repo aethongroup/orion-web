@@ -967,5 +967,16 @@
  "grp_system": "System",
  "boot_merge": "Building the mark",
  "boot_load": "Loading the system",
- "boot_ready": "Ready"
+ "boot_ready": "Ready",
+ "ap_start_from": "Start from",
+ "ap_wallpaper": "Wallpaper",
+ "ap_show_fewer": "Show fewer",
+ "ap_all_sixteen": "All sixteen",
+ "ap_advanced": "Advanced",
+ "ap_taskbar_position": "Taskbar position",
+ "ap_grouping": "Grouping",
+ "ap_taskbar_skin": "Taskbar skin",
+ "ap_glass": "Glass",
+ "ap_orion_window": "ORION window",
+ "ap_window_interior": "Window interior"
 }

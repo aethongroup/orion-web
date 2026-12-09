@@ -2553,6 +2553,7 @@ html.light[data-glass] #launcher{background:linear-gradient(180deg,rgba(255,255,
    and only a key the language does not carry falls back to English. */
 var __EN2KEY=null;
 function enKey(s){try{if(!__EN2KEY){__EN2KEY=Object.create(null);for(var k in L.en){var v=L.en[k];if(typeof v==='string'&&!(v in __EN2KEY))__EN2KEY[v]=k}}return __EN2KEY[s]||null}catch(e){return null}}
+Object.assign(L.en,{ap_start_from:"Start from",ap_wallpaper:"Wallpaper",ap_show_fewer:"Show fewer",ap_all_sixteen:"All sixteen",ap_advanced:"Advanced",ap_taskbar_position:"Taskbar position",ap_grouping:"Grouping",ap_taskbar_skin:"Taskbar skin",ap_glass:"Glass",ap_orion_window:"ORION window",ap_window_interior:"Window interior"});
 function apTr(en,ar){try{var k=enKey(en);if(k){var d=(L&&L[S&&S.lang||'en'])||{};var v=d[k];if(typeof v==='string'&&v)return v}}catch(e){}
  /* the pack is asked first, for every language. Only where the language has no key does the Arabic
     literal stand in, and only for Arabic: the appearance panel's strings are not in L.en yet, so a
@@ -2654,22 +2655,22 @@ function apDraw(){
   var PRES=[['Calm','هادئ',1,1,9,2],['Compact','مدمج',2,2,6,3],['Focus','تركيز',4,5,8,9],['Classic','كلاسيكي',1,3,1,1]];
   var cur=[S.settings.pos||1,S.settings.grp||1,apCurBar(),apCurWin()].join(',');
   host.innerHTML='<div class="apx2">'
-   +'<div class="apsec"><div class="aph">'+esc(apTr('Start from','ابدأ من'))+'</div><div class="appre">'
+   +'<div class="apsec"><div class="aph">'+esc(t('ap_start_from'))+'</div><div class="appre">'
      +PRES.map(function(p){var k=[p[2],p[3],p[4],p[5]].join(',');
        return '<button class="app'+(k===cur?' on':'')+'" data-pre="'+k+'">'+esc(apTr(p[0],p[1]))+'</button>'}).join('')
    +'</div></div>'
-   +'<div class="apsec"><div class="aph">'+esc(apTr('Wallpaper','الخلفية'))+'</div><div class="apstrip">'
+   +'<div class="apsec"><div class="aph">'+esc(t('ap_wallpaper'))+'</div><div class="apstrip">'
      +walls.map(function(n){return '<button class="apw'+(S.settings.wall===n?' on':'')+'" data-wall="'+n+'" title="'+n+'"><i class="wsw wx'+n+'"></i></button>'}).join('')
      +'</div>'
-     +'<button class="apmore" data-more="1">'+(all?esc(apTr('Show fewer','أقل')):esc(apTr('All sixteen','كل الـ16')))+'</button>'
+     +'<button class="apmore" data-more="1">'+(all?esc(t('ap_show_fewer')):esc(t('ap_all_sixteen')))+'</button>'
    +'</div>'
-   +'<details class="apadv"'+(window.__apAdv?' open':'')+'><summary>'+esc(apTr('Advanced','متقدم'))+'</summary>'
-     +'<div class="aprow"><span class="aplbl">'+esc(apTr('Taskbar position','موضع شريط المهام'))+'</span>'+apChips(AP_POS,S.settings.pos||1,'pos')+'</div>'
-     +'<div class="aprow"><span class="aplbl">'+esc(apTr('Grouping','التجميع'))+'</span>'+apChips(AP_GRP,S.settings.grp||1,'grp')+'</div>'
-     +'<div class="aprow"><span class="aplbl">'+esc(apTr('Taskbar skin','شكل شريط المهام'))+'</span>'+apGroup('bar',apCurBar())+'</div>'
-     +'<div class="aprow apglass"><span class="aplbl">'+esc(apTr('Glass','الزجاج'))+'</span><div class="apgl">'+[[1,'Clear thin','شفاف رفيع'],[2,'Frosted','مصنفر'],[3,'Tinted deep','عميق ملوّن']].map(function(g){return '<button class="apg'+((+(((S.settings.mx||{}).glass)||2))===g[0]?' on':'')+'" data-glass="'+g[0]+'"><b>'+g[0]+'</b> '+esc(apTr(g[1],g[2]))+'</button>'}).join('')+'</div></div>'
-     +'<div class="aprow apglass"><span class="aplbl">'+esc(apTr('ORION window','نافذة أوريون'))+'</span><div class="apgl">'+[[1,'Window','نافذة'],[0,'Full screen','ملء الشاشة']].map(function(g){return '<button class="apg'+((((S.settings.mx||{}).frame===0)?0:1)===g[0]?' on':'')+'" data-frame="'+g[0]+'">'+esc(apTr(g[1],g[2]))+'</button>'}).join('')+'</div></div>'
-     +'<div class="aprow"><span class="aplbl">'+esc(apTr('Window interior','داخل النافذة'))+'</span>'+apGroup('win',apCurWin())+'</div>'
+   +'<details class="apadv"'+(window.__apAdv?' open':'')+'><summary>'+esc(t('ap_advanced'))+'</summary>'
+     +'<div class="aprow"><span class="aplbl">'+esc(t('ap_taskbar_position'))+'</span>'+apChips(AP_POS,S.settings.pos||1,'pos')+'</div>'
+     +'<div class="aprow"><span class="aplbl">'+esc(t('ap_grouping'))+'</span>'+apChips(AP_GRP,S.settings.grp||1,'grp')+'</div>'
+     +'<div class="aprow"><span class="aplbl">'+esc(t('ap_taskbar_skin'))+'</span>'+apGroup('bar',apCurBar())+'</div>'
+     +'<div class="aprow apglass"><span class="aplbl">'+esc(t('ap_glass'))+'</span><div class="apgl">'+[[1,'Clear thin','شفاف رفيع'],[2,'Frosted','مصنفر'],[3,'Tinted deep','عميق ملوّن']].map(function(g){return '<button class="apg'+((+(((S.settings.mx||{}).glass)||2))===g[0]?' on':'')+'" data-glass="'+g[0]+'"><b>'+g[0]+'</b> '+esc(apTr(g[1],g[2]))+'</button>'}).join('')+'</div></div>'
+     +'<div class="aprow apglass"><span class="aplbl">'+esc(t('ap_orion_window'))+'</span><div class="apgl">'+[[1,'Window','نافذة'],[0,'Full screen','ملء الشاشة']].map(function(g){return '<button class="apg'+((((S.settings.mx||{}).frame===0)?0:1)===g[0]?' on':'')+'" data-frame="'+g[0]+'">'+esc(apTr(g[1],g[2]))+'</button>'}).join('')+'</div></div>'
+     +'<div class="aprow"><span class="aplbl">'+esc(t('ap_window_interior'))+'</span>'+apGroup('win',apCurWin())+'</div>'
    +'</details>'
    +'</div>';
   host.querySelectorAll('[data-pre]').forEach(function(b){b.onclick=function(){var a=b.dataset.pre.split(',').map(Number);

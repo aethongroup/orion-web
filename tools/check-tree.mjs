@@ -374,6 +374,25 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   /* Only the languages that actually have a zero category. Most do not - English does not - so a line that counted
      every pack would print 97 forever, be wrong about 90 of them, and teach everyone to skip the line. A number
      that never moves is a number nobody looks at. */
+  /* Six constructors, one silent fallback. Each of them answers in the default locale when the runtime has no data
+     for the language, and none of them throws, so a language can read English numbers, English plurals and an English
+     sort order with nothing on screen saying so. This asks every constructor for the locale it actually resolved and
+     names the language and the constructor that did not come back as asked. An alias is not a fallback: tl resolving
+     to fil is the same language under its standard code, and it is listed here with its reason rather than silenced. */
+  {
+    const INTC = { DateTimeFormat: Intl.DateTimeFormat, NumberFormat: Intl.NumberFormat, RelativeTimeFormat: Intl.RelativeTimeFormat, ListFormat: Intl.ListFormat, PluralRules: Intl.PluralRules, Collator: Intl.Collator };
+    const ALIAS = { tl: 'fil' };
+    const fell = [];
+    for (const c of packs) {
+      for (const [nm, K] of Object.entries(INTC)) {
+        let loc = ''; try { loc = new K(c).resolvedOptions().locale; } catch (e) { loc = 'error'; }
+        const base = String(loc).split('-')[0];
+        const want = ALIAS[c] || c.split('-')[0];
+        if (base !== want) fell.push(c + ' ' + nm + '->' + loc);
+      }
+    }
+    if (fell.length) console.log('check-tree: Intl fallback - ' + fell.length + ' constructor(s) answer in a different locale than the pack asks for: ' + fell.join(', '));
+  }
   /* A date is formatted through Intl with the session language as the locale. When the runtime has no data for that
      language it does not fail, it formats in the default locale, so a Welsh session shows an English date and nothing
      anywhere says why. Measured in this build's own ICU, four pack languages have no date data at all; a trimmed

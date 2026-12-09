@@ -366,8 +366,12 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   const PL8 = ['pl_cores_one', 'pl_cores_other', 'pl_f_items_one', 'pl_f_items_other', 'pl_n_chars_one', 'pl_n_chars_other', 'pl_ws_windows_one', 'pl_ws_windows_other'];
   const PL0 = ['pl_cores_zero', 'pl_f_items_zero', 'pl_n_chars_zero', 'pl_ws_windows_zero'];
   const noPl = packs.filter((c) => { const m = (allowedBy[c] || []); return PL8.some((k) => m.includes(k)); });
-  const noZero = packs.filter((c) => PL0.some((k) => (allowedBy[c] || []).includes(k)));
-  if (noZero.length) console.log('check-tree: zero forms missing - ' + noZero.length + ' packs carry no zero form (English never asks for one; Arabic does, and falls back to its plural until the words come from him): ' + noZero.slice(0, 8).join(', ') + (noZero.length > 8 ? ' (+' + (noZero.length - 8) + ' more)' : ''));
+  /* Only the languages that actually have a zero category. Most do not - English does not - so a line that counted
+     every pack would print 97 forever, be wrong about 90 of them, and teach everyone to skip the line. A number
+     that never moves is a number nobody looks at. */
+  const hasZero = (c) => { try { return new Intl.PluralRules(c).resolvedOptions().pluralCategories.includes('zero'); } catch (e) { return false; } };
+  const noZero = packs.filter((c) => hasZero(c) && PL0.some((k) => (allowedBy[c] || []).includes(k)));
+  if (noZero.length) console.log('check-tree: zero forms missing - ' + noZero.length + ' languages that have a zero category carry no zero form: ' + noZero.join(', '));
   if (noPl.length) console.log('check-tree: plural families missing - ' + noPl.length + ' packs carry none of the 8 (a count there reads in the plain form or in English): ' + noPl.slice(0, 8).join(', ') + (noPl.length > 8 ? ' (+' + (noPl.length - 8) + ' more)' : ''));
   if (lag.length) console.log('check-tree: pack lag - ' + lag.length + ' of ' + packs.length + ' packs are short: ' + lag.slice(0, 6).map((x) => x[0] + ' ' + x[1]).join(', ') + (lag.length > 6 ? ' (+' + (lag.length - 6) + ' more)' : ''));
   let lim = null;

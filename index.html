@@ -1679,7 +1679,11 @@ html.light[data-look="2"] .topbar .tbtn{color:var(--tx)}</style>
 <style id="icfamcss">
 @media (max-width:430px){.oifam-grid{grid-template-columns:repeat(auto-fill,minmax(126px,1fr))!important}.oifam-card{padding:8px}.oifam-name{font-size:11.5px}.oifam-note{font-size:10.5px}.oifam-row{gap:3px}}
 @media (max-width:430px){.st3s{width:44px!important;min-width:44px!important}.st3sb,.st3nav{width:32px!important;min-width:32px!important}}
-#gmore{position:absolute;left:12px;right:12px;bottom:calc(218px + env(safe-area-inset-bottom));height:14px;display:none;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .18s ease;color:var(--tx);z-index:4;background:none}
+#gmore{position:absolute;left:12px;right:12px;bottom:calc(218px + env(safe-area-inset-bottom));height:14px;display:none;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .18s ease;color:#fff;z-index:4;background:none}
+/* the hint carries its own scrim: it floats over whatever wallpaper and whatever label sits under it, so
+   the glyph alone was legible on one wall and invisible on the next, and beside a tile label it read as
+   part of that label. The scrim is a control, not a plate behind a mark. */
+#gmore svg{background:rgba(10,12,16,.62);border-radius:9px;padding:2px 9px;width:24px;height:18px;box-sizing:content-box}
 #gmore svg{width:14px;height:14px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));animation:gmbob 1.8s ease-in-out infinite}
 @keyframes gmbob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
 @media (max-width:560px) and (orientation:portrait){
@@ -1692,7 +1696,6 @@ html.light[data-look="2"] .topbar .tbtn{color:var(--tx)}</style>
  /* 10px is the floor: below it a label stops being readable, and only there does it ellipsis */
  .homegrid .hg span{font-size:10px;line-height:1.2;max-width:100%}
 }
-@media (max-width:430px){#gmore{display:flex}
 .homegrid{grid-auto-rows:auto;row-gap:10px;padding-bottom:10px}
 .homegrid .hg img,.homegrid .hg svg{width:36px;height:36px}
 .homegrid .hg span{font-size:10.5px;line-height:1.15;max-width:70px}}
@@ -8685,13 +8688,19 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
   var more=(contentBottom-boxBottom)>6;
   /* and it only hides on a confirmed reading: a rebuild can report no content for one frame, which is
      how the chevron faded out on the device half a second after the grid was drawn */
-  if(more){clearTimeout(m._hid);m.style.opacity='1';m._hid=0}
+  /* the chevron belongs to the grid it describes: it sits on the grid's own bottom edge, spans the
+     grid's columns, and is shown whenever the measurement says content sits below the fold. It used to
+     be a phone-only stylesheet rule, so a laptop whose grid scrolled 51 px showed nothing at all. */
+  try{var host=m.offsetParent||document.getElementById('os')||document.body,hr=host.getBoundingClientRect();
+   m.style.left=Math.round(r.left-hr.left)+'px';m.style.width=Math.round(r.width)+'px';m.style.right='auto';
+   m.style.top=Math.round(Math.min(r.bottom,visH)-hr.top-9)+'px';m.style.bottom='auto';}catch(e){}
+  if(more){clearTimeout(m._hid);m.style.display='flex';m.style.opacity='1';m._hid=0}
   else if(m.style.opacity==='1'){if(!m._hid)m._hid=setTimeout(function(){try{
     var r2=g.getBoundingClientRect(),k2=g.children,lb2=k2&&k2.length?k2[k2.length-1].getBoundingClientRect().bottom:0;
     var cb2=Math.max(r2.top+g.scrollHeight-g.scrollTop,lb2);
-    m.style.opacity=(cb2-Math.min(r2.bottom,visH))>6?'1':'0';
+    var still=(cb2-Math.min(r2.bottom,visH))>6;m.style.opacity=still?'1':'0';if(!still)m.style.display='none';
   }catch(e){}},140)}
-  else{m.style.opacity='0'}
+  else{m.style.opacity='0';m.style.display='none'}
  }catch(e){}}
  function mk(){try{if(document.getElementById('gmore'))return upd();var d=document.createElement('div');d.id='gmore';d.setAttribute('aria-hidden','true');d.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';(document.getElementById('os')||document.body).appendChild(d);upd()}catch(e){}}
  document.addEventListener('scroll',upd,true);

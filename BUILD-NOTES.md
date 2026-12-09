@@ -476,3 +476,20 @@ not move.
 
 The Vietnamese case is worth recording: CLDR's current rule gives vi a `one` category for 0 and 1, and this
 runtime's ICU does not. The table follows CLDR, not the runtime, which is the whole point of owning it.
+
+## Do not template a slot whose value never varies (2026-12-09)
+
+`lucid_files_one` carries `{v3}`, and the shell only ever renders that key when `c.items.length === 1`, so the
+slot can only ever hold one value. A decorative slot is an invitation: 95 packs filled it with the literal "1
+Element", which was correct for every render it ever got, and the template check then reported 95 broken packs.
+The check was wrong, not the packs - it compares a value to its template and cannot see the code that chooses
+the key, so it cannot tell a frozen literal that is right from one that is not.
+
+The rule that prevents it: if a slot can only take one value, write the value. A template earns its slot by
+varying. Where a slot does legitimately vary but a pack fills it with a literal, the pair belongs in
+`tools/templated-slots-wanted.json`; where the literal is right for every render, it belongs in that file's
+`correct_by_construction` list with the call site as its evidence, so the gate stays quiet on correct data.
+
+The other half of this key is deliberate too and is recorded at its call site: `lucid_files_one` puts the count
+in `{v3}` and the names in `{v2}`, and `lucid_files_many` has them the other way round, because the singular
+sentence reads "with 1 item: a, b" and the plural reads "with 5: a, b".

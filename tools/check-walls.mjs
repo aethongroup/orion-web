@@ -73,7 +73,7 @@ const MIN_RATIO = 4.5;
 // The launcher grid's own viewports: the two desktop sizes the shipped APK was measured at, the short
 // landscape one, a tall desktop, a large desktop and a phone. Fit-or-affordance has to hold at all of them.
 const GRID_SIZES = [
-  { w: 1440, h: 840 }, { w: 1280, h: 740 }, { w: 732, h: 380 },
+  { w: 1440, h: 840 }, { w: 1280, h: 740 }, { w: 1280, h: 691 }, { w: 732, h: 380 },
   { w: 1440, h: 900 }, { w: 1920, h: 1080 }, { w: 360, h: 740 },
   // The band between the phone blocks and the desktop, where a rule once capped the dock's pin strip at
   // 96 px and nobody looked: 640 is the last phone size, 641 the first size above it, 684 is the app's
@@ -566,6 +566,47 @@ try {
     });
     return {dock:Math.round(d.getBoundingClientRect().width),rowCW:r.clientWidth,rowSW:r.scrollWidth,pins:out};
   })()`;
+  // ---- the launcher against the floating widget strip: a tile may pass under it while scrolling, but
+  // every tile must have a scroll position where it is fully inside the box and clear of the strip, and
+  // neither resting position may leave one trapped. The strip floats inside the launcher's scroll box, so
+  // without a tail under the last row the strip covered Store and Network's icons at 1280x691 and no
+  // scroll brought them out. This is the assertion that would have caught it.
+  const LAUNCHER_PROBE = `(function(){
+    var g=document.getElementById('homegrid'); if(!g) return {err:'no launcher grid'};
+    var x=document.getElementById('mxw');
+    var gr=g.getBoundingClientRect();
+    var xr=(x&&getComputedStyle(x).display!=='none')?x.getBoundingClientRect():null;
+    var tiles=[].slice.call(g.querySelectorAll('.hg'));
+    if(!tiles.length) return {err:'no tiles'};
+    var overX=!!xr&&xr.width>0&&xr.left<gr.right-1&&xr.right>gr.left+1;
+    var T=gr.top,H=g.clientHeight,maxS=Math.max(0,g.scrollHeight-g.clientHeight);
+    var s0=g.scrollTop;
+    var clip=function(r){return {left:Math.max(r.left,gr.left),right:Math.min(r.right,gr.right),top:Math.max(r.top,gr.top),bottom:Math.min(r.bottom,gr.bottom)}};
+    var cross=function(r){if(!overX)return false;var c=clip(r);return c.right>c.left+1&&c.bottom>c.top+1&&c.left<xr.right-1&&c.right>xr.left+1&&c.top<xr.bottom-1&&c.bottom>xr.top+1};
+    var clearable=function(ct,h){
+      var sLo=Math.max(0,ct-(H-h)),sHi=Math.min(maxS,ct);
+      if(sLo>sHi+0.5) return false;
+      if(!overX) return true;
+      var yLo=T+ct-sHi,yHi=T+ct-sLo;
+      return (yLo+h<=xr.top+1)||(yHi>=xr.bottom-1);
+    };
+    var out=[],trapped=0;
+    tiles.forEach(function(t){
+      var r=t.getBoundingClientRect();
+      var ok=clearable(r.top-T+s0,r.height);
+      if(!ok) trapped++;
+      out.push(String(t.textContent||'').trim().slice(0,14)+(ok?':ok':':trapped'));
+    });
+    var countAt=function(s){
+      g.scrollTop=s;
+      var n=0;
+      tiles.forEach(function(t){ if(cross(t.getBoundingClientRect())) n++; });
+      return n;
+    };
+    var atTop=countAt(0), atEnd=countAt(maxS);
+    g.scrollTop=s0;
+    return {tiles:tiles.length,overX:overX,atTop:atTop,atEnd:atEnd,trapped:trapped,pad:getComputedStyle(g).paddingBottom,list:out};
+  })()`;
   report.grid = [];
   for (const gs of GRID_SIZES) {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: gs.w, height: gs.h, deviceScaleFactor: 1, mobile: gs.w < 700 });
@@ -594,6 +635,16 @@ try {
       failures.push(dline + (bad.length ? ' - a pin is outside the strip' : ' - the strip holds more than it shows and nothing scrolls it into view'));
       if (!QUIET) console.log('  FAIL  ' + dline);
     } else if (!QUIET) console.log('  ok    ' + dline);
+    const lz = await cdp.js(LAUNCHER_PROBE);
+    if (lz.err) { failures.push(`launcher ${gs.w}x${gs.h}: ${lz.err}`); continue; }
+    const lline = `launcher ${gs.w}x${gs.h}: tiles ${lz.tiles}, strip over the grid ${lz.overX ? 'yes' : 'no'}, under it at rest top ${lz.atTop} end ${lz.atEnd}, trapped ${lz.trapped}, tail ${lz.pad}`;
+    report.launcher = report.launcher || [];
+    report.launcher.push({ w: gs.w, h: gs.h, ...lz });
+    if (lz.trapped || lz.atTop || lz.atEnd) {
+      const why = lz.trapped ? ' - a tile has no scroll position that clears the strip' : ' - a tile sits under the widget strip at a resting scroll position';
+      failures.push(lline + why + ' (' + lz.list.filter((t) => !t.endsWith(':ok')).join(' ') + ')');
+      if (!QUIET) console.log('  FAIL  ' + lline);
+    } else if (!QUIET) console.log('  ok    ' + lline);
   }
 } finally {
   cdp.close();

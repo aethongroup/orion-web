@@ -8659,7 +8659,23 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
    }
   }catch(e){}
  }
- function upd(){fitLabels();try{
+ /* The widget strip floats inside the launcher's own scroll box, so without a tail the last row can
+    never be scrolled clear of it: at 1280x691 the strip covered the icons of Store and Network and no
+    scroll position brought them out. The tail is the distance from the strip's top to the box's bottom
+    plus a gap, so the last row comes to rest above the strip. No column is lost, and nothing is taken
+    out of the strip. Measured, never guessed: with no overlap the tail is removed again. */
+ function fitLauncher(){try{
+  var g=document.querySelector('.homegrid'),x=document.getElementById('mxw');if(!g)return;
+  var want='';
+  if(x&&getComputedStyle(x).display!=='none'){
+   var gr=g.getBoundingClientRect(),xr=x.getBoundingClientRect();
+   if(xr.width>0&&xr.height>0&&xr.left<gr.right-1&&xr.right>gr.left+1&&xr.top<gr.bottom-1){
+    var need=Math.round(gr.bottom-xr.top+8);if(need>0)want=need+'px';
+   }
+  }
+  if(g._pb!==want){g.style.paddingBottom=want;g._pb=want}
+ }catch(e){}}
+ function upd(){fitLauncher();fitLabels();try{
   var g=document.querySelector('.homegrid'),m=document.getElementById('gmore');if(!g||!m)return;
   /* "more below" is measured against what the user can actually see, not only against the grid's own
      scroll box. A renderer that clips the box with an ancestor, or lays it out taller than the visible

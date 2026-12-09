@@ -1,5 +1,5 @@
 {
- "note": "Per-surface counts of English words still inside a translated string, measured by tools/lang-english-survivors.mjs with tools/english-survivors-allow.json. The ceiling equals the number on both sides: a fill that lands has to lower it in the same commit, and a string that adds English has to raise it with the reason written here. It is not a target of zero - dock, snap, turbo, shell and tile are product vocabulary and stay counted until the user says whether they are ORION's own names or ordinary words. The recorded folder-name loans came off the count on 2026-12-09: a language that keeps the English word for a folder on purpose is a loan, and the loan is recorded in tools/dir-labels-confidence.json and repeated in the allowlist rather than counted as untranslated prose.",
+ "note": "Per-surface counts of English words still inside a translated string, measured by tools/lang-english-survivors.mjs with tools/english-survivors-allow.json. The ceiling equals the number on both sides: a fill that lands has to lower it in the same commit, and a string that adds English has to raise it with the reason written here. It is not a target of zero - dock, snap, turbo, shell and tile are product vocabulary and stay counted until the user says whether they are ORION's own names or ordinary words. The recorded folder-name loans came off the count on 2026-12-09: a language that keeps the English word for a folder on purpose is a loan, and the loan is recorded in tools/dir-labels-confidence.json and repeated in the allowlist rather than counted as untranslated prose. The whole-shell total rose by one on 2026-12-09 with open_menu: the key was seeded from st_open and Afrikaans keeps the English word Open for that action, so one more English word sits inside a translated string. It is outside the five named surfaces, which is why the total moved and files-app did not.",
  "surfaces": {
   "settings-system": 802,
   "settings-nav": 137,
@@ -7,5 +7,5 @@
   "taskbar": 232,
   "boot": 89
  },
- "total": 6345
+ "total": 6346
 }

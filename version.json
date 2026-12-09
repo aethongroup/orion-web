@@ -1,6 +1,6 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v420",
+ "build": "orion-web-v421",
  "notes": [
   {
    "en": "The language gap list and its ceiling are now the same number in both directions. A batch that lands has to bring the number down in the same commit, and a build that adds a gap has to raise it with the reason written in the file, so the count can never sit still while the packs move underneath it.",
@@ -193,15 +193,19 @@
   {
    "en": "The English for the Performance note in Settings was the stale copy: the page and the Arabic pack already described the app reading the processors, the governor, the clock ceiling and turbo off the device, while the reference sentence still described a page that shows only what a browser can measure. The reference now carries the page's sentence, and the sentence now opens on \"On the computer\", so the paragraph cannot be read as a claim about the machine the browser is running on.",
    "ar": "كانت الصيغة الإنجليزية لملاحظة الأداء في الإعدادات هي النسخة المتأخرة: الصفحة وحزمة العربية كانتا تصفان التطبيق وهو يقرأ المعالجات والحاكم وسقف التردد والتيربو من الجهاز، بينما ظلّت جملة المرجع تصف صفحة لا تُظهر إلا ما يستطيع المتصفح قياسه. صار المرجع يحمل جملة الصفحة، وصارت الجملة تبدأ بـ«على الحاسوب»، فلا يمكن قراءة الفقرة كادعاء عن الجهاز الذي يعمل عليه المتصفح."
+  },
+  {
+   "en": "The Files menu said \"Open {v1}\" to the person using it: the context menu was calling a key whose English carries a slot, and the menu prints its label as it stands. The key is split, open_menu is the menu word, and the sentence that needs the file name keeps the slot. Every pack already had that word under the store's Open action, so the new key was seeded from it in all 98 locales rather than left as 96 unknowns.",
+   "ar": "كانت قائمة الملفات تقول للمستخدم «Open {v1}»: القائمة كانت تنادي مفتاحًا يحمل خانة في الإنجليزية، والقائمة تطبع عنوانها كما هو. فُصل المفتاح: open_menu كلمة القائمة، والجملة التي تحتاج اسم الملف تحتفظ بالخانة. وكل حزمة كانت تحمل هذه الكلمة أصلًا تحت إجراء الفتح في المتجر، فأُخذت منها للـ98 لغة بدل أن تُترك 96 مجهولة."
   }
  ],
  "exe": {
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "07d9675d6b4ab02dde479bc3175e9544700b449c9a9599ecef2e2c0a240ed0eb",
- "indexBytes": 1372268,
- "stamp": "orion-web-v420",
- "buildDigest": "e7a46b4a698b",
+ "indexSha256": "b362d8e978b5ece1d1d8441b049ead48666fca9cd9d3b64a28707068d8d2599f",
+ "indexBytes": 1372309,
+ "stamp": "orion-web-v421",
+ "buildDigest": "dcdd3104e66d",
  "updated": "2026-12-09T12:21:00.732Z"
 }

@@ -976,7 +976,5 @@
  "grp_system": "系统",
  "boot_merge": "正在构建标记",
  "boot_load": "正在加载系统",
- "boot_ready": "就绪",
- "s3_awake_d": "当 shell 打开时阻止屏幕进入睡眠。需要支持 wake lock 的浏览器。",
- "seed_welcome": "欢迎使用 ORION，{v1}。\n\n这是您 ORION 主文件夹中的一个真实文件。从 文件 中打开并编辑它，更改将在重新加载后保留。\n\n试试 终端：输入 help。"
+ "boot_ready": "就绪"
 }

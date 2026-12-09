@@ -1,6 +1,6 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v335",
+ "build": "orion-web-v336",
  "notes": [
   {
    "en": "Launcher: the grid's spacing gives the desktop a little more room - a 2px tighter row gap, 6px less padding under the last row, 4px less clearance above the dock - so at 1440x840 every tile fits with no scroll and the hint below is gone. Where the tiles still do not fit, the hint still says so. The gate now asserts that in both directions at six viewports: the hint is shown exactly when the content is taller than the box.",
@@ -103,8 +103,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "aa9f291c4b03286ab73ba1c389cfe720b00af6906335d460fb75cc2f66ba65f8",
+ "indexSha256": "a81b83628c181c201970429f27e20b779534ba3b19d1f01a0bf06d128518a434",
  "indexBytes": 1335908,
- "stamp": "orion-web-v335",
+ "stamp": "orion-web-v336",
  "buildDigest": "e3ad8aba2fee"
 }

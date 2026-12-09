@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v423",
+ "build": "orion-web-v424",
  "notes": [
+  {
+   "en": "The launcher now tells the truth about what it hides. If the grid can scroll, the more chevron is visible; it can no longer sit laid out at opacity 0, taking its place on the grid edge and saying nothing. The chevron asks the browser's own question first - scrollHeight against clientHeight - instead of rebuilding the geometry, and the hide is immediate rather than deferred, so a probe that scrolls the grid to its end and back cannot read a chevron that describes the position it has already left. A gate measures both halves at five sizes, including the 1280x691 window that found it: scrolls means visible, does not scroll means hidden.",
+   "ar": "المشغّل صار يقول الحقيقة عمّا يخفيه. إذا أمكن تمرير الشبكة فسهم «المزيد» ظاهر، ولم يبقَ ممكنًا أن يبقى مرسومًا بشفافية صفر، آخذًا مكانه على حدّ الشبكة ولا يقول شيئًا. السهم يسأل سؤال المتصفح نفسه أولًا — scrollHeight مقابل clientHeight — بدل أن يعيد بناء الهندسة، والإخفاء صار فوريًا لا مؤجَّلًا، فلا يقرأ فاحصٌ مرّر الشبكة إلى آخرها ثم أعادها سهمًا يصف موضعًا غادرته. وبوابة تقيس الوجهين عند خمسة أحجام، منها نافذة 1280×691 التي وجدت العيب: إن مرّرت فالسهم ظاهر، وإن لم تمرّر فالسهم مخفي."
+  },
   {
    "en": "The language gap list and its ceiling are now the same number in both directions. A batch that lands has to bring the number down in the same commit, and a build that adds a gap has to raise it with the reason written in the file, so the count can never sit still while the packs move underneath it.",
    "ar": "قائمة فجوات اللغة وسقفها صارا الرقم نفسه في الاتجاهين. فالدفعة التي تصل تُنزل الرقم في الإيداع نفسه، والبناء الذي يضيف فجوة يرفع السقف والسبب مكتوب في الملف، فلا يقف العدد ساكنًا والحزم تتحرك تحته."
@@ -203,9 +207,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "7d54edb901728af7370c55fcbfda64554210c67da227649b388a997fb50efe2a",
- "indexBytes": 1376036,
- "stamp": "orion-web-v423",
- "buildDigest": "0eb53ee636bb",
+ "indexSha256": "d866185f89bbe4c08ba1db7e6c1b116a16f971a52ad33ab9cafb1ce715272739",
+ "indexBytes": 1377398,
+ "stamp": "orion-web-v424",
+ "buildDigest": "918bb82a3dda",
  "updated": "2026-12-09T12:21:00.732Z"
 }

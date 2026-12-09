@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v352",
+ "build": "orion-web-v353",
  "notes": [
+  {
+   "en": "Two things left the shell. The greeting no longer appears on a phone: at that width it has no strip of its own, so it queued in the notification lane behind the demo toast and read as a notice; on a desktop it still lands under the bar, 8px under it and 11px above the first tile. And index.html carried a second buildChrome that never ran - a copy of the bar with its own dock call, shadowed by the one the file really uses. The dead copy is gone, so the bar has one definition again.",
+   "ar": "خرج شيئان من النظام. لم تعد التحية تظهر على الهاتف: ففي ذلك العرض لا شريط لها، فكانت تصطفّ في مسار التنبيهات خلف تنبيه العرض التجريبي وتُقرأ كإشعار؛ وعلى سطح المكتب ما زالت تهبط تحت الشريط، ثمانية بكسلات تحته وأحد عشر بكسلًا فوق أوّل مربّع. وكان في index.html تعريف ثانٍ لدالّة بناء الشريط لا يعمل أبدًا، نسخة من الشريط بنداء شريط المهام الخاص بها، يحجبها التعريف الذي يستعمله الملف فعلًا؛ وقد أُزيلت النسخة الميتة، فصار للشريط تعريف واحد."
+  },
   {
    "en": "Top bar: the empty pill says what it is now - a magnifier and \"Search apps and files\" - and a click on it opens the launcher with the caret already in its field. The greeting measures its lane at every window size before it draws: 8px under the bar and 11px above the first tile at 1440x900, and where no strip that tall exists it joins the toast lane above the dock instead of covering the bar or another toast.",
    "ar": "الشريط العلوي: الحقل الفارغ صار يقول ما هو — عدسة وكلمة «ابحث في التطبيقات والملفات» — والنقر عليه يفتح المشغّل والمؤشّر في حقله. والتحية تقيس مسارها عند كل مقاس نافذة قبل أن ترسم: ثمانية بكسلات تحت الشريط وأحد عشر بكسلًا فوق أوّل مربّع في 1440×900، وحيث لا يوجد شريط بهذا الاتساع تنضم إلى مسار التنبيهات فوق شريط المهام بدل أن تغطّي الشريط أو تنبيهًا آخر."
@@ -107,8 +111,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "4a3ea5892b1a2d8cd4205f6fe3e77a1b789a7a101f03574254253cb01a81007d",
- "indexBytes": 1342867,
- "stamp": "orion-web-v352",
- "buildDigest": "dd5fd79f23b9"
+ "indexSha256": "4a72ef34e7c5c8a68f427cbd98e6e4557787d636209622d8d2d725f82bbad8be",
+ "indexBytes": 1340964,
+ "stamp": "orion-web-v353",
+ "buildDigest": "5d1619eac35f"
 }

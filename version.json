@@ -1,7 +1,11 @@
 {
- "version": "0.3.13",
- "build": "orion-web-v437",
+ "version": "0.3.14",
+ "build": "orion-web-v438",
  "notes": [
+  {
+   "en": "Monograms keep their marks. The tile letter was drawn in whichever system font the machine had first, at 15px, with no Arabic family named and no language on the element, so a letter carrying a hamza or dots could lose them: إيون and إكسكيب drew a bare stroke. The monogram now names Arabic-capable families first, carries its own language and direction, and takes its letter as one whole character instead of half of one. Measured at the monogram size, every mark got more ink: the dots on ظ and غ from 3 and 2 pixels to 7, ش from 10 to 16, and the hamza on إ from 9 to 13.",
+   "ar": "الحروف الأولى في المربعات تحتفظ بعلاماتها. كان حرف المربع يُرسم بأول خط يجده الجهاز، بحجم 15، دون تسمية أي خط عربي ودون لغة على العنصر، فيمكن أن تفقد الحروف همزاتها ونقاطها: إيون وإكسكيب كانا يُرسمان خطًّا مجرّدًا. الآن يسمّي الحرف خطوطًا عربية أولًا، ويحمل لغته واتجاهه، ويأخذ حرفه كاملًا لا نصفه. وبالقياس على حجم المربع، زاد حبر كل علامة: نقاط ظ وغ من ٣ و٢ بكسل إلى ٧، وش من ١٠ إلى ١٦، وهمزة إ من ٩ إلى ١٣."
+  },
   {
    "en": "Two time formatters, named for what they format. The clock and the calendar keep the prose formatter, so the date still reads الأربعاء، ٩ ديسمبر ٢٠٢٦. The terminal, the log rows, an old timestamp in a list and the weather chart's hour axis now use a technical formatter that pins Latin digits, because Arabic-Indic digits inside terminal output next to Latin command text are unreadable.",
    "ar": "منسّقان للوقت، كل واحد باسم ما ينسّقه. الساعة والتقويم يبقيان على منسّق النص، فيظل التاريخ بالأربعاء، ٩ ديسمبر ٢٠٢٦. والطرفية وسطور السجل والوقت القديم في القائمة ومحور الساعات في الرسم الجوي صارت تستخدم منسّقًا تقنيًا يثبّت الأرقام اللاتينية، لأن الأرقام العربية-الهندية داخل مخرجات الطرفية بجانب أوامر لاتينية غير مقروءة."
@@ -255,9 +259,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "240de280622bef020c7d1f24b9b40fefa2767ff45adb2001cac08b5dfc919172",
- "indexBytes": 1386902,
- "stamp": "orion-web-v437",
- "buildDigest": "7c1702b5ce06",
+ "indexSha256": "0cb7f8a3147dbefd2a5456d323135c1b4bc64a1cebf9126402d3fc382fdc41fe",
+ "indexBytes": 1387397,
+ "stamp": "orion-web-v438",
+ "buildDigest": "210da9071a94",
  "updated": "2026-12-09T12:21:00.732Z"
 }

@@ -323,6 +323,24 @@ try {
     for (const theme of ['dark', 'light']) {
       for (const wall of WALLS) {
         const got = await cdp.js(`window.__gwSet(${wall}, '${theme}', 'en')`, true);
+        // A fixed wait is not a settle. The wallpaper is a CSS background, and on a cold profile the
+        // image can still be decoding when the frame is captured, so the label was graded against the
+        // previous wall: the same surface measured 3.96:1, 4.57:1 and 4.94:1 on three runs of one build,
+        // and the gate failed once and passed twice on pixels it never actually rendered. Wait for the
+        // image the element points at to finish loading, then two frames, before the frame is captured.
+        const settled = await cdp.js(`(function(){
+          var el=document.querySelector('.wall.wx${wall}')||document.querySelector('.wall');
+          if(!el)return 'noel';
+          var u=getComputedStyle(el).backgroundImage.replace(/^url\\(["']?/,'').replace(/["']?\\)$/,'');
+          if(!u||u==='none')return 'nourl';
+          if(window.__gwDecoded===u)return 'ok';
+          return new Promise(function(res){var i=new Image();i.onload=function(){window.__gwDecoded=u;res('ok')};i.onerror=function(){res('err')};i.src=u});
+        })()`, true);
+        await cdp.js('new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){r(1)})})})', true);
+        // The label metrics come from the page's own font: a face that lands mid-run moves every box,
+        // so the same surface graded 4.45:1 and 4.52:1 on consecutive runs. Wait for the fonts too.
+        await cdp.js('(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return 1})', true);
+        if (settled !== 'ok' && !QUIET) console.log('  warn wall ' + wall + ' @' + size.w + ' ' + theme + ': the wallpaper did not settle (' + settled + ')');
         report.checks++;
         const file = (got.url || '').split('/').pop();
         const want = size.phone
@@ -358,10 +376,20 @@ try {
           // scale 1 also painted a dark band down the right edge of the launcher that the live page does
           // not have, and the labels in the last column graded against it. The size guard below proves the
           // frame is the emulated viewport before any pixel is graded.
-          const shot = await cdp.send('Page.captureScreenshot', {
-            format: 'png',
-            captureBeyondViewport: false,
-          });
+          // Capture until two consecutive frames are identical. Even with the wallpaper decoded and the
+          // fonts in, one frame can still be mid-paint, and that is enough to grade a label against a
+          // wall it is not sitting on: the same surface measured 4.2:1 and 3.97:1 on consecutive runs.
+          // A frame that repeats itself is what the screen actually shows.
+          let shot = null, prevShot = null;
+          for (let attempt = 0; attempt < 8; attempt++) {
+            shot = await cdp.send('Page.captureScreenshot', {
+              format: 'png',
+              captureBeyondViewport: false,
+            });
+            if (prevShot && prevShot === shot.data) break;
+            prevShot = shot.data;
+            await new Promise((r) => setTimeout(r, 250));
+          }
           const img = decodePNG(Buffer.from(shot.data, 'base64'));
           if (img.w !== Math.round(size.w * DPR) || img.h !== Math.round(size.h * DPR)) {
             failures.push(`screenshot geometry at ${size.w}x${size.h} ${theme} ${lang}: got ${img.w}x${img.h}, expected ${size.w * DPR}x${size.h * DPR}`);
@@ -372,7 +400,11 @@ try {
           report.contrast.push({ wall, width: size.w, theme, lang, build, worst: worst.map((r) => ({ label: r.label, ratio: +r.ratio.toFixed(2) })) });
           for (const r of rows) {
             const entry = { wall, width: size.w, theme, lang, label: r.label, ratio: +r.ratio.toFixed(2) };
-            if (r.ratio >= MIN_RATIO) { recorded.push(entry); continue; }
+            // Only a label that sits below the bar is licensed by this file, so only one of those is
+            // written. A passing label used to be recorded too, and that number was never recomputed:
+            // wall 208 @390 dark "Files" carried 6.11:1 while the surface measured 3.96:1, and the gate
+            // passed on the strength of the stored value rather than on the pixels.
+            if (r.ratio >= MIN_RATIO) continue;
             recorded.push(entry);
             const base = baseHit(wall, size.w, theme, lang, r.label);
             const line = `wall ${wall} @${size.w} ${theme} ${lang}: label "${r.label}" ${r.ratio.toFixed(2)}:1 (needs ${MIN_RATIO}:1)`;
@@ -419,12 +451,16 @@ report.failures = failures;
 report.recorded = recorded;
 if (RECORD) {
   const body = {
-    note: 'Measured launcher-label contrast, recorded by tools/check-walls.mjs --record. A label may sit below 4.5:1 at the ratio recorded here; it may not get worse, and a label that is not here may not appear below 4.5:1. known:true marks a label that a look decision would fix (the label plate).',
+    note: 'Measured launcher-label contrast. Every entry here was written by tools/check-walls.mjs --record from a pixel measurement in that run, and only labels that measured below 4.5:1 are kept: this file is a set of measured floors, not a cache of passing numbers. A label may sit at its recorded ratio; it may not get worse, and a label that is not here may not appear below 4.5:1 at all. known:true marks a label that a look decision would fix (the label plate).',
     build: lastBuild,
     labels: recorded.sort((a, b) => a.ratio - b.ratio),
   };
+  // A record that covered every wall replaces the file, so what is left is only what this run measured.
+  // A partial record (--walls=201,202) merges, so two halves still make one complete record.
   let prev = [];
-  try { prev = JSON.parse(readFileSync(BASELINE, 'utf8')).labels || []; } catch { prev = []; }
+  if (WALLS.length !== ALL_WALLS.length) {
+    try { prev = JSON.parse(readFileSync(BASELINE, 'utf8')).labels || []; } catch { prev = []; }
+  }
   const key = (r) => JSON.stringify(Object.keys(r).filter((k) => k !== 'ratio').sort().map((k) => [k, r[k]]));
   const fresh = new Set(recorded.map(key));
   body.labels = recorded.concat(prev.filter((r) => !fresh.has(key(r)))).sort((a, b) => a.ratio - b.ratio);

@@ -1,7 +1,11 @@
 {
- "version": "0.3.8",
- "build": "orion-web-v432",
+ "version": "0.3.9",
+ "build": "orion-web-v433",
  "notes": [
+  {
+   "en": "One numeral rule in Arabic: a count inside an Arabic sentence now uses Arabic-Indic digits in every place it can appear, so a folder reads ٤ عناصر in its header and فيه ٤ عناصر in the sentence beside it, and a workspace reads مساحة العمل ١. Versions, file paths, pixel sizes and brand names stay Latin. The wallpaper choices are drawn larger, so sixteen choices read as sixteen.",
+   "ar": "قاعدة واحدة للأرقام في العربية: المعدود داخل جملة عربية صار بالأرقام العربية-الهندية في كل موضع يظهر فيه، فالمجلد يقرأ ٤ عناصر في رأسه وفيه ٤ عناصر في الجملة بجانبه، ومساحة العمل تقرأ مساحة العمل ١. وتبقى الإصدارات ومسارات الملفات والقياسات بالبكسل وأسماء العلامات باللاتينية. وخيارات الخلفية تُرسم أكبر، فتقرأ الستة عشر خيارًا كستة عشر."
+  },
   {
    "en": "Arabic now has its four zero forms, so a count of zero reads in Arabic instead of English: ٠ أنوية, ٠ عناصر, ٠ أحرف, ٠ نوافذ. Arabic reads 1,052 of 1,052 with nothing pending - every string the interface can show is written in the language, and the only other marks on the row say where the strings came from, not whether they exist.",
    "ar": "العربية صار لها صيغ الصفر الأربع، فالصفر يُقرأ بالعربية لا بالإنجليزية: ٠ أنوية، ٠ عناصر، ٠ أحرف، ٠ نوافذ. والعربية 1052 من 1052 وليس فيها شيء معلّق — كل نص يستطيع الواجهة عرضه مكتوب بالعربية، وما تبقّى من وسوم على السطر يقول من أين جاءت النصوص، لا هل هي موجودة."
@@ -235,9 +239,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "b849efcd0c1b9f480880b83fe06fea2ba1ded2a3af2668e95707ce0020bd4f55",
- "indexBytes": 1385993,
- "stamp": "orion-web-v432",
- "buildDigest": "96de98c4fafe",
+ "indexSha256": "fb487679adbb1ebbc20f173d2af3d6fe5884602938ef4a87c57f18f098af4cfc",
+ "indexBytes": 1386475,
+ "stamp": "orion-web-v433",
+ "buildDigest": "daa52585b38e",
  "updated": "2026-12-09T12:21:00.732Z"
 }

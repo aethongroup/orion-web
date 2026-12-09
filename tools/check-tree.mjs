@@ -374,6 +374,12 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   /* Only the languages that actually have a zero category. Most do not - English does not - so a line that counted
      every pack would print 97 forever, be wrong about 90 of them, and teach everyone to skip the line. A number
      that never moves is a number nobody looks at. */
+  /* A date is formatted through Intl with the session language as the locale. When the runtime has no data for that
+     language it does not fail, it formats in the default locale, so a Welsh session shows an English date and nothing
+     anywhere says why. Measured in this build's own ICU, four pack languages have no date data at all; a trimmed
+     Android WebView has fewer. Printed as a number so it is a known list rather than a mystery in a screenshot. */
+  const noDate = packs.filter((c) => { try { return Intl.DateTimeFormat.supportedLocalesOf([c]).length === 0; } catch (e) { return true; } });
+  if (noDate.length) console.log('check-tree: date locale unsupported - ' + noDate.length + ' pack languages have no date data in this runtime, so their dates render in the default locale: ' + noDate.join(', '));
   const hasZero = (c) => { try { return new Intl.PluralRules(c).resolvedOptions().pluralCategories.includes('zero'); } catch (e) { return false; } };
   /* Which plural forms are whole lines. A {n} in a pl_ form changes how every list in the shell renders that count,
      so the set is a decision recorded in a file, and it is held in both directions: an unlisted {n} is a render

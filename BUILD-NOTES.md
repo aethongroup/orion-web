@@ -433,3 +433,19 @@ Proven on the real surface: with ar pl_f_items_zero_whole = "لا توجد عن�
 sentence with no numeral, while one still reads عنصر واحد and four still reads ٤ عناصر; with cy
 pl_f_items_zero_whole = "Dim creiddiau" the zero reads as the sentence while one and four keep their
 numerals. Both stand-ins were removed, and the shipped tree carries no such key yet.
+
+## A date in the wrong language is a runtime gap, not a formatting bug (2026-12-09)
+
+A Welsh session showed "Wednesday, December 9" while its lock screen showed Welsh. The shell is doing
+the right thing: dtLoc() returns the session language and the date is formatted through Intl with it.
+The runtime has no date data for Welsh, so Intl does not fail - it formats in the default locale. This
+build's ICU has no data for four pack languages (ht, la, ny, sm), and a trimmed Android WebView has
+fewer; a headless browser used for screenshots had neither Welsh nor Maltese.
+
+So check-tree prints the list every run: "date locale unsupported - 4 pack languages ... ht, la, ny, sm".
+That number is the work item for formatting dates from pack strings instead of Intl, and it is the only
+honest way to give those four a date in their own language. Until then the line says exactly which
+languages will read an English date and why, which is more than a screenshot can tell anyone.
+
+The same rule as the rest: a fallback that works silently is indistinguishable from a translation that
+never happened, so the fallback gets a count.

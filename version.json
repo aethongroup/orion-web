@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v356",
+ "build": "orion-web-v357",
  "notes": [
+  {
+   "en": "One lane, one toast. The greeting and the first-run notice both fire at boot, so the notice now waits for the lane to empty instead of stacking under the greeting and landing on the first tile row. Measured across the whole boot: never more than one pill in the lane, the greeting first, the notice after it, and the lane empty at the end.",
+   "ar": "مسار واحد وتنبيه واحد. التحية وتنبيه التشغيل الأول يظهران معًا عند الإقلاع، فصار التنبيه ينتظر خلوّ المسار بدل أن يصطفّ تحت التحية ويهبط على أوّل صفّ من المربّعات. ومقيسًا على الإقلاع كله: لا يزيد ما في المسار على تنبيه واحد أبدًا، التحية أولًا ثم التنبيه بعدها، والمسار فارغ في النهاية."
+  },
   {
    "en": "The shell states its width floor and nothing more: 360px wide, because nothing narrower should ever be laid out. It does not force a height floor, because a 721x412 landscape window is a real size this shell supports and 640px of forced height pushes the desktop out of its own window - the launcher gate caught that within a minute. The height floor belongs to whoever owns the window.",
    "ar": "يعلن النظام حدّه الأدنى للعرض لا أكثر: 360 بكسل عرضًا، فلا ينبغي أن يُرسم شيء أضيق من ذلك. ولا يفرض حدًّا للارتفاع، لأن نافذة أفقية بمقاس 721×412 مقاس حقيقي يدعمه النظام، وفرض 640 بكسل ارتفاعًا يدفع سطح المكتب خارج نافذته — وقد التقطت البوابة ذلك في دقيقة. وحدّ الارتفاع يخصّ من يملك النافذة."
@@ -123,8 +127,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "5ed6dabefdb05305334535dc7e0aef49954db175b8849bedf4717207f7718c14",
- "indexBytes": 1343049,
- "stamp": "orion-web-v356",
- "buildDigest": "b5e11a93de77"
+ "indexSha256": "2a0fdf826ccf3b62139bc631f6b26c56d834c4eb8e7648603109171489517515",
+ "indexBytes": 1343536,
+ "stamp": "orion-web-v357",
+ "buildDigest": "e4b4aaf2e307"
 }

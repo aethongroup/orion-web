@@ -1271,6 +1271,11 @@ try {
 //     literals compared 423 of 1,047 keys and called `open` drifting while the shell was rendering
 //     'Open {v1}' out of MX2EN - the drift was in the parser, not the page. So an identifier that cannot be
 //     resolved is a FAILURE here, never a skip: a skipped overlay produces the same green as a compared one.
+//     One more rule, learned the same day and from the same key: when you look for the callers of a key,
+//     search for the key as a quoted string and read what is around it, not for the function you assume
+//     calls it. `open` looked dead to a scan for t('open') and was live the whole time through
+//     tf('open',{v1:r.title}) in the assistant - a different function name, one letter away, invisible to
+//     the scan. The scan felt complete because it found the key everywhere it expected to.
 //     The line printed below reports how many keys were compared, how many overlays were merged, how many
 //     named blocks were resolved, and how many inline keys the pack does not carry, so a run that silently
 //     drops a block cannot look like a clean one.

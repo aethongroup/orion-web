@@ -1,5 +1,5 @@
 {
- "why": "The ratchet check-packs measures against: the English key count each shipped pack carried when this file was written, and the reference size those counts were measured against. A pack below its number lost a translation; a reference size that differs means a new English string appeared and this file has to be refreshed in a commit that says which one. Regenerate with: node tools/check-packs.mjs --write-baseline",
+ "why": "The ratchet check-packs measures against: the English key count each shipped pack carried when this file was written, and the reference size those counts were measured against. A pack below its number lost a translation; a reference size that differs means a new English string appeared and this file has to be refreshed in a commit that says which one. Rewritten on 2026-12-09 for the provenance label swap: lng_prov_seeded left the reference and lng_prov_reviewed took its place, so the reference stayed 1,052 keys and no pack's count moved. Regenerate with: node tools/check-packs.mjs --write-baseline",
  "ref": 1052,
  "written": "2026-12-09",
  "counts": {

@@ -1049,6 +1049,6 @@
 "s3_sbnav": "Sidebar colours",
 "prog_no_registry": "The list of installed programs could not be read, so this build shows its own apps only.",
 "lng_prov_machine": "Machine translation",
-"lng_prov_seeded": "Seeded from another product, not checked",
-"lng_prov_english_copy": "English, same word in this language"
+"lng_prov_english_copy": "English, same word in this language",
+"lng_prov_reviewed": "Reviewed by a person"
 }

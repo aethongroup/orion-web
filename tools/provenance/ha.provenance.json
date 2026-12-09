@@ -1,4 +1,5 @@
 {
+"origin": {
 "a_about": "machine",
 "a_arc": "machine",
 "a_browse": "machine",
@@ -191,15 +192,15 @@
 "desktop": "machine",
 "desktop_2": "machine",
 "did_you_mean": "machine",
-"dir_desktop": "machine",
-"dir_documents": "machine",
-"dir_downloads": "machine",
-"dir_home": "machine",
-"dir_music": "machine",
-"dir_notes": "machine",
-"dir_pictures": "machine",
-"dir_projects": "machine",
-"dir_videos": "machine",
+"dir_desktop": "authored",
+"dir_documents": "authored",
+"dir_downloads": "authored",
+"dir_home": "authored",
+"dir_music": "authored",
+"dir_notes": "authored",
+"dir_pictures": "authored",
+"dir_projects": "authored",
+"dir_videos": "authored",
 "do_what_you_asked": "machine",
 "done": "machine",
 "download_new_exe": "machine",
@@ -970,4 +971,6 @@
 "you_are_online": "machine",
 "your_files_notes_and_settings_stay_a": "machine",
 "your_installed_system_is_erased": "machine"
+},
+"reviewed": []
 }

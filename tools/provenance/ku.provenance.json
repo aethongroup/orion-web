@@ -1,4 +1,5 @@
 {
+"origin": {
 "a_about": "machine",
 "a_arc": "machine",
 "a_browse": "machine",
@@ -188,10 +189,10 @@
 "desktop": "machine",
 "desktop_2": "machine",
 "did_you_mean": "machine",
-"dir_desktop": "machine",
-"dir_home": "machine",
-"dir_notes": "machine",
-"dir_projects": "machine",
+"dir_desktop": "authored",
+"dir_home": "authored",
+"dir_notes": "authored",
+"dir_projects": "authored",
 "do_what_you_asked": "machine",
 "done": "machine",
 "download_new_exe": "machine",
@@ -914,4 +915,6 @@
 "you_are_online": "machine",
 "your_files_notes_and_settings_stay_a": "machine",
 "your_installed_system_is_erased": "machine"
+},
+"reviewed": []
 }

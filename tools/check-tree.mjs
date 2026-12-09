@@ -384,7 +384,10 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     const unlisted = noZero.filter((c) => !listed.includes(c));
     if (unlisted.length) fails.push('languages with a zero category and no zero form, not listed in tools/zero-forms-wanted.json: ' + unlisted.join(', ') + ' - add them so the work is named');
     const stale = zw.wanted.filter((x) => { try { const d = JSON.parse(readFileSync(join(root, 'lang', x.lang + '.json'), 'utf8')); return typeof d[x.key] === 'string' && d[x.key].trim(); } catch (e) { return false; } });
-    if (stale.length) fails.push('tools/zero-forms-wanted.json names ' + stale.length + ' forms the pack now carries (' + stale.slice(0, 4).map((x) => x.lang + '/' + x.key).join(', ') + ') - remove those lines so the list only shrinks');
+    /* Name the exact work, not the shape of it: a gate that says "the list is stale" sends the next person hunting
+       through two files at three in the morning. Each line says which wanted entry to delete and which gap row it
+       leaves behind, because those are the two edits the commit needs. */
+    for (const x of stale) fails.push('tools/zero-forms-wanted.json still asks for ' + x.key + ' in ' + x.lang + ', and lang/' + x.lang + '.json now carries it: delete the wanted line for ' + x.lang + '/' + x.key + ', and delete the gap row ' + x.lang + '|' + x.key + ' from tools/lang-gaps-baseline.json, then lower that ceiling in the same commit');
     console.log('check-tree: zero forms wanted - ' + zw.wanted.length + ' strings from a native reader across ' + listed.length + ' languages: ' + listed.join(', '));
   }
   if (noPl.length) console.log('check-tree: plural families missing - ' + noPl.length + ' packs carry none of the 8 (a count there reads in the plain form or in English): ' + noPl.slice(0, 8).join(', ') + (noPl.length > 8 ? ' (+' + (noPl.length - 8) + ' more)' : ''));

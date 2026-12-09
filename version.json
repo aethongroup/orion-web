@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v389",
+ "build": "orion-web-v390",
  "notes": [
+  {
+   "en": "A clock reads the same in every language now. The shell has a 24-hour setting and it is on by default, but three of the four clocks ignored it and took the language's own convention instead, so the same minute read 14:05 on a French desktop and 02:05 on an Arabic one. Every clock follows the setting now, and when the setting is off the morning and evening marker is drawn as its own element at its own size: it sat at the digits' size in a face that draws Arabic small, so at 56px the marker was barely there. The Arabic Appearance panel's Wallpaper row reads الخلفية.",
+   "ar": "الساعة تُقرأ قراءة واحدة في كل لغة الآن. في النظام إعداد للساعة على أربع وعشرين ساعة، وهو مفعّل افتراضيًا، لكن ثلاثًا من الساعات الأربع كانت تتجاهله وتأخذ عُرف اللغة، فكانت الدقيقة نفسها تُقرأ 14:05 على سطح مكتب فرنسي و02:05 على عربي. وكل الساعات تتبع الإعداد الآن، وحين يكون مغلقًا يُرسم مؤشّر الصباح والمساء عنصرًا مستقلًا بحجمه: كان يجلس بحجم الأرقام في خط يرسم العربية صغيرة، فكان في 56 بكسل لا يكاد يُرى. وسطر «الخلفية» في لوحة المظهر العربية يقول الخلفية."
+  },
   {
    "en": "The greeting and the clock follow the language now. Dates and times are formatted in the language's own locale instead of English or Arabic only, so a French desktop says «mercredi 9 décembre» where it used to say «Wednesday 9 December». And the greeting waits for the language pack before it speaks: it was built at the first paint, while a non-English pack was still being fetched, so a French system greeted in English. The Appearance panel's Wallpaper label was declared by the shell and missing from the list the languages translate from; it is in that list now, and every build prints how far each pack lags behind it.",
    "ar": "التحية والساعة تتبعان اللغة الآن. صارت التواريخ والأوقات تُنسَّق بمنطقة اللغة نفسها بدل الإنجليزية أو العربية وحدهما، فسطح المكتب الفرنسي يقول «mercredi 9 décembre» حيث كان يقول «Wednesday 9 December». والتحية تنتظر حزمة اللغة قبل أن تتكلم: كانت تُبنى عند أول رسم والحزمة غير الإنجليزية ما زالت تُجلب، فكان النظام الفرنسي يحيّي بالإنجليزية. وعنوان «الخلفية» في لوحة المظهر كان يعلنه النظام ويغيب عن القائمة التي تُترجم منها اللغات؛ وهو في القائمة الآن، وكل بناء يطبع مقدار تأخّر كل حزمة عنها."
@@ -167,8 +171,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "268b4cb4ee3032632b6d6b51b277afe0c5b93b14b7e7b57e7820db9fee98fbc6",
- "indexBytes": 1361546,
- "stamp": "orion-web-v389",
- "buildDigest": "c2bc3d228ec2"
+ "indexSha256": "a898384d89cbd1803dbb9d73b8fae6129ab5f3989212ea89896c7b40dfc6dc07",
+ "indexBytes": 1362113,
+ "stamp": "orion-web-v390",
+ "buildDigest": "69e78e04c2cd"
 }

@@ -359,8 +359,15 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   /* Plurals are their own shape of gap: a count falls through to the plain key or to English, and it only shows
      when the number takes the plural path, so a test machine with one of everything never sees it. Printed as
      its own number, per pack, next to the lag. */
+  /* Twelve, not eight: the zero forms are a category of their own. English never asks for them, so an English
+     reading of the shell cannot tell whether a pack carries them - which is exactly why they are counted here
+     rather than left to look complete. Arabic asks for zero and has no string for it yet, by decision: the
+     words come from the person whose language it is. */
   const PL8 = ['pl_cores_one', 'pl_cores_other', 'pl_f_items_one', 'pl_f_items_other', 'pl_n_chars_one', 'pl_n_chars_other', 'pl_ws_windows_one', 'pl_ws_windows_other'];
+  const PL0 = ['pl_cores_zero', 'pl_f_items_zero', 'pl_n_chars_zero', 'pl_ws_windows_zero'];
   const noPl = packs.filter((c) => { const m = (allowedBy[c] || []); return PL8.some((k) => m.includes(k)); });
+  const noZero = packs.filter((c) => PL0.some((k) => (allowedBy[c] || []).includes(k)));
+  if (noZero.length) console.log('check-tree: zero forms missing - ' + noZero.length + ' packs carry no zero form (English never asks for one; Arabic does, and falls back to its plural until the words come from him): ' + noZero.slice(0, 8).join(', ') + (noZero.length > 8 ? ' (+' + (noZero.length - 8) + ' more)' : ''));
   if (noPl.length) console.log('check-tree: plural families missing - ' + noPl.length + ' packs carry none of the 8 (a count there reads in the plain form or in English): ' + noPl.slice(0, 8).join(', ') + (noPl.length > 8 ? ' (+' + (noPl.length - 8) + ' more)' : ''));
   if (lag.length) console.log('check-tree: pack lag - ' + lag.length + ' of ' + packs.length + ' packs are short: ' + lag.slice(0, 6).map((x) => x[0] + ' ' + x[1]).join(', ') + (lag.length > 6 ? ' (+' + (lag.length - 6) + ' more)' : ''));
   let lim = null;

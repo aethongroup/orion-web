@@ -367,3 +367,30 @@ of anyone's work, and a gate that turns red on a correct change is the gate some
 escape is explicit and mechanical, so the ratchet keeps its teeth for everything except the one case
 where raising it is honest. A reference that grows without a ceiling recorded for it fails the build
 with the new size named, which is also how the next person learns the reference moved.
+
+## A category a language has and English does not needs its own keys (2026-12-09)
+
+English has no zero category: Intl.PluralRules('en').select(0) is "other", so "0 items" is right and no
+zero string is ever asked for. Arabic does have one, and asks for it. Until now the shell asked and
+Arabic answered with its plural word, so an empty Desktop read ٠ عنصر - a number followed by a noun in
+a form that number does not take.
+
+The four zero keys (pl_cores_zero, pl_f_items_zero, pl_n_chars_zero, pl_ws_windows_zero) are now in
+en.json and in the inline table, and the four Arabic values are gone rather than guessed. The shell
+still asks, the pack has nothing, the fallback renders the plural, and the gap ledger counts four
+entries against Arabic - so the defect is a number that falls when the words arrive, not a word that
+looks settled. The words are the user's to give: Arabic zero is a grammatical decision, and inventing
+it would put a plausible string in front of him that he has to notice and correct.
+
+The general rule: a plural category that the source language does not have is invisible to every gate
+written in the source language. English cannot show you that the zero form is missing, because English
+never renders it. That is why it is counted per pack and printed on every run.
+
+## Two kinds of rig failure, and both look like a defect (2026-12-09)
+
+Measuring a language by setting S.lang in the page and re-rendering shows English for every pack,
+because a pack is merged at boot and a runtime switch does not reload it. Measuring it by booting with
+?lang=fr shows the pack. The first pass said every pack was broken; it was the rig. Any measurement of
+a language has to boot the language, and any measurement of a script has to use a value that could not
+already be there - a probe whose token is already in the list tests nothing, and a probe that writes a
+100%-Latin value into a pack tests the skip rule, not the ceiling.

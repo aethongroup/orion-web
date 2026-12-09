@@ -1,784 +1,784 @@
 {
 "af": {
-"keys": 974,
-"tot": 1048,
+"keys": 975,
+"tot": 1049,
 "done": 952,
 "pending": 74,
-"cognates": 22,
+"cognates": 23,
 "script": "latin"
 },
 "am": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 973,
-"pending": 75,
+"pending": 76,
 "cognates": 0,
 "script": "other"
 },
 "ar": {
-"keys": 1044,
-"tot": 1048,
-"done": 1043,
+"keys": 1045,
+"tot": 1049,
+"done": 1044,
 "pending": 5,
 "cognates": 0,
 "script": "other"
 },
 "az": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 961,
 "pending": 72,
-"cognates": 15,
+"cognates": 16,
 "script": "latin"
 },
 "be": {
-"keys": 975,
-"tot": 1048,
+"keys": 976,
+"tot": 1049,
 "done": 975,
-"pending": 73,
+"pending": 74,
 "cognates": 0,
 "script": "other"
 },
 "bg": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 974,
-"pending": 74,
+"pending": 75,
 "cognates": 0,
 "script": "other"
 },
 "bn": {
-"keys": 926,
-"tot": 1048,
+"keys": 927,
+"tot": 1049,
 "done": 926,
-"pending": 122,
+"pending": 123,
 "cognates": 0,
 "script": "other"
 },
 "bs": {
-"keys": 974,
-"tot": 1048,
+"keys": 975,
+"tot": 1049,
 "done": 947,
 "pending": 74,
-"cognates": 27,
+"cognates": 28,
 "script": "latin"
 },
 "ca": {
-"keys": 975,
-"tot": 1048,
+"keys": 976,
+"tot": 1049,
 "done": 960,
 "pending": 73,
-"cognates": 15,
+"cognates": 16,
 "script": "latin"
 },
 "ceb": {
-"keys": 970,
-"tot": 1048,
+"keys": 971,
+"tot": 1049,
 "done": 816,
 "pending": 78,
-"cognates": 154,
+"cognates": 155,
 "script": "latin"
 },
 "cs": {
-"keys": 974,
-"tot": 1048,
+"keys": 975,
+"tot": 1049,
 "done": 959,
 "pending": 74,
-"cognates": 15,
+"cognates": 16,
 "script": "latin"
 },
 "cy": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 953,
 "pending": 75,
-"cognates": 20,
+"cognates": 21,
 "script": "latin"
 },
 "da": {
-"keys": 975,
-"tot": 1048,
+"keys": 976,
+"tot": 1049,
 "done": 934,
 "pending": 73,
-"cognates": 41,
+"cognates": 42,
 "script": "latin"
 },
 "de": {
-"keys": 975,
-"tot": 1048,
+"keys": 976,
+"tot": 1049,
 "done": 932,
 "pending": 73,
-"cognates": 43,
+"cognates": 44,
 "script": "latin"
 },
 "el": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 976,
-"pending": 72,
+"pending": 73,
 "cognates": 0,
 "script": "other"
 },
 "eo": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 967,
 "pending": 75,
-"cognates": 6,
-"script": "latin"
-},
-"es": {
-"keys": 926,
-"tot": 1048,
-"done": 919,
-"pending": 122,
 "cognates": 7,
 "script": "latin"
 },
+"es": {
+"keys": 927,
+"tot": 1049,
+"done": 919,
+"pending": 122,
+"cognates": 8,
+"script": "latin"
+},
 "et": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 967,
 "pending": 72,
-"cognates": 9,
+"cognates": 10,
 "script": "latin"
 },
 "eu": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 970,
 "pending": 72,
-"cognates": 6,
+"cognates": 7,
 "script": "latin"
 },
 "fa": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 976,
-"pending": 72,
+"pending": 73,
 "cognates": 0,
 "script": "other"
 },
 "fi": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 966,
 "pending": 72,
-"cognates": 10,
+"cognates": 11,
 "script": "latin"
 },
 "fr": {
-"keys": 922,
-"tot": 1048,
+"keys": 923,
+"tot": 1049,
 "done": 890,
 "pending": 126,
-"cognates": 32,
+"cognates": 33,
 "script": "latin"
 },
 "fy": {
-"keys": 923,
-"tot": 1048,
+"keys": 924,
+"tot": 1049,
 "done": 881,
 "pending": 125,
-"cognates": 42,
+"cognates": 43,
 "script": "latin"
 },
 "ga": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 967,
 "pending": 75,
-"cognates": 6,
+"cognates": 7,
 "script": "latin"
 },
 "gl": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 966,
 "pending": 72,
-"cognates": 10,
+"cognates": 11,
 "script": "latin"
 },
 "gu": {
-"keys": 975,
-"tot": 1048,
+"keys": 976,
+"tot": 1049,
 "done": 975,
-"pending": 73,
+"pending": 74,
 "cognates": 0,
 "script": "other"
 },
 "ha": {
-"keys": 970,
-"tot": 1048,
+"keys": 971,
+"tot": 1049,
 "done": 945,
 "pending": 78,
-"cognates": 25,
+"cognates": 26,
 "script": "latin"
 },
 "haw": {
-"keys": 923,
-"tot": 1048,
+"keys": 924,
+"tot": 1049,
 "done": 898,
 "pending": 125,
-"cognates": 25,
+"cognates": 26,
 "script": "latin"
 },
 "he": {
-"keys": 974,
-"tot": 1048,
+"keys": 975,
+"tot": 1049,
 "done": 974,
-"pending": 74,
+"pending": 75,
 "cognates": 0,
 "script": "other"
 },
 "hi": {
-"keys": 975,
-"tot": 1048,
+"keys": 976,
+"tot": 1049,
 "done": 975,
-"pending": 73,
+"pending": 74,
 "cognates": 0,
 "script": "other"
 },
 "hr": {
-"keys": 975,
-"tot": 1048,
+"keys": 976,
+"tot": 1049,
 "done": 950,
 "pending": 73,
-"cognates": 25,
+"cognates": 26,
 "script": "latin"
 },
 "ht": {
-"keys": 924,
-"tot": 1048,
+"keys": 925,
+"tot": 1049,
 "done": 907,
 "pending": 124,
-"cognates": 17,
+"cognates": 18,
 "script": "latin"
 },
 "hu": {
-"keys": 975,
-"tot": 1048,
+"keys": 976,
+"tot": 1049,
 "done": 968,
 "pending": 73,
-"cognates": 7,
+"cognates": 8,
 "script": "latin"
 },
 "hy": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 973,
-"pending": 75,
-"cognates": 0,
-"script": "other"
-},
-"id": {
-"keys": 975,
-"tot": 1048,
-"done": 947,
-"pending": 73,
-"cognates": 28,
-"script": "latin"
-},
-"ig": {
-"keys": 925,
-"tot": 1048,
-"done": 905,
-"pending": 123,
-"cognates": 20,
-"script": "latin"
-},
-"is": {
-"keys": 975,
-"tot": 1048,
-"done": 971,
-"pending": 73,
-"cognates": 4,
-"script": "latin"
-},
-"it": {
-"keys": 975,
-"tot": 1048,
-"done": 939,
-"pending": 73,
-"cognates": 36,
-"script": "latin"
-},
-"ja": {
-"keys": 974,
-"tot": 1048,
-"done": 974,
-"pending": 74,
-"cognates": 0,
-"script": "other"
-},
-"ka": {
-"keys": 973,
-"tot": 1048,
-"done": 971,
-"pending": 77,
-"cognates": 0,
-"script": "other"
-},
-"kk": {
-"keys": 970,
-"tot": 1048,
-"done": 970,
-"pending": 78,
-"cognates": 0,
-"script": "other"
-},
-"km": {
-"keys": 971,
-"tot": 1048,
-"done": 971,
-"pending": 77,
-"cognates": 0,
-"script": "other"
-},
-"kn": {
-"keys": 971,
-"tot": 1048,
-"done": 971,
-"pending": 77,
-"cognates": 0,
-"script": "other"
-},
-"ko": {
-"keys": 974,
-"tot": 1048,
-"done": 974,
-"pending": 74,
-"cognates": 0,
-"script": "other"
-},
-"ku": {
-"keys": 914,
-"tot": 1048,
-"done": 913,
-"pending": 135,
-"cognates": 0,
-"script": "other"
-},
-"ky": {
-"keys": 971,
-"tot": 1048,
-"done": 971,
-"pending": 77,
-"cognates": 0,
-"script": "other"
-},
-"la": {
-"keys": 923,
-"tot": 1048,
-"done": 863,
-"pending": 125,
-"cognates": 60,
-"script": "latin"
-},
-"lb": {
-"keys": 925,
-"tot": 1048,
-"done": 875,
-"pending": 123,
-"cognates": 50,
-"script": "latin"
-},
-"lo": {
-"keys": 966,
-"tot": 1048,
-"done": 966,
-"pending": 82,
-"cognates": 0,
-"script": "other"
-},
-"lt": {
-"keys": 975,
-"tot": 1048,
-"done": 970,
-"pending": 73,
-"cognates": 5,
-"script": "latin"
-},
-"lv": {
-"keys": 975,
-"tot": 1048,
-"done": 970,
-"pending": 73,
-"cognates": 5,
-"script": "latin"
-},
-"mg": {
-"keys": 922,
-"tot": 1048,
-"done": 900,
-"pending": 126,
-"cognates": 22,
-"script": "latin"
-},
-"mk": {
-"keys": 971,
-"tot": 1048,
-"done": 971,
-"pending": 77,
-"cognates": 0,
-"script": "other"
-},
-"ml": {
-"keys": 974,
-"tot": 1048,
-"done": 974,
-"pending": 74,
-"cognates": 0,
-"script": "other"
-},
-"mn": {
-"keys": 969,
-"tot": 1048,
-"done": 968,
-"pending": 80,
-"cognates": 0,
-"script": "other"
-},
-"mr": {
-"keys": 973,
-"tot": 1048,
-"done": 973,
-"pending": 75,
-"cognates": 0,
-"script": "other"
-},
-"ms": {
-"keys": 975,
-"tot": 1048,
-"done": 959,
-"pending": 73,
-"cognates": 16,
-"script": "latin"
-},
-"mt": {
-"keys": 699,
-"tot": 1048,
-"done": 646,
-"pending": 349,
-"cognates": 53,
-"script": "latin"
-},
-"my": {
-"keys": 557,
-"tot": 1048,
-"done": 556,
-"pending": 492,
-"cognates": 0,
-"script": "other"
-},
-"ne": {
-"keys": 971,
-"tot": 1048,
-"done": 971,
-"pending": 77,
-"cognates": 0,
-"script": "other"
-},
-"nl": {
-"keys": 974,
-"tot": 1048,
-"done": 925,
-"pending": 74,
-"cognates": 49,
-"script": "latin"
-},
-"no": {
-"keys": 975,
-"tot": 1048,
-"done": 951,
-"pending": 73,
-"cognates": 24,
-"script": "latin"
-},
-"ny": {
-"keys": 963,
-"tot": 1048,
-"done": 924,
-"pending": 85,
-"cognates": 39,
-"script": "latin"
-},
-"pa": {
-"keys": 972,
-"tot": 1048,
-"done": 972,
 "pending": 76,
 "cognates": 0,
 "script": "other"
 },
-"pl": {
+"id": {
+"keys": 976,
+"tot": 1049,
+"done": 947,
+"pending": 73,
+"cognates": 29,
+"script": "latin"
+},
+"ig": {
+"keys": 926,
+"tot": 1049,
+"done": 905,
+"pending": 123,
+"cognates": 21,
+"script": "latin"
+},
+"is": {
+"keys": 976,
+"tot": 1049,
+"done": 971,
+"pending": 73,
+"cognates": 5,
+"script": "latin"
+},
+"it": {
+"keys": 976,
+"tot": 1049,
+"done": 939,
+"pending": 73,
+"cognates": 37,
+"script": "latin"
+},
+"ja": {
 "keys": 975,
-"tot": 1048,
+"tot": 1049,
+"done": 974,
+"pending": 75,
+"cognates": 0,
+"script": "other"
+},
+"ka": {
+"keys": 974,
+"tot": 1049,
+"done": 971,
+"pending": 78,
+"cognates": 0,
+"script": "other"
+},
+"kk": {
+"keys": 971,
+"tot": 1049,
+"done": 970,
+"pending": 79,
+"cognates": 0,
+"script": "other"
+},
+"km": {
+"keys": 972,
+"tot": 1049,
+"done": 971,
+"pending": 78,
+"cognates": 0,
+"script": "other"
+},
+"kn": {
+"keys": 972,
+"tot": 1049,
+"done": 971,
+"pending": 78,
+"cognates": 0,
+"script": "other"
+},
+"ko": {
+"keys": 975,
+"tot": 1049,
+"done": 974,
+"pending": 75,
+"cognates": 0,
+"script": "other"
+},
+"ku": {
+"keys": 915,
+"tot": 1049,
+"done": 913,
+"pending": 136,
+"cognates": 0,
+"script": "other"
+},
+"ky": {
+"keys": 972,
+"tot": 1049,
+"done": 971,
+"pending": 78,
+"cognates": 0,
+"script": "other"
+},
+"la": {
+"keys": 924,
+"tot": 1049,
+"done": 863,
+"pending": 125,
+"cognates": 61,
+"script": "latin"
+},
+"lb": {
+"keys": 926,
+"tot": 1049,
+"done": 875,
+"pending": 123,
+"cognates": 51,
+"script": "latin"
+},
+"lo": {
+"keys": 967,
+"tot": 1049,
+"done": 966,
+"pending": 83,
+"cognates": 0,
+"script": "other"
+},
+"lt": {
+"keys": 976,
+"tot": 1049,
+"done": 970,
+"pending": 73,
+"cognates": 6,
+"script": "latin"
+},
+"lv": {
+"keys": 976,
+"tot": 1049,
+"done": 970,
+"pending": 73,
+"cognates": 6,
+"script": "latin"
+},
+"mg": {
+"keys": 923,
+"tot": 1049,
+"done": 900,
+"pending": 126,
+"cognates": 23,
+"script": "latin"
+},
+"mk": {
+"keys": 972,
+"tot": 1049,
+"done": 971,
+"pending": 78,
+"cognates": 0,
+"script": "other"
+},
+"ml": {
+"keys": 975,
+"tot": 1049,
+"done": 974,
+"pending": 75,
+"cognates": 0,
+"script": "other"
+},
+"mn": {
+"keys": 970,
+"tot": 1049,
+"done": 968,
+"pending": 81,
+"cognates": 0,
+"script": "other"
+},
+"mr": {
+"keys": 974,
+"tot": 1049,
+"done": 973,
+"pending": 76,
+"cognates": 0,
+"script": "other"
+},
+"ms": {
+"keys": 976,
+"tot": 1049,
+"done": 959,
+"pending": 73,
+"cognates": 17,
+"script": "latin"
+},
+"mt": {
+"keys": 700,
+"tot": 1049,
+"done": 646,
+"pending": 349,
+"cognates": 54,
+"script": "latin"
+},
+"my": {
+"keys": 558,
+"tot": 1049,
+"done": 556,
+"pending": 493,
+"cognates": 0,
+"script": "other"
+},
+"ne": {
+"keys": 972,
+"tot": 1049,
+"done": 971,
+"pending": 78,
+"cognates": 0,
+"script": "other"
+},
+"nl": {
+"keys": 975,
+"tot": 1049,
+"done": 925,
+"pending": 74,
+"cognates": 50,
+"script": "latin"
+},
+"no": {
+"keys": 976,
+"tot": 1049,
+"done": 951,
+"pending": 73,
+"cognates": 25,
+"script": "latin"
+},
+"ny": {
+"keys": 964,
+"tot": 1049,
+"done": 924,
+"pending": 85,
+"cognates": 40,
+"script": "latin"
+},
+"pa": {
+"keys": 973,
+"tot": 1049,
+"done": 972,
+"pending": 77,
+"cognates": 0,
+"script": "other"
+},
+"pl": {
+"keys": 976,
+"tot": 1049,
 "done": 956,
 "pending": 73,
-"cognates": 19,
+"cognates": 20,
 "script": "latin"
 },
 "ps": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 973,
-"pending": 75,
+"pending": 76,
 "cognates": 0,
 "script": "other"
 },
 "pt": {
-"keys": 975,
-"tot": 1048,
+"keys": 976,
+"tot": 1049,
 "done": 962,
 "pending": 73,
-"cognates": 13,
+"cognates": 14,
 "script": "latin"
 },
 "ro": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 942,
 "pending": 75,
-"cognates": 31,
+"cognates": 32,
 "script": "latin"
 },
 "ru": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 973,
-"pending": 75,
+"pending": 76,
 "cognates": 0,
 "script": "other"
 },
 "rw": {
-"keys": 963,
-"tot": 1048,
+"keys": 964,
+"tot": 1049,
 "done": 948,
 "pending": 85,
-"cognates": 15,
+"cognates": 16,
 "script": "latin"
 },
 "sd": {
-"keys": 969,
-"tot": 1048,
+"keys": 970,
+"tot": 1049,
 "done": 969,
-"pending": 79,
+"pending": 80,
 "cognates": 0,
 "script": "other"
 },
 "si": {
-"keys": 971,
-"tot": 1048,
+"keys": 972,
+"tot": 1049,
 "done": 971,
-"pending": 77,
+"pending": 78,
 "cognates": 0,
 "script": "other"
 },
 "sk": {
-"keys": 974,
-"tot": 1048,
+"keys": 975,
+"tot": 1049,
 "done": 957,
 "pending": 74,
-"cognates": 17,
+"cognates": 18,
 "script": "latin"
 },
 "sl": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 963,
 "pending": 72,
-"cognates": 13,
+"cognates": 14,
 "script": "latin"
 },
 "sm": {
-"keys": 960,
-"tot": 1048,
+"keys": 961,
+"tot": 1049,
 "done": 925,
 "pending": 88,
-"cognates": 35,
+"cognates": 36,
 "script": "latin"
 },
 "sn": {
-"keys": 959,
-"tot": 1048,
+"keys": 960,
+"tot": 1049,
 "done": 720,
 "pending": 89,
-"cognates": 239,
+"cognates": 240,
 "script": "latin"
 },
 "so": {
-"keys": 959,
-"tot": 1048,
+"keys": 960,
+"tot": 1049,
 "done": 930,
 "pending": 89,
-"cognates": 29,
+"cognates": 30,
 "script": "latin"
 },
 "sq": {
-"keys": 962,
-"tot": 1048,
+"keys": 963,
+"tot": 1049,
 "done": 931,
 "pending": 86,
-"cognates": 31,
+"cognates": 32,
 "script": "latin"
 },
 "sr": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 972,
 "pending": 72,
-"cognates": 4,
+"cognates": 5,
 "script": "latin"
 },
 "sv": {
-"keys": 975,
-"tot": 1048,
+"keys": 976,
+"tot": 1049,
 "done": 946,
 "pending": 73,
-"cognates": 29,
+"cognates": 30,
 "script": "latin"
 },
 "sw": {
-"keys": 961,
-"tot": 1048,
+"keys": 962,
+"tot": 1049,
 "done": 948,
 "pending": 87,
-"cognates": 13,
+"cognates": 14,
 "script": "latin"
 },
 "ta": {
-"keys": 971,
-"tot": 1048,
+"keys": 972,
+"tot": 1049,
 "done": 971,
-"pending": 77,
+"pending": 78,
 "cognates": 0,
 "script": "other"
 },
 "te": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 973,
-"pending": 75,
+"pending": 76,
 "cognates": 0,
 "script": "other"
 },
 "tg": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 973,
-"pending": 75,
+"pending": 76,
 "cognates": 0,
 "script": "other"
 },
 "th": {
-"keys": 974,
-"tot": 1048,
+"keys": 975,
+"tot": 1049,
 "done": 974,
-"pending": 74,
+"pending": 75,
 "cognates": 0,
 "script": "other"
 },
 "tl": {
-"keys": 958,
-"tot": 1048,
+"keys": 959,
+"tot": 1049,
 "done": 866,
 "pending": 90,
-"cognates": 92,
+"cognates": 93,
 "script": "latin"
 },
 "tr": {
-"keys": 976,
-"tot": 1048,
+"keys": 977,
+"tot": 1049,
 "done": 969,
 "pending": 72,
-"cognates": 7,
+"cognates": 8,
 "script": "latin"
 },
 "uk": {
-"keys": 973,
-"tot": 1048,
+"keys": 974,
+"tot": 1049,
 "done": 973,
-"pending": 75,
+"pending": 76,
 "cognates": 0,
 "script": "other"
 },
 "ur": {
-"keys": 974,
-"tot": 1048,
-"done": 974,
-"pending": 74,
-"cognates": 0,
-"script": "other"
-},
-"uz": {
-"keys": 962,
-"tot": 1048,
-"done": 939,
-"pending": 86,
-"cognates": 23,
-"script": "latin"
-},
-"vi": {
 "keys": 975,
-"tot": 1048,
-"done": 971,
-"pending": 73,
-"cognates": 4,
-"script": "latin"
-},
-"xh": {
-"keys": 960,
-"tot": 1048,
-"done": 950,
-"pending": 88,
-"cognates": 10,
-"script": "latin"
-},
-"yi": {
-"keys": 969,
-"tot": 1048,
-"done": 969,
-"pending": 79,
-"cognates": 0,
-"script": "other"
-},
-"yo": {
-"keys": 958,
-"tot": 1048,
-"done": 942,
-"pending": 90,
-"cognates": 16,
-"script": "latin"
-},
-"zh-CN": {
-"keys": 973,
-"tot": 1048,
-"done": 973,
+"tot": 1049,
+"done": 974,
 "pending": 75,
 "cognates": 0,
 "script": "other"
 },
+"uz": {
+"keys": 963,
+"tot": 1049,
+"done": 939,
+"pending": 86,
+"cognates": 24,
+"script": "latin"
+},
+"vi": {
+"keys": 976,
+"tot": 1049,
+"done": 971,
+"pending": 73,
+"cognates": 5,
+"script": "latin"
+},
+"xh": {
+"keys": 961,
+"tot": 1049,
+"done": 950,
+"pending": 88,
+"cognates": 11,
+"script": "latin"
+},
+"yi": {
+"keys": 970,
+"tot": 1049,
+"done": 969,
+"pending": 80,
+"cognates": 0,
+"script": "other"
+},
+"yo": {
+"keys": 959,
+"tot": 1049,
+"done": 942,
+"pending": 90,
+"cognates": 17,
+"script": "latin"
+},
+"zh-CN": {
+"keys": 974,
+"tot": 1049,
+"done": 973,
+"pending": 76,
+"cognates": 0,
+"script": "other"
+},
 "zh-TW": {
-"keys": 922,
-"tot": 1048,
+"keys": 923,
+"tot": 1049,
 "done": 922,
-"pending": 126,
+"pending": 127,
 "cognates": 0,
 "script": "other"
 },
 "zu": {
-"keys": 961,
-"tot": 1048,
+"keys": 962,
+"tot": 1049,
 "done": 956,
 "pending": 87,
-"cognates": 5,
+"cognates": 6,
 "script": "latin"
 },
 "en": {
-"keys": 1048,
-"tot": 1048,
-"done": 1048,
+"keys": 1049,
+"tot": 1049,
+"done": 1049,
 "pending": 0,
 "cognates": 0,
 "script": "latin"

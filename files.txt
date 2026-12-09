@@ -5,6 +5,7 @@
 /_headers
 /_redirects
 /apple-touch-icon.png
+/apps.d/registry.json
 /assets/1/about-d.svg
 /assets/1/about-l.svg
 /assets/1/arc-d.svg

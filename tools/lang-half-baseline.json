@@ -7,7 +7,176 @@
    "lim_y1",
    "lim_y2",
    "lim_y4d",
-   "s3_snapmake_d"
+   "s3_snapmake_d",
+   "prog_no_registry"
+  ],
+  "af": [
+   "prog_no_registry"
+  ],
+  "az": [
+   "prog_no_registry"
+  ],
+  "bs": [
+   "prog_no_registry"
+  ],
+  "ca": [
+   "prog_no_registry"
+  ],
+  "ceb": [
+   "prog_no_registry"
+  ],
+  "cs": [
+   "prog_no_registry"
+  ],
+  "cy": [
+   "prog_no_registry"
+  ],
+  "da": [
+   "prog_no_registry"
+  ],
+  "de": [
+   "prog_no_registry"
+  ],
+  "eo": [
+   "prog_no_registry"
+  ],
+  "es": [
+   "prog_no_registry"
+  ],
+  "et": [
+   "prog_no_registry"
+  ],
+  "eu": [
+   "prog_no_registry"
+  ],
+  "fi": [
+   "prog_no_registry"
+  ],
+  "fr": [
+   "prog_no_registry"
+  ],
+  "fy": [
+   "prog_no_registry"
+  ],
+  "ga": [
+   "prog_no_registry"
+  ],
+  "gl": [
+   "prog_no_registry"
+  ],
+  "ha": [
+   "prog_no_registry"
+  ],
+  "haw": [
+   "prog_no_registry"
+  ],
+  "hr": [
+   "prog_no_registry"
+  ],
+  "ht": [
+   "prog_no_registry"
+  ],
+  "hu": [
+   "prog_no_registry"
+  ],
+  "id": [
+   "prog_no_registry"
+  ],
+  "ig": [
+   "prog_no_registry"
+  ],
+  "is": [
+   "prog_no_registry"
+  ],
+  "it": [
+   "prog_no_registry"
+  ],
+  "la": [
+   "prog_no_registry"
+  ],
+  "lb": [
+   "prog_no_registry"
+  ],
+  "lt": [
+   "prog_no_registry"
+  ],
+  "lv": [
+   "prog_no_registry"
+  ],
+  "mg": [
+   "prog_no_registry"
+  ],
+  "ms": [
+   "prog_no_registry"
+  ],
+  "mt": [
+   "prog_no_registry"
+  ],
+  "nl": [
+   "prog_no_registry"
+  ],
+  "no": [
+   "prog_no_registry"
+  ],
+  "ny": [
+   "prog_no_registry"
+  ],
+  "pl": [
+   "prog_no_registry"
+  ],
+  "pt": [
+   "prog_no_registry"
+  ],
+  "ro": [
+   "prog_no_registry"
+  ],
+  "rw": [
+   "prog_no_registry"
+  ],
+  "sk": [
+   "prog_no_registry"
+  ],
+  "sl": [
+   "prog_no_registry"
+  ],
+  "sm": [
+   "prog_no_registry"
+  ],
+  "sn": [
+   "prog_no_registry"
+  ],
+  "so": [
+   "prog_no_registry"
+  ],
+  "sq": [
+   "prog_no_registry"
+  ],
+  "sr": [
+   "prog_no_registry"
+  ],
+  "sv": [
+   "prog_no_registry"
+  ],
+  "sw": [
+   "prog_no_registry"
+  ],
+  "tl": [
+   "prog_no_registry"
+  ],
+  "tr": [
+   "prog_no_registry"
+  ],
+  "vi": [
+   "prog_no_registry"
+  ],
+  "xh": [
+   "prog_no_registry"
+  ],
+  "yo": [
+   "prog_no_registry"
+  ],
+  "zu": [
+   "prog_no_registry"
   ]
  },
  "allowHalf": {

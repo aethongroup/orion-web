@@ -7,5 +7,6 @@
   "taskbar": 232,
   "boot": 89
  },
- "total": 6346
+ "total": 6442,
+ "why": " On 2026-12-09 one key was added, prog_no_registry: a build that is not the installed image reads the image's program list from a copy beside the page, and a read that fails has to say so where a person can see it instead of only in a console. Its English is one sentence and no pack has translated it yet, so every pack carries the English value once: each pack's ceiling rises by one and the fleet total rises by the 97 packs that received it. Arabic carries a written Arabic sentence and is not part of the rise. The numbers come down when the language agent fills the string."
 }

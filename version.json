@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v425",
+ "build": "orion-web-v427",
  "notes": [
+  {
+   "en": "The launcher now shows the programs the installed system ships, not only its own built-ins: a build that is not the image reads the image's own program list from a copy shipped beside the page, and each of those tiles says it runs on the installed system instead of offering a Run button that cannot work. A scan that finds no list now says so where a person can see it instead of only in a console. The more-below hint is a fade on the grid's own bottom edge with the chevron inside it, so it belongs to the grid at any window width.",
+   "ar": "المشغّل صار يعرض برامج النظام المثبَّت لا تطبيقاته المدمجة وحدها: النسخة التي ليست الصورة تقرأ قائمة برامج الصورة نفسها من نسخة مرافقة للصفحة، وكل بطاقة منها تقول إنها تعمل على النظام المثبَّت بدل زر تشغيل لا يستطيع العمل. والفحص الذي لا يجد قائمة صار يقول ذلك حيث يراه إنسان لا في الطرفية وحدها. وتلميح «المزيد في الأسفل» صار تلاشيًا على حدّ الشبكة السفلي والسهم داخله، فينتمي إلى الشبكة عند أي عرض نافذة."
+  },
   {
    "en": "The launcher grid now stops 26px above the dock instead of 14px. At 1280x800 the scroll box ended four pixels above the dock's top edge, so the row it cut landed four pixels above the bar and read as tiles hidden behind it. Measured: the gap is 16px now, and a cut row sits clear of the bar.",
    "ar": "شبكة المشغّل صارت تتوقف 26 بكسل فوق الشريط بدل 14. عند 1280×800 كان صندوق التمرير ينتهي أربعة بكسلات فوق حافة الشريط، فالصف المقطوع كان يقع فوق الشريط بأربعة بكسلات ويُقرأ كأيقونات مخفيّة خلفه. القياس: الفجوة الآن 16 بكسل، والصف المقطوع يقع واضحًا فوق الشريط."
@@ -211,9 +215,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "272fd4beaed6902c5f7d9a01c698fa6f6cbbbf2622d01f9fac95caf4233d83cb",
- "indexBytes": 1377805,
- "stamp": "orion-web-v425",
- "buildDigest": "c489d44ec49b",
+ "indexSha256": "5dd0d6d0223296d31b3a7fcd02576a76faf2b287bd5017e8d0726ed68125a7b5",
+ "indexBytes": 1383441,
+ "stamp": "orion-web-v427",
+ "buildDigest": "51ce4ef6405a",
  "updated": "2026-12-09T12:21:00.732Z"
 }

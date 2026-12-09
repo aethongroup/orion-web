@@ -1787,7 +1787,13 @@ html[dir="rtl"] .bydatum{letter-spacing:.3em!important}
 /* Structural defaults only. New skins may override these selectors. */
 #mdock.shell-bar{display:flex;gap:8px;max-width:calc(100vw - 24px);box-sizing:border-box}
 #mdock.shell-bar>.tb-start,#mdock.shell-bar>.tb-pins,#mdock.shell-bar>.tb-tasks,#mdock.shell-bar>.tb-tray,#mdock.shell-bar>.tb-clock{display:flex;align-items:center;gap:6px;min-width:0}
-#mdock.shell-bar>.tb-pins,#mdock.shell-bar>.tb-tasks{overflow-x:auto;overflow-y:hidden;flex-shrink:1}
+#mdock.shell-bar>.tb-pins{overflow-x:auto;overflow-y:hidden;flex:0 0 auto}
+/* The pins are furniture: they never give up width, so every pinned app is always reachable.
+   The task list is the elastic one - it holds open windows and can scroll - and min-width:0 lets
+   it shrink cleanly instead of being sized by its content. With both shrinking, the two split the
+   dock in proportion to what they held, and on a phone the pins came out 96 px wide with three
+   of four pinned apps out of reach. */
+#mdock.shell-bar>.tb-tasks{overflow-x:auto;overflow-y:hidden;flex:1 1 auto;min-width:0}
 #mdock.shell-bar .tb-tray{flex-shrink:0}#mdock.shell-bar .tb-tray-controls{display:flex;align-items:center;gap:4px}
 #mdock.shell-bar .tb-task.active{outline:2px solid currentColor;outline-offset:-2px}
 #mdock.shell-bar .tb-clock-display{position:static;inset:auto;transform:none;margin:0;padding:4px 8px;background:none;box-shadow:none;border:0;min-width:100px;width:auto;white-space:nowrap;cursor:pointer}
@@ -2537,7 +2543,7 @@ html.light[data-glass] #launcher{background:linear-gradient(180deg,rgba(255,255,
 @media (max-width:800px){#mdock .tb-tray-controls .tbtn>span{display:none}#mdock .tb-clock-display{min-width:0}}
 /* the phone bar stays sparse, but the notification centre has no other way in on a phone: no edge
    gesture, no widget, and the clock is not wired - measured at 360x740. So the bell keeps its place. */
-@media (max-width:720px){#mdock .tb-tray-controls .tbtn:not(.clock):not(#tbell){display:none}#mdock .tb-pins{overflow:hidden;max-width:96px;flex:0 1 auto}#mdock .tb-start{flex:0 0 auto}#mdock .tb-clock-display{display:block}}
+@media (max-width:720px){#mdock .tb-tray-controls .tbtn:not(.clock):not(#tbell){display:none}#mdock .tb-pins{overflow-x:auto;overflow-y:hidden;flex:0 0 auto}#mdock .tb-start{flex:0 0 auto}#mdock .tb-clock-display{display:block}}
 </style>
 <script>
 /* ============================================================
@@ -7522,7 +7528,7 @@ window.calmSet=function(n){var d=document.documentElement;if(!n){delete d.datase
 /* phones: the pin strip keeps every app, it does not clip at 96px */
 @media (max-width:640px){
  #mdock{--dsz:40px!important;gap:3px;padding:5px 7px;border-radius:14px}
- #mdock .tb-pins{max-width:none!important;flex:1 1 auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #mdock .tb-pins{max-width:none!important;flex:0 0 auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  #mdock .tb-pins::-webkit-scrollbar{display:none;width:0;height:0}
  #mdock .tb-clock{flex:0 0 auto;min-width:0}
  #mdock .tb-clock .dt{display:none}

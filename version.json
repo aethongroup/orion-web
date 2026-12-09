@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v387",
+ "build": "orion-web-v388",
  "notes": [
+  {
+   "en": "The list of strings a language still shows in English now has a ceiling. Every build prints how many gaps are left, a build that adds one fails, and the number only moves down: it was 8,189 entries across 97 languages when the ceiling was set, and the run says how far it can come down as translations land.",
+   "ar": "قائمة النصوص التي لا تزال لغةٌ ما تعرضها بالإنجليزية صار لها سقف. كل بناء يطبع عدد الفجوات الباقية، والبناء الذي يضيف فجوة يفشل، والعدد لا يزيد: كان ٨١٨٩ مدخلًا في ٩٧ لغة حين ضُبط السقف، ويقول البناء كم ينزل مع كل دفعة تُترجم."
+  },
   {
    "en": "The performance panel now reads the processor of the device it runs on instead of saying it cannot: the processors online, the governor that is set, the governors the kernel offers, the clock ceiling against the hardware maximum, and turbo. Every value it cannot read arrives with its reason rather than a placeholder, and a browser tab still says plainly that it cannot read the machine it runs on.",
    "ar": "لوحة الأداء تقرأ الآن معالج الجهاز الذي يعمل عليه التطبيق بدل أن تقول إنها لا تستطيع: المعالجات المتصلة، والحاكم المضبوط، والحكام التي تعرضها النواة، وسقف التردد مقابل سقف العتاد، والتيربو. وكل قيمة لا تستطيع قراءتها تصل ومعها سببها بدل رقم بديل، وعلامة تبويب المتصفح ما زالت تقول صراحةً إنها لا تستطيع قراءة الجهاز الذي تعمل عليه."
@@ -159,8 +163,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "0d958002b4c6a0d08f2f39053dbfe52814e7958c34b60d6286049dbe6d717f8b",
+ "indexSha256": "a70805311155353a81e3a930e9c9fe29ac7d2f16dd1d637e39848fe7a7106f6e",
  "indexBytes": 1360308,
- "stamp": "orion-web-v387",
+ "stamp": "orion-web-v388",
  "buildDigest": "25ca1553cf95"
 }

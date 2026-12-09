@@ -345,6 +345,23 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     if (!st) { fails.push('lang-gaps baseline names ' + code + ', which is no longer a shipped language'); continue; }
     for (const k of st.allowed) if (st.present.has(k)) fails.push('lang-gaps baseline entry ' + code + '|' + k + ' is no longer a gap - remove it so the list only shrinks');
   }
+  // The list exists to be worked through, not to be kept. A recorded ceiling makes that visible: the
+  // count prints on every run, a build that adds a key to the baseline fails, and when strings land
+  // the run says how much headroom is left and what to lower the ceiling to. A baseline with no
+  // ceiling is how "temporarily English" quietly becomes the shipped state.
+  const packs = Object.keys(allowedBy).filter((c) => seenBy[c]);
+  const total = packs.reduce((n, c) => n + (allowedBy[c] || []).length, 0);
+  let lim = null;
+  try { lim = JSON.parse(readFileSync(join(root, 'tools', 'lang-gaps-limit.json'), 'utf8')); } catch (e) { lim = null; }
+  if (!lim || typeof lim.limit !== 'number') {
+    fails.push('tools/lang-gaps-limit.json is missing or has no numeric limit - the gap list has no ceiling, and a list with no ceiling never closes');
+  } else if (total > lim.limit) {
+    fails.push('the language gap list grew to ' + total + ' entries, above its ceiling of ' + lim.limit + ' - adding a gap is not how a string gets translated: fill it in, or raise the ceiling in tools/lang-gaps-limit.json in a commit that says why');
+  } else if (total < lim.limit) {
+    console.log('check-tree: lang gaps ' + total + ' entries across ' + packs.length + ' packs; the ceiling can come down by ' + (lim.limit - total) + ' - set "limit" to ' + total + ' in tools/lang-gaps-limit.json');
+  } else {
+    console.log('check-tree: lang gaps ' + total + ' entries across ' + packs.length + ' packs, at the ceiling of ' + lim.limit + ' - nothing may be added');
+  }
 }
 
 // 17. no accessible name in the shell is a bare English literal. A control that announces

@@ -1122,5 +1122,6 @@
   "prog_kind_cmd": "أمر",
   "prog_kind_media": "تطبيق وسائط",
   "prog_kind_system": "أداة نظام",
-  "prog_kind_other": "برنامج"
+  "prog_kind_other": "برنامج",
+  "tb_search": "ابحث في التطبيقات والملفات"
 }

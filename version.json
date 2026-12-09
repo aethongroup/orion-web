@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v351",
+ "build": "orion-web-v352",
  "notes": [
+  {
+   "en": "Top bar: the empty pill says what it is now - a magnifier and \"Search apps and files\" - and a click on it opens the launcher with the caret already in its field. The greeting measures its lane at every window size before it draws: 8px under the bar and 11px above the first tile at 1440x900, and where no strip that tall exists it joins the toast lane above the dock instead of covering the bar or another toast.",
+   "ar": "الشريط العلوي: الحقل الفارغ صار يقول ما هو — عدسة وكلمة «ابحث في التطبيقات والملفات» — والنقر عليه يفتح المشغّل والمؤشّر في حقله. والتحية تقيس مسارها عند كل مقاس نافذة قبل أن ترسم: ثمانية بكسلات تحت الشريط وأحد عشر بكسلًا فوق أوّل مربّع في 1440×900، وحيث لا يوجد شريط بهذا الاتساع تنضم إلى مسار التنبيهات فوق شريط المهام بدل أن تغطّي الشريط أو تنبيهًا آخر."
+  },
   {
    "en": "Launcher: the grid's spacing gives the desktop a little more room - a 2px tighter row gap, 6px less padding under the last row, 4px less clearance above the dock - so at 1440x840 every tile fits with no scroll and the hint below is gone. Where the tiles still do not fit, the hint still says so. The gate now asserts that in both directions at six viewports: the hint is shown exactly when the content is taller than the box.",
    "ar": "المشغّل: تباعد الشبكة يمنح سطح المكتب مساحة أوسع قليلًا — فجوة الصفوف أضيق ببكسلين، وحشو أقل بستة بكسلات تحت الصف الأخير، وخلوص أقل بأربعة بكسلات فوق الشريط — ففي 1440×840 يتّسع كل مربّع دون تمرير ويغيب المؤشّر. وحيث لا تتّسع المربّعات يبقى المؤشّر يقول ذلك. والبوابة تتحقّق من ذلك في الاتجاهين عند ستّة مقاسات: المؤشّر يظهر تمامًا حين يكون المحتوى أطول من الصندوق."
@@ -103,8 +107,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "32c043910a7105570a79c47f1b75e5d06e0fd49cf3782ca62824e38e13b40202",
- "indexBytes": 1339669,
- "stamp": "orion-web-v351",
- "buildDigest": "a1bbb2d463b0"
+ "indexSha256": "4a3ea5892b1a2d8cd4205f6fe3e77a1b789a7a101f03574254253cb01a81007d",
+ "indexBytes": 1342867,
+ "stamp": "orion-web-v352",
+ "buildDigest": "dd5fd79f23b9"
 }

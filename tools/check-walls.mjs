@@ -231,62 +231,111 @@ window.__gwLabels = function(){
     if (!(el && (el === sp || sp.contains(el) || el.contains(sp)))) return;
     const cs = getComputedStyle(sp);
     const m = cs.color.match(/[\\d.]+/g).map(Number);
-    out.push({ t: sp.textContent.trim(), c: [m[0], m[1], m[2]], r: [b.x, b.y, b.width, b.height] });
+    const sc = (cs.webkitTextStrokeColor || cs.color).match(/[\\d.]+/g).map(Number);
+    out.push({ t: sp.textContent.trim(), c: [m[0], m[1], m[2]], s: [sc[0], sc[1], sc[2]],
+      sw: parseFloat(cs.webkitTextStrokeWidth) || 0, r: [b.x, b.y, b.width, b.height] });
   });
   return out;
 };
 true;`;
 
 async function measureLabels(img, labels) {
-  // The worst pair, not the median. A median over a box that holds both glyph pixels and wallpaper is a
-  // number in the shape of a contrast measurement and not one: it moves with which few pixels it lands on,
-  // which is why wall 208 at 360 read 4.31 and 4.52 on two runs of the same build. So every glyph pixel is
-  // graded against the background immediately around it, and the cell's number is the worst pair in it. A
-  // green run then means the worst pixel is legible, not that the average one was.
+  // A label passes on colour if EITHER
+  //   (a) the fill clears the floor against the worst wallpaper pixel within a pixel of it - the fill stands
+  //       on its own and needs no outline; OR
+  //   (b) the fill clears the floor against its own outline AND the outline clears the floor against the
+  //       worst wallpaper pixel within a pixel of the outline - the outline is carrying the separation.
+  // Neither branch can pass vacuously: (a) needs real wallpaper contrast, (b) needs a real outline against a
+  // real wall, and a cell whose outline is the same tone as the wallpaper fails (b) without falling back to
+  // a free pass. Grading fill against its own outline alone would be 19:1 by construction and could never
+  // fail, which is the trap this replaces. Blends between fill and wallpaper are excluded from the fill
+  // count and reported as a band width, because a stroke the outline has swallowed is mush at any colour.
   const rows = [];
-  // One device pixel: the background immediately around the stroke. A wider window reaches past a one-pixel
-  // outline into the wallpaper and then grades the wallpaper's median, which is the mistake the median
-  // metric made in the first place.
-  const R = 1;
+  // wallR is in device pixels: an outline one CSS pixel wide is two device pixels at DPR 2, so the wall
+  // sits two or three device pixels out from a fill pixel and a radius of one never reaches it.
+  const fillTol = 20, strokeTol = 30, blendTol = 45, wallR = 3, nearR = 3;
   for (const L of labels) {
     const X = Math.round(L.r[0] * DPR), Y = Math.round(L.r[1] * DPR);
     const W = Math.round(L.r[2] * DPR), H = Math.round(L.r[3] * DPR);
     const ax = Math.max(0, X), ay = Math.max(0, Y);
     const bx = Math.min(img.w - 1, X + W), by = Math.min(img.h - 1, Y + H);
     if (bx - ax < 3 || by - ay < 3) continue;
-    // A glyph pixel is close to the ink on every channel; a blend of ink and background is not a glyph
-    // pixel, it is the edge, and grading an edge against itself measures nothing.
-    // A glyph pixel is the ink itself, not a blend of ink and wallpaper: at a tight tolerance a blended
-    // edge pixel no longer counts, so the number is the fill colour against the worst background a stroke
-    // actually sits on rather than a measure of how the font anti-aliases.
-    const isInk = (p) => Math.abs(p[0] - L.c[0]) < 20 && Math.abs(p[1] - L.c[1]) < 20 && Math.abs(p[2] - L.c[2]) < 20;
-    let worst = Infinity, worstBg = null, inkPx = 0;
+    const near = (p, c, tol) => Math.abs(p[0] - c[0]) < tol && Math.abs(p[1] - c[1]) < tol && Math.abs(p[2] - c[2]) < tol;
+    const F = [], S = [], O = [];
     for (let y = ay; y <= by; y++) {
       for (let x = ax; x <= bx; x++) {
         const p = px(img, x, y);
-        if (!isInk(p)) continue;
-        inkPx++;
-        const around = [];
-        for (let dy = -R; dy <= R; dy++) {
-          for (let dx = -R; dx <= R; dx++) {
-            const qx = x + dx, qy = y + dy;
-            if (qx < ax || qy < ay || qx > bx || qy > by) continue;
-            const q = px(img, qx, qy);
-            if (!isInk(q)) around.push(q);
-          }
-        }
-        if (around.length < 6) continue;
-        around.sort((a, b) => relLum(a) - relLum(b));
-        const bg = around[around.length >> 1];
-        const ratio = contrast(L.c, bg);
-        if (ratio < worst) { worst = ratio; worstBg = bg; }
+        if (near(p, L.c, fillTol)) F.push([x, y]);
+        else if (L.sw > 0 && near(p, L.s, strokeTol)) S.push([x, y]);
+        // A blend between the glyph and what is behind it is neither: grading a fill pixel against a
+        // half-ink edge reports the font's anti-aliasing, not the label's legibility. Only a pixel that is
+        // neither ink nor stroke nor a blend of the two counts as wallpaper.
+        else if (!near(p, L.c, blendTol) && !(L.sw > 0 && near(p, L.s, blendTol))) O.push([x, y]);
       }
     }
-    if (inkPx < 20 || !isFinite(worst)) continue;
-    if (process.env.CW_DEBUG_LABEL && L.t === process.env.CW_DEBUG_LABEL) {
-      console.log('DBG', JSON.stringify({ label: L.t, ink: L.c, box: [X, Y, W, H], inkPx, worstBg, ratio: +worst.toFixed(2) }));
+    if (F.length < 20) continue;
+    const inBox = (x, y) => x >= ax && y >= ay && x <= bx && y <= by;
+    // the stroke that survived the outline: a fill pixel is part of a stroke when a 4-neighbour is fill too
+    const fset = new Set(F.map(([x, y]) => y * 100000 + x));
+    const oset = new Set(O.map(([x, y]) => y * 100000 + x));
+    let connected = 0, maxd = 0;
+    for (const [x, y] of F) {
+      if (fset.has(y * 100000 + x - 1) || fset.has(y * 100000 + x + 1) || fset.has((y - 1) * 100000 + x) || fset.has((y + 1) * 100000 + x)) connected++;
+      let d = 3;
+      for (let r = 1; r <= 3 && d === 3; r++) {
+        for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+          const q = fset.has((y + dy) * 100000 + (x + dx));
+          if (!q && inBox(x + dx, y + dy)) { d = r; break; }
+        }
+      }
+      if (d > maxd) maxd = d;
     }
-    rows.push({ label: L.t, ratio: worst, ink: L.c, bg: worstBg, inkPx });
+    const strokePx = 2 * maxd - 1;               // widest stroke in device pixels
+    const connectedFrac = connected / F.length;   // a stroke the outline ate shows up here as speckle
+    // (a) fill against the worst wallpaper pixel near it
+    let a = Infinity, aBg = null;
+    for (const [x, y] of F) {
+      for (let dy = -wallR; dy <= wallR; dy++) for (let dx = -wallR; dx <= wallR; dx++) {
+        const qx = x + dx, qy = y + dy;
+        if (!inBox(qx, qy) || !oset.has(qy * 100000 + qx)) continue;
+        const r = contrast(L.c, px(img, qx, qy));
+        if (r < a) { a = r; aBg = px(img, qx, qy); }
+      }
+    }
+    // (b) fill against its outline, and the outline against the worst wallpaper pixel beside it
+    let b1 = Infinity, b2 = Infinity, bBg = null;
+    if (S.length) {
+      const sset = new Set(S.map(([x, y]) => y * 100000 + x));
+      for (const [x, y] of F) {
+        let best = Infinity;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+          if (sset.has((y + dy) * 100000 + (x + dx))) { const r = contrast(L.c, L.s); if (r < best) best = r; }
+        }
+        if (best < b1) b1 = best;
+      }
+      for (const [x, y] of S) {
+        for (let dy = -nearR; dy <= nearR; dy++) for (let dx = -nearR; dx <= nearR; dx++) {
+          const qx = x + dx, qy = y + dy;
+          if (!inBox(qx, qy) || !oset.has(qy * 100000 + qx)) continue;
+          const r = contrast(L.s, px(img, qx, qy));
+          if (r < b2) { b2 = r; bBg = px(img, qx, qy); }
+        }
+      }
+    }
+    const b = Math.min(b1, b2);
+    const branch = a >= MIN_RATIO ? 'a' : (b >= MIN_RATIO ? 'b' : (a >= b ? 'a' : 'b'));
+    const worst = Math.max(a, b);
+    // the blend band: pixels that are neither fill nor outline sitting close to the fill
+    const blendSet = new Set();
+    for (const [x, y] of F) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      const qx = x + dx, qy = y + dy;
+      if (inBox(qx, qy) && oset.has(qy * 100000 + qx)) blendSet.add(qy * 100000 + qx);
+    }
+    const blend = blendSet.size;
+    if (process.env.CW_DEBUG_LABEL && L.t === process.env.CW_DEBUG_LABEL) {
+      console.log('DBG', JSON.stringify({ label: L.t, ink: L.c, stroke: L.s, a: +a.toFixed(2), b: +b.toFixed(2), branch, strokePx, connectedFrac: +connectedFrac.toFixed(2) }));
+    }
+    rows.push({ label: L.t, ratio: worst, branch, a, b, ink: L.c, bg: aBg || bBg, strokePx, connectedFrac });
   }
   return rows;
 }

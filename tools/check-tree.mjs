@@ -37,7 +37,7 @@ if (!/function early\(\)\{try\{if\(typeof S!==\'undefined\'&&S&&S\.lang&&S\.lang
 // 3. one build string everywhere
 const build = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8')).build;
 const sw = readFileSync(join(root, 'sw.js'), 'utf8').match(/const V='([^']+)'/);
-const inHtml = html.match(/'orion-web-v(\d+)'/);
+const inHtml = html.match(/'orion-web-v([0-9a-z]+)'/);
 if (!sw || sw[1] !== build) fails.push(`sw.js cache name ${sw && sw[1]} != version.json ${build}`);
 if (!inHtml || `orion-web-v${inHtml[1]}` !== build) fails.push(`index.html build ${inHtml && inHtml[0]} != version.json ${build}`);
 

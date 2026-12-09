@@ -356,6 +356,12 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   // One line that names the lag per pack, so "French is showing English group names" arrives as
   // "fr 118" instead of as a hundred lines of missing keys, or as a bug report from a screenshot.
   const lag = packs.map((c) => [c, seenBy[c].miss || 0]).filter((x) => x[1] > 0).sort((x, y) => y[1] - x[1]);
+  /* Plurals are their own shape of gap: a count falls through to the plain key or to English, and it only shows
+     when the number takes the plural path, so a test machine with one of everything never sees it. Printed as
+     its own number, per pack, next to the lag. */
+  const PL8 = ['pl_cores_one', 'pl_cores_other', 'pl_f_items_one', 'pl_f_items_other', 'pl_n_chars_one', 'pl_n_chars_other', 'pl_ws_windows_one', 'pl_ws_windows_other'];
+  const noPl = packs.filter((c) => { const m = (allowedBy[c] || []); return PL8.some((k) => m.includes(k)); });
+  if (noPl.length) console.log('check-tree: plural families missing - ' + noPl.length + ' packs carry none of the 8 (a count there reads in the plain form or in English): ' + noPl.slice(0, 8).join(', ') + (noPl.length > 8 ? ' (+' + (noPl.length - 8) + ' more)' : ''));
   if (lag.length) console.log('check-tree: pack lag - ' + lag.length + ' of ' + packs.length + ' packs are short: ' + lag.slice(0, 6).map((x) => x[0] + ' ' + x[1]).join(', ') + (lag.length > 6 ? ' (+' + (lag.length - 6) + ' more)' : ''));
   let lim = null;
   try { lim = JSON.parse(readFileSync(join(root, 'tools', 'lang-gaps-limit.json'), 'utf8')); } catch (e) { lim = null; }

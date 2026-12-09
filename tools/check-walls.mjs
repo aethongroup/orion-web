@@ -75,6 +75,10 @@ const MIN_RATIO = 4.5;
 const GRID_SIZES = [
   { w: 1440, h: 840 }, { w: 1280, h: 740 }, { w: 732, h: 380 },
   { w: 1440, h: 900 }, { w: 1920, h: 1080 }, { w: 360, h: 740 },
+  // The band between the phone blocks and the desktop, where a rule once capped the dock's pin strip at
+  // 96 px and nobody looked: 640 is the last phone size, 641 the first size above it, 684 is the app's
+  // own viewport, 720 is the end of that media query and 721 the first size past it.
+  { w: 640, h: 412 }, { w: 641, h: 412 }, { w: 684, h: 412 }, { w: 720, h: 412 }, { w: 721, h: 412 },
 ];
 // --grid-only skips the wallpaper sweep so the grid assertions can be run on their own in a few seconds.
 const GRID_ONLY = argv.includes('--grid-only');
@@ -546,6 +550,19 @@ try {
     return {tiles:tiles,groups:g.children.length-tiles,tracks:tracks.length,
       content:Math.round(content*10)/10,clientH:g.clientHeight,scrollH:g.scrollHeight,shown:shown};
   })()`;
+
+  // ---- the dock: every pinned app is inside the strip, at every size in the table.
+  const DOCK_PROBE = `(function(){
+    var d=document.getElementById('mdock'); if(!d) return {err:'no dock'};
+    var r=d.querySelector('.tb-pins'); if(!r) return {err:'no pin strip'};
+    var rr=r.getBoundingClientRect(), out=[];
+    [].slice.call(r.querySelectorAll('button')).forEach(function(b){
+      var q=b.getBoundingClientRect();
+      var inside=q.width>0 && q.left>=rr.left-1 && q.right<=rr.right+1 && q.top>=rr.top-1 && q.bottom<=rr.bottom+1;
+      out.push((b.getAttribute('aria-label')||b.title||'pin').slice(0,14)+(inside?':ok':':clipped'));
+    });
+    return {dock:Math.round(d.getBoundingClientRect().width),rowCW:r.clientWidth,rowSW:r.scrollWidth,pins:out};
+  })()`;
   report.grid = [];
   for (const gs of GRID_SIZES) {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: gs.w, height: gs.h, deviceScaleFactor: 1, mobile: gs.w < 700 });
@@ -564,6 +581,16 @@ try {
       failures.push(line + (overflows ? ' - the content overflows the box, so the hint must be shown' : ' - the content fits the box, so the hint must be hidden'));
       if (!QUIET) console.log('  FAIL  ' + line);
     } else if (!QUIET) console.log('  ok    ' + line);
+    const dk = await cdp.js(DOCK_PROBE);
+    if (dk.err) { failures.push(`dock ${gs.w}x${gs.h}: ${dk.err}`); continue; }
+    const bad = dk.pins.filter((p) => !p.endsWith(':ok'));
+    const dline = `dock ${gs.w}x${gs.h}: dock ${dk.dock}, strip ${dk.rowCW}/${dk.rowSW}, pins ${dk.pins.join(' ')}`;
+    report.dock = report.dock || [];
+    report.dock.push({ w: gs.w, h: gs.h, ...dk });
+    if (bad.length || dk.rowSW > dk.rowCW + 1) {
+      failures.push(dline + (bad.length ? ' - a pin is outside the strip' : ' - the strip holds more than it shows and nothing scrolls it into view'));
+      if (!QUIET) console.log('  FAIL  ' + dline);
+    } else if (!QUIET) console.log('  ok    ' + dline);
   }
 } finally {
   cdp.close();

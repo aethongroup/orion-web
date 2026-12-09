@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v353",
+ "build": "orion-web-v354",
  "notes": [
+  {
+   "en": "Installed programs: the shell reads /usr/share/orion/apps.d and shows every entry beside the built-in apps, never instead of them. A registry entry can carry its own icon, drawn from its file as an image so a registry SVG cannot run anything, and an entry without one gets a tile made from its own name - stable across loads and different for each program, so no installed program shows a blank or the same monitor glyph as the next. An entry whose program is not on disk, whose JSON is broken, whose id collides with a built-in app, or which has no name is skipped, with the reason kept where a build can read it. The window says what the program opens, and that target goes with the program when it is launched.",
+   "ar": "البرامج المثبَّتة: يقرأ النظام سجلّ البرامج apps.d ويعرض كل مدخل فيه إلى جانب التطبيقات المدمجة، لا بدلًا منها. ولكل مدخل أن يحمل أيقونته، وتُعرض من ملفه كصورة فلا يستطيع ملف SVG في السجل أن ينفّذ شيئًا، ومن لا أيقونة له يحصل على مربّع مصنوع من اسمه — ثابت بين مرات التحميل ومختلف من برنامج لآخر، فلا يظهر برنامج مثبَّت فارغًا ولا بالرمز نفسه الذي يظهر به غيره. والمدخل الذي لا يوجد برنامجه على القرص، أو ملفه ليس JSON صحيحًا، أو معرّفه يصطدم بتطبيق مدمج، أو لا اسم له — يُتخطّى ويُحفظ السبب حيث يستطيع البناء قراءته. والنافذة تقول ما يفتحه البرنامج، ويذهب ذلك الهدف مع البرنامج عند تشغيله."
+  },
   {
    "en": "Two things left the shell. The greeting no longer appears on a phone: at that width it has no strip of its own, so it queued in the notification lane behind the demo toast and read as a notice; on a desktop it still lands under the bar, 8px under it and 11px above the first tile. And index.html carried a second buildChrome that never ran - a copy of the bar with its own dock call, shadowed by the one the file really uses. The dead copy is gone, so the bar has one definition again.",
    "ar": "خرج شيئان من النظام. لم تعد التحية تظهر على الهاتف: ففي ذلك العرض لا شريط لها، فكانت تصطفّ في مسار التنبيهات خلف تنبيه العرض التجريبي وتُقرأ كإشعار؛ وعلى سطح المكتب ما زالت تهبط تحت الشريط، ثمانية بكسلات تحته وأحد عشر بكسلًا فوق أوّل مربّع. وكان في index.html تعريف ثانٍ لدالّة بناء الشريط لا يعمل أبدًا، نسخة من الشريط بنداء شريط المهام الخاص بها، يحجبها التعريف الذي يستعمله الملف فعلًا؛ وقد أُزيلت النسخة الميتة، فصار للشريط تعريف واحد."
@@ -111,8 +115,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "4a72ef34e7c5c8a68f427cbd98e6e4557787d636209622d8d2d725f82bbad8be",
- "indexBytes": 1340964,
- "stamp": "orion-web-v353",
- "buildDigest": "5d1619eac35f"
+ "indexSha256": "32650f50b20f1672f55d27dbf7ad42a1658dc5de6930b139c6d392fb9d0692f7",
+ "indexBytes": 1342885,
+ "stamp": "orion-web-v354",
+ "buildDigest": "b18e95cf52f0"
 }

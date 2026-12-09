@@ -1004,5 +1004,6 @@
   "prog_kind_media": "Media app",
   "prog_kind_system": "System tool",
   "prog_kind_other": "Program",
-  "tb_search": "Search apps and files"
+  "tb_search": "Search apps and files",
+  "prog_opens": "Opens"
 }

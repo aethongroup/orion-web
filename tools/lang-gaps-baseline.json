@@ -26,7 +26,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ar": [],
  "be": [
@@ -56,7 +57,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "bn": [
   "ap_advanced",
@@ -137,7 +139,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "es": [
   "ap_advanced",
@@ -215,7 +218,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "fr": [
   "ap_advanced",
@@ -293,7 +297,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "fy": [
   "ap_advanced",
@@ -371,7 +376,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "gu": [
   "ap_advanced",
@@ -400,7 +406,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "haw": [
   "ap_advanced",
@@ -478,7 +485,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "he": [
   "ap_advanced",
@@ -507,7 +515,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "hi": [
   "ap_advanced",
@@ -536,7 +545,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ht": [
   "ap_advanced",
@@ -614,7 +624,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "hy": [
   "ap_advanced",
@@ -644,7 +655,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ig": [
   "ap_advanced",
@@ -722,7 +734,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ja": [
   "ap_advanced",
@@ -751,7 +764,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ka": [
   "ap_advanced",
@@ -782,7 +796,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "kk": [
   "ap_advanced",
@@ -814,7 +829,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "km": [
   "ap_advanced",
@@ -847,7 +863,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "kn": [
   "ap_advanced",
@@ -879,7 +896,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ko": [
   "ap_advanced",
@@ -909,7 +927,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ku": [
   "ap_advanced",
@@ -987,7 +1006,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ky": [
   "ap_advanced",
@@ -1018,7 +1038,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "la": [
   "ap_advanced",
@@ -1096,7 +1117,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "lb": [
   "ap_advanced",
@@ -1174,7 +1196,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "lo": [
   "ap_advanced",
@@ -1209,7 +1232,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "mg": [
   "ap_advanced",
@@ -1287,7 +1311,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "mk": [
   "ap_advanced",
@@ -1319,7 +1344,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ml": [
   "ap_advanced",
@@ -1348,7 +1374,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "mn": [
   "ap_advanced",
@@ -1381,7 +1408,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "mr": [
   "ap_advanced",
@@ -1412,7 +1440,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "mt": [
   "a_browse",
@@ -1760,7 +1789,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "my": [
   "ap_advanced",
@@ -2290,7 +2320,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ne": [
   "ap_advanced",
@@ -2321,7 +2352,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ny": [
   "ap_advanced",
@@ -2363,7 +2395,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "pa": [
   "ap_advanced",
@@ -2394,7 +2427,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ps": [
   "ap_advanced",
@@ -2425,7 +2459,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ru": [
   "ap_advanced",
@@ -2455,7 +2490,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "rw": [
   "ap_advanced",
@@ -2497,7 +2533,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "sd": [
   "ap_advanced",
@@ -2528,7 +2565,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "si": [
   "ap_advanced",
@@ -2559,7 +2597,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "sm": [
   "ap_advanced",
@@ -2601,7 +2640,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "sn": [
   "ap_advanced",
@@ -2643,7 +2683,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "so": [
   "ap_advanced",
@@ -2685,7 +2726,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "sq": [
   "ap_advanced",
@@ -2727,7 +2769,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "sw": [
   "ap_advanced",
@@ -2769,7 +2812,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ta": [
   "ap_advanced",
@@ -2800,7 +2844,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "te": [
   "ap_advanced",
@@ -2831,7 +2876,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "tg": [
   "ap_advanced",
@@ -2862,7 +2908,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "th": [
   "ap_advanced",
@@ -2892,7 +2939,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "tl": [
   "ap_advanced",
@@ -2934,7 +2982,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "uk": [
   "ap_advanced",
@@ -2964,7 +3013,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ur": [
   "ap_advanced",
@@ -2993,7 +3043,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "uz": [
   "ap_advanced",
@@ -3035,7 +3086,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "xh": [
   "ap_advanced",
@@ -3077,7 +3129,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "yi": [
   "ap_advanced",
@@ -3108,7 +3161,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "yo": [
   "ap_advanced",
@@ -3150,7 +3204,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "zh-CN": [
   "ap_advanced",
@@ -3180,7 +3235,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "zh-TW": [
   "ap_advanced",
@@ -3263,7 +3319,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "zu": [
   "ap_advanced",
@@ -3305,7 +3362,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ms": [
   "ap_advanced",
@@ -3333,7 +3391,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "sl": [
   "ap_advanced",
@@ -3361,7 +3420,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "no": [
   "ap_advanced",
@@ -3389,7 +3449,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ga": [
   "ap_advanced",
@@ -3417,7 +3478,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "el": [
   "ap_advanced",
@@ -3445,7 +3507,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "lt": [
   "ap_advanced",
@@ -3473,7 +3536,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "bs": [
   "ap_advanced",
@@ -3501,7 +3565,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "vi": [
   "ap_advanced",
@@ -3529,7 +3594,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "da": [
   "ap_advanced",
@@ -3557,7 +3623,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "az": [
   "ap_advanced",
@@ -3585,7 +3652,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "hr": [
   "ap_advanced",
@@ -3613,7 +3681,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "lv": [
   "ap_advanced",
@@ -3641,7 +3710,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "is": [
   "ap_advanced",
@@ -3669,7 +3739,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "pt": [
   "ap_advanced",
@@ -3697,7 +3768,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "it": [
   "ap_advanced",
@@ -3725,7 +3797,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "hu": [
   "ap_advanced",
@@ -3753,7 +3826,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ro": [
   "ap_advanced",
@@ -3781,7 +3855,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "sk": [
   "ap_advanced",
@@ -3809,7 +3884,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ca": [
   "ap_advanced",
@@ -3837,7 +3913,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "bg": [
   "ap_advanced",
@@ -3865,7 +3942,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "fa": [
   "ap_advanced",
@@ -3893,7 +3971,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "af": [
   "ap_advanced",
@@ -3921,7 +4000,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "fi": [
   "ap_advanced",
@@ -3949,7 +4029,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "cs": [
   "ap_advanced",
@@ -3977,7 +4058,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "gl": [
   "ap_advanced",
@@ -4005,7 +4087,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "sv": [
   "ap_advanced",
@@ -4033,7 +4116,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ceb": [
   "ap_advanced",
@@ -4061,7 +4145,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "tr": [
   "ap_advanced",
@@ -4089,7 +4174,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "sr": [
   "ap_advanced",
@@ -4117,7 +4203,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "eu": [
   "ap_advanced",
@@ -4145,7 +4232,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "de": [
   "ap_advanced",
@@ -4173,7 +4261,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "ha": [
   "ap_advanced",
@@ -4201,7 +4290,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "et": [
   "ap_advanced",
@@ -4229,7 +4319,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "cy": [
   "ap_advanced",
@@ -4257,7 +4348,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "nl": [
   "ap_advanced",
@@ -4285,7 +4377,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "id": [
   "ap_advanced",
@@ -4313,7 +4406,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "pl": [
   "ap_advanced",
@@ -4341,7 +4435,8 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ],
  "eo": [
   "ap_advanced",
@@ -4369,6 +4464,7 @@
   "prog_kind_media",
   "prog_kind_system",
   "prog_kind_other",
-  "tb_search"
+  "tb_search",
+  "prog_opens"
  ]
 }

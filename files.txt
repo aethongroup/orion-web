@@ -733,6 +733,7 @@
 /assets/w6/view-l.svg
 /assets/w6/weather-d.svg
 /assets/w6/weather-l.svg
+/auth/index.html
 /boot.html
 /favicon-16.png
 /favicon-32.png

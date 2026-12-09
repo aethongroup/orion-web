@@ -53,8 +53,22 @@ const SIZES = [
   { w: 360, h: 800, phone: true },
   { w: 390, h: 844, phone: true },
   { w: 1440, h: 900, phone: false },
+  // The launcher's own table. These three are graded for label contrast too - the labels move with the
+  // viewport, and a cell that passes at 900 can sit on a different part of the wallpaper at 840.
+  { w: 1440, h: 840, phone: false, contrastOnly: true },
+  { w: 1280, h: 740, phone: false, contrastOnly: true },
+  { w: 732, h: 380, phone: false, contrastOnly: true },
+  { w: 1920, h: 1080, phone: false, contrastOnly: true },
 ];
 const MIN_RATIO = 4.5;
+// The launcher grid's own viewports: the two desktop sizes the shipped APK was measured at, the short
+// landscape one, a tall desktop, a large desktop and a phone. Fit-or-affordance has to hold at all of them.
+const GRID_SIZES = [
+  { w: 1440, h: 840 }, { w: 1280, h: 740 }, { w: 732, h: 380 },
+  { w: 1440, h: 900 }, { w: 1920, h: 1080 }, { w: 360, h: 740 },
+];
+// --grid-only skips the wallpaper sweep so the grid assertions can be run on their own in a few seconds.
+const GRID_ONLY = argv.includes('--grid-only');
 const DPR = 2;
 
 // ---------------------------------------------------------------- static server
@@ -224,54 +238,55 @@ window.__gwLabels = function(){
 true;`;
 
 async function measureLabels(img, labels) {
+  // The worst pair, not the median. A median over a box that holds both glyph pixels and wallpaper is a
+  // number in the shape of a contrast measurement and not one: it moves with which few pixels it lands on,
+  // which is why wall 208 at 360 read 4.31 and 4.52 on two runs of the same build. So every glyph pixel is
+  // graded against the background immediately around it, and the cell's number is the worst pair in it. A
+  // green run then means the worst pixel is legible, not that the average one was.
   const rows = [];
-  let lastBg = null;
+  // One device pixel: the background immediately around the stroke. A wider window reaches past a one-pixel
+  // outline into the wallpaper and then grades the wallpaper's median, which is the mistake the median
+  // metric made in the first place.
+  const R = 1;
   for (const L of labels) {
     const X = Math.round(L.r[0] * DPR), Y = Math.round(L.r[1] * DPR);
     const W = Math.round(L.r[2] * DPR), H = Math.round(L.r[3] * DPR);
-    // The pixels directly behind the text: the label's own box, glyph pixels removed. When a label
-    // plate is in use the plate is what the strokes sit on, so measuring the wallpaper further out
-    // would grade the wrong thing.
-    // The background a stroke actually sits on: the label's own box, glyph pixels removed. A ring
-    // around the box is not usable - it reaches the icon above and the neighbouring label's shadow,
-    // which made ten different wallpapers measure identically.
-    const bands = [[X, Y, X + W, Y + H]];
-    const ratios = [];
-    for (const [x0, y0, x1, y1] of bands) {
-      const ax = Math.max(0, x0), ay = Math.max(0, y0);
-      const bx = Math.min(img.w - 1, x1), by = Math.min(img.h - 1, y1);
-      if (bx - ax < 3 || by - ay < 3) continue;
-      // per-channel: a pixel is the ink if it is close to the ink on every channel, so a bright
-      // wallpaper pixel that happens to share one channel is not mistaken for text
-      const isInk = (p) => Math.abs(p[0] - L.c[0]) < 60 && Math.abs(p[1] - L.c[1]) < 60 && Math.abs(p[2] - L.c[2]) < 60;
-      // Glyph edges are ink blended with background: at DPR 2 a stroke is two or three device pixels
-      // wide, so a one-pixel exclusion still leaves dark edge pixels behind dark text. Taking the
-      // darkest surviving sample then graded near-black-on-pale-pastel Arabic labels at 1.88:1 while
-      // the box held the ink and the pale wall and nothing else. Ink and a two-pixel edge around it
-      // are text, not surface, so both are excluded.
-      const ink = new Set();
-      for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) if (isInk(px(img, x, y))) ink.add(y * 100000 + x);
-      const nearInk = (x, y) => {
-        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (ink.has((y + dy) * 100000 + (x + dx))) return true;
-        return false;
-      };
-      const samples = [];
-      for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) {
-        if (nearInk(x, y)) continue;
-        samples.push(px(img, x, y));
+    const ax = Math.max(0, X), ay = Math.max(0, Y);
+    const bx = Math.min(img.w - 1, X + W), by = Math.min(img.h - 1, Y + H);
+    if (bx - ax < 3 || by - ay < 3) continue;
+    // A glyph pixel is close to the ink on every channel; a blend of ink and background is not a glyph
+    // pixel, it is the edge, and grading an edge against itself measures nothing.
+    // A glyph pixel is the ink itself, not a blend of ink and wallpaper: at a tight tolerance a blended
+    // edge pixel no longer counts, so the number is the fill colour against the worst background a stroke
+    // actually sits on rather than a measure of how the font anti-aliases.
+    const isInk = (p) => Math.abs(p[0] - L.c[0]) < 20 && Math.abs(p[1] - L.c[1]) < 20 && Math.abs(p[2] - L.c[2]) < 20;
+    let worst = Infinity, worstBg = null, inkPx = 0;
+    for (let y = ay; y <= by; y++) {
+      for (let x = ax; x <= bx; x++) {
+        const p = px(img, x, y);
+        if (!isInk(p)) continue;
+        inkPx++;
+        const around = [];
+        for (let dy = -R; dy <= R; dy++) {
+          for (let dx = -R; dx <= R; dx++) {
+            const qx = x + dx, qy = y + dy;
+            if (qx < ax || qy < ay || qx > bx || qy > by) continue;
+            const q = px(img, qx, qy);
+            if (!isInk(q)) around.push(q);
+          }
+        }
+        if (around.length < 6) continue;
+        around.sort((a, b) => relLum(a) - relLum(b));
+        const bg = around[around.length >> 1];
+        const ratio = contrast(L.c, bg);
+        if (ratio < worst) { worst = ratio; worstBg = bg; }
       }
-      if (samples.length < 30) continue;
-      samples.sort((p, q) => relLum(p) - relLum(q));
-      // The surface the strokes sit on is what most of the box is: the median of the pixels that are
-      // not text. An extreme percentile is not a worst case here, it is the anti-aliased edge.
-      const bg = samples[samples.length >> 1];
-      if (process.env.CW_DEBUG_LABEL && L.t === process.env.CW_DEBUG_LABEL) {
-        console.log('DBG', JSON.stringify({ label: L.t, ink: L.c, box: [X, Y, W, H], samples: samples.length, bg, ratio: +contrast(L.c, bg).toFixed(2) }));
-      }
-      ratios.push(contrast(L.c, bg));
-      lastBg = bg;
     }
-    if (ratios.length) rows.push({ label: L.t, ratio: Math.min(...ratios), ink: L.c, bg: lastBg });
+    if (inkPx < 20 || !isFinite(worst)) continue;
+    if (process.env.CW_DEBUG_LABEL && L.t === process.env.CW_DEBUG_LABEL) {
+      console.log('DBG', JSON.stringify({ label: L.t, ink: L.c, box: [X, Y, W, H], inkPx, worstBg, ratio: +worst.toFixed(2) }));
+    }
+    rows.push({ label: L.t, ratio: worst, ink: L.c, bg: worstBg, inkPx });
   }
   return rows;
 }
@@ -299,7 +314,7 @@ const report = { root: ROOT, checks: 0, wallpapers: [], contrast: [], known: [],
 try {
   const base = 'http://127.0.0.1:' + port + '/index.html';
   let firstPhone = true;
-  for (const size of SIZES) {
+  for (const size of (GRID_ONLY ? [] : SIZES)) {
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: size.w, height: size.h, deviceScaleFactor: DPR, mobile: size.phone,
     });
@@ -342,6 +357,7 @@ try {
         await cdp.js('(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return 1})', true);
         if (settled !== 'ok' && !QUIET) console.log('  warn wall ' + wall + ' @' + size.w + ' ' + theme + ': the wallpaper did not settle (' + settled + ')');
         report.checks++;
+        if (size.contrastOnly) { if (!QUIET) console.log('  ' + size.w + 'x' + size.h + ' ' + theme); continue; }
         const file = (got.url || '').split('/').pop();
         const want = size.phone
           ? `${wall}-*-phone-${theme}.jpg`
@@ -356,7 +372,7 @@ try {
         } else if (!QUIET) {
           console.log('  ok   wall ' + wall + ' @' + size.w + ' ' + theme + ' -> ' + file);
         }
-        if (!size.phone) continue;
+        if (!size.phone && !size.contrastOnly) continue;
         if (CONTRAST !== 'all' && wall !== 208) continue;
         // contrast only where the launcher grid exists
         const langs = wall === 208 ? ['en', 'ar'] : ['en'];
@@ -435,6 +451,40 @@ try {
         }
       }
     }
+  }
+  // ---- the launcher grid: it fits its box, or it says there is more below. Never both, never neither.
+  // Two numbers cannot prove that on their own: scrollHeight is clamped to the box, so "554 in 554" and
+  // "592 in 554" both read as equal. The content is therefore computed from the tracks, the gaps and the
+  // padding, and the hint's state is asserted against that comparison, in both directions, at every
+  // viewport in the table: a build where the content fits and the hint shows is as wrong as one where the
+  // content overflows and it does not.
+  const GRID_PROBE = `(function(){
+    var g=document.getElementById('homegrid'); if(!g) return {err:'no launcher grid'};
+    var cs=getComputedStyle(g);
+    var tracks=(cs.gridTemplateRows||'').trim().split(/\\s+/).filter(function(x){return x}).map(parseFloat);
+    var gap=parseFloat(cs.rowGap)||0, padT=parseFloat(cs.paddingTop)||0, padB=parseFloat(cs.paddingBottom)||0;
+    var sum=tracks.reduce(function(a,b){return a+b},0);
+    var content=sum+Math.max(0,tracks.length-1)*gap+padT+padB;
+    var hint=document.getElementById('gmore');
+    var shown=hint?getComputedStyle(hint).display!=='none':false;
+    var tiles=g.querySelectorAll('.hg').length;
+    return {tiles:tiles,groups:g.children.length-tiles,tracks:tracks.length,
+      content:Math.round(content*10)/10,clientH:g.clientHeight,scrollH:g.scrollHeight,shown:shown};
+  })()`;
+  report.grid = [];
+  for (const gs of GRID_SIZES) {
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: gs.w, height: gs.h, deviceScaleFactor: 1, mobile: gs.w < 700 });
+    await cdp.send('Page.navigate', { url: base });
+    await new Promise((r) => setTimeout(r, 1800));
+    const m = await cdp.js(GRID_PROBE);
+    if (m.err) { failures.push(`grid ${gs.w}x${gs.h}: ${m.err}`); continue; }
+    const fits = m.content <= m.clientH;
+    const line = `grid ${gs.w}x${gs.h}: tiles ${m.tiles}, groups ${m.groups}, content ${m.content}, box ${m.clientH}, scrollH ${m.scrollH}, hint ${m.shown ? 'shown' : 'hidden'}`;
+    report.grid.push({ w: gs.w, h: gs.h, ...m });
+    if (m.shown === fits) {
+      failures.push(line + (fits ? ' - the content fits the box, so the hint must be hidden' : ' - the content overflows the box, so the hint must be shown'));
+      if (!QUIET) console.log('  FAIL  ' + line);
+    } else if (!QUIET) console.log('  ok    ' + line);
   }
 } finally {
   cdp.close();

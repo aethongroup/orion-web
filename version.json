@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v358",
+ "build": "orion-web-v359",
  "notes": [
+  {
+   "en": "Launcher: an installed program now reads as itself in the launcher, not as its id. Its row and its pinned tile draw the program's own icon - the registry's if the entry names one, otherwise the tile generated from its name - and its name is written into the language dictionaries under its id, so the launcher, the palette, the notification centre and the dock tooltip all say the program's name in the reader's language instead of the raw id from the file.",
+   "ar": "المشغّل: البرنامج المثبَّت يظهر في المشغّل بنفسه لا بمعرّفه. صفّه ومربّعه المثبَّت يرسمان أيقونته — أيقونة السجل إن سمّاها المدخل، وإلّا المربّع المصنوع من اسمه — واسمه يُكتب في قاموسَي اللغة تحت معرّفه، فيقول المشغّل ولوحة البحث ومركز التنبيهات وتلميح شريط المهام اسم البرنامج بلغة القارئ بدل المعرّف الخام من الملف."
+  },
   {
    "en": "Launcher: an installed program wears its own icon in the launcher too. The launcher's app rows and its pinned tiles were drawing from the built-in icon set only, so a program from apps.d showed the generic default there while its desktop tile was right; both now ask the registry entry first, exactly as the desktop tile does.",
    "ar": "المشغّل: البرنامج المثبَّت يحمل أيقونته في المشغّل أيضًا. صفوف التطبيقات والمربّعات المثبّتة في المشغّل كانت ترسم من مجموعة الأيقونات المدمجة وحدها، فكان برنامج من apps.d يظهر بالرمز العام بينما مربّعه على سطح المكتب صحيح؛ وكلاهما يسأل مدخل السجل أوّلًا الآن، كما يفعل مربّع سطح المكتب."
@@ -131,8 +135,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "bf4902d040619bf6a5ca594930468d8e6c242e6e9513da4282b4b9d6cec48775",
- "indexBytes": 1343930,
- "stamp": "orion-web-v358",
- "buildDigest": "39be89e0c601"
+ "indexSha256": "c03ed34036270f7111f6ccc6403207c7faded8ab5a4156efb7fc2883740e606e",
+ "indexBytes": 1344343,
+ "stamp": "orion-web-v359",
+ "buildDigest": "5cd769347407"
 }

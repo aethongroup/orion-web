@@ -8730,5 +8730,29 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
  addEventListener('load',ensure);
  setInterval(ensure,1500);
 })();</script>
+<script>
+/* The pin strip starts at its beginning. On a phone the dock is clamped and the strip is the child
+   that gives up width, so it scrolls - but a freshly built dock was being left at scrollLeft 40,
+   which pushed the first pin out of the strip and out of reach while the pins after it stayed
+   visible. A built or rebuilt dock starts at 0, and a focus or a badge landing on a pin does not
+   move it there; only a real gesture does. */
+(function(){try{
+  var row=null,lastGesture=0;
+  function mark(){lastGesture=Date.now()}
+  function zero(){try{if(row&&row.scrollLeft!==0)row.scrollLeft=0}catch(e){}}
+  function attach(){
+    row=document.querySelector('#mdock .tb-pins');
+    if(!row)return false;
+    ['pointerdown','touchstart','wheel','keydown'].forEach(function(t){row.addEventListener(t,mark,{passive:true})});
+    row.addEventListener('focusin',function(){if(Date.now()-lastGesture>800)requestAnimationFrame(zero)},{passive:true});
+    new MutationObserver(function(){if(Date.now()-lastGesture>800)zero()}).observe(row,{childList:true,subtree:true});
+    zero();
+    return true;
+  }
+  if(!attach()){var n=0,t=setInterval(function(){if(attach()||++n>50)clearInterval(t)},100)}
+  window.addEventListener('load',zero);
+  [0,300,1000].forEach(function(ms){setTimeout(zero,ms)});
+}catch(e){}})();
+</script>
 </body>
 </html>

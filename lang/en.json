@@ -337,7 +337,7 @@
  "lucid_desktop_recents": "No window is open. Recent things: {v1}.",
  "lucid_files_empty": "Files is in {v1} with no items.",
  "lucid_files_many": "Files is in {v1} with {v2} items: {v3}",
- "lucid_files_one": "Files is in {v1} with 1 item: {v2}",
+ "lucid_files_one": "Files is in {v1} with {v3} item: {v2}",
  "lucid_found": "Found {v1}: {v2}.",
  "lucid_mem_at_least": "at least {v1} GB",
  "lucid_mem_not_reported": "not reported",

@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v360",
+ "build": "orion-web-v361",
  "notes": [
+  {
+   "en": "A toast never lands on the palette's list now. With the launcher open the lane leaves the panel: the band above the card is only nine pixels, because the card starts at the desktop surface's top edge, and the lane is clipped there, so the toast sits on the dock band instead, the one strip outside the panel on a desktop and on a phone alike. It covers no row, no search field and no footer button. Where the palette is open a second notice now waits for the lane instead of stacking into the panel: three toasts fired at once leave exactly one pill up, and the next arrives as the first clears.",
+   "ar": "لم يعد التنبيه يهبط على قائمة المشغّل. والمشغّل مفتوح يخرج المسار من اللوحة: فالشريط فوق البطاقة تسعة بكسلات فقط، لأن البطاقة تبدأ عند حدّ سطح المكتب الأعلى، والمسار يُقصّ هناك، فيجلس التنبيه على شريط المهام بدلًا من ذلك، وهو الشريط الوحيد خارج اللوحة على سطح المكتب والهاتف سواء. لا يغطّي صفًّا ولا حقل بحث ولا زرًّا في التذييل. وحيث المشغّل مفتوح ينتظر الإشعار الثاني خلوّ المسار بدل أن يصطفّ داخل اللوحة: ثلاثة تنبيهات تُطلق معًا تترك تنبيهًا واحدًا ظاهرًا، ويأتي التالي حين يخلي الأول."
+  },
   {
    "en": "The dock is the launcher's glass now. Under a dark desktop the bar was painting the cream slab of bar style 9 - an opaque paper surface with dark ink - so the dock read as a second system under the glass launcher and broke the shell's own rule that glass stays glass. With the glass setting on, the dock and the in-app bar wear the same pane as the launcher, with light ink: the clock, the tray and the tasks read against the pane instead of against paper. The bar style keeps its serif face, its height and its accent line.",
    "ar": "شريط المهام صار زجاج المشغّل. كان الشريط تحت سطح مكتب داكن يرسم لوح نمط الشريط التاسع الكريمي — سطح ورقي معتم بحبر داكن — فبدا شريط المهام نظامًا آخر تحت مشغّل زجاجي، وخالف قاعدة النظام أن الزجاج يبقى زجاجًا. والآن، والزجاج مفعّل، يلبس شريط المهام وشريط النوافذ الزجاجة نفسها التي يلبسها المشغّل، بحبر فاتح: الساعة والعلبة والمهام تُقرأ على الزجاجة لا على الورق. ويحتفظ نمط الشريط بحرفه المنسّق وارتفاعه وخطّه اللوني."
@@ -147,8 +151,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "072842f3554f4327b47988ea2e8d2bad06eb8a853598d8960c09dd99f1975cda",
- "indexBytes": 1346878,
- "stamp": "orion-web-v360",
- "buildDigest": "70dfa2ae512d"
+ "indexSha256": "0f4438e039e2d6704fea19b5b241e9fc84b995410dec5e709179debfc1593b90",
+ "indexBytes": 1347599,
+ "stamp": "orion-web-v361",
+ "buildDigest": "124349cc9e79"
 }

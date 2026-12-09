@@ -60,6 +60,15 @@ const SIZES = [
   { w: 732, h: 380, phone: false, contrastOnly: true },
   { w: 1920, h: 1080, phone: false, contrastOnly: true },
 ];
+const SIZES_ONLY = arg('--sizes', '').split(',').map((n) => Number(n.trim())).filter(Boolean);
+// Two modes, because a gate that does not fit its window gets shortened by deleting viewports, which is
+// how the desktop cells went ungraded in the first place. --quick is the every-push run: one phone
+// width and one desktop width, both themes, both languages. A release run uses the whole table.
+const QUICK = process.argv.includes('--quick');
+const QUICK_WIDTHS = [360, 1440];
+const RUN_SIZES = QUICK
+  ? SIZES.filter((z) => QUICK_WIDTHS.includes(z.w))
+  : (SIZES_ONLY.length ? SIZES.filter((z) => SIZES_ONLY.includes(z.w)) : SIZES);
 const MIN_RATIO = 4.5;
 // The launcher grid's own viewports: the two desktop sizes the shipped APK was measured at, the short
 // landscape one, a tall desktop, a large desktop and a phone. Fit-or-affordance has to hold at all of them.
@@ -365,7 +374,7 @@ const report = { root: ROOT, checks: 0, wallpapers: [], contrast: [], known: [],
 try {
   const base = 'http://127.0.0.1:' + port + '/index.html';
   let firstPhone = true;
-  for (const size of (GRID_ONLY ? [] : SIZES)) {
+  for (const size of (GRID_ONLY ? [] : RUN_SIZES)) {
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: size.w, height: size.h, deviceScaleFactor: DPR, mobile: size.phone,
     });
@@ -408,7 +417,8 @@ try {
         await cdp.js('(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return 1})', true);
         if (settled !== 'ok' && !QUIET) console.log('  warn wall ' + wall + ' @' + size.w + ' ' + theme + ': the wallpaper did not settle (' + settled + ')');
         report.checks++;
-        if (size.contrastOnly) { if (!QUIET) console.log('  ' + size.w + 'x' + size.h + ' ' + theme); continue; }
+        if (size.contrastOnly) { if (!QUIET) console.log('  ' + size.w + 'x' + size.h + ' ' + theme); }
+        if (!size.contrastOnly) {
         const file = (got.url || '').split('/').pop();
         const want = size.phone
           ? `${wall}-*-phone-${theme}.jpg`
@@ -423,7 +433,7 @@ try {
         } else if (!QUIET) {
           console.log('  ok   wall ' + wall + ' @' + size.w + ' ' + theme + ' -> ' + file);
         }
-        if (!size.phone && !size.contrastOnly) continue;
+        }
         if (CONTRAST !== 'all' && wall !== 208) continue;
         // contrast only where the launcher grid exists
         const langs = wall === 208 ? ['en', 'ar'] : ['en'];
@@ -543,11 +553,15 @@ try {
     await new Promise((r) => setTimeout(r, 1800));
     const m = await cdp.js(GRID_PROBE);
     if (m.err) { failures.push(`grid ${gs.w}x${gs.h}: ${m.err}`); continue; }
-    const fits = m.content <= m.clientH;
+    // The overflow question is the browser's own answer, not a sum I rebuild: scrollH against clientH
+    // is what the scroller actually does. The computed track list stays as the explanatory number, but
+    // it resolves to a single auto track on some pages, and a content sum of 27.5 that "fits" a 462 px
+    // box is how an assertion can demand a hidden hint on a surface that really does overflow.
+    const overflows = m.scrollH > m.clientH + 0.5;
     const line = `grid ${gs.w}x${gs.h}: tiles ${m.tiles}, groups ${m.groups}, content ${m.content}, box ${m.clientH}, scrollH ${m.scrollH}, hint ${m.shown ? 'shown' : 'hidden'}`;
     report.grid.push({ w: gs.w, h: gs.h, ...m });
-    if (m.shown === fits) {
-      failures.push(line + (fits ? ' - the content fits the box, so the hint must be hidden' : ' - the content overflows the box, so the hint must be shown'));
+    if (m.shown !== overflows) {
+      failures.push(line + (overflows ? ' - the content overflows the box, so the hint must be shown' : ' - the content fits the box, so the hint must be hidden'));
       if (!QUIET) console.log('  FAIL  ' + line);
     } else if (!QUIET) console.log('  ok    ' + line);
   }
@@ -605,12 +619,14 @@ if (!QUIET) {
 const wantContrast = CONTRAST === 'all' ? WALLS : [208];
 const reached = new Set(report.contrast.map((c) => c.wall));
 const missing = wantContrast.filter((w) => !reached.has(w));
-if (missing.length) {
+if (!GRID_ONLY && missing.length) {
   console.error('check-walls: INCOMPLETE - never reached wall ' + missing.join(', '));
   process.exit(1);
 }
 console.log(`check-walls: ok (${report.checks} wallpaper resolutions across ${WALLS.length} walls, ${report.contrast.length} contrast passes, ` +
-  `${report.known.length} known label${report.known.length === 1 ? '' : 's'} pending a look decision)`);
+  `${report.known.length} known label${report.known.length === 1 ? '' : 's'} pending a look decision, ` +
+  `${report.contrast.length} passes at ${new Set(report.contrast.map((c) => c.width)).size} widths: ` +
+  `${[...new Set(report.contrast.map((c) => c.width))].sort((a, b) => a - b).join('/')})`);
 // Exit on the verdict: a hang in browser teardown after a green line used to turn a finished
 // sweep into exit 124, which reads to a caller as a gate timeout when the gate had already passed.
 process.exit(0);

@@ -1,0 +1,1356 @@
+{
+ "why": "Ninety keys where two products disagree and neither the surface nor the frequency can settle which word the language uses: af s3_p_geo is Lokalisasie in PRISM and Ligging in CORTEX, and knowing it renders on the permissions list beside Camera does not tell you which word Afrikaans uses for a permission's location. Picking by frequency would be a guess with a number attached. They are named here, per key, with both options and the source product, because a known issue left in a chat message is the same as unknown in a month. Any one a native reader settles lands as a fill and its line leaves this file. The ceiling only falls: 90, and it is the length of the list.",
+ "ceiling": 90,
+ "conflicts": [
+  {
+   "key": "s3_p_geo",
+   "lang": "af",
+   "english": "Location",
+   "options": {
+    "Lokalisasie": [
+     "PRISM"
+    ],
+    "Ligging": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "af",
+   "english": "Notifications",
+   "options": {
+    "kennisgewing": [
+     "PRISM"
+    ],
+    "Kennisgewings": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "am",
+   "english": "Location",
+   "options": {
+    "ቦታዎች": [
+     "PRISM"
+    ],
+    "አካባቢ": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "am",
+   "english": "Notifications",
+   "options": {
+    "ዝርዝሮች": [
+     "PRISM"
+    ],
+    "ማሳወቂያዎች": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "bs",
+   "english": "Notifications",
+   "options": {
+    "Obaveštenja": [
+     "PRISM"
+    ],
+    "Obavještenja": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "ceb",
+   "english": "Location",
+   "options": {
+    "Ang lokasyon": [
+     "PRISM"
+    ],
+    "Lokasyon": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "ceb",
+   "english": "Notifications",
+   "options": {
+    "Ang notis": [
+     "PRISM"
+    ],
+    "Mga pahibalo": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "cs",
+   "english": "Camera",
+   "options": {
+    "Kamera": [
+     "PRISM"
+    ],
+    "Fotoaparát": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "cy",
+   "english": "Location",
+   "options": {
+    "lleoliadau": [
+     "PRISM"
+    ],
+    "Lleoliad": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "cy",
+   "english": "Notifications",
+   "options": {
+    "Ymchwiliad": [
+     "PRISM"
+    ],
+    "Hysbysiadau": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "eo",
+   "english": "Camera",
+   "options": {
+    "Kamerao": [
+     "PRISM"
+    ],
+    "Fotilo": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "eo",
+   "english": "Notifications",
+   "options": {
+    "Avisoj": [
+     "PRISM"
+    ],
+    "Sciigoj": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "fr",
+   "english": "Camera",
+   "options": {
+    "Caméra": [
+     "PRISM"
+    ],
+    "Appareil photo": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "fr",
+   "english": "Location",
+   "options": {
+    "Emplacement": [
+     "PRISM"
+    ],
+    "Localisation": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "fy",
+   "english": "Notifications",
+   "options": {
+    "Notifikaasje": [
+     "PRISM"
+    ],
+    "Notifikaasjes": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "ga",
+   "english": "Location",
+   "options": {
+    "Tá sé": [
+     "PRISM"
+    ],
+    "Suíomh": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "ga",
+   "english": "Notifications",
+   "options": {
+    "Tá tús": [
+     "PRISM"
+    ],
+    "Fógraí": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "ha",
+   "english": "Camera",
+   "options": {
+    "Kyamara": [
+     "PRISM"
+    ],
+    "Kamara": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "ha",
+   "english": "Location",
+   "options": {
+    "Yanar Gizo": [
+     "PRISM"
+    ],
+    "Wuri": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "ha",
+   "english": "Microphone",
+   "options": {
+    "Makirufo": [
+     "PRISM"
+    ],
+    "Makirifo": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "ha",
+   "english": "Notifications",
+   "options": {
+    "Tuntube mu": [
+     "PRISM"
+    ],
+    "Sanarwa": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "haw",
+   "english": "Camera",
+   "options": {
+    "Kāmela": [
+     "PRISM"
+    ],
+    "Kāmeʻa": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "he",
+   "english": "Location",
+   "options": {
+    "מִקוּם": [
+     "PRISM"
+    ],
+    "מקום": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "hr",
+   "english": "Camera",
+   "options": {
+    "Kamera": [
+     "PRISM"
+    ],
+    "Fotoaparat": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "ht",
+   "english": "Location",
+   "options": {
+    "Lokasyon": [
+     "PRISM"
+    ],
+    "Kote": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "hy",
+   "english": "Microphone",
+   "options": {
+    "Խոսափող": [
+     "PRISM"
+    ],
+    "Միկրոֆոն": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "id",
+   "english": "Microphone",
+   "options": {
+    "Mikrofon": [
+     "PRISM"
+    ],
+    "Mikropon": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "ig",
+   "english": "Location",
+   "options": {
+    "ọnọdụ": [
+     "PRISM"
+    ],
+    "Ebe": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "ig",
+   "english": "Notifications",
+   "options": {
+    "nkwado": [
+     "PRISM"
+    ],
+    "Amamọkwa": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "ja",
+   "english": "Location",
+   "options": {
+    "位置": [
+     "PRISM"
+    ],
+    "位置情報": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "kk",
+   "english": "Location",
+   "options": {
+    "Алдыңғы": [
+     "PRISM"
+    ],
+    "Орналасқан жері": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "kk",
+   "english": "Notifications",
+   "options": {
+    "Notifications туралы": [
+     "PRISM"
+    ],
+    "Хабарландырулар": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "kn",
+   "english": "Notifications",
+   "options": {
+    "ವಿಳಾಸಗಳು": [
+     "PRISM"
+    ],
+    "ಅಧಿಸೂಚನೆಗಳು": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "ku",
+   "english": "Camera",
+   "options": {
+    "Kamera": [
+     "PRISM"
+    ],
+    "Kamîra": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "ky",
+   "english": "Location",
+   "options": {
+    "Жайгашуу": [
+     "PRISM"
+    ],
+    "Жайгашкан жер": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "ky",
+   "english": "Notifications",
+   "options": {
+    "Билдирүүлөр": [
+     "PRISM"
+    ],
+    "Эскертмелер": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "la",
+   "english": "Notifications",
+   "options": {
+    "Nuntii": [
+     "PRISM"
+    ],
+    "Acta Vicimediorum": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "lo",
+   "english": "Camera",
+   "options": {
+    "ກ້ອງ": [
+     "PRISM"
+    ],
+    "ກ້ອງຖ່າຍຮູບ": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "lo",
+   "english": "Location",
+   "options": {
+    "ຫນ້າທໍາອິດ": [
+     "PRISM"
+    ],
+    "ສະຖານທີ່": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "lo",
+   "english": "Notifications",
+   "options": {
+    "ຂໍ້ມູນ": [
+     "PRISM"
+    ],
+    "ການແຈ້ງເຕືອນ": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "lt",
+   "english": "Camera",
+   "options": {
+    "Kamera": [
+     "PRISM"
+    ],
+    "Fotoaparatas": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "mg",
+   "english": "Location",
+   "options": {
+    "Ny toerana": [
+     "PRISM"
+    ],
+    "Toerana": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "mg",
+   "english": "Microphone",
+   "options": {
+    "Mikrô": [
+     "PRISM"
+    ],
+    "mikrô": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "mg",
+   "english": "Notifications",
+   "options": {
+    "Ny fampahafantarana": [
+     "PRISM"
+    ],
+    "fampahatsiahivana": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "mk",
+   "english": "Notifications",
+   "options": {
+    "известувања": [
+     "PRISM"
+    ],
+    "Известувања": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "ml",
+   "english": "Notifications",
+   "options": {
+    "സന്ദേശങ്ങൾ": [
+     "PRISM"
+    ],
+    "അറിയിപ്പുകൾ": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "mn",
+   "english": "Location",
+   "options": {
+    "Бүртгүүлэх": [
+     "PRISM"
+    ],
+    "Байршил": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "mn",
+   "english": "Notifications",
+   "options": {
+    "Сэтгэгдэл": [
+     "PRISM"
+    ],
+    "Мэдэгдэл": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "mt",
+   "english": "Location",
+   "options": {
+    "Lokazzjoni": [
+     "PRISM"
+    ],
+    "Post": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "my",
+   "english": "Location",
+   "options": {
+    "နေအိမ်": [
+     "PRISM"
+    ],
+    "တည်နေရာ": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "upd_later",
+   "lang": "my",
+   "english": "Later",
+   "options": {
+    "နောက်မှ": [
+     "PRISM"
+    ],
+    "နောက်တော့": [
+     "CORTEX"
+    ]
+   },
+   "surface": "---- updates: check on launch and while open, offer reload in-app ---- > updBanner",
+   "how": "call site"
+  },
+  {
+   "key": "update_now",
+   "lang": "my",
+   "english": "Update now",
+   "options": {
+    "ယခု အပ်ဒိတ်လုပ်ရန်": [
+     "PRISM"
+    ],
+    "ယခု Update လုပ်ပါ။": [
+     "CORTEX"
+    ]
+   },
+   "surface": "---------- updates ---------- > renderUpdBox",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "ne",
+   "english": "Location",
+   "options": {
+    "स्थानको": [
+     "PRISM"
+    ],
+    "स्थान": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "ne",
+   "english": "Notifications",
+   "options": {
+    "सूचना": [
+     "PRISM"
+    ],
+    "सूचनाहरू": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "pa",
+   "english": "Microphone",
+   "options": {
+    "ਮਾਈਕ੍ਰੋਫੋਨ": [
+     "PRISM"
+    ],
+    "ਮਾਈਕ੍ਰੋਫ਼ੋਨ": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "ro",
+   "english": "Camera",
+   "options": {
+    "Cameră": [
+     "PRISM"
+    ],
+    "Camera foto": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "ru",
+   "english": "Location",
+   "options": {
+    "Расположение": [
+     "PRISM"
+    ],
+    "Геопозиция": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "sd",
+   "english": "Camera",
+   "options": {
+    "ڪيمرا": [
+     "PRISM"
+    ],
+    "ڪئميرا": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "sd",
+   "english": "Location",
+   "options": {
+    "موقعي": [
+     "PRISM"
+    ],
+    "مقام": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "sd",
+   "english": "Microphone",
+   "options": {
+    "مائيڪروفون": [
+     "PRISM"
+    ],
+    "مائڪروفون": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "sd",
+   "english": "Notifications",
+   "options": {
+    "خبرن": [
+     "PRISM"
+    ],
+    "نوٽيفڪيشن": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "si",
+   "english": "Microphone",
+   "options": {
+    "මයික්‍රෆෝනය": [
+     "PRISM"
+    ],
+    "මයික්රෆෝනය": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "si",
+   "english": "Notifications",
+   "options": {
+    "දැනුම් දීම": [
+     "PRISM"
+    ],
+    "දැනුම්දීම්": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "sk",
+   "english": "Camera",
+   "options": {
+    "Kamera": [
+     "PRISM"
+    ],
+    "Fotoaparát": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "sm",
+   "english": "Camera",
+   "options": {
+    "Pu'e ata": [
+     "PRISM"
+    ],
+    "Meapueata": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "so",
+   "english": "Camera",
+   "options": {
+    "Kamarad": [
+     "PRISM"
+    ],
+    "Kamarada": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "so",
+   "english": "Location",
+   "options": {
+    "Qalabka": [
+     "PRISM"
+    ],
+    "Goobta": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "so",
+   "english": "Notifications",
+   "options": {
+    "QEEBE": [
+     "PRISM"
+    ],
+    "Ogeysiisyada": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "sw",
+   "english": "Location",
+   "options": {
+    "Mahali pa": [
+     "PRISM"
+    ],
+    "Mahali": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "sw",
+   "english": "Notifications",
+   "options": {
+    "Maelezo ya": [
+     "PRISM"
+    ],
+    "Arifa": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "ta",
+   "english": "Microphone",
+   "options": {
+    "மைக்ரோஃபோன்": [
+     "PRISM"
+    ],
+    "ஒலிவாங்கி": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "ta",
+   "english": "Notifications",
+   "options": {
+    "அறிக்கைகள்": [
+     "PRISM"
+    ],
+    "அறிவிப்புகள்": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "tl",
+   "english": "Microphone",
+   "options": {
+    "Mikropono": [
+     "PRISM"
+    ],
+    "mikropono": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "uk",
+   "english": "Microphone",
+   "options": {
+    "Мікрофон": [
+     "PRISM"
+    ],
+    "мікрофон": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "ur",
+   "english": "Camera",
+   "options": {
+    "کیمرا": [
+     "PRISM"
+    ],
+    "کیمرہ": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "uz",
+   "english": "Notifications",
+   "options": {
+    "Notifikalar": [
+     "PRISM"
+    ],
+    "Bildirishnomalar": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "vi",
+   "english": "Microphone",
+   "options": {
+    "Micro": [
+     "PRISM"
+    ],
+    "Micrô": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "xh",
+   "english": "Location",
+   "options": {
+    "Ukucinga": [
+     "PRISM"
+    ],
+    "Indawo": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "xh",
+   "english": "Notifications",
+   "options": {
+    "Ukucaciswa": [
+     "PRISM"
+    ],
+    "Izaziso": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "yi",
+   "english": "Camera",
+   "options": {
+    "קאַמערע": [
+     "PRISM"
+    ],
+    "אַפּאַראַט": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "yi",
+   "english": "Location",
+   "options": {
+    "מיקום": [
+     "PRISM"
+    ],
+    "אָרט": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "yi",
+   "english": "Microphone",
+   "options": {
+    "מיקראָפֿאָן": [
+     "PRISM"
+    ],
+    "מיקראָפאָן": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "yi",
+   "english": "Notifications",
+   "options": {
+    "נאָטיפֿיקאַציעס": [
+     "PRISM"
+    ],
+    "נאָוטאַפאַקיישאַנז": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "yo",
+   "english": "Camera",
+   "options": {
+    "Kámẹ́rà": [
+     "PRISM"
+    ],
+    "Kamẹra": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "yo",
+   "english": "Location",
+   "options": {
+    "àwárí": [
+     "PRISM"
+    ],
+    "Ipo": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_mic",
+   "lang": "yo",
+   "english": "Microphone",
+   "options": {
+    "Gbohùngbohùn": [
+     "PRISM"
+    ],
+    "Gbohungbohun": [
+     "CORTEX"
+    ]
+   },
+   "surface": "chromeRelabel",
+   "how": "call site"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "yo",
+   "english": "Notifications",
+   "options": {
+    "ifiranṣẹ": [
+     "PRISM"
+    ],
+    "Awọn iwifunni": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_cam",
+   "lang": "zh-CN",
+   "english": "Camera",
+   "options": {
+    "摄像头": [
+     "PRISM"
+    ],
+    "相机": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_geo",
+   "lang": "zu",
+   "english": "Location",
+   "options": {
+    "Izindawo": [
+     "PRISM"
+    ],
+    "Indawo": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  },
+  {
+   "key": "s3_p_notif",
+   "lang": "zu",
+   "english": "Notifications",
+   "options": {
+    "Imibuzo": [
+     "PRISM"
+    ],
+    "Izaziso": [
+     "CORTEX"
+    ]
+   },
+   "surface": "(top level)",
+   "how": "data table"
+  }
+ ]
+}

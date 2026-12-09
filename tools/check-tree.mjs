@@ -373,6 +373,64 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   }
 }
 
+// 16a. the ninety conflicts no source can settle, named in the repo rather than in a chat. The list can
+//      only shrink: a line whose key the pack now carries is stale and has to go in the same commit, and
+//      the ceiling is the length of the list, so a new conflict cannot be parked here without a decision.
+{
+  let nf = null;
+  try { nf = JSON.parse(readFileSync(join(root, 'tools', 'lang-conflicts-named.json'), 'utf8')); } catch (e) { nf = null; }
+  if (!nf || !Array.isArray(nf.conflicts)) {
+    fails.push('tools/lang-conflicts-named.json is missing or has no conflicts list - the named conflicts have to live in the repo, not in a chat message');
+  } else {
+    const n = nf.conflicts.length;
+    if (typeof nf.ceiling !== 'number') fails.push('tools/lang-conflicts-named.json has no ceiling - a named gap with no ceiling is a fact nobody wrote down');
+    else if (n > nf.ceiling) fails.push('tools/lang-conflicts-named.json names ' + n + ' conflicts, above its ceiling of ' + nf.ceiling + ' - settling one lands a fill and removes its line; adding one is a decision, not a fill');
+    else if (n < nf.ceiling) fails.push('tools/lang-conflicts-named.json is down to ' + n + ' named conflicts from ' + nf.ceiling + ' - lower its ceiling in this same commit');
+    const stale = [];
+    for (const c of nf.conflicts) {
+      let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', c.lang + '.json'), 'utf8')); } catch (e) { d = null; }
+      if (!d) { stale.push(c.lang + '/' + c.key + ' (no pack)'); continue; }
+      if (typeof d[c.key] === 'string' && d[c.key].trim()) stale.push(c.lang + '/' + c.key);
+    }
+    if (stale.length) fails.push('tools/lang-conflicts-named.json names ' + stale.length + ' conflicts whose key the pack now carries, so the line is stale: ' + stale.slice(0, 6).join(', '));
+    console.log('check-tree: named conflicts ' + n + ' at the ceiling of ' + nf.ceiling);
+  }
+}
+
+// 16b. a pack that carries the English word itself is claiming a language it is not speaking. A count
+//      per pack, with a ceiling that only falls: 2,055 rows across 96 packs, sn 248 and ceb 159 among
+//      them. Not a failure on its own, because a loanword and an untranslated word look identical to a
+//      machine (ORION, OK, PID, Data in Afrikaans), and an allowlist for those becomes a rubber stamp.
+{
+  let cel = null;
+  try { cel = JSON.parse(readFileSync(join(root, 'tools', 'english-identical-ceiling.json'), 'utf8')); } catch (e) { cel = null; }
+  if (!cel || !cel.packs) {
+    fails.push('tools/english-identical-ceiling.json is missing or has no packs - the English-identical count has no ceiling, so a pack can claim a language while carrying English');
+  } else {
+    const perPack = {};
+    for (const fn of readdirSync(join(root, 'lang'))) {
+      if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
+      const code = fn.slice(0, -5);
+      let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { continue; }
+      let n = 0;
+      for (const [k, v] of Object.entries(d)) {
+        const e = en[k];
+        if (typeof v === 'string' && typeof e === 'string' && v.trim() && v.trim() === e.trim()) n++;
+      }
+      if (n) perPack[code] = n;
+    }
+    if (process.env.ORION_EMIT_CEILINGS) writeFileSync(join(process.env.ORION_EMIT_CEILINGS, 'english.json'), JSON.stringify(perPack, null, 1));
+    for (const c of [...new Set([...Object.keys(perPack), ...Object.keys(cel.packs)])]) {
+      const now = perPack[c] || 0, was = cel.packs[c] || 0;
+      if (now > was) fails.push('lang/' + c + '.json carries ' + now + ' values identical to the English source, above its recorded ' + was + ' - translate it, or raise its entry in tools/english-identical-ceiling.json with the reason written in the file');
+      else if (now < was) fails.push('lang/' + c + '.json is down to ' + now + ' English-identical values from ' + was + ' - lower its entry in tools/english-identical-ceiling.json in this same commit');
+    }
+    const total = Object.values(perPack).reduce((a, b) => a + b, 0);
+    const worst = Object.entries(perPack).sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0] + ' ' + x[1]).join(', ');
+    console.log('check-tree: English-identical values ' + total + ' across ' + Object.keys(perPack).length + ' packs, at the ceiling of ' + Object.values(cel.packs).reduce((a, b) => a + b, 0) + ' (' + worst + ')');
+  }
+}
+
 // 17. no accessible name in the shell is a bare English literal. A control that announces
 //     "minimise window" on a German page has not been translated, however the visible chrome reads.
 //     Every aria-label must be built from t() (or a variable that is), or be a brand mark.
@@ -605,6 +663,28 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       }
     }
     const uniq = [...new Set(flagged)];
+    // A count per pack, not one fleet number: ku carries 373 of these and the fleet total would let
+    // that sit still for a year. Same rule as the gap ceiling - the number and the ceiling are equal,
+    // in both directions, so a batch that fixes them has to lower the number in the same commit, and a
+    // fill that adds one has to raise it with the reason written in the file.
+    {
+      const perPack = {};
+      for (const x of uniq) { const c = x.split('|')[0]; perPack[c] = (perPack[c] || 0) + 1; }
+      if (process.env.ORION_EMIT_CEILINGS) writeFileSync(join(process.env.ORION_EMIT_CEILINGS, 'latin.json'), JSON.stringify(perPack, null, 1));
+      let cel = null;
+      try { cel = JSON.parse(readFileSync(join(root, 'tools', 'latin-leak-ceiling.json'), 'utf8')); } catch (e) { cel = null; }
+      if (!cel || !cel.packs) {
+        fails.push('tools/latin-leak-ceiling.json is missing or has no packs - the per-pack Latin count has no ceiling, and a count with no ceiling never falls');
+      } else {
+        for (const c of [...new Set([...Object.keys(perPack), ...Object.keys(cel.packs)])]) {
+          const now = perPack[c] || 0, was = cel.packs[c] || 0;
+          if (now > was) fails.push('lang/' + c + '.json carries ' + now + ' Latin tokens in a non-Latin pack, above its recorded ' + was + ' - a fill has to be in the script of the pack, not the script of the language name (Kurmanji and Sorani share a code and nothing else)');
+          else if (now < was) fails.push('lang/' + c + '.json is down to ' + now + ' Latin tokens from ' + was + ' - lower its entry in tools/latin-leak-ceiling.json in this same commit');
+        }
+        const tot = Object.values(cel.packs).reduce((a, b) => a + b, 0);
+        console.log('check-tree: latin leaks ' + uniq.length + ' across ' + Object.keys(perPack).length + ' packs, at the ceiling of ' + tot + ' (ku ' + (perPack.ku || 0) + ')');
+      }
+    }
     // A ratchet, not a cleanup: the backlog is recorded and may shrink, but a new Latin leak fails the
     // build. The list is pruned automatically when entries disappear, so it can only tighten.
     const bl = join(root, 'tools', 'latin-leak-baseline.json');

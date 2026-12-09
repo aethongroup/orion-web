@@ -291,3 +291,42 @@ measurement error, and none of it shipped: viewport rects taken during the openi
 short by the scale factor; the list's scroll position clamps when the window changes height, so a
 measurement taken before the change does not describe the layout after it; and `offsetTop` walked to the
 list does not stop there, because the list is not the rows' offsetParent. Do not start a fourth.
+
+## A fill is checked against the script of the pack, not the name of the language (2026-12-09)
+
+Kurmanji and Sorani both answer to `ku` and share nothing else: Kurmanji is written in Latin letters,
+Sorani in Arabic script. A translation sourced for one lands in the other and looks like a translation,
+because the key exists, the value is not empty, and no placeholder is missing. The only thing that
+catches it is the script. So the rule for every fill is: the value must be written in the script the
+pack is written in, not the script that the language code happens to suggest to whoever is reading the
+code.
+
+The shell measures it: `tools/check-tree.mjs` flags a Latin token inside a non-Latin pack, reports the
+count per pack, and holds each pack to a ceiling in `tools/latin-leak-ceiling.json`. ku's 373 are the
+bulk of the fleet's 613, which is exactly the shape the defect takes when a language code is shared:
+the numbers cluster in one pack instead of spreading across the fleet.
+
+## A ceiling per pack, and the reason it exists beside it (2026-12-09)
+
+Three counts in this tree can only be trusted if they are told to fall: the language gaps, the
+English-identical values (2,055 across 96 packs), and the Latin leaks. A fleet total for any of them
+lets one pack carry the problem while the number reads as progress, so each is held per pack, and each
+ceiling file opens with the reason it exists so the next person can tell when that reason stops being
+true.
+
+The rule in every one of them runs both ways. A pack may not go above its ceiling, and a pack may not
+sit below it either: a batch that lands has to bring the ceiling down in the same commit. A ratchet in
+one direction is a gate that accepts a gap forever.
+
+## A conflict no source can settle is a file in the repo, not a line in a chat (2026-12-09)
+
+Ninety keys came back from the conflict pass with two plausible translations and nothing to choose
+between them: af `s3_p_geo` is Lokalisasie in PRISM and Ligging in CORTEX, and knowing it renders on
+the permissions list beside Camera does not tell you which word Afrikaans uses for a permission's
+location. Choosing by frequency would be a guess with a number attached.
+
+They live in `tools/lang-conflicts-named.json`, one line each with both options and the product each
+came from, because a known issue left in a chat message is the same as unknown in a month. The gate
+fails if the list grows past its ceiling, if the ceiling is lowered without the list, or if a line
+names a key the pack now carries. Any one a native reader settles lands as a fill and its line leaves
+the file.

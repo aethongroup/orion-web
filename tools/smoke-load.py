@@ -41,15 +41,27 @@ def main():
         time.sleep(3)
         missing = [n for n in NAMES if not c.js("typeof %s!=='undefined'" % n)]
         errs = c.js("JSON.stringify(window.__loadErrors||[])")
+        # The language picker is built from the same tables the deletion touches. A name that still
+        # exists as a function proves nothing: it has to be called and its rows counted. This runs on
+        # the tree as it stands, so it is proven able to pass before it is asked to fail.
+        picker = c.js("(function(){try{openLangPicker();var n=document.querySelectorAll('.lngrow').length;return JSON.stringify({rows:n})}catch(e){return JSON.stringify({error:e.name+': '+e.message})}})()")
         fails = []
         if missing:
             fails.append('not defined after load: ' + ', '.join(missing))
         if errs and errs not in ('[]', 'null'):
             fails.append('page errors: ' + str(errs)[:300])
+        try:
+            pk = json.loads(picker) if isinstance(picker, str) else {}
+        except Exception:
+            pk = {}
+        if pk.get('error'):
+            fails.append('language picker threw: ' + pk['error'][:200])
+        elif not pk.get('rows'):
+            fails.append('language picker opened with 0 rows')
         if a.json:
-            print(json.dumps({'ok': not fails, 'missing': missing, 'errors': errs}))
+            print(json.dumps({'ok': not fails, 'missing': missing, 'errors': errs, 'picker': pk}))
         else:
-            print('smoke-load: ' + ('ok (%d names, no errors)' % len(NAMES) if not fails else 'FAILED - ' + '; '.join(fails)))
+            print('smoke-load: ' + ('ok (%d names, picker %s rows, no errors)' % (len(NAMES), pk.get('rows')) if not fails else 'FAILED - ' + '; '.join(fails)))
         return 0 if not fails else 1
     finally:
         c.close(); srv.shutdown()

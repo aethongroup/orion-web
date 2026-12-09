@@ -83,7 +83,7 @@ const normTok = (t) => t.replace(/[^A-Za-z]/g, '').toLowerCase();
 let allow = [];
 if (opt.allow) {
   try { allow = JSON.parse(readFileSync(opt.allow, 'utf8')); } catch (e) { console.error('lang-english-survivors: allowlist unreadable: ' + e.message); process.exit(2); }
-  if (allow && !Array.isArray(allow) && Array.isArray(allow.tokens)) allow = allow.tokens;
+  if (allow && !Array.isArray(allow) && (Array.isArray(allow.tokens) || Array.isArray(allow.loans))) allow = [...(allow.tokens || []), ...(allow.loans || [])];
   if (!Array.isArray(allow)) { console.error('lang-english-survivors: allowlist must be a JSON array (or an object with a tokens array) of {token,reason} or {lang,key,token,reason}'); process.exit(2); }
   for (const a of allow) if (!a || !a.reason || !a.reason.trim()) { console.error('lang-english-survivors: allowlist entry without a reason: ' + JSON.stringify(a) + ' - a silent allowance is the same failure as a silent fallback'); process.exit(2); }
 }
@@ -102,6 +102,7 @@ const scrub = (s) => {
   return t
     .replace(/\bhttps?:\/\/\S+/g, ' ')
     .replace(/<[^<>]{1,40}>/g, ' ')
+    .replace(/\{[^{}]{1,40}\}/g, ' ')
     .replace(/`[^`]{1,60}`/g, ' ')
     .replace(/[~]?\/[^\s]*/g, ' ');
 };

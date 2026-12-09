@@ -487,91 +487,90 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     }
   }
 
-  /* The five folder names are a record in the repo, not a table in a chat. Two things are held here that no
-     other counter can hold: that every pack's five names agree with the record (with a named override where
-     ORION's own word wins), and that the languages whose name nobody has confirmed are listed as such - a
-     best-effort word ships, but it may never be read as verified. */
+  /* The folder names are records in the repo, not tables in a chat: five keys from one record and four from
+     another, 98 languages each. Three things are held here that no counter holds - that every pack's name
+     agrees with its record (or with the pack's own word, where a shipping translation was kept and recorded),
+     that the languages whose name nobody has confirmed are listed as such, and that a value refused for the
+     wrong script never reappears. A best-effort word ships; it may never be read as verified. */
   {
-    let raw = '';
-    try { raw = readFileSync(join(root, 'tools', 'dir-labels-source.csv'), 'utf8'); } catch (e) { raw = ''; }
+    const parseCsv = (txt) => {
+      const rows = []; let row = [], cell = '', q = false;
+      for (let i = 0; i < txt.length; i++) {
+        const ch = txt[i];
+        if (q) { if (ch === '"' && txt[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+        else if (ch === '"') q = true;
+        else if (ch === ',') { row.push(cell); cell = ''; }
+        else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+        else if (ch !== '\r') cell += ch;
+      }
+      if (cell || row.length) { row.push(cell); rows.push(row); }
+      return rows;
+    };
     let conf = null;
     try { conf = JSON.parse(readFileSync(join(root, 'tools', 'dir-labels-confidence.json'), 'utf8')); } catch (e) { conf = null; }
-    if (!raw) fails.push('tools/dir-labels-source.csv is missing - the five folder names came from a record, and a record that is not in the repo is a claim');
-    if (!conf) fails.push('tools/dir-labels-confidence.json is missing - the unconfirmed folder names and the loans have no record, so a best-effort word would read as verified');
-    if (raw && conf) {
-      // a small CSV reader: the notes carry commas, so a split on ',' would shift every column after them
-      const parseCsv = (txt) => {
-        const rows = []; let row = [], cell = '', q = false;
-        for (let i = 0; i < txt.length; i++) {
-          const ch = txt[i];
-          if (q) { if (ch === '"' && txt[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
-          else if (ch === '"') q = true;
-          else if (ch === ',') { row.push(cell); cell = ''; }
-          else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
-          else if (ch !== '\r') cell += ch;
-        }
-        if (cell || row.length) { row.push(cell); rows.push(row); }
-        return rows;
-      };
-      const rows = parseCsv(raw).filter((r) => r.length > 5);
+    if (!conf) fails.push('tools/dir-labels-confidence.json is missing - the unconfirmed folder names, the loans, the kept pack words and the refusals have no record, so a best-effort word would read as verified');
+    const enPack = JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'));
+    const RECORDS = [
+      { file: 'dir-labels-source.csv', cols: { dir_documents: 'Documents', dir_pictures: 'Pictures', dir_downloads: 'Downloads', dir_music: 'Music', dir_videos: 'Videos' }, unconfField: 'unconfirmed', loanField: 'loans', overrideField: 'overrides' },
+      { file: 'dir-labels-source-extra.csv', cols: { dir_projects: 'dir_projects', dir_desktop: 'dir_desktop', dir_home: 'dir_home', dir_notes: 'dir_notes' }, unconfField: 'extra_unconfirmed', loanField: 'extra_loans', overrideField: 'kept_pack' },
+    ];
+    for (const rec of RECORDS) {
+      let raw = '';
+      try { raw = readFileSync(join(root, 'tools', rec.file), 'utf8'); } catch (e) { raw = ''; }
+      if (!raw) { fails.push('tools/' + rec.file + ' is missing - the folder names came from a record, and a record that is not in the repo is a claim'); continue; }
+      if (!conf) continue;
+      const rows = parseCsv(raw).filter((r) => r.length > 3);
       const head = rows.shift().map((h) => h.trim());
       const col = {}; head.forEach((h, i) => { col[h] = i; });
-      const need = ['lang', 'Documents', 'Pictures', 'Downloads', 'Music', 'Videos', 'confidence'];
-      for (const n of need) if (col[n] === undefined) fails.push('tools/dir-labels-source.csv has no "' + n + '" column - the record cannot be checked against the packs without it');
-      if (need.every((n) => col[n] !== undefined)) {
-        const PAIRS = [['Documents', 'dir_documents'], ['Pictures', 'dir_pictures'], ['Downloads', 'dir_downloads'], ['Music', 'dir_music'], ['Videos', 'dir_videos']];
-        const ov = {}; for (const o of (conf.overrides || [])) ov[o.lang + '|' + o.key] = o;
-        const rejected0 = new Set();
-        for (const rj of (conf.rejected || [])) for (const k of (rj.keys || [])) rejected0.add(rj.lang + '|' + k);
-        let checked = 0, fromRecord = 0, overrides = 0;
-        for (const r of rows) {
-          const lang = (r[col.lang] || '').trim(); if (!lang) continue;
-          let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', lang + '.json'), 'utf8')); } catch (e) { d = null; }
-          if (!d) { fails.push('lang/' + lang + '.json is missing for a row in tools/dir-labels-source.csv'); continue; }
-          for (const [con, key] of PAIRS) {
-            const want = (r[col[con]] || '').trim(); if (!want) continue;
-            if (rejected0.has(lang + '|' + key)) continue;
-            const got = typeof d[key] === 'string' ? d[key].trim() : '';
-            checked++;
-            if (!got) { fails.push('lang/' + lang + '.json has no ' + key + ' - the folder row would read in English on that desktop'); continue; }
-            const o = ov[lang + '|' + key];
-            if (o) {
-              overrides++;
-              if (got !== o.pack) fails.push('lang/' + lang + '.json ' + key + ' is "' + got + '", and tools/dir-labels-confidence.json records the override as "' + o.pack + '" - one of the two is stale');
-              else if (want !== o.csv) fails.push('tools/dir-labels-confidence.json records the ' + lang + ' ' + key + ' override against CSV value "' + o.csv + '", and the record now says "' + want + '" - the override was written for a different word');
-              continue;
-            }
-            if (got === want) fromRecord++;
-            else fails.push('lang/' + lang + '.json ' + key + ' is "' + got + '" and tools/dir-labels-source.csv says "' + want + '" - land the record value, or record an override with the reason if ORION already had its own word');
+      const keys = Object.keys(rec.cols);
+      const need = ['lang', ...Object.values(rec.cols), 'confidence'];
+      const missingCols = need.filter((n) => col[n] === undefined);
+      if (missingCols.length) { fails.push('tools/' + rec.file + ' has no ' + missingCols.join(', ') + ' column - the record cannot be checked against the packs without it'); continue; }
+      const ov = {}; for (const o of (conf[rec.overrideField] || [])) ov[o.lang + '|' + o.key] = o;
+      const rejected = new Set(); for (const rj of (conf.rejected || [])) for (const k of (rj.keys || [])) rejected.add(rj.lang + '|' + k);
+      let checked = 0, agreed = 0, keptPack = 0, refused = 0;
+      for (const r of rows) {
+        const lang = (r[col.lang] || '').trim(); if (!lang || lang === 'en') continue;
+        let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', lang + '.json'), 'utf8')); } catch (e) { d = null; }
+        if (!d) { fails.push('lang/' + lang + '.json is missing for a row in tools/' + rec.file); continue; }
+        for (const key of keys) {
+          const want = (r[col[rec.cols[key]]] || '').trim(); if (!want) continue;
+          checked++;
+          const got = typeof d[key] === 'string' ? d[key].trim() : '';
+          if (rejected.has(lang + '|' + key)) {
+            refused++;
+            if (got) fails.push('lang/' + lang + '.json ' + key + ' carries "' + got + '" and tools/dir-labels-confidence.json records that value as refused - one of the two is wrong');
+            continue;
           }
-        }
-        // the unconfirmed set is held both ways: a name nobody confirmed must be listed, and a listed name
-        // that the record now marks confirmed is a list that has stopped being true
-        const recUnconf = [...new Set(rows.filter((r) => (r[col.confidence] || '').trim().toUpperCase() !== 'H').map((r) => (r[col.lang] || '').trim()))].sort();
-        const listed = [...(conf.unconfirmed || [])].sort();
-        for (const l of recUnconf) if (!listed.includes(l)) fails.push('the folder name for ' + l + ' is marked unconfirmed in tools/dir-labels-source.csv and is not listed in tools/dir-labels-confidence.json - a best-effort word would read as verified');
-        for (const l of listed) if (!recUnconf.includes(l)) fails.push('tools/dir-labels-confidence.json lists ' + l + ' as unconfirmed and the record now marks it confirmed - delete that line so the list stays true');
-        // a loan is a deliberate English word, and it must be recorded or it is a miss
-        const loanSet = new Set((conf.loans || []).map((x) => x.lang + '|' + x.key));
-        const enPack = JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'));
-        const rejected = new Set();
-        for (const rj of (conf.rejected || [])) for (const k of (rj.keys || [])) rejected.add(rj.lang + '|' + k);
-        for (const r of rows) {
-          const lang = (r[col.lang] || '').trim(); if (!lang || lang === 'en') continue;
-          let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', lang + '.json'), 'utf8')); } catch (e) { continue; }
-          for (const [, key] of PAIRS) {
-            if (rejected.has(lang + '|' + key)) {
-              // a refused value is a decision: it must not be in the pack, and it must be recorded with its reason
-              const got0 = typeof d[key] === 'string' ? d[key].trim() : '';
-              if (got0) fails.push('lang/' + lang + '.json ' + key + ' carries "' + got0 + '" and tools/dir-labels-confidence.json records that value as refused - one of the two is wrong');
-              continue;
-            }
-            const got = typeof d[key] === 'string' ? d[key].trim() : '';
-            if (got && got === (enPack[key] || '').trim() && !loanSet.has(lang + '|' + key)) fails.push('lang/' + lang + '.json ' + key + ' is the English word "' + got + '" with no record - if the language keeps the loanword, list it in tools/dir-labels-confidence.json with its reason; otherwise translate it');
+          if (!got) { fails.push('lang/' + lang + '.json has no ' + key + ' - the folder row would read in English on that desktop'); continue; }
+          const o = ov[lang + '|' + key];
+          if (o) {
+            keptPack++;
+            if (got !== o.pack) fails.push('lang/' + lang + '.json ' + key + ' is "' + got + '", and tools/dir-labels-confidence.json records the kept pack word as "' + o.pack + '" - one of the two is stale');
+            else if (want !== (o.record !== undefined ? o.record : o.csv)) fails.push('tools/dir-labels-confidence.json records the ' + lang + ' ' + key + ' kept word against record value "' + (o.record !== undefined ? o.record : o.csv) + '", and the record now says "' + want + '" - the entry was written for a different word');
+            continue;
           }
+          if (got === want) agreed++;
+          else fails.push('lang/' + lang + '.json ' + key + ' is "' + got + '" and tools/' + rec.file + ' says "' + want + '" - land the record value, or record that the pack\'s own word was kept, with the reason');
         }
-        console.log('check-tree: folder labels - ' + fromRecord + ' of ' + checked + ' from the record, ' + overrides + ' override, ' + recUnconf.length + ' unconfirmed (best-effort, not verified), ' + loanSet.size + ' loan(s), ' + rejected0.size + ' refused (recorded with the reason)');
       }
+      // the unconfirmed set, both ways: a name nobody confirmed must be listed, and a listed name the record
+      // now marks confirmed is a list that has stopped being true
+      const recUnconf = [...new Set(rows.filter((r) => (r[col.confidence] || '').trim().toUpperCase() !== 'H').map((r) => (r[col.lang] || '').trim()))].sort();
+      const listed = [...(conf[rec.unconfField] || [])].sort();
+      for (const l of recUnconf) if (!listed.includes(l)) fails.push('the folder name for ' + l + ' is marked unconfirmed in tools/' + rec.file + ' and is not listed in tools/dir-labels-confidence.json - a best-effort word would read as verified');
+      for (const l of listed) if (!recUnconf.includes(l)) fails.push('tools/dir-labels-confidence.json lists ' + l + ' as unconfirmed in ' + rec.file + ' and the record now marks it confirmed - delete that line so the list stays true');
+      // a loan is a deliberate English word and must be recorded, or it is a miss
+      const loanSet = new Set((conf[rec.loanField] || []).map((x) => x.lang + '|' + x.key));
+      for (const r of rows) {
+        const lang = (r[col.lang] || '').trim(); if (!lang || lang === 'en') continue;
+        let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', lang + '.json'), 'utf8')); } catch (e) { continue; }
+        for (const key of keys) {
+          const got = typeof d[key] === 'string' ? d[key].trim() : '';
+          if (got && got === (enPack[key] || '').trim() && !loanSet.has(lang + '|' + key)) fails.push('lang/' + lang + '.json ' + key + ' is the English word "' + got + '" with no record - if the language keeps the loanword, list it in tools/dir-labels-confidence.json with its reason; otherwise translate it');
+        }
+      }
+      console.log('check-tree: ' + rec.file + ' - ' + agreed + ' of ' + checked + ' agree, ' + keptPack + ' kept the pack\'s own word, ' + refused + ' refused, ' + recUnconf.length + ' unconfirmed (best-effort, not verified), ' + loanSet.size + ' loan(s)');
     }
   }
   /* English words still inside a translated string, per surface. The script-gated leak scan cannot see them:
@@ -936,6 +935,34 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   }
 }
 
+// The shape gate above catches an index that lost its entries. It cannot catch an index whose numbers are
+// stale, and a number wrong by a constant is the worst kind: every percentage built on it is quietly low and
+// nobody notices. Two fields are arithmetic anyone can recompute from the tree, so they are checked here, in
+// both directions, for every locale: `tot` equals the reference key count, and `keys` equals the number of
+// reference keys that pack carries with a non-empty value. `done`, `pending` and `cognates` encode a counting
+// rule (brand tokens derived from the corpus, a reviewed baseline) and stay the producer's - a verifier that
+// adopts the producer's rule is not a verifier. The reference size is printed with the numbers, because a
+// coverage percentage that moves has to arrive with the denominator that moved it.
+{
+  try {
+    const idx = JSON.parse(readFileSync(join(root, 'lang', 'index.json'), 'utf8'));
+    const ref = Object.keys(en).length;
+    const bad = [];
+    for (const [code, v] of Object.entries(idx)) {
+      if (!v || typeof v !== 'object') { bad.push(code + ' has no entry'); continue; }
+      if (v.tot !== ref) bad.push(code + ' tot ' + v.tot + ' vs reference ' + ref);
+      let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', code + '.json'), 'utf8')); } catch (e) { d = null; }
+      if (!d) { bad.push(code + ' has no pack'); continue; }
+      const have = Object.keys(en).filter((k) => typeof d[k] === 'string' && d[k].trim()).length;
+      if (v.keys !== have) bad.push(code + ' keys ' + v.keys + ' vs ' + have + ' present');
+    }
+    if (bad.length) fails.push('lang/index.json does not agree with the tree on ' + bad.length + ' field(s) (' + bad.slice(0, 6).join('; ') + ') - regenerate it with python3 tools/lang_index.py; the coverage numbers other agents read are built on these two fields');
+    else console.log('check-tree: lang/index.json agrees with the tree - ' + Object.keys(idx).length + ' locales, reference ' + ref + ' keys, every keys count equal to its pack');
+  } catch (e) {
+    fails.push('lang/index.json could not be checked against the tree: ' + e.message);
+  }
+}
+
 // Latin-leak report, using the shared exemption list from the language audit instead of a local one.
 // Report-only for now: it prints what it would flag, so the list can be judged before it can block a
 // ship. The rule is the audit's: flag a Latin run only when it is in neither the exemption list nor the
@@ -967,7 +994,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
         // instead of translating. Paths are scrubbed the same way placeholder slots are.
         // A command in a code span is not prose either: `help` typed into a terminal is the command's
         // name, and translating it would break the instruction.
-        for (const m of (v.replace(/<[^<>]{1,40}>/g, ' ').replace(/[~]?\/[^\s]*/g, ' ').replace(/`[^`]{1,60}`/g, ' ').match(/[A-Za-z][A-Za-z0-9_.:\/-]{1,}/g) || [])) {
+        for (const m of (v.replace(/<[^<>]{1,40}>/g, ' ').replace(/\{[^{}]{1,40}\}/g, ' ').replace(/[~]?\/[^\s]*/g, ' ').replace(/`[^`]{1,60}`/g, ' ').match(/[A-Za-z][A-Za-z0-9_.:\/-]{1,}/g) || [])) {
           if (exempt.has(m) || exemptLower.has(m.toLowerCase())) continue;
           flagged.push(f.replace('.json', '') + '|' + k + '|' + m);
         }

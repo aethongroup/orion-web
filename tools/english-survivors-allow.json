@@ -1,5 +1,5 @@
 {
- "note": "The unambiguous half of the allowance: keyboard key names and technical abbreviations. These are not translation decisions - they are printed the same everywhere, and a translated one would be wrong rather than local. Nothing here is a product noun: dock, snap, turbo, shell and tile stay in the count until the user says whether they are ORION's own names for things or ordinary words to translate. Every entry carries its reason, and the instrument reads the list out on every run so an allowance is never silent.",
+ "note": "The unambiguous half of the allowance: keyboard key names and technical abbreviations. These are not translation decisions - they are printed the same everywhere, and a translated one would be wrong rather than local. Nothing here is a product noun: dock, snap, turbo, shell and tile stay in the count until the user says whether they are ORION's own names for things or ordinary words to translate. Every entry carries its reason, and the instrument reads the list out on every run so an allowance is never silent. Loans are a second class: a whole English word that a language keeps on purpose, recorded in tools/dir-labels-confidence.json and repeated here so the survivors count measures untranslated prose rather than deliberate words.",
  "tokens": [
   {
    "token": "esc",
@@ -310,6 +310,134 @@
    "token": "utf",
    "class": "abbreviation",
    "reason": "a format, protocol or unit abbreviation, printed the same in every language; translating it would make it wrong rather than local"
+  }
+ ],
+ "loans": [
+  {
+   "lang": "ca",
+   "key": "dir_documents",
+   "token": "Documents",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "de",
+   "key": "dir_downloads",
+   "token": "Downloads",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "de",
+   "key": "dir_videos",
+   "token": "Videos",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "fr",
+   "key": "dir_documents",
+   "token": "Documents",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "fy",
+   "key": "dir_downloads",
+   "token": "Downloads",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "lb",
+   "key": "dir_downloads",
+   "token": "Downloads",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "nl",
+   "key": "dir_downloads",
+   "token": "Downloads",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "ca",
+   "key": "dir_notes",
+   "token": "Notes",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "ceb",
+   "key": "dir_desktop",
+   "token": "Desktop",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "de",
+   "key": "dir_desktop",
+   "token": "Desktop",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "en",
+   "key": "dir_projects",
+   "token": "Projects",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "en",
+   "key": "dir_desktop",
+   "token": "Desktop",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "en",
+   "key": "dir_home",
+   "token": "Home",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "en",
+   "key": "dir_notes",
+   "token": "Notes",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "haw",
+   "key": "dir_home",
+   "token": "Home",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "id",
+   "key": "dir_desktop",
+   "token": "Desktop",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "lb",
+   "key": "dir_desktop",
+   "token": "Desktop",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "ms",
+   "key": "dir_desktop",
+   "token": "Desktop",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "mt",
+   "key": "dir_desktop",
+   "token": "Desktop",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "ro",
+   "key": "dir_desktop",
+   "token": "Desktop",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "tl",
+   "key": "dir_desktop",
+   "token": "Desktop",
+   "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
   }
  ]
 }

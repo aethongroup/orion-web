@@ -107,5 +107,980 @@
    ],
    "reason": "The record supplies Kurmanji in Latin letters and this pack is Sorani in Arabic script - the same mismatch that made four Kurdish fills be taken back out on 2026-12-09. Nothing landed: the five rows stay gaps until the language agent writes them in the pack's own script. A Kurdish folder name in the wrong alphabet is worse than an English one, because it looks finished."
   }
+ ],
+ "records": [
+  {
+   "file": "tools/dir-labels-source.csv",
+   "keys": [
+    "dir_documents",
+    "dir_pictures",
+    "dir_downloads",
+    "dir_music",
+    "dir_videos"
+   ],
+   "values": 490,
+   "written": 489,
+   "kept": 484
+  },
+  {
+   "file": "tools/dir-labels-source-extra.csv",
+   "keys": [
+    "dir_projects",
+    "dir_desktop",
+    "dir_home",
+    "dir_notes"
+   ],
+   "values": 392,
+   "written": 118,
+   "kept_pack": 117,
+   "loans": 14
+  }
+ ],
+ "extra_unconfirmed": [
+  "am",
+  "ceb",
+  "eo",
+  "fy",
+  "ha",
+  "haw",
+  "ht",
+  "ig",
+  "ku",
+  "la",
+  "lb",
+  "mg",
+  "ny",
+  "ps",
+  "rw",
+  "sd",
+  "sm",
+  "sn",
+  "so",
+  "tl",
+  "xh",
+  "yi",
+  "yo",
+  "zu"
+ ],
+ "extra_loans": [
+  {
+   "lang": "ca",
+   "key": "dir_notes",
+   "value": "Notes",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "ceb",
+   "key": "dir_desktop",
+   "value": "Desktop",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "de",
+   "key": "dir_desktop",
+   "value": "Desktop",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "en",
+   "key": "dir_projects",
+   "value": "Projects",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "en",
+   "key": "dir_desktop",
+   "value": "Desktop",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "en",
+   "key": "dir_home",
+   "value": "Home",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "en",
+   "key": "dir_notes",
+   "value": "Notes",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "haw",
+   "key": "dir_home",
+   "value": "Home",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "id",
+   "key": "dir_desktop",
+   "value": "Desktop",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "lb",
+   "key": "dir_desktop",
+   "value": "Desktop",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "ms",
+   "key": "dir_desktop",
+   "value": "Desktop",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "mt",
+   "key": "dir_desktop",
+   "value": "Desktop",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "ro",
+   "key": "dir_desktop",
+   "value": "Desktop",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  },
+  {
+   "lang": "tl",
+   "key": "dir_desktop",
+   "value": "Desktop",
+   "reason": "the language keeps the English word for this folder; recorded as a loan, not hidden"
+  }
+ ],
+ "kept_pack": [
+  {
+   "lang": "af",
+   "key": "dir_desktop",
+   "pack": "Werkskerm",
+   "record": "Lessenaar",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "am",
+   "key": "dir_home",
+   "pack": "ቤት",
+   "record": "መነሻ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "az",
+   "key": "dir_home",
+   "pack": "Ev",
+   "record": "Əsas",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "be",
+   "key": "dir_home",
+   "pack": "дадому",
+   "record": "Хатняя",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "be",
+   "key": "dir_notes",
+   "pack": "Заўвагі",
+   "record": "Нататкі",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "bn",
+   "key": "dir_home",
+   "pack": "বাড়ি",
+   "record": "হোম",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "bs",
+   "key": "dir_home",
+   "pack": "Dom",
+   "record": "Početna",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ca",
+   "key": "dir_home",
+   "pack": "a casa",
+   "record": "Inici",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ceb",
+   "key": "dir_home",
+   "pack": "Balay",
+   "record": "Home",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ceb",
+   "key": "dir_notes",
+   "pack": "Mga nota",
+   "record": "Mga Nota",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "cs",
+   "key": "dir_home",
+   "pack": "Domov",
+   "record": "Domů",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "cy",
+   "key": "dir_desktop",
+   "pack": "Penbwrdd",
+   "record": "Bwrdd Gwaith",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "de",
+   "key": "dir_home",
+   "pack": "Heim",
+   "record": "Startseite",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "el",
+   "key": "dir_home",
+   "pack": "Σπίτι",
+   "record": "Αρχική",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "es",
+   "key": "dir_home",
+   "pack": "Hogar",
+   "record": "Inicio",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "et",
+   "key": "dir_home",
+   "pack": "Kodu",
+   "record": "Avaleht",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "fa",
+   "key": "dir_desktop",
+   "pack": "دسکتاپ",
+   "record": "میزکار",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "fa",
+   "key": "dir_home",
+   "pack": "صفحه اصلی",
+   "record": "خانه",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "fa",
+   "key": "dir_notes",
+   "pack": "یادداشت ها",
+   "record": "یادداشت‌ها",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "fi",
+   "key": "dir_home",
+   "pack": "Kotiin",
+   "record": "Koti",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "fi",
+   "key": "dir_notes",
+   "pack": "Huomautuksia",
+   "record": "Muistiinpanot",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "fr",
+   "key": "dir_home",
+   "pack": "Maison",
+   "record": "Accueil",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "fr",
+   "key": "dir_notes",
+   "pack": "Remarques",
+   "record": "Notes",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "fy",
+   "key": "dir_home",
+   "pack": "Thús",
+   "record": "Start",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "gl",
+   "key": "dir_home",
+   "pack": "Casa",
+   "record": "Inicio",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "gu",
+   "key": "dir_home",
+   "pack": "ઘર",
+   "record": "હોમ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "haw",
+   "key": "dir_notes",
+   "pack": "Nā memo",
+   "record": "Nā Memo",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "he",
+   "key": "dir_desktop",
+   "pack": "שולחן עבודה",
+   "record": "שולחן העבודה",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "he",
+   "key": "dir_home",
+   "pack": "בַּיִת",
+   "record": "בית",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "hi",
+   "key": "dir_home",
+   "pack": "घर",
+   "record": "होम",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "hi",
+   "key": "dir_notes",
+   "pack": "टिप्पणियाँ",
+   "record": "नोट्स",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ht",
+   "key": "dir_desktop",
+   "pack": "Biwo",
+   "record": "Biro",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ht",
+   "key": "dir_home",
+   "pack": "Lakay",
+   "record": "Akèy",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "hu",
+   "key": "dir_home",
+   "pack": "Otthon",
+   "record": "Kezdőlap",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "hu",
+   "key": "dir_notes",
+   "pack": "Megjegyzések",
+   "record": "Jegyzetek",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "hy",
+   "key": "dir_home",
+   "pack": "Տուն",
+   "record": "Սկիզբ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "id",
+   "key": "dir_home",
+   "pack": "Rumah",
+   "record": "Beranda",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ig",
+   "key": "dir_notes",
+   "pack": "Ihe ndetu",
+   "record": "Ndetu",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "is",
+   "key": "dir_desktop",
+   "pack": "Skjáborð",
+   "record": "Skrifborð",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "is",
+   "key": "dir_notes",
+   "pack": "Skýringar",
+   "record": "Athugasemdir",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "it",
+   "key": "dir_home",
+   "pack": "Casa",
+   "record": "Home",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ja",
+   "key": "dir_home",
+   "pack": "家",
+   "record": "ホーム",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ja",
+   "key": "dir_notes",
+   "pack": "注意事項",
+   "record": "メモ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "kk",
+   "key": "dir_home",
+   "pack": "Үй",
+   "record": "Басты бет",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "kk",
+   "key": "dir_notes",
+   "pack": "Ескертпелер",
+   "record": "Жазбалар",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "km",
+   "key": "dir_home",
+   "pack": "ផ្ទះ",
+   "record": "ដើម",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "kn",
+   "key": "dir_home",
+   "pack": "ಮನೆ",
+   "record": "ಮುಖಪುಟ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ko",
+   "key": "dir_desktop",
+   "pack": "데스크톱",
+   "record": "바탕 화면",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ko",
+   "key": "dir_home",
+   "pack": "집",
+   "record": "홈",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ku",
+   "key": "dir_home",
+   "pack": "Xane",
+   "record": "ماڵەوە",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ku",
+   "key": "dir_notes",
+   "pack": "Têbînî",
+   "record": "تێبینیەکان",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ky",
+   "key": "dir_desktop",
+   "pack": "Иш столу",
+   "record": "Иш тактасы",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ky",
+   "key": "dir_home",
+   "pack": "Үй",
+   "record": "Башкы бет",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "la",
+   "key": "dir_notes",
+   "pack": "Notae",
+   "record": "Adnotationes",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "lb",
+   "key": "dir_home",
+   "pack": "Doheem",
+   "record": "Start",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "lo",
+   "key": "dir_desktop",
+   "pack": "ເດັສທັອບ",
+   "record": "ເດສະທັອບ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "lo",
+   "key": "dir_home",
+   "pack": "ບ້ານ",
+   "record": "ໜ້າຫຼັກ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "lt",
+   "key": "dir_home",
+   "pack": "Pradžia",
+   "record": "Pagrindinis",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "mg",
+   "key": "dir_desktop",
+   "pack": "Birao",
+   "record": "Latabatra",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "mg",
+   "key": "dir_home",
+   "pack": "an-trano",
+   "record": "Fandraisana",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "mg",
+   "key": "dir_notes",
+   "pack": "-tsoratra",
+   "record": "Naoty",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "mk",
+   "key": "dir_home",
+   "pack": "Дома",
+   "record": "Почетна",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ml",
+   "key": "dir_home",
+   "pack": "വീട്",
+   "record": "ഹോം",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "mn",
+   "key": "dir_desktop",
+   "pack": "Дэлгэц",
+   "record": "Ажлын талбар",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "mn",
+   "key": "dir_home",
+   "pack": "Гэр",
+   "record": "Нүүр",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "mr",
+   "key": "dir_home",
+   "pack": "घर",
+   "record": "होम",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ms",
+   "key": "dir_home",
+   "pack": "Rumah",
+   "record": "Utama",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "my",
+   "key": "dir_home",
+   "pack": "အိမ်",
+   "record": "ပင်မ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ne",
+   "key": "dir_home",
+   "pack": "घर",
+   "record": "गृह",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "nl",
+   "key": "dir_home",
+   "pack": "Thuis",
+   "record": "Start",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "nl",
+   "key": "dir_notes",
+   "pack": "Opmerkingen",
+   "record": "Notities",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ny",
+   "key": "dir_desktop",
+   "pack": "Pakompyuta",
+   "record": "Desikito",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "pa",
+   "key": "dir_home",
+   "pack": "ਘਰ",
+   "record": "ਹੋਮ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "pl",
+   "key": "dir_home",
+   "pack": "Dom",
+   "record": "Strona główna",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ps",
+   "key": "dir_desktop",
+   "pack": "ډیسټاپ",
+   "record": "ډیسکټاپ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "pt",
+   "key": "dir_desktop",
+   "pack": "Área de trabalho",
+   "record": "Área de Trabalho",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "pt",
+   "key": "dir_home",
+   "pack": "Lar",
+   "record": "Início",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ru",
+   "key": "dir_home",
+   "pack": "Дом",
+   "record": "Главная",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ru",
+   "key": "dir_notes",
+   "pack": "Примечания",
+   "record": "Заметки",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "rw",
+   "key": "dir_home",
+   "pack": "Murugo",
+   "record": "Ahabanza",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sd",
+   "key": "dir_home",
+   "pack": "گهر",
+   "record": "گھر",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sd",
+   "key": "dir_notes",
+   "pack": "نوٽس",
+   "record": "نوٽون",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "si",
+   "key": "dir_home",
+   "pack": "නිවස",
+   "record": "මුල් පිටුව",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sl",
+   "key": "dir_home",
+   "pack": "domov",
+   "record": "Domov",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sl",
+   "key": "dir_notes",
+   "pack": "Opombe",
+   "record": "Zapiski",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sm",
+   "key": "dir_notes",
+   "pack": "Fa'amatalaga",
+   "record": "Faamatalaga",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "so",
+   "key": "dir_notes",
+   "pack": "Xusuusin",
+   "record": "Qoraallo",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sq",
+   "key": "dir_home",
+   "pack": "Shtëpi",
+   "record": "Kryefaqja",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sq",
+   "key": "dir_notes",
+   "pack": "Shënime",
+   "record": "Shënimet",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sr",
+   "key": "dir_desktop",
+   "pack": "Radna površina",
+   "record": "Радна површина",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sr",
+   "key": "dir_home",
+   "pack": "Хоме",
+   "record": "Почетна",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sr",
+   "key": "dir_notes",
+   "pack": "Напомене",
+   "record": "Белешке",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sw",
+   "key": "dir_desktop",
+   "pack": "Eneo-kazi",
+   "record": "Eneo la Kazi",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sw",
+   "key": "dir_home",
+   "pack": "Nyumbani",
+   "record": "Mwanzo",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "sw",
+   "key": "dir_notes",
+   "pack": "Vidokezo",
+   "record": "Madokezo",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ta",
+   "key": "dir_home",
+   "pack": "வீடு",
+   "record": "முகப்பு",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "te",
+   "key": "dir_notes",
+   "pack": "గమనికలు",
+   "record": "నోట్స్",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "tg",
+   "key": "dir_desktop",
+   "pack": "Мизи кории",
+   "record": "Мизи корӣ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "tg",
+   "key": "dir_home",
+   "pack": "Хона",
+   "record": "Асосӣ",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "th",
+   "key": "dir_home",
+   "pack": "บ้าน",
+   "record": "หน้าแรก",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "th",
+   "key": "dir_notes",
+   "pack": "หมายเหตุ",
+   "record": "บันทึก",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "tl",
+   "key": "dir_home",
+   "pack": "Bahay",
+   "record": "Home",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "tr",
+   "key": "dir_home",
+   "pack": "Ev",
+   "record": "Giriş",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "uk",
+   "key": "dir_home",
+   "pack": "додому",
+   "record": "Головна",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "uk",
+   "key": "dir_notes",
+   "pack": "Примітки",
+   "record": "Нотатки",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "ur",
+   "key": "dir_home",
+   "pack": "گھر",
+   "record": "ہوم",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "uz",
+   "key": "dir_home",
+   "pack": "Uy",
+   "record": "Asosiy",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "xh",
+   "key": "dir_home",
+   "pack": "Ekhaya",
+   "record": "Ikhaya",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "yi",
+   "key": "dir_desktop",
+   "pack": "דעסקטאָפּ",
+   "record": "טיש",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "yi",
+   "key": "dir_notes",
+   "pack": "הערות",
+   "record": "נאטיצן",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "yo",
+   "key": "dir_desktop",
+   "pack": "Ojú-iṣẹ",
+   "record": "Ojú-iṣẹ́",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "yo",
+   "key": "dir_home",
+   "pack": "Ile",
+   "record": "Ilé",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "zh-CN",
+   "key": "dir_home",
+   "pack": "家",
+   "record": "主页",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "zh-CN",
+   "key": "dir_notes",
+   "pack": "笔记",
+   "record": "便笺",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "zh-TW",
+   "key": "dir_home",
+   "pack": "家",
+   "record": "首頁",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "zh-TW",
+   "key": "dir_notes",
+   "pack": "筆記",
+   "record": "記事本",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  },
+  {
+   "lang": "zu",
+   "key": "dir_desktop",
+   "pack": "Ideskithophu",
+   "record": "Idesktophu",
+   "reason": "the pack already carried its own word for this folder, and a shipping translation wins over a fresh proposal"
+  }
+ ],
+ "flags": [
+  {
+   "lang": "ku",
+   "key": "dir_desktop",
+   "value": "ڕوومێز",
+   "note": "the language agent flagged its own word: a coined Sorani term rather than a borrowed one, so it is either exactly right or it reads as invented. Shipped as unconfirmed."
+  },
+  {
+   "lang": "mt",
+   "key": "dir_desktop",
+   "value": "Desktop",
+   "note": "Maltese keeps Desktop and Proġetti, which is the Maltese convention but reads as an oversight in a diff. Recorded as a loan and listed for a native reader."
+  }
  ]
 }

@@ -1,0 +1,76 @@
+{
+ "product": "ORION",
+ "purpose": "English text for the 11 keys that 85 of 97 packs carry and en.json does not have, recovered from the translations themselves. Reconstructed original, not translation. Not written to en.json: this is for approval.",
+ "method": "Read the same key in de, fr, ar, ja and tr. Where all five say the same thing, the English follows them. Where they disagree, the disagreement is recorded in the flags field instead of being settled here.",
+ "keys": [
+  {
+   "key": "lic_1",
+   "recovered": "ORION simulator license, version 1",
+   "evidence": "de 'ORION-Simulatorlizenz, Version 1' | fr 'Licence simulateur ORION, version 1' | ar 'رخصة محاكاة ORION، الإصدار 1' | ja 'ORION シミュレーター ライセンス、バージョン 1' | tr 'ORION simülatör lisansı, sürüm 1'",
+   "flags": "none"
+  },
+  {
+   "key": "lic_2",
+   "recovered": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "evidence": "all five agree clause by clause; de 'simuliertes Betriebssystem', fr 'système d'exploitation simulé', ar 'نظام تشغيل محاكى', ja 'シミュレートされたオペレーティング システム', tr 'simüle edilmiş bir işletim sistemi'",
+   "flags": "none"
+  },
+  {
+   "key": "lic_3",
+   "recovered": "2. Everything you create (files, notes, settings) is stored only on this device, in this browser or app profile. DATUM does not receive it.",
+   "evidence": "de 'nur auf diesem Gerät, in diesem Browser oder App-Profil gespeichert. DATUM erhält es nicht' | fr 'stocké uniquement sur cet appareil... DATUM ne le reçoit pas' | ar 'على هذا الجهاز فقط... DATUM لا يستلمها' | ja 'このデバイス...にのみ保存されます。DATUM はそれを受信しません' | tr 'yalnızca bu cihazda... DATUM bunu almıyor'",
+   "flags": "none"
+  },
+  {
+   "key": "lic_4",
+   "recovered": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "evidence": "de 'Browser-Sprachdienst' | fr 'service vocal de navigateur' | ar 'خدمة الكلام في المتصفح' | ja 'ブラウザの音声サービス' | tr 'tarayıcı konuşma hizmeti'; all five also agree on 'does not track you'",
+   "flags": "none"
+  },
+  {
+   "key": "lic_5",
+   "recovered": "4. The software is provided as is, without warranty. The Windows app is not code-signed, so Windows may warn you before running it.",
+   "evidence": "de 'ohne Gewährleistung... nicht codesigniert... kann Windows Sie vor der Ausführung warnen' | fr 'sans garantie... non signée par code' | ar 'دون أي ضمان... ليس موقعًا بالرمز' | ja '保証はありません... コード署名されていない' | tr 'garanti olmaksızın... kod imzalı olmadığından'",
+   "flags": "none"
+  },
+  {
+   "key": "lic_6",
+   "recovered": "5. You can erase everything at any time from Settings, Reset ORION.",
+   "evidence": "de 'über „Einstellungen“ und „ORION zurücksetzen“' | fr 'depuis Paramètres, Réinitialiser ORION' | ar 'من الإعدادات، أو إعادة ضبط ORION' | ja '[設定]、[ORION のリセット]' | tr 'Ayarlar, ORION'u Sıfırla'; the two menu labels are the app's own controls, which is why the mk and am packs carry them in English",
+   "flags": "none"
+  },
+  {
+   "key": "int_code",
+   "recovered": "Terminal and code",
+   "evidence": "de 'Terminal und Code' | tr 'Terminal ve kod' | fr 'Borne et code' | ar 'المحطة والرمز' | ja '端子とコード'",
+   "flags": "DISAGREEMENT on the first word. German and Turkish say Terminal, French says Borne (a kiosk or terminal), Arabic says station, Japanese says 端子 which is an electrical terminal, not a computer one. Two of five support 'Terminal'; the other three are readings of the same idea. My pick is 'Terminal and code', and the Japanese pack has a translation error here whatever the English turns out to be."
+  },
+  {
+   "key": "int_company",
+   "recovered": "Company apps",
+   "evidence": "de 'Unternehmens-Apps' | fr 'Applications d'entreprise' | ar 'تطبيقات الشركة' | ja '企業アプリ' | tr 'Şirket uygulamaları'",
+   "flags": "none"
+  },
+  {
+   "key": "int_files",
+   "recovered": "Files",
+   "evidence": "de 'Dateien' | fr 'Fichiers' | ar 'ملفات' | ja 'ファイル' | tr 'Dosyalar'",
+   "flags": "none"
+  },
+  {
+   "key": "int_numbers",
+   "recovered": "Numbers and system",
+   "evidence": "de 'Zahlen und System' | fr 'Numéros et système' | ar 'الأرقام والنظام' | ja '数字とシステム' | tr 'Sayılar ve sistem'",
+   "flags": "none"
+  },
+  {
+   "key": "int_write",
+   "recovered": "Writing",
+   "evidence": "de 'Schreiben' | ar 'كتابة' | tr 'Yazma' | ja '書き込み' | fr 'En écrivant'",
+   "flags": "MILD DISAGREEMENT on the form, not the meaning. Four are nouns meaning writing; French is the gerund 'while writing'. The other four int_ keys are noun phrases, so 'Writing' fits the set."
+  }
+ ],
+ "other_finding": {
+  "note": "The same run shows 14 English keys that no pack carries at all, so nothing is translated for them: ap_advanced, ap_all_sixteen, ap_glass, ap_grouping, ap_orion_window, ap_show_fewer, ap_start_from, ap_taskbar_position, ap_taskbar_skin, ap_window_interior, boot_load, boot_merge, boot_ready, perm_https. Not touched, reported only."
+ }
+}

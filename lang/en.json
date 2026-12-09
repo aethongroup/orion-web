@@ -978,5 +978,16 @@
  "ap_glass": "Glass",
  "ap_orion_window": "ORION window",
  "ap_window_interior": "Window interior",
- "perm_https": "Camera and microphone need this page opened over https. Use the https address."
+ "perm_https": "Camera and microphone need this page opened over https. Use the https address.",
+ "lic_1": "ORION simulator license, version 1",
+ "lic_2": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+ "lic_3": "2. Everything you create (files, notes, settings) is stored only on this device, in this browser or app profile. DATUM does not receive it.",
+ "lic_4": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+ "lic_5": "4. The software is provided as is, without warranty. The Windows app is not code-signed, so Windows may warn you before running it.",
+ "lic_6": "5. You can erase everything at any time from Settings, Reset ORION.",
+ "int_code": "Terminal and code",
+ "int_company": "Company apps",
+ "int_files": "Files",
+ "int_numbers": "Numbers and system",
+ "int_write": "Writing"
 }

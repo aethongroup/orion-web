@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v357",
+ "build": "orion-web-v358",
  "notes": [
+  {
+   "en": "Launcher: an installed program wears its own icon in the launcher too. The launcher's app rows and its pinned tiles were drawing from the built-in icon set only, so a program from apps.d showed the generic default there while its desktop tile was right; both now ask the registry entry first, exactly as the desktop tile does.",
+   "ar": "المشغّل: البرنامج المثبَّت يحمل أيقونته في المشغّل أيضًا. صفوف التطبيقات والمربّعات المثبّتة في المشغّل كانت ترسم من مجموعة الأيقونات المدمجة وحدها، فكان برنامج من apps.d يظهر بالرمز العام بينما مربّعه على سطح المكتب صحيح؛ وكلاهما يسأل مدخل السجل أوّلًا الآن، كما يفعل مربّع سطح المكتب."
+  },
   {
    "en": "One lane, one toast. The greeting and the first-run notice both fire at boot, so the notice now waits for the lane to empty instead of stacking under the greeting and landing on the first tile row. Measured across the whole boot: never more than one pill in the lane, the greeting first, the notice after it, and the lane empty at the end.",
    "ar": "مسار واحد وتنبيه واحد. التحية وتنبيه التشغيل الأول يظهران معًا عند الإقلاع، فصار التنبيه ينتظر خلوّ المسار بدل أن يصطفّ تحت التحية ويهبط على أوّل صفّ من المربّعات. ومقيسًا على الإقلاع كله: لا يزيد ما في المسار على تنبيه واحد أبدًا، التحية أولًا ثم التنبيه بعدها، والمسار فارغ في النهاية."
@@ -127,8 +131,8 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "2a0fdf826ccf3b62139bc631f6b26c56d834c4eb8e7648603109171489517515",
- "indexBytes": 1343536,
- "stamp": "orion-web-v357",
- "buildDigest": "e4b4aaf2e307"
+ "indexSha256": "bf4902d040619bf6a5ca594930468d8e6c242e6e9513da4282b4b9d6cec48775",
+ "indexBytes": 1343930,
+ "stamp": "orion-web-v358",
+ "buildDigest": "39be89e0c601"
 }

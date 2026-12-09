@@ -229,7 +229,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
     const code = fn.slice(0, -5);
     let d;
-    try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { continue; }
+    try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { fails.push('lang/' + fn + ' does not parse, so this check skipped it: ' + e.message); continue; }
     for (const [k, v] of Object.entries(d)) {
       if (typeof v !== 'string') continue;
       const e0 = typeof enAll[k] === 'string' ? enAll[k] : '';
@@ -264,7 +264,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   const fam = ch => { const o = ch.codePointAt(0); for (const [n, r] of FAM) for (const [a,b] of r) if (o >= a && o <= b) return n; return null; };
   for (const fn of readdirSync(join(root, 'lang'))) {
     if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
-    let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { continue; }
+    let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { fails.push('lang/' + fn + ' does not parse, so this check skipped it: ' + e.message); continue; }
     const counts = {};
     for (const v of Object.values(d)) { if (typeof v !== 'string') continue;
       for (const ch of v) { const f = fam(ch); if (f && !SHARED.has(ch.codePointAt(0))) counts[f] = (counts[f]||0)+1; } }
@@ -304,7 +304,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   for (const fn of readdirSync(join(root, 'lang'))) {
     if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
     const code = fn.slice(0, -5);
-    let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { continue; }
+    let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { fails.push('lang/' + fn + ' does not parse, so this check skipped it: ' + e.message); continue; }
     const letters = Object.values(d).filter(v => typeof v === 'string').join('').match(/\p{L}/gu) || [];
     if (letters.length < 40) continue;
     const latin = letters.filter(isLatin).length;
@@ -559,7 +559,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     for (const f of readdirSync(join(root, 'lang'))) {
       if (!f.endsWith('.json') || f === 'index.json' || f === 'en.json') continue;
       if (latinScript.has(f.replace('.json', ''))) continue;
-      let pack; try { pack = JSON.parse(readFileSync(join(root, 'lang', f), 'utf8')); } catch { continue; }
+      let pack; try { pack = JSON.parse(readFileSync(join(root, 'lang', f), 'utf8')); } catch (e) { fails.push('lang/' + f + ' does not parse, so the Latin-leak scan skipped it: ' + e.message); continue; }
       for (const [k, v] of Object.entries(pack)) {
         if (typeof v !== 'string' || !v.trim()) continue;
         const latin = (v.match(/[A-Za-z]/g) || []).length, all = (v.match(/\p{L}/gu) || []).length || 1;

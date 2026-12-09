@@ -36,7 +36,8 @@ const files = {};
 for (const abs of out) {
   const rel = abs.replace(/^\//, '');
   if (rel === 'manifest-files.json') continue;
-  files[rel] = createHash('sha256').update(readFileSync(join(root, rel))).digest('hex');
+  try { files[rel] = createHash('sha256').update(readFileSync(join(root, rel))).digest('hex'); }
+  catch (e) { console.error('files-list FAILED: cannot hash ' + rel + ' (' + e.message + ') - a manifest that cannot read a file it lists would ship a tree it never measured'); process.exit(1); }
 }
 // fingerprint: one hash over the sorted path:hash lines, so a change to any byte in the tree changes
 // it, and two builds with the same fingerprint serve the same bytes.
@@ -51,5 +52,8 @@ try {
   const bj = JSON.parse(readFileSync(join(root, 'build.json'), 'utf8'));
   bj.files = out.length;
   writeFileSync(join(root, 'build.json'), JSON.stringify(bj, null, 1) + '\n');
-} catch (e) { console.log('files-list: build.json not updated: ' + e.message); }
+} catch (e) {
+  console.error('files-list FAILED: build.json could not be updated (' + e.message + '). The file count in it would be the previous build\'s, so the manifest and the tree would disagree and check-tree would fail on a file this step wrote.');
+  process.exit(1);
+}
 console.log('files-list: ' + out.length + ' paths -> /files.txt, ' + manifest.count + ' hashed -> /manifest-files.json (build ' + manifest.build + ', fingerprint ' + fingerprint.slice(0, 12) + ')');

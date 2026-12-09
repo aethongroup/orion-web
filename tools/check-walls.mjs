@@ -361,7 +361,10 @@ const failures = [];
 // the ratio it measured. A label is allowed to stay at its recorded ratio; it is not allowed to get
 // worse, and a label that was not in the baseline is not allowed to appear below 4.5:1 at all.
 const baseline = (() => {
-  try { return JSON.parse(readFileSync(BASELINE, 'utf8')).labels || []; } catch { return []; }
+  try { return JSON.parse(readFileSync(BASELINE, 'utf8')).labels || []; } catch (e) {
+    console.log('check-walls: contrast baseline unreadable (' + e.message + ') - treating every label as new, which is the stricter reading');
+    return [];
+  }
 })();
 // Arabic labels come back with and without their diacritics depending on which dictionary entry
 // rendered them, so compare labels with the diacritics stripped and the spacing collapsed.
@@ -615,7 +618,10 @@ if (RECORD) {
   // A partial record (--walls=201,202) merges, so two halves still make one complete record.
   let prev = [];
   if (WALLS.length !== ALL_WALLS.length) {
-    try { prev = JSON.parse(readFileSync(BASELINE, 'utf8')).labels || []; } catch { prev = []; }
+    try { prev = JSON.parse(readFileSync(BASELINE, 'utf8')).labels || []; } catch (e) {
+      console.error('check-walls FAILED: a partial --record could not read the existing baseline (' + e.message + '), so writing would silently drop every entry this run did not measure');
+      process.exit(1);
+    }
   }
   const key = (r) => JSON.stringify(Object.keys(r).filter((k) => k !== 'ratio').sort().map((k) => [k, r[k]]));
   const fresh = new Set(recorded.map(key));

@@ -735,6 +735,7 @@
 /assets/w6/weather-l.svg
 /auth/index.html
 /boot.html
+/build.json
 /favicon-16.png
 /favicon-32.png
 /icon-1024.png

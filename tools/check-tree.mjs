@@ -553,7 +553,9 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
         // A path is not prose either. "Notes are stored in ~/Notes." is a translated sentence whose
         // only Latin is a directory name, and flagging it teaches the next person to add an exemption
         // instead of translating. Paths are scrubbed the same way placeholder slots are.
-        for (const m of (v.replace(/<[^<>]{1,40}>/g, ' ').replace(/[~]?\/[^\s]*/g, ' ').match(/[A-Za-z][A-Za-z0-9_.:\/-]{1,}/g) || [])) {
+        // A command in a code span is not prose either: `help` typed into a terminal is the command's
+        // name, and translating it would break the instruction.
+        for (const m of (v.replace(/<[^<>]{1,40}>/g, ' ').replace(/[~]?\/[^\s]*/g, ' ').replace(/`[^`]{1,60}`/g, ' ').match(/[A-Za-z][A-Za-z0-9_.:\/-]{1,}/g) || [])) {
           if (exempt.has(m) || exemptLower.has(m.toLowerCase())) continue;
           flagged.push(f.replace('.json', '') + '|' + k + '|' + m);
         }
@@ -602,6 +604,24 @@ try {
   if (fp !== man.fingerprint) fails.push('manifest fingerprint does not recompute from its own entries');
 } catch (e) {
   fails.push('manifest-files.json is missing or unreadable: ' + e.message);
+}
+// Two identifiers, two jobs, and they must agree with each other and with the page. The stamp is
+// compared for equality by every consumer (APK, ISO, the published-surface audit), so its shape is a
+// contract: orion-web-vNNN. The build is the content digest and nothing parses it.
+try {
+  const ver = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
+  const bj = JSON.parse(readFileSync(join(root, 'build.json'), 'utf8'));
+  const pageStamp = (html.match(/orion-web-v[0-9a-z]+/) || [null])[0];
+  if (!/^orion-web-v\d+$/.test(ver.stamp || '')) fails.push('version.json stamp "' + (ver.stamp || '') + '" is not orion-web-vNNN - consumers compare this string, its shape is a contract');
+  if (pageStamp !== ver.stamp) fails.push('index.html carries ' + pageStamp + ' but version.json says ' + ver.stamp);
+  if (bj.stamp !== ver.stamp) fails.push('build.json stamp ' + bj.stamp + ' does not match version.json stamp ' + ver.stamp);
+  if (bj.build !== ver.buildDigest) fails.push('build.json build ' + bj.build + ' is not the content digest in version.json (' + ver.buildDigest + ')');
+  if (bj.digest !== ver.indexSha256) fails.push('build.json digest does not match version.json indexSha256');
+  if (bj.bytes !== ver.indexBytes) fails.push('build.json bytes ' + bj.bytes + ' does not match version.json indexBytes ' + ver.indexBytes);
+  const listed = readFileSync(join(root, 'files.txt'), 'utf8').trim().split('\n').filter(Boolean).length;
+  if (bj.files !== listed) fails.push('build.json files ' + bj.files + ' does not match files.txt (' + listed + ')');
+} catch (e) {
+  fails.push('build.json is missing or unreadable: ' + e.message);
 }
 if (fails.length) {
   console.error('check-tree FAILED:');

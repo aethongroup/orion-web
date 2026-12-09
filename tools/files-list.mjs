@@ -45,4 +45,11 @@ const fingerprint = createHash('sha256')
   .digest('hex');
 const manifest = { build: version.build || null, fingerprint, count: Object.keys(files).length, files };
 writeFileSync(join(root, 'manifest-files.json'), JSON.stringify(manifest, null, 0) + '\n');
+// build.json's file count is this list's count: it runs after stamp-build, so the count stamped there
+// is the previous deploy's. One number, one writer.
+try {
+  const bj = JSON.parse(readFileSync(join(root, 'build.json'), 'utf8'));
+  bj.files = out.length;
+  writeFileSync(join(root, 'build.json'), JSON.stringify(bj, null, 1) + '\n');
+} catch (e) { console.log('files-list: build.json not updated: ' + e.message); }
 console.log('files-list: ' + out.length + ' paths -> /files.txt, ' + manifest.count + ' hashed -> /manifest-files.json (build ' + manifest.build + ', fingerprint ' + fingerprint.slice(0, 12) + ')');

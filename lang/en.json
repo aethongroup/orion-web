@@ -742,7 +742,7 @@
  "seed_music": "Audio playback is not part of this build yet.",
  "seed_note": "Notes are stored as files in ~/Notes.",
  "seed_note_name": "First note",
- "seed_welcome": "Welcome to ORION, {v1}.\n\nThis is a real file in your ORION home folder. Open it from Files, edit it, and the change is kept after a reload.\n\nTry the Terminal: type help.",
+ "seed_welcome": "Welcome to ORION, {v1}.\n\nThis is a real file in your ORION home folder. Open it from Files, edit it, and the change is kept after a reload.\n\nTry the Terminal: type `help`.",
  "sess": "Session",
  "setting": "setting",
  "setting_2": "Setting",

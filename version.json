@@ -1,7 +1,11 @@
 {
- "version": "0.3.14",
- "build": "orion-web-v438",
+ "version": "0.3.15",
+ "build": "orion-web-v440",
  "notes": [
+  {
+   "en": "The home grid's bottom edge dissolves instead of cutting. While there is more to scroll, the grid fades out over its last 26 px, so a section heading that reaches the edge sinks into it rather than being sliced by the scroll box, and the scroll hint below wears the panel's own glass, ends exactly on that edge and carries a hairline along it.",
+   "ar": "حافة شبكة الرئيسية تذوب بدل أن تقطع. ما دام ثمّة مزيد للتمرير تتلاشى الشبكة في آخر ٢٦ بكسل منها، فيهبط عنوان القسم الذي يبلغ الحافة داخلها بدل أن يقطعه صندوق التمرير، ويحمل زرّ التمرير تحتها زجاج اللوحة نفسه وينتهي على تلك الحافة تمامًا ويمرّ عليها خطّ شعريّ."
+  },
   {
    "en": "Monograms keep their marks. The tile letter was drawn in whichever system font the machine had first, at 15px, with no Arabic family named and no language on the element, so a letter carrying a hamza or dots could lose them: إيون and إكسكيب drew a bare stroke. The monogram now names Arabic-capable families first, carries its own language and direction, and takes its letter as one whole character instead of half of one. Measured at the monogram size, every mark got more ink: the dots on ظ and غ from 3 and 2 pixels to 7, ش from 10 to 16, and the hamza on إ from 9 to 13.",
    "ar": "الحروف الأولى في المربعات تحتفظ بعلاماتها. كان حرف المربع يُرسم بأول خط يجده الجهاز، بحجم 15، دون تسمية أي خط عربي ودون لغة على العنصر، فيمكن أن تفقد الحروف همزاتها ونقاطها: إيون وإكسكيب كانا يُرسمان خطًّا مجرّدًا. الآن يسمّي الحرف خطوطًا عربية أولًا، ويحمل لغته واتجاهه، ويأخذ حرفه كاملًا لا نصفه. وبالقياس على حجم المربع، زاد حبر كل علامة: نقاط ظ وغ من ٣ و٢ بكسل إلى ٧، وش من ١٠ إلى ١٦، وهمزة إ من ٩ إلى ١٣."
@@ -259,9 +263,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "0cb7f8a3147dbefd2a5456d323135c1b4bc64a1cebf9126402d3fc382fdc41fe",
- "indexBytes": 1387397,
- "stamp": "orion-web-v438",
- "buildDigest": "210da9071a94",
+ "indexSha256": "c031aef0a379a09b0b17fda2b1bf3654d28c0ac15b04ac1e131f22bbe1b3791b",
+ "indexBytes": 1388147,
+ "stamp": "orion-web-v440",
+ "buildDigest": "6c6ead98b669",
  "updated": "2026-12-09T12:21:00.732Z"
 }

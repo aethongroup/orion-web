@@ -1,0 +1,4 @@
+{
+ "why": "A pl_ form carrying {n} is rendered as the whole line, with the number substituted into it, instead of getting the numeral\nprefixed. That is how a zero form says 'no cores' / 'dim creiddiau' / 'nav logu' without a number in front of it.\nIt is a decision per key, not a translation choice, so the set is recorded here and check-tree fails when a form\ncarries {n} without being listed, and when a listed form no longer carries it. Empty today: no pack uses it yet,\nand that emptiness is the proof the change is a no-op for every language that keeps a bare noun.",
+ "keys": []
+}

@@ -370,6 +370,25 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
      every pack would print 97 forever, be wrong about 90 of them, and teach everyone to skip the line. A number
      that never moves is a number nobody looks at. */
   const hasZero = (c) => { try { return new Intl.PluralRules(c).resolvedOptions().pluralCategories.includes('zero'); } catch (e) { return false; } };
+  /* Which plural forms are whole lines. A {n} in a pl_ form changes how every list in the shell renders that count,
+     so the set is a decision recorded in a file, and it is held in both directions: an unlisted {n} is a render
+     nobody decided on, and a listed form that lost its {n} is a decision that quietly stopped being true. */
+  {
+    const found = [];
+    for (const c of packs) {
+      let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', c + '.json'), 'utf8')); } catch (e) { continue; }
+      for (const [k, v] of Object.entries(d)) if (k.startsWith('pl_') && typeof v === 'string' && v.includes('{n}')) found.push(c + '|' + k);
+    }
+    let wl = null; try { wl = JSON.parse(readFileSync(join(root, 'tools', 'plural-whole-lines.json'), 'utf8')); } catch (e) { wl = null; }
+    if (!wl || !Array.isArray(wl.keys)) fails.push('tools/plural-whole-lines.json is missing or has no keys list - a plural form that renders as a whole line is a decision, and an undecided one changes every count in the shell');
+    else {
+      const undecided = found.filter((x) => !wl.keys.includes(x));
+      const staleW = wl.keys.filter((x) => !found.includes(x));
+      for (const x of undecided) fails.push('lang/' + x.split('|')[0] + '.json has {n} in ' + x.split('|')[1] + ', which renders that count as a whole line: record it in tools/plural-whole-lines.json with the reason, or take the {n} out');
+      for (const x of staleW) fails.push('tools/plural-whole-lines.json lists ' + x + ' as a whole-line form, and it no longer carries {n} - delete the line so the record stays true');
+      if (found.length) console.log('check-tree: plural whole lines - ' + found.length + ' recorded: ' + found.slice(0, 6).join(', '));
+    }
+  }
   const noZero = packs.filter((c) => hasZero(c) && PL0.some((k) => (allowedBy[c] || []).includes(k)));
   const unread = packs.filter((c) => { try { new Intl.PluralRules(c); return false; } catch (e) { return true; } });
   if (noZero.length) console.log('check-tree: zero forms missing - ' + noZero.length + ' languages that have a zero category carry no zero form: ' + noZero.join(', ') + (unread.length ? ' (' + unread.length + ' pack code(s) Intl did not recognise, so their category is unknown, not absent: ' + unread.join(', ') + ')' : ''));

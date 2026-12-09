@@ -394,3 +394,24 @@ because a pack is merged at boot and a runtime switch does not reload it. Measur
 a language has to boot the language, and any measurement of a script has to use a value that could not
 already be there - a probe whose token is already in the list tests nothing, and a probe that writes a
 100%-Latin value into a pack tests the skip rule, not the ceiling.
+
+## A plural form may be the whole line (2026-12-09)
+
+The standalone count always prefixed the numeral to the pack's noun, with one hardcoded exception for Arabic
+and Hebrew at one and two. That shape cannot express a zero form: "no cores", "dim creiddiau" and
+"nav logu" are complete negative sentences, and a numeral in front of them reads as machine output.
+
+The counter now follows the rule the sentence counter one function down already uses: a form containing
+{n} is the whole line with the number substituted into it, a form without {n} keeps the numeral in
+front. It is the same convention, not a second one, and the substituted number goes through numF so an
+Arabic sentence keeps Arabic digits.
+
+Nothing in any pack carries {n} today, and that is the point rather than an accident: check-tree holds
+the set of whole-line forms against tools/plural-whole-lines.json and fails when a form carries {n}
+without being recorded there, or when a recorded one loses it. A {n} changes how every list in the shell
+renders that count, so it is a decision with a file behind it, the same way the wanted list cannot grow
+past what was opened.
+
+The Arabic and Hebrew one-and-two exception is left exactly where it was. It is the same idea hardcoded,
+and collapsing it into the new rule is a behaviour change in a counter every list uses: its own change,
+its own proof, not a passenger on this one.

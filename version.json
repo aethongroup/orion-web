@@ -1,7 +1,11 @@
 {
  "version": "0.3.3",
- "build": "orion-web-v424",
+ "build": "orion-web-v425",
  "notes": [
+  {
+   "en": "The launcher grid now stops 26px above the dock instead of 14px. At 1280x800 the scroll box ended four pixels above the dock's top edge, so the row it cut landed four pixels above the bar and read as tiles hidden behind it. Measured: the gap is 16px now, and a cut row sits clear of the bar.",
+   "ar": "شبكة المشغّل صارت تتوقف 26 بكسل فوق الشريط بدل 14. عند 1280×800 كان صندوق التمرير ينتهي أربعة بكسلات فوق حافة الشريط، فالصف المقطوع كان يقع فوق الشريط بأربعة بكسلات ويُقرأ كأيقونات مخفيّة خلفه. القياس: الفجوة الآن 16 بكسل، والصف المقطوع يقع واضحًا فوق الشريط."
+  },
   {
    "en": "The launcher now tells the truth about what it hides. If the grid can scroll, the more chevron is visible; it can no longer sit laid out at opacity 0, taking its place on the grid edge and saying nothing. The chevron asks the browser's own question first - scrollHeight against clientHeight - instead of rebuilding the geometry, and the hide is immediate rather than deferred, so a probe that scrolls the grid to its end and back cannot read a chevron that describes the position it has already left. A gate measures both halves at five sizes, including the 1280x691 window that found it: scrolls means visible, does not scroll means hidden.",
    "ar": "المشغّل صار يقول الحقيقة عمّا يخفيه. إذا أمكن تمرير الشبكة فسهم «المزيد» ظاهر، ولم يبقَ ممكنًا أن يبقى مرسومًا بشفافية صفر، آخذًا مكانه على حدّ الشبكة ولا يقول شيئًا. السهم يسأل سؤال المتصفح نفسه أولًا — scrollHeight مقابل clientHeight — بدل أن يعيد بناء الهندسة، والإخفاء صار فوريًا لا مؤجَّلًا، فلا يقرأ فاحصٌ مرّر الشبكة إلى آخرها ثم أعادها سهمًا يصف موضعًا غادرته. وبوابة تقيس الوجهين عند خمسة أحجام، منها نافذة 1280×691 التي وجدت العيب: إن مرّرت فالسهم ظاهر، وإن لم تمرّر فالسهم مخفي."
@@ -207,9 +211,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "d866185f89bbe4c08ba1db7e6c1b116a16f971a52ad33ab9cafb1ce715272739",
- "indexBytes": 1377398,
- "stamp": "orion-web-v424",
- "buildDigest": "918bb82a3dda",
+ "indexSha256": "272fd4beaed6902c5f7d9a01c698fa6f6cbbbf2622d01f9fac95caf4233d83cb",
+ "indexBytes": 1377805,
+ "stamp": "orion-web-v425",
+ "buildDigest": "c489d44ec49b",
  "updated": "2026-12-09T12:21:00.732Z"
 }

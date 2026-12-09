@@ -8692,8 +8692,14 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
      grid's columns, and is shown whenever the measurement says content sits below the fold. It used to
      be a phone-only stylesheet rule, so a laptop whose grid scrolled 51 px showed nothing at all. */
   try{var host=m.offsetParent||document.getElementById('os')||document.body,hr=host.getBoundingClientRect();
-   m.style.left=Math.round(r.left-hr.left)+'px';m.style.width=Math.round(r.width)+'px';m.style.right='auto';
-   m.style.top=Math.round(Math.min(r.bottom,visH)-hr.top-9)+'px';m.style.bottom='auto';}catch(e){}
+   /* At the right end of the grid's edge, and outside the panel when the window has room for it: the
+      centre column's label sits directly above a centred pill, and the last column's label sits on the
+      grid's edge, so a pill inside the panel read as that tile's own dropdown however much contrast it
+      had. Outside the panel it belongs to nothing but the grid's edge. On a phone there is no room
+      beside the panel, so it stays at the right end of the edge, where the label row does not reach. */
+   var outX=r.right+10, outside=(outX+44+12)<(hr.left+hr.width), edge=Math.min(r.bottom,visH);
+   m.style.left=Math.round((outside?outX:r.left+(r.width-44)/2)-hr.left)+'px';m.style.width='44px';m.style.right='auto';
+   m.style.top=Math.round((outside?edge-9:edge+2)-hr.top)+'px';m.style.bottom='auto';}catch(e){}
   if(more){clearTimeout(m._hid);m.style.display='flex';m.style.opacity='1';m._hid=0}
   else if(m.style.opacity==='1'){if(!m._hid)m._hid=setTimeout(function(){try{
     var r2=g.getBoundingClientRect(),k2=g.children,lb2=k2&&k2.length?k2[k2.length-1].getBoundingClientRect().bottom:0;

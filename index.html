@@ -298,7 +298,11 @@ table.pt td,table.pt th{padding:6px 4px;border-bottom:1px solid var(--line);text
 /* Motion and spacing the user asked for ("light and quick", icons not touching), kept as variables so a look can change them.
    The window opens in a short fade and small rise with no blur: a blur filter on a large moving layer is the costly part on a phone's
    WebView, and it was the slowest thing in the old 320 ms spring. */
-:root{--dur-open:.16s;--hg-gx-m:12px;--hg-gy-m:22px;--hg-gx:28px;--hg-gy:28px}
+:root{--dur-open:.16s;--hg-gx-m:0px;--hg-gy-m:0px;--hg-gx:0px;--hg-gy:0px}
+/* The icon grid sits edge to edge, on the phone and on the desktop: the tiles are the spacing, and a gap between them is
+   space he asked not to have ("مش عايز مسافات", 2026-12-10 19:19). The four values stay variables so a look can set them
+   without touching the rules that use them, and each tile keeps its own padding, so the icons still breathe inside the
+   block while the tiles themselves touch. */
 @media(max-width:560px){:root{--hg-gx:var(--hg-gx-m);--hg-gy:var(--hg-gy-m)}}
 html[data-look=aurora]{--r:18px}html[data-look=ember]{--r:10px}html[data-look=void]{--r:6px;--glass:rgba(8,8,12,.78);--line:rgba(255,255,255,.18)}
 html.light[data-look=void]{--glass:rgba(255,255,255,.9);--line:rgba(0,0,0,.28)}

@@ -38,9 +38,9 @@
    "commit": "newest deployment 457d1e13 at 2026-12-10T13:14:09.613155Z records 8fc4366f740b"
   },
   "almahdy-staging": {
-   "id": "ff985adc-b8ef-4581-9810-4b8430eba38c",
-   "created_on": "2026-12-10T13:10:49.458054Z",
-   "commit": "anonymous"
+   "id": "5ae2b66d-459d-43ad-838b-c5aa231d6030",
+   "created_on": "2026-12-10T14:52:31.622407Z",
+   "commit": "newest deployment 5ae2b66d at 2026-12-10T14:52:31.622407Z records no commit (and says commit_dirty), reported to main 2026-12-10; baselined so the alarm stops repeating the same deployment"
   },
   "lucid-aethon": {
    "id": "15b41595-4804-462d-ae87-bf18c5a6d0e7",

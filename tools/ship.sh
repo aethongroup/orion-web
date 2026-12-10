@@ -53,6 +53,11 @@ node tools/check-walls.mjs --quiet
 # tile unreachable at 684x412, 1280x747 and 1440x841 while every gate in this file was green. A gate
 # that is not in the path passes by not running.
 PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py
+# Icon plates: no app mark may carry a background shape. The user's rule is that every program is
+# transparent with shape-only icons, and a plate, a disc or a bezel behind the glyph is the same defect
+# as a tint. On 2026-12-10 all thirteen looks shipped one and no gate could see it, because a plate is
+# valid SVG and renders perfectly. Wired in while it was still red, so the artwork cannot land around it.
+node tools/check-icon-plates.mjs
 # The commit the upload carries is read from git, never typed by a person: a flag someone can forget is
 # a flag that will be forgotten. See the block below for how the upload is given it.
 

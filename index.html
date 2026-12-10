@@ -295,6 +295,11 @@ table.pt td,table.pt th{padding:6px 4px;border-bottom:1px solid var(--line);text
 .off{background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#6b7694}
 /* ===== ORION 0.2 ===== */
 :root{--spring:cubic-bezier(.2,1.15,.3,1);--ease:cubic-bezier(.4,0,.2,1)}
+/* Motion and spacing the user asked for ("light and quick", icons not touching), kept as variables so a look can change them.
+   The window opens in a short fade and small rise with no blur: a blur filter on a large moving layer is the costly part on a phone's
+   WebView, and it was the slowest thing in the old 320 ms spring. */
+:root{--dur-open:.16s;--hg-gx-m:12px;--hg-gy-m:22px;--hg-gx:28px;--hg-gy:28px}
+@media(max-width:560px){:root{--hg-gx:var(--hg-gx-m);--hg-gy:var(--hg-gy-m)}}
 html[data-look=aurora]{--r:18px}html[data-look=ember]{--r:10px}html[data-look=void]{--r:6px;--glass:rgba(8,8,12,.78);--line:rgba(255,255,255,.18)}
 html.light[data-look=void]{--glass:rgba(255,255,255,.9);--line:rgba(0,0,0,.28)}
 html.tt *,html.tt{transition:background-color .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)!important}
@@ -347,8 +352,8 @@ html[dir=rtl] #surf{transform:translateX(-50%)}
 .sh-w small{font-size:.72em;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* windows */
 .win{box-shadow:0 22px 60px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.14);transform-origin:50% 100%}
-.win.opening{animation:wopen .32s var(--spring)}
-@keyframes wopen{from{transform:scale(.88) translateY(18px);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:blur(0)}}
+.win.opening{animation:wopen var(--dur-open) var(--ease)}
+@keyframes wopen{from{transform:scale(.97) translateY(8px);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:699px){.win{max-height:calc(100% - 80px)}}
 /* modal / gate */
 #modal{z-index:9800}
@@ -1643,7 +1648,7 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
   body.narrowside .mxw #mwsys,body.narrowside .mxw #mxnote{display:block}
   /* the home grid: four columns of labelled tiles under the top bar, the widget stack below it */
   .homegrid{position:absolute;left:12px;right:12px;top:calc(var(--topbar) + 10px + env(safe-area-inset-top));
-    display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;z-index:2;pointer-events:auto}
+    display:grid;grid-template-columns:repeat(4,1fr);gap:var(--hg-gy-m) var(--hg-gx-m);z-index:2;pointer-events:auto}
   /* the desktop wallpaper is dark in every theme, but light theme makes the page text dark, so the
      labels inherited a colour that vanished into the wallpaper. They carry their own colour here. */
   .homegrid .hg{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;border:0;background:none;
@@ -1669,7 +1674,7 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
        visibly above the bar to read as "scroll for more" instead of "the bar is covering this". */
     bottom:calc(var(--dockh, 96px) + 26px + env(safe-area-inset-bottom));
     overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px;scrollbar-width:thin;
-    grid-template-columns:repeat(auto-fill,104px);gap:18px 8px;justify-items:center}
+    grid-template-columns:repeat(auto-fill,104px);gap:var(--hg-gy) var(--hg-gx);justify-items:center}
   .homegrid .hg{padding:8px 4px;border-radius:12px;color:var(--tx)}
   .homegrid .hg:hover{background:rgba(255,255,255,.06)}
   .homegrid .hg img,.homegrid .hg svg{width:52px;height:52px}
@@ -1763,7 +1768,7 @@ html.light #gmore{background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,va
  /* 10px is the floor: below it a label stops being readable, and only there does it ellipsis */
  .homegrid .hg span{font-size:10px;line-height:1.2;max-width:100%}
 }
-.homegrid{grid-auto-rows:auto;row-gap:10px;padding-bottom:10px}
+.homegrid{grid-auto-rows:auto;row-gap:var(--hg-gy);padding-bottom:10px}
 .homegrid .hg img,.homegrid .hg svg{width:36px;height:36px}
 .homegrid .hg span{font-size:10.5px;line-height:1.15;max-width:70px}}
 @media (prefers-reduced-motion:reduce){#gmore svg{animation:none}}
@@ -4219,6 +4224,9 @@ function buildHomeGrid(){
   try{progScan()}catch(e){console.warn('apps.d: scan failed, built-in apps only',e)}
   try{progBundled()}catch(e){console.warn('apps.d: the bundled registry could not be read',e)}
   var ids=(typeof appIds==='function')?appIds():Object.keys(APPDEF);
+  /* The desktop holds only the shortcuts the user pinned (the same pins the dock shows and Settings edits); every other app is one
+     click away in the launcher. A window-less wallpaper with a few chosen icons is what he asked for, and the launcher already lists all of them. */
+  try{const _pn=pins();ids=_pn.filter(function(id){return ids.indexOf(id)>=0})}catch(e){}
   if(!ids.length)console.warn('buildHomeGrid: APPDEF is empty, launcher grid built with no tiles');
   /* the launcher is grouped by what the app is for, not by which system it came from: one ORION
      mixes what Windows, macOS and Linux each do, so the categories are the same four everywhere and
@@ -4244,7 +4252,7 @@ function buildHomeGrid(){
   var heads=order.filter(function(c){return groups[c]&&groups[c].length}).map(function(c){
    var head='';try{head=t('grp_'+c)}catch(e){head=c}
    return '<div class="hgcat" data-g="'+c+'" style="grid-column:1/-1">'+esc(head)+'</div>'}).join('');
-  g.innerHTML=ids.map(tile).join('')+heads;
+  g.innerHTML=ids.map(tile).join('');
   g.querySelectorAll('.hg').forEach(function(b){b.onclick=function(){try{openApp(b.dataset.a)}catch(e){}}});
   /* place the grid from the real top bar, so it can never sit under it at any width */
   try{
@@ -4257,7 +4265,7 @@ function buildHomeGrid(){
      g.style.top=Math.round(br.bottom-dr.top+24)+'px';
      /* the widget column is anchored to the right edge and its left edge moves with the window, so the
         launcher's width is measured against it rather than fixed: a card must never sit on a tile. */
-    }else{g.style.top='';g.style.maxWidth=''}
+    }else{g.style.top=Math.round(br.bottom-dr.top+14)+'px';g.style.maxWidth=''}
     if(innerWidth>560){g.style.left='';g.style.right='';g.style.insetInlineStart='28px'}
     else{g.style.left='';g.style.right='';g.style.insetInlineStart=''}
    }
@@ -5536,7 +5544,7 @@ const MXD={snap:1,assist:1,fly:1,anim:1,power:'balanced',dnd:0,focus:'',night:0,
  s_apps:1,s_set:1,s_files:1,s_notes:1,s_calc:1,s_cmd:1,s_clip:1,s_win:1,s_act:1,autolock:0,hc:0,rm:0,bigcur:0,clk24:1,secs:0,batpct:1,
  dockpos:'bottom',hide:0,dsize:48,badges:1,mag:1,stage:0,capfmt:'png',minws:2,mute:{},sqhist:[]};
 function mx(k){const m=S.settings.mx||(S.settings.mx={});return m[k]===undefined?MXD[k]:m[k]}
-function mxset(k,v){(S.settings.mx||(S.settings.mx={}))[k]=v;save();mxApply(k)}
+function mxset(k,v){(S.settings.mx||(S.settings.mx={}))[k]=v;save();mxApply(k);if(k==='pins'){try{buildHomeGrid()}catch(e){}}}
 /* Screen wake lock: the shell asks the browser to keep the display on while the setting is on.
    The platform drops the lock whenever the page is hidden, so it is asked for again on return. */
 let WAKE=null,WAKEWARN=0;
@@ -9264,7 +9272,7 @@ body{overscroll-behavior:none}
    100px minimum so the grid still reads as one rhythm in English. */
 /* the floor lives on the tile, not on the row: a row floor of 100px made every category heading cost a
    whole tile row on the launcher's wide layout, so a heading sat 90px above its own tiles. */
-.homegrid{grid-auto-rows:max-content;column-gap:8px;row-gap:8px;padding-bottom:4px;align-content:start}
+.homegrid{grid-auto-rows:max-content;column-gap:var(--hg-gx);row-gap:var(--hg-gy);padding-bottom:4px;align-content:start}
 .homegrid .hg{width:104px;height:auto;min-height:100px;justify-content:flex-start;align-items:center;padding:8px 2px 6px;gap:6px}
 .homegrid .hg img,.homegrid .hg svg{width:52px;height:52px;flex:none}
 /* A label wraps at a space, never inside a word: a mid-word break with no hyphen reads as a typo.
@@ -9362,7 +9370,7 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 </style>
 <style id="hgridphone">
 @media (max-width:430px){
- .homegrid{grid-auto-rows:auto!important;row-gap:10px!important;padding-bottom:12px!important}
+ .homegrid{grid-auto-rows:auto!important;row-gap:var(--hg-gy)!important;column-gap:var(--hg-gx)!important;padding-bottom:12px!important}
  .homegrid .hg img,.homegrid .hg svg{width:36px!important;height:36px!important}
  .homegrid .hg span{font-size:10.5px;line-height:1.15;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
  /* a 70px label box broke German words in the middle ("Einstellunge/n", "Medienplaye/r") because the

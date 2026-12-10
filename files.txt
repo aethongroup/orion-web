@@ -2,6 +2,7 @@
 /BUILD-NOTES.md
 /LUCID-ASSISTANT.md
 /OPENING-SCREEN.md
+/README.md
 /_headers
 /_redirects
 /apple-touch-icon.png

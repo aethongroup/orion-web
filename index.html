@@ -3903,6 +3903,21 @@ function openLauncher(focusSearch){const l=document.createElement('div');l.id='l
    launcher down: a file that cannot be used is skipped with a reason in the console, never thrown. */
 const APPS_D='/usr/share/orion/apps.d';
 const PROGS={list:[],bad:[]};
+/* The installed system owns the launcher: orion_host.py answers /api/health with orion_host:1 and serves
+   /api/apps. On the web nothing answers either path, and a Pages 404 is an HTML document, so only a 2xx
+   whose body says orion_host:1 counts as the host being there. The answer is cached: one question per load. */
+let HOST=null,hostAsk=null,lastProgWin=null;
+function hostPresent(){
+ if(HOST!==null)return Promise.resolve(HOST);
+ if(hostAsk)return hostAsk;
+ hostAsk=fetch('/api/health',{cache:'no-store'}).then(function(r){return r.ok?r.json():null})
+  .then(function(j){HOST=!!(j&&Number(j.orion_host)===1)})
+  .catch(function(){HOST=false})
+  .then(function(){hostAsk=null;
+   try{if(lastProgWin&&lastProgWin.body&&lastProgWin.body.isConnected)renderProg(lastProgWin)}catch(e){}
+   return HOST});
+ return hostAsk;
+}
 function progStrings(){try{
  if(typeof L==='undefined'||!L)return;L.en=L.en||{};L.ar=L.ar||{};
  Object.assign(L.en,{prog_installed:'Installed program',prog_kind:'Kind',prog_exec:'Runs from',prog_opens:'Opens',
@@ -3910,13 +3925,15 @@ function progStrings(){try{
   prog_kind_app:'App',prog_kind_cmd:'Command',prog_kind_media:'Media app',prog_kind_system:'System tool',prog_kind_other:'Program',
   prog_runs_elsewhere:'This program runs on the installed system. This build can show it and open its folder, but it cannot start it.',
   prog_gone:'This program is no longer on disk.',prog_launch_failed:'The installed system did not answer, so this build cannot start it.',
-  prog_no_registry:'The list of installed programs could not be read, so this build shows its own apps only.'});
+  prog_no_registry:'The list of installed programs could not be read, so this build shows its own apps only.',
+  prog_launch_elsewhere:'Starts on the installed system'});
  Object.assign(L.ar,{prog_installed:'برنامج مثبَّت',prog_kind:'النوع',prog_exec:'يشتغل من',prog_opens:'يفتح',
   prog_size:'حجم الملف',prog_where:'المجلد',prog_open_folder:'افتح مجلده',prog_run:'تشغيل',
   prog_kind_app:'تطبيق',prog_kind_cmd:'أمر',prog_kind_media:'تطبيق وسائط',prog_kind_system:'أداة نظام',prog_kind_other:'برنامج',
   prog_runs_elsewhere:'هذا البرنامج يعمل على النظام المثبَّت. هذه النسخة تعرضه وتفتح مجلده، لكنها لا تشغّله.',
   prog_gone:'هذا البرنامج لم يعد على القرص.',prog_launch_failed:'لم يجب النظام المثبَّت، فهذه النسخة لا تستطيع تشغيله.',
-  prog_no_registry:'تعذّرت قراءة قائمة البرامج المثبَّتة، فهذه النسخة تعرض تطبيقاتها وحدها.'});
+  prog_no_registry:'تعذّرت قراءة قائمة البرامج المثبَّتة، فهذه النسخة تعرض تطبيقاتها وحدها.',
+  prog_launch_elsewhere:'يبدأ من النظام المثبَّت'});
 }catch(e){}}
 /* exec is a path, or a bare command name looked for where a system looks for commands */
 function progExecPath(ex){
@@ -4059,6 +4076,7 @@ function progGlyph(p){
 }
 function renderProg(win){
  const b=win.body;if(!b)return;
+ lastProgWin=win;
  let p=null;try{p=PROGS.list.find(function(x){return x.id===win.app})}catch(e){}
  if(!p){
   b.innerHTML='<div style="padding:22px 24px;color:var(--tx2)">'+esc(t('prog_gone'))+'</div>';
@@ -4088,27 +4106,41 @@ function renderProg(win){
   (openRow?row(t('prog_opens'),openRow):'')+
   (sz?row(t('prog_size'),ltr(sz)):'')+
   (dir?row(t('prog_where'),ltr(dir)):'')+
-  '<p style="color:var(--tx2);font-size:.9em;line-height:1.5;margin:14px 0 0">'+esc(t('prog_runs_elsewhere'))+'</p>'+
+  (HOST===false?'<p id="progelse" style="color:var(--tx2);font-size:.9em;line-height:1.5;margin:14px 0 0">'+esc(t('prog_runs_elsewhere'))+'</p>':'')+
   (bundled?'':'<div style="display:flex;gap:8px;margin-top:16px">'+
    '<button class="btn" id="progdir">'+esc(t('prog_open_folder'))+'</button>'+
-   (here?'<button class="btn pri" id="progrun">'+esc(t('prog_run'))+'</button>':'')+
+   (here?progRunControl():'')+
   '</div>')+'</div></div>';
  const ob=b.querySelector('#progdir');
  if(ob)ob.onclick=function(){try{openApp('files',{path:dir})}catch(e){}};
  const rb=b.querySelector('#progrun');
- if(rb)rb.onclick=function(){rb.disabled=true;progLaunch(p).then(function(r){rb.disabled=false;if(!r||!r.ok)toast(t('prog_launch_failed'))})};
+ if(rb&&rb.tagName==='BUTTON')rb.onclick=function(){rb.disabled=true;progLaunch(p).then(function(r){rb.disabled=false;
+  if(!r||!r.ok)toast(t(r&&r.why==='no-host'?'prog_launch_elsewhere':'prog_launch_failed'))})};
+}
+/* Honest at the point of the click: with no host there is no launcher to press, so the tile says where
+   the launcher lives instead of offering a button that posts into a void. It is a statement, not an error:
+   nothing is broken on the web. Where the host answers, the button is the button. */
+function progRunControl(){
+ if(HOST===false)return '<span id="progrun" role="status" style="display:inline-flex;align-items:center;gap:7px;'+
+  'padding:7px 12px;border-radius:9px;border:1px dashed var(--line);background:rgba(var(--acRGB),.08);'+
+  'color:var(--tx2);font-size:.88em">'+esc(t('prog_launch_elsewhere'))+'</span>';
+ return '<button class="btn pri" id="progrun">'+esc(t('prog_run'))+'</button>';
 }
 /* the installed system owns the launch. The shell posts the registry id to /api/apps and never a path, so a
    tile cannot name a file: the host resolves the id and refuses anything with a slash or a leading dot. */
 function progLaunch(p){
  const id=String((p&&p.id)||'');
  if(!id||id.indexOf('/')>=0||id.charAt(0)==='.')return Promise.resolve({ok:false,why:'bad-id'});
- try{
-  return fetch('/api/apps',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:'launch',app:id})})
-   .then(function(r){return {ok:!!r.ok,status:r.status}})
-   .catch(function(e){return {ok:false,why:'unreachable'}});
- }catch(e){return Promise.resolve({ok:false,why:'unreachable'})}
+ return hostPresent().then(function(up){
+  if(!up)return {ok:false,why:'no-host'};
+  try{
+   return fetch('/api/apps',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:'launch',app:id})})
+    .then(function(r){return {ok:!!r.ok,status:r.status}})
+    .catch(function(e){return {ok:false,why:'unreachable'}});
+  }catch(e){return {ok:false,why:'unreachable'}}
+ });
 }
+try{hostPresent()}catch(e){}
 function buildHomeGrid(){
  try{
   var d=document.getElementById('desktop');

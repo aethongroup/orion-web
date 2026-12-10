@@ -690,6 +690,7 @@
 "prog_kind_media": "authored",
 "prog_kind_other": "authored",
 "prog_kind_system": "authored",
+"prog_launch_elsewhere": "authored",
 "prog_launch_failed": "authored",
 "prog_no_registry": "authored",
 "prog_open_folder": "authored",

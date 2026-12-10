@@ -1,0 +1,10 @@
+{
+  "why": "Paths served by the installed system's own host (orion_host.py in aethongroup/orion-os), not by a Pages Function. A relative fetch to one of these reaches the Pages origin when the page is served from the web, where nothing answers it. Listed here so the check names them instead of passing them, and so nobody writes a Pages Function that pretends to launch a local program.",
+  "host_paths": {
+    "/api/apps": "GET and POST are both served by orion_host.py (do_GET /api/apps lists apps.d, do_POST /api/apps runs cmd=launch). Only reachable when the page is served by the host itself.",
+    "/api/health": "GET /api/health is served by orion_host.py and answers {\"orion_host\":1}. The same path on another project is that project's own handler.",
+    "/api/fs/list": "served by orion_host.py",
+    "/api/fs/read": "served by orion_host.py",
+    "/api/open": "served by orion_host.py"
+  }
+}

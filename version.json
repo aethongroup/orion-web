@@ -1,7 +1,11 @@
 {
- "version": "0.3.15",
- "build": "orion-web-v441",
+ "version": "0.3.16",
+ "build": "orion-web-v444",
  "notes": [
+  {
+   "en": "The launcher stops cutting a row. Where the grid has more below it, its box is rounded down to the last row that fits whole, so the edge falls in the gap after that row and the scroll hint below it reads as a footer instead of a lid over half a row of labels. Between 561 and 900 px the widget column stays, in a compact form, and the tiles keep the phone launcher's 40 px icons: making the window wider used to remove the widgets and shrink the tiles, which was a step down at the moment the shell calls itself a desktop. Fewer, bigger tiles beside the widgets is the trade.",
+   "ar": "شبكة التطبيقات لم تعد تقطع صفًّا. حين يكون تحتها مزيد يُقرَّب صندوقها إلى آخر صفٍّ يتّسع كاملًا، فتقع الحافة في الفراغ بعد ذلك الصف، ويُقرأ زرّ التمرير تحتها كتذييل لا كغطاء على نصف صفٍّ من الأسماء. وبين ٥٦١ و٩٠٠ بكسل يبقى عمود الودجات في صورة مضغوطة، وتحتفظ المربعات بأيقونات ٤٠ بكسل نفسها التي في مصرّف الهاتف: توسيع النافذة كان يُذهب الودجات ويصغّر المربعات، وهو هبوط في اللحظة التي يسمّي فيها النظام نفسه سطح مكتب. مربعات أقلّ وأكبر إلى جانب الودجات هو المقايضة."
+  },
   {
    "en": "The home grid's bottom edge dissolves instead of cutting. While there is more to scroll, the grid fades out over its last 44 px, so a section heading that reaches the edge sinks into it rather than being sliced by the scroll box, and the scroll hint below wears the panel's own glass, ends exactly on that edge and carries a hairline along it.",
    "ar": "حافة شبكة الرئيسية تذوب بدل أن تقطع. ما دام ثمّة مزيد للتمرير تتلاشى الشبكة في آخر ٤٤ بكسل منها، فيهبط عنوان القسم الذي يبلغ الحافة داخلها بدل أن يقطعه صندوق التمرير، ويحمل زرّ التمرير تحتها زجاج اللوحة نفسه وينتهي على تلك الحافة تمامًا ويمرّ عليها خطّ شعريّ."
@@ -263,9 +267,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "e080d8f446ad261748a8d270579fb64a8c676b1bf7729738b02db3be231bb9b7",
- "indexBytes": 1388399,
- "stamp": "orion-web-v441",
- "buildDigest": "3be0f2bfe51c",
+ "indexSha256": "b162565cc48862d15972d7507c1b455967a433042b88215aa3acc29ceb4cc4b5",
+ "indexBytes": 1393656,
+ "stamp": "orion-web-v444",
+ "buildDigest": "0fb73ecd0364",
  "updated": "2026-12-09T12:21:00.732Z"
 }

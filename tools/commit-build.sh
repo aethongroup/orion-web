@@ -14,8 +14,15 @@ echo "commit-build: $(git log --oneline -1)"
 
 # Every ship gets a tag, so a pin can name something a person can resolve without fetching a live page.
 # The shell's version otherwise exists only in version.json, which the shell itself serves.
+#
+# NO_TAG=1 skips the tag, and ship.sh sets it: a tag has to name a build that shipped, so it is only
+# written after the deploy has been verified and the deployment's own record has been read back.
+# Before that ordering existed the tag was written here, before the upload, and a failed deploy left
+# a tag naming a page that was never served.
 TAG="v$(node -e 'process.stdout.write(String(require("./version.json").build).replace(/^.*-v/,""))')"
-if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null 2>&1; then
+if [ "${NO_TAG:-0}" = "1" ]; then
+  echo "commit-build: NO_TAG=1, so $TAG is not tagged yet - ship.sh tags it after the deploy is proved"
+elif git rev-parse -q --verify "refs/tags/$TAG" >/dev/null 2>&1; then
   echo "commit-build: tag $TAG already exists"
 else
   git tag "$TAG" && echo "commit-build: tagged $TAG"

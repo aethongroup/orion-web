@@ -1,6 +1,6 @@
 {
- "why": "The ratchet check-packs measures against: the English key count each shipped pack carried when this file was written, and the reference size those counts were measured against. A pack below its number lost a translation; a reference size that differs means a new English string appeared and this file has to be refreshed in a commit that says which one. Rewritten on 2026-12-09 for the provenance label swap: lng_prov_seeded left the reference and lng_prov_reviewed took its place, so the reference stayed 1,052 keys and no pack's count moved. Regenerate with: node tools/check-packs.mjs --write-baseline",
- "ref": 1052,
+ "why": "The ratchet check-packs measures against: the English key count each shipped pack carried when this file was written, and the reference size those counts were measured against. A pack below its number lost a translation; a reference size that differs means a new English string appeared and this file has to be refreshed in a commit that says which one. Rewritten on 2026-12-09 for the provenance label swap: lng_prov_seeded left the reference and lng_prov_reviewed took its place, so the reference stayed 1,052 keys and no pack's count moved. Regenerate with: node tools/check-packs.mjs --write-baseline Refreshed on 2026-12-10 for one new English string, prog_launch_elsewhere: the program tile says the program starts on the installed system instead of offering a launch the web cannot perform. No pack gained or lost a key, so every count here is unchanged and only the reference moved, 1,052 to 1,053.",
+ "ref": 1053,
  "written": "2026-12-09",
  "counts": {
   "af": 975,

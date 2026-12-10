@@ -1,6 +1,6 @@
 {
  "version": "0.3.15",
- "build": "orion-web-v441",
+ "build": "orion-web-v442",
  "notes": [
   {
    "en": "The home grid's bottom edge dissolves instead of cutting. While there is more to scroll, the grid fades out over its last 44 px, so a section heading that reaches the edge sinks into it rather than being sliced by the scroll box, and the scroll hint below wears the panel's own glass, ends exactly on that edge and carries a hairline along it.",
@@ -263,9 +263,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "e080d8f446ad261748a8d270579fb64a8c676b1bf7729738b02db3be231bb9b7",
- "indexBytes": 1388399,
- "stamp": "orion-web-v441",
- "buildDigest": "3be0f2bfe51c",
+ "indexSha256": "20344cd9eb5f47a72e6cdd2248add6f53f196b04b7c5c82e341e0c99cd8a453d",
+ "indexBytes": 1390236,
+ "stamp": "orion-web-v442",
+ "buildDigest": "429a1f486b81",
  "updated": "2026-12-09T12:21:00.732Z"
 }

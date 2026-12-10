@@ -9165,7 +9165,12 @@ html[data-bar="10"] #mdock.shell-bar .msep2{display:block;width:14px;background:
 /* safe area + keyboard: nothing under the notch or the gesture bar, and the bottom chrome lifts above the soft keyboard */
 :root{--kb:0px}
 #mdock{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--kb,0px)))!important}
-#launcher .sm{padding-bottom:calc(var(--smbottom,84px) + max(0px,var(--kb,0px)))}
+#launcher .sm{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(var(--smbottom,84px) + max(0px,var(--kb,0px)) + env(safe-area-inset-bottom))}
+/* Why the insets are here: this is the last rule that sets the phone start menu's padding, so it is
+   the one that decides where the card starts and ends. Measured on 2026-12-10 with a 47px status-bar
+   inset and a 34px gesture-bar inset, the card began at 15px - its search field under the clock - and
+   the dock, which does add the inset, rose 34px to overlap the card's last row by 23px. Zero inset
+   leaves both numbers exactly as they were. */
 .win .wb{scroll-padding-bottom:calc(var(--kb,0px) + 12px)}
 body{overscroll-behavior:none}
 #launcher .smcard{width:min(560px,100%);height:100%;max-height:none;border-radius:20px}

@@ -43,7 +43,14 @@ const raw = readFileSync(indexPath, 'utf8');
 // the digest names the bytes, with the stamp normalised out, so the counter moving does not change it
 const token = createHash('sha256').update(normalize(raw), 'utf8').digest('hex').slice(0, 12);
 
-const stamp = (src) => src.replace(STAMP, stampName).replace(VER, '?v=' + n);
+// One product, one version. The page used to carry its own hand-written `const VER='0.3.3'` while
+// version.json said 0.3.16, so the same build named two versions in two places and anyone checking
+// either one could be reading the stale half. The page's constant is now written from version.json
+// on every stamp, which is the same file the deploy publishes, so it cannot drift again: a hand
+// edit to either side is overwritten by the next ship rather than surviving in the bytes.
+const APPVER = /const VER='[^']*'/;
+const withAppVer = (src) => src.replace(APPVER, "const VER='" + version.version + "'");
+const stamp = (src) => withAppVer(src.replace(STAMP, stampName).replace(VER, '?v=' + n));
 const stamped = stamp(raw);
 if (stamped !== raw) writeFileSync(indexPath, stamped);
 let pages = 0;

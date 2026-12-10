@@ -3414,7 +3414,7 @@ function closeMenu(){const m=$('#menu');if(m)m.remove()}
 function dropUpdBanner(){try{const u=document.getElementById('updb');if(u)u.remove()}catch(e){}}
 function show(id){for(const s of ['boot','installer','login','desktop','off'])$('#'+s).classList.toggle('hidden',s!==id);if(id==='installer')dropUpdBanner()}
 function clearSplash(){try{const sp=$('#sp');if(sp)sp.classList.remove('on');const b=$('#boot');if(b&&!b.classList.contains('hidden'))b.classList.add('hidden')}catch(e){}}
-try{window.addEventListener('unhandledrejection',function(){try{const b=$('#boot');if(b&&!b.classList.contains('hidden')){clearSplash();try{if(S.installed)desktop();else installer(true)}catch(e2){}}}catch(e){}})}catch(e){}
+try{window.addEventListener('unhandledrejection',function(){try{const b=$('#boot');if(b&&!b.classList.contains('hidden')){clearSplash();try{if(S.installed){if(lockNeeded())login();else desktop()}else installer(true)}catch(e2){}}}catch(e){}})}catch(e){}
 /* ---------- icons ---------- */
 const IC={
  files:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
@@ -3546,11 +3546,12 @@ async function boot(){
  const my=++bootToken;show('boot');const el=$('#boot');bootAt=Date.now();
  if(S.installed&&location.hash!=='#setup'){
   try{S.boots++;save(true)}catch(e){}
+  if(lockNeeded()){clearSplash();try{login()}catch(e){}return}
   clearSplash();show('desktop');
   try{if(deskBuilt)desktop();else desktop()}catch(e){try{show('login')}catch(e2){}}
   return;
  }
- setTimeout(function(){if(my!==bootToken)return;const b=$('#boot');if(b&&!b.classList.contains('hidden')){clearSplash();if(S.installed)desktop();else installer(true)}},12000);
+ setTimeout(function(){if(my!==bootToken)return;const b=$('#boot');if(b&&!b.classList.contains('hidden')){clearSplash();if(S.installed){if(lockNeeded())login();else desktop()}else installer(true)}},12000);
  el.innerHTML='<div class="bios"><pre id="bl"></pre></div><div class="splash" id="sp"><div style="width:84px;height:84px">'+LOGO+'</div><div class="wordmark">ORION</div><div class="pbar"><i id="pb"></i></div><div class="bydatum">'+DMARK+'by DATUM</div></div><div class="skip">'+esc(t('tap_skip'))+'</div>';
  let skip=false;const sk=()=>{skip=true};el.addEventListener('pointerdown',sk,{once:true});
  const bl=$('#bl');const line=s=>{bl.innerHTML+=s+'\n'};
@@ -3565,7 +3566,7 @@ async function boot(){
  while(p<100){if(my!==bootToken)return;p+=skip?100:(8+Math.random()*14);if(p>100)p=100;pb.style.width=p+'%';await sleep(skip?0:D(120))}
  await sleep(D(350));if(my!==bootToken)return;
  if(location.hash==='#setup'){try{installer(true)}catch(e){clearSplash();try{show('installer')}catch(e2){}}return}
- if(S.installed){try{S.boots++;save(true);desktop()}catch(e){clearSplash();try{show('login')}catch(e2){}}}
+ if(S.installed){if(lockNeeded()){try{S.boots++;save(true)}catch(e){}clearSplash();login();return}try{S.boots++;save(true);desktop()}catch(e){clearSplash();try{show('login')}catch(e2){}}}
  else{try{/* the first run writes real files whose text comes from the pack: wait for it, but never
       hold the boot on a slow network - 2.5s and the seed goes ahead in whatever language is ready. */
    const _fr=function(){try{firstRun()}catch(e){clearSplash();try{show('installer')}catch(e2){}}};
@@ -3669,18 +3670,27 @@ async function runInstall(){
  save(true);inst.running=false;inst.step=STEPS.length-1;renderInst()}
 /* ---------- login / power ---------- */
 let loggedIn=false;
+/* A locked named profile has to stay locked across a reload, a restart and a power-off, or the lock screen is a
+   curtain a reload walks through (measured on a profile made by the real installer: reload went straight to the
+   desktop with the password never asked). The mark lives in sessionStorage: it survives a reload of an unlocked
+   session, dies with the tab or the app process, and is cleared by Lock, idle autolock, restart and power off.
+   This is the web shell's UI lock. It does not encrypt the files in localStorage and does not stop someone
+   who can open the browser's own storage; protecting files from that is the OS's job, not this page's. */
+const UNLOCK_KEY='orion.unlocked';
+function markUnlocked(on){try{if(on)sessionStorage.setItem(UNLOCK_KEY,(S.user&&S.user.name)||'1');else sessionStorage.removeItem(UNLOCK_KEY)}catch(e){}}
+function lockNeeded(){try{return !!(S.installed&&S.user&&S.user.ph&&!isGuest()&&sessionStorage.getItem(UNLOCK_KEY)!==S.user.name)}catch(e){return !!(S.installed&&S.user&&S.user.ph&&!isGuest())}}
 function login(){
- clearSplash();loggedIn=false;if(typeof deskBuilt!=='undefined'&&deskBuilt)closeLauncher();show('login');const el=$('#login');el.innerHTML='';el.appendChild(wallEl(S.settings.wall));
+ markUnlocked(false);clearSplash();loggedIn=false;if(typeof deskBuilt!=='undefined'&&deskBuilt)closeLauncher();show('login');const el=$('#login');el.innerHTML='';el.appendChild(wallEl(S.settings.wall));
  const c=document.createElement('div');c.className='lcard glass';c.style.position='relative';
  const has=!!S.user.ph;
  c.innerHTML='<div class="avatar" dir="'+(mono1(S.user.full).ar?'rtl':'ltr')+'" lang="'+(mono1(S.user.full).ar?'ar':'en')+'">'+esc(mono1(S.user.full).ch)+'</div><h3 style="margin:0 0 4px">'+esc(S.user.full)+'</h3><div style="color:var(--tx2);font-size:.85em;margin-bottom:14px">'+esc(t('lg_title'))+'</div>'+(has?'<input class="inp" id="lp" type="password" placeholder="'+esc(t('lg_pass'))+'" autocomplete="current-password"><div class="err" id="le"></div>':'<div style="color:var(--tx2);font-size:.82em;margin-bottom:8px">'+esc(t('lg_hint'))+'</div>')+'<button class="btn pri" id="lb" style="width:100%">'+esc(t('lg_in'))+'</button>';
  const clk=document.createElement('div');clk.className='widget';clk.style.cssText='position:relative;inset:auto;top:auto;text-align:center;margin-bottom:6px';clk.innerHTML='<div class="big" id="lc"></div><div class="dt" id="ld"></div>';
  el.style.flexDirection='column';el.appendChild(clk);el.appendChild(c);
  const tick=()=>{const d=new Date();const a=$('#lc');if(!a)return;a.innerHTML=clockHTML(d);$('#ld').textContent=d.toLocaleDateString(dtLoc(),{weekday:'long',day:'numeric',month:'long'})};tick();
- const go=async()=>{if(has){const h=await hashPw($('#lp').value);if(h!==S.user.ph){$('#le').textContent=t('lg_bad');return}}loggedIn=true;if(deskBuilt)show('desktop');else desktop()};
+ const go=async()=>{if(has){const h=await hashPw($('#lp').value);if(h!==S.user.ph){$('#le').textContent=t('lg_bad');return}}markUnlocked(true);loggedIn=true;if(deskBuilt)show('desktop');else desktop()};
  $('#lb').onclick=go;const lp=$('#lp');if(lp){lp.onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>lp.focus(),50)}appUpMark('login')}
-function powerOff(){clearSplash();loggedIn=false;stopDesktop();show('off');$('#off').innerHTML='<div style="width:64px;height:64px;opacity:.5">'+LOGO+'</div><button class="btn" id="pon">'+esc(t('power_on'))+'</button>';$('#pon').onclick=()=>{bootToken++;boot()};appUpMark('off')}
-function reboot(){stopDesktop();bootToken++;boot()}
+function powerOff(){markUnlocked(false);clearSplash();loggedIn=false;stopDesktop();show('off');$('#off').innerHTML='<div style="width:64px;height:64px;opacity:.5">'+LOGO+'</div><button class="btn" id="pon">'+esc(t('power_on'))+'</button>';$('#pon').onclick=()=>{bootToken++;boot()};appUpMark('off')}
+function reboot(){markUnlocked(false);stopDesktop();bootToken++;boot()}
 
 
 /* ORION app icons (from orion-icons tarball), used as <img> so gradient ids never collide */
@@ -6273,7 +6283,7 @@ function renderSettings3(w){
  root.querySelectorAll('[data-bt]').forEach(b=>b.onclick=async()=>{
    const id=b.dataset.bt;const c=SCTL.find(x=>x.id===id);
    if(id==='namesave'){const n=$('#st3nm',root).value.trim();if(n){S.user.full=n;save();buildChrome();toast(t('st_saved'))}return}
-   if(id==='pwsave'){const p=$('#st3pw',root).value;if(!p)return;S.user.ph=await hashPw(p);save();$('#st3pw',root).value='';toast(t('st_saved'));return}
+   if(id==='pwsave'){const p=$('#st3pw',root).value;if(!p)return;S.user.ph=await hashPw(p);save();markUnlocked(true);$('#st3pw',root).value='';toast(t('st_saved'));return}
    if(id==='askperm'){if(!mediaOK())return;try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});s.getTracks().forEach(t2=>t2.stop());toast(t('s3_p_granted'))}catch(e){toast(t('s3_p_denied'))}paintPerms(root);return}
    if(c&&c.run)c.run()});
  root.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{setLook(b.dataset.lk);w.render();toast(t('theme_toast'))});
@@ -7517,7 +7527,7 @@ function showRecovery(){
   try{mxset('mag',0)}catch(e){}
   document.body.classList.add('safemode');
   S.settings.safe=1;save();
-  loggedIn=true;if(deskBuilt)show('desktop');else desktop();
+  markUnlocked(true);loggedIn=true;if(deskBuilt)show('desktop');else desktop();
  };
  p.appendChild(row(t('rc_safe'),t('rc_safe_d'),async()=>{
   if(S.user&&S.user.ph){

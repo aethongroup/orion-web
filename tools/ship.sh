@@ -12,6 +12,11 @@ node tools/check-tree.mjs
 # the language ratchet: no pack below its baseline, and the English reference cannot grow unnoticed
 node tools/check-packs.mjs
 node tools/check-framing.mjs
+# before the upload: every relative API path a page calls either has a handler in this tree or is the
+# installed host's own path, listed in tools/api-host-paths.json. A Pages site answers a missing
+# /api/<name> with its 404 document, which is HTML and looks alive, so nothing after the deploy can
+# tell it apart from a working endpoint. This refuses the upload instead.
+node tools/check-api-handlers.mjs
 # wallpapers: every wall in both themes at three widths, plus the default wall's label contrast.
 # The full ten-wall contrast sweep is tools/check-walls.mjs --contrast=all, run before any wallpaper
 # change; it takes 88 seconds, too slow for every deploy.

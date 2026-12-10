@@ -92,10 +92,23 @@ if (process.argv.includes('--selftest')) {
 }
 
 const pageRes = await fetch(prodUrl + '/?x=' + Date.now(), { cache: 'no-store', redirect: 'follow' });
-const pageHtml = await pageRes.text();
+const pageBuf = Buffer.from(await pageRes.arrayBuffer());
+const pageHtml = pageBuf.toString('utf8');
 if (!pageRes.ok) fails.push(`production / answered HTTP ${pageRes.status}`);
 for (const f of subjectProblems('production /', pageRes.url, pageHtml)) fails.push(f);
 
+// The record has to describe the bytes that are actually served. Comparing the tree against production
+// proves the deploy matches a checkout; it does not prove version.json describes the page the alias
+// returns, and that is the claim an updater or a package reads. On 2026-12-10 production served an index
+// whose sha256 was not the one its own version.json recorded, and nothing said so.
+{
+  const served = createHash('sha256').update(pageBuf).digest('hex');
+  if (v.indexSha256 && served !== v.indexSha256) {
+    fails.push(`production / sha256 ${served.slice(0, 16)} does not match the indexSha256 version.json records (${String(v.indexSha256).slice(0, 16)}) - the record does not describe the page it is served with`);
+  } else if (!v.indexSha256) {
+    fails.push('production version.json carries no indexSha256, so the record cannot say which page is live');
+  }
+}
 if (fails.length) {
   console.error('verify-live FAILED:');
   for (const f of fails) console.error(' - ' + f);

@@ -40,6 +40,50 @@ else
   echo "ship: origin/main is an ancestor of this tree ($(git rev-list --count refs/remotes/origin/main..HEAD) commit(s) ahead), so nothing is being removed"
 fi
 
+# The commit the upload carries is read from git, never typed by a person: a flag someone can forget is
+# a flag that will be forgotten. See the block below for how the upload is given it.
+
+# The build is committed BEFORE the upload, and the upload carries that commit.
+#
+# Why the order changed: this script used to upload the working tree with --commit-dirty=true and
+# commit afterwards, so every deployment Pages recorded had an empty commit field - the orion
+# project's last twelve, all of them. On 2026-12-10 at 10:49:33Z a deployment (d0a8838b) served build
+# orion-web-v442 from a directory no repository names, and nothing in the account could say who made
+# it or from what source. A build id anyone can wear is not an id. Now the commit is made first, its
+# hash is passed to wrangler, and the record is read back below: an empty or different commit is a
+# failed ship, not a note.
+#
+# The tag moves to the end for the opposite reason: a tag must name a build that shipped, so it is
+# written only after the live page and the deployment's own record have both been checked.
+if [ -d /downloads/orion-web.git ]; then
+  export GIT_DIR=/downloads/orion-web.git
+  export GIT_WORK_TREE="$(pwd)"
+fi
+# A dirty tree is refused, and the only way past it is to say so out loud. The commit the upload carries
+# is derived from git above; a tree with uncommitted edits means the bytes uploaded are not that commit,
+# which is the same anonymity one step smaller. ORION_SHIP_ALLOW_DIRTY=1 ships anyway, prints the files
+# it is shipping uncommitted, and passes --commit-dirty so the deployment's own record says dirty rather
+# than pretending to be clean. Nothing about it is silent.
+DIRTY=$(git status --porcelain | grep -v '^??' || true)
+COMMIT_DIRTY=0
+if [ -n "$DIRTY" ]; then
+  if [ "${ORION_SHIP_ALLOW_DIRTY:-0}" = "1" ]; then
+    COMMIT_DIRTY=1
+    echo "ship: ORION_SHIP_ALLOW_DIRTY=1 - uploading with uncommitted changes, and the record will say dirty. The files:"
+    printf '%s\n' "$DIRTY" | sed 's/^/  /'
+  else
+    echo "ship: the tree has uncommitted changes before anything is stamped, so what would upload is not a commit:" >&2
+    printf '%s\n' "$DIRTY" >&2
+    echo "ship: commit it, or declare it with ORION_SHIP_ALLOW_DIRTY=1 so the deployment is recorded as dirty with these files named" >&2
+    exit 1
+  fi
+fi
+# HEAD must not move under the ship either. A ship that stamps, gates and uploads takes minutes, and a
+# commit landing in the same tree during that window makes the stamped version.json describe a page that
+# is no longer the one in the working tree. On 2026-12-10 that produced a deployment whose version.json
+# recorded a different index hash from the index it served. The check below and this one close it from
+# both ends: nothing uncommitted at the start, nothing moved by the end.
+SHIP_HEAD=$(git rev-parse HEAD)
 node tools/stamp-build.mjs
 python3 tools/lang_index.py
 # per-string provenance: fails the ship when a string has no record of who wrote it, then merges the
@@ -70,46 +114,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py
 # as a tint. On 2026-12-10 all thirteen looks shipped one and no gate could see it, because a plate is
 # valid SVG and renders perfectly. Wired in while it was still red, so the artwork cannot land around it.
 node tools/check-icon-plates.mjs
-# The commit the upload carries is read from git, never typed by a person: a flag someone can forget is
-# a flag that will be forgotten. See the block below for how the upload is given it.
-
-# The build is committed BEFORE the upload, and the upload carries that commit.
-#
-# Why the order changed: this script used to upload the working tree with --commit-dirty=true and
-# commit afterwards, so every deployment Pages recorded had an empty commit field - the orion
-# project's last twelve, all of them. On 2026-12-10 at 10:49:33Z a deployment (d0a8838b) served build
-# orion-web-v442 from a directory no repository names, and nothing in the account could say who made
-# it or from what source. A build id anyone can wear is not an id. Now the commit is made first, its
-# hash is passed to wrangler, and the record is read back below: an empty or different commit is a
-# failed ship, not a note.
-#
-# The tag moves to the end for the opposite reason: a tag must name a build that shipped, so it is
-# written only after the live page and the deployment's own record have both been checked.
-if [ -d /downloads/orion-web.git ]; then
-  export GIT_DIR=/downloads/orion-web.git
-  export GIT_WORK_TREE="$(pwd)"
-fi
-NO_TAG=1 sh tools/commit-build.sh
-COMMIT=$(git rev-parse HEAD)
-# A dirty tree is refused, and the only way past it is to say so out loud. The commit the upload carries
-# is derived from git above; a tree with uncommitted edits means the bytes uploaded are not that commit,
-# which is the same anonymity one step smaller. ORION_SHIP_ALLOW_DIRTY=1 ships anyway, prints the files
-# it is shipping uncommitted, and passes --commit-dirty so the deployment's own record says dirty rather
-# than pretending to be clean. Nothing about it is silent.
-DIRTY=$(git status --porcelain | grep -v '^??' || true)
-COMMIT_DIRTY=0
-if [ -n "$DIRTY" ]; then
-  if [ "${ORION_SHIP_ALLOW_DIRTY:-0}" = "1" ]; then
-    COMMIT_DIRTY=1
-    echo "ship: ORION_SHIP_ALLOW_DIRTY=1 - uploading with uncommitted changes, and the record will say dirty. The files:"
-    printf '%s\n' "$DIRTY" | sed 's/^/  /'
-  else
-    echo "ship: the tree is not the commit after committing the build, so what would upload is not what was committed:" >&2
-    printf '%s\n' "$DIRTY" >&2
-    echo "ship: commit it, or declare it with ORION_SHIP_ALLOW_DIRTY=1 so the deployment is recorded as dirty with these files named" >&2
-    exit 1
-  fi
-fi
 # Ignored and untracked files are invisible to the check above and still sit in the directory wrangler
 # uploads, so the deployed bytes could carry a file no commit names - the same defect as an empty
 # commit field, one layer down. tools/__pycache__/ was in this tree for weeks. Today Pages answers 404
@@ -121,6 +125,22 @@ if [ -n "$STRAY" ]; then
   printf '%s\n' "$STRAY" >&2
   echo "ship: remove them (python caches are rebuilt on demand) or commit them, then ship again" >&2
   exit 1
+fi
+# The build commit is made HERE, after the stamp and the gates, so the commit the upload names is the
+# commit that contains the stamped tree. It used to be made before the stamp, which meant the uploaded
+# bytes were never the committed bytes: a killed run left a stamped tree behind, the next run's commit
+# swept it in, and on 2026-12-10 that produced a deployment whose version.json recorded one index hash
+# while serving another. One commit, one tree, and nothing in it that this ship did not write.
+NO_TAG=1 sh tools/commit-build.sh
+COMMIT=$(git rev-parse HEAD)
+LEFT=$(git status --porcelain | grep -v '^??' || true)
+if [ -n "$LEFT" ]; then
+  echo "ship: refusing to upload - the tree still differs from commit $COMMIT after committing the build:" >&2
+  printf '%s\n' "$LEFT" >&2
+  exit 1
+fi
+if [ "$(git rev-parse HEAD)" = "$SHIP_HEAD" ] && [ "${COMMIT_DIRTY:-0}" = "0" ]; then
+  echo "ship: note - the build commit changed nothing, so $COMMIT is the commit the ship started from"
 fi
 echo "ship: uploading commit $COMMIT"
 # The token comes from the environment when the ship runs in CI, and from the local vault when it

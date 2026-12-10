@@ -31,6 +31,24 @@ writeFileSync(join(root, 'files.txt'), out.join('\n') + '\n');
 // the site served them 200, and the list did not mention them. A path with its sha256 cannot drift
 // silently - a file that changes changes its hash, and a file that is missing is absent by name.
 // The manifest does not list itself, for the same reason files.txt does not.
+// build.json's file count is this list's count: it runs after stamp-build, so the count stamped there
+// is the previous deploy's. One number, one writer.
+//
+// This runs BEFORE the hashing below, not after it. It used to run after: the manifest was written
+// first and build.json rewritten with the count second, so the manifest shipped a hash of the
+// previous build.json. Measured on the production alias on 2026-12-10: /build.json served
+// e96f9b896549 while /manifest-files.json promised 33a8a110a4b8, and the Android packer refused the
+// tree over it. A manifest that names the wrong bytes for a file it lists is the drift this tool
+// exists to prevent, so build.json is final before it is hashed.
+try {
+  const bj = JSON.parse(readFileSync(join(root, 'build.json'), 'utf8'));
+  bj.files = out.length;
+  writeFileSync(join(root, 'build.json'), JSON.stringify(bj, null, 1) + '\n');
+} catch (e) {
+  console.error('files-list FAILED: build.json could not be updated (' + e.message + '). The file count in it would be the previous build\'s, so the manifest and the tree would disagree and check-tree would fail on it - fix build.json (run tools/stamp-build.mjs) rather than shipping a count nothing measured');
+  process.exit(1);
+}
+
 const version = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
 const files = {};
 for (const abs of out) {
@@ -46,14 +64,4 @@ const fingerprint = createHash('sha256')
   .digest('hex');
 const manifest = { build: version.build || null, fingerprint, count: Object.keys(files).length, files };
 writeFileSync(join(root, 'manifest-files.json'), JSON.stringify(manifest, null, 0) + '\n');
-// build.json's file count is this list's count: it runs after stamp-build, so the count stamped there
-// is the previous deploy's. One number, one writer.
-try {
-  const bj = JSON.parse(readFileSync(join(root, 'build.json'), 'utf8'));
-  bj.files = out.length;
-  writeFileSync(join(root, 'build.json'), JSON.stringify(bj, null, 1) + '\n');
-} catch (e) {
-  console.error('files-list FAILED: build.json could not be updated (' + e.message + '). The file count in it would be the previous build\'s, so the manifest and the tree would disagree and check-tree would fail on a file this step wrote.');
-  process.exit(1);
-}
 console.log('files-list: ' + out.length + ' paths -> /files.txt, ' + manifest.count + ' hashed -> /manifest-files.json (build ' + manifest.build + ', fingerprint ' + fingerprint.slice(0, 12) + ')');

@@ -2,6 +2,32 @@
 # The only way this tree is deployed: gate, deploy, then prove the deploy landed.
 set -e
 cd "$(dirname "$0")/.."
+export GIT_DIR=/downloads/orion-web.git
+export GIT_WORK_TREE="$(pwd)"
+
+# Before anything is stamped: is this tree the newest one on the branch?
+#
+# Why this is the first thing that runs: on 2026-12-10 this lane shipped a tree that was seven commits
+# behind origin/main, and the ISO lane's launcher work was absent from production for six minutes. The
+# ship never asked, the push was rejected afterwards, and the only reason it was caught is that a human
+# read the rejection. Given enough lanes pushing to one branch, a route that does not ask will
+# eventually ship a tree that deletes somebody's work. So it asks, and refuses.
+# ORION_SHIP_OFFLINE=1 skips the fetch for a machine with no network; it prints that it skipped, so a
+# ship that could not look never reads as a ship that looked and found nothing.
+if [ "${ORION_SHIP_OFFLINE:-0}" = "1" ]; then
+  echo "ship: ORION_SHIP_OFFLINE=1, so whether origin/main has moved was NOT checked - this ship cannot claim to be up to date"
+else
+  git fetch -q git@github.com:aethongroup/orion-web.git main:refs/remotes/origin/main
+  if ! git merge-base --is-ancestor refs/remotes/origin/main HEAD; then
+    BEHIND=$(git rev-list --count HEAD..refs/remotes/origin/main)
+    echo "ship: refusing to ship - origin/main has $BEHIND commit(s) this tree does not have, so uploading it would remove their work:" >&2
+    git log --oneline HEAD..refs/remotes/origin/main | sed 's/^/  /' >&2
+    echo "ship: merge origin/main into this tree, resolve, and ship again" >&2
+    exit 1
+  fi
+  echo "ship: origin/main is an ancestor of this tree ($(git rev-list --count refs/remotes/origin/main..HEAD) commit(s) ahead), so nothing is being removed"
+fi
+
 node tools/stamp-build.mjs
 python3 tools/lang_index.py
 # per-string provenance: fails the ship when a string has no record of who wrote it, then merges the
@@ -21,6 +47,9 @@ node tools/check-api-handlers.mjs
 # The full ten-wall contrast sweep is tools/check-walls.mjs --contrast=all, run before any wallpaper
 # change; it takes 88 seconds, too slow for every deploy.
 node tools/check-walls.mjs --quiet
+# The commit the upload carries is read from git, never typed by a person: a flag someone can forget is
+# a flag that will be forgotten. See the block below for how the upload is given it.
+
 # The build is committed BEFORE the upload, and the upload carries that commit.
 #
 # Why the order changed: this script used to upload the working tree with --commit-dirty=true and
@@ -37,11 +66,24 @@ export GIT_DIR=/downloads/orion-web.git
 export GIT_WORK_TREE="$(pwd)"
 NO_TAG=1 sh tools/commit-build.sh
 COMMIT=$(git rev-parse HEAD)
-DIRTY=$(git status --porcelain | head -5)
+# A dirty tree is refused, and the only way past it is to say so out loud. The commit the upload carries
+# is derived from git above; a tree with uncommitted edits means the bytes uploaded are not that commit,
+# which is the same anonymity one step smaller. ORION_SHIP_ALLOW_DIRTY=1 ships anyway, prints the files
+# it is shipping uncommitted, and passes --commit-dirty so the deployment's own record says dirty rather
+# than pretending to be clean. Nothing about it is silent.
+DIRTY=$(git status --porcelain | grep -v '^??' || true)
+COMMIT_DIRTY=0
 if [ -n "$DIRTY" ]; then
-  echo "ship: the tree is not the commit after committing the build, so what would upload is not what was committed:" >&2
-  printf '%s\n' "$DIRTY" >&2
-  exit 1
+  if [ "${ORION_SHIP_ALLOW_DIRTY:-0}" = "1" ]; then
+    COMMIT_DIRTY=1
+    echo "ship: ORION_SHIP_ALLOW_DIRTY=1 - uploading with uncommitted changes, and the record will say dirty. The files:"
+    printf '%s\n' "$DIRTY" | sed 's/^/  /'
+  else
+    echo "ship: the tree is not the commit after committing the build, so what would upload is not what was committed:" >&2
+    printf '%s\n' "$DIRTY" >&2
+    echo "ship: commit it, or declare it with ORION_SHIP_ALLOW_DIRTY=1 so the deployment is recorded as dirty with these files named" >&2
+    exit 1
+  fi
 fi
 # Ignored and untracked files are invisible to the check above and still sit in the directory wrangler
 # uploads, so the deployed bytes could carry a file no commit names - the same defect as an empty
@@ -58,7 +100,11 @@ fi
 echo "ship: uploading commit $COMMIT"
 export CLOUDFLARE_API_TOKEN="$(cat /home/sandbox/.vault/cloudflare-pages-token-aethon-pages-deploy-b80b35/password)"
 export CLOUDFLARE_ACCOUNT_ID=958e5017e0e74e6858938ea978382ae9
-OUT=$(npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" 2>&1)
+if [ "$COMMIT_DIRTY" = "1" ]; then
+  OUT=$(npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" --commit-dirty=true 2>&1)
+else
+  OUT=$(npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" 2>&1)
+fi
 printf '%s\n' "$OUT" | tail -4
 DEPLOY=$(printf '%s\n' "$OUT" | grep -o 'https://[a-z0-9]*\.orion-2t5\.pages\.dev' | tail -1)
 if [ -z "$DEPLOY" ]; then echo "ship: no deployment URL in the deploy output - refusing to claim this landed" >&2; exit 1; fi

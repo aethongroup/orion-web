@@ -1,0 +1,216 @@
+{
+ "created": "2026-12-10T13:34:23.713Z",
+ "note": "the newest deployment of every project when the anonymous-deployment alarm was switched on; anything older than these is history, anything newer is an alarm",
+ "projects": {
+  "orion": {
+   "id": "87a5245f-4ed1-40e3-9c48-bf781577b063",
+   "created_on": "2026-12-10T13:31:55.563307Z",
+   "commit": "newest deployment 87a5245f at 2026-12-10T13:31:55.563307Z records 0f02fae92e0a"
+  },
+  "prism": {
+   "id": "c6787b43-c011-4c23-a39e-e113d9312ebd",
+   "created_on": "2026-12-10T13:31:22.941027Z",
+   "commit": "newest deployment c6787b43 at 2026-12-10T13:31:22.941027Z records 1a9b7e0e333f"
+  },
+  "cortex-datum": {
+   "id": "2d1c6182-5b16-4c46-ba31-c55675212079",
+   "created_on": "2026-12-10T13:30:08.154467Z",
+   "commit": "newest deployment 2d1c6182 at 2026-12-10T13:30:08.154467Z records 3937fe40fb8a"
+  },
+  "datum-pres-d1": {
+   "id": "326f2058-9d15-4a0b-9839-59ea044d699e",
+   "created_on": "2026-12-10T13:26:12.803599Z",
+   "commit": "anonymous"
+  },
+  "aethonforge": {
+   "id": "0f686672-70ef-41b9-bdf2-c0e9993cc3e0",
+   "created_on": "2026-12-10T13:21:58.406944Z",
+   "commit": "newest deployment 0f686672 at 2026-12-10T13:21:58.406944Z records 6a92ff81587f"
+  },
+  "nur": {
+   "id": "0e68ff42-c99b-4115-a6f3-8552849fda06",
+   "created_on": "2026-12-10T13:21:08.703864Z",
+   "commit": "newest deployment 0e68ff42 at 2026-12-10T13:21:08.703864Z records e96acfc4a312"
+  },
+  "redline-pres": {
+   "id": "457d1e13-5720-46f1-9423-0b15d786551e",
+   "created_on": "2026-12-10T13:14:09.613155Z",
+   "commit": "newest deployment 457d1e13 at 2026-12-10T13:14:09.613155Z records 8fc4366f740b"
+  },
+  "almahdy-staging": {
+   "id": "ff985adc-b8ef-4581-9810-4b8430eba38c",
+   "created_on": "2026-12-10T13:10:49.458054Z",
+   "commit": "anonymous"
+  },
+  "lucid-aethon": {
+   "id": "15b41595-4804-462d-ae87-bf18c5a6d0e7",
+   "created_on": "2026-12-10T13:01:32.453663Z",
+   "commit": "newest deployment 15b41595 at 2026-12-10T13:01:32.453663Z records 6acdd8e14a81"
+  },
+  "datum-dl": {
+   "id": "ee24e05b-10fb-4dd7-ae8e-7710341a13f5",
+   "created_on": "2026-12-10T12:58:14.39724Z",
+   "commit": "newest deployment ee24e05b at 2026-12-10T12:58:14.39724Z records 96a47b94adb8"
+  },
+  "datumhq": {
+   "id": "387cb057-4acb-4a6e-9582-2dc7e4a58998",
+   "created_on": "2026-12-10T12:53:13.967373Z",
+   "commit": "newest deployment 387cb057 at 2026-12-10T12:53:13.967373Z records 59c83f66c59d"
+  },
+  "datum-legal": {
+   "id": "ad9cc0b5-8826-4f24-b42e-078f1f4b71d4",
+   "created_on": "2026-12-10T12:32:16.569318Z",
+   "commit": "newest deployment ad9cc0b5 at 2026-12-10T12:32:16.569318Z records 5dc5083"
+  },
+  "almahdy-store": {
+   "id": "95bffc47-a578-44ff-a4e9-fc8c942ac974",
+   "created_on": "2026-12-10T12:20:17.234975Z",
+   "commit": "anonymous"
+  },
+  "kelmo": {
+   "id": "fb89c755-3ba8-4a1e-8fbd-add8f638be97",
+   "created_on": "2026-12-10T12:18:13.528399Z",
+   "commit": "anonymous"
+  },
+  "alhayat": {
+   "id": "acd6a335-4f7a-4ff9-ade1-6b09bd27e41e",
+   "created_on": "2026-12-10T09:26:18.410554Z",
+   "commit": "newest deployment acd6a335 at 2026-12-10T09:26:18.410554Z records 4013fa369375"
+  },
+  "datum-pres": {
+   "id": "1fb074ab-1b07-4651-b0ff-3e4a4680ba12",
+   "created_on": "2026-12-10T09:12:53.420762Z",
+   "commit": "newest deployment 1fb074ab at 2026-12-10T09:12:53.420762Z records 260bde487b12"
+  },
+  "aethon-eon": {
+   "id": "ad3442cb-4f3e-4fea-a76d-36c20f296228",
+   "created_on": "2026-12-10T09:12:06.77748Z",
+   "commit": "newest deployment ad3442cb at 2026-12-10T09:12:06.77748Z records 058f22354437"
+  },
+  "redline-monitor": {
+   "id": "12de97f0-458a-440a-877e-a23750d9dcde",
+   "created_on": "2026-12-09T23:50:26.11304Z",
+   "commit": "newest deployment 12de97f0 at 2026-12-09T23:50:26.11304Z records cf749f648623"
+  },
+  "almahdy-get": {
+   "id": "ed88c2fd-984f-44a5-bb10-a16123987d20",
+   "created_on": "2026-12-09T23:31:06.964068Z",
+   "commit": "anonymous"
+  },
+  "bench": {
+   "id": "084b1fbd-da24-42b7-aec8-42f23e17ee72",
+   "created_on": "2026-12-09T16:42:24.362131Z",
+   "commit": "anonymous"
+  },
+  "datum-policies": {
+   "id": "ad363b56-477c-413e-a0ec-b27df176b723",
+   "created_on": "2026-12-09T03:18:54.689197Z",
+   "commit": "anonymous"
+  },
+  "getdatum": {
+   "id": "9cd49b99-ce3d-44ea-8c26-42c1e6a4d78d",
+   "created_on": "2026-12-09T01:36:43.741657Z",
+   "commit": "anonymous"
+  },
+  "mishkatquran": {
+   "id": "d9e4fe2b-c1d3-40a7-8d2f-57f69a9a6167",
+   "created_on": "2026-12-08T20:32:23.765896Z",
+   "commit": "anonymous"
+  },
+  "orion-setup": {
+   "id": "a79939e9-1d09-4325-b9d3-3a8c7bb94988",
+   "created_on": "2026-12-07T10:20:46.004214Z",
+   "commit": "anonymous"
+  },
+  "datumgroup": {
+   "id": "f7a193d4-369d-4d45-bdac-36339c1d2143",
+   "created_on": "2026-12-07T00:30:59.72745Z",
+   "commit": "anonymous"
+  },
+  "datum-button-sheet": {
+   "id": "7e5923bd-c12d-42be-bae1-f1d12af0705e",
+   "created_on": "2026-12-07T00:17:02.580835Z",
+   "commit": "anonymous"
+  },
+  "aethongroup": {
+   "id": "c47894bb-a669-42d3-a271-99057ebdc172",
+   "created_on": "2026-12-06T19:47:54.818627Z",
+   "commit": "anonymous"
+  },
+  "astra-0705b83f": {
+   "id": "89e5ee2f-5d86-45ea-b806-0ca659cb428e",
+   "created_on": "2026-12-06T10:33:24.428213Z",
+   "commit": "anonymous"
+  },
+  "datum-marks": {
+   "id": "2b8a0cc7-93a0-4a46-900b-f8a15d7a3b11",
+   "created_on": "2026-12-05T18:08:24.897189Z",
+   "commit": "anonymous"
+  },
+  "aethon-look12": {
+   "id": "27839379-9a50-494d-8909-3c7e0a75487f",
+   "created_on": "2026-12-02T11:41:18.511412Z",
+   "commit": "anonymous"
+  },
+  "aethon-look11": {
+   "id": "0728bc94-00e5-4af9-aa5d-7b9dc2834a24",
+   "created_on": "2026-12-02T11:41:09.005348Z",
+   "commit": "anonymous"
+  },
+  "aethon-look10": {
+   "id": "c3727411-e8f2-4259-b62c-e7ee1106a9b8",
+   "created_on": "2026-12-02T11:40:58.494594Z",
+   "commit": "anonymous"
+  },
+  "aethon-look9": {
+   "id": "57246a1c-017a-45a2-a5bd-9a7e7c09a797",
+   "created_on": "2026-12-02T11:40:48.540789Z",
+   "commit": "anonymous"
+  },
+  "aethon-look8": {
+   "id": "368856cd-a0f8-4019-b91c-4ba589996768",
+   "created_on": "2026-12-02T01:29:06.663386Z",
+   "commit": "anonymous"
+  },
+  "aethon-look7": {
+   "id": "d6a85a9c-5620-4c1e-bc9c-71b3e86f3c86",
+   "created_on": "2026-12-02T01:28:59.274139Z",
+   "commit": "anonymous"
+  },
+  "aethon-look6": {
+   "id": "87f05cf3-224e-4270-a548-acf611c42fd2",
+   "created_on": "2026-12-02T01:28:51.634502Z",
+   "commit": "anonymous"
+  },
+  "aethon-look5": {
+   "id": "b73dd7eb-639c-4f9e-92db-fd30dd8e0c4a",
+   "created_on": "2026-12-02T01:28:44.406194Z",
+   "commit": "anonymous"
+  },
+  "aethon-look3": {
+   "id": "8ad2dd8c-48c9-4b03-8818-76885067a3cf",
+   "created_on": "2026-12-01T23:44:15.137882Z",
+   "commit": "anonymous"
+  },
+  "aethon-look1": {
+   "id": "df7a4573-0468-4acb-acff-871f0d5e28bf",
+   "created_on": "2026-12-01T23:44:05.472825Z",
+   "commit": "anonymous"
+  },
+  "aethon-look4": {
+   "id": "ed08c7b6-5591-42a6-9396-f1fa3ace26a9",
+   "created_on": "2026-12-01T23:39:40.738436Z",
+   "commit": "anonymous"
+  },
+  "aethon-look2": {
+   "id": "a238d504-c125-475c-af84-25dd72dbf705",
+   "created_on": "2026-12-01T23:39:32.776601Z",
+   "commit": "anonymous"
+  },
+  "overdrive-aethon": {
+   "id": "1f815e1e-34a3-4f18-a43c-26c99a12664d",
+   "created_on": "2026-12-01T23:37:22.800015Z",
+   "commit": "anonymous"
+  }
+ }
+}

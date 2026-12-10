@@ -53,8 +53,23 @@ if (args.includes('--self-test')) {
     ['a deployment record with no metadata must fail', { id: 'x', created_on: 'y' }, false],
     ['no deployment at all must fail', null, false],
   ];
+  /* The baseline's two directions, because an alarm that cannot tell "new" from "still broken" is an
+     alarm nobody reads. */
+  const bl = { created: 'x', projects: { p: { id: 'old-1', created_on: '2026-12-01T00:00:00Z' } } };
+  const recNew = { id: 'new-2', created_on: '2026-12-10T13:00:00Z', deployment_trigger: { metadata: {} } };
+  const recOld = { id: 'old-1', created_on: '2026-12-01T00:00:00Z', deployment_trigger: { metadata: {} } };
+  cases.push(['an anonymous deployment newer than the baseline must be NEW', recNew, null, { bl: bl, project: 'p', wantNew: true }]);
+  cases.push(['the baseline deployment itself must NOT be new', recOld, null, { bl: bl, project: 'p', wantNew: false }]);
+  cases.push(['a project with no baseline entry must be NEW', recNew, null, { bl: { projects: {} }, project: 'q', wantNew: true }]);
+
   let bad = 0;
-  for (const [name, r, want] of cases) {
+  for (const [name, r, want, nw] of cases) {
+    if (nw) {
+      const got = isNew(nw.bl, nw.project, r).isNew;
+      if (got !== nw.wantNew) { bad++; console.error(`self-test FAILED: ${name} -> ${got}`); }
+      else console.log(`self-test ok: ${name}`);
+      continue;
+    }
     const got = judgeNewest(r).ok;
     if (got !== want) { bad++; console.error(`self-test FAILED: ${name} -> ${got}`); }
     else console.log(`self-test ok: ${name}`);
@@ -74,6 +89,28 @@ async function get(path) {
     throw new Error(`${path} -> HTTP ${r.status} ${JSON.stringify((b && b.errors) || '').slice(0, 200)}`);
   }
   return b.result;
+}
+
+/* An alarm that fires for a state that has been true for weeks stops being read. So the audit separates
+   two questions: is anything anonymous (a fact about the fleet, printed every run) and is anything NEWLY
+   anonymous (the alarm). The baseline records the newest deployment id per project at the moment the
+   alarm was switched on; an anonymous deployment whose id is that one, or older than its time, is
+   history. Anything newer is somebody deploying anonymously right now. */
+import { readFileSync as readSync, writeFileSync } from 'node:fs';
+import { dirname as dirOf, join as joinOf } from 'node:path';
+import { fileURLToPath as fileOf } from 'node:url';
+const BASELINE = joinOf(dirOf(fileOf(import.meta.url)), 'deploy-audit-baseline.json');
+let baseline = { created: null, projects: {} };
+try { baseline = JSON.parse(readSync(BASELINE, 'utf8')); } catch (e) { baseline = { created: null, projects: {} }; }
+function isNew(bl, project, rec) {
+  const b = (bl.projects || {})[project];
+  if (!b) return { isNew: true, why: 'no baseline entry for this project' };
+  if (!rec) return { isNew: false, why: 'no deployment at all' };
+  if ((rec.id || '') === b.id) return { isNew: false, why: 'same deployment as the baseline' };
+  const t = Date.parse(rec.created_on || '');
+  const bt = Date.parse(b.created_on || '');
+  if (Number.isFinite(t) && Number.isFinite(bt) && t <= bt) return { isNew: false, why: 'older than the baseline' };
+  return { isNew: true, why: 'newer than the baseline (' + (b.created_on || '?') + ')' };
 }
 
 const history = parseInt(arg('history', '20'), 10) || 20;
@@ -111,22 +148,35 @@ for (const p of projects) {
   const newest = (deps || [])[0] || null;
   const v = judgeNewest(newest);
   const anonymous = (deps || []).filter((d) => !(((d.deployment_trigger || {}).metadata || {}).commit_hash || '').trim()).length;
-  rows.push({ project: p.name, ok: v.ok, why: v.why, anonymous_in_history: anonymous, history_read: (deps || []).length });
+  const fresh = v.ok ? { isNew: false, why: '' } : isNew(baseline, p.name, newest);
+  rows.push({ project: p.name, ok: v.ok, why: v.why, anonymous_in_history: anonymous, history_read: (deps || []).length,
+              id: newest ? newest.id : null, created_on: newest ? newest.created_on : null,
+              is_new_anonymous: !v.ok && fresh.isNew, baseline_note: fresh.why });
+}
+
+if (args.includes('--write-baseline')) {
+  const projects = {};
+  for (const r of rows) projects[r.project] = { id: r.id, created_on: r.created_on, commit: r.ok ? r.why : 'anonymous' };
+  writeFileSync(BASELINE, JSON.stringify({ created: new Date().toISOString(), note: 'the newest deployment of every project when the anonymous-deployment alarm was switched on; anything older than these is history, anything newer is an alarm', projects }, null, 1) + '\n');
+  console.log('audit-deployments: baseline written for ' + rows.length + ' projects to ' + BASELINE);
+  process.exit(0);
 }
 
 if (args.includes('--json')) {
   console.log(JSON.stringify({ account: ACCOUNT, projects: rows }, null, 1));
 } else {
   const bad = rows.filter((r) => r.ok === false);
+  const fresh = rows.filter((r) => r.is_new_anonymous);
+  const known = bad.filter((r) => !r.is_new_anonymous);
   for (const r of rows) {
-    const mark = r.ok === true ? 'ok  ' : r.ok === false ? 'FAIL' : '??  ';
+    const mark = r.ok === true ? 'ok  ' : r.is_new_anonymous ? 'NEW ' : r.ok === false ? 'old ' : '??  ';
     const hist = r.history_read ? ` [${r.anonymous_in_history}/${r.history_read} recent anonymous]` : '';
     console.log(`${mark} ${r.project}: ${r.why}${hist}`);
   }
-  console.log(`audit-deployments: ${rows.length - bad.length - unreachable}/${rows.length} projects' newest deployment names a commit; ${bad.length} anonymous; ${unreachable} unreadable`);
-  if (bad.length) {
+  console.log(`audit-deployments: ${rows.length - bad.length - unreachable}/${rows.length} projects' newest deployment names a commit; ${bad.length} anonymous (${known.length} already anonymous before the alarm, ${fresh.length} new); ${unreachable} unreadable`);
+  if (fresh.length) {
     console.log('');
-    console.log('ANONYMOUS DEPLOYMENT: the newest deployment of these projects has no commit_hash, so nothing in the account says what source is serving: ' + bad.map((r) => r.project).join(', '));
+    console.log('NEW ANONYMOUS DEPLOYMENT: these projects were deployed with no commit_hash since the alarm was switched on, so nothing in the account says what source is serving: ' + fresh.map((r) => `${r.project} (${(r.id || '?').slice(0, 8)} at ${r.created_on})`).join(', '));
   }
 }
-process.exit(rows.some((r) => r.ok === false) ? 1 : unreachable ? 2 : 0);
+process.exit(rows.some((r) => r.is_new_anonymous) ? 1 : unreachable ? 2 : 0);

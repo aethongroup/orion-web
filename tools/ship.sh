@@ -47,6 +47,12 @@ node tools/check-api-handlers.mjs
 # The full ten-wall contrast sweep is tools/check-walls.mjs --contrast=all, run before any wallpaper
 # change; it takes 88 seconds, too slow for every deploy.
 node tools/check-walls.mjs --quiet
+# The launcher grid, measured in a real browser at five sizes: it must scroll, say so while there is
+# more below, stop saying it at the end, and actually reach its last row. This gate has existed since
+# 2026-12-09 and was in no script, so no ship ever ran it: on 2026-12-10 a wrapper run found the last
+# tile unreachable at 684x412, 1280x747 and 1440x841 while every gate in this file was green. A gate
+# that is not in the path passes by not running.
+python3 tools/check-launcher-scroll.py
 # The commit the upload carries is read from git, never typed by a person: a flag someone can forget is
 # a flag that will be forgotten. See the block below for how the upload is given it.
 

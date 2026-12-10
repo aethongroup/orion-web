@@ -57,6 +57,21 @@ SEQ = r"""
  out.top=read();
  if(out.scrolls){
   g.scrollTop=g.scrollHeight; await frame(); out.bottom=read();
+  /* The question the chevron cannot answer: after scrolling to the end, is the last row actually in the
+     box? On 2026-12-10 a wrapper run found the grid scrolling with its last tile unreachable at 684x412,
+     1280x747 and 1440x841. The cause was not the snap: upd() cleared the box height it had written, the
+     box grew for one synchronous block, the grow clamped scrollTop from 281 to 193, and the height was
+     written back without the scroll position. So the reading here is the one a person gets: the scroll
+     position the page settles on, and where the bottom-most tile's bottom edge lands against the grid's
+     own edge. A chevron that hides correctly while the row sits 84px below the box is a pass for the
+     wrong question, which is why this assertion exists next to it. */
+  var _t=[].slice.call(g.querySelectorAll('.hg')), _bm=null, _i, _b;
+  for(_i=0;_i<_t.length;_i++){_b=_t[_i].getBoundingClientRect(); if(!_bm||_b.bottom>_bm.bottom)_bm=_b;}
+  var _gr=g.getBoundingClientRect();
+  out.reach=_bm?{label:(_bm.textContent||'').trim().slice(0,20),tileBottom:Math.round(_bm.bottom),
+                 gridBottom:Math.round(_gr.bottom),over:Math.round(_bm.bottom-_gr.bottom),
+                 scrollTop:Math.round(g.scrollTop),
+                 maxScroll:Math.round(g.scrollHeight-g.clientHeight)}:null;
   g.scrollTop=0; out.afterResetImmediate=read();
   await frame(); out.afterResetFrame=read();
   await new Promise(function(r){setTimeout(r,500)}); out.settled=read();
@@ -129,7 +144,11 @@ def main():
                                  'viewport %d)' % (tag, ch['top'], ch['bottom'], d['visH']))
                 # The scroll sequence, in the page, the way the device harness does it.
                 sq = json.loads(c.js(SEQ, awaitp=True))
-                if sq.get('grid'):
+                # SEQ answers with {scrolls:...} and only reports {grid:false} when there is nothing to
+                # measure. This read `sq.get('grid')`, a key a successful run never sets, so every
+                # assertion below it was skipped on every size and the gate passed without running
+                # its own scroll sequence. A gate whose half never executes is a gate that says ok.
+                if 'scrolls' in sq:
                     def vis(r): return r['display'] != 'none' and r['opacity'] > 0.9
                     if sq['scrolls']:
                         if not vis(sq['top']):
@@ -154,6 +173,28 @@ def main():
                                 fails.append('%s: %s left the chevron laid out at display:%s opacity:%.2f - it takes '
                                              'its place on the grid edge and cannot be seen'
                                              % (tag, nm, r['display'], r['opacity']))
+                        rc = sq.get('reach')
+                        if rc:
+                            if rc['scrollTop'] < rc['maxScroll'] - 1:
+                                fails.append('%s: scrolled to the end the grid rests at %dpx of %dpx, so %dpx of '
+                                             'content cannot be reached by any scroll position'
+                                             % (tag, rc['scrollTop'], rc['maxScroll'],
+                                                rc['maxScroll'] - rc['scrollTop']))
+                            if rc['over'] > 1:
+                                fails.append('%s: the bottom-most tile (%s) ends %dpx below the grid\'s own edge '
+                                             '(tile bottom %d, grid bottom %d) - it cannot be brought into view'
+                                             % (tag, rc['label'], rc['over'], rc['tileBottom'], rc['gridBottom']))
+                        else:
+                            fails.append('%s: the grid scrolls and no tile was measured at the end of the scroll - '
+                                         'a size with no reading is not a size that passed' % tag)
+                        print('%-10s sequence: top=%s bottom=%s afterReset(1 frame)=%s settled=%s'
+                              % (tag, 'shown' if vis(sq['top']) else 'hidden',
+                                 'hidden' if (b or {}).get('display') == 'none' else 'shown',
+                                 'shown' if af and vis(af) else 'hidden',
+                                 'shown' if st and vis(st) else 'hidden')
+                              + (' reach: %s bottom %d vs edge %d (%+d), scroll %d/%d'
+                                 % (rc['label'], rc['tileBottom'], rc['gridBottom'], rc['over'],
+                                    rc['scrollTop'], rc['maxScroll']) if rc else ''))
                         print('%-10s sequence: top=%s bottom=%s afterReset(1 frame)=%s settled=%s'
                               % (tag, 'shown' if vis(sq['top']) else 'hidden',
                                  'hidden' if (b or {}).get('display') == 'none' else 'shown',

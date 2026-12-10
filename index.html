@@ -7549,12 +7549,12 @@ function showRecovery(){
 registerStrings({
  en:{rc_open:'Recovery options',rc_safe:'Start in safe mode',rc_safe_d:'Boots with the widget column and dock magnification off, for when something on the desktop is misbehaving.',
   rc_norm:'Start normally',rc_norm_d:'Clears safe mode and returns to the usual desktop.',
-  rc_reset:'Reset this device',rc_reset_d:'Erases the local profile, files and settings and returns to setup. ORION has no account server, so a forgotten password can only be solved this way.',
-  rc_reset_q:'Erase everything on this device and return to setup?'},
+  rc_reset:'Reset this profile',rc_reset_d:'Clears the ORION data in this browser profile (account, files, settings) and starts a fresh Guest desktop. The device itself is not erased. ORION has no account server, so a forgotten password cannot be recovered.',
+  rc_reset_q:'Clear the ORION data in this browser profile and start a fresh Guest desktop? The device itself is not erased.'},
  ar:{rc_open:'خيارات الاسترداد',rc_safe:'ابدأ في الوضع الآمن',rc_safe_d:'يعمل مع إيقاف تشغيل عمود الأدوات وتكبير الرصيف، في حال حدوث خلل في سطح المكتب.',
   rc_norm:'ابدأ بشكل طبيعي',rc_norm_d:'يمسح الوضع الآمن ويعود إلى سطح المكتب المعتاد.',
-  rc_reset:'إعادة تعيين هذا الجهاز',rc_reset_d:'يمسح الملف الشخصي المحلي والملفات والإعدادات ويعود إلى الإعداد. لا يملك ORION خادم حسابات، لذا لا يمكن حل مشكلة نسيان كلمة المرور إلا بهذه الطريقة.',
-  rc_reset_q:'مسح كل شيء على هذا الجهاز والعودة إلى الإعداد؟'}});
+  rc_reset:'إعادة تعيين هذا الملف الشخصي',rc_reset_d:'يمسح بيانات ORION في ملف المتصفح هذا (الحساب والملفات والإعدادات) ويبدأ سطح مكتب ضيف جديدًا. لا يمسح الجهاز نفسه. لا يملك ORION خادم حسابات، لذا لا يمكن استعادة كلمة مرور منسية.',
+  rc_reset_q:'مسح بيانات ORION في ملف المتصفح هذا وبدء سطح مكتب ضيف جديد؟ الجهاز نفسه لن يُمسح.'}});
 
 /* ---------- install preflight: real checks before anything is written ---------- */
 (function(){

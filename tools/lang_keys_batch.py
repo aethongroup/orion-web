@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Ask the translation route for a named set of keys, in every pack, and write a batch for lang_apply.py.
+
+Why this exists next to translate.py. translate.py fills what a pack does not have; it never replaces a
+value the pack already carries. A corrected string is the other case: every pack already has the old
+sentence, so the fill has to overwrite it, and it has to touch those keys and nothing else. This tool
+produces the candidate batch; tools/lang_apply.py --apply decides what may be written (echo, placeholder,
+script and length gates), and Arabic is refused there because it is hand-written.
+
+    python3 tools/lang_keys_batch.py --keys rc_reset,rc_reset_d,rc_reset_q,prog_launch_elsewhere \
+        --out /tmp/lang-batch.json [--langs de,fr] [--model llama]
+
+Then: python3 tools/lang_apply.py /tmp/lang-batch.json --apply && python3 tools/lang_index.py
+      python3 tools/provenance.py --lang-dir lang --seed && node tools/check-tree.mjs
+
+The route is the project's own worker. It returns a back-translation for every string and refuses one
+whose back-translation does not match, so a value that comes back at all has already survived that gate;
+nothing here counts a refusal as a translation. 4006 means the account is out of its daily free
+allocation: the run stops and says so rather than writing a batch of holes.
+"""
+import json, os, re, sys, time, urllib.request, urllib.error
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LANGDIR = os.path.join(ROOT, 'lang')
+WORKER = 'https://datum-tr.aethongroup.workers.dev/translate-instruct'
+
+def arg(name, default=None):
+    a = sys.argv[1:]
+    return a[a.index('--' + name) + 1] if '--' + name in a else default
+
+def post(strings, code, model):
+    base = 'zh-TW' if code.lower() == 'zh-tw' else code.split('-')[0]
+    body = json.dumps({'strings': strings, 'source': 'en', 'target': base, 'model': model,
+                       'max_tokens': 320, 'concurrency': 4}).encode()
+    req = urllib.request.Request(WORKER, data=body, headers={
+        'content-type': 'application/json',
+        'user-agent': 'aethon-translate-client/1.0 (+https://aethongroup.com)'})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return json.load(r).get('results') or []
+
+def main():
+    keys = [k for k in (arg('keys', '') or '').split(',') if k]
+    if not keys:
+        print(__doc__)
+        return 2
+    model = arg('model', 'llama')
+    out_path = arg('out', '/tmp/lang-batch.json')
+    en = json.load(open(os.path.join(LANGDIR, 'en.json'), encoding='utf-8'))
+    missing = [k for k in keys if not isinstance(en.get(k), str) or not en[k].strip()]
+    if missing:
+        print('refused: %s not in lang/en.json, so there is no source to translate' % missing)
+        return 2
+    codes = [c for c in (arg('langs', '') or '').split(',') if c] or sorted(
+        os.path.basename(p)[:-5] for p in os.listdir(LANGDIR)
+        if p.endswith('.json') and p not in ('index.json',))
+    codes = [c for c in codes if c not in ('en', 'ar')]   # en is the source; ar is hand-written
+    src = [en[k] for k in keys]
+    batch, quota = {}, 0
+    for code in codes:
+        if not os.path.exists(os.path.join(LANGDIR, code + '.json')):
+            print('%-7s refused: no language file' % code)
+            continue
+        try:
+            results = post(src, code, model)
+        except urllib.error.HTTPError as e:
+            print('%-7s HTTP %s %s' % (code, e.code, e.read().decode('utf-8', 'replace')[:200]))
+            continue
+        got, refused = {}, {}
+        for x in results:
+            if x.get('in') not in src:
+                continue
+            k = keys[src.index(x['in'])]
+            if not x.get('out'):
+                msg = str(x.get('message') or '')
+                why = 'quota_exhausted' if re.search(r'4006|free allocation|neurons', msg) else (x.get('rejected') or 'no output')
+                refused[k] = why
+                if why == 'quota_exhausted':
+                    quota += 1
+                continue
+            got[k] = x['out']
+        if got:
+            batch[code] = got
+        print('%-7s %d of %d translated%s%s' % (code, len(got), len(keys),
+              ('  refused ' + json.dumps(refused, ensure_ascii=False)) if refused else '',
+              '  QUOTA' if quota and len(refused) == len(keys) else ''))
+        if quota and len(refused) == len(keys) and len(got) == 0:
+            json.dump(batch, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print('STOP: the route is out of its daily free allocation (4006). %d language(s) written to %s; rerun the rest after the 00:00 UTC reset.' % (len(batch), out_path))
+            return 3
+        time.sleep(0.3)
+    json.dump(batch, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('wrote %s: %d language(s), %d string(s)' % (out_path, len(batch), sum(len(v) for v in batch.values())))
+    print('now: python3 tools/lang_apply.py %s --apply' % out_path)
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())

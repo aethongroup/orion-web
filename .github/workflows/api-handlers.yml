@@ -1,0 +1,25 @@
+name: Every API path the page calls has a handler in this tree
+# Runs before anything is uploaded, because the check that runs after the upload only reports the class
+# and the check that runs before it prevents it. A Pages site answers /api/<name> from
+# functions/api/<name>.js; when that file is missing the site still answers, with its 404 document as
+# text/html, and nothing anywhere says so. ORION shipped that: index.html posts to /api/apps and
+# functions/api/apps.js has never existed here.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handlers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: The check still catches a planted case and still leaves a served path alone
+        run: node tools/check-api-handlers.mjs --self-test
+      - name: Every relative API path a deployed page calls has a handler here
+        run: node tools/check-api-handlers.mjs

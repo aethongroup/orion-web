@@ -4438,7 +4438,7 @@ function termRun(line,w){
   res=f(a.slice(1),inp,w)||'';if(res==='__clear')return res;inp=res}
  if(redir){const p=norm(redir[1],w.st.cwd);const ex=node(p);if(ex&&ex.t==='d')throw new Error(redir[1]+': is a directory');const par=node('/'+parts(p).slice(0,-1).join('/'));if(!par||par.t!=='d')throw new Error(redir[1]+': no such directory');writeFile(p,(redir[0]==='>>'&&ex?ex.d:'')+res+(res.endsWith('\n')||!res?'':'\n'));save();return ''}
  return res.replace(/\n$/,'')}
-const fmtUp=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);/* Latin units inside an Arabic panel read as unfinished, so the units follow the language and the digits stay Latin, as every other number in the shell does. */if(typeof ar==='function'&&ar())return (h?h+' \u0633 ':'')+m+' \u062f '+(s%60)+' \u062b';return (h?h+'h ':'')+m+'m '+(s%60)+'s'};
+const fmtUp=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);/* Latin units inside an Arabic panel read as unfinished, so the units follow the language and the digits stay Latin, as every other number in the shell does. */if(typeof isAr==='function'&&isAr())return (h?h+' \u0633 ':'')+m+' \u062f '+(s%60)+' \u062b';return (h?h+'h ':'')+m+'m '+(s%60)+'s'};
 function need(n,msg){if(!n)throw new Error(msg);return n}
 const CMDS={
  help:()=>'help pwd ls cd cat echo mkdir touch rm mv cp grep wc head tail find tree\nclear whoami hostname uname date uptime free df ps kill neofetch history\nopen <app|file>  apps  theme dark|light  lang en|ar  wallpaper 1-4\ncalc <expr>  reboot  poweroff\nPipes (|) and > >> work: echo hi > a.txt ; ls | grep a',
@@ -5935,7 +5935,7 @@ btn('devr','sys','s3_rename','rename host',async()=>{const n=await modal({title:
 info('cpu','sys','s3_cpu','processor cores',()=>cnt(navigator.hardwareConcurrency||1,'cores'));
 info('mem','sys','s3_mem','memory ram',()=>navigator.deviceMemory?(navigator.deviceMemory+' GB'):t('not_reported_by_this_browser'));
 info('disk','sys','s3_disk','storage disk',()=>S.disk.name+' · '+(S.disk.size>100000?fmtB(S.disk.size):S.disk.size+' GB'));
-info('upt','sys','s3_uptime','uptime',()=>upSec()+' s');
+info('upt','sys','s3_uptime','uptime',()=>fmtUp(upSec()));
 btn('upd','sys','s3_chk','update check',()=>checkUpdate(true),'s3_upd_d');
 btn('restart','sys','s3_restart','reboot',()=>reboot());
 btn('off','sys','s3_off','shutdown power',()=>powerOff());
@@ -9617,7 +9617,11 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
    gets two, with nothing clamped or cut */
 @media (max-width:560px){.st3v4 .v4c{padding:10px 12px 0}}
 @media (prefers-reduced-motion:reduce){.v3t{transition:none}}
-html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.14),rgba(var(--acRGB),.04) 70%),transparent}
+/* In light the tile was the accent wash straight onto the white window, with nothing under it: no
+   material, so it read as a cream fill and the hub looked like a different product rather than the same
+   one lit differently. --glass2 is the light theme's frosted white, so the wash now sits on the same
+   material the dark tiles sit on and only the light changes. */
+html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(var(--acRGB),.02) 70%),var(--glass2)}
 </style>
 <script>/* settings: each scrolling column shows its fade only while there is more below it */
 (function(){

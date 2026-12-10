@@ -9450,6 +9450,17 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
      whole window at this size, and the widget column must not cover it. */
   .mxw .mwc:nth-of-type(n+2){display:none}
 }
+
+/* The icon is what carries the spacing now, not the tile: the gap between tiles is 0 and each icon is
+   drawn almost as wide as its tile, so the marks themselves sit close together - "لازقين في بعض",
+   2026-12-10 19:24. The size is a variable, and it scales with the tile on a phone (a quarter of the
+   width minus the row's side margins, less 10px of inset) so the same ~10px of air holds at every
+   phone width instead of opening up on a wider handset. The tile keeps its full size, so the tap
+   target is unchanged and stays well above 44px. */
+:root{--hg-ico:84px}
+@media (max-width:560px){:root{--hg-ico:calc(25vw - 16px)}}
+@media (min-width:561px) and (max-height:430px){:root{--hg-ico:68px}}
+.homegrid .hg img,.homegrid .hg svg{width:var(--hg-ico)!important;height:var(--hg-ico)!important}
 </style>
 <script>/* settings: each scrolling column shows its fade only while there is more below it */
 (function(){

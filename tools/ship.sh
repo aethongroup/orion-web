@@ -116,6 +116,10 @@ DEPLOY=$(printf '%s\n' "$OUT" | grep -o 'https://[a-z0-9]*\.orion-2t5\.pages\.de
 if [ -z "$DEPLOY" ]; then echo "ship: no deployment URL in the deploy output - refusing to claim this landed" >&2; exit 1; fi
 echo "ship: deployment $DEPLOY"
 node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev
+# and every /api/* path answers as an API, not as the site's own HTML document. On 2026-12-10 this
+# site answered /api/apps with Pages' 404 page (text/html, 762 bytes) on five deploys in a row while
+# its own page called that path: nothing in this script looked, so nothing said anything.
+node tools/check-api-json.mjs --deploy "$DEPLOY"
 # The bytes are live and correct; now the record has to name where they came from.
 node tools/check-deploy-commit.mjs --project orion --account "$CLOUDFLARE_ACCOUNT_ID" --commit "$COMMIT"
 

@@ -14,13 +14,27 @@
 // Usage: node tools/check-walls.mjs [--root DIR] [--json] [--quiet]
 // Needs google-chrome on PATH. No npm dependencies: the CDP client is the built-in WebSocket and
 // the screenshot is decoded here with node:zlib.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { join, extname, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
+
+// A gate that cannot run has to say that, in words a reader can act on, and differently from a gate that
+// ran and failed. Exit 3 is this fleet's could-not-measure code: no browser means the walls were never
+// measured, which is not the same fact as a wallpaper rule painting the wrong theme. Before this, a
+// machine without the binary produced "chrome did not come up on port N" after a thirty-second wait, which
+// reads like a timeout and sends the reader looking at ports. CHROME_PATH overrides the lookup.
+const CHROME_BIN = process.env.CHROME_PATH || 'google-chrome';
+function chromeRuns(bin) {
+  try { return !spawnSync(bin, ['--version'], { stdio: 'ignore' }).error; } catch { return false; }
+}
+if (!chromeRuns(CHROME_BIN)) {
+  console.error('could not measure: ' + CHROME_BIN + ' is not on PATH');
+  process.exit(3);
+}
 
 const here = dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -143,7 +157,7 @@ class CDP {
 async function launchChrome() {
   const profile = mkdtempSync(join(tmpdir(), 'orion-wallgate-'));
   const port = 9300 + Math.floor(Math.random() * 400);
-  const proc = spawn('google-chrome', [
+  const proc = spawn(CHROME_BIN, [
     '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
     '--no-first-run', '--no-default-browser-check', '--disable-extensions',
     '--remote-debugging-port=' + port, '--user-data-dir=' + profile, 'about:blank',

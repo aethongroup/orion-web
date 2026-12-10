@@ -7483,11 +7483,24 @@ function showRecovery(){
  p=document.createElement('div');p.id='lrecp';p.className='lrecp glass';
  const row=(k,d,fn,danger)=>{const b=document.createElement('button');b.className='lrecr'+(danger?' danger':'');
   b.innerHTML='<b>'+esc(k)+'</b><span>'+esc(d)+'</span>';b.onclick=fn;return b};
- p.appendChild(row(t('rc_safe'),t('rc_safe_d'),()=>{
+ // Safe mode is a rescue path, and a rescue path that opens without the lock is not a rescue path, it is
+ // the way in: anyone holding the device could reach the desktop in two clicks. So it costs the password
+ // first, the way an administrator password is asked for before safe mode on the systems this borrows
+ // from. With no password set there is nothing to check, and the row behaves as it always did.
+ const enterSafe=()=>{
   try{mxset('mag',0)}catch(e){}
   document.body.classList.add('safemode');
   S.settings.safe=1;save();
   loggedIn=true;if(deskBuilt)show('desktop');else desktop();
+ };
+ p.appendChild(row(t('rc_safe'),t('rc_safe_d'),async()=>{
+  if(S.user&&S.user.ph){
+   const inp=$('#lp'),err=$('#le');
+   const typed=inp?inp.value:'';
+   const h=typed?await hashPw(typed):'';
+   if(h!==S.user.ph){if(err)err.textContent=t('lg_bad');if(inp){inp.value='';inp.focus()}return}
+  }
+  enterSafe();
  }));
  p.appendChild(row(t('rc_norm'),t('rc_norm_d'),()=>{S.settings.safe=0;save();document.body.classList.remove('safemode');p.remove();el.classList.remove('recing')}));
  p.appendChild(row(t('rc_reset'),t('rc_reset_d'),()=>{

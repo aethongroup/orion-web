@@ -4,8 +4,15 @@
 # site. GIT_DIR keeps the history out of the upload while the tree stays the work tree.
 set -e
 cd "$(dirname "$0")/.."
-export GIT_DIR=/downloads/orion-web.git
-export GIT_WORK_TREE="$(pwd)"
+# The repository is resolved, never assumed. It used to be hardcoded to /downloads/orion-web.git, which
+# exists on this machine and does not exist on a CI runner: there, every git call in this script died with
+# "not a git repository" and exit 128 (run 48583460498, 2026-12-10), after ship.sh had already been taught
+# to resolve the repository. So: keep whatever GIT_DIR the caller exported, fall back to the local mirror
+# when it is here, and otherwise leave git to find the checkout it is standing in.
+if [ -z "${GIT_DIR:-}" ] && [ -d /downloads/orion-web.git ]; then
+  export GIT_DIR=/downloads/orion-web.git
+  export GIT_WORK_TREE="$(pwd)"
+fi
 BUILD=$(node -e 'process.stdout.write(require("./version.json").build)')
 git add -A
 if git diff --cached --quiet; then echo "commit-build: nothing new for $BUILD"; exit 0; fi

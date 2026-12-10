@@ -4076,6 +4076,10 @@ function progHue(s){let h=0;s=String(s||'');for(let i=0;i<s.length;i++)h=(h*31+s
    from the registry cannot run anything in the shell. */
 function progGlyph(p){
  if(p){
+  /* a program that is one of ORION's own products wears that product's mark, not a letter tile.
+     The letter is the last resort: it belongs to a program nobody has drawn a mark for, and it was
+     standing in for EON, FORGE and every other product that already has one. */
+  try{const oi=window.OrionIcons&&window.OrionIcons.html(p.id);if(oi)return oi}catch(e){}
   try{
    const ic=p.icon?((node(p.icon)||node(APPS_D+'/'+p.icon))):null;
    if(ic&&ic.t==='f'){

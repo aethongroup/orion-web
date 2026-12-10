@@ -3452,7 +3452,10 @@ const appIcon=id=>{try{const _oi=window.OrionIcons&&window.OrionIcons.html(id);i
 /* An icon family file that cannot be fetched - a bundle without assets/, a local origin that blocks
    the request - must fall back to the shell's own icon, never to a broken image or to the ORION mark.
    The Android WebView showed the mark on every tile because every family SVG failed to load. */
-addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG'||!t.classList.contains('oi')||t.__fb)return;var id=t.getAttribute('data-app');if(!id)return;t.__fb=1;try{var h=document.createElement('span');h.innerHTML=appIconBase(id);var n=h.firstElementChild;if(n){n.className=t.className;t.replaceWith(n)}}catch(x){}},true);
+addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG'||!t.classList.contains('oi')||t.__fb)return;
+addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG'||!t.classList.contains('pgm')||t.__fb)return;t.__fb=1;
+ var h=(window.__pgmFallback||{})[t.getAttribute('data-app')];if(!h)return;
+ try{var w=document.createElement('span');w.innerHTML=h;var n=w.firstElementChild;if(n){n.className=t.className;t.replaceWith(n)}}catch(x){}},true);var id=t.getAttribute('data-app');if(!id)return;t.__fb=1;try{var h=document.createElement('span');h.innerHTML=appIconBase(id);var n=h.firstElementChild;if(n){n.className=t.className;t.replaceWith(n)}}catch(x){}},true);
 /* ORION system mark: four overlapping glowing orbs on glass - his own v5 artwork, the set in
    orion-mark-v5-from-his-image (framed tile for app icons, frameless orbs for the bar and dock).
    The shell never redraws it: every surface points at the approved PNG so there is one mark, not a
@@ -4074,6 +4077,13 @@ function progHue(s){let h=0;s=String(s||'');for(let i=0;i<s.length;i++)h=(h*31+s
    from the program's own name and stable across loads - never a blank square, and never the same glyph
    for every installed program. A registry icon goes in as a data URL inside an <img>, so an SVG file
    from the registry cannot run anything in the shell. */
+/* the letter tile: what a program wears when nothing has drawn a mark for it. */
+function progLetter(p){
+  const nm=String(progLabel(p)||p.id||'?').trim()||'?';
+  const hue=progHue(p.id||nm);
+  return '<span aria-hidden="true" style="width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;'
+   +'background:linear-gradient(160deg,hsl('+hue+' 58% 46%),hsl('+((hue+40)%360)+' 54% 30%));'
+   +'color:#fff;font:'+monoFont()+';box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.35)" dir="'+(mono1(nm).ar?'rtl':'ltr')+'" lang="'+(mono1(nm).ar?'ar':'en')+'">'+esc(mono1(nm).ch)+'</span>'}
 function progGlyph(p){
  if(p){
   /* a program that is one of ORION's own products wears that product's mark, not a letter tile.
@@ -4090,11 +4100,15 @@ function progGlyph(p){
     }
    }
   }catch(e){}
-  const nm=String(progLabel(p)||p.id||'?').trim()||'?';
-  const hue=progHue(p.id||nm);
-  return '<span aria-hidden="true" style="width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;'
-   +'background:linear-gradient(160deg,hsl('+hue+' 58% 46%),hsl('+((hue+40)%360)+' 54% 30%));'
-   +'color:#fff;font:'+monoFont()+';box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.35)" dir="'+(mono1(nm).ar?'rtl':'ltr')+'" lang="'+(mono1(nm).ar?'ar':'en')+'">'+esc(mono1(nm).ch)+'</span>';
+  /* a third-party program wears its official mark where this tree carries one (assets/progs, see the
+     NOTICE beside them). The letter tile stays as the fallback: it is what is left when no mark exists,
+     not what a program gets by default. The image reports its own failure, so a missing file degrades
+     to the letter instead of leaving a hole. */
+  try{const sl=String(p.id||'');if(/^[a-z0-9][a-z0-9-]*$/.test(sl)){
+   const th=document.documentElement.classList.contains('light')?'l':'d';
+   window.__pgmFallback=window.__pgmFallback||{};window.__pgmFallback[sl]=progLetter(p);
+   return '<img class="pgm" alt="" width="30" height="30" data-app="'+sl+'" src="assets/progs/'+sl+'-'+th+'.svg" style="display:block">'}}catch(e){}
+  return progLetter(p);
  }
  return '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18"/><path d="M7 13l2.4 2.4L7 17.8"/><path d="M11.6 17.8H16"/></svg>';
 }

@@ -109,7 +109,11 @@ if [ -n "$STRAY" ]; then
   exit 1
 fi
 echo "ship: uploading commit $COMMIT"
-export CLOUDFLARE_API_TOKEN="$(cat /home/sandbox/.vault/cloudflare-pages-token-aethon-pages-deploy-b80b35/password)"
+# The token comes from the environment when the ship runs in CI, and from the local vault when it
+# runs on an agent's machine. The caller never has to remember which: the script resolves it.
+if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+  export CLOUDFLARE_API_TOKEN="$(cat /home/sandbox/.vault/cloudflare-pages-token-aethon-pages-deploy-b80b35/password)"
+fi
 export CLOUDFLARE_ACCOUNT_ID=958e5017e0e74e6858938ea978382ae9
 if [ "$COMMIT_DIRTY" = "1" ]; then
   OUT=$(npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" --commit-dirty=true 2>&1)

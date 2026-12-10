@@ -2,8 +2,14 @@
 # The only way this tree is deployed: gate, deploy, then prove the deploy landed.
 set -e
 cd "$(dirname "$0")/.."
-export GIT_DIR=/downloads/orion-web.git
-export GIT_WORK_TREE="$(pwd)"
+# The bare repository this lane ships from exists only on an agent's machine. In CI the tree's own
+# .git IS the repository, and pointing GIT_DIR at a path that is not there makes the first git command
+# fail with "not a git repository" - which is exactly how the first CI run of this script died, one
+# line in. So the script resolves which of the two it has instead of assuming.
+if [ -d /downloads/orion-web.git ]; then
+  export GIT_DIR=/downloads/orion-web.git
+  export GIT_WORK_TREE="$(pwd)"
+fi
 
 # Before anything is stamped: is this tree the newest one on the branch?
 #
@@ -17,7 +23,10 @@ export GIT_WORK_TREE="$(pwd)"
 if [ "${ORION_SHIP_OFFLINE:-0}" = "1" ]; then
   echo "ship: ORION_SHIP_OFFLINE=1, so whether origin/main has moved was NOT checked - this ship cannot claim to be up to date"
 else
-  git fetch -q git@github.com:aethongroup/orion-web.git main:refs/remotes/origin/main
+  # the remote is the tree's own where it has one (CI checks the tree out over HTTPS with a token),
+  # and the SSH address where it does not (this lane's bare repository has no remote configured)
+  SHIP_REMOTE=$(git remote get-url origin 2>/dev/null || echo git@github.com:aethongroup/orion-web.git)
+  git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
   if ! git merge-base --is-ancestor refs/remotes/origin/main HEAD; then
     BEHIND=$(git rev-list --count HEAD..refs/remotes/origin/main)
     echo "ship: refusing to ship - origin/main has $BEHIND commit(s) this tree does not have, so uploading it would remove their work:" >&2
@@ -73,8 +82,10 @@ node tools/check-icon-plates.mjs
 #
 # The tag moves to the end for the opposite reason: a tag must name a build that shipped, so it is
 # written only after the live page and the deployment's own record have both been checked.
-export GIT_DIR=/downloads/orion-web.git
-export GIT_WORK_TREE="$(pwd)"
+if [ -d /downloads/orion-web.git ]; then
+  export GIT_DIR=/downloads/orion-web.git
+  export GIT_WORK_TREE="$(pwd)"
+fi
 NO_TAG=1 sh tools/commit-build.sh
 COMMIT=$(git rev-parse HEAD)
 # A dirty tree is refused, and the only way past it is to say so out loud. The commit the upload carries
@@ -139,4 +150,8 @@ if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null 2>&1; then
 else
   git tag "$TAG" && echo "ship: tagged $TAG"
 fi
-echo "ship: push with: git --git-dir=$GIT_DIR push git@github.com:aethongroup/orion-web.git master:main refs/tags/$TAG"
+if git remote get-url origin >/dev/null 2>&1; then
+  echo "ship: push with: git push origin HEAD:main && git push origin refs/tags/$TAG"
+else
+  echo "ship: push with: git --git-dir=$GIT_DIR push git@github.com:aethongroup/orion-web.git master:main refs/tags/$TAG"
+fi

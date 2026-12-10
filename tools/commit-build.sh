@@ -4,12 +4,11 @@
 # site. GIT_DIR keeps the history out of the upload while the tree stays the work tree.
 set -e
 cd "$(dirname "$0")/.."
-# The repository is resolved, never assumed. It used to be hardcoded to /downloads/orion-web.git, which
-# exists on this machine and does not exist on a CI runner: there, every git call in this script died with
-# "not a git repository" and exit 128 (run 48583460498, 2026-12-10), after ship.sh had already been taught
-# to resolve the repository. So: keep whatever GIT_DIR the caller exported, fall back to the local mirror
-# when it is here, and otherwise leave git to find the checkout it is standing in.
-if [ -z "${GIT_DIR:-}" ] && [ -d /downloads/orion-web.git ]; then
+# The mirror exists on an agent's machine and not on a runner. Pointing GIT_DIR at a path that is not there
+# makes the first git command die with "fatal: not a git repository: '/downloads/orion-web.git'", which is how
+# the CI ship died after every gate had passed (run 48583460480, 15:48:17Z). Where the mirror is absent the
+# checkout's own .git is the repository, exactly as ship.sh resolves it.
+if [ -d /downloads/orion-web.git ]; then
   export GIT_DIR=/downloads/orion-web.git
   export GIT_WORK_TREE="$(pwd)"
 fi

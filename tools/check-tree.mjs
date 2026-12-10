@@ -678,6 +678,22 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       if (found.length) console.log('check-tree: plural whole lines - ' + found.length + ' recorded: ' + found.slice(0, 6).join(', '));
     }
   }
+  /* A corrected English sentence is not a corrected pack. check-tree measures English left inside a translated
+     string, so a pack that still says the device is erased in its own language contains no English and passes every
+     rule here. tools/stale-copy-pending.json records a hash of each value that was replaced, and this check fails
+     until every one of them has changed; it clears itself as the fill lands and the file is deleted when empty. */
+  {
+    let out = '';
+    try {
+      out = execFileSync(process.execPath, [join(root, 'tools', 'check-stale-copy.mjs')], { encoding: 'utf8', maxBuffer: 1 << 24 });
+      console.log('check-tree: ' + out.trim().split('\n').pop());
+    } catch (e) {
+      out = String((e && e.stdout) || '');
+      const line = out.trim().split('\n').pop();
+      if (line) console.log('check-tree: ' + line);
+      fails.push('a corrected English string has not reached every pack: ' + (line || 'tools/check-stale-copy.mjs did not run, and a check that skips is a gate that lies'));
+    }
+  }
   const carriesWhole = (c) => { try { const d = JSON.parse(readFileSync(join(root, 'lang', c + '.json'), 'utf8')); return PL0.some((k) => typeof d[k + '_whole'] === 'string' && d[k + '_whole'].trim()); } catch (e) { return false; } };
   const noZero = packs.filter((c) => hasZero(c) && !carriesWhole(c) && PL0.some((k) => (allowedBy[c] || []).includes(k)));
   const unread = packs.filter((c) => !(PLR_RULES && PLR_RULES[c]));

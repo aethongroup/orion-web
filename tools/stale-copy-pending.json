@@ -1,0 +1,1445 @@
+{
+ "_note": "Values replaced when the Reset copy was corrected on 2026-12-10: the row claimed the device was erased and that it returned to setup, and the handler only clears this browser profile and opens a Guest desktop. Each row is the hash of the value that was in the pack at that moment. tools/check-stale-copy.mjs fails while any pack still carries one of them, so a green tree cannot be read as \"the packs say the right thing\" before the fill. Rows clear themselves as the fill lands; when none remain, this file is finished and can be deleted.",
+ "rows": [
+  {
+   "locale": "af",
+   "key": "rc_reset",
+   "old": "d6971c0acde10d43"
+  },
+  {
+   "locale": "af",
+   "key": "rc_reset_d",
+   "old": "89d376bffe67fa6d"
+  },
+  {
+   "locale": "af",
+   "key": "rc_reset_q",
+   "old": "5cc3cb1d77e02388"
+  },
+  {
+   "locale": "am",
+   "key": "rc_reset",
+   "old": "121036ff4a3fe899"
+  },
+  {
+   "locale": "am",
+   "key": "rc_reset_d",
+   "old": "ef42a4a5cfdfbb92"
+  },
+  {
+   "locale": "am",
+   "key": "rc_reset_q",
+   "old": "589cd25f9e629906"
+  },
+  {
+   "locale": "ar",
+   "key": "rc_reset",
+   "old": "f12371204ba44531"
+  },
+  {
+   "locale": "ar",
+   "key": "rc_reset_d",
+   "old": "b4f5d7d0fcfb864e"
+  },
+  {
+   "locale": "ar",
+   "key": "rc_reset_q",
+   "old": "65a3c18a7169c2b2"
+  },
+  {
+   "locale": "az",
+   "key": "rc_reset",
+   "old": "f51969397fbd0789"
+  },
+  {
+   "locale": "az",
+   "key": "rc_reset_d",
+   "old": "c84ea74df7d25223"
+  },
+  {
+   "locale": "az",
+   "key": "rc_reset_q",
+   "old": "62da28b23d4342ce"
+  },
+  {
+   "locale": "be",
+   "key": "rc_reset",
+   "old": "6cee12214e8fc4c9"
+  },
+  {
+   "locale": "be",
+   "key": "rc_reset_d",
+   "old": "d091a93e21d52cfa"
+  },
+  {
+   "locale": "be",
+   "key": "rc_reset_q",
+   "old": "acbb9a388adacbff"
+  },
+  {
+   "locale": "bg",
+   "key": "rc_reset",
+   "old": "fee892020b19f5ac"
+  },
+  {
+   "locale": "bg",
+   "key": "rc_reset_d",
+   "old": "2951e54e43538c8a"
+  },
+  {
+   "locale": "bg",
+   "key": "rc_reset_q",
+   "old": "ef1e52ea0c42f2fc"
+  },
+  {
+   "locale": "bn",
+   "key": "rc_reset",
+   "old": "be7c506e49dcf94d"
+  },
+  {
+   "locale": "bn",
+   "key": "rc_reset_d",
+   "old": "4095876a8d38651e"
+  },
+  {
+   "locale": "bn",
+   "key": "rc_reset_q",
+   "old": "cc9a239400cd0142"
+  },
+  {
+   "locale": "bs",
+   "key": "rc_reset",
+   "old": "83063f9ab03f3469"
+  },
+  {
+   "locale": "bs",
+   "key": "rc_reset_d",
+   "old": "91ed8b86ac0be24e"
+  },
+  {
+   "locale": "bs",
+   "key": "rc_reset_q",
+   "old": "c800e8ee39955e83"
+  },
+  {
+   "locale": "ca",
+   "key": "rc_reset",
+   "old": "aa088f6b876bdc1f"
+  },
+  {
+   "locale": "ca",
+   "key": "rc_reset_d",
+   "old": "95ede7ef67c8c446"
+  },
+  {
+   "locale": "ca",
+   "key": "rc_reset_q",
+   "old": "f505c41cd05212b5"
+  },
+  {
+   "locale": "ceb",
+   "key": "rc_reset",
+   "old": "6ca2fcf5021e35ef"
+  },
+  {
+   "locale": "ceb",
+   "key": "rc_reset_d",
+   "old": "b8417ea7f432b42b"
+  },
+  {
+   "locale": "ceb",
+   "key": "rc_reset_q",
+   "old": "6b14d993b0b26911"
+  },
+  {
+   "locale": "cs",
+   "key": "rc_reset",
+   "old": "479d61880af37dad"
+  },
+  {
+   "locale": "cs",
+   "key": "rc_reset_d",
+   "old": "6d18449fa63033be"
+  },
+  {
+   "locale": "cs",
+   "key": "rc_reset_q",
+   "old": "7644389b8aeac9f4"
+  },
+  {
+   "locale": "cy",
+   "key": "rc_reset",
+   "old": "e31eb697a437e111"
+  },
+  {
+   "locale": "cy",
+   "key": "rc_reset_d",
+   "old": "7f036c830a81639d"
+  },
+  {
+   "locale": "cy",
+   "key": "rc_reset_q",
+   "old": "82712c8be7262e39"
+  },
+  {
+   "locale": "da",
+   "key": "rc_reset",
+   "old": "818eedc6b25a3454"
+  },
+  {
+   "locale": "da",
+   "key": "rc_reset_d",
+   "old": "832ec8a6e6d941a0"
+  },
+  {
+   "locale": "da",
+   "key": "rc_reset_q",
+   "old": "15874bbd1e1a1c54"
+  },
+  {
+   "locale": "de",
+   "key": "rc_reset",
+   "old": "c7e34da0070a2d4f"
+  },
+  {
+   "locale": "de",
+   "key": "rc_reset_d",
+   "old": "b0dfb3d6300be535"
+  },
+  {
+   "locale": "de",
+   "key": "rc_reset_q",
+   "old": "bcf44fdae8b504b2"
+  },
+  {
+   "locale": "el",
+   "key": "rc_reset",
+   "old": "6a3ccdc302e1b14e"
+  },
+  {
+   "locale": "el",
+   "key": "rc_reset_d",
+   "old": "fd8257f471b7b2b7"
+  },
+  {
+   "locale": "el",
+   "key": "rc_reset_q",
+   "old": "e7f2d8a562e9f3ee"
+  },
+  {
+   "locale": "eo",
+   "key": "rc_reset",
+   "old": "f7ed9dd779b28575"
+  },
+  {
+   "locale": "eo",
+   "key": "rc_reset_d",
+   "old": "0c88d6747657ce79"
+  },
+  {
+   "locale": "eo",
+   "key": "rc_reset_q",
+   "old": "39b85ecfe567ac1d"
+  },
+  {
+   "locale": "es",
+   "key": "rc_reset",
+   "old": "cda49798aeb15247"
+  },
+  {
+   "locale": "es",
+   "key": "rc_reset_d",
+   "old": "ac0d7fd474fc1037"
+  },
+  {
+   "locale": "es",
+   "key": "rc_reset_q",
+   "old": "4cf27ee6b9b95bc3"
+  },
+  {
+   "locale": "et",
+   "key": "rc_reset",
+   "old": "69640d09198c7891"
+  },
+  {
+   "locale": "et",
+   "key": "rc_reset_d",
+   "old": "6e85317e5ea257b5"
+  },
+  {
+   "locale": "et",
+   "key": "rc_reset_q",
+   "old": "4e54b7b686be1a45"
+  },
+  {
+   "locale": "eu",
+   "key": "rc_reset",
+   "old": "c1ba0c91351adda7"
+  },
+  {
+   "locale": "eu",
+   "key": "rc_reset_d",
+   "old": "d7a7abbac1499c9f"
+  },
+  {
+   "locale": "eu",
+   "key": "rc_reset_q",
+   "old": "5823d6ff6edf461f"
+  },
+  {
+   "locale": "fa",
+   "key": "rc_reset",
+   "old": "10093dedb155e782"
+  },
+  {
+   "locale": "fa",
+   "key": "rc_reset_d",
+   "old": "009cb029b8b9947f"
+  },
+  {
+   "locale": "fa",
+   "key": "rc_reset_q",
+   "old": "9223ede9ae5cca6b"
+  },
+  {
+   "locale": "fi",
+   "key": "rc_reset",
+   "old": "61265ab8c0c72f51"
+  },
+  {
+   "locale": "fi",
+   "key": "rc_reset_d",
+   "old": "9472667f117915bc"
+  },
+  {
+   "locale": "fi",
+   "key": "rc_reset_q",
+   "old": "319169d5ae3ac9f8"
+  },
+  {
+   "locale": "fr",
+   "key": "rc_reset",
+   "old": "f2ccfaafb0512d7a"
+  },
+  {
+   "locale": "fr",
+   "key": "rc_reset_d",
+   "old": "1ae48af01b18e562"
+  },
+  {
+   "locale": "fr",
+   "key": "rc_reset_q",
+   "old": "b89a842573bb5bbd"
+  },
+  {
+   "locale": "fy",
+   "key": "rc_reset",
+   "old": "14c4fb5c31d8e55f"
+  },
+  {
+   "locale": "fy",
+   "key": "rc_reset_d",
+   "old": "dcd2c74558c065d6"
+  },
+  {
+   "locale": "fy",
+   "key": "rc_reset_q",
+   "old": "61ed5f26a34fa4a1"
+  },
+  {
+   "locale": "ga",
+   "key": "rc_reset",
+   "old": "5c7aa9580abc036f"
+  },
+  {
+   "locale": "ga",
+   "key": "rc_reset_d",
+   "old": "ad8222392c22f59c"
+  },
+  {
+   "locale": "ga",
+   "key": "rc_reset_q",
+   "old": "cc3a78ba70922d8e"
+  },
+  {
+   "locale": "gl",
+   "key": "rc_reset",
+   "old": "cda49798aeb15247"
+  },
+  {
+   "locale": "gl",
+   "key": "rc_reset_d",
+   "old": "c447052b15a9b0aa"
+  },
+  {
+   "locale": "gl",
+   "key": "rc_reset_q",
+   "old": "0583b88890495e21"
+  },
+  {
+   "locale": "gu",
+   "key": "rc_reset",
+   "old": "edc4cb4d085c3f2c"
+  },
+  {
+   "locale": "gu",
+   "key": "rc_reset_d",
+   "old": "48038f32a6759283"
+  },
+  {
+   "locale": "gu",
+   "key": "rc_reset_q",
+   "old": "48a7d010226a3e09"
+  },
+  {
+   "locale": "ha",
+   "key": "rc_reset",
+   "old": "f67acecff73e6135"
+  },
+  {
+   "locale": "ha",
+   "key": "rc_reset_d",
+   "old": "ba1ba05ed475aca2"
+  },
+  {
+   "locale": "ha",
+   "key": "rc_reset_q",
+   "old": "a821a153df9cc5c7"
+  },
+  {
+   "locale": "haw",
+   "key": "rc_reset",
+   "old": "e138a1606733843d"
+  },
+  {
+   "locale": "haw",
+   "key": "rc_reset_d",
+   "old": "c678a1203cf753ec"
+  },
+  {
+   "locale": "haw",
+   "key": "rc_reset_q",
+   "old": "67e3e2d8cdf90d88"
+  },
+  {
+   "locale": "he",
+   "key": "rc_reset",
+   "old": "1569fa4f4ad466db"
+  },
+  {
+   "locale": "he",
+   "key": "rc_reset_d",
+   "old": "7bcc441b1a2809af"
+  },
+  {
+   "locale": "he",
+   "key": "rc_reset_q",
+   "old": "d77c484963cd0d0c"
+  },
+  {
+   "locale": "hi",
+   "key": "rc_reset",
+   "old": "d16aded6470b51de"
+  },
+  {
+   "locale": "hi",
+   "key": "rc_reset_d",
+   "old": "3491303de50c40c7"
+  },
+  {
+   "locale": "hi",
+   "key": "rc_reset_q",
+   "old": "0903d109efb9adf8"
+  },
+  {
+   "locale": "hr",
+   "key": "rc_reset",
+   "old": "111f93f5e5144d2e"
+  },
+  {
+   "locale": "hr",
+   "key": "rc_reset_d",
+   "old": "5f6dde673f808f87"
+  },
+  {
+   "locale": "hr",
+   "key": "rc_reset_q",
+   "old": "ee75cdbad4b8555f"
+  },
+  {
+   "locale": "ht",
+   "key": "rc_reset",
+   "old": "b246f6691c94c21b"
+  },
+  {
+   "locale": "ht",
+   "key": "rc_reset_d",
+   "old": "b74f3ec25d2b1d78"
+  },
+  {
+   "locale": "ht",
+   "key": "rc_reset_q",
+   "old": "34aaaf08843e7d92"
+  },
+  {
+   "locale": "hu",
+   "key": "rc_reset",
+   "old": "7a11aea2eebeec90"
+  },
+  {
+   "locale": "hu",
+   "key": "rc_reset_d",
+   "old": "7afe7c2b1b06df66"
+  },
+  {
+   "locale": "hu",
+   "key": "rc_reset_q",
+   "old": "253461b8cf677c58"
+  },
+  {
+   "locale": "hy",
+   "key": "rc_reset",
+   "old": "2e91bab1bd4bfad6"
+  },
+  {
+   "locale": "hy",
+   "key": "rc_reset_d",
+   "old": "3aa24397bbeb0142"
+  },
+  {
+   "locale": "hy",
+   "key": "rc_reset_q",
+   "old": "89d92b884b82d831"
+  },
+  {
+   "locale": "id",
+   "key": "rc_reset",
+   "old": "59d45eb99f23d705"
+  },
+  {
+   "locale": "id",
+   "key": "rc_reset_d",
+   "old": "7e93009e6c118b8b"
+  },
+  {
+   "locale": "id",
+   "key": "rc_reset_q",
+   "old": "65821db670294a3e"
+  },
+  {
+   "locale": "ig",
+   "key": "rc_reset",
+   "old": "b2d794d190b50bb3"
+  },
+  {
+   "locale": "ig",
+   "key": "rc_reset_d",
+   "old": "a08c8400ba8a4c1a"
+  },
+  {
+   "locale": "ig",
+   "key": "rc_reset_q",
+   "old": "d40319b0594c3d70"
+  },
+  {
+   "locale": "is",
+   "key": "rc_reset",
+   "old": "f7b8c1bdf8047c58"
+  },
+  {
+   "locale": "is",
+   "key": "rc_reset_d",
+   "old": "04a1e8d8b80aa9ac"
+  },
+  {
+   "locale": "is",
+   "key": "rc_reset_q",
+   "old": "86f1a76d910b273d"
+  },
+  {
+   "locale": "it",
+   "key": "rc_reset",
+   "old": "4eee084c1b0f13ed"
+  },
+  {
+   "locale": "it",
+   "key": "rc_reset_d",
+   "old": "79fee14c5632a8bd"
+  },
+  {
+   "locale": "it",
+   "key": "rc_reset_q",
+   "old": "8aef131f3945d318"
+  },
+  {
+   "locale": "ja",
+   "key": "rc_reset",
+   "old": "2e87f8d586086249"
+  },
+  {
+   "locale": "ja",
+   "key": "rc_reset_d",
+   "old": "ffa92e9e5b03a658"
+  },
+  {
+   "locale": "ja",
+   "key": "rc_reset_q",
+   "old": "e658ad075cacf3fe"
+  },
+  {
+   "locale": "ka",
+   "key": "rc_reset",
+   "old": "949aa02663aba245"
+  },
+  {
+   "locale": "ka",
+   "key": "rc_reset_d",
+   "old": "c34c946748118643"
+  },
+  {
+   "locale": "ka",
+   "key": "rc_reset_q",
+   "old": "826747ccd6fb6c71"
+  },
+  {
+   "locale": "kk",
+   "key": "rc_reset",
+   "old": "afe89c14b83e6624"
+  },
+  {
+   "locale": "kk",
+   "key": "rc_reset_d",
+   "old": "a152934f424e9822"
+  },
+  {
+   "locale": "kk",
+   "key": "rc_reset_q",
+   "old": "39b5d94be7cf0a53"
+  },
+  {
+   "locale": "km",
+   "key": "rc_reset",
+   "old": "e79e60a37eb112d0"
+  },
+  {
+   "locale": "km",
+   "key": "rc_reset_d",
+   "old": "b81bde7d8d167ce1"
+  },
+  {
+   "locale": "km",
+   "key": "rc_reset_q",
+   "old": "78f274bc59842246"
+  },
+  {
+   "locale": "kn",
+   "key": "rc_reset",
+   "old": "261f5884ead8a25c"
+  },
+  {
+   "locale": "kn",
+   "key": "rc_reset_d",
+   "old": "272732b4be63a0c2"
+  },
+  {
+   "locale": "kn",
+   "key": "rc_reset_q",
+   "old": "136d327d3e70f2fd"
+  },
+  {
+   "locale": "ko",
+   "key": "rc_reset",
+   "old": "dc6218eaa602e490"
+  },
+  {
+   "locale": "ko",
+   "key": "rc_reset_d",
+   "old": "48dbd07055997972"
+  },
+  {
+   "locale": "ko",
+   "key": "rc_reset_q",
+   "old": "dfb28a401f201fe5"
+  },
+  {
+   "locale": "ku",
+   "key": "rc_reset",
+   "old": "865724c0b4bda441"
+  },
+  {
+   "locale": "ku",
+   "key": "rc_reset_d",
+   "old": "3e4e9e045ced32d7"
+  },
+  {
+   "locale": "ku",
+   "key": "rc_reset_q",
+   "old": "699656c04b4352d9"
+  },
+  {
+   "locale": "ky",
+   "key": "rc_reset",
+   "old": "e2ef65394c9b36ae"
+  },
+  {
+   "locale": "ky",
+   "key": "rc_reset_d",
+   "old": "7ed1ecd0e2ac667b"
+  },
+  {
+   "locale": "ky",
+   "key": "rc_reset_q",
+   "old": "f97fc6dda1efb69f"
+  },
+  {
+   "locale": "la",
+   "key": "rc_reset",
+   "old": "95c41db743f7e74f"
+  },
+  {
+   "locale": "la",
+   "key": "rc_reset_d",
+   "old": "25d970e27ad4ed91"
+  },
+  {
+   "locale": "la",
+   "key": "rc_reset_q",
+   "old": "fa8fe6ef04f2e12c"
+  },
+  {
+   "locale": "lb",
+   "key": "rc_reset",
+   "old": "2b88a2e99ce0e9f5"
+  },
+  {
+   "locale": "lb",
+   "key": "rc_reset_d",
+   "old": "cc4cc3b0fb08a3d0"
+  },
+  {
+   "locale": "lb",
+   "key": "rc_reset_q",
+   "old": "51f93520151e959c"
+  },
+  {
+   "locale": "lo",
+   "key": "rc_reset",
+   "old": "7e8d67b02c4d536e"
+  },
+  {
+   "locale": "lo",
+   "key": "rc_reset_d",
+   "old": "124843f57cdc6e53"
+  },
+  {
+   "locale": "lo",
+   "key": "rc_reset_q",
+   "old": "5a3eb423193d2b7d"
+  },
+  {
+   "locale": "lt",
+   "key": "rc_reset",
+   "old": "3583baee414703bc"
+  },
+  {
+   "locale": "lt",
+   "key": "rc_reset_d",
+   "old": "5a155c776002ae2c"
+  },
+  {
+   "locale": "lt",
+   "key": "rc_reset_q",
+   "old": "3848ea250b2b0a54"
+  },
+  {
+   "locale": "lv",
+   "key": "rc_reset",
+   "old": "9f540591a3d16705"
+  },
+  {
+   "locale": "lv",
+   "key": "rc_reset_d",
+   "old": "f5515b8ee7a6868b"
+  },
+  {
+   "locale": "lv",
+   "key": "rc_reset_q",
+   "old": "141923d27c52c83f"
+  },
+  {
+   "locale": "mg",
+   "key": "rc_reset",
+   "old": "6ec023508a6f0a38"
+  },
+  {
+   "locale": "mg",
+   "key": "rc_reset_d",
+   "old": "599fd4c7d6c45931"
+  },
+  {
+   "locale": "mg",
+   "key": "rc_reset_q",
+   "old": "31983f1491a6a88a"
+  },
+  {
+   "locale": "mk",
+   "key": "rc_reset",
+   "old": "67b082598fcf3b15"
+  },
+  {
+   "locale": "mk",
+   "key": "rc_reset_d",
+   "old": "a70292cc4e4379e5"
+  },
+  {
+   "locale": "mk",
+   "key": "rc_reset_q",
+   "old": "c3d2bed2291966af"
+  },
+  {
+   "locale": "ml",
+   "key": "rc_reset",
+   "old": "f79fe17b08dd5bbc"
+  },
+  {
+   "locale": "ml",
+   "key": "rc_reset_d",
+   "old": "c7e9656f169fdddf"
+  },
+  {
+   "locale": "ml",
+   "key": "rc_reset_q",
+   "old": "780bb08f919fbada"
+  },
+  {
+   "locale": "mn",
+   "key": "rc_reset",
+   "old": "ff3b922e281d31a9"
+  },
+  {
+   "locale": "mn",
+   "key": "rc_reset_d",
+   "old": "98a9aa55a5fa6a67"
+  },
+  {
+   "locale": "mn",
+   "key": "rc_reset_q",
+   "old": "be7584ebc23e1725"
+  },
+  {
+   "locale": "mr",
+   "key": "rc_reset",
+   "old": "7e5ddb8d132aaa52"
+  },
+  {
+   "locale": "mr",
+   "key": "rc_reset_d",
+   "old": "f2b740c92841d02c"
+  },
+  {
+   "locale": "mr",
+   "key": "rc_reset_q",
+   "old": "8d62ac8e3d38f4af"
+  },
+  {
+   "locale": "ms",
+   "key": "rc_reset",
+   "old": "13555893dcbd3aaf"
+  },
+  {
+   "locale": "ms",
+   "key": "rc_reset_d",
+   "old": "432b44e68b40f5fd"
+  },
+  {
+   "locale": "ms",
+   "key": "rc_reset_q",
+   "old": "f31820ee842729c1"
+  },
+  {
+   "locale": "mt",
+   "key": "rc_reset",
+   "old": "5fb567771502882c"
+  },
+  {
+   "locale": "mt",
+   "key": "rc_reset_d",
+   "old": "238e2c7817855c1c"
+  },
+  {
+   "locale": "mt",
+   "key": "rc_reset_q",
+   "old": "9b3e0bce8592136f"
+  },
+  {
+   "locale": "ne",
+   "key": "rc_reset",
+   "old": "c4714a754bae6b49"
+  },
+  {
+   "locale": "ne",
+   "key": "rc_reset_d",
+   "old": "43e9687b29ead297"
+  },
+  {
+   "locale": "ne",
+   "key": "rc_reset_q",
+   "old": "bb7f978a080847a2"
+  },
+  {
+   "locale": "nl",
+   "key": "rc_reset",
+   "old": "77e77997bd74cb84"
+  },
+  {
+   "locale": "nl",
+   "key": "rc_reset_d",
+   "old": "3a4a0805005f5c24"
+  },
+  {
+   "locale": "nl",
+   "key": "rc_reset_q",
+   "old": "2fd55c20f2d065ed"
+  },
+  {
+   "locale": "no",
+   "key": "rc_reset",
+   "old": "a52491af563e4223"
+  },
+  {
+   "locale": "no",
+   "key": "rc_reset_d",
+   "old": "41de542d0193501a"
+  },
+  {
+   "locale": "no",
+   "key": "rc_reset_q",
+   "old": "af0e66b912883ed0"
+  },
+  {
+   "locale": "ny",
+   "key": "rc_reset",
+   "old": "7826fc2d67c24a7e"
+  },
+  {
+   "locale": "ny",
+   "key": "rc_reset_d",
+   "old": "b55ab8fd375dbb37"
+  },
+  {
+   "locale": "ny",
+   "key": "rc_reset_q",
+   "old": "5258f3b98bf0f6d0"
+  },
+  {
+   "locale": "pa",
+   "key": "rc_reset",
+   "old": "7fcda1fd89a4f446"
+  },
+  {
+   "locale": "pa",
+   "key": "rc_reset_d",
+   "old": "1bd688dfe070463c"
+  },
+  {
+   "locale": "pa",
+   "key": "rc_reset_q",
+   "old": "9fb7339a88867249"
+  },
+  {
+   "locale": "pl",
+   "key": "rc_reset",
+   "old": "dedf95423ee72381"
+  },
+  {
+   "locale": "pl",
+   "key": "rc_reset_d",
+   "old": "b0674ffa5387b34c"
+  },
+  {
+   "locale": "pl",
+   "key": "rc_reset_q",
+   "old": "6df2c6cf2596458e"
+  },
+  {
+   "locale": "ps",
+   "key": "rc_reset",
+   "old": "ff54f032733f6fb2"
+  },
+  {
+   "locale": "ps",
+   "key": "rc_reset_d",
+   "old": "5e9401753dd2780e"
+  },
+  {
+   "locale": "ps",
+   "key": "rc_reset_q",
+   "old": "7aab8eec0a1eaa07"
+  },
+  {
+   "locale": "pt",
+   "key": "rc_reset",
+   "old": "59536500379328e0"
+  },
+  {
+   "locale": "pt",
+   "key": "rc_reset_d",
+   "old": "03f39f0e3f0f8e49"
+  },
+  {
+   "locale": "pt",
+   "key": "rc_reset_q",
+   "old": "38d4c60ff19365df"
+  },
+  {
+   "locale": "ro",
+   "key": "rc_reset",
+   "old": "2ed5dd598fdfdadb"
+  },
+  {
+   "locale": "ro",
+   "key": "rc_reset_d",
+   "old": "964f9be10dee1a8a"
+  },
+  {
+   "locale": "ro",
+   "key": "rc_reset_q",
+   "old": "c1b80985f066ad6e"
+  },
+  {
+   "locale": "ru",
+   "key": "rc_reset",
+   "old": "97038bb420d543a4"
+  },
+  {
+   "locale": "ru",
+   "key": "rc_reset_d",
+   "old": "ed750e33d299ae91"
+  },
+  {
+   "locale": "ru",
+   "key": "rc_reset_q",
+   "old": "af50fea52929eb49"
+  },
+  {
+   "locale": "rw",
+   "key": "rc_reset",
+   "old": "c3e0ad4e19b4ca2e"
+  },
+  {
+   "locale": "rw",
+   "key": "rc_reset_d",
+   "old": "2b49bf9609448bc1"
+  },
+  {
+   "locale": "rw",
+   "key": "rc_reset_q",
+   "old": "b69f5a13e028734a"
+  },
+  {
+   "locale": "sd",
+   "key": "rc_reset",
+   "old": "c25f89f17ce11622"
+  },
+  {
+   "locale": "sd",
+   "key": "rc_reset_d",
+   "old": "93bdd879d29a13fa"
+  },
+  {
+   "locale": "sd",
+   "key": "rc_reset_q",
+   "old": "2217b167e40b2139"
+  },
+  {
+   "locale": "si",
+   "key": "rc_reset",
+   "old": "fb30cd23f1d7db45"
+  },
+  {
+   "locale": "si",
+   "key": "rc_reset_d",
+   "old": "b7acaf2abb0a58fa"
+  },
+  {
+   "locale": "si",
+   "key": "rc_reset_q",
+   "old": "da3f59dc8acbe3eb"
+  },
+  {
+   "locale": "sk",
+   "key": "rc_reset",
+   "old": "ef5dec4822bc90ee"
+  },
+  {
+   "locale": "sk",
+   "key": "rc_reset_d",
+   "old": "5d75c4e3e890f366"
+  },
+  {
+   "locale": "sk",
+   "key": "rc_reset_q",
+   "old": "76db59c8390c347b"
+  },
+  {
+   "locale": "sl",
+   "key": "rc_reset",
+   "old": "d90440b98bacc059"
+  },
+  {
+   "locale": "sl",
+   "key": "rc_reset_d",
+   "old": "21d5aed952016bf5"
+  },
+  {
+   "locale": "sl",
+   "key": "rc_reset_q",
+   "old": "e56ffff99d76c1b6"
+  },
+  {
+   "locale": "sm",
+   "key": "rc_reset",
+   "old": "409d56dedd1b3c8c"
+  },
+  {
+   "locale": "sm",
+   "key": "rc_reset_d",
+   "old": "3412724c220c4061"
+  },
+  {
+   "locale": "sm",
+   "key": "rc_reset_q",
+   "old": "fd90ff96df4929be"
+  },
+  {
+   "locale": "sn",
+   "key": "rc_reset",
+   "old": "a189e60a6b887a71"
+  },
+  {
+   "locale": "sn",
+   "key": "rc_reset_d",
+   "old": "e441a4bb18d258c1"
+  },
+  {
+   "locale": "sn",
+   "key": "rc_reset_q",
+   "old": "bb04886d364103e2"
+  },
+  {
+   "locale": "so",
+   "key": "rc_reset",
+   "old": "5d0ec5be3c2c4e42"
+  },
+  {
+   "locale": "so",
+   "key": "rc_reset_d",
+   "old": "b426238305d904df"
+  },
+  {
+   "locale": "so",
+   "key": "rc_reset_q",
+   "old": "e8b8af82085718d2"
+  },
+  {
+   "locale": "sq",
+   "key": "rc_reset",
+   "old": "7d2187888f1cc156"
+  },
+  {
+   "locale": "sq",
+   "key": "rc_reset_d",
+   "old": "dbe19949a2ded65f"
+  },
+  {
+   "locale": "sq",
+   "key": "rc_reset_q",
+   "old": "d1d60cc10161c384"
+  },
+  {
+   "locale": "sr",
+   "key": "rc_reset",
+   "old": "83063f9ab03f3469"
+  },
+  {
+   "locale": "sr",
+   "key": "rc_reset_d",
+   "old": "44f763beef3c3073"
+  },
+  {
+   "locale": "sr",
+   "key": "rc_reset_q",
+   "old": "f53bd3c964d1d1db"
+  },
+  {
+   "locale": "sv",
+   "key": "rc_reset",
+   "old": "bd4e5382ae77e718"
+  },
+  {
+   "locale": "sv",
+   "key": "rc_reset_d",
+   "old": "347c226f24f50419"
+  },
+  {
+   "locale": "sv",
+   "key": "rc_reset_q",
+   "old": "bda5987acc29137b"
+  },
+  {
+   "locale": "sw",
+   "key": "rc_reset",
+   "old": "329f4be6951248b3"
+  },
+  {
+   "locale": "sw",
+   "key": "rc_reset_d",
+   "old": "a7bef15905e6f85b"
+  },
+  {
+   "locale": "sw",
+   "key": "rc_reset_q",
+   "old": "24fed8644964c524"
+  },
+  {
+   "locale": "ta",
+   "key": "rc_reset",
+   "old": "95ccddce90a46d01"
+  },
+  {
+   "locale": "ta",
+   "key": "rc_reset_d",
+   "old": "225193ceed34a8e4"
+  },
+  {
+   "locale": "ta",
+   "key": "rc_reset_q",
+   "old": "77efcb7b45473650"
+  },
+  {
+   "locale": "te",
+   "key": "rc_reset",
+   "old": "8cea8673c0c59f39"
+  },
+  {
+   "locale": "te",
+   "key": "rc_reset_d",
+   "old": "fab79be74da3a90c"
+  },
+  {
+   "locale": "te",
+   "key": "rc_reset_q",
+   "old": "cdb5cd4459e3a736"
+  },
+  {
+   "locale": "tg",
+   "key": "rc_reset",
+   "old": "fba2e1d5d4de4298"
+  },
+  {
+   "locale": "tg",
+   "key": "rc_reset_d",
+   "old": "d5acd46f4db07792"
+  },
+  {
+   "locale": "tg",
+   "key": "rc_reset_q",
+   "old": "b8806213464bd62b"
+  },
+  {
+   "locale": "th",
+   "key": "rc_reset",
+   "old": "02e5c02dbdccea79"
+  },
+  {
+   "locale": "th",
+   "key": "rc_reset_d",
+   "old": "344fbdc738cf5951"
+  },
+  {
+   "locale": "th",
+   "key": "rc_reset_q",
+   "old": "ef8aa7dcb6beee4c"
+  },
+  {
+   "locale": "tl",
+   "key": "rc_reset",
+   "old": "1cac5c7b901b6b6c"
+  },
+  {
+   "locale": "tl",
+   "key": "rc_reset_d",
+   "old": "9c3524d5210e9597"
+  },
+  {
+   "locale": "tl",
+   "key": "rc_reset_q",
+   "old": "9d2b92cf1b3198b0"
+  },
+  {
+   "locale": "tr",
+   "key": "rc_reset",
+   "old": "f51969397fbd0789"
+  },
+  {
+   "locale": "tr",
+   "key": "rc_reset_d",
+   "old": "51aa6a2613735480"
+  },
+  {
+   "locale": "tr",
+   "key": "rc_reset_q",
+   "old": "4dc9d7e0388fb7c4"
+  },
+  {
+   "locale": "uk",
+   "key": "rc_reset",
+   "old": "7dc7324bc1496351"
+  },
+  {
+   "locale": "uk",
+   "key": "rc_reset_d",
+   "old": "0fda3fa0294b149c"
+  },
+  {
+   "locale": "uk",
+   "key": "rc_reset_q",
+   "old": "272e6dcc6b21e52a"
+  },
+  {
+   "locale": "ur",
+   "key": "rc_reset",
+   "old": "9249572b27ecd0b7"
+  },
+  {
+   "locale": "ur",
+   "key": "rc_reset_d",
+   "old": "9b70f006574bef5b"
+  },
+  {
+   "locale": "ur",
+   "key": "rc_reset_q",
+   "old": "9a86251b26a694fb"
+  },
+  {
+   "locale": "uz",
+   "key": "rc_reset",
+   "old": "c74e9773f5980534"
+  },
+  {
+   "locale": "uz",
+   "key": "rc_reset_d",
+   "old": "4bc328a4e3241036"
+  },
+  {
+   "locale": "uz",
+   "key": "rc_reset_q",
+   "old": "58ffd44722524974"
+  },
+  {
+   "locale": "vi",
+   "key": "rc_reset",
+   "old": "f26d0360ef1f1e60"
+  },
+  {
+   "locale": "vi",
+   "key": "rc_reset_d",
+   "old": "3895e58e33a424b0"
+  },
+  {
+   "locale": "vi",
+   "key": "rc_reset_q",
+   "old": "578c09b3654c4f8d"
+  },
+  {
+   "locale": "xh",
+   "key": "rc_reset",
+   "old": "fab3f0a6535d1e75"
+  },
+  {
+   "locale": "xh",
+   "key": "rc_reset_d",
+   "old": "858ac3d44cc2d1b4"
+  },
+  {
+   "locale": "xh",
+   "key": "rc_reset_q",
+   "old": "0871485e1de56052"
+  },
+  {
+   "locale": "yi",
+   "key": "rc_reset",
+   "old": "01522fcc13bdbf84"
+  },
+  {
+   "locale": "yi",
+   "key": "rc_reset_d",
+   "old": "02d3dba702ffb5bc"
+  },
+  {
+   "locale": "yi",
+   "key": "rc_reset_q",
+   "old": "17cef0717eaf2458"
+  },
+  {
+   "locale": "yo",
+   "key": "rc_reset",
+   "old": "71440146de049a01"
+  },
+  {
+   "locale": "yo",
+   "key": "rc_reset_d",
+   "old": "adae4a7e339a93be"
+  },
+  {
+   "locale": "yo",
+   "key": "rc_reset_q",
+   "old": "557f0bf3efbc0135"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "rc_reset",
+   "old": "f8adec05862056f8"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "rc_reset_d",
+   "old": "9b1b1f24c4eb522a"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "rc_reset_q",
+   "old": "b3f3ca42398a876a"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "rc_reset",
+   "old": "77f35d739c53198d"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "rc_reset_d",
+   "old": "9c15303d17161638"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "rc_reset_q",
+   "old": "e2f969e1f6a188df"
+  },
+  {
+   "locale": "zu",
+   "key": "rc_reset",
+   "old": "b3b447bd378558c0"
+  },
+  {
+   "locale": "zu",
+   "key": "rc_reset_d",
+   "old": "c66e038013a2d201"
+  },
+  {
+   "locale": "zu",
+   "key": "rc_reset_q",
+   "old": "89171e1675c5f6ae"
+  }
+ ]
+}

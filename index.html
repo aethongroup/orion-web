@@ -9619,9 +9619,10 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 @media (prefers-reduced-motion:reduce){.v3t{transition:none}}
 /* In light the tile was the accent wash straight onto the white window, with nothing under it: no
    material, so it read as a cream fill and the hub looked like a different product rather than the same
-   one lit differently. --glass2 is the light theme's frosted white, so the wash now sits on the same
-   material the dark tiles sit on and only the light changes. */
-html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(var(--acRGB),.02) 70%),var(--glass2)}
+   one lit differently. The wash now sits on the light theme's own surface, --bg2, so only the lighting
+   changes. Not --glass2: measured in the browser it resolves to the dark palette's rgba(28,33,52,.52)
+   inside a light session, and a slab of dark glass under a light wash is a grey tile. */
+html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(var(--acRGB),.02) 70%),var(--bg2)}
 </style>
 <script>/* settings: each scrolling column shows its fade only while there is more below it */
 (function(){

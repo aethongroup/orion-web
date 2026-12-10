@@ -6277,13 +6277,34 @@ var renderSettings=null;
    The variant is remembered for the session, because the shell rewrites the address as it goes. */
 function st3Set(){
  try{
-  var m=/[?&]set=([123])(?:&|#|$)/.exec(location.search)||/[?&]set=([123])(?:&|#|$)/.exec(location.hash);
+  var m=/[?&]set=([1-4])(?:&|#|$)/.exec(location.search)||/[?&]set=([1-4])(?:&|#|$)/.exec(location.hash);
   if(m){try{sessionStorage.setItem('orion.set',m[1])}catch(e2){}return m[1]}
   var k=null;try{k=sessionStorage.getItem('orion.set')}catch(e3){}
-  return /^[123]$/.test(k||'')?k:'2';
+  return /^[1-4]$/.test(k||'')?k:'2';
  }catch(e){return '2'}
 }
 function st3Search(q){return '<div class="st3sb">'+s3i('srch',16)+'<input id="st3q" class="st3q" placeholder="'+esc(t('s3_search'))+'" value="'+esc(q)+'" aria-label="'+esc(t('s3_search'))+'"></div>'}
+/* The mixed direction: direction 3's hub inside direction 2's rail, with the entries that are one job
+   merged into a single tile. The merges are by what a person is doing, not by what the code calls the
+   section: the desktop's windows and its bar/dock are one piece of furniture; finding a thing and the
+   keys that find it are one job; files and the clipboard are the same stuff going in and out; and how
+   the screen looks is one decision whether it is the theme or the display.
+   Labels are built from the category names that already exist in every pack, joined with a dot, so no
+   new string key is invented and nothing has to be translated again. */
+var STG=[
+ ['sys',['sys']],
+ ['perf',['perf']],
+ ['pers',['pers','disp']],
+ ['win',['win','dock']],
+ ['srch',['srch','keys']],
+ ['notif',['notif']],
+ ['files',['files','cap']],
+ ['acct',['acct']],
+ ['acc',['acc']]
+];
+function stgCats(id){for(var i=0;i<STG.length;i++)if(STG[i][0]===id)return STG[i][1];return []}
+function stgLabel(g){return g[1].map(function(c){return t('cat_'+c)}).join(' \u00b7 ')}
+function stgCount(g){var n=0;for(var i=0;i<g[1].length;i++)n+=rowsFor(g[1][i]).length;return n}
 function st3Shell(v,st,q,list,title,nav,body){
  var empty='<p class="st3n">'+esc(t('s3_empty'))+'</p>';
  if(v==='1'){
@@ -6299,10 +6320,28 @@ function st3Shell(v,st,q,list,title,nav,body){
   }
   return '<div class="st3 st3v1"><header class="v1h"><b>'+esc(t('a_set'))+'</b>'+st3Search(q)+'</header><div class="v1c" id="st3rows">'+cards+'</div></div>';
  }
+ if(v==='4'){
+  /* rail from direction 2, hub from direction 3, one tap from either to the merged rows */
+  if(!st.v4in&&!q){st.cat='all';st.v4in=1}
+  if(st.cat!=='all')st.v4in=1;
+  var rail=STG.map(function(g){
+   return '<button class="st3c2 '+(st.cat===g[0]?'on':'')+'" data-cat="'+g[0]+'" role="tab" aria-selected="'+(st.cat===g[0])+'">'+
+    s3i(SCATIC[g[1][0]])+'<span>'+esc(stgLabel(g))+'</span></button>';
+  }).join('');
+  var hub=STG.map(function(g){
+   return '<button class="v3t" data-cat="'+g[0]+'">'+s3i(SCATIC[g[1][0]],26)+'<b>'+esc(stgLabel(g))+'</b><i>'+stgCount(g)+'</i></button>';
+  }).join('');
+  var pane=(st.cat==='all'&&!q)
+   ? '<div class="v3hub">'+hub+'</div>'
+   : '<div class="v3p"><button class="v3b" data-cat="all">'+s3i('grid',16)+'<span>'+esc(t('cat_all'))+'</span></button>'+
+     '<div class="st3r" id="st3rows">'+(list.length?list.map(function(c){return rowHTML(c,!!q)}).join(''):empty)+'</div></div>';
+  return '<div class="st3 st3v4"><aside class="st3s">'+st3Search(q)+'<div class="st3nav" role="tablist" aria-label="'+esc(t('a_set'))+'">'+rail+'</div></aside>'+
+   '<section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3></header><div class="v4c">'+pane+'</div></section></div>';
+ }
  if(v==='3'){
   /* the hub is the home of this direction: a section is only shown after a tile is tapped, so a
      fresh open lands on the tiles rather than on whichever section the window was last on */
-  if(!st.v3in&&!q)st.cat='all';
+  if(!st.v3in&&!q){st.cat='all';st.v3in=1}
   if(st.cat!=='all')st.v3in=1;
   var hub=SCAT.map(function(cat){
    var n=rowsFor(cat).length;
@@ -6320,6 +6359,10 @@ function renderSettings3(w){
  STWIN=w;const st=w.st;if(!st.cat)st.cat=st.sec?catOf(st.sec):'sys';
  const q=st.q||'';
  let list=rowsFor(st.cat);
+ if(st3Set()==='4'&&st.cat&&st.cat!=='all'){
+  var _g=stgCats(st.cat);
+  if(_g.length)list=_g.reduce(function(a,c){return a.concat(rowsFor(c))},[]);
+ }
  if(q){const ql=q.toLowerCase();list=SCTL.filter(c=>{if(!c.k)return false;const nm=t(c.k).toLowerCase();const en=(L.en[c.k]||'').toLowerCase();return nm.includes(ql)||en.includes(ql)||(c.kw||'').toLowerCase().includes(ql)})}
  const title=st.cat==='all'?t('cat_all'):t('cat_'+st.cat);
  const nav='<div class="st3nav" role="tablist" aria-label="'+esc(t('a_set'))+'">'+
@@ -9536,19 +9579,25 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 
 /* Settings direction 3: ours - a glass hub of section tiles that opens into one section. */
 .st3v3{display:block;height:100%;min-height:0;overflow:hidden;background:var(--bg2)}
-.st3v3 .v3h{padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px}
-.st3v3 .v3h b{font-size:1.35em;letter-spacing:-.01em}
-.st3v3 .v3c{height:calc(100% - 104px);display:flex;flex-direction:column;min-height:0;padding:0 14px}
-.st3v3 .v3hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:40px}
-.st3v3 .v3t{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(var(--acRGB),.20),rgba(var(--acRGB),.06) 70%),transparent;color:var(--tx);font:inherit;cursor:pointer;transition:transform .16s cubic-bezier(.4,0,.2,1),background .16s}
-.st3v3 .v3t:active{transform:scale(.98)}
-.st3v3 .v3t b{flex:1;text-align:start;font-weight:600;font-size:.95em}
-.st3v3 .v3t i{font-style:normal;font-size:.75em;color:var(--tx2)}
-.st3v3 .v3p{display:flex;flex-direction:column;min-height:0;flex:1}
-.st3v3 .v3b{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:0 0 10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--tx);font:inherit;font-size:.85em;cursor:pointer}
-.st3v3 .v3p .st3r{flex:1;min-height:0;overflow-y:auto;padding:0 0 40px}
-@media (prefers-reduced-motion:reduce){.st3v3 .v3t{transition:none}}
-html.light .st3v3 .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.14),rgba(var(--acRGB),.04) 70%),transparent}
+.v3h{padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px}
+.v3h b{font-size:1.35em;letter-spacing:-.01em}
+.v3c{height:calc(100% - 104px);display:flex;flex-direction:column;min-height:0;padding:0 14px}
+.v3hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:40px}
+.v3t{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(var(--acRGB),.20),rgba(var(--acRGB),.06) 70%),transparent;color:var(--tx);font:inherit;cursor:pointer;transition:transform .16s cubic-bezier(.4,0,.2,1),background .16s}
+.v3t:active{transform:scale(.98)}
+.v3t b{flex:1;text-align:start;font-weight:600;font-size:.95em}
+.v3t i{font-style:normal;font-size:.75em;color:var(--tx2)}
+.v3p{display:flex;flex-direction:column;min-height:0;flex:1}
+.v3b{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:0 0 10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--tx);font:inherit;font-size:.85em;cursor:pointer}
+.v3p .st3r{flex:1;min-height:0;overflow-y:auto;padding:0 0 40px}
+
+/* Settings direction 4: the rail and the hub in one screen, with related sections merged. */
+.st3v4 .st3s{width:236px}
+.st3v4 .v4c{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 16px 0;overflow:hidden}
+.st3v4 .v3hub{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media (max-width:560px){.st3v4 .v4c{padding:10px 12px 0}}
+@media (prefers-reduced-motion:reduce){.v3t{transition:none}}
+html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.14),rgba(var(--acRGB),.04) 70%),transparent}
 </style>
 <script>/* settings: each scrolling column shows its fade only while there is more below it */
 (function(){

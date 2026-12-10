@@ -61,6 +61,14 @@ SEQ = r"""
  var out={scrolls:(g.scrollHeight-g.clientHeight)>1};
  out.top=read();
  if(out.scrolls){
+  /* Halfway down, the rows above the fold leave through the top of the box. A hard cut there slices
+     the row's icons above its labels - the launcher looks broken at the top rather than scrolled -
+     so the top edge has to dissolve while anything is above it, and not at all at scrollTop 0. */
+  var _mid=Math.round((g.scrollHeight-g.clientHeight)/2);
+  g.scrollTop=_mid; await frame();
+  var _cs=getComputedStyle(g);
+  out.mid={scrollTop:Math.round(g.scrollTop),cls:g.className,
+           mask:(_cs.maskImage&&_cs.maskImage!=='none')?_cs.maskImage:((_cs.webkitMaskImage&&_cs.webkitMaskImage!=='none')?_cs.webkitMaskImage:'none')};
   g.scrollTop=g.scrollHeight; await frame(); out.bottom=read();
   /* The question the chevron cannot answer: after scrolling to the end, is the last row actually in the
      box? On 2026-12-10 a wrapper run found the grid scrolling with its last tile unreachable at 684x412,
@@ -178,6 +186,18 @@ def main():
                                 fails.append('%s: %s left the chevron laid out at display:%s opacity:%.2f - it takes '
                                              'its place on the grid edge and cannot be seen'
                                              % (tag, nm, r['display'], r['opacity']))
+                        md = sq.get('mid') or {}
+                        if md and md.get('scrollTop', 0) > 2:
+                            if 'hgup' not in (md.get('cls') or ''):
+                                fails.append('%s: scrolled %dpx down, the grid has no top fade (class "%s") - the '
+                                             'row above the fold is cut by a hard line through its icons'
+                                             % (tag, md.get('scrollTop', 0), md.get('cls')))
+                            elif md.get('mask') == 'none':
+                                fails.append('%s: the grid carries the top-fade class but no mask is applied, so '
+                                             'nothing actually dissolves' % tag)
+                        elif md and 'hgup' in (md.get('cls') or ''):
+                            fails.append('%s: the grid does not scroll and still carries the top fade - it dims '
+                                         'the first row with nothing above it' % tag)
                         rc = sq.get('reach')
                         if rc:
                             if rc['scrollTop'] < rc['maxScroll'] - 1:

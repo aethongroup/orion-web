@@ -6320,23 +6320,28 @@ function st3Shell(v,st,q,list,title,nav,body){
   }
   return '<div class="st3 st3v1"><header class="v1h"><b>'+esc(t('a_set'))+'</b>'+st3Search(q)+'</header><div class="v1c" id="st3rows">'+cards+'</div></div>';
  }
- if(v==='4'){
-  /* rail from direction 2, hub from direction 3, one tap from either to the merged rows */
+  if(v==='4'){
+  /* One shape at a time. While he is choosing, the hub is the whole pane and nothing sits beside it;
+     the rail belongs to the inside of a section, where it is the way to another one. The search lives
+     in the hub because that is the screen where he is looking for a section; inside a section the rail
+     is the way back, and on a phone the rail is icon-only anyway. */
   if(!st.v4in&&!q){st.cat='all';st.v4in=1}
   if(st.cat!=='all')st.v4in=1;
+  var hub=STG.map(function(g){
+   return '<button class="v3t" data-cat="'+g[0]+'">'+s3i(SCATIC[g[1][0]],26)+'<b>'+esc(stgLabel(g))+'</b><i>'+stgCount(g)+'</i></button>';
+  }).join('');
+  if(st.cat==='all'&&!q)
+   return '<div class="st3 st3v4 v4pick"><header class="v3h"><b>'+esc(t('a_set'))+'</b>'+st3Search(q)+'</header>'+
+    '<div class="v4c"><div class="v3hub">'+hub+'</div></div></div>';
   var rail=STG.map(function(g){
    return '<button class="st3c2 '+(st.cat===g[0]?'on':'')+'" data-cat="'+g[0]+'" role="tab" aria-selected="'+(st.cat===g[0])+'">'+
     s3i(SCATIC[g[1][0]])+'<span>'+esc(stgLabel(g))+'</span></button>';
   }).join('');
-  var hub=STG.map(function(g){
-   return '<button class="v3t" data-cat="'+g[0]+'">'+s3i(SCATIC[g[1][0]],26)+'<b>'+esc(stgLabel(g))+'</b><i>'+stgCount(g)+'</i></button>';
-  }).join('');
-  var pane=(st.cat==='all'&&!q)
-   ? '<div class="v3hub">'+hub+'</div>'
-   : '<div class="v3p"><button class="v3b" data-cat="all">'+s3i('grid',16)+'<span>'+esc(t('cat_all'))+'</span></button>'+
-     '<div class="st3r" id="st3rows">'+(list.length?list.map(function(c){return rowHTML(c,!!q)}).join(''):empty)+'</div></div>';
-  return '<div class="st3 st3v4"><aside class="st3s">'+st3Search(q)+'<div class="st3nav" role="tablist" aria-label="'+esc(t('a_set'))+'">'+rail+'</div></aside>'+
-   '<section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3></header><div class="v4c">'+pane+'</div></section></div>';
+  return '<div class="st3 st3v4 v4sect"><aside class="st3s"><div class="st3nav" role="tablist" aria-label="'+esc(t('a_set'))+'">'+rail+'</div></aside>'+
+   '<section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3></header><div class="v4c">'+
+    '<div class="v3p"><button class="v3b" data-cat="all">'+s3i('grid',16)+'<span>'+esc(t('cat_all'))+'</span></button>'+
+    '<div class="st3r" id="st3rows">'+(list.length?list.map(function(c){return rowHTML(c,!!q)}).join(''):empty)+'</div></div>'+
+   '</div></section></div>';
  }
  if(v==='3'){
   /* the hub is the home of this direction: a section is only shown after a tile is tapped, so a
@@ -6379,7 +6384,8 @@ function renderSettings3(w){
  const root=w.body;
  root.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;st.q='';st.sec=null;w.render()});
  const qi=$('#st3q',root);
- qi.oninput=()=>{st.q=qi.value;const keep=qi.selectionStart;w.render();const n=$('#st3q',w.body);if(n){n.focus();try{n.setSelectionRange(keep,keep)}catch(e){}}};
+ /* the search box lives in the hub, so a section has none to wire */
+ if(qi)qi.oninput=()=>{st.q=qi.value;const keep=qi.selectionStart;w.render();const n=$('#st3q',w.body);if(n){n.focus();try{n.setSelectionRange(keep,keep)}catch(e){}}};
  /* the window closes from its traffic lights; the header used to carry a second x, which read as
   closing the section rather than the window */
  root.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const c=SCTL.find(x=>x.id===b.dataset.tg);c.set(!c.get());b.classList.toggle('on',!!c.get());b.setAttribute('aria-checked',c.get()?'true':'false')});
@@ -9593,6 +9599,13 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 
 /* Settings direction 4: the rail and the hub in one screen, with related sections merged. */
 .st3v4 .st3s{width:236px}
+/* two states, never both on screen: the hub fills the pane on its own, and the rail only exists
+   inside a section. flex-direction is the whole difference, so nothing animates sideways by accident */
+.st3v4.v4pick{flex-direction:column}
+.st3v4.v4sect{flex-direction:row}
+.st3v4 .v3h{border-bottom:1px solid var(--line)}
+.st3v4 .st3sb{width:100%;box-sizing:border-box;margin-bottom:0}
+.st3v4 .st3q{width:100%;min-width:0}
 .st3v4 .v4c{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 16px 0;overflow:hidden}
 .st3v4 .v3hub{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 /* the rail eats 236px, so a two-up hub in a 600px window squeezes a joined label into five

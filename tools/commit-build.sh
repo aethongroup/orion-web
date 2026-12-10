@@ -4,8 +4,14 @@
 # site. GIT_DIR keeps the history out of the upload while the tree stays the work tree.
 set -e
 cd "$(dirname "$0")/.."
-export GIT_DIR=/downloads/orion-web.git
-export GIT_WORK_TREE="$(pwd)"
+# The mirror exists on an agent's machine and not on a runner. Pointing GIT_DIR at a path that is not there
+# makes the first git command die with "fatal: not a git repository: '/downloads/orion-web.git'", which is how
+# the CI ship died after every gate had passed (run 48583460480, 15:48:17Z). Where the mirror is absent the
+# checkout's own .git is the repository, exactly as ship.sh resolves it.
+if [ -d /downloads/orion-web.git ]; then
+  export GIT_DIR=/downloads/orion-web.git
+  export GIT_WORK_TREE="$(pwd)"
+fi
 BUILD=$(node -e 'process.stdout.write(require("./version.json").build)')
 git add -A
 if git diff --cached --quiet; then echo "commit-build: nothing new for $BUILD"; exit 0; fi

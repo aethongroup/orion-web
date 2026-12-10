@@ -18,6 +18,11 @@ Usage:
 page from before the fix and it must exit 1.
 """
 import argparse, json, os, socket, subprocess, sys, time
+# This gate imports cdp.py from this directory, and a plain import writes tools/__pycache__/ into the
+# tree. ship.sh refuses to upload a directory that holds files no commit names - correctly - so on
+# 2026-12-10 the gate's own first run made the ship refuse. The cache is never useful here: it is
+# rebuilt on demand and it must not exist in a directory that gets uploaded.
+sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from cdp import Chrome

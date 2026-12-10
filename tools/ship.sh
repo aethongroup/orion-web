@@ -52,7 +52,7 @@ node tools/check-walls.mjs --quiet
 # 2026-12-09 and was in no script, so no ship ever ran it: on 2026-12-10 a wrapper run found the last
 # tile unreachable at 684x412, 1280x747 and 1440x841 while every gate in this file was green. A gate
 # that is not in the path passes by not running.
-python3 tools/check-launcher-scroll.py
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py
 # The commit the upload carries is read from git, never typed by a person: a flag someone can forget is
 # a flag that will be forgotten. See the block below for how the upload is given it.
 

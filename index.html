@@ -4438,7 +4438,7 @@ function termRun(line,w){
   res=f(a.slice(1),inp,w)||'';if(res==='__clear')return res;inp=res}
  if(redir){const p=norm(redir[1],w.st.cwd);const ex=node(p);if(ex&&ex.t==='d')throw new Error(redir[1]+': is a directory');const par=node('/'+parts(p).slice(0,-1).join('/'));if(!par||par.t!=='d')throw new Error(redir[1]+': no such directory');writeFile(p,(redir[0]==='>>'&&ex?ex.d:'')+res+(res.endsWith('\n')||!res?'':'\n'));save();return ''}
  return res.replace(/\n$/,'')}
-const fmtUp=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+'h ':'')+m+'m '+(s%60)+'s'};
+const fmtUp=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);/* Latin units inside an Arabic panel read as unfinished, so the units follow the language and the digits stay Latin, as every other number in the shell does. */if(typeof ar==='function'&&ar())return (h?h+' \u0633 ':'')+m+' \u062f '+(s%60)+' \u062b';return (h?h+'h ':'')+m+'m '+(s%60)+'s'};
 function need(n,msg){if(!n)throw new Error(msg);return n}
 const CMDS={
  help:()=>'help pwd ls cd cat echo mkdir touch rm mv cp grep wc head tail find tree\nclear whoami hostname uname date uptime free df ps kill neofetch history\nopen <app|file>  apps  theme dark|light  lang en|ar  wallpaper 1-4\ncalc <expr>  reboot  poweroff\nPipes (|) and > >> work: echo hi > a.txt ; ls | grep a',
@@ -6569,7 +6569,11 @@ function seedHome(S){
  note('Ideas.txt','Three things ORION should never do:\n\n1. hide a setting three menus deep.\n2. pretend an action worked.\n3. lose work because a tab closed.\n\nEverything else is detail.\n');
  note('Reading list.txt','Designing Interfaces - Jenifer Tidwell\nRefactoring UI - Wathan and Schoger\nThe Humane Interface - Jef Raskin\n');
  if((S.lang||'en')==='ar')note('أفكار.txt','أشياء أحب أن أراها في أوريون:\n\n- كل الإعدادات في مكان واحد مع بحث\n- لا شيء مزيف: لو المتصفح ما يقدرش، يقولها\n- نفس النظام بكل اللغات، ومنها العربي من اليمين\n');
- note('Week.txt','Sunday  - shell and settings\nMonday  - apps\nTuesday - problems register fixes\nWednesday - languages pass\n');
+ /* An Arabic session got a note called "Week" with English lines in it: the one piece of the
+    seeded desk that was never translated, and the fastest "not finished" signal in the panel.
+    One note or the other, not both - two notes about the same week is its own kind of wrong. */
+ if((S.lang||'en')==='ar')note('الأسبوع.txt','الأحد - الواجهة والإعدادات\nالاثنين - التطبيقات\nالثلاثاء - إصلاحات سجل المشكلات\nالأربعاء - مرور اللغات\n');
+ else note('Week.txt','Sunday  - shell and settings\nMonday  - apps\nTuesday - problems register fixes\nWednesday - languages pass\n');
 }
 APPSEED.push(seedHome);
 APPSEED.push(xdgInit);

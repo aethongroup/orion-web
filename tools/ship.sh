@@ -10,6 +10,10 @@ if [ -d /downloads/orion-web.git ]; then
   export GIT_DIR=/downloads/orion-web.git
   export GIT_WORK_TREE="$(pwd)"
 fi
+# The one remote this ship reads from and writes to, resolved once: the tree's own where it has one
+# (CI checks the tree out over HTTPS with the token in the remote), and the SSH address where it does
+# not (this lane's bare mirror has no remote configured).
+SHIP_REMOTE=$(git remote get-url origin 2>/dev/null || echo git@github.com:aethongroup/orion-web.git)
 
 # Before anything is stamped: is this tree the newest one on the branch?
 #
@@ -25,7 +29,6 @@ if [ "${ORION_SHIP_OFFLINE:-0}" = "1" ]; then
 else
   # the remote is the tree's own where it has one (CI checks the tree out over HTTPS with a token),
   # and the SSH address where it does not (this lane's bare repository has no remote configured)
-  SHIP_REMOTE=$(git remote get-url origin 2>/dev/null || echo git@github.com:aethongroup/orion-web.git)
   git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
   if ! git merge-base --is-ancestor refs/remotes/origin/main HEAD; then
     BEHIND=$(git rev-list --count HEAD..refs/remotes/origin/main)
@@ -150,8 +153,9 @@ if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null 2>&1; then
 else
   git tag "$TAG" && echo "ship: tagged $TAG"
 fi
-if git remote get-url origin >/dev/null 2>&1; then
-  echo "ship: push with: git push origin HEAD:main && git push origin refs/tags/$TAG"
-else
-  echo "ship: push with: git --git-dir=$GIT_DIR push git@github.com:aethongroup/orion-web.git master:main refs/tags/$TAG"
-fi
+# The push is part of the ship, not a step after it. A tag that records which build shipped and is
+# thrown away with the runner is not a record, and a push left to the caller is a step that can be
+# forgotten - so the same two commands run here, on a runner and on an agent's machine alike.
+git push "$SHIP_REMOTE" HEAD:main
+git push "$SHIP_REMOTE" "refs/tags/$TAG"
+echo "ship: pushed the build commit and $TAG"

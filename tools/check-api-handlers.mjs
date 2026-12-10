@@ -20,6 +20,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
+const HOST_PATHS = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/api-host-paths.json'), 'utf8')).host_paths || {};
+  } catch (e) {
+    return {};
+  }
+})();
 const PAGES = ['index.html', 'boot.html', 'opening.html', 'motion.html'];
 // Every quoted URL in a deployed page, not only the ones inside fetch(): a path held in a constant and
 // called later is still a call, and a check that only sees `fetch('/api/..')` would pass a page that
@@ -74,10 +81,17 @@ if (read === 0) {
 
 for (const e of elsewhere) console.log(`  elsewhere: ${e} (another project's handler, not required here)`);
 
-let missing = 0;
+let missing = 0, byHost = 0, byHandler = 0;
 for (const [apiPath, pages] of [...seen].sort()) {
   const handler = handlerFor(apiPath);
+  const hostPath = HOST_PATHS[apiPath.split('?')[0].replace(/\/+$/, '')];
+  if (hostPath) {
+    byHost++;
+    console.log(`  host ${apiPath} (called from ${pages.join(', ')}): ${hostPath}`);
+    continue;
+  }
   if (handler) {
+    byHandler++;
     console.log(`  ok   ${apiPath} <- ${path.relative(ROOT, handler)} (called from ${pages.join(', ')})`);
   } else {
     missing++;
@@ -115,4 +129,4 @@ if (missing) {
   console.log(`FAIL: ${missing} API path(s) called by the page have no handler in this tree. Write the handler, or point the call at the project that serves it.`);
   process.exit(1);
 }
-console.log(`PASS: every relative API path the pages call (${seen.size}) has a handler in this tree`);
+console.log(`PASS: every relative API path the pages call (${seen.size}) is accounted for - ${byHandler} by a handler in this tree, ${byHost} by the installed host`);

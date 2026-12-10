@@ -3452,7 +3452,7 @@ const appGlyph=id=>{const ok=g=>!!(g&&/<(path|circle|rect|line|polyline)/.test(g
    rather than redrawn, so two tiles never look the same. Placeholder until real art. */
 const APPICONFX={edit:'hue-rotate(228deg) saturate(.92) brightness(.98)'};
 const appIconBase=id=>{if(!(typeof ICONURI!=='undefined'&&ICONURI[id])&&typeof window.__premIcon==='function'){try{ICONURI[id]=window.__premIcon(id)}catch(e){}}return (typeof ICONURI!=='undefined'&&ICONURI[id])?'<img class="ico" alt="" draggable="false" src="'+ICONURI[id]+'"'+(APPICONFX[id]?' style="filter:'+APPICONFX[id]+'"':'')+'>':'<div class="ico" style="background:linear-gradient(135deg,'+appCol(id)[0]+','+appCol(id)[1]+');color:#fff">'+appGlyph(id)+'</div>';};
-const appIcon=id=>{try{const _oi=window.OrionIcons&&window.OrionIcons.html(id);if(_oi)return _oi}catch(e){}return appIconBase(id)};
+const appIcon=id=>{try{/* an installed program draws its own mark (PNG or SVG from its entry) on every surface that asks by id, not only the launcher tile */const _d=typeof APPDEF!=='undefined'&&APPDEF[id];if(_d&&_d.prog&&typeof progGlyph==='function')return progGlyph(_d.prog)}catch(e){}try{const _oi=window.OrionIcons&&window.OrionIcons.html(id);if(_oi)return _oi}catch(e){}return appIconBase(id)};
 /* An icon family file that cannot be fetched - a bundle without assets/, a local origin that blocks
    the request - must fall back to the shell's own icon, never to a broken image or to the ORION mark.
    The Android WebView showed the mark on every tile because every family SVG failed to load. */
@@ -4059,12 +4059,14 @@ function progScan(){
   }
   PROGS.list.push(j);
  }
+ /* bundled programs join the list BEFORE the cleanup below. After it, an apps.d that held only some entries deleted the
+    tiles of every bundled program it did not name (measured: 27 apps became 16 with one entry in apps.d). */
+ try{PROG_BUNDLED.forEach(function(j){if(!PROGS.list.some(function(x){return x&&x.id===j.id}))PROGS.list.push(j)})}catch(e){}
  /* a program that is gone from apps.d must lose its tile too: an entry left in APPDEF after an
     uninstall is a dead tile, which is the one thing this scan exists to prevent. */
  try{const live={};PROGS.list.forEach(function(p){live[p.id]=1});
   Object.keys(APPDEF).forEach(function(id){if(APPDEF[id]&&APPDEF[id].prog&&!live[id]){delete APPDEF[id];try{delete APP_CAT[id]}catch(e){}}});
  }catch(e){}
- try{PROG_BUNDLED.forEach(function(j){if(!PROGS.list.some(function(x){return x&&x.id===j.id}))PROGS.list.push(j)})}catch(e){}
  try{if(PROGS.bad.length)console.warn('apps.d: '+PROGS.bad.length+' entry skipped - '+PROGS.bad.map(function(b){return b[0]+' ('+b[1]+')'}).join('; '))}catch(e){}
  progReport();
  return PROGS;
@@ -4093,17 +4095,29 @@ function progGlyph(p){
   /* a program that is one of ORION's own products wears that product's mark, not a letter tile.
      The letter is the last resort: it belongs to a program nobody has drawn a mark for, and it was
      standing in for EON, FORGE and every other product that already has one. */
-  try{const oi=window.OrionIcons&&window.OrionIcons.html(p.id);if(oi)return oi}catch(e){}
   try{
    const ic=p.icon?((node(p.icon)||node(APPS_D+'/'+p.icon))):null;
    if(ic&&ic.t==='f'){
     const txt=String(readFile(ic)||'');
+    /* Installed packages ship PNG icons. The file can arrive as a data: URI, as base64, or as the raw bytes
+       in a string (starting with the PNG signature); each is shown as an image rather than a letter tile.
+       Anything that is not recognisably a PNG falls through to the SVG test and then to the letter. */
+    {let png=null;
+     if(/^data:image\/png;base64,/i.test(txt))png=txt;
+     else if(/^iVBORw0KGgo/.test(txt))png='data:image/png;base64,'+txt.replace(/\s+/g,'');
+     else if(txt.charCodeAt(0)===0x89&&txt.slice(1,4)==='PNG'){try{png='data:image/png;base64,'+btoa(txt)}catch(e){}}
+     if(png)return '<img alt="" width="30" height="30" src="'+png.replace(/"/g,'')+'" style="display:block;object-fit:contain">'}
+    /* the product mark outranks an SVG in the entry (as before) but not a PNG the image shipped for this program: that file is the
+       one thing the packager chose, so it is drawn; the built-in mark is the fallback when there is none. */
+    try{const oi=window.OrionIcons&&window.OrionIcons.html(p.id);if(oi)return oi}catch(e){}
     if(/^\s*<svg[\s>]/i.test(txt)){
      const b64=btoa(unescape(encodeURIComponent(txt)));
      return '<img alt="" width="30" height="30" src="data:image/svg+xml;base64,'+b64+'" style="display:block">';
     }
    }
   }catch(e){}
+  /* no icon file in the entry: a program that is one of ORION's own products wears that product's mark. */
+  try{const oi=window.OrionIcons&&window.OrionIcons.html(p.id);if(oi)return oi}catch(e){}
   /* a third-party program wears its official mark where this tree carries one (assets/progs, see the
      NOTICE beside them). The letter tile stays as the fallback: it is what is left when no mark exists,
      not what a program gets by default. The image reports its own failure, so a missing file degrades
@@ -4591,7 +4605,12 @@ function fileEntity(p){const n=node(p);if(!n)return null;const nm=p.split('/').p
  return {id:'file:'+p,kind,title:nm,sub:p.replace(home(),'~'),path:p,ic:iconEnt[kind],node:n}}
 function walkFiles(root,out,depth){const n=node(root);if(!n||n.t!=='d')return;for(const k of Object.keys(n.c).sort()){const p=root+'/'+k;out.push(p);if(n.c[k].t==='d'&&depth<4)walkFiles(p,out,depth+1)}}
 function allEntities(){const out=[];
- for(const p of PRODUCTS)out.push({id:'prod:'+p.id,kind:'product',title:p.name,sub:t('company_app'),mark:p.id,prod:p});
+ /* One entry per product. When the image has installed the real program of the same name, that program is
+    the entry and the built-in card steps aside; with no installed program the card is shown as before.
+    Nothing is removed from the system: the card still exists and returns the moment the program is gone. */
+ const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const installed=new Set();try{PROGS.list.forEach(j=>{if(j&&!PROG_BUNDLED.includes(j)){installed.add(norm(j.id));installed.add(norm(j.name_en))}})}catch(e){}
+ for(const p of PRODUCTS){if(installed.has(norm(p.id))||installed.has(norm(p.name)))continue;out.push({id:'prod:'+p.id,kind:'product',title:p.name,sub:t('company_app'),mark:p.id,prod:p})}
  for(const a of appIds())out.push({id:'app:'+a,kind:'app',title:t(APPDEF[a].k),sub:t('app_2'),app:a});
  for(const [k,en,ar] of [['look','Looks and theme','المظهر والسمة'],['lang','Language','اللغة'],['acct','Account','الحساب'],['upd','Updates','التحديثات'],['reset','Reset ORION','إعادة ضبط ORION']])out.push({id:'set:'+k,kind:'setting',title:tr(en,ar),sub:t('setting_2'),ic:'set'});
  const f=[];walkFiles(home(),f,0);for(const p of f){const e=fileEntity(p);if(e)out.push(e)}
@@ -4689,7 +4708,14 @@ function renderProduct(w){const p=prodById(w.opts.pid);if(!p){w.body.textContent
  b.innerHTML='<div class="pbarh"><span class="pm">'+markImg(p.id)+'</span><b>'+esc(p.name)+'</b><span class="sp"></span><button class="btn sm" id="prl">↻</button><button class="btn sm" id="pob">'+esc(t('browser'))+'</button></div><div class="pload" id="pld">'+esc(tf('loading',{v1:p.name}))+'</div><iframe class="pfr" allow="microphone; camera; clipboard-write; fullscreen" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-modals allow-popups-to-escape-sandbox"></iframe>';
  const fr=$('iframe',b);const to=setTimeout(function(){const l=$('#pld',b);if(l)panel('')},8000);fr.onload=()=>{clearTimeout(to);const l=$('#pld',b);if(l)l.remove()};fr.src=p.url;$('#pob',b).onclick=()=>openExternal(p.url);$('#prl',b).onclick=()=>{fr.src=p.url}}
 /* ---------- LUCID ---------- */
-function openLucid(entity,q){SF.kind='lucid';SF.ctxOverride=entity||null;closeShelf();
+/* An installed program named lucid (an apps.d entry from the image) owns a plain open: the shell asks the host to start it. A question or an
+   'ask about this' carries context only the built-in card can take, and a host that is absent or refuses leaves the card as the fallback,
+   so LUCID always opens something. Nothing is removed: with no installed program this is the card, as before. */
+function lucidProg(){try{return PROGS.list.find(j=>j&&j.id==='lucid'&&!PROG_BUNDLED.includes(j))||null}catch(e){return null}}
+function openLucid(entity,q){const p=(entity||q)?null:lucidProg();
+ if(!p)return openLucidCard(entity,q);
+ progLaunch(p).then(r=>{if(!r||!r.ok)openLucidCard(entity,q)});}
+function openLucidCard(entity,q){SF.kind='lucid';SF.ctxOverride=entity||null;closeShelf();
  if(SF.mode==='pill')surfMode('card');else renderBody();const ci=$('#cin');ci.value='';ci.placeholder=t('ask_lucid');renderLucid();
  if(q)setTimeout(()=>lucidAsk(q),80);else if(innerWidth>700)setTimeout(()=>ci.focus(),80)}
 function ctxNow(){if(SF.ctxOverride){const e=SF.ctxOverride;const n=e.node;return {kind:e.kind,title:e.title,path:e.path,text:n&&n.t==='f'&&!n.gen&&!(n.d||'').startsWith('data:')?(n.d||''):null,items:n&&n.t==='d'?Object.keys(n.c).map(k=>({name:k,dir:n.c[k].t==='d',size:fsize(n.c[k])})):null,prod:e.prod,framed:false,entity:e}}

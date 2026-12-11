@@ -928,6 +928,17 @@ html[data-look="6"] .mcard{background:#e7eaf0;border:0;box-shadow:inset 4px 4px 
    one id and any number of classes. Two ids here is what it takes to win, and !important because the
    other rule has it. Measured, not guessed: the first attempt with one id lost and the card stayed at
    rgba(20,24,34,.62). */
+/* The dock is the last half-owned surface in this look: the theme's dark bar with the look's dark ink,
+   about 1.8:1 on the clock. Same stopgap as the cards - the surface comes from the look - so the look is
+   coherent end to end in dark. The dark variant replaces both together, in one piece of design.
+   The first attempt here carried one id and lost: the bar-skin fleet further down paints the dock with
+   html[data-glass][data-bar="9"] #mdock.shell-bar{...!important} (one id, three attributes), which
+   outranks it. Two ids is what wins, same as the cards. Measured: dark 1.77 -> 8.08, light 14.91.
+   DEBT, and the reason this is a stopgap rather than a pattern: a look cannot simply declare its own
+   fill because the glass and bar-skin rules carry !important - a fleet of them, ~16 bar skins plus the
+   glass layer. The honest fix is for those rules to stop needing !important so the ordinary cascade
+   lets a look set its own surface; until then every look-owned surface costs a two-id !important rule. */
+html[data-look="6"] #desktop #mdock.shell-bar{background:#e7eaf0!important;border:0!important;box-shadow:0 -6px 16px rgba(163,177,198,.45),0 2px 6px rgba(255,255,255,.9)!important}
 html[data-look="6"] #desktop #mxw .mwc{background:#e7eaf0!important;border:0!important;box-shadow:inset 4px 4px 10px rgba(163,177,198,.55),inset -4px -4px 10px rgba(255,255,255,.95)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html[data-look="6"] .calc .scr{background:#e2e6ee;box-shadow:inset 3px 3px 8px rgba(163,177,198,.6)}
 html[data-look="6"] .calc .keys button{background:#e7eaf0;box-shadow:4px 4px 10px rgba(163,177,198,.55),-4px -4px 10px rgba(255,255,255,.9)}

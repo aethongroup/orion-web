@@ -1,0 +1,175 @@
+name: ORION site deploy
+# Why this workflow lives here now, and why the two headers that say otherwise are wrong.
+#
+# Until 2026-12-11 the ship had to run from aethon-desktop, because orion-web's own Actions could not
+# start a job: every run failed in about three seconds with zero steps recorded and the annotation "the
+# job was not started because recent account payments have failed or your spending limit needs to be
+# increased". Private-repository minutes need paid capacity. That is what api-handlers.yml means by
+# "dispatch only" and what aethon-desktop's orion-web-ship.yml means by "do not move this back".
+#
+# It is no longer true, and this was measured rather than assumed: orion-web became public on
+# 2026-12-10T11:02:53Z, and on 2026-12-11 between 02:06Z and 03:20Z the brand-terms-parity workflow
+# started fifteen times on push, each with eight steps recorded, each green. Standard runners on a
+# public repository are free, so the payment wall does not reach this repository any more. A push
+# trigger here runs. The headers that assert otherwise were true when written and are now stale, and
+# they were corrected in the same commit as this file rather than left to mislead the next reader.
+#
+# Why there is no path filter: this whole tree is the site. tools/ship.sh uploads the directory, so
+# every commit on main changes bytes the host serves - including BUILD-NOTES.md and tools/, which
+# wrangler uploads even though files.txt does not list them. A filter would be a guess about which
+# commits change the site, and the guess would be wrong in the direction that matters: a commit that
+# changed the site and did not deploy.
+#
+# Secrets it reads: CF_API_TOKEN, a Pages deploy token for account 958e5017e0e74e6858938ea978382ae9,
+# set on this repository in the same commit that added this file. A run that cannot read it fails at
+# the token step and says so, rather than falling through to the vault path ship.sh uses on an agent's
+# machine.
+#
+# The one push that must not deploy is the ship's own stamp commit. commit-build.sh commits it as
+# ORION <dev@aethongroup.example> after the stamp and the gates, ship.sh pushes it to main, and the
+# guard below skips that push by author. Without the guard a ship would trigger a second ship, which
+# would stamp a tree that is already live and push a third commit.
+#
+# What this workflow adds to tools/ship.sh, and what it deliberately does not repeat:
+#   ship.sh already proves origin/main is an ancestor of the tree, that the tree is clean, that no file
+#   in the directory is unnamed by a commit, every gate, that the uploaded bytes are a commit, that the
+#   deployment record names that commit, that the production alias serves those bytes, that /api/*
+#   answers JSON, and it writes the tag only after all of that. A second copy of any of those checks
+#   here would drift from the one that runs on an agent's machine, and the copy that drifts is the one
+#   nobody reads.
+#   What ship.sh cannot know, because it never sees them, are the three facts this workflow owns:
+#     1. the tree on disk is the commit this run was created for (HEAD == github.sha). ship.sh checks
+#        the ancestry of origin/main, which is a different question: a runner whose checkout was moved
+#        under it would still pass that and ship a tree nobody pushed.
+#     2. the Cloudflare token is readable before anything is stamped. ship.sh falls back to a vault path
+#        on an agent's machine; on a runner that path does not exist, and the failure lands deep inside
+#        the upload after every gate has passed, which reads as a broken ship rather than a missing
+#        secret.
+#     3. the commit a person pushed is in the history of the commit that shipped, read back afterwards.
+#        That is the only link between the push and the bytes, and it is the link this repository has
+#        never had: every deployment in the orion project records trigger "ad_hoc", so before this file
+#        a push never deployed anything by itself.
+#   And it runs the ship in the foreground (ORION_SHIP_DETACHED=1). By design ship.sh forks itself and
+#   exits 0 so that a human's command window cannot kill a four-minute ship. In a job that same fork
+#   would report success the moment the ship started, and the step would be green while the ship was
+#   still running - the exact shape of a check that passes by not running.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 'optional: what this deploy is for, recorded in the run log'
+        required: false
+        default: ''
+        type: string
+
+# write, because the ship commits the stamp and pushes that commit and the release tag back to main.
+# The push is part of the ship: a tag that records which build shipped and is thrown away with the
+# runner is not a record.
+permissions:
+  contents: write
+
+concurrency:
+  # One deploy of this project at a time. A second push waits rather than replacing the files of a
+  # deploy that is still being proved.
+  group: orion-site-deploy
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: '958e5017e0e74e6858938ea978382ae9'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Pinned to the commit this run was created for. Without the pin, checkout takes the branch
+          # head when the job starts, which on a busy repository is a later commit than the one the
+          # push recorded.
+          ref: ${{ github.sha }}
+          # the ship reads origin/main's ancestry and pushes the stamp commit and the tag
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Python packages the ship's gates import
+        # Pillow and websocket-client, both absent from the runner image. Run 48581486194 died in
+        # check-launcher-scroll.py with ModuleNotFoundError before anything was deployed.
+        run: python3 -m pip install --quiet --disable-pip-version-check -r requirements.txt
+
+      - name: Is this push the ship's own stamp commit?
+        id: guard
+        shell: bash
+        run: |
+          AUTHOR=$(git log -1 --format=%ae)
+          echo "head commit $GITHUB_SHA authored by $AUTHOR"
+          if [ "$AUTHOR" = "dev@aethongroup.example" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "SKIP: this push is the build stamp commit a ship wrote after proving it was live."
+            echo "      Deploying it again would stamp a tree that is already served, so this run deploys nothing."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: The tree is the commit this run was created for
+        if: steps.guard.outputs.skip != 'true'
+        shell: bash
+        run: |
+          HEAD_SHA=$(git rev-parse HEAD)
+          if [ "$HEAD_SHA" != "$GITHUB_SHA" ]; then
+            echo "FAIL: the tree on disk is $HEAD_SHA and this run was created for $GITHUB_SHA"
+            exit 1
+          fi
+          echo "shipping $GITHUB_SHA, which is what the run record says"
+
+      - name: What this run is for
+        if: steps.guard.outputs.skip != 'true'
+        shell: bash
+        env:
+          NOTE: ${{ inputs.note }}
+        run: echo "${NOTE:-a push to main; no note given}"
+
+      - name: The deploy token is readable before anything is stamped
+        if: steps.guard.outputs.skip != 'true'
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "FAIL: CF_API_TOKEN is not readable in this run, so nothing was deployed."
+            echo "      ship.sh would otherwise fall back to a vault path that exists on an agent's"
+            echo "      machine and not on a runner, and fail inside the upload with every gate green."
+            exit 1
+          fi
+          echo "CF_API_TOKEN is readable (${#CLOUDFLARE_API_TOKEN} characters), not printed"
+
+      - name: Ship - gates, upload, live proof, deployment record, tag, push
+        if: steps.guard.outputs.skip != 'true'
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          ORION_SHIP_DETACHED: '1'
+          # The gates run python that would otherwise write __pycache__ beside itself, and ship.sh
+          # refuses a tree holding files no commit names - it uploads the directory, so an unnamed
+          # file in it is an unnamed file on the host. Nothing here needs the caches.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: sh tools/ship.sh
+
+      - name: The commit that was pushed is in the history that shipped
+        if: steps.guard.outputs.skip != 'true'
+        shell: bash
+        run: |
+          HEAD_SHA=$(git rev-parse HEAD)
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" "$HEAD_SHA"; then
+            echo "FAIL: $GITHUB_SHA is not an ancestor of the commit that shipped ($HEAD_SHA),"
+            echo "      so what is live does not contain the push this run was created for."
+            exit 1
+          fi
+          echo "shipped $HEAD_SHA, a descendant of the pushed $GITHUB_SHA"
+          echo "build  $(node -e 'process.stdout.write(require("./version.json").build)')"
+          echo "record $(cat build.json | tr -d '\n')"

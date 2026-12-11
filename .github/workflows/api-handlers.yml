@@ -4,11 +4,28 @@ name: Every API path the page calls has a handler in this tree
 # functions/api/<name>.js; when that file is missing the site still answers, with its 404 document as
 # text/html, and nothing anywhere says so. ORION shipped that: index.html posts to /api/apps and
 # functions/api/apps.js has never existed here.
-# Dispatch only. This repository's Actions cannot start a job: three runs, zero steps recorded, each
-# failing in about three seconds, on the same runner label other repositories in the org use - so a
-# push trigger here paints a red X on every commit that no change to this file can clear. The check
-# runs where it can actually stop a bad upload: tools/ship.sh, the only path this tree is deployed by.
+# Dispatch only until 2026-12-11, for a reason that has since expired. This repository's Actions could
+# not start a job: three runs, zero steps recorded, each failing in about three seconds on the same
+# runner label other repositories in the org use, with the annotation that the account's payments had
+# failed - private-repository minutes need paid capacity. A push trigger then would have painted a red
+# X on every commit that no change to this file could clear, so the check was left where it can stop a
+# bad upload: tools/ship.sh, the only path this tree was deployed by.
+#
+# The repository became public on 2026-12-10T11:02:53Z, and on 2026-12-11 fifteen push-started runs of
+# brand-terms-parity recorded eight steps each and passed. Jobs start here now. So the check runs on the
+# push that can add or remove a handler, which is the moment it is cheap to read, and it still runs in
+# tools/ship.sh before the upload. Same check, both places, no second implementation.
 on:
+  push:
+    paths:
+      - 'functions/**'
+      - 'index.html'
+      - 'boot.html'
+      - 'opening.html'
+      - 'motion.html'
+      - 'tools/check-api-handlers.mjs'
+      - 'tools/api-host-paths.json'
+      - '.github/workflows/api-handlers.yml'
   workflow_dispatch:
 permissions:
   contents: read

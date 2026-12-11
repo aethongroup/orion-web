@@ -1,0 +1,69 @@
+/* Refuse a tree where a translated label can render as "undefined" or as a bare key.
+
+   Two classes, both seen in this tree:
+   1. a seg() option that is not a [value, key] pair. `[[',f_none'],...]` is one string where two belong, so the
+      value became the text ",f_none" and the label became t(undefined) - which is the word "undefined" on a
+      shipped Settings control. The check reads every seg() call, takes the option arrays inside it and requires
+      each entry to carry both halves.
+   2. a t('literal') whose key is in neither the reader's pack nor English. English is the reference, so a key
+      that lang/en.json does not carry can only ever be a gap.
+
+   Exit 0 clean, 1 refused, 2 could not run. A check that cannot read its input is not a pass.
+
+     node tools/check-t-keys.mjs [--html index.html] [--lang lang]
+*/
+import fs from 'fs';
+import path from 'path';
+
+const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i >= 0 ? process.argv[i + 1] : d; };
+const HTML = arg('html', 'index.html');
+const LANGDIR = arg('lang', 'lang');
+if (!fs.existsSync(HTML) || !fs.existsSync(path.join(LANGDIR, 'en.json'))) {
+  console.error(`could not run: missing ${HTML} or ${LANGDIR}/en.json`);
+  process.exit(2);
+}
+const src = fs.readFileSync(HTML, 'utf8');
+const en = JSON.parse(fs.readFileSync(path.join(LANGDIR, 'en.json'), 'utf8'));
+const known = new Set(Object.keys(en).filter((k) => typeof en[k] === 'string' && en[k].trim()));
+
+const problems = [];
+
+/* 1. seg() option pairs. Walk each call to its matching paren so a nested array cannot leak into the next call. */
+for (let at = src.indexOf('seg('); at >= 0; at = src.indexOf('seg(', at + 1)) {
+  if (/[A-Za-z0-9_.$]/.test(src[at - 1] || '')) continue;          // .seg( or xseg( is not this call
+  let i = at + 4, depth = 1;
+  while (i < src.length && depth) { if (src[i] === '(') depth++; else if (src[i] === ')') depth--; i++; }
+  const call = src.slice(at, i);
+  const line = src.slice(0, at).split('\n').length;
+  for (const m of call.matchAll(/\[([^[\]]*)\]/g)) {
+    const inner = m[1].trim();
+    if (!inner) continue;
+    /* A pair holds exactly one top-level comma; a string with a comma inside its quotes does not count. */
+    let q = null, commas = 0;
+    for (const ch of inner) {
+      if (q) { if (ch === q) q = null; else if (ch === '\\') continue; continue; }
+      if (ch === "'" || ch === '"') q = ch;
+      else if (ch === ',') commas++;
+    }
+    if (commas !== 1) problems.push(`${HTML}:${line}: seg option [${inner}] is not a [value, key] pair - it will render as "undefined" and set a value nobody asked for`);
+  }
+}
+
+/* 2. t('literal') keys English does not carry. Only literals: a computed key is a different check. */
+const seen = new Set();
+for (const m of src.matchAll(/\bt\(\s*(['"])([^'"\\]{1,80})\1\s*\)/g)) {
+  const key = m[2];
+  if (/^[0-9]+$/.test(key)) continue;                               // a numeric label, e.g. the font-size segment
+  if (known.has(key) || seen.has(key)) continue;
+  seen.add(key);
+  const line = src.slice(0, m.index).split('\n').length;
+  problems.push(`${HTML}:${line}: t('${key}') is in no pack and not in en.json - it can only render as a gap`);
+}
+
+if (problems.length) {
+  for (const p of problems.slice(0, 40)) console.log('  ' + p);
+  if (problems.length > 40) console.log(`  ... ${problems.length - 40} more`);
+  console.log(`\nFAIL: ${problems.length} label(s) that cannot resolve. A gap in a shipped screen is a defect, not a fallback.`);
+  process.exit(1);
+}
+console.log(`ok: every seg() option is a [value, key] pair and every t('literal') key is in en.json (${known.size} keys)`);

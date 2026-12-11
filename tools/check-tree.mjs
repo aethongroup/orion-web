@@ -678,6 +678,21 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       if (found.length) console.log('check-tree: plural whole lines - ' + found.length + ' recorded: ' + found.slice(0, 6).join(', '));
     }
   }
+  /* A label that cannot resolve is not a fallback. A seg() option written as one string instead of a
+     [value, key] pair rendered the word "undefined" on a shipped Settings control, and nothing in this tree
+     could see it: the screen built, the pack was complete, and the failure only existed at render time. */
+  {
+    let out = '';
+    try {
+      out = execFileSync(process.execPath, [join(root, 'tools', 'check-t-keys.mjs')], { encoding: 'utf8', maxBuffer: 1 << 24 });
+      console.log('check-tree: ' + out.trim().split('\n').pop());
+    } catch (e) {
+      out = String((e && e.stdout) || '');
+      const lines = out.trim().split('\n').filter(Boolean);
+      for (const l of lines.slice(0, 4)) console.log('check-tree: ' + l.trim());
+      fails.push('a label that cannot resolve is on a screen: ' + (lines[0] || 'tools/check-t-keys.mjs did not run, and a check that skips is a gate that lies'));
+    }
+  }
   /* A corrected English sentence is not a corrected pack. check-tree measures English left inside a translated
      string, so a pack that still says the device is erased in its own language contains no English and passes every
      rule here. tools/stale-copy-pending.json records a hash of each value that was replaced, and this check fails

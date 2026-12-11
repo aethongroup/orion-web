@@ -4417,6 +4417,15 @@ function progGlyph(p){
   }catch(e){}
   /* no icon file in the entry: a program that is one of ORION's own products wears that product's mark. */
   try{const oi=window.OrionIcons&&window.OrionIcons.html(p.id);if(oi)return oi}catch(e){}
+  /* Programs whose mark this tree deliberately does not carry. The image path below asks for
+     assets/progs/<id>-<theme>.svg and lets the image report its own failure, which is how a program with
+     no mark degrades to its letter tile - correct, but it costs a 404 and a console error on every load.
+     Chromium is the one entry: assets/progs/NOTICE.md records that its mark is not in simple-icons and
+     that its licence is not established here, so it stays a letter tile until somebody settles that.
+     tools/check-prog-marks.mjs holds this list equal to the tree in both directions - an entry here whose
+     file appears, and a program whose file is missing but is not listed, both fail the ship. */
+  const NOMARK={'chromium':1};
+  try{const sl0=String(p.id||'');if(NOMARK[sl0])return progLetter(p)}catch(e){}
   /* a third-party program wears its official mark where this tree carries one (assets/progs, see the
      NOTICE beside them). The letter tile stays as the fallback: it is what is left when no mark exists,
      not what a program gets by default. The image reports its own failure, so a missing file degrades

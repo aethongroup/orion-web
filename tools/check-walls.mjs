@@ -407,9 +407,31 @@ try {
     // launcher at all, while every returning-user check passed. Assert it before any hook runs.
     if (size.phone && firstPhone) {
       firstPhone = false;
-      const tiles = await cdp.js("document.querySelectorAll('#homegrid .hg').length");
-      report.bootTiles = tiles;
-      if (!(tiles >= 10)) failures.push('launcher grid missing at ' + size.w + 'x' + size.h + ' on a first-run profile: ' + tiles + ' tiles before any hook ran');
+      /* What a first-run profile has to show is the pinned shortcuts, not a full app grid. This check
+         used to demand ten or more tiles, from the era when the desktop grid held every app; since the
+         window-less wallpaper landed, the desktop holds only the pins and everything else is one click
+         away in the launcher, so five tiles on a desktop and four on a phone (System Monitor is dropped
+         under 430 px) is the product working. The ten-tile floor then failed every run, which held the
+         production ship at v457 for days while previews, which do not run this gate, kept going out.
+         The invariant that still matters is the one v277 broke: a wallpaper with no launcher at all, or
+         tiles with no label or no mark. Those are asserted, and the counts are printed either way. */
+      const boot = await cdp.js(`(function(){try{
+        var g=document.querySelector('#homegrid');
+        if(!g) return JSON.stringify({tiles:-1});
+        var tiles=g.querySelectorAll('.hg').length;
+        var labels=[].slice.call(g.querySelectorAll('.hg span')).filter(function(x){return x.textContent.trim()}).length;
+        var icons=g.querySelectorAll('.hg img,.hg svg').length;
+        var dock=document.querySelectorAll('#mdock .mdk').length;
+        return JSON.stringify({tiles:tiles,labels:labels,icons:icons,dock:dock})}catch(e){return 'ERR '+e.name+': '+e.message}})()`);
+      report.boot = boot;
+      let b = {};
+      try { b = JSON.parse(boot); } catch { b = { tiles: -1, err: boot }; }
+      report.bootTiles = b.tiles;
+      const at = ' at ' + size.w + 'x' + size.h + ' on a first-run profile: ';
+      if (b.tiles === -1) failures.push('no launcher grid' + at + 'no #homegrid element before any hook ran (' + boot + ')');
+      else if (!(b.tiles >= 1)) failures.push('launcher grid missing' + at + b.tiles + ' tiles before any hook ran');
+      else if (b.labels !== b.tiles) failures.push('launcher grid' + at + b.tiles + ' tiles but ' + b.labels + ' of them have a label');
+      else if (!(b.icons >= b.tiles)) failures.push('launcher grid' + at + b.tiles + ' tiles but only ' + b.icons + ' have a mark');
     }
     await cdp.js(SETUP);
     const build = await cdp.js('BUILD');

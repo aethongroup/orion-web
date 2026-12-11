@@ -63,8 +63,8 @@ html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,7
 
 </style>
 <style>
-:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px}
-html.light{--bg:#eef2fb;--wallfallback:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--tx:#0e1530;--tx2:#4b5878}
+:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--rule:var(--line);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px}
+html.light{--bg:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--rule:rgba(10,20,50,.48);--tx:#0e1530;--tx2:#4b5878}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:var(--fs)/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -116,7 +116,7 @@ html.light .w3{background:radial-gradient(ellipse at 50% 120%,#c3cdf0 0,transpar
 .btn.bad{background:var(--bad);border-color:transparent;color:#fff}
 .btn[disabled]{opacity:.4;pointer-events:none}
 .btn.sm{padding:5px 10px;min-height:32px;font-size:.88em}
-.inp{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.25);border-radius:10px;padding:10px 12px;min-height:42px;outline:none}
+.inp{width:100%;border:1px solid var(--rule);background:rgba(0,0,0,.25);border-radius:10px;padding:10px 12px;min-height:42px;outline:none}
 html.light .inp{background:rgba(255,255,255,.7)}
 .inp:focus{border-color:var(--ac)}
 .lbl{display:block;font-size:.8em;color:var(--tx2);margin:12px 0 5px}
@@ -727,7 +727,13 @@ html[data-look="1"] .lapp .ico,html[data-look="1"] .eic,html[data-look="1"] .sh-
 html[data-look="1"] .gl{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em}
 
 /* 2 PILL - floating capsule shell, heavy blur, generous air */
-html[data-look="2"]{--r:24px;--glass:rgba(22,26,42,.40);--glass2:rgba(28,33,52,.52);--line:rgba(255,255,255,.16)}
+/* A skin owns shape, the theme owns colour. This rule used to carry --glass/--glass2/--line with the
+   dark palette's values and no light counterpart, and because it comes after html.light with the same
+   specificity it won in both themes: the light theme's own glass and hairlines were dead code, which is
+   why every light surface looked borderless. The colour now lives in a rule that names its theme. */
+html[data-look="2"]{--r:24px}
+html:not(.light)[data-look="2"]{--glass:rgba(22,26,42,.40);--glass2:rgba(28,33,52,.52);--line:rgba(255,255,255,.16)}
+html.light[data-look="2"]{--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14)}
 html[data-look="2"] #wall{filter:blur(6px) saturate(1.5);transform:scale(1.06)}
 html[data-look="2"] #wall svg.const{opacity:.25}
 html[data-look="2"] .topbar{inset-inline:16px;top:calc(14px + env(safe-area-inset-top));height:42px;padding-top:0;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,24,40,.42);backdrop-filter:blur(34px) saturate(1.6);-webkit-backdrop-filter:blur(34px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.28);padding-inline:10px}
@@ -1110,10 +1116,15 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 #nbanner .nbt b{font-weight:600;font-size:.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nbanner .nbt span{overflow-wrap:anywhere}
 
+/* --line is a decorative hairline: it separates rows, cards and pane edges, and it is deliberately
+   soft (1.39:1 in light). --rule is the boundary of something the user aims at - a search field,
+   a chip, a text input, a key - where the control's own fill is too close to the surface behind it
+   to show its extent, so the edge has to carry it at 3:1. Dark sets both to the same value, which
+   is why moving a control from --line to --rule cannot change the dark theme by one pixel. */
 /* ---- mix3: Settings app ---- */
 .st3{display:flex;height:100%;min-height:0;gap:0}
 .st3s{width:210px;flex:none;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding:8px}
-.st3sb{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;color:var(--tx2)}
+.st3sb{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--rule);border-radius:10px;margin-bottom:8px;color:var(--tx2)}
 .st3q{background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:.85em;width:100%}
 .st3nav{overflow:auto;display:flex;flex-direction:column;gap:2px}
 .st3c2{display:flex;align-items:center;gap:8px;padding:7px 8px;border:0;background:none;color:var(--tx2);border-radius:8px;text-align:start;font:inherit;font-size:.85em;cursor:pointer;width:100%}
@@ -1172,14 +1183,14 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 .ac3{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .ac3.on{border-color:var(--tx)}
 .mut3{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.ch3{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;color:var(--tx2);border-radius:8px;padding:4px 8px;font:inherit;font-size:.78em;cursor:pointer;opacity:.45}
+.ch3{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);background:none;color:var(--tx2);border-radius:8px;padding:4px 8px;font:inherit;font-size:.78em;cursor:pointer;opacity:.45}
 .ch3.on{opacity:1;color:var(--tx);border-color:rgba(var(--acRGB),.4)}
 .ch3 img{width:16px;height:16px}
 .kb3{margin-top:8px;max-height:320px;overflow:auto}
 .kbr{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.8em}
 .kbr>span:first-child{flex:1;color:var(--tx2)}
 .kbs{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.kbk{font:inherit;font-size:.92em;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--tx);cursor:pointer}
+.kbk{font:inherit;font-size:.92em;padding:2px 6px;border-radius:6px;border:1px solid var(--rule);background:rgba(255,255,255,.06);color:var(--tx);cursor:pointer}
 .kbg{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--glass2);border:1px solid var(--line);padding:8px 14px;border-radius:10px;z-index:9999;font-size:.85em;color:var(--tx)}
 .fl3{display:flex;gap:8px;align-items:center}
 .pm3{display:flex;flex-direction:column;gap:4px;margin-top:6px;min-width:220px}
@@ -2592,9 +2603,18 @@ html[data-sbnav="off"] .st3c2{--ia:var(--ac)}
    Surfaces: bar #mdock, windows .win, menus #menu/.glass, launcher #launcher. Grain is an SVG
    noise layer at ~4% so big panes do not band. Needs backdrop-filter (Chromium 76+). */
 html{--gr:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .10 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-html[data-glass="1"]{--gbl:10px;--gsa:1.35;--gdk:rgba(14,18,28,.34);--glt:rgba(255,255,255,.62);--grim:rgba(255,255,255,.55);--gin:rgba(0,0,0,.18);--gsh:0 14px 38px rgba(0,0,0,.30);--gglow:transparent;--gwin:.50}
-html[data-glass="2"]{--gbl:34px;--gsa:1.15;--gdk:rgba(20,24,34,.62);--glt:rgba(255,255,255,.74);--grim:rgba(255,255,255,.30);--gin:rgba(0,0,0,.12);--gsh:0 16px 40px rgba(0,0,0,.34);--gglow:transparent;--gwin:.70}
-html[data-glass="3"]{--gbl:26px;--gsa:2.0;--gdk:rgba(var(--acRGB,70,100,240),.30);--glt:rgba(255,255,255,.52);--grim:rgba(255,255,255,.42);--gin:rgba(0,0,0,.30);--gsh:0 26px 60px rgba(0,0,0,.52),0 4px 14px rgba(0,0,0,.35);--gglow:rgba(var(--acRGB,70,100,240),.38);--gwin:.52}
+/* Same split as look 2: shape here, colour in the theme. The dark values are unchanged; the light
+   values are built from the light theme's own surfaces (white glass, and its rgba(10,20,50,..) ink) so
+   the glass family stays one family instead of six separate decisions. */
+html[data-glass="1"]{--gbl:10px;--gsa:1.35;--gwin:.50}
+html:not(.light)[data-glass="1"]{--gdk:rgba(14,18,28,.34);--glt:rgba(255,255,255,.62);--grim:rgba(255,255,255,.55);--gin:rgba(0,0,0,.18);--gsh:0 14px 38px rgba(0,0,0,.30);--gglow:transparent}
+html.light[data-glass="1"]{--gdk:rgba(255,255,255,.88);--glt:rgba(255,255,255,.90);--grim:rgba(255,255,255,.80);--gin:rgba(10,20,50,.06);--gsh:0 14px 38px rgba(10,20,50,.16);--gglow:transparent}
+html[data-glass="2"]{--gbl:34px;--gsa:1.15;--gwin:.70}
+html:not(.light)[data-glass="2"]{--gdk:rgba(20,24,34,.62);--glt:rgba(255,255,255,.74);--grim:rgba(255,255,255,.30);--gin:rgba(0,0,0,.12);--gsh:0 16px 40px rgba(0,0,0,.34);--gglow:transparent}
+html.light[data-glass="2"]{--gdk:rgba(255,255,255,.80);--glt:rgba(255,255,255,.90);--grim:rgba(255,255,255,.80);--gin:rgba(10,20,50,.06);--gsh:0 16px 40px rgba(10,20,50,.18);--gglow:transparent}
+html[data-glass="3"]{--gbl:26px;--gsa:2.0;--gwin:.52}
+html:not(.light)[data-glass="3"]{--gdk:rgba(var(--acRGB,70,100,240),.30);--glt:rgba(255,255,255,.52);--grim:rgba(255,255,255,.42);--gin:rgba(0,0,0,.30);--gsh:0 26px 60px rgba(0,0,0,.52),0 4px 14px rgba(0,0,0,.35);--gglow:rgba(var(--acRGB,70,100,240),.38)}
+html.light[data-glass="3"]{--gdk:rgba(var(--acRGB,70,100,240),.16);--glt:rgba(255,255,255,.90);--grim:rgba(255,255,255,.80);--gin:rgba(10,20,50,.06);--gsh:0 26px 60px rgba(10,20,50,.22),0 4px 14px rgba(10,20,50,.12);--gglow:rgba(var(--acRGB,70,100,240),.24)}
 html[data-glass] #mdock{-webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));backdrop-filter:blur(var(--gbl)) saturate(var(--gsa))}
 /* v360: a bar style that paints an opaque slab (9 is cream paper) still answers to the glass setting.
    With glass on, the dock and the in-app bar wear the launcher's own pane instead of a cream bar that
@@ -2602,7 +2622,8 @@ html[data-glass] #mdock{-webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--
 html[data-glass][data-bar="9"] #mdock.shell-bar,html[data-glass][data-bar="9"] .tbar,html[data-glass] .apv[data-bar="9"] .tbar{
  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--gr),var(--gdk)!important;
  background-blend-mode:normal,soft-light,normal;border-top:1px solid rgba(255,255,255,.10)!important;color:#e8ecf4}
-html[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(20,24,34,.62)}
+html:not(.light)[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(20,24,34,.62)}
+html.light[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(255,255,255,.72)}
 html[data-glass] #menu,html[data-glass] #launcher,html[data-glass] .glass:not(#mdock){
  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--gr),var(--gdk)!important;background-blend-mode:normal,soft-light,normal;
  -webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));

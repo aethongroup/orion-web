@@ -3366,7 +3366,14 @@ function clockText(d,withSec){try{return d.toLocaleTimeString(dtLoc(),clockParts
 function clockHTML(d,withSec){try{const f=new Intl.DateTimeFormat(dtLoc(),clockParts(d,withSec));let out='';for(const p of f.formatToParts(d)){out+=(p.type==='dayPeriod')?'<span class="ampm">'+esc(p.value)+'</span>':esc(p.value)}return out}catch(e){return esc(clockText(d,withSec))}}
 function dtLoc(){try{const c=(document.documentElement.lang||(typeof S!=='undefined'&&S&&S.lang)||'en');if(c==='ar')return 'ar-EG';if(c==='en')return 'en-GB';return c}catch(e){return 'en-GB'}}
 function applyLang(){document.documentElement.lang=S.lang;document.documentElement.dir=isAr()?'rtl':'ltr'}
-function applyTheme(){const d=document.documentElement;d.classList.toggle('light',S.settings.theme==='light');d.style.setProperty('--ac',S.settings.accent);d.style.setProperty('--fs',S.settings.fs+'px');d.dataset.sbnav=(S.settings.sbnav==='off'?'off':'on')}
+/* Where the theme in force came from. A theme check must read the state the app exposes, not a
+   sampled pixel: this attribute pair is that state. data-theme is what is painted; data-theme-src is
+   where the choice came from - the address, the setting the person chose, or the value stored from a
+   previous session. Both are written on every applyTheme, so the flag follows the choice instead of
+   being computed once at boot, which is the defect that made a device log read "auto" after someone
+   had picked dark. */
+var __themeSrc='stored';try{window.__themeSrc=__themeSrc}catch(e){}
+function applyTheme(){const d=document.documentElement;const __th=(S.settings.theme==='light'?'light':'dark');d.classList.toggle('light',__th==='light');d.dataset.theme=__th;d.dataset.themeSrc=__themeSrc;d.style.setProperty('--ac',S.settings.accent);d.style.setProperty('--fs',S.settings.fs+'px');d.dataset.sbnav=(S.settings.sbnav==='off'?'off':'on')}
 /* Launcher label ink, chosen from the wallpaper behind each label.
    One wallpaper frame carries a dark band and a near-white pastel and the labels sit on both: measured,
    near-black ink read 1.97:1 over wall 208's dark band and white read 3.81:1 over its pale side, so no single
@@ -3524,7 +3531,9 @@ function addressState(st){
    try{ok=(typeof L!=='undefined'&&!!L[lg])||(typeof WL!=='undefined'&&WL.indexOf(lg)>=0)}catch(e){}
    if(ok&&st.lang!==lg){st.lang=lg;changed=true}
   }
-  if(th==='light'||th==='dark'){if(st.settings.theme!==th){st.settings.theme=th;changed=true}}
+  if(th==='light'||th==='dark'){if(st.settings.theme!==th){st.settings.theme=th;changed=true}
+   /* the address named the theme, so the flag says so rather than claiming it was stored */
+   try{__themeSrc='address';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){}}
   /* the icon family is part of what the shell knows, so it travels in the address too: a link that
      names a look opens in that look. An unknown key is ignored rather than silently defaulted. */
   const ic=(q.get('icf')||'').trim();
@@ -4638,7 +4647,7 @@ const CMDS={
  history:(a,i,w)=>w.st.hist.map((h,k)=>String(k+1).padStart(4)+'  '+h).join('\n'),
  apps:()=>Object.keys(APPDEF).join(' '),
  open:(a,i,w)=>{const x=a[0];if(!x)throw new Error('open: usage: open <app|file>');if(APPDEF[x]){openApp(x);return 'opened '+x}const p=norm(x,w.st.cwd);const n=need(node(p),x+': no such file');if(n.t==='d')openApp('files',{path:p});else openApp('edit',{path:p});return 'opened '+p},
- theme:a=>{if(!['dark','light'].includes(a[0]))throw new Error('usage: theme dark|light');S.settings.theme=a[0];save();applyTheme();return 'theme: '+a[0]},
+ theme:a=>{if(!['dark','light'].includes(a[0]))throw new Error('usage: theme dark|light');S.settings.theme=a[0];try{__themeSrc='command';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();applyTheme();return 'theme: '+a[0]},
  accent:a=>{if(!/^#[0-9a-f]{6}$/i.test(a[0]||''))throw new Error('usage: accent #rrggbb');S.settings.accent=a[0];save();applyTheme();return 'accent: '+a[0]},
  lang:a=>{if(!L[a[0]])throw new Error('usage: lang <code>');S.lang=a[0];save();applyLang();setTimeout(relangAll,0);return 'lang: '+a[0]},
  wallpaper:a=>{const n=+a[0];if(!(n>=1&&n<=4))throw new Error('usage: wallpaper 1-4');setWall(n-1);return 'wallpaper: '+n},
@@ -4739,7 +4748,7 @@ L.en.a_prod='Product';L.ar.a_prod='منتج';
 const LOOKS=[{id:'orion',en:'Orion',ar:'أوريون',acc:'#7c8cff',wall:0},{id:'aurora',en:'Aurora',ar:'شفق',acc:'#3ddc97',wall:1},{id:'ember',en:'Ember',ar:'جمر',acc:'#ff8a5b',wall:2},{id:'void',en:'Void',ar:'فراغ',acc:'#dfe6ff',wall:3}];
 function setLook(id){const l=LOOKS.find(x=>x.id===id);if(!l)return;S.settings.look=id;S.settings.accent=l.acc;save();themeFx();applyTheme();setWall(l.wall)}
 function themeFx(){const h=document.documentElement;h.classList.add('tt');setTimeout(()=>h.classList.remove('tt'),450)}
-function setMode(m){S.settings.theme=m;save();themeFx();applyTheme()}
+function setMode(m){S.settings.theme=m;try{__themeSrc='setting';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();themeFx();applyTheme()}
 /* ---------- modal with confirm gate ---------- */
 function modal({title,body,lines,input,val,ok,cancel,danger,irreversible}){return new Promise(res=>{const m=$('#modal');m.classList.remove('hidden');
  const irr=danger||irreversible;
@@ -5195,7 +5204,9 @@ function _relangNow(){
 const _desktop0=desktop;
 desktop=function(){_desktop0();buildBar();SF.lmsgs=[];SF.mode='pill';if(!IN_APP&&!IS_EXE)setTimeout(()=>{checkUpdate(false)},2500);const u=sessionStorage.getItem('orion.updated');if(u){sessionStorage.removeItem('orion.updated');toast(tf('updated_to_orion',{v1:u}))}window.addEventListener('resize',()=>{const s=$('#surf');if(s){const g=geom(SF.mode);s.style.width=g.w+'px';s.style.height=g.h+'px'}})};
 
-const _applyTheme0=applyTheme;applyTheme=function(){_applyTheme0();document.documentElement.dataset.look=(function(v){v=String(v||'');return /^(10|[1-9])$/.test(v)?v:'2'})(S&&S.settings&&S.settings.look)};
+const _applyTheme0=applyTheme;applyTheme=function(){_applyTheme0();/* the state a theme check should read: what is painted, and where the choice came from. Written
+   here as well as in applyTheme because this wrapper is what every render path goes through. */
+document.documentElement.dataset.theme=(S.settings.theme==='light'?'light':'dark');document.documentElement.dataset.themeSrc=(window.__themeSrc||'stored');document.documentElement.dataset.look=(function(v){v=String(v||'');return /^(10|[1-9])$/.test(v)?v:'2'})(S&&S.settings&&S.settings.look)};
 /* ===== looks: the ten ?look=1..10 experiments are closed (2026-12-08) =====
    Their CSS is still in this file, but it was written against an older shell DOM: #shelf no longer
    exists and the pill rules lose to newer CSS, so any URL that reached one of them rendered half a
@@ -5845,7 +5856,7 @@ function toggleQS(){if($('#qsp')){closePanels();return}const p=panelShell('qsp')
 const PW=['saver','balanced','perf'];
 function drawQS(){const p=$('#qsp');if(!p)return;const act=(id)=>{
   if(id==='net')return;if(id==='dnd')mxset('dnd',mx('dnd')?0:1);else if(id==='night')mxset('night',mx('night')?0:1);
-  else if(id==='theme'){S.settings.theme=S.settings.theme==='light'?'dark':'light';save();applyTheme()}
+  else if(id==='theme'){S.settings.theme=S.settings.theme==='light'?'dark':'light';try{__themeSrc='setting';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();applyTheme()}
   else if(id==='power')mxset('power',PW[(PW.indexOf(mx('power'))+1)%3]);
   else if(id==='motion')mxset('rm',mx('rm')?0:1);
   else if(id==='clip'){closePanels();toggleClip();return}
@@ -5964,7 +5975,7 @@ function captureMenu(){closePanels();const p=panelShell('cap','capm');p.setAttri
 const ACTIONS=[
  ['lock','ac_lock','lock',()=>login()],['restart','ac_restart','pow',()=>reboot()],['shutdown','ac_shutdown','pow',()=>powerOff()],
  ['overview','ac_overview','srch',()=>openOverview()],['dnd','ac_dnd','moon',()=>mxset('dnd',mx('dnd')?0:1)],['night','ac_night','sun',()=>mxset('night',mx('night')?0:1)],
- ['theme','ac_theme','moon',()=>{S.settings.theme=S.settings.theme==='light'?'dark':'light';save();applyTheme()}],['shot','ac_shot','cam',()=>setTimeout(()=>capture('full'),250)],
+ ['theme','ac_theme','moon',()=>{S.settings.theme=S.settings.theme==='light'?'dark':'light';try{__themeSrc='setting';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();applyTheme()}],['shot','ac_shot','cam',()=>setTimeout(()=>capture('full'),250)],
  ['newws','ac_newws','srch',()=>{gotoWs(addWs())}],['clip','ac_clip','clip',()=>toggleClip()],['notif','ac_notif','bell',()=>toggleNC()],['qs','ac_qs','sliders',()=>toggleQS()],
  ['keys','ac_keys','srch',()=>toggleSheet()],['settings','ac_settings','gear',()=>openSettings()]];
 function score(q,s){if(!q)return 1;s=s.toLowerCase();if(s===q)return 100;if(s.startsWith(q))return 80;if(s.split(/[\s\-_\/.]+/).some(w=>w.startsWith(q)))return 60;if(s.includes(q))return 40;

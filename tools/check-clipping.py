@@ -50,6 +50,29 @@ CHECK = r"""
     }
     return false;
   }
+  function hidden(e){
+    for(var p=e;p&&p!==w;p=p.parentElement){
+      var cs=getComputedStyle(p);
+      if(cs.display==='none'||cs.visibility==='hidden')return true;
+    }
+    return false;
+  }
+  /* A 0x0 box is never clipped and never scrolls, so a box measurement cannot see it: that is exactly how
+     a missing asset (an img whose file 404s) or an empty container disappears from every other check.
+     Only content-bearing elements are counted - an image, a canvas, a drawing, a frame, or something that
+     carries text or a background image. Empty spacer divs are not defects and would drown the signal. */
+  w.querySelectorAll('img,canvas,svg,video,iframe,object,embed,picture,button,a,span,b,strong,em,small,h1,h2,h3,h4,h5,h6,li,td,th,label,div').forEach(function(e){
+    var q=e.getBoundingClientRect();
+    if(q.width||q.height)return;
+    if(hidden(e))return;
+    var tag=e.tagName.toLowerCase();
+    var cs=getComputedStyle(e);
+    var content=(e.textContent||'').trim().length>0||(cs.backgroundImage&&cs.backgroundImage!=='none');
+    var media=(tag==='img'||tag==='canvas'||tag==='svg'||tag==='video'||tag==='iframe'||tag==='object'||tag==='embed'||tag==='picture');
+    if(!content&&!media)return;
+    var nm0=tag+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/)[0]:'');
+    out.viol.push(['zero-size '+nm0+(e.getAttribute&&e.getAttribute('src')?' src='+e.getAttribute('src'):''),0,0]);
+  });
   w.querySelectorAll('*').forEach(function(e){
     var q=e.getBoundingClientRect();
     if(!q.width&&!q.height)return;
@@ -78,6 +101,9 @@ def free_port():
 
 def serve(root):
     class Quiet(http.server.SimpleHTTPRequestHandler):
+        # a browser that closes a connection mid-asset is not a gate failure and must not print a traceback
+        def handle_error(self, *a, **k):
+            pass
         # the gate prints one line per surface that fails, not one per asset fetched
         def log_message(self, *a, **k):
             pass

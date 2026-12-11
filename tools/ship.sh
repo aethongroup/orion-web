@@ -166,6 +166,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/check-clipping.py
 # as a tint. On 2026-12-10 all thirteen looks shipped one and no gate could see it, because a plate is
 # valid SVG and renders perfectly. Wired in while it was still red, so the artwork cannot land around it.
 node tools/check-icon-plates.mjs
+# A program whose mark this tree does not carry must not ask for the file either: the fallback to a
+# letter tile is right, the 404 and console error on every load are not. tools/check-prog-marks.mjs holds
+# the page's NOMARK list equal to the tree in both directions, so a mark that lands without the list being
+# updated (and a list entry whose file appears) both fail here rather than going quiet.
+node tools/check-prog-marks.mjs
 # Ignored and untracked files are invisible to the check above and still sit in the directory wrangler
 # uploads, so the deployed bytes could carry a file no commit names - the same defect as an empty
 # commit field, one layer down. tools/__pycache__/ was in this tree for weeks. Today Pages answers 404

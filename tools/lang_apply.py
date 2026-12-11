@@ -79,7 +79,18 @@ def main():
                 accepted[k] = v
         if apply and accepted:
             d.update(accepted)
-            json.dump(d, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+            # A pack keeps the shape it already has. The 96 machine-written packs are one line each, and
+            # a fill that re-indents them rewrites every line of every pack: the 285 cells then read as a
+            # 92,000-line change, git blame for the packs is gone, and the deployed files grow by the
+            # indentation. en.json and ar.json are hand-maintained and stay readable. So the shape is
+            # read off the file being written, not chosen by whoever wrote the fill.
+            with open(path, encoding='utf-8') as fh:
+                shape = fh.read()
+            with open(path, 'w', encoding='utf-8') as fh:
+                if shape.count('\n') <= 1:
+                    json.dump(d, fh, ensure_ascii=False, separators=(',', ':'))
+                else:
+                    json.dump(d, fh, ensure_ascii=False, indent=0)
         after = coverage(d) if apply else (before[0] + sum(1 for k in accepted if d.get(k) != accepted[k]), before[1])
         echo = len(refused.get('echo', []))
         total_ok += len(accepted); total_refused += sum(len(v) for v in refused.values())

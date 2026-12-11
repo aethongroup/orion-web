@@ -39,8 +39,9 @@ jobs:
   refresh-snapshot:
     # The fallback has to be refreshed by something, or it becomes a stale copy that passes quietly. This
     # job fails when the remote cannot be reached, so an outage that lasts longer than the snapshot's seven
-    # days shows up here before it shows up as a refused ship.
-    if: github.event_name == 'schedule'
+    # days shows up here before it shows up as a refused ship. It also runs on a manual dispatch, so the
+    # snapshot can be refreshed and this path exercised without waiting for 03:23.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

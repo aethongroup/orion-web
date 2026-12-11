@@ -1451,6 +1451,75 @@ try {
   if (pretty.length) fails.push('en.json/ar.json are hand-maintained and must stay readable, one key per line: ' + pretty.join(', '));
   else console.log('check-tree: pack shape - ' + (readdirSync(dir).filter((n) => n.endsWith('.json') && n !== 'index.json').length - 2) + ' packs one line each, en and ar one key per line');
 }
+// 31. Placeholder parity. A translated cell has to carry exactly the placeholders its English source
+//     carries: the same set, the same count, nothing renamed. On 2026-12-11 a fill wrote
+//     "Files is in {v1} with {v3}: {v2}" as af "Lêers is in {v1} met 1 item: {v2}" - the count
+//     placeholder inlined as the numeral 1. Nothing failed: the pack had the key, the value was not
+//     English, the shape was right, and at runtime the app had nothing to substitute. That is the same
+//     class as every other miss that night - the checks that existed judged shape and not meaning, so
+//     the defect was silent and read as translated. Shape gates cannot see this one, so it gets its own,
+//     and it runs on every pack including the hand-maintained ones, because which route wrote a string is
+//     not the property being checked. No baseline, no exemption list: a cell that drops or invents a
+//     placeholder is broken in every language.
+{
+  const dir = join(root, 'lang');
+  const tok = (s) => (String(s).match(/\{[A-Za-z0-9_]{1,20}\}/g) || []).sort();
+  const eno = JSON.parse(readFileSync(join(dir, 'en.json'), 'utf8'));
+  const en = eno.strings || eno;
+  const bad = [];
+  let checked = 0;
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json') && n !== 'index.json' && n !== 'en.json')) {
+    const o = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    const s = o.strings || o;
+    for (const [k, v] of Object.entries(s)) {
+      if (typeof v !== 'string' || !v.trim() || typeof en[k] !== 'string') continue;
+      const a = tok(en[k]), b = tok(v);
+      if (!a.length && !b.length) continue;
+      checked++;
+      if (a.join(',') !== b.join(',')) bad.push(f.replace(/\.json$/, '') + ' ' + k + ' wants [' + a.join(' ') + '] has [' + b.join(' ') + ']');
+    }
+  }
+  if (bad.length) fails.push('placeholder parity - ' + bad.length + ' of ' + checked + ' cells carry a different set of placeholders than their English source: ' + bad.slice(0, 5).join('; ') + (bad.length > 5 ? ' and ' + (bad.length - 5) + ' more' : ''));
+  else console.log('check-tree: placeholder parity - ' + checked + ' cells, every placeholder survives unchanged');
+}
+// 32. Brand terms stay Latin. He named these products himself, so the name is the brand and a translated
+//     name is a different product: ORION is not オリオン, DATUM is not 日付 or 基準値, and LUCID is not
+//     LUCIDE. The list lives in one file, tools/brand-terms.json, so a lane adds a term in one place
+//     instead of teaching another check its own copy. A case ending attached to the name passes (fi
+//     ORIONiin, cs ORIONu, am ORIONን) because the name itself is untouched; a bare label that comes back
+//     inflected (it ORIONE, eo ORIONO) does not, because that is the name rewritten. No baseline: a name
+//     translated into another script is not a debt to pay down later, it is a shipped defect.
+{
+  const dir = join(root, 'lang');
+  const termsPath = join(root, 'tools', 'brand-terms.json');
+  let terms = [];
+  try { terms = (JSON.parse(readFileSync(termsPath, 'utf8')).terms || []).map((t) => t.name).filter(Boolean); }
+  catch (e) { fails.push('tools/brand-terms.json is missing or unreadable (' + e.message + '), so this gate would pass on an empty list'); }
+  if (!terms.length) fails.push('tools/brand-terms.json carries no terms, so the brand gate would report nothing and look clean');
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const whole = (t) => new RegExp('(?<![\\p{L}])' + esc(t) + '(?![\\p{L}])', 'u');
+  const bare = (s) => s.trim().replace(/[.!…:]+$/, '');
+  const eno = JSON.parse(readFileSync(join(dir, 'en.json'), 'utf8'));
+  const en = eno.strings || eno;
+  const bad = [];
+  let cells = 0;
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json') && n !== 'index.json' && n !== 'en.json')) {
+    const o = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    const s = o.strings || o;
+    const code = f.replace(/\.json$/, '');
+    for (const [k, v] of Object.entries(s)) {
+      if (typeof v !== 'string' || !v.trim() || typeof en[k] !== 'string') continue;
+      for (const t of terms) {
+        if (!whole(t).test(en[k])) continue;
+        cells++;
+        if (!v.includes(t)) { bad.push(code + ' ' + k + ' lost ' + t + ' ("' + v.slice(0, 40) + '")'); continue; }
+        if (bare(en[k]) === t && bare(v) !== t) bad.push(code + ' ' + k + ' inflected the bare name ' + t + ' to "' + bare(v).slice(0, 40) + '"');
+      }
+    }
+  }
+  if (bad.length) fails.push('brand terms - ' + bad.length + ' of ' + cells + ' name-bearing cells do not keep the name Latin: ' + bad.slice(0, 5).join('; ') + (bad.length > 5 ? ' and ' + (bad.length - 5) + ' more' : ''));
+  else console.log('check-tree: brand terms - ' + cells + ' name-bearing cells across ' + terms.length + ' terms, every name still Latin');
+}
 if (fails.length) {
   console.error('check-tree FAILED:');
   for (const f of fails) console.error(' - ' + f);

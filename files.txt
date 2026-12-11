@@ -910,6 +910,7 @@
 /orion-tile-512.png
 /orion-tile-64.png
 /orion-tile-96.png
+/orion/index.html
 /requirements.txt
 /sw.js
 /tests/fixtures/fraconly-open.js

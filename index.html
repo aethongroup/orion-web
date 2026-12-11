@@ -8878,11 +8878,18 @@ try{
 try{
  if(typeof LOOKS==='object'&&LOOKS&&!window.__looks10){
   window.__looks10=1;
-  var names={2:'PILL'};
+  /* Each look is named by the comment at the head of its own block: 1 SQUARE, 2 PILL,
+     3 DAYLIGHT, 4 MONO, 5 OLED, 6 NEUMORPH, 7 BRUTALIST, 8 GLASS, 9 PAPER, 10 CHROME. Only
+     PILL ever reached the picker, so nine tiles read "Look 3", "Look 4" beside four named
+     moods - a set that looks stitched together from two batches, because it was. The names
+     below are the author's, not invented here. OLED stays Latin like every other acronym. */
+  var names={1:['Square','مربّع'],2:['Pill','كبسولة'],3:['Daylight','نهار'],4:['Mono','أحادي'],
+    5:['OLED','OLED'],6:['Neumorph','نيومورف'],7:['Brutalist','بروتاليست'],8:['Glass','زجاج'],
+    9:['Paper','ورق'],10:['Chrome','كروم']};
   var accs={1:'#8fa0ff',2:'#7c8cff',3:'#2f6bff',4:'#9aa0a6',5:'#6ea8ff',6:'#5b6c8f',7:'#ff4d4d',8:'#7cc4ff',9:'#8a6a3c',10:'#4a90d9'};
   for(var n=1;n<=10;n++){
    if(LOOKS.some(function(x){return String(x.id)===String(n)}))continue;
-   LOOKS.push({id:String(n),en:names[n]||('Look '+n),ar:names[n]||('شكل '+n),acc:accs[n]||'#7c8cff',wall:0,noWall:1});
+   LOOKS.push({id:String(n),en:(names[n]&&names[n][0])||('Look '+n),ar:(names[n]&&names[n][1])||('شكل '+n),acc:accs[n]||'#7c8cff',wall:0,noWall:1});
   }
   var _sl=typeof setLook==='function'?setLook:null;
   if(_sl){window.setLook=function(id){

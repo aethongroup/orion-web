@@ -22,7 +22,12 @@ import json, os, re, sys, time, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGDIR = os.path.join(ROOT, 'lang')
-WORKER = 'https://datum-tr.aethongroup.workers.dev/translate-instruct'
+# m2m100 by default. The instruct route needs a second call for its backcheck and costs roughly fifteen
+# times the neurons per short string (4.8 against 0.33 in the account ledger); a fill that inherits it by
+# not choosing it is how the free day was spent 7.6 times over. --route instruct opts in, and tools/lang_apply.py
+# still decides what may be written.
+WORKER_M2M = 'https://datum-tr.aethongroup.workers.dev/translate'
+WORKER_INSTRUCT = 'https://datum-tr.aethongroup.workers.dev/translate-instruct'
 
 def arg(name, default=None):
     a = sys.argv[1:]
@@ -43,7 +48,11 @@ def main():
     if not keys:
         print(__doc__)
         return 2
-    model = arg('model', 'llama')
+    instruct = arg('route', 'm2m') == 'instruct'
+    global WORKER
+    WORKER = WORKER_INSTRUCT if instruct else WORKER_M2M
+    model = arg('model', 'llama' if instruct else 'm2m100')
+    print('route: %s (%s)' % ('instruct llama' if instruct else 'm2m100', 'asked for' if instruct else 'the default'))
     out_path = arg('out', '/tmp/lang-batch.json')
     en = json.load(open(os.path.join(LANGDIR, 'en.json'), encoding='utf-8'))
     missing = [k for k in keys if not isinstance(en.get(k), str) or not en[k].strip()]
@@ -84,8 +93,11 @@ def main():
               ('  refused ' + json.dumps(refused, ensure_ascii=False)) if refused else '',
               '  QUOTA' if quota and len(refused) == len(keys) else ''))
         if quota and len(refused) == len(keys) and len(got) == 0:
-            json.dump(batch, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-            print('STOP: the route is out of its daily free allocation (4006). %d language(s) written to %s; rerun the rest after the 00:00 UTC reset.' % (len(batch), out_path))
+            # Nothing translated means nothing to write. An empty batch file is a file a later step can pick
+            # up and read as "this run found nothing to do", which is a different statement from "the route
+            # would not answer". Say the second one and leave the disk alone.
+            print('STOP: the route is out of its daily free allocation (4006). Nothing written to %s; the next '
+                  'run starts from the same keys. The reset time is not confirmed, so gate on a real answer.' % out_path)
             return 3
         time.sleep(0.3)
     json.dump(batch, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

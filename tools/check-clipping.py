@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Does anything in the shell hang off the screen at the two sizes that matter?
+
+The rule this gate enforces, in one sentence: at 1440x900 and at 360x740, no app's content is wider than
+the screen it is in and no window scrolls sideways.
+
+Why it needs a measurement rather than a screenshot: a window that overflows by 40px still looks like a
+window in a screenshot of its top-left corner, and the element that hangs off is usually one row of a
+list that is fine on the developer's own screen. So this opens every app in APPDEF at both sizes and asks
+the browser where the boxes actually are.
+
+The one exception it must respect: a horizontal strip that is meant to scroll (the weather app's hourly
+row is one) puts its later items outside the viewport on purpose. Those are told apart from clipping by
+walking up from the element: if an ancestor before the window is a scroll container that is actually
+overflowing, the element is scroll content, not a defect.
+
+Usage:
+  python3 tools/check-clipping.py [--dir DIR] [--sizes 1440x900,360x740]
+
+--dir serves a different tree, which is how the gate is proven able to fail: point it at a copy with a
+planted overflow and it must exit 1.
+"""
+import argparse, json, os, socket, subprocess, sys, time, http.server, threading, functools
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from cdp import Chrome
+
+DEFAULT_SIZES = [(1440, 900), (360, 740)]
+
+# One app at a time, in a fresh window: the check is per window, because a window is what the user sees.
+OPEN = """(function(){try{openApp(%s)}catch(e){return 'open-failed: '+e}return 'ok'})()"""
+
+CHECK = r"""
+(function(){
+  var out={app:null,win:null,viol:[]};
+  var de=document.documentElement;
+  if(de.scrollWidth-innerWidth>1)out.viol.push(['page scrolls sideways',0,de.scrollWidth-innerWidth]);
+  var w=document.querySelector('#wins .win:last-of-type');
+  if(!w)return JSON.stringify(out);
+  out.app=WINS[WINS.length-1]?WINS[WINS.length-1].app:'?';
+  var r=w.getBoundingClientRect();
+  out.win=[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)];
+  var b=w.querySelector('.wb');
+  if(b&&b.scrollWidth-b.clientWidth>1)out.viol.push(['window body scrolls sideways',0,b.scrollWidth-b.clientWidth]);
+  function inScroller(e){
+    for(var p=e.parentElement;p&&p!==w;p=p.parentElement){
+      var cs=getComputedStyle(p);
+      if((cs.overflowX==='auto'||cs.overflowX==='scroll')&&p.scrollWidth-p.clientWidth>1)return true;
+    }
+    return false;
+  }
+  w.querySelectorAll('*').forEach(function(e){
+    var q=e.getBoundingClientRect();
+    if(!q.width&&!q.height)return;
+    if(q.right<=innerWidth+1&&q.left>=-1)return;
+    if(inScroller(e))return;
+    var nm=e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/)[0]:'');
+    out.viol.push([nm,Math.round(q.left),Math.round(q.right)]);
+  });
+  return JSON.stringify(out);
+})()"""
+
+CHROME_CHECK = r"""
+(function(){
+  var de=document.documentElement;
+  return JSON.stringify({hscroll:Math.max(0,de.scrollWidth-innerWidth)});
+})()"""
+
+
+def free_port():
+    s = socket.socket()
+    s.bind(('127.0.0.1', 0))
+    p = s.getsockname()[1]
+    s.close()
+    return p
+
+
+def serve(root):
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        # the gate prints one line per surface that fails, not one per asset fetched
+        def log_message(self, *a, **k):
+            pass
+    handler = functools.partial(Quiet, directory=root)
+    httpd = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, port
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dir', default=os.path.dirname(HERE))
+    ap.add_argument('--sizes', default=','.join('%dx%d' % s for s in DEFAULT_SIZES))
+    ap.add_argument('--lang', default='en')
+    ap.add_argument('--theme', default='dark')
+    args = ap.parse_args()
+    root = os.path.abspath(args.dir)
+    sizes = [tuple(int(n) for n in s.split('x')) for s in args.sizes.split(',')]
+    httpd, port = serve(root)
+    base = 'http://127.0.0.1:%d/index.html?lang=%s&theme=%s' % (port, args.lang, args.theme)
+    # the server has to answer before any number is worth recording: a dead server renders Chrome's
+    # error page, which reads exactly like a broken build (no tiles, no console output, no exception).
+    import urllib.request
+    for _ in range(40):
+        try:
+            if urllib.request.urlopen(base, timeout=2).getcode() == 200:
+                break
+        except Exception:
+            time.sleep(0.1)
+    else:
+        print('check-clipping: the server never answered %s' % base)
+        httpd.shutdown()
+        return 1
+    fails = 0
+    checked = 0
+    try:
+        for w_, h_ in sizes:
+            dpr = 2 if w_ < 700 else 1
+            c = Chrome(port=free_port(), width=w_, height=h_, dpr=dpr)
+            try:
+                c.viewport(w_, h_, dpr=dpr, mobile=w_ < 700)
+                c.cmd('Network.enable')
+                c.cmd('Network.setBypassServiceWorker', {'bypass': True})
+                c.goto(base, wait=5.0)
+                apps = json.loads(c.js("JSON.stringify(Object.keys(APPDEF))"))
+                for app in apps:
+                    st = c.js(OPEN % json.dumps(app))
+                    if st != 'ok':
+                        print('FAIL %dx%d %s: %s' % (w_, h_, app, st))
+                        fails += 1
+                        continue
+                    time.sleep(0.45)
+                    r = json.loads(c.js(CHECK))
+                    checked += 1
+                    if r['viol']:
+                        fails += 1
+                        print('FAIL %dx%d %s: %d violation(s)' % (w_, h_, app, len(r['viol'])))
+                        for v in r['viol'][:6]:
+                            print('   %s  left=%s right=%s' % (v[0], v[1], v[2]))
+                    c.js("(function(){var x=WINS[WINS.length-1];if(x)closeWin(x,true);return 1})()")
+                    time.sleep(0.1)
+                for name, fn in (('launcher', 'toggleLauncher()'), ('notifications', 'toggleNC()'),
+                                 ('overview', 'toggleOverview()')):
+                    c.js("(function(){try{%s}catch(e){return 'x'}return 1})()" % fn)
+                    time.sleep(0.5)
+                    r = json.loads(c.js(CHROME_CHECK))
+                    checked += 1
+                    if r['hscroll'] > 1:
+                        fails += 1
+                        print('FAIL %dx%d %s: page scrolls sideways by %dpx' % (w_, h_, name, r['hscroll']))
+                    c.js("(function(){try{%s}catch(e){}}())" % fn)
+                    time.sleep(0.2)
+            finally:
+                c.close()
+    finally:
+        httpd.shutdown()
+    print('check-clipping: %d surface(s) checked at %s, %d failing' %
+          (checked, ', '.join('%dx%d' % s for s in sizes), fails))
+    return 1 if fails else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

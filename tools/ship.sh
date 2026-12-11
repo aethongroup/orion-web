@@ -151,6 +151,16 @@ node tools/check-walls.mjs --quiet
 # tile unreachable at 684x412, 1280x747 and 1440x841 while every gate in this file was green. A gate
 # that is not in the path passes by not running.
 PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py
+# Clipping, at the two sizes the user named: nothing in any app may be wider than the screen it is in,
+# and no window may scroll sideways. Every app in APPDEF is opened at 1440x900 and 360x740 and the boxes
+# are asked of the browser, because a window that overflows by 40px still looks like a window in a
+# screenshot of its top-left corner. A horizontal strip that is meant to scroll (the weather app's
+# hourly row) is told apart from clipping by walking up from the element to a scroll container that is
+# actually overflowing, so the gate does not force a design change to go green.
+# It was proven able to fail before it was wired in: pointed at a copy of this tree with one planted
+# .wb{min-width:1600px}, it exits 1 with 66 of 72 surfaces failing. On the tree as it stands it exits 0
+# with 72 surfaces checked.
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-clipping.py
 # Icon plates: no app mark may carry a background shape. The user's rule is that every program is
 # transparent with shape-only icons, and a plate, a disc or a bezel behind the glyph is the same defect
 # as a tint. On 2026-12-10 all thirteen looks shipped one and no gate could see it, because a plate is

@@ -84,6 +84,34 @@ fi
 # recorded a different index hash from the index it served. The check below and this one close it from
 # both ends: nothing uncommitted at the start, nothing moved by the end.
 SHIP_HEAD=$(git rev-parse HEAD)
+
+# ------------------------------------------------------------------ detach by design
+# A ship takes about four and a half minutes: gates, upload, proof. That is longer than the command
+# window most callers have, so started in the foreground it gets killed mid-gate - and a killed ship
+# looks exactly like a slow one, which is how a release path silently stops releasing. So the ship
+# starts itself in its own session, writes a heartbeat a caller can read, and tells the caller how to
+# tell whether it is still alive, finished, or died. ORION_SHIP_DETACHED=1 marks the child; the
+# preflight above runs in the foreground so a dirty tree or a stale branch still fails in your face.
+HEARTBEAT=${ORION_SHIP_HEARTBEAT:-/tmp/orion-ship-heartbeat.json}
+SHIPLOG=${ORION_SHIP_LOG:-/tmp/orion-ship-$(date -u +%Y%m%dT%H%M%SZ).log}
+beat() {
+  printf '{"pid":%s,"step":"%s","at":"%s","log":"%s","head":"%s"}\n' \
+    "$$" "$1" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$SHIPLOG" "$SHIP_HEAD" > "$HEARTBEAT" 2>/dev/null || true
+}
+if [ "${ORION_SHIP_DETACHED:-0}" != "1" ]; then
+  : > "$SHIPLOG"
+  ORION_SHIP_DETACHED=1 ORION_SHIP_LOG="$SHIPLOG" ORION_SHIP_HEARTBEAT="$HEARTBEAT" \
+    setsid nohup sh "$0" "$@" >>"$SHIPLOG" 2>&1 </dev/null &
+  CHILD=$!
+  echo "ship: started detached, pid $CHILD"
+  echo "ship: log       $SHIPLOG"
+  echo "ship: heartbeat $HEARTBEAT"
+  echo "ship: this exit means the ship STARTED, not that it finished - read the state with:"
+  echo "ship:   node tools/ship-status.mjs"
+  exit 0
+fi
+trap 'RC=$?; if [ "$RC" != 0 ]; then beat "failed exit $RC"; fi' EXIT
+beat "preflight ok, stamping"
 node tools/stamp-build.mjs
 python3 tools/lang_index.py
 # per-string provenance: fails the ship when a string has no record of who wrote it, then merges the
@@ -104,6 +132,7 @@ node tools/check-api-handlers.mjs
 # wallpapers: every wall in both themes at three widths, plus the default wall's label contrast.
 # The full ten-wall contrast sweep is tools/check-walls.mjs --contrast=all, run before any wallpaper
 # change; it takes 88 seconds, too slow for every deploy.
+beat "check-walls"
 node tools/check-walls.mjs --quiet
 # The launcher grid, measured in a real browser at five sizes: it must scroll, say so while there is
 # more below, stop saying it at the end, and actually reach its last row. This gate has existed since
@@ -144,6 +173,7 @@ fi
 if [ "$(git rev-parse HEAD)" = "$SHIP_HEAD" ] && [ "${COMMIT_DIRTY:-0}" = "0" ]; then
   echo "ship: note - the build commit changed nothing, so $COMMIT is the commit the ship started from"
 fi
+beat "gates ok, uploading $COMMIT"
 echo "ship: uploading commit $COMMIT"
 # The token comes from the environment when the ship runs in CI, and from the local vault when it
 # runs on an agent's machine. The caller never has to remember which: the script resolves it.
@@ -160,6 +190,7 @@ printf '%s\n' "$OUT" | tail -4
 DEPLOY=$(printf '%s\n' "$OUT" | grep -o 'https://[a-z0-9]*\.orion-2t5\.pages\.dev' | tail -1)
 if [ -z "$DEPLOY" ]; then echo "ship: no deployment URL in the deploy output - refusing to claim this landed" >&2; exit 1; fi
 echo "ship: deployment $DEPLOY"
+beat "uploaded $DEPLOY, verifying"
 node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev
 # and every /api/* path answers as an API, not as the site's own HTML document. On 2026-12-10 this
 # site answered /api/apps with Pages' 404 page (text/html, 762 bytes) on five deploys in a row while
@@ -180,4 +211,5 @@ fi
 # forgotten - so the same two commands run here, on a runner and on an agent's machine alike.
 git push "$SHIP_REMOTE" HEAD:main
 git push "$SHIP_REMOTE" "refs/tags/$TAG"
+beat "done: $TAG pushed"
 echo "ship: pushed the build commit and $TAG"

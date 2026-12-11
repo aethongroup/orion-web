@@ -526,7 +526,7 @@
   "pf_title": "machine",
   "pf_warn": "machine",
   "phase_of": "machine",
-  "pl_cores_one": "machine",
+  "pl_cores_one": "agent",
   "pl_cores_other": "machine",
   "pl_f_items_one": "machine",
   "pl_f_items_other": "machine",

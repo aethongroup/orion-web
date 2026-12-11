@@ -1,25 +1,103 @@
 {
-  "_what": "Every name here is a Latin word and stays a Latin word in every pack, in every language. A pack that renders ORION as オリオン, DATUM as 日付 or 基準値, or LUCID as LUCIDE has shipped a different product, because the name is the brand and a translated name is a second product. This file is the one list: tools/check-tree.mjs gate 32 reads it, and a lane adds a term here rather than teaching another check its own copy.",
-  "_rule": "For a cell whose English carries a term as a whole word, the translation must contain that same term, unchanged and in Latin letters. A case ending attached to the name is allowed (fi ORIONiin, cs ORIONu, am ORIONን) because the name itself is untouched. A cell whose English is the bare name must come back as the bare name: an inflected bare label (it ORIONE, eo ORIONO, fr LUCIDE) is the name rewritten, and fails.",
-  "_not_terms": "Compound forms need no entry of their own: DATUM TECHNOLOGY GROUP, DATUM HQ, ORION OS and LUCID AI are each covered by their first word, and the rest of the line localises. APK is a format, not a name, and stays out.",
-  "_mirror": "aethon-desktop carries the same names in tools/release/i18n-invariant-tokens.json for the product trees (prism, cortex, forge-site). Adding a name means adding it in both files; they are two repos and cannot read each other at check time.",
-  "terms": [
-    { "name": "DATUM", "kind": "product", "note": "the company and the platform" },
-    { "name": "ORION", "kind": "product", "note": "the OS and its desktop" },
-    { "name": "PRISM", "kind": "product", "note": "video and effects" },
-    { "name": "CORTEX", "kind": "product", "note": "desk and site" },
-    { "name": "REDLINE", "kind": "product", "note": "" },
-    { "name": "LUCID", "kind": "product", "note": "the assistant; LUCID is also an ordinary English adjective, so a translated value that happens to share its letters (fr LUCIDE, cs LUCIDNÍ) is still a fail" },
-    { "name": "EON", "kind": "product", "note": "" },
-    { "name": "FORGE", "kind": "product", "note": "" },
-    { "name": "SENTRIX", "kind": "product", "note": "" },
-    { "name": "IDENT", "kind": "product", "note": "" },
-    { "name": "NUR", "kind": "product", "note": "" },
-    { "name": "KELMO", "kind": "product", "note": "" },
-    { "name": "MAVIX", "kind": "product", "note": "" },
-    { "name": "BENCH", "kind": "product", "note": "" },
-    { "name": "ROOMS", "kind": "product", "note": "" },
-    { "name": "Al-Mahdi", "kind": "name", "note": "not ours; still a name" },
-    { "name": "Al-Hayat", "kind": "name", "note": "not ours; still a name" }
-  ]
+ "_what": "Every name here is a Latin word and stays a Latin word in every pack, in every language. A pack that renders ORION as オリオン, DATUM as 日付 or 基準値, or LUCID as LUCIDE has shipped a different product, because the name is the brand and a translated name is a second product. This file is the one list: tools/check-tree.mjs gate 32 reads it, and a lane adds a term here rather than teaching another check its own copy.",
+ "_rule": "For a cell whose English carries a term as a whole word, the translation must contain that same term, unchanged and in Latin letters. A case ending attached to the name is allowed (fi ORIONiin, cs ORIONu, am ORIONን) because the name itself is untouched. A cell whose English is the bare name must come back as the bare name: an inflected bare label (it ORIONE, eo ORIONO, fr LUCIDE) is the name rewritten, and fails.",
+ "_not_terms": "Compound forms need no entry of their own: DATUM TECHNOLOGY GROUP, DATUM HQ, ORION OS and LUCID AI are each covered by their first word, and the rest of the line localises. APK is a format, not a name, and stays out.",
+ "_mirror": "aethon-desktop carries the same names in tools/release/i18n-invariant-tokens.json for the product trees (prism, cortex, forge-site). Adding a name means adding it in both files; they are two repos and cannot read each other at check time.",
+ "terms": [
+  {
+   "name": "DATUM",
+   "kind": "product",
+   "note": "the company and the platform"
+  },
+  {
+   "name": "ORION",
+   "kind": "product",
+   "note": "the OS and its desktop"
+  },
+  {
+   "name": "PRISM",
+   "kind": "product",
+   "note": "video and effects"
+  },
+  {
+   "name": "CORTEX",
+   "kind": "product",
+   "note": "desk and site"
+  },
+  {
+   "name": "REDLINE",
+   "kind": "product",
+   "note": ""
+  },
+  {
+   "name": "LUCID",
+   "kind": "product",
+   "note": "the assistant; LUCID is also an ordinary English adjective, so a translated value that happens to share its letters (fr LUCIDE, cs LUCIDNÍ) is still a fail"
+  },
+  {
+   "name": "EON",
+   "kind": "product",
+   "note": ""
+  },
+  {
+   "name": "FORGE",
+   "kind": "product",
+   "note": ""
+  },
+  {
+   "name": "SENTRIX",
+   "kind": "product",
+   "note": ""
+  },
+  {
+   "name": "IDENT",
+   "kind": "product",
+   "note": ""
+  },
+  {
+   "name": "NUR",
+   "kind": "product",
+   "note": ""
+  },
+  {
+   "name": "KELMO",
+   "kind": "product",
+   "note": ""
+  },
+  {
+   "name": "MAVIX",
+   "kind": "product",
+   "note": ""
+  },
+  {
+   "name": "BENCH",
+   "kind": "product",
+   "note": ""
+  },
+  {
+   "name": "ROOMS",
+   "kind": "product",
+   "note": ""
+  },
+  {
+   "name": "Al-Mahdi",
+   "kind": "name",
+   "note": "not ours; still a name"
+  },
+  {
+   "name": "Al-Hayat",
+   "kind": "name",
+   "note": "not ours; still a name"
+  },
+  {
+   "name": "AETHON",
+   "kind": "company",
+   "note": "the company's earlier name; DATUM is the same company, and AETHON survives in repository and package names"
+  },
+  {
+   "name": "OMNIVERSE",
+   "kind": "product",
+   "note": "a product's earlier name; it was renamed CORTEX, and the old name still appears in shipped files"
+  }
+ ]
 }

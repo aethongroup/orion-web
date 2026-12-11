@@ -302,7 +302,9 @@ node tools/assert-pages-api.mjs "$DEPLOY" /probe
 node tools/check-api-json.mjs --deploy "$DEPLOY"
 # The bytes are live and correct; now the record has to name where they came from.
 node tools/check-deploy-commit.mjs --project orion --account "$CLOUDFLARE_ACCOUNT_ID" --commit "$COMMIT"
-
+# the loop exists for the push, not for the deploy: once the deploy has been proved there is nothing to
+# retry, and without this the body runs a second time and re-stamps a tree that is already live
+break
 done
 # The tag is written only here, after the live page and the deployment record have both been proved.
 TAG="v$(node -e 'process.stdout.write(String(require("./version.json").build).replace(/^.*-v/,""))')"

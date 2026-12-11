@@ -31,4 +31,4 @@ jobs:
       - name: The check still catches a name on one side only, and still allows a listed form
         run: node tools/brand-terms-parity.mjs --selftest
       - name: orion-web's brand list and aethon-desktop's hold the same names
-        run: node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/tmp/parity-probe/tools/release/i18n-invariant-tokens.json
+        run: node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json

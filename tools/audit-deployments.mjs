@@ -14,13 +14,21 @@
 // fail to read anything. One field tells the truth.
 //
 // Usage:
-//   node tools/audit-deployments.mjs                 every project the token can see
-//   node tools/audit-deployments.mjs --project orion  one project
+//   node tools/audit-deployments.mjs                 every project the token can see//   node tools/audit-deployments.mjs --project orion  one project
 //   node tools/audit-deployments.mjs --history 20     how many recent deployments to count per project
 //   node tools/audit-deployments.mjs --json           machine-readable
 //   node tools/audit-deployments.mjs --self-test      prove the judge passes and fails
 // Exit 0 when every newest deployment names a commit; exit 1 when any does not; exit 2 when the API
 // could not be read (a check that could not look is not a pass).
+//
+// THE HOST TRAP, written down because everyone falls into it. When a row needs to fetch something from a
+// project, the obvious guess is https://<project>.pages.dev and it is wrong often enough to be useless.
+// A Pages subdomain is suffixed when the bare name is taken: orion serves at orion-2t5.pages.dev,
+// alhayat at alhayat-789, nur at nur-bpc. Measured on 2026-12-11: orion.pages.dev answers 200 with a web
+// design agency's homepage that has nothing to do with us, so a probe written against the guessed name
+// judged our project on a stranger's site and reported it as healthy-looking. Use the newest
+// deployment's own url field, which is what the account says is serving. If you must build a host, build
+// it from that record and never from the project name.
 
 const args = process.argv.slice(2);
 const arg = (name, dflt) => {

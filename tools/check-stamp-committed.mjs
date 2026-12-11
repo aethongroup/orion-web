@@ -41,7 +41,13 @@ if (!num) {
 // a file whose cache-busting was dropped somewhere, which is the same class of defect from the other side.
 const MUST = ['index.html', 'version.json', 'sw.js', 'boot.html', 'motion.html', 'opening.html', 'build.json', 'manifest-files.json'];
 const TEXT = new Set(['.html', '.js', '.mjs', '.json', '.css', '.txt', '.md', '.webmanifest']);
-const STAMP = /orion-web-v\d+|\?v=\d+/;
+/* Two identifiers, and a file may legitimately carry either. The counter (orion-web-vNNN) is what pages
+   put in ?v= for cache-busting; the content id (twelve hex) is what sw.js uses for its cache name,
+   because two deploys of different bytes must never share a cache and a counter cannot promise that.
+   This pattern used to accept only the counter, so on a healthy tree it reported sw.js and
+   manifest-files.json as carrying no stamp at all - a gate that reads as failing when nothing is wrong
+   is a gate people stop reading. */
+const STAMP = /orion-web-v[0-9a-z]+|\?v=[0-9a-z]+/;
 
 // Every tracked text file that carries a stamp, found by reading the files rather than by a list: a list
 // is the thing that goes stale when a new page is added, and the count is printed so a scan that finds
@@ -55,7 +61,9 @@ for (const rel of tracked) {
   if (!TEXT.has(extname(rel))) continue;
   let src;
   try { src = readFileSync(join(root, rel), 'utf8'); } catch (e) { continue; }
-  if (STAMP.test(src)) stamped.push(rel);
+  /* the id also appears bare, as sw.js's cache name: const V='<id>'. A file that names this build in
+     either shape is stamped; the counter-shaped pattern alone missed exactly those files. */
+  if (STAMP.test(src) || src.includes(version.build)) stamped.push(rel);
 }
 if (!fails.length) {
   // 1. committed with the bytes it has now
@@ -74,8 +82,10 @@ if (!fails.length) {
   for (const rel of MUST) {
     if (!stamped.includes(rel)) { fails.push(rel + ' carries no build stamp at all - it is one of the files that must be stamped every release'); continue; }
     const src = readFileSync(join(root, rel), 'utf8');
-    const hits = src.match(/orion-web-v(\d+)|\?v=(\d+)/g) || [];
-    const wrong = hits.filter((h) => { const m = /(\d+)/.exec(h); return m && m[1] !== num; });
+    const hits = src.match(/orion-web-v[0-9a-z]+|\?v=[0-9a-z]+/g) || (src.includes(version.build) ? [version.build] : []);
+    const seen = hits.map((h) => h.replace(/^orion-web-v/, '').replace(/^\?v=/, ''));
+    /* the counter for this release, or the content id for it: anything else is a value left behind */
+    const wrong = seen.filter((v) => v !== num && v !== version.build);
     if (!hits.length) { fails.push(rel + ' carries no build stamp at all'); continue; }
     if (wrong.length) { fails.push(rel + ' still carries ' + [...new Set(wrong)].slice(0, 3).join(', ') + ' where version.json says ' + build + ' - run tools/stamp-build.mjs'); continue; }
     carrying++;

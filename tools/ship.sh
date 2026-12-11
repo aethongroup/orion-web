@@ -93,7 +93,9 @@ node tools/files-list.mjs
 node tools/check-tree.mjs
 # the language ratchet: no pack below its baseline, and the English reference cannot grow unnoticed
 node tools/check-packs.mjs
-node tools/check-framing.mjs
+# check-framing is retired: products are no longer embedded (all frame:false), so it found zero
+# framed products and passed on that. check-products asks the question that still matters.
+node tools/check-products.mjs
 # before the upload: every relative API path a page calls either has a handler in this tree or is the
 # installed host's own path, listed in tools/api-host-paths.json. A Pages site answers a missing
 # /api/<name> with its 404 document, which is HTML and looks alive, so nothing after the deploy can

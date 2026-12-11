@@ -36,8 +36,10 @@ echo "deploy-preview: stamping"
 STAMP=$(node tools/stamp-build.mjs)
 echo "$STAMP"
 WANT=$(printf '%s' "$STAMP" | sed -n 's/.*index sha256 \([0-9a-f]*\).*/\1/p')
-BUILD=$(printf '%s' "$STAMP" | sed -n 's/.*build \(orion-web-v[0-9]*\).*/\1/p')
+BUILD=$(printf '%s' "$STAMP" | grep -o 'orion-web-v[0-9]*' | head -1)
 [ -n "$WANT" ] || { echo "deploy-preview: could not read the index sha from the stamp"; exit 1; }
+# An empty build string makes the page check below vacuous - every page contains "". Fail instead.
+[ -n "$BUILD" ] || { echo "deploy-preview: could not read the build string from the stamp"; exit 1; }
 
 node tools/files-list.mjs >/dev/null
 

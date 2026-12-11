@@ -54,12 +54,22 @@ if (!/const d=\(L&&L\[S&&S\.lang\|\|'en'\]\)\|\|\(L&&L\.en\)\|\|\{\}/.test(html)
 if (!/langBootOnce/.test(html)) fails.push('the runtime language load is not guarded/eager');
 if (!/function early\(\)\{try\{if\(typeof S!==\'undefined\'&&S&&S\.lang&&S\.lang!==\'en\'&&!L\[S\.lang\]\)/.test(html)) fails.push('a saved runtime language is not loaded eagerly at boot - the desktop is built with raw keys');
 
-// 3. one build string everywhere
-const build = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8')).build;
+// 3. one id, one counter, and each one where it belongs
+//
+// Two identifiers now, with different jobs. .build is the CONTENT ID: the tree hashed, so it names exactly
+// one set of bytes and cannot be spent twice. .stamp is the COUNTER: orion-web-vNNN, still bumped, still
+// what ?v= cache-busts with and what a grep for orion-web-v[0-9]* finds. They are checked against their own
+// fields rather than against each other, because comparing them was the assumption that made the counter
+// look like an identity. Every copy of the id is held equal to a fresh derivation by check-build-id.mjs.
+const ver = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
+const build = ver.build;
+const stamp = ver.stamp || '';
+if (!/^[0-9a-f]{12}$/.test(build)) fails.push(`version.json build ${JSON.stringify(build)} is not the 12-hex content id`);
+if (!/^orion-web-v[0-9]+$/.test(stamp)) fails.push(`version.json stamp ${JSON.stringify(stamp)} is not the counter shape orion-web-vNNN`);
 const sw = readFileSync(join(root, 'sw.js'), 'utf8').match(/const V='([^']+)'/);
 const inHtml = html.match(/'orion-web-v([0-9a-z]+)'/);
-if (!sw || sw[1] !== build) fails.push(`sw.js cache name ${sw && sw[1]} != version.json ${build}`);
-if (!inHtml || `orion-web-v${inHtml[1]}` !== build) fails.push(`index.html build ${inHtml && inHtml[0]} != version.json ${build}`);
+if (!sw || sw[1] !== build) fails.push(`sw.js cache name ${sw && sw[1]} != version.json build ${build}`);
+if (!inHtml || `orion-web-v${inHtml[1]}` !== stamp) fails.push(`index.html stamp ${inHtml && inHtml[0]} != version.json stamp ${stamp}`);
 
 // 4. the identity assets the shell references must exist
 for (const f of ['orion-mark.png', 'orion-bar-glyph-96.png', 'favicon-32.png', 'manifest.webmanifest', 'orion-open.js', 'lang/en.json', 'lang/index.json']) {
@@ -174,7 +184,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
 {
   const m = /<script src="orion-open\.js\?v=([^"]+)"><\/script>/.exec(html);
   if (!m) fails.push('orion-open.js is referenced without a version query - a cached copy can survive a deploy');
-  else if (m[1] !== build.replace('orion-web-v', '')) fails.push('orion-open.js?v=' + m[1] + ' does not match build ' + build);
+  else if (m[1] !== stamp.replace('orion-web-v', '')) fails.push('orion-open.js?v=' + m[1] + ' does not match the counter ' + stamp);
 }
 
 // 11. the opening screen is the first thing painted, so its mark must arrive with the document:

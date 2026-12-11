@@ -30,7 +30,7 @@ const git = (args) => execFileSync('git', gitDir ? ['--git-dir', gitDir, '--work
 
 const fails = [];
 const version = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
-const build = version.build;
+const build = version.stamp || version.build; /* .build is the content id now; the counter lives in .stamp */
 const num = (/orion-web-v(\d+)/.exec(build) || [])[1];
 if (!num) {
   console.error('check-stamp-committed FAILED:\n - version.json build "' + build + '" does not look like orion-web-vNNN, so there is no stamp to check');

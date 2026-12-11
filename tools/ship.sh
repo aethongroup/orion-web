@@ -118,6 +118,11 @@ python3 tools/lang_index.py
 # per-language summary the picker labels a language from into lang/index.json
 python3 tools/provenance.py --lang-dir lang --index lang/index.json
 node tools/files-list.mjs
+# Every copy of the build id held equal to a fresh derivation from the tree: version.json, build.json, the
+# page's meta tag, the service worker's cache name and the manifest. The id is the content hash, so a
+# stale copy is a report quoting the wrong tree. It runs here, after the manifest, because the manifest
+# is the last writer of a copy.
+node tools/check-build-id.mjs
 node tools/check-tree.mjs
 # the other copy of the brand list: check-tree gate 32 judges this tree's copy, and a name added to
 # aethon-desktop's tools/release/i18n-invariant-tokens.json never reaches it. This compares the two and

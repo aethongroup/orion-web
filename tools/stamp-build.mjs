@@ -21,8 +21,48 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { treeId } from './build-id.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+/* --selftest: prove the derivation, in a copy, without touching this tree.
+ *
+ * Two things have to hold, and the second is the one that matters. Stamping twice must give the same id,
+ * because a hash of a page that carries its own hash would otherwise never settle. And a place that
+ * carries the id but is NOT blanked must move the id, because otherwise a new field would be silently
+ * hashed into itself and the first test would pass while the id was circular. So the test plants exactly
+ * that: a file holding the id, unblanked, and refuses unless the id changes. A guard that cannot be shown
+ * to fail is not a guard. */
+if (process.argv.includes('--selftest')) {
+  const os = await import('node:os');
+  const { spawnSync } = await import('node:child_process');
+  const fsx = await import('node:fs');
+  const tmp = fsx.mkdtempSync(join(os.tmpdir(), 'orion-stamp-selftest-'));
+  const run = () => spawnSync(process.execPath, [join(tmp, 'tools', 'stamp-build.mjs')], { encoding: 'utf8' });
+  const idOf = () => JSON.parse(fsx.readFileSync(join(tmp, 'version.json'), 'utf8')).build;
+  let bad = 0;
+  try {
+    fsx.cpSync(root, tmp, { recursive: true, filter: (src) => !/[\\/]\.git([\\/]|$)/.test(src) && !/[\\/]node_modules([\\/]|$)/.test(src) });
+    const a = run();
+    if (a.status !== 0) { console.log('FAIL  the first stamp in the copy exited ' + a.status + '\n' + (a.stderr || a.stdout || '').slice(0, 800)); bad++; }
+    const id1 = idOf();
+    const b = run();
+    if (b.status !== 0) { console.log('FAIL  the second stamp in the copy exited ' + b.status + '\n' + (b.stderr || b.stdout || '').slice(0, 800)); bad++; }
+    const id2 = idOf();
+    if (id1 !== id2) { console.log('FAIL  stamping twice gave two ids (' + id1 + ' then ' + id2 + '): something that carries the id is not blanked in tools/build-id.mjs'); bad++; }
+    else console.log('ok    stamping twice gives the same id (' + id1 + ')');
+    fsx.writeFileSync(join(tmp, 'idprobe.txt'), 'a field nobody blanked carries ' + id2 + '\n');
+    const c = run();
+    if (c.status !== 0) { console.log('FAIL  the third stamp exited ' + c.status); bad++; }
+    const id3 = idOf();
+    if (id3 === id2) { console.log('FAIL  an unblanked file carrying the id did not move it, so the id does not cover the tree'); bad++; }
+    else console.log('ok    an unblanked place carrying the id moves it (' + id2 + ' -> ' + id3 + '), so the double-stamp test can fail');
+  } finally {
+    try { fsx.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
+  }
+  console.log(bad ? 'SELFTEST FAIL: ' + bad : 'SELFTEST PASS');
+  process.exit(bad ? 1 : 0);
+}
 const vpath = join(root, 'version.json');
 const version = JSON.parse(readFileSync(vpath, 'utf8'));
 
@@ -50,6 +90,10 @@ if (!Array.isArray(ledger.stamps)) ledger.stamps = [];
 
 const indexPath = join(root, 'index.html');
 const raw = readFileSync(indexPath, 'utf8');
+// The id is derived from the tree as it stands, with every place that carries it blanked (tools/build-id.mjs
+// says which and why), so it names the content and not the number. It is computed before anything is
+// written, and stamping must not change it: stamp-build --selftest proves both halves of that.
+const id = treeId(root);
 // the digest names the bytes, with the stamp normalised out, so the counter moving does not change it
 const token = createHash('sha256').update(normalize(raw), 'utf8').digest('hex').slice(0, 12);
 
@@ -74,7 +118,9 @@ if (!ledger.stamps.some((e) => Number(e.n) === n)) {
 // edit to either side is overwritten by the next ship rather than surviving in the bytes.
 const APPVER = /const VER='[^']*'/;
 const withAppVer = (src) => src.replace(APPVER, "const VER='" + version.version + "'");
-const stamp = (src) => withAppVer(src.replace(STAMP, stampName).replace(VER, '?v=' + n));
+const stamp = (src) => withAppVer(src.replace(STAMP, stampName).replace(VER, '?v=' + n))
+  .replace(/(<meta name="build" content=")[^"]*(")/, '$1' + id + '$2')
+  .replace(/(<meta name="stamp" content=")[^"]*(")/, '$1' + stampName + '$2');
 const stamped = stamp(raw);
 if (stamped !== raw) writeFileSync(indexPath, stamped);
 let pages = 0;
@@ -90,15 +136,17 @@ for (const name of readdirSync(root)) {
   if (!/^(sw|orion-open)\.js$/.test(name)) continue;
   const p = join(root, name);
   const src = readFileSync(p, 'utf8');
-  const out = stamp(src);
+  let out = stamp(src);
+  /* the cache name is the id, not the counter: two deploys of different bytes must not share a cache */
+  if (name === 'sw.js' || name === 'orion-open.js') out = out.replace(/(const V=')[^']*(')/, '$1' + id + '$2');
   if (out !== src) { writeFileSync(p, out); workers++; }
 }
 
 // the page as it will be served, hashed: this is what a package can compare itself against
 const finalBytes = readFileSync(indexPath);
-version.stamp = stampName;          // compared for equality, shape fixed
-version.build = stampName;          // kept for consumers that read .build as the stamp
-version.buildDigest = token;        // the content digest, parsed by nothing
+version.stamp = stampName;          // the counter, shape fixed: orion-web-vNNN
+version.build = id;                 // the id: the content, hashed, so it names exactly one tree
+version.buildDigest = id;           // kept equal to .build for readers that already use this field
 version.indexSha256 = createHash('sha256').update(finalBytes).digest('hex');
 version.indexBytes = finalBytes.length;
 if (!version.notes) version.notes = [];
@@ -112,7 +160,7 @@ try { files = readFileSync(join(root, 'files.txt'), 'utf8').trim().split('\n').f
 // than no field. The digest names the bytes exactly; the commit is found from the stamp in git log.
 writeFileSync(join(root, 'build.json'), JSON.stringify({
   stamp: stampName,
-  build: token,
+  build: id,
   files,
   digest: version.indexSha256,
   bytes: version.indexBytes,
@@ -120,5 +168,5 @@ writeFileSync(join(root, 'build.json'), JSON.stringify({
 
 writeFileSync(counterPath, String(n) + '\n');
 
-console.log('stamp-build: ' + stampName + ' (build ' + token + ', index sha256 ' + version.indexSha256.slice(0, 12) + ', ' + version.indexBytes + ' bytes' +
+console.log('stamp-build: ' + stampName + ' (build ' + id + ', index sha256 ' + version.indexSha256.slice(0, 12) + ', ' + version.indexBytes + ' bytes' +
   (pages ? ', ' + pages + ' page(s)' : '') + (workers ? ', ' + workers + ' script(s)' : '') + ')');

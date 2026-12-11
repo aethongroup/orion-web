@@ -79,7 +79,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 input,textarea,button,select{font:inherit;color:inherit}
 input,textarea{-webkit-user-select:text;user-select:text}
 button{cursor:pointer}
-#os{position:fixed;inset:0;overflow:hidden;background:#000;min-width:360px}
+#os{position:fixed;inset:0;overflow:hidden;background:#000;min-width:calc(var(--osmin)*1px)}
 /* the width floor is safe: nothing narrower than a phone should ever be laid out. A height floor is not:
    a 721x412 landscape window is a real size this shell supports, and forcing 640px of height there pushes
    the desktop out of its own window - the launcher gate caught exactly that. The height floor belongs to
@@ -308,6 +308,8 @@ table.pt td,table.pt th{padding:6px 4px;border-bottom:1px solid var(--line);text
 .off{background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#6b7694}
 /* ===== ORION 0.2 ===== */
 :root{--spring:cubic-bezier(.2,1.15,.3,1);--ease:cubic-bezier(.4,0,.2,1)}
+/* The narrowest layout the shell is drawn for, as a number so script and CSS read the same value. */
+:root{--osmin:360}
 /* Motion and spacing the user asked for ("light and quick", icons not touching), kept as variables so a look can change them.
    The window opens in a short fade and small rise with no blur: a blur filter on a large moving layer is the costly part on a phone's
    WebView, and it was the slowest thing in the old 320 ms spring. */
@@ -4171,7 +4173,7 @@ function desktop(){
  /* a phone does not need to be welcomed to itself, and at that width the greeting has no strip of its own:
     it would queue in the notification lane behind the demo toast and read as a notice. Desktop keeps it. */
  greetWhenReady();datumAccountStart();
- window.addEventListener('resize',fitAll);appUpMark('desktop')}
+ window.addEventListener('resize',fitAll);try{osFit()}catch(e){}appUpMark('desktop')}
 /* The greeting is built once and never redrawn, so it has to be built once the pack is in effect. It
    was fired at the desktop's first paint, while a non-English pack was still being fetched: a French
    system greeted "Welcome, Abdelrhman Kotb" and stayed that way for the pill's whole life. Arabic was
@@ -4575,6 +4577,31 @@ let focused=null;
 function bounds(){const dd=dsk(),d=dd.getBoundingClientRect();const dk=document.getElementById('mdock')||dd.querySelector('.dock');
  const bot=dk?Math.round(dk.getBoundingClientRect().top-d.top)-8:dd.clientHeight-78;
  return {W:dd.clientWidth,H:dd.clientHeight,top:areaTop()+4,bot:Math.min(bot,dd.clientHeight-8)}}
+/* Below the narrowest layout, shrink the whole desktop instead of reflowing it. ORION is meant to look
+   like a desktop, so at 320 the honest answer is the same desktop at 0.89, not a different, phone-shaped
+   OS - a reflow would be a look change at a size he did not design. The alternative, which was the
+   behaviour until now, is that #os kept its 360 px minimum and the right-hand 40 px of every window and
+   of the top bar was clipped with no gesture to get it back: on a 320x568 screen the Files window's
+   right edge and half the globe control were outside the glass.
+   #os is the one source of that 360 (min-width, line ~82); the earlier note that a second source must
+   exist came from a test that never set the style, not from a second rule. */
+function osFit(){
+ const os=document.getElementById('os');if(!os)return;
+ const min=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--osmin'))||360;
+ const w=innerWidth||min;
+ /* zoom, not transform. A transform shrinks what is painted but leaves the box its own size, so the
+    element's own height stops matching the glass and the bottom of the desktop falls short - the first
+    attempt grew #os's height to compensate and the shell cleared that inline height, leaving a black band
+    across the bottom of a 320x568 screen. zoom resizes the box and the layout together: #os still reports
+    0..innerWidth by 0..innerHeight, the desktop still lays out at 360, and every child keeps its own
+    coordinates. Chromium (the APK's WebView) and Safari 16.4+ support it; a browser without it falls back
+    to the old clipped behaviour rather than to a broken layout. */
+ if(w<min-0.5){os.style.zoom=String(+(w/min).toFixed(4))}
+ else if(os.style.zoom){os.style.zoom=''}
+ window.__osK=(w<min-0.5)?(w/min):1;
+}
+try{window.addEventListener('resize',osFit,{passive:true});window.addEventListener('orientationchange',osFit,{passive:true})}catch(e){}
+
 /* Where a window grows from. The reference panel grows out of the corner it was summoned from, so a
    window should grow out of the tile that was pressed rather than out of the middle of the screen. The
    dock tile for the app is the honest source and it is always current; failing that, the control the
@@ -4638,11 +4665,12 @@ function fitAll(){const B=bounds();for(const w of WINS){if(w.max){w.x=0;w.y=B.to
 function dragInit(w){const tb=$('.tb',w.el);let s=null;
  tb.addEventListener('pointerdown',e=>{if(e.target.closest('.dot'))return;if(e.pointerType==='touch'&&pinching)return;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y};tb.setPointerCapture(e.pointerId);tb.style.cursor='grabbing'});
  tb.addEventListener('pointermove',e=>{if(!s||pinching)return;const B=bounds();if(w.max||w.snap){const rx=(e.clientX)/B.W;Object.assign(w,w.prev);w.max=false;if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);w.el.classList.remove('maxd');w.x=e.clientX-w.w*rx;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y}}
-  w.x=Math.max(-w.w+90,Math.min(B.W-90,s.x+e.clientX-s.px));w.y=Math.max(B.top-4,Math.min(Math.max(B.top-4,w.h<=B.bot-B.top+30?B.bot-w.h:B.bot-24),s.y+e.clientY-s.py));place(w)});
+  const kk=window.__osK||1;/* below the shell's minimum width the root is zoomed, so one viewport pixel is more than one layout pixel and a drag that ignored that would fall behind the finger */
+  w.x=Math.max(-w.w+90,Math.min(B.W-90,s.x+(e.clientX-s.px)/kk));w.y=Math.max(B.top-4,Math.min(Math.max(B.top-4,w.h<=B.bot-B.top+30?B.bot-w.h:B.bot-24),s.y+(e.clientY-s.py)/kk));place(w)});
  const up=()=>{s=null;tb.style.cursor=''};tb.addEventListener('pointerup',up);tb.addEventListener('pointercancel',up)}
 function resizeInit(w){w.el.querySelectorAll('.rz').forEach(h=>{let s=null;const k=h.className.replace('rz ','');
  h.addEventListener('pointerdown',e=>{e.stopPropagation();w.__userSized=true;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y,w:w.w,h:w.h};h.setPointerCapture(e.pointerId);if(w.max){w.max=false;w.el.classList.remove('maxd')}if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);focus(w)});
- h.addEventListener('pointermove',e=>{if(!s)return;const B=bounds();const dx=e.clientX-s.px,dy=e.clientY-s.py;const mw=Math.min(220,B.W-10),mh=150;
+ h.addEventListener('pointermove',e=>{if(!s)return;const B=bounds();const kk=window.__osK||1;const dx=(e.clientX-s.px)/kk,dy=(e.clientY-s.py)/kk;const mw=Math.min(220,B.W-10),mh=150;
   if(k.includes('r')&&k!=='br'||k==='br'){w.w=Math.max(mw,Math.min(B.W-s.x+40,s.w+dx))}
   if(k==='l'||k==='bl'){const nw=Math.max(mw,s.w-dx);w.x=s.x+(s.w-nw);w.w=nw}
   if(k==='b'||k==='br'||k==='bl'){w.h=Math.max(mh,Math.min(B.bot+30-s.y,s.h+dy))}

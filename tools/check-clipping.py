@@ -26,7 +26,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from cdp import Chrome
 
-DEFAULT_SIZES = [(1440, 900), (360, 740)]
+# 320x568 is in the list because the shell scales below its own 360 px minimum rather than reflowing,
+# and that path is only exercised at a width under 360. It was found by hand on 2026-12-12: the top
+# bar's globe and the right edge of every window were clipped with no gesture to get them back.
+DEFAULT_SIZES = [(1440, 900), (360, 740), (320, 568)]
 
 # One app at a time, in a fresh window: the check is per window, because a window is what the user sees.
 OPEN = """(function(){try{openApp(%s)}catch(e){return 'open-failed: '+e}return 'ok'})()"""
@@ -107,8 +110,13 @@ def serve(root):
         # the gate prints one line per surface that fails, not one per asset fetched
         def log_message(self, *a, **k):
             pass
+    class Server(http.server.ThreadingHTTPServer):
+        # a browser that closes a connection mid-asset is not a gate failure and must not print a traceback
+        # into a ship log; this is the server's hook, which is where that traceback actually comes from
+        def handle_error(self, *a, **k):
+            pass
     handler = functools.partial(Quiet, directory=root)
-    httpd = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    httpd = Server(('127.0.0.1', 0), handler)
     port = httpd.server_address[1]
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, port

@@ -4056,7 +4056,7 @@ function tickClock(){const d=new Date();const loc=dtLoc();const a=$('#tclk'),b=$
 let battTxt='';
 function netUpdate(){const e=$('#tnet');if(e)e.style.opacity=navigator.onLine?1:.35}
 addEventListener('online',netUpdate);addEventListener('offline',netUpdate);
-async function battUpdate(){try{const b=await navigator.getBattery();const f=()=>{const e=$('#tbat');if(e)e.innerHTML=svg('batt',16)+'<span>'+Math.round(b.level*100)+'%</span>';battTxt=Math.round(b.level*100)+'%'+(b.charging?' ('+t('m_charging')+')':'')};f();b.onlevelchange=f;b.onchargingchange=f}catch(e){}}
+async function battUpdate(){try{const b=await navigator.getBattery();const f=()=>{const e=$('#tbat');if(e)e.innerHTML=svg('batt',16)+'<span>'+numF(Math.round(b.level*100))+'%</span>';battTxt=numF(Math.round(b.level*100))+'%'+(b.charging?' ('+t('m_charging')+')':'')};f();b.onlevelchange=f;b.onchargingchange=f}catch(e){}}
 function buildDock(){
  const d=$('#dock');if(!d)return;const run=[...new Set(WINS.map(w=>w.app))];const ids=[...PIN,...run.filter(x=>!PIN.includes(x))];
  d.innerHTML='<button class="dk" id="dkl" aria-label="'+esc(t('launcher'))+'" style="background:rgba(124,140,255,.25)"><span style="width:26px;height:26px;color:var(--tx)">'+orionMark(26)+'</span></button><span class="dk sep"></span>'+ids.map(id=>{const ws=WINS.filter(w=>w.app===id);return '<button class="dk '+(ws.length?'run':'')+(ws.length&&ws.every(w=>w.min)?' min':'')+'" data-a="'+id+'" aria-label="'+esc(t(APPDEF[id].k))+'">'+appIcon(id)+'</button>'}).join('');
@@ -5765,7 +5765,7 @@ const sv=function(n,s,sw){const P={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 
 addEventListener('offline',()=>{if(deskBuilt)notify({title:t('n_net_off'),body:t('n_net_b')})});
 addEventListener('online',()=>{if(deskBuilt)notify({title:t('n_net_on'),body:t('n_net_b')})});
 let _lowSent=false;
-(async()=>{try{const b=await navigator.getBattery();const f=()=>{if(b.level<=.2&&!b.charging&&!_lowSent&&deskBuilt){_lowSent=true;notify({title:t('n_batt_low'),body:tn('n_batt_b',{n:Math.round(b.level*100)+'%'}),urgent:true})}if(b.charging||b.level>.3)_lowSent=false};b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f)}catch(e){}})();
+(async()=>{try{const b=await navigator.getBattery();const f=()=>{if(b.level<=.2&&!b.charging&&!_lowSent&&deskBuilt){_lowSent=true;notify({title:t('n_batt_low'),body:tn('n_batt_b',{n:numF(Math.round(b.level*100))+'%'}),urgent:true})}if(b.charging||b.level>.3)_lowSent=false};b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f)}catch(e){}})();
 CMDS.notify=a=>{if(!a.length)throw new Error('usage: notify <title> [body...]');notify({app:'term',title:a[0],body:a.slice(1).join(' ')});return 'notification sent'};
 CMDS.dnd=a=>{const v=a[0];if(v!=='on'&&v!=='off')throw new Error('usage: dnd on|off');mxset('dnd',v==='on'?1:0);return 'do not disturb: '+v};
 /* focus schedule check every minute is part of Settings (mix3) */

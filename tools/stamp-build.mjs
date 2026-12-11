@@ -6,9 +6,17 @@
 // orion-web-vNNN. A stamp whose shape changes breaks every consumer that compares it, and it breaks
 // them silently, which is worse than breaking them loudly.
 //
-// The BUILD is the content digest: the first twelve characters of the sha256 of index.html with its own
-// stamp normalised out. It names the bytes, it goes in version.json and build.json, and nothing parses
-// it. If the bytes change, the digest changes; if only the counter moves, the digest does not.
+// The BUILD is the content digest of everything the deploy carries: the first twelve characters of the
+// sha256 of the deployed tree, with every place that repeats the id blanked first (tools/build-id.mjs
+// says which and why). It names the bytes, it goes in version.json and build.json, and nothing parses
+// it. If any shipped byte changes, the id changes; if only the counter moves, the id does not.
+//
+// It used to be a digest of index.html alone, and that was wrong in a way that stayed invisible: a change
+// to a gate, an asset or a stylesheet produced the SAME id as the build before it, so two stamps spent
+// one id and the release tag - which is named by the id - kept pointing at the older commit while
+// production served the newer one. On 2026-12-11 that happened between orion-web-v521 and v522: both
+// carried build 1ebfb635eb01, and the tag named f8b46c0 while the live deployment recorded 0e25172.
+// An id that derives from content has to derive from the content that actually ships.
 //
 // A hand-set number names two different pages the same thing the moment that number is deployed twice,
 // and then every consumer that compares ids is comparing a string to itself. That is what happened
@@ -94,8 +102,10 @@ const raw = readFileSync(indexPath, 'utf8');
 // says which and why), so it names the content and not the number. It is computed before anything is
 // written, and stamping must not change it: stamp-build --selftest proves both halves of that.
 const id = treeId(root);
-// the digest names the bytes, with the stamp normalised out, so the counter moving does not change it
-const token = createHash('sha256').update(normalize(raw), 'utf8').digest('hex').slice(0, 12);
+// The build id IS the tree id, not a second derivation that could drift from it: one implementation
+// (tools/build-id.mjs) decides what the bytes are, and the counter is the only thing that moves without
+// the bytes moving.
+const token = id;
 
 const clash = ledger.stamps.find((e) => Number(e.n) === n && e.build !== token);
 if (clash) {

@@ -3552,7 +3552,7 @@ function mkdirp(p,root){let n=root||S.fs;for(const s of parts(p)){if(!(s in n.c)
 function writeFile(p,data,root,x){const a=parts(p),nm=a.pop();const d=mkdirp('/'+a.join('/'),root);d.c[nm]=Object.assign(file(data,x),d.c[nm]&&d.c[nm].t==='f'?{}:{});d.c[nm].d=data;d.c[nm].m=Date.now();return d.c[nm]}
 function readFile(n){if(n.gen)return genFile(n.gen);return n.d}
 function fsize(n){if(n.t==='d')return Object.keys(n.c).length;return n.gen?genFile(n.gen).length:(n.d||'').length}
-function fmtB(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';if(b<1073741824)return (b/1048576).toFixed(1)+' MB';return (b/1073741824).toFixed(1)+' GB'}
+function fmtB(b){if(b<1024)return numF(b)+' B';if(b<1048576)return numF((b/1024).toFixed(1))+' KB';if(b<1073741824)return numF((b/1048576).toFixed(1))+' MB';return numF((b/1073741824).toFixed(1))+' GB'}
 function bytesUsed(){return JSON.stringify(S.fs||{}).length}
 const T0=Date.now();let bootAt=Date.now();
 function upSec(){return Math.floor((Date.now()-bootAt)/1000)}
@@ -4620,7 +4620,7 @@ function termRun(line,w){
   res=f(a.slice(1),inp,w)||'';if(res==='__clear')return res;inp=res}
  if(redir){const p=norm(redir[1],w.st.cwd);const ex=node(p);if(ex&&ex.t==='d')throw new Error(redir[1]+': is a directory');const par=node('/'+parts(p).slice(0,-1).join('/'));if(!par||par.t!=='d')throw new Error(redir[1]+': no such directory');writeFile(p,(redir[0]==='>>'&&ex?ex.d:'')+res+(res.endsWith('\n')||!res?'':'\n'));save();return ''}
  return res.replace(/\n$/,'')}
-const fmtUp=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);/* Latin units inside an Arabic panel read as unfinished, so the units follow the language and the digits stay Latin, as every other number in the shell does. */if(typeof isAr==='function'&&isAr())return (h?h+' \u0633 ':'')+m+' \u062f '+(s%60)+' \u062b';return (h?h+'h ':'')+m+'m '+(s%60)+'s'};
+const fmtUp=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);/* Latin units inside an Arabic panel read as unfinished, so the units follow the language and the digits stay Latin, as every other number in the shell does. */if(typeof isAr==='function'&&isAr())return (h?numF(h)+' \u0633 ':'')+numF(m)+' \u062f '+numF(s%60)+' \u062b';return numF(h?h+'h ':'')+numF(m)+'m '+numF(s%60)+'s'};
 function need(n,msg){if(!n)throw new Error(msg);return n}
 const CMDS={
  help:()=>'help pwd ls cd cat echo mkdir touch rm mv cp grep wc head tail find tree\nclear whoami hostname uname date uptime free df ps kill neofetch history\nopen <app|file>  apps  theme dark|light  lang en|ar  wallpaper 1-4\ncalc <expr>  reboot  poweroff\nPipes (|) and > >> work: echo hi > a.txt ; ls | grep a',
@@ -4672,7 +4672,7 @@ function renderMon(w){
   g.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()||'#7c8cff';g.lineWidth=2;g.beginPath();const mx=Math.max(50,...lagHist);lagHist.forEach((v,i)=>{const x=i/89*cw,y=62-(v/mx)*58;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
   const cur=lagHist.length?lagHist[lagHist.length-1]:0;$('#mcl').textContent=Math.round(cur)+' ms';$('#mcm').textContent='max '+Math.round(Math.max(0,...lagHist))+' ms';
   const hp=performance.memory;const kv=(k,v)=>'<div class="kv"><span>'+esc(k)+'</span><span>'+esc(v)+'</span></div>';
-  $('#mm').innerHTML=kv(t('m_ram'),navigator.deviceMemory?'≥ '+navigator.deviceMemory+' GB':t('m_na'))+(hp?'<div class="bar"><i style="width:'+Math.round(hp.usedJSHeapSize/hp.jsHeapSizeLimit*100)+'%"></i></div>'+kv(t('m_heap'),fmtB(hp.usedJSHeapSize)+' / '+fmtB(hp.jsHeapSizeLimit)):kv(t('m_heap'),t('m_na')));
+  $('#mm').innerHTML=kv(t('m_ram'),navigator.deviceMemory?'≥ '+numF(navigator.deviceMemory)+' GB':t('m_na'))+(hp?'<div class="bar"><i style="width:'+Math.round(hp.usedJSHeapSize/hp.jsHeapSizeLimit*100)+'%"></i></div>'+kv(t('m_heap'),fmtB(hp.usedJSHeapSize)+' / '+fmtB(hp.jsHeapSizeLimit)):kv(t('m_heap'),t('m_na')));
   let est={usage:0,quota:0};try{est=await navigator.storage.estimate()}catch(e){}const used=bytesUsed();
   $('#md').innerHTML=kv(t('m_disk_used'),fmtB(used)+' / '+S.disk.size+' GB')+'<div class="bar"><i style="width:'+Math.max(1,Math.min(100,used/(S.disk.size*1073741824)*100))+'%"></i></div>'+kv(t('m_quota'),est.quota?fmtB(est.usage)+' / '+fmtB(est.quota):t('m_na'));
   const c=navigator.connection;
@@ -5436,7 +5436,10 @@ function cnts(k,o){
  const lang=(S&&S.lang)||'en',P=L[lang]||{},oo=o||{},cm=CNT[k],pr=CNT0[k];
  const z=(cm&&pr&&oo[pr]===0&&P['plz_'+k])?('plz_'+k):k;
  let s=String(t(z)),vals={};
- for(const a in oo)vals[a]=oo[a];
+ /* A number handed to a translated string is a quantity the reader is meant to read, so it takes the
+    language's digits here rather than at each of the hundred call sites that pass one. Identifiers
+    (versions, paths, hashes) never travel through this path; they are literals in the markup. */
+ for(const a in oo)vals[a]=(typeof oo[a]==='number')?numF(oo[a]):oo[a];
  if(cm)for(const sl in cm)if(vals[sl]!==undefined&&(z===k||sl!==pr))vals[sl]=cph(oo[sl],cm[sl]);
  for(const a in vals)s=s.split('{'+a+'}').join(vals[a]);
  return s;
@@ -6289,7 +6292,7 @@ function perfLoad(){
  else{PERF.data=null;PERF.why=(window.__orionShell||document.documentElement.classList.contains('shell'))?t('s3_p_nohost'):t('s3_p_unread')}
  PERF.loaded=true;refreshSettings();
 }
-function perfGhz(khz){return khz?(khz/1e6).toFixed(2)+' GHz':''}
+function perfGhz(khz){return khz?numF((khz/1e6).toFixed(2))+' GHz':''}
 function perfWhy(w){return w?String(w):t('s3_p_nofile')}
 function perfPol(){const d=PERF.data;return (d&&d.cpufreq&&d.cpufreq.policies)||[]}
 function perfCpu(){
@@ -6813,7 +6816,7 @@ function drawWidgets(){
  if(typeof layoutBand==='function')layoutBand();
  const ck=document.querySelector('#desktop > .widget');if(ck&&!ck.__b){ck.__b=1;ck.onclick=()=>{if(typeof toggleNC==='function')toggleNC()}}
 }
-const fmtUp2=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+'h ':'')+(h||m?m+'m ':'')+(s%60)+'s'};
+const fmtUp2=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?numF(h)+'h ':'')+(h||m?numF(m)+'m ':'')+numF(s%60)+'s'};
 const _desk4b=desktop;desktop=function(){_desk4b();buildWidgets()};
 Object.assign(L.en,{n_none2:'No notes yet'});
 Object.assign(L.ar,{n_none2:'لا ملاحظات بعد'});

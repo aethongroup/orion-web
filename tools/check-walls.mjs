@@ -388,6 +388,35 @@ const baseHit = (wall, w, theme, lang, label) =>
 const TOLERANCE = 0.15;
 const recorded = [];
 
+/* The first-run assertion lives in one place: --grid-only used to skip the size loop, so it never ran and
+   the gate printed ok in 23 seconds without measuring the thing it exists for. */
+const bootAssert = async (size) => {
+  /* What a first-run profile has to show is the pinned shortcuts, not a full app grid. This check
+     used to demand ten or more tiles, from the era when the desktop grid held every app; since the
+     window-less wallpaper landed, the desktop holds only the pins and everything else is one click
+     away in the launcher, so five tiles on a desktop and four on a phone (System Monitor is dropped
+     under 430 px) is the product working. The ten-tile floor then failed every run, which held the
+     production ship at v457 for days while previews, which do not run this gate, kept going out.
+     The invariant that still matters is the one v277 broke: a wallpaper with no launcher at all, or
+     tiles with no label or no mark. Those are asserted, and the counts are printed either way. */
+  const boot = await cdp.js(`(function(){try{
+    var g=document.querySelector('#homegrid');
+    if(!g) return JSON.stringify({tiles:-1});
+    var tiles=g.querySelectorAll('.hg').length;
+    var labels=[].slice.call(g.querySelectorAll('.hg span')).filter(function(x){return x.textContent.trim()}).length;
+    var icons=g.querySelectorAll('.hg img,.hg svg').length;
+    var dock=document.querySelectorAll('#mdock .mdk').length;
+    return JSON.stringify({tiles:tiles,labels:labels,icons:icons,dock:dock})}catch(e){return 'ERR '+e.name+': '+e.message}})()`);
+  report.boot = boot;
+  let b = {};
+  try { b = JSON.parse(boot); } catch { b = { tiles: -1, err: boot }; }
+  report.bootTiles = b.tiles;
+  const at = ' at ' + size.w + 'x' + size.h + ' on a first-run profile: ';
+  if (b.tiles === -1) failures.push('no launcher grid' + at + 'no #homegrid element before any hook ran (' + boot + ')');
+  else if (!(b.tiles >= 1)) failures.push('launcher grid missing' + at + b.tiles + ' tiles before any hook ran');
+  else if (b.labels !== b.tiles) failures.push('launcher grid' + at + b.tiles + ' tiles but ' + b.labels + ' of them have a label');
+  else if (!(b.icons >= b.tiles)) failures.push('launcher grid' + at + b.tiles + ' tiles but only ' + b.icons + ' have a mark');
+};
 const { server, port } = await serve(ROOT);
 const { proc, cdp, profile } = await launchChrome();
 let lastBuild = '';
@@ -395,6 +424,19 @@ const report = { root: ROOT, checks: 0, wallpapers: [], contrast: [], known: [],
 try {
   const base = 'http://127.0.0.1:' + port + '/index.html';
   let firstPhone = true;
+  /* --grid-only skips the wallpaper sweep to be quick, but it must not skip the boot assertion: that is the
+     check that catches a first-run profile with no launcher. It runs here, on the first phone size, in the
+     same fresh profile the full run uses. */
+  if (GRID_ONLY) {
+    const first = SIZES.find((z) => z.phone);
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: first.w, height: first.h, deviceScaleFactor: DPR, mobile: true,
+    });
+    await cdp.send('Page.navigate', { url: base });
+    await new Promise((r) => setTimeout(r, 2500));
+    firstPhone = false;
+    await bootAssert(first);
+  }
   for (const size of (GRID_ONLY ? [] : RUN_SIZES)) {
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: size.w, height: size.h, deviceScaleFactor: DPR, mobile: size.phone,
@@ -407,31 +449,7 @@ try {
     // launcher at all, while every returning-user check passed. Assert it before any hook runs.
     if (size.phone && firstPhone) {
       firstPhone = false;
-      /* What a first-run profile has to show is the pinned shortcuts, not a full app grid. This check
-         used to demand ten or more tiles, from the era when the desktop grid held every app; since the
-         window-less wallpaper landed, the desktop holds only the pins and everything else is one click
-         away in the launcher, so five tiles on a desktop and four on a phone (System Monitor is dropped
-         under 430 px) is the product working. The ten-tile floor then failed every run, which held the
-         production ship at v457 for days while previews, which do not run this gate, kept going out.
-         The invariant that still matters is the one v277 broke: a wallpaper with no launcher at all, or
-         tiles with no label or no mark. Those are asserted, and the counts are printed either way. */
-      const boot = await cdp.js(`(function(){try{
-        var g=document.querySelector('#homegrid');
-        if(!g) return JSON.stringify({tiles:-1});
-        var tiles=g.querySelectorAll('.hg').length;
-        var labels=[].slice.call(g.querySelectorAll('.hg span')).filter(function(x){return x.textContent.trim()}).length;
-        var icons=g.querySelectorAll('.hg img,.hg svg').length;
-        var dock=document.querySelectorAll('#mdock .mdk').length;
-        return JSON.stringify({tiles:tiles,labels:labels,icons:icons,dock:dock})}catch(e){return 'ERR '+e.name+': '+e.message}})()`);
-      report.boot = boot;
-      let b = {};
-      try { b = JSON.parse(boot); } catch { b = { tiles: -1, err: boot }; }
-      report.bootTiles = b.tiles;
-      const at = ' at ' + size.w + 'x' + size.h + ' on a first-run profile: ';
-      if (b.tiles === -1) failures.push('no launcher grid' + at + 'no #homegrid element before any hook ran (' + boot + ')');
-      else if (!(b.tiles >= 1)) failures.push('launcher grid missing' + at + b.tiles + ' tiles before any hook ran');
-      else if (b.labels !== b.tiles) failures.push('launcher grid' + at + b.tiles + ' tiles but ' + b.labels + ' of them have a label');
-      else if (!(b.icons >= b.tiles)) failures.push('launcher grid' + at + b.tiles + ' tiles but only ' + b.icons + ' have a mark');
+      await bootAssert(size);
     }
     await cdp.js(SETUP);
     const build = await cdp.js('BUILD');

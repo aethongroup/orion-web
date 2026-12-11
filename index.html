@@ -9033,15 +9033,17 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
       English reason for the console; the code beside it lets this line speak the shell's language. */
    var bad=(typeof PROGS!=='undefined'&&PROGS.bad)?PROGS.bad:[];
    if(bad.length){
-    var why={not_a_file:ar()?'ليس ملفًّا':'not a file',bad_json:ar()?'JSON غير صالح':'not valid JSON',
-     not_object:ar()?'ليس كائن JSON':'not a JSON object',no_id:ar()?'بلا معرّف':'no id',
-     builtin:ar()?'معرّفه لتطبيق مدمج':'its id is a built-in app',no_name:ar()?'بلا اسم':'no name',
-     exec_missing:ar()?'برنامجه غير موجود على القرص':'its program is not on disk'};
+    /* the reasons are pack strings now (prog_bad_*). Five of them are subjectless fragments - "no id",
+       "not a JSON file" - so they only ever go in the reason slot beside the file name, never on their
+       own; the code beside each entry in progScan picks which one. An unknown code keeps the English
+       reason rather than inventing a key. */
+    var whyKey={not_a_file:'prog_bad_not_file',bad_json:'prog_bad_not_json',not_object:'prog_bad_not_object',
+     no_id:'prog_bad_no_id',builtin:'prog_bad_builtin',no_name:'prog_bad_no_name',exec_missing:'prog_bad_not_on_disk'};
     /* at the top of the list, not the bottom: a skipped program is a warning, and the list is long
        enough that a line at its end is a line nobody sees */
-    h='<div class="smsec"><b>'+esc(ar()?'لم تُحمَّل':'Not loaded')+'</b><span>'+bad.length+'</span></div>'+
+    h='<div class="smsec"><b>'+esc(t('prog_bad_title'))+'</b><span>'+bad.length+'</span></div>'+
      '<div class="smbad">'+bad.map(function(b){
-      return '<div class="b"><span class="f">'+esc(b[0])+'</span><span class="r">'+esc(why[b[2]]||b[1])+'</span></div>'}).join('')+'</div>'+h;
+      return '<div class="b"><span class="f">'+esc(b[0])+'</span><span class="r">'+esc(whyKey[b[2]]?t(whyKey[b[2]]):b[1])+'</span></div>'}).join('')+'</div>'+h;
    }
    wrap.innerHTML=h;
    moreBelow();

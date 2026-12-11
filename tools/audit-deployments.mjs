@@ -191,8 +191,38 @@ if (args.includes('--write-baseline')) {
   process.exit(0);
 }
 
+/* A host that answers 200 to everything cannot answer any question.
+ *
+ * Why this row exists: on 2026-12-11 six new projects answered /version.json and /build.json with their
+ * own index.html and a 200, because their SPA catch-all serves the homepage for any path. Every check
+ * that asks "does this deployment name a build" got a page saying "yes, here is my homepage" and had to
+ * read it as nothing. A status code is not an answer, and an audit that only reads status codes cannot
+ * tell a missing file from a served one. So each project is asked for a path that cannot exist, and a
+ * 200 there means its 404s and its missing pages are indistinguishable from content.
+ *
+ * This is a measurement, not an alarm: it does not change the exit code, so exit 1 keeps meaning exactly
+ * one thing (a new anonymous deployment) and the wake that reads it keeps its meaning. A catch-all host
+ * is reported every run whether or not anything changed. */
+const PROBE_PATH = '/__orion-audit-must-not-exist-' + Math.random().toString(36).slice(2, 10) + '__';
+const catchAll = [];
+let probed = 0;
+async function probeOne(r) {
+  if (r.ok === null || !r.id) return; /* unreadable project, or one with no deployment to serve */
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const res = await fetch(`https://${r.project}.pages.dev${PROBE_PATH}`, { signal: ctl.signal, headers: { 'cache-control': 'no-cache' } });
+    await res.text().catch(() => '');
+    probed++;
+    if (res.status === 200) catchAll.push(r.project);
+  } catch (e) {
+    /* unreachable is not a catch-all and is not a pass: it is left out of the denominator */
+  } finally { clearTimeout(t); }
+}
+for (let i = 0; i < rows.length; i += 8) await Promise.all(rows.slice(i, i + 8).map(probeOne));
+
 if (args.includes('--json')) {
-  console.log(JSON.stringify({ account: ACCOUNT, projects: rows }, null, 1));
+  console.log(JSON.stringify({ account: ACCOUNT, projects: rows, catch_all: { probed, answers_200: catchAll.sort() } }, null, 1));
 } else {
   const bad = rows.filter((r) => r.ok === false);
   const fresh = rows.filter((r) => r.is_new_anonymous);
@@ -205,6 +235,11 @@ if (args.includes('--json')) {
     console.log(`${mark} ${r.project}: ${r.why}${hist}${said}`);
   }
   console.log(`audit-deployments: ${rows.length - bad.length - unreachable}/${rows.length} projects' newest deployment names a commit; ${bad.length} anonymous (${selfs.length} of them say what they are in their own version.json or build.json, ${known.length} already anonymous before the alarm, ${fresh.length} new and unexplained); ${unreachable} unreadable`);
+  if (probed) {
+    console.log(catchAll.length
+      ? `catch-all: ${catchAll.length} of ${probed} projects answer 200 to a path that cannot exist, so their 404s and their missing pages read as content: ${catchAll.sort().join(', ')}`
+      : `catch-all: every one of ${probed} projects answers 404 to a path that cannot exist, so a missing page reads as missing`);
+  }
   if (fresh.length) {
     console.log('');
     console.log('NEW UNEXPLAINED DEPLOYMENT: these projects were deployed with no commit_hash since the alarm was switched on, and their own version.json or build.json does not name a commit or a digest either, so nothing says what source is serving: ' + fresh.map((r) => `${r.project} (${(r.id || '?').slice(0, 8)} at ${r.created_on})`).join(', '));

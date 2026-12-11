@@ -1398,6 +1398,41 @@ try {
     else console.log('check-tree: native review queue - ' + items.length + ' pack-level item(s): ' + items.map((i) => i.id).join(', '));
   }
 }
+// 29. The picker decides what a reader can select, and on 2026-12-11 it still offered a pack that was
+//     47% blank, so every screen in that language drew gap markers. The rule now lives in langOffered()
+//     and this runs the function the page actually ships, rather than a copy of its logic that could
+//     drift: the slice is evaluated with a stub langMeta() and the real lang/index.json. It fails when
+//     the code and the data disagree, and when a locale is hidden with no entry in the review queue -
+//     hiding a language is a decision that has to leave a record, not a side effect of a threshold.
+{
+  const html = readFileSync(join(root, 'index.html'), 'utf8');
+  const start = html.indexOf('var LANG_MAX_BLANK');
+  const end = html.indexOf('function langLoad(code){', start);
+  if (start < 0 || end < 0) {
+    fails.push('index.html no longer carries the picker rule where this gate looks for it (var LANG_MAX_BLANK ... function langLoad) - re-point the gate, do not delete it');
+  } else {
+    const src = html.slice(start, end);
+    const idx = JSON.parse(readFileSync(join(root, 'lang/index.json'), 'utf8'));
+    const api = new Function('langMeta', 'S', 'I18N', src + '; return { langCodes: langCodes, langOffered: langOffered, max: LANG_MAX_BLANK };')(() => idx, {}, {});
+    const offered = new Set(api.langCodes());
+    const hidden = Object.keys(idx).filter((c) => !offered.has(c));
+    const share = (c) => {
+      const m = idx[c] || {};
+      const blank = typeof m.blank === 'number' ? m.blank : Math.max(0, (m.tot || 0) - (m.done || 0));
+      return (m.tot || 0) ? blank / m.tot : 0;
+    };
+    const expected = Object.keys(idx).filter((c) => share(c) > api.max);
+    const wrong = hidden.filter((c) => !expected.includes(c)).concat(expected.filter((c) => !hidden.includes(c)));
+    if (wrong.length) fails.push('the picker and lang/index.json disagree about who is offered: ' + wrong.join(', ') + ' (threshold ' + api.max + ')');
+    if (!offered.has('en')) fails.push('English is not offered by the picker');
+    const q = existsSync(join(root, 'tools/native-review-queue.json')) ? JSON.parse(readFileSync(join(root, 'tools/native-review-queue.json'), 'utf8')) : { items: [] };
+    const recorded = new Set((q.items || []).map((i) => i.locale));
+    const unrecorded = hidden.filter((c) => !recorded.has(c));
+    if (unrecorded.length) fails.push('hidden from the picker with no entry in tools/native-review-queue.json: ' + unrecorded.join(', '));
+    console.log('check-tree: language picker - ' + offered.size + ' of ' + Object.keys(idx).length + ' offered' +
+      (hidden.length ? '; hidden: ' + hidden.map((c) => c + ' (' + idx[c].blank + '/' + idx[c].tot + ' blank, ' + (share(c) * 100).toFixed(1) + '%)').join(', ') : ''));
+  }
+}
 if (fails.length) {
   console.error('check-tree FAILED:');
   for (const f of fails) console.error(' - ' + f);

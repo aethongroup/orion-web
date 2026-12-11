@@ -7431,12 +7431,9 @@ setTimeout(()=>{
       sh_none:'لا توجد لقطات شاشة بعد.'}});
 
   /* ================= language picker ================= */
-  function langCodes(){
-    var out=['en'];
-    try{Object.keys(I18N||{}).forEach(function(c){if(out.indexOf(c)<0)out.push(c)})}catch(e){}
-    if(out.indexOf('ar')<0)out.push('ar');
-    return out;
-  }
+  /* langCodes() is declared once, in the language-data block further down. It used to be declared here
+     as well, and the later declaration silently won: editing this one changed nothing on screen, which
+     is the same trap as a font-face that is present but inert. One definition, in one place. */
   /* Each language names itself, from the CLDR endonym table shipped beside this file
      (tools/lang-endonyms.json is its source of truth). Intl.DisplayNames would be the obvious route,
      but on a build without full ICU it silently answers in English - "Albanian" instead of "Shqip" -
@@ -7521,10 +7518,11 @@ setTimeout(()=>{
   }
   function openLangPicker(){
     var old=document.getElementById('lngpick');if(old)old.remove();
-    /* Every language with a pack is offered. His rule is that the system speaks all 98, and a pack
-       missing strings still speaks its language for the 900-odd it carries, with English for the rest;
-       each row states its own coverage, so a partial pack reads as partial instead of being hidden.
-       The language in use right now always stays listed, so nobody is trapped in one they cannot see. */
+    /* Every language whose pack is written is offered, and a pack with English labels still is: each
+       row states its own coverage, so a partial pack reads as partial instead of being hidden. What is
+       not offered is a pack that is half blank, because a blank key draws a gap marker rather than any
+       words - see LANG_MAX_BLANK below, where both halves of that rule are written down. The language
+       in use right now always stays listed, so nobody is trapped in one they cannot see. */
     var meta=langMeta();
     var codes=langCodes().sort(function(a,b){return langNative(a).localeCompare(langNative(b))});
     var full=0,part=0;
@@ -7583,9 +7581,34 @@ setTimeout(()=>{
   /* ---------- language data: loaded on demand, English fallback ---------- */
   var LANGMETA=null, LANGLOADED={}, LANGRAW={};
   function langMeta(){return LANGMETA||{}}
+  /* A language the picker offers is a promise that the screen will be in that language. Two halves of
+     one rule, and they are not the same half:
+       - untranslated content stays. A pack whose weak strings are English labels is still that language.
+         The worst locale in the fleet carries 13% English and every other one 6% or under; taking a
+         language away over a handful of labels costs the reader more than the labels do.
+       - missing content goes. A blank key draws the gap marker instead of any words, and a pack that is
+         half blank is a defect a reader meets on screen after screen, before they meet anything else.
+         my.json was 495 of 1053 blank (47%) and still offered. So the number below measures blank
+         share and never English share: 40% sits well above the 13% an English-label pack can reach, and
+         below nothing that reads as a language.
+     The counts are the ones lang/index.json already carries and the picker row already quotes, so a
+     pack that gets filled comes back on its own - nobody has to remember to un-hide it. The language in
+     use stays listed whatever its share, so nobody is stranded in one they cannot see.
+     He agreed to this shape on 2026-12-07 ("تمام"): ship only the languages that pass verification and
+     drop the rest until they are properly translated. */
+  var LANG_MAX_BLANK=0.40;
+  function langOffered(c){
+    if(c==='en')return true;
+    var m=langMeta()[c];
+    if(!m||!m.tot)return true;                        /* no counts is not a reason to hide a pack */
+    var blank=(typeof m.blank==='number')?m.blank:Math.max(0,m.tot-(m.done||0));
+    return blank/m.tot<=LANG_MAX_BLANK;
+  }
   function langCodes(){
     var ks=Object.keys(langMeta());
-    if(ks.length){ if(ks.indexOf('en')<0)ks.unshift('en'); return ks }
+    if(ks.length){
+      ks=ks.filter(function(c){return langOffered(c)||(typeof S==='object'&&S&&S.lang===c)});
+      if(ks.indexOf('en')<0)ks.unshift('en'); return ks }
     var out=['en'];
     Object.keys(I18N||{}).forEach(function(c){if(out.indexOf(c)<0)out.push(c)});
     if(out.indexOf('ar')<0)out.push('ar');

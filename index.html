@@ -699,7 +699,10 @@ body:has(#vbadge) #installer[data-v="10"] .ibbar{padding-inline-start:118px}
 /* the system card keeps its dark glass in every look, so on the three light surfaces its
    own text tokens are the light ones; otherwise its labels take the look's dark text and
    sink into the card */
-html[data-look="3"] .mwc,html[data-look="6"] .mwc,html[data-look="9"] .mwc{--tx:#f2f5fa;--tx2:#c3cad6}
+/* the media card is dark in both themes by design, so its ink does not invert - it is declared in
+   both paths with the same values rather than left to inherit whichever skin the theme is carrying */
+html:not(.light)[data-look="3"] .mwc,html:not(.light)[data-look="6"] .mwc,html:not(.light)[data-look="9"] .mwc,
+html.light[data-look="3"] .mwc,html.light[data-look="6"] .mwc,html.light[data-look="9"] .mwc{--tx:#f2f5fa;--tx2:#c3cad6}
 html[data-look="3"] .homegrid .hg,html[data-look="3"] .homegrid .hg span,
 html[data-look="6"] .homegrid .hg,html[data-look="6"] .homegrid .hg span,
 html[data-look="9"] .homegrid .hg,html[data-look="9"] .homegrid .hg span{text-shadow:none}
@@ -767,7 +770,11 @@ html[data-look="2"] #shelf{border-radius:28px;bottom:84px;left:20px;right:20px}
 html[data-look="2"] .lgrid2{gap:12px 6px}
 
 /* 3 DAYLIGHT - light cool surfaces, dark type, crisp 1px */
-html[data-look="3"]{--r:12px;--bg:#eef1f7;--bg2:#ffffff;--glass:rgba(255,255,255,.74);--glass2:rgba(255,255,255,.94);--line:rgba(15,23,42,.13);--tx:#0d1526;--tx2:#5a6478}
+/* look 3 is a light design; the theme still owns colour, so it gets a designed dark variant.
+   Geometry (--r 12px), type and accent are the look's and do not move; only surfaces and ink invert. */
+html[data-look="3"]{--r:12px}
+html.light[data-look="3"]{--bg:#eef1f7;--bg2:#ffffff;--glass:rgba(255,255,255,.74);--glass2:rgba(255,255,255,.94);--line:rgba(15,23,42,.13);--tx:#0d1526;--tx2:#5a6478}
+html:not(.light)[data-look="3"]{--bg:#11151c;--bg2:#171c25;--glass:rgba(24,29,38,.78);--glass2:rgba(28,34,44,.92);--line:rgba(255,255,255,.14);--tx:#eaf0f8;--tx2:#9aa7bb}
 html[data-look="3"] #wall{background:radial-gradient(ellipse at 18% 12%,#cdd9f5 0,transparent 55%),radial-gradient(ellipse at 88% 84%,#d3f0ff 0,transparent 55%),#eef1f7!important;filter:none!important}
 html[data-look="3"] #wall svg.const{opacity:.18;filter:invert(1)}
 html[data-look="3"] .topbar{background:rgba(255,255,255,.8);border-bottom:1px solid rgba(15,23,42,.13);color:#0d1526;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
@@ -793,6 +800,25 @@ html[data-look="3"] .calc .keys button{background:rgba(15,23,42,.06)}
 html[data-look="3"] #shelf{background:rgba(255,255,255,.96);border:1px solid rgba(15,23,42,.12);box-shadow:0 20px 60px rgba(20,30,60,.18)}
 html[data-look="3"] .sh-w{background:rgba(15,23,42,.05)}
 html[data-look="3"] .set .ust{background:rgba(15,23,42,.05)}
+/* look 3 at night: same 12px geometry, same type, same accent; the white surfaces become the card the
+   light design puts them on and the ink inverts. Nothing here changes shape. */
+html:not(.light)[data-look="3"] #surf[data-m="pill"]{background:rgba(28,34,44,.92);border-color:rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.42);color:#eaf0f8}
+html:not(.light)[data-look="3"] .win{background:#171c25;border-color:rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+html:not(.light)[data-look="3"] .win.focus{border-color:rgba(var(--acRGB),.7);box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1px rgba(var(--acRGB),.35)}
+html:not(.light)[data-look="3"] .topbar{background:rgba(23,28,37,.88);border-bottom-color:rgba(255,255,255,.12);color:#eaf0f8}
+html:not(.light)[data-look="3"] .tb{background:#1b2029;border-bottom-color:rgba(255,255,255,.10)}
+html:not(.light)[data-look="3"] .wb{color:#eaf0f8}
+html:not(.light)[data-look="3"] .inp{background:rgba(255,255,255,.06)}
+html:not(.light)[data-look="3"] .frow:active{background:rgba(255,255,255,.07)}
+html:not(.light)[data-look="3"] .frow,html:not(.light)[data-look="3"] .nrow{border-bottom-color:rgba(255,255,255,.08)}
+html:not(.light)[data-look="3"] .apphdr{border-bottom-color:rgba(255,255,255,.09)}
+html:not(.light)[data-look="3"] .mcard{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10)}
+html:not(.light)[data-look="3"] .bar,html:not(.light)[data-look="3"] .bigbar{background:rgba(255,255,255,.12)}
+html:not(.light)[data-look="3"] .calc .scr{background:rgba(255,255,255,.06)}
+html:not(.light)[data-look="3"] .calc .keys button{background:rgba(255,255,255,.07)}
+html:not(.light)[data-look="3"] #shelf{background:rgba(23,28,37,.96);border-color:rgba(255,255,255,.10);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+html:not(.light)[data-look="3"] .sh-w{background:rgba(255,255,255,.06)}
+html:not(.light)[data-look="3"] .set .ust{background:rgba(255,255,255,.06)}
 
 /* 4 MONO - greyscale surfaces, one accent, mono chrome type */
 html[data-look="4"]{--r:10px;--bg:#0c0c0d;--bg2:#141416;--glass:rgba(20,20,22,.80);--glass2:rgba(26,26,29,.90);--line:rgba(255,255,255,.12);--tx:#f0f0f0;--tx2:#8b8b8f;--wallA:#2a2a2c;--wallB:#3a3a3d;--wallC:#141416}

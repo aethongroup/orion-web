@@ -698,11 +698,14 @@ body:has(#vbadge) #installer[data-v="10"] .ibbar{padding-inline-start:118px}
    dark drop shadow; the colour itself comes from the look's own --tx token */
 /* the system card keeps its dark glass in every look, so on the three light surfaces its
    own text tokens are the light ones; otherwise its labels take the look's dark text and
-   sink into the card */
+   sink into the card. Look 9 left this list: the premise does not hold there, because the
+   card's fill follows the theme's glass, so on the light theme it is a white card - and
+   #c3cad6 ink on it measured 1.65:1. Look 9 reads its own theme-scoped ink instead. Looks 3
+   and 6 still carry the rule and want the same measurement before anyone trusts it. */
 /* the media card is dark in both themes by design, so its ink does not invert - it is declared in
    both paths with the same values rather than left to inherit whichever skin the theme is carrying */
-html:not(.light)[data-look="3"] .mwc,html:not(.light)[data-look="6"] .mwc,html:not(.light)[data-look="9"] .mwc,
-html.light[data-look="3"] .mwc,html.light[data-look="6"] .mwc,html.light[data-look="9"] .mwc{--tx:#f2f5fa;--tx2:#c3cad6}
+html:not(.light)[data-look="3"] .mwc,html:not(.light)[data-look="6"] .mwc,
+html.light[data-look="3"] .mwc,html.light[data-look="6"] .mwc{--tx:#f2f5fa;--tx2:#c3cad6}
 html[data-look="3"] .homegrid .hg,html[data-look="3"] .homegrid .hg span,
 html[data-look="6"] .homegrid .hg,html[data-look="6"] .homegrid .hg span,
 html[data-look="9"] .homegrid .hg,html[data-look="9"] .homegrid .hg span{text-shadow:none}
@@ -977,7 +980,14 @@ html[data-look="8"] .calc .keys button{background:rgba(255,255,255,.14)}
 html[data-look="8"] .bar,html[data-look="8"] .bigbar{background:rgba(255,255,255,.18)}
 
 /* 9 PAPER - warm cream, serif chrome, ink type */
-html[data-look="9"]{--r:6px;--bg:#f4efe4;--bg2:#fbf7ee;--glass:rgba(251,247,238,.92);--glass2:rgba(253,250,243,.97);--line:rgba(60,46,30,.20);--tx:#2b241b;--tx2:#6f6253}
+/* 9 PAPER is a light-first design: warm cream stock, serif chrome, dark ink. The theme owns colour, so it
+   gets a designed dark variant on the same terms as the dark-first looks get a light one: the 6px geometry,
+   the serif chrome type and the accent do not move, and only the stock and the ink invert - cream paper
+   becomes warm charcoal, dark ink becomes cream ink. If a variant ever needs a different shape to work, it
+   is not the same look and it comes back to Main rather than into this sheet. */
+html[data-look="9"]{--r:6px}
+html.light[data-look="9"]{--bg:#f4efe4;--bg2:#fbf7ee;--glass:rgba(251,247,238,.92);--glass2:rgba(253,250,243,.97);--line:rgba(60,46,30,.20);--tx:#2b241b;--tx2:#6f6253}
+html:not(.light)[data-look="9"]{--bg:#151310;--bg2:#1d1a16;--glass:rgba(21,19,16,.92);--glass2:rgba(29,26,22,.97);--line:rgba(233,220,196,.20);--tx:#efe6d4;--tx2:#b0a48f}
 html[data-look="9"],html[data-look="9"] body{font-family:ui-serif,Georgia,"Times New Roman","Noto Serif",serif}
 html[data-look="9"] #wall{background:radial-gradient(ellipse at 20% 10%,#f7f0e0 0,transparent 60%),radial-gradient(ellipse at 85% 88%,#efe4cf 0,transparent 60%),#f4efe4!important;filter:none!important}
 html[data-look="9"] #wall:after{content:"";position:absolute;inset:0;opacity:.5;background-image:repeating-linear-gradient(0deg,rgba(120,96,64,.06) 0 1px,transparent 1px 4px)}
@@ -1006,6 +1016,35 @@ html[data-look="9"] .calc .keys button{background:rgba(60,46,30,.06)}
 html[data-look="9"] #shelf{background:#fdfaf3;border:1px solid rgba(60,46,30,.22);box-shadow:0 18px 50px rgba(90,70,45,.2)}
 html[data-look="9"] .sh-w{background:rgba(60,46,30,.06)}
 html[data-look="9"] .gl{font-family:ui-serif,Georgia,serif;letter-spacing:.14em;text-transform:none;font-style:italic}
+/* look 9 in the dark: the same printed sheet, run off on warm charcoal. Every rule below restates only the
+   colour side of the light-first rule above it - the offsets, the radii, the serif type and the grain stay
+   exactly where the look put them, so the two themes are recognisably the same sheet. */
+html:not(.light)[data-look="9"] #wall{background:radial-gradient(ellipse at 20% 10%,#241f18 0,transparent 60%),radial-gradient(ellipse at 85% 88%,#1a1712 0,transparent 60%),#151310!important;filter:none!important}
+html:not(.light)[data-look="9"] #wall:after{content:"";position:absolute;inset:0;opacity:.5;background-image:repeating-linear-gradient(0deg,rgba(233,220,196,.05) 0 1px,transparent 1px 4px)}
+html:not(.light)[data-look="9"] #wall svg.const{opacity:.10;filter:sepia(1) saturate(.4)}
+html:not(.light)[data-look="9"] .topbar{background:rgba(24,21,17,.94);border-bottom:1px solid rgba(233,220,196,.20);color:#efe6d4;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:ui-serif,Georgia,serif;letter-spacing:.02em}
+html:not(.light)[data-look="9"] .tbtn:active,html:not(.light)[data-look="9"] .tbtn.on{background:rgba(233,220,196,.10)}
+html:not(.light)[data-look="9"] .widget{text-shadow:none}
+html:not(.light)[data-look="9"] .widget .big{font-family:ui-serif,Georgia,serif;font-weight:400;color:#efe6d4;letter-spacing:-.02em}
+html:not(.light)[data-look="9"] .sbtn,html:not(.light)[data-look="9"] .lbtn{background:#1d1a16;border:1px solid rgba(233,220,196,.22);box-shadow:0 4px 14px rgba(0,0,0,.45);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:8px}
+html:not(.light)[data-look="9"] #surf[data-m="pill"]{background:#1d1a16;border:1px solid rgba(233,220,196,.22);box-shadow:0 6px 18px rgba(0,0,0,.45);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:8px!important;color:#efe6d4}
+html:not(.light)[data-look="9"] #cin{font-family:ui-serif,Georgia,serif}
+html:not(.light)[data-look="9"] .win{background:#1d1a16;border:1px solid rgba(233,220,196,.24);border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+html:not(.light)[data-look="9"] .win.focus{border-color:rgba(233,220,196,.55);box-shadow:0 18px 40px rgba(0,0,0,.60),0 0 0 1px rgba(var(--acRGB),.30)}
+html:not(.light)[data-look="9"] .tb{background:#221e18;border-bottom:1px solid rgba(233,220,196,.18)}
+html:not(.light)[data-look="9"] .tb .tt{font-family:ui-serif,Georgia,serif;font-weight:600;font-size:.92em}
+html:not(.light)[data-look="9"] .wb{color:#efe6d4}
+html:not(.light)[data-look="9"] .inp{background:rgba(233,220,196,.07)}
+html:not(.light)[data-look="9"] .frow{border-bottom:1px solid rgba(233,220,196,.12);font-size:.95em}
+html:not(.light)[data-look="9"] .frow:active{background:rgba(233,220,196,.08)}
+html:not(.light)[data-look="9"] .nrow{border-bottom:1px solid rgba(233,220,196,.12)}
+html:not(.light)[data-look="9"] .apphdr{border-bottom:1px solid rgba(233,220,196,.14)}
+html:not(.light)[data-look="9"] .mcard{background:rgba(233,220,196,.05);border-color:rgba(233,220,196,.14);border-radius:4px}
+html:not(.light)[data-look="9"] .mcard h5{font-family:ui-serif,Georgia,serif;letter-spacing:.04em}
+html:not(.light)[data-look="9"] .calc .scr{background:rgba(233,220,196,.07)}
+html:not(.light)[data-look="9"] .calc .keys button{background:rgba(233,220,196,.07)}
+html:not(.light)[data-look="9"] #shelf{background:#1d1a16;border:1px solid rgba(233,220,196,.22);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+html:not(.light)[data-look="9"] .sh-w{background:rgba(233,220,196,.07)}
 
 /* 10 CHROME - chrome metal bars over graphite, tight and technical */
 html[data-look="10"]{--r:8px;--bg:#0d0f12;--bg2:#191d23;--glass:rgba(30,34,40,.82);--glass2:rgba(38,42,49,.92);--line:rgba(255,255,255,.16);--tx:#e9edf2;--tx2:#98a0ac;--topbar:36px}

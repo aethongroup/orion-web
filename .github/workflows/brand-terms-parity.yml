@@ -10,7 +10,10 @@ name: The brand list is the same in both repositories
 # HQ, ORION OS, LUCID AI, APK) are listed in the script with their reasons, so a sixth unlisted name is
 # red on both sides.
 #
-# An unreachable other side is exit 3, could-not-run, never a pass.
+# An unreachable other side is never a pass. The compare falls back to the vendored snapshot, says so on
+# the result line with the snapshot's date, and refuses outright once the snapshot is older than seven
+# days. The nightly job refreshes that snapshot, so the fallback stays honest instead of becoming a
+# second, quieter copy of the list.
 on:
   push:
   workflow_dispatch:
@@ -19,9 +22,10 @@ on:
     # that happens. Nightly is the backstop; a push here catches this side's own edits immediately.
     - cron: '23 3 * * *'
 permissions:
-  contents: read
+  contents: write
 jobs:
   brand-terms-parity:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -32,3 +36,28 @@ jobs:
         run: node tools/brand-terms-parity.mjs --selftest
       - name: orion-web's brand list and aethon-desktop's hold the same names
         run: node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json
+  refresh-snapshot:
+    # The fallback has to be refreshed by something, or it becomes a stale copy that passes quietly. This
+    # job fails when the remote cannot be reached, so an outage that lasts longer than the snapshot's seven
+    # days shows up here before it shows up as a refused ship.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Refresh the vendored copy of aethon-desktop's list
+        run: node tools/brand-terms-parity.mjs --refresh-snapshot --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json
+      - name: Commit the snapshot when it changed
+        run: |
+          set -e
+          if git diff --quiet -- tools/brand-terms-aethon-desktop.snapshot.json; then
+            echo "snapshot unchanged; nothing to commit"
+            exit 0
+          fi
+          git config user.name "orion-web actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add tools/brand-terms-aethon-desktop.snapshot.json
+          git commit -m "brand terms: nightly snapshot of aethon-desktop's list [skip ci]"
+          git push

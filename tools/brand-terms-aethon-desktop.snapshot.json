@@ -1,0 +1,28 @@
+{
+ "_snapshot_of": "https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json",
+ "_fetched_at": "2026-12-11T01:29:42.280Z",
+ "tokens": [
+  "DATUM TECHNOLOGY GROUP",
+  "Al-Hayat",
+  "Al-Mahdi",
+  "DATUM HQ",
+  "LUCID AI",
+  "ORION OS",
+  "REDLINE",
+  "SENTRIX",
+  "CORTEX",
+  "BENCH",
+  "DATUM",
+  "FORGE",
+  "IDENT",
+  "KELMO",
+  "LUCID",
+  "MAVIX",
+  "ORION",
+  "PRISM",
+  "ROOMS",
+  "APK",
+  "EON",
+  "NUR"
+ ]
+}

@@ -61,4 +61,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add tools/brand-terms-aethon-desktop.snapshot.json
           git commit -m "brand terms: nightly snapshot of aethon-desktop's list [skip ci]"
-          git push
+          # an explicit ref rather than a bare push: a bare push needs a tracking branch, and a job that
+          # only works because checkout happened to set one is a job that fails the night it does not
+          git push origin "HEAD:${GITHUB_REF_NAME}"

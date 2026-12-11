@@ -92,9 +92,8 @@ console.log(`  ok ${url} serves ${build}, index sha256 ${got.slice(0, 12)}`);
 NODE
 
 # The number is an identity, so the record of spending it travels back to the tree that deployed: the
-# ledger (which refuses a number spent on different bytes) and the counter are copied out of the stamped
-# export, so the next deploy takes the next number instead of spending this one again.
+# ledger is copied out of the stamped export, and it is the only record - it decides the next number, so
+# there is no second counter that can disagree with it.
 cp "$OUT/tools/build-stamps.json" "$REPO/tools/build-stamps.json" 2>/dev/null || true
-cp "$OUT/tools/build-number.txt" "$REPO/tools/build-number.txt" 2>/dev/null || true
-echo "deploy-preview: $BUILD recorded in tools/build-stamps.json, tools/build-number.txt now $(cat "$REPO/tools/build-number.txt") - commit both before the next deploy"
+echo "deploy-preview: $BUILD recorded in tools/build-stamps.json - commit it before the next deploy"
 echo "deploy-preview: done - $URL (branch preview-$SHORT)"

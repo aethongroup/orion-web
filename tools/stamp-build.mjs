@@ -46,15 +46,19 @@ if (process.argv.includes('--selftest')) {
   const { spawnSync } = await import('node:child_process');
   const fsx = await import('node:fs');
   const tmp = fsx.mkdtempSync(join(os.tmpdir(), 'orion-stamp-selftest-'));
-  const run = () => spawnSync(process.execPath, [join(tmp, 'tools', 'stamp-build.mjs')], { encoding: 'utf8' });
+  const run = (env) => spawnSync(process.execPath, [join(tmp, 'tools', 'stamp-build.mjs')], { encoding: 'utf8', env: { ...process.env, ...(env || {}) } });
   const idOf = () => JSON.parse(fsx.readFileSync(join(tmp, 'version.json'), 'utf8')).build;
   let bad = 0;
   try {
     fsx.cpSync(root, tmp, { recursive: true, filter: (src) => !/[\\/]\.git([\\/]|$)/.test(src) && !/[\\/]node_modules([\\/]|$)/.test(src) });
-    const a = run();
+    /* the copy is this tree's bytes, so its ledger already carries this id: both stamps here are a
+       deliberate re-deploy of unchanged bytes and say so, which is what the refusal asks for */
+    const a = run({ ORION_STAMP_SAME: '1' });
     if (a.status !== 0) { console.log('FAIL  the first stamp in the copy exited ' + a.status + '\n' + (a.stderr || a.stdout || '').slice(0, 800)); bad++; }
     const id1 = idOf();
-    const b = run();
+    /* the second stamp is a deliberate re-deploy of bytes that have not changed, which is the one case the
+       refusal allows: without the flag the stamp would (correctly) refuse to spend a number on them */
+    const b = run({ ORION_STAMP_SAME: '1' });
     if (b.status !== 0) { console.log('FAIL  the second stamp in the copy exited ' + b.status + '\n' + (b.stderr || b.stdout || '').slice(0, 800)); bad++; }
     const id2 = idOf();
     if (id1 !== id2) { console.log('FAIL  stamping twice gave two ids (' + id1 + ' then ' + id2 + '): something that carries the id is not blanked in tools/build-id.mjs'); bad++; }
@@ -81,20 +85,23 @@ const normalize = (src) => src.replace(STAMP, 'orion-web-v' + PLACE).replace(VER
 
 // The counter only ever goes up. It is read from a committed file, so a fresh clone continues the
 // sequence instead of restarting it, and it is never derived from anything that can move backwards.
-const counterPath = join(root, 'tools', 'build-number.txt');
-const last = parseInt(readFileSync(counterPath, 'utf8').trim(), 10);
-const n = (Number.isFinite(last) ? last : 0) + 1;
-const stampName = 'orion-web-v' + n;
-
-// One number, one page. The counter alone decides the number, so two deploys with no counter commit in
-// between spend the same number on two different pages - which happened on 2026-12-11, when previews of
-// 5a2fa78 and 4cad2fe both stamped orion-web-v471. A number is an identity consumers compare, so it
-// cannot name two pages. This ledger records every number a stamp has spent and the content digest it
-// spent it on; a repeat with a different digest is refused here, before any byte is written.
+// One number, one page. Two deploys with no record in between spend the same number on two different
+// pages - which happened on 2026-12-11, when previews of 5a2fa78 and 4cad2fe both stamped orion-web-v471.
+// A number is an identity consumers compare, so it cannot name two pages.
+//
+// The ledger is the ONLY record of which number was spent, and it is what decides the next one. It used
+// to be one of two: tools/build-number.txt held a counter that the next stamp read, and the ledger held
+// the numbers with the digest each was spent on. Two files recording one fact agree until they do not,
+// and then nothing can say which one the next ship will read - the same defect as two derivations of one
+// id. The counter file is gone; the number comes from the highest number in the ledger, so the sequence
+// still only goes up, still continues in a fresh clone, and cannot disagree with the record of spending.
 const ledgerPath = join(root, 'tools', 'build-stamps.json');
 let ledger = { stamps: [] };
 try { ledger = JSON.parse(readFileSync(ledgerPath, 'utf8')); } catch {}
 if (!Array.isArray(ledger.stamps)) ledger.stamps = [];
+const spent = ledger.stamps.map((e) => Number(e.n)).filter((x) => Number.isFinite(x));
+const n = (spent.length ? Math.max(...spent) : 0) + 1;
+const stampName = 'orion-web-v' + n;
 
 const indexPath = join(root, 'index.html');
 const raw = readFileSync(indexPath, 'utf8');
@@ -112,7 +119,7 @@ if (clash) {
   console.error('stamp-build: ' + stampName + ' was already spent on build ' + clash.build +
     ' (' + (clash.by || 'deploy') + ' at ' + (clash.at || 'unknown') + ')');
   console.error('stamp-build: this tree would spend it on build ' + token + ' - one number names one page.');
-  console.error('stamp-build: commit tools/build-number.txt so the next stamp takes ' + (n + 1) + ', then stamp again.');
+  console.error('stamp-build: tools/build-stamps.json is the record of spending; a number is spent on one page, so this tree needs the next one.');
   process.exit(1);
 }
 /* A stamp that names no new bytes is a number spent to say nothing, and it breaks the correspondence the
@@ -188,8 +195,6 @@ writeFileSync(join(root, 'build.json'), JSON.stringify({
   digest: version.indexSha256,
   bytes: version.indexBytes,
 }, null, 1) + '\n');
-
-writeFileSync(counterPath, String(n) + '\n');
 
 console.log('stamp-build: ' + stampName + ' (build ' + id + ', index sha256 ' + version.indexSha256.slice(0, 12) + ', ' + version.indexBytes + ' bytes' +
   (pages ? ', ' + pages + ' page(s)' : '') + (workers ? ', ' + workers + ' script(s)' : '') + ')');

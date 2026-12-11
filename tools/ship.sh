@@ -171,6 +171,14 @@ node tools/check-icon-plates.mjs
 # the page's NOMARK list equal to the tree in both directions, so a mark that lands without the list being
 # updated (and a list entry whose file appears) both fail here rather than going quiet.
 node tools/check-prog-marks.mjs
+# Every asset path the shell names must exist in the tree that ships. On 2026-12-11 the wall picker was
+# reported to open with one real tile and thirty-seven blanks: the page asked for wall/201-...jpg and the
+# tree did not carry it, and no gate could see it because the bytes that were there were valid and the
+# missing thing was a file nobody asked git about. This reads every shipped text file, pulls out the local
+# asset paths it names, and fails on one that is not there. Proven able to fail before it was wired in: a
+# copy of this tree with one planted url(wall/999-not-here-dark.jpg) exits 1 and names it. On the tree as
+# it stands it is green with 1061 paths across 115 files.
+node tools/check-assets.mjs
 # Ignored and untracked files are invisible to the check above and still sit in the directory wrangler
 # uploads, so the deployed bytes could carry a file no commit names - the same defect as an empty
 # commit field, one layer down. tools/__pycache__/ was in this tree for weeks. Today Pages answers 404

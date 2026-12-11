@@ -29,6 +29,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { treeId } from './build-id.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -46,7 +47,10 @@ if (process.argv.includes('--selftest')) {
   const { spawnSync } = await import('node:child_process');
   const fsx = await import('node:fs');
   const tmp = fsx.mkdtempSync(join(os.tmpdir(), 'orion-stamp-selftest-'));
-  const run = (env) => spawnSync(process.execPath, [join(tmp, 'tools', 'stamp-build.mjs')], { encoding: 'utf8', env: { ...process.env, ...(env || {}) } });
+  /* the copy has no remote, so the pushed-ledger check cannot read one: the selftest is about the
+     derivation, not about which number is free, and it says so with the same flag an offline machine uses */
+  const run = (env) => spawnSync(process.execPath, [join(tmp, 'tools', 'stamp-build.mjs')],
+    { encoding: 'utf8', env: { ...process.env, ORION_SHIP_OFFLINE: '1', ...(env || {}) } });
   const idOf = () => JSON.parse(fsx.readFileSync(join(tmp, 'version.json'), 'utf8')).build;
   let bad = 0;
   try {
@@ -99,6 +103,44 @@ const ledgerPath = join(root, 'tools', 'build-stamps.json');
 let ledger = { stamps: [] };
 try { ledger = JSON.parse(readFileSync(ledgerPath, 'utf8')); } catch {}
 if (!Array.isArray(ledger.stamps)) ledger.stamps = [];
+
+/* The next number is taken from the PUSHED ledger, not from this copy of it.
+ *
+ * Why: on 2026-12-11 two lanes stamped orion-web-v526 one second apart, each reading its own copy, and
+ * both shipped. The local clash check cannot see the other lane's number until that lane's push lands, and
+ * by then the loser has already spent the number and deployed under it. A build number is a name; two
+ * builds sharing one is worse than a ship that did not happen, because the failure is visible immediately
+ * and the collision is not. So the number comes from what the remote records, and a run that cannot read
+ * the remote refuses to stamp at all rather than guessing - ORION_SHIP_OFFLINE=1 is the one way past it,
+ * for a machine with no network, and it says out loud that the number was not checked. */
+function pushedLedger() {
+  for (const ref of ['refs/remotes/origin/main', 'refs/remotes/up/main', 'origin/main', 'up/main', 'main']) {
+    try {
+      const txt = execFileSync('git', ['show', ref + ':tools/build-stamps.json'],
+        { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
+      const parsed = JSON.parse(txt);
+      if (Array.isArray(parsed.stamps)) return { ref, stamps: parsed.stamps };
+    } catch (e) { /* try the next ref name */ }
+  }
+  return null;
+}
+const pushed = pushedLedger();
+if (!pushed) {
+  if (process.env.ORION_SHIP_OFFLINE === '1') {
+    console.error('stamp-build: the pushed ledger could not be read (ORION_SHIP_OFFLINE=1), so the next number was NOT checked against the remote.');
+  } else {
+    console.error('stamp-build: the pushed ledger could not be read, so the next number cannot be checked against what has already been spent.');
+    console.error('stamp-build: refusing to stamp. Fetch the remote (the ship does this first) and run again.');
+    process.exit(1);
+  }
+}
+/* keep every entry either side has: a number spent on two builds is a fact to record, not a duplicate */
+const byNumber = new Map();
+for (const e of (pushed ? pushed.stamps : []).concat(ledger.stamps)) {
+  const key = Number(e.n) + '\u0000' + String(e.build);
+  if (!byNumber.has(key)) byNumber.set(key, e);
+}
+ledger.stamps = [...byNumber.values()].sort((a, b) => Number(a.n) - Number(b.n) || String(a.at || '').localeCompare(String(b.at || '')));
 const spent = ledger.stamps.map((e) => Number(e.n)).filter((x) => Number.isFinite(x));
 const n = (spent.length ? Math.max(...spent) : 0) + 1;
 const stampName = 'orion-web-v' + n;

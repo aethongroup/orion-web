@@ -22,6 +22,18 @@
  *
  * exit: whatever the shared check exits (0 same names, 1 divergence, 3 could not run), and 3 when the
  * shared check itself could not be fetched, because an unrunnable gate is never a pass.
+ *
+ * Known limit, written down rather than left to be discovered. This gate needs the network at ship time.
+ * It already did, to read the other side's list; the script is a second fetch. A fetch failure exits 3,
+ * never 0, so a ship cannot pass uncompared.
+ *
+ * The larger limit: this executes code from another repository at ship time, so the release gate runs a
+ * script this repository does not contain. The commit pin is what makes that a reviewed choice - a
+ * rewrite on the other side cannot change this gate until someone bumps SHARED_REF here. What the pin
+ * does not cover is the transport. If the fetch were ever served bytes other than the ones at that
+ * commit, this would run them anyway, and nobody would have reviewed them. Every run prints the sha256
+ * it actually ran, so a ship log can be compared against the pinned commit by hand. Asserting that hash
+ * in this file is the two-line change that closes it, and it is deliberately not made yet.
  */
 import fs from 'node:fs';
 import os from 'node:os';

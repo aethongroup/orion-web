@@ -4,63 +4,33 @@ name: The brand list is the same in both repositories
 # either side makes them disagree, and nothing says so. check-tree gate 32 reads this file's own
 # copy, so a name added to the other side's list is invisible here.
 #
-# This reads both and fails on any name in one and not the other. tools/brand-terms-parity.mjs is the
-# same file aethon-desktop runs, unedited: it takes either shape on either side and names both files it
-# compared. The five forms the desktop list carries and this one does not (DATUM TECHNOLOGY GROUP, DATUM
-# HQ, ORION OS, LUCID AI, APK) are listed in the script with their reasons, so a sixth unlisted name is
-# red on both sides.
+# This reads both and fails on any name in one and not the other.
 #
-# An unreachable other side is never a pass. The compare falls back to the vendored snapshot, says so on
-# the result line with the snapshot's date, and refuses outright once the snapshot is older than seven
-# days. The nightly job refreshes that snapshot, so the fallback stays honest instead of becoming a
-# second, quieter copy of the list.
+# The check itself is not in this repository. tools/brand-terms-parity.mjs here is a runner: it fetches
+# aethon-desktop/tools/release/brand-terms-parity.mjs at a pinned commit and runs it with these
+# arguments. It used to be a copy of that file, and the copy had already drifted from it before anyone
+# looked. One check, one place, and the pin is the one-line bump that makes a change on the other side
+# a reviewed change here.
+#
+# An unreachable other side is never a pass: the shared check exits 3 when it cannot read the list, and
+# the runner exits 3 when it cannot fetch the check. A nightly run is the backstop for a name added on
+# the other side between pushes here.
 on:
   push:
   workflow_dispatch:
   schedule:
-    # A name added in aethon-desktop has to surface here too, and nothing in this repository pushes when
-    # that happens. Nightly is the backstop; a push here catches this side's own edits immediately.
     - cron: '23 3 * * *'
 permissions:
-  contents: write
+  contents: read
 jobs:
   brand-terms-parity:
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: The check still catches a name on one side only, and still allows a listed form
+      - name: The shared check still catches a name on one side only, and still allows a listed form
         run: node tools/brand-terms-parity.mjs --selftest
       - name: orion-web's brand list and aethon-desktop's hold the same names
         run: node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json
-  refresh-snapshot:
-    # The fallback has to be refreshed by something, or it becomes a stale copy that passes quietly. This
-    # job fails when the remote cannot be reached, so an outage that lasts longer than the snapshot's seven
-    # days shows up here before it shows up as a refused ship. It also runs on a manual dispatch, so the
-    # snapshot can be refreshed and this path exercised without waiting for 03:23.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - name: Refresh the vendored copy of aethon-desktop's list
-        run: node tools/brand-terms-parity.mjs --refresh-snapshot --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json
-      - name: Commit the snapshot when it changed
-        run: |
-          set -e
-          if git diff --quiet -- tools/brand-terms-aethon-desktop.snapshot.json; then
-            echo "snapshot unchanged; nothing to commit"
-            exit 0
-          fi
-          git config user.name "orion-web actions"
-          git config user.email "actions@users.noreply.github.com"
-          git add tools/brand-terms-aethon-desktop.snapshot.json
-          git commit -m "brand terms: nightly snapshot of aethon-desktop's list [skip ci]"
-          # an explicit ref rather than a bare push: a bare push needs a tracking branch, and a job that
-          # only works because checkout happened to set one is a job that fails the night it does not
-          git push origin "HEAD:${GITHUB_REF_NAME}"

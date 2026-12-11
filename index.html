@@ -6165,7 +6165,7 @@ btn('reset','sys','s3_reset','factory reset erase',async()=>{
  if(!ok)return;localStorage.removeItem('orion.v1');location.reload()},'s3_reset_d');
 
 /* Personalisation */
-seg('theme','pers','s3_theme','dark light mode',()=>S.settings.theme,v=>{setMode(v);toast(t('theme_toast'))},[['dark','st_dark'],['light','st_light']]);
+seg('theme','pers','st_theme','dark light mode',()=>S.settings.theme,v=>{setMode(v);toast(t('theme_toast'))},[['dark','st_dark'],['light','st_light']]);
 custom('look','pers','s3_look','look shape theme','looks','s3_look_d');
 custom('wall','pers','s3_wall','wallpaper background','walls');
 custom('iconfam','pers','icons','icons app art','icons');

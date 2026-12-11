@@ -123,7 +123,9 @@ node tools/check-tree.mjs
 # aethon-desktop's tools/release/i18n-invariant-tokens.json never reaches it. This compares the two and
 # refuses the ship on any name in one and not the other. Same file aethon-desktop runs, unedited.
 node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json
-# the language ratchet: no pack below its baseline, and the English reference cannot grow unnoticed
+# the language ratchet: no pack below its baseline, and the English reference cannot grow unnoticed.
+# The record also carries the key list it was taken against and a sha256 over it, so a re-cut key space
+# refuses the ship (exit 3, both key sets printed) instead of being compared as if nothing had moved.
 node tools/check-packs.mjs
 # check-framing is retired: products are no longer embedded (all frame:false), so it found zero
 # framed products and passed on that. check-products asks the question that still matters.

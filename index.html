@@ -2717,7 +2717,12 @@ html[data-glass] #mdock{-webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--
    reads as a second system under a dark desktop. The ink flips with the pane so the clock stays legible. */
 html[data-glass][data-bar="9"] #mdock.shell-bar,html[data-glass][data-bar="9"] .tbar,html[data-glass] .apv[data-bar="9"] .tbar{
  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--gr),var(--gdk)!important;
- background-blend-mode:normal,soft-light,normal;border-top:1px solid rgba(255,255,255,.10)!important;color:#e8ecf4}
+ background-blend-mode:normal,soft-light,normal;border-top:1px solid rgba(255,255,255,.10)!important}
+/* v473: the ink is not the bar skin's to set. This rule paints the pane, and the pane's ink belongs to
+   the theme, so it reads --tx like every other surface instead of carrying a literal. The literal here
+   was #e8ecf4 in both themes: on the light theme's pane that measured 1.18:1, and it was invisible to
+   the light-theme text rule because this selector outranks it. Do not put a colour back in this rule. */
+html[data-glass][data-bar="9"] #mdock.shell-bar,html[data-glass][data-bar="9"] .tbar,html[data-glass] .apv[data-bar="9"] .tbar{color:var(--tx)}
 html:not(.light)[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(20,24,34,.62)}
 html.light[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(255,255,255,.72)}
 html[data-glass] #menu,html[data-glass] #launcher,html[data-glass] .glass:not(#mdock){

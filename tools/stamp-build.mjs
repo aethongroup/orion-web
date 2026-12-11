@@ -38,10 +38,34 @@ const last = parseInt(readFileSync(counterPath, 'utf8').trim(), 10);
 const n = (Number.isFinite(last) ? last : 0) + 1;
 const stampName = 'orion-web-v' + n;
 
+// One number, one page. The counter alone decides the number, so two deploys with no counter commit in
+// between spend the same number on two different pages - which happened on 2026-12-11, when previews of
+// 5a2fa78 and 4cad2fe both stamped orion-web-v471. A number is an identity consumers compare, so it
+// cannot name two pages. This ledger records every number a stamp has spent and the content digest it
+// spent it on; a repeat with a different digest is refused here, before any byte is written.
+const ledgerPath = join(root, 'tools', 'build-stamps.json');
+let ledger = { stamps: [] };
+try { ledger = JSON.parse(readFileSync(ledgerPath, 'utf8')); } catch {}
+if (!Array.isArray(ledger.stamps)) ledger.stamps = [];
+
 const indexPath = join(root, 'index.html');
 const raw = readFileSync(indexPath, 'utf8');
 // the digest names the bytes, with the stamp normalised out, so the counter moving does not change it
 const token = createHash('sha256').update(normalize(raw), 'utf8').digest('hex').slice(0, 12);
+
+const clash = ledger.stamps.find((e) => Number(e.n) === n && e.build !== token);
+if (clash) {
+  console.error('stamp-build: ' + stampName + ' was already spent on build ' + clash.build +
+    ' (' + (clash.by || 'deploy') + ' at ' + (clash.at || 'unknown') + ')');
+  console.error('stamp-build: this tree would spend it on build ' + token + ' - one number names one page.');
+  console.error('stamp-build: commit tools/build-number.txt so the next stamp takes ' + (n + 1) + ', then stamp again.');
+  process.exit(1);
+}
+if (!ledger.stamps.some((e) => Number(e.n) === n)) {
+  ledger.stamps.push({ n: n, build: token, by: process.env.ORION_STAMP_BY || 'deploy', at: new Date().toISOString() });
+  ledger.stamps = ledger.stamps.slice(-200);
+  writeFileSync(ledgerPath, JSON.stringify(ledger, null, 1) + '\n');
+}
 
 // One product, one version. The page used to carry its own hand-written `const VER='0.3.3'` while
 // version.json said 0.3.16, so the same build named two versions in two places and anyone checking

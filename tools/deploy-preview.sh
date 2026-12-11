@@ -23,6 +23,7 @@ ACCOUNT=958e5017e0e74e6858938ea978382ae9
 PROJECT=orion
 SHORT=$(printf '%s' "$SHA" | cut -c1-7)
 OUT=/tmp/orion-preview-$SHORT
+REPO=$(cd "$(dirname "$0")/.." && pwd)
 
 [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "deploy-preview: CLOUDFLARE_API_TOKEN is not set"; exit 1; }
 export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT"
@@ -90,4 +91,10 @@ if (!text.includes(build)) { console.log(`  FAIL served page does not carry the 
 console.log(`  ok ${url} serves ${build}, index sha256 ${got.slice(0, 12)}`);
 NODE
 
+# The number is an identity, so the record of spending it travels back to the tree that deployed: the
+# ledger (which refuses a number spent on different bytes) and the counter are copied out of the stamped
+# export, so the next deploy takes the next number instead of spending this one again.
+cp "$OUT/tools/build-stamps.json" "$REPO/tools/build-stamps.json" 2>/dev/null || true
+cp "$OUT/tools/build-number.txt" "$REPO/tools/build-number.txt" 2>/dev/null || true
+echo "deploy-preview: $BUILD recorded in tools/build-stamps.json, tools/build-number.txt now $(cat "$REPO/tools/build-number.txt") - commit both before the next deploy"
 echo "deploy-preview: done - $URL (branch preview-$SHORT)"

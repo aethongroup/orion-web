@@ -4599,6 +4599,8 @@ function osFit(){
  if(w<min-0.5){os.style.zoom=String(+(w/min).toFixed(4))}
  else if(os.style.zoom){os.style.zoom=''}
  window.__osK=(w<min-0.5)?(w/min):1;
+ /* __osK is read by dragInit and resizeInit: below the minimum width one viewport pixel is more than one
+    layout pixel, so a delta that was not divided by it would leave the window falling behind the finger. */
 }
 try{window.addEventListener('resize',osFit,{passive:true});window.addEventListener('orientationchange',osFit,{passive:true})}catch(e){}
 

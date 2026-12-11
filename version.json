@@ -267,9 +267,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "c4dd72b155d2b2e103467edf8d53a832a4e5f00cb083c27ef52dbad6fc920b69",
+ "indexSha256": "569ddf5c9df5b0c81a0a121b4d3422706c6e03d174a2087babe452ae3f922d50",
  "indexBytes": 1457090,
- "stamp": "orion-web-v482",
+ "stamp": "orion-web-v483",
  "buildDigest": "843df94e77e9",
  "updated": "2026-12-09T12:21:00.732Z"
 }

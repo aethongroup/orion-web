@@ -5576,7 +5576,7 @@ function drawOverview(){
  const o=$('#ovw');if(!o)return;const B=bounds();const q=($('#ovq',o).value||'').trim().toLowerCase();
  /* strip */
  const st=$('#ovstrip',o);st.innerHTML='';const sw=Math.min(190,Math.max(110,(B.W-140)/Math.max(nWs+1,4)));const sh=Math.round(sw*B.H/B.W);
- for(let i=0;i<nWs;i++){const c=document.createElement('div');c.className='ovws'+(i===curWs?' cur':'');c.style.width=sw+'px';c.style.height=sh+'px';c.tabIndex=0;c.dataset.i=i;c.setAttribute('role','button');c.setAttribute('aria-label',tn('ws_n',{n:i+1}));
+ for(let i=0;i<nWs;i++){const c=document.createElement('div');c.className='ovws'+(i===curWs?' cur':'');c.style.width=sw+'px';c.style.height=sh+'px';c.tabIndex=0;c.dataset.i=i;c.setAttribute('role','button');c.setAttribute('aria-label',tn('ws_n',{n:numF(i+1)}));
   const wl=document.createElement('div');wl.className='ovwl';c.appendChild(wl);
   const s=sw/B.W;WINS.filter(w=>w.ws===i&&!w.min).sort((a,b)=>(a.z||0)-(b.z||0)).forEach(w=>{const m=document.createElement('div');m.className='mw';Object.assign(m.style,{left:(w.x*s)+'px',top:(w.y*s)+'px',width:(w.w*s)+'px',height:(w.h*s)+'px'});const ic=document.createElement('i');m.appendChild(ic);wl.appendChild(m)});
   const n=document.createElement('span');n.className='ovn';n.textContent=i+1;c.appendChild(n);
@@ -5812,7 +5812,7 @@ CMDS.dnd=a=>{const v=a[0];if(v!=='on'&&v!=='off')throw new Error('usage: dnd on|
 function closePanels(){['ncp','qsp','cbp','spot','csheet','cap'].forEach(id=>{const e=$('#'+id);if(e)e.remove()});const c=$('#pcatch');if(c)c.remove()}
 function panelShell(id,cls){closePanels();const c=document.createElement('div');c.id='pcatch';c.onpointerdown=()=>closePanels();mxd().appendChild(c);const p=document.createElement('div');p.id=id;p.className='ppanel glass '+(cls||'');mxd().appendChild(p);return p}
 function toggleNC(){if($('#ncp')){closePanels();return}const p=panelShell('ncp');p.setAttribute('role','dialog');p.setAttribute('aria-label',t('nc_title'));drawNC();notifs().forEach(n=>n.read=true);save();updBell()}
-function fmtAgo(ts){const m=Math.round((Date.now()-ts)/60000);if(m<1)return t('n_now');if(m<60)return tn('n_ago',{n:m});return techTime(new Date(ts))}
+function fmtAgo(ts){const m=Math.round((Date.now()-ts)/60000);if(m<1)return t('n_now');if(m<60)return tn('n_ago',{n:numF(m)});return techTime(new Date(ts))}
 function drawNC(){const p=$('#ncp');if(!p)return;const L2=notifs();const loc=dtLoc();
  p.innerHTML='<div class="nch"><b>'+esc(t('nc_title'))+'</b><span class="grow"></span><button class="btn sm" id="ncdnd" aria-pressed="'+(dndOn()?'true':'false')+'">'+sv(dndOn()?'moon':'bell',14)+' '+esc(t('n_dnd'))+'</button><button class="btn sm" id="nccl">'+esc(t('n_clear'))+'</button></div>'
  +'<div class="ncf"><span>'+esc(t('n_focus'))+'</span>'+[['',t('f_none')]].concat(FOCUS.map(f=>[f[0],t(f[1])])).map(f=>'<button class="chip'+(mx('focus')===f[0]?' on':'')+'" data-f="'+f[0]+'">'+esc(f[1])+'</button>').join('')+'</div>'
@@ -5978,7 +5978,7 @@ function searchAll(raw){const q=raw.trim().toLowerCase();const R=[];const add=(c
  const ce=calcExpr(raw);if(ce!==null)add('sp_calc','= '+ce,t('sp_copyres'),sv('srch',18),()=>clipUse(ce,false),500);
  const cv=convert(raw);if(cv)add('sp_conv','= '+cv,t('sp_copyres'),sv('srch',18),()=>clipUse(cv,false),500);
  if(mx('s_apps'))Object.keys(APPDEF).forEach(id=>{const nm=t(APPDEF[id].k);add('sp_apps',nm,'',aic(id),()=>openApp(id),score(q,nm),'app:'+id,10)});
- if(mx('s_win'))WINS.forEach(w=>{const nm=w.title();if(!q)return;add('sp_win',nm,tn('ws_n',{n:w.ws+1}),aic(w.app),()=>{if(w.min)restore(w);else focus(w)},score(q,nm),null,8)});
+ if(mx('s_win'))WINS.forEach(w=>{const nm=w.title();if(!q)return;add('sp_win',nm,tn('ws_n',{n:numF(w.ws+1)}),aic(w.app),()=>{if(w.min)restore(w);else focus(w)},score(q,nm),null,8)});
  if(mx('s_set'))SETREG.forEach(s=>{const nm=t(s.k);const en=(L.en[s.k]||'');const sc=Math.max(score(q,nm),score(q,en),score(q,s.kw||'')*.8,score(q,t('cat_'+s.cat)||'')*.5);add('sp_set',nm,t('cat_'+s.cat),sv('gear',18),()=>openSettings(s.id),sc,null,6)});
  if(mx('s_act'))ACTIONS.forEach(a=>{add('sp_act',t(a[1]),'',sv(a[2],18),a[3],Math.max(score(q,t(a[1])),score(q,a[0])*.9),null,4)});
  if(q&&mx('s_clip'))clipItems().slice(0,30).forEach(x=>{add('sp_clip',x.t.slice(0,90),'',sv('clip',18),()=>clipUse(x.t,true),score(q,x.t)*.7)});
@@ -7530,7 +7530,7 @@ setTimeout(()=>{
           '<div class="smd"><b>'+esc(nm)+'</b><span>'+esc(desc)+'</span></div>'+
           '<button class="btn sm" data-pin="'+id+'">'+esc(t(on?'st_unpin':'st_pin'))+'</button>'+
           '<button class="btn sm go" data-open="'+id+'">'+esc(t('st_open'))+'</button></div>'}).join('');
-    b.innerHTML='<div class="bar"><input id="sq" type="search" placeholder="'+esc(t('st_search'))+'" value="'+esc(s.q)+'"><span class="nm2">'+esc(tn('st_count',{n:ids.length}))+'</span></div>'+
+    b.innerHTML='<div class="bar"><input id="sq" type="search" placeholder="'+esc(t('st_search'))+'" value="'+esc(s.q)+'"><span class="nm2">'+esc(tn('st_count',{n:numF(ids.length)}))+'</span></div>'+
       '<div class="snote">'+esc(t('st_note'))+'</div><div class="slist">'+(rows||'<div class="dim cnone">'+esc(t('sp_none'))+'</div>')+'</div>';
     var inp=b.querySelector('#sq');
     inp.oninput=function(){s.q=inp.value;var v=inp.value;win.render();var n=b.querySelector('#sq');if(n){n.focus();n.setSelectionRange(v.length,v.length)}};
@@ -7724,7 +7724,7 @@ setTimeout(()=>{
           '<span class="ln2">'+esc(langEnglish(c)!==langNative(c)?langEnglish(c):'')+(rtl?' · RTL':'')+'</span>'+
           (langProvText(c)?'<span class="ln4">'+esc(langProvText(c))+'</span>':'')+
           (langReviewedText(c)?'<span class="ln5">'+esc(langReviewedText(c))+'</span>':'')+
-          '<span class="ln3">'+esc(c==='en'?t('lng_source'):(s.tot?tn('lng_cover',{n:s.tr,m:s.tot}):''))+'</span>'+
+          '<span class="ln3">'+esc(c==='en'?t('lng_source'):(s.tot?tn('lng_cover',{n:numF(s.tr),m:numF(s.tot)}):''))+'</span>'+
           '</button>'}).join(''):'<div class="dim cnone">'+esc(t('sp_none'))+'</div>';
       host.querySelectorAll('.lngrow').forEach(function(b){b.onclick=function(){langSet(b.dataset.c)}});
     }

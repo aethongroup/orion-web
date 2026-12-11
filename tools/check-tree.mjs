@@ -1433,6 +1433,24 @@ try {
       (hidden.length ? '; hidden: ' + hidden.map((c) => c + ' (' + idx[c].blank + '/' + idx[c].tot + ' blank, ' + (share(c) * 100).toFixed(1) + '%)').join(', ') : ''));
   }
 }
+// 30. The packs have two shapes on purpose: the 96 machine-written ones are one line each, because every
+//     byte of indentation ships, and en.json and ar.json are hand-maintained so they stay readable. A tool
+//     that writes a pack with its own idea of indentation flattens the difference - on 2026-12-11 a fill
+//     re-indented all 95 packs it touched (a 91,946-line diff that changed nothing), and separately left
+//     en and ar minified, which is the opposite mistake in the same place. Neither shape can be left to
+//     whatever the last writer chose, so it is checked here.
+{
+  const dir = join(root, 'lang');
+  const readable = new Set(['en.json', 'ar.json']);
+  const flat = [], pretty = [];
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json') && n !== 'index.json')) {
+    const lines = readFileSync(join(dir, f), 'utf8').split('\n').length;
+    if (readable.has(f) ? lines < 2 : lines > 1) (readable.has(f) ? pretty : flat).push(f + ' (' + lines + ' lines)');
+  }
+  if (flat.length) fails.push('packs that are not one line each: ' + flat.slice(0, 6).join(', ') + (flat.length > 6 ? ' and ' + (flat.length - 6) + ' more' : ''));
+  if (pretty.length) fails.push('en.json/ar.json are hand-maintained and must stay readable, one key per line: ' + pretty.join(', '));
+  else console.log('check-tree: pack shape - ' + (readdirSync(dir).filter((n) => n.endsWith('.json') && n !== 'index.json').length - 2) + ' packs one line each, en and ar one key per line');
+}
 if (fails.length) {
   console.error('check-tree FAILED:');
   for (const f of fails) console.error(' - ' + f);

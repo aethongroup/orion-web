@@ -1802,7 +1802,11 @@ html.light .homegrid .hg,html.light .homegrid .hg span{color:#0b0d12;text-shadow
    labels measured 2.0:1 over the dark blue of wall 208 in the light theme, and white ones measured 4.1:1
    over its bright band in the dark theme. Launcher labels therefore keep white ink in both themes, and
    the shadow is what makes it read on a bright wall. Measured, not guessed: see tools/check-walls.mjs. */
-html.light .homegrid .hg span{color:#fff;text-shadow:0 0 1px #000,0 0 2px #000,0 1px 2px rgba(0,0,0,.98),0 0 5px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6)}
+/* The icon label is chrome, not a look's decoration, so its ink is the theme's: dark ink on a light
+   wallpaper, the theme's own ink in dark. It used to be forced white in light theme with a five-layer
+   black halo - the halo existed to make the wrong ink legible in a screenshot, and it measured 1.1:1.
+   Do not re-add a halo to fix a label: fix the ink. A faint light halo stays for busy wallpapers. */
+html.light .homegrid .hg span{color:var(--tx);text-shadow:0 1px 2px rgba(255,255,255,.55)}
 .homegrid[data-inkpending] .hg span{visibility:hidden}
 /* look 2's top bar is a dark glass pill; over a light wallpaper it read as a grey slab and its
    title text (--tx2, dark in light theme) disappeared into it. Same pill, light fill, in light theme. */

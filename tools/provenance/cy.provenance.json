@@ -541,6 +541,7 @@
 "power_on": "machine",
 "privacy": "machine",
 "prog_kind_app": "machine",
+"prog_launch_elsewhere": "agent",
 "prog_no_registry": "english-copy",
 "prog_where": "machine",
 "pw_balanced": "machine",

@@ -536,6 +536,7 @@
 "pl_ws_windows_other": "machine",
 "power_on": "machine",
 "privacy": "machine",
+"prog_launch_elsewhere": "agent",
 "prog_no_registry": "english-copy",
 "pw_balanced": "machine",
 "pw_perf": "machine",

@@ -48,6 +48,35 @@ for (const css of styleBlocks) {
   for (const r of flatRules(noComments)) if (r.sel && r.body) rules.push(r);
 }
 
+/* A shell that builds its CSS in JavaScript hides rules from a <style> scan, and that is where the
+   --acc typo lived for months: two rules painted nothing because the token did not exist, and no
+   check was looking. Every string literal in a script that looks like a rule body is scanned here
+   too. There is no selector to test, so only the reads and their declarations are checked - which is
+   the failure that matters for a typo. The count is printed every run, so the class of thing this
+   gate is looking at is visible rather than implied. */
+const scriptBlocks = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const builtStrings = [];
+for (const js of scriptBlocks) {
+  for (const m of js.matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
+    const lit = m[1] || m[2] || m[3] || '';
+    if (/\{[^{}]*[-a-z]+\s*:[^{}]*\}/.test(lit)) builtStrings.push(lit);
+  }
+}
+const builtReadList = [];
+/* a declaration can live in a script-built string too: html{--orion-r:var(--r,16px)} is how the
+   embedded app frame learns the shell's radius. Record those, or the gate reports a token that
+   exists as missing. */
+const builtDecls = [];
+for (const lit of builtStrings) {
+  for (const m of lit.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;}]+)/gi)) builtDecls.push([m[1], m[2]]);
+}
+for (const lit of builtStrings) {
+  for (const m of lit.matchAll(/var\(\s*(--[a-z0-9-]+)/gi)) {
+    builtReadList.push({ token: m[1], sel: '(script-built style string)', prop: '?' });
+  }
+}
+const builtReads = builtReadList.length;
+
 const COLOUR = /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|color-mix\(|oklch\(/i;
 const SKIN = /\[data-(look|glass|bar)\s*[=~]/;
 const LIGHT_PATH = /html\.light|:not\(\.light\)/;
@@ -60,6 +89,12 @@ const runtime = new Set([...html.matchAll(/setProperty\(\s*['"](--[a-z0-9-]+)['"
 
 const declared = new Map();      // token -> { light: [sel], dark: [sel], skin: [sel], any: [sel] }
 const reads = [];                // { token, sel, prop }
+for (const [tok, val] of builtDecls) {
+  const d = declared.get(tok) || { light: [], dark: [], skin: [], any: [], colour: false };
+  d.any.push('(script-built style string)');
+  if (COLOUR.test(val)) d.colour = true;
+  declared.set(tok, d);
+}
 
 for (const { sel, body } of rules) {
   for (const m of body.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+)/gi)) {
@@ -81,6 +116,8 @@ for (const { sel, body } of rules) {
     reads.push({ token: m[1], sel, prop: pm ? pm[1] : '?' });
   }
 }
+
+for (const r of builtReadList) reads.push(r);
 
 const fails = [];
 
@@ -125,6 +162,7 @@ const stale = baseline.filter(b => !skinFails.some(f => f.includes(b)));
 
 const colourTokens = [...declared.values()].filter(d => d.colour).length;
 console.log(`check-theme-tokens: ${rules.length} rules, ${declared.size} tokens (${colourTokens} colour), ${reads.length} var() reads`);
+console.log(`check-theme-tokens: ${builtStrings.length} script-built style strings scanned, ${builtReads} var() reads in them, ${runtime.size} tokens declared at runtime by setProperty`);
 for (const f of otherFails) console.log('  FAIL ' + f);
 for (const f of fresh) console.log('  FAIL ' + f);
 for (const b of stale) console.log(`  STALE baseline entry matches nothing any more, remove it: ${b}`);

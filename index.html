@@ -7741,7 +7741,7 @@ setTimeout(()=>{
         var s=langStats(c),rtl=langIsRtl(c);
         return '<button class="lngrow'+(c===S.lang?' on':'')+(c!=='en'&&s.pending>0?' part':'')+'" data-c="'+c+'">'+
           '<span class="ln1" data-tr="endonym" dir="'+(rtl?'rtl':'ltr')+'">'+esc(langNative(c))+'</span>'+
-          '<span class="ln2">'+esc(langEnglish(c)!==langNative(c)?langEnglish(c):'')+(rtl?' · RTL':'')+'</span>'+
+          '<span class="ln2">'+(rtl?'RTL':'')+'</span>'+
           (langProvText(c)?'<span class="ln4">'+esc(langProvText(c))+'</span>':'')+
           (langReviewedText(c)?'<span class="ln5">'+esc(langReviewedText(c))+'</span>':'')+
           '<span class="ln3">'+esc(c==='en'?t('lng_source'):(s.tot?tn('lng_cover',{n:numF(s.tr),m:numF(s.tot)}):''))+'</span>'+

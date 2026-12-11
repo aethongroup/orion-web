@@ -699,15 +699,18 @@ body:has(#vbadge) #installer[data-v="10"] .ibbar{padding-inline-start:118px}
 /* the system card keeps its dark glass in every look, so on the three light surfaces its
    own text tokens are the light ones; otherwise its labels take the look's dark text and
    sink into the card */
-html[data-look="3"] .mwc,html[data-look="6"] .mwc,html[data-look="9"] .mwc{--tx:#f2f5fa;--tx2:#c3cad6}
+/* the media card is dark in both themes by design, so its ink does not invert - it is declared in
+   both paths with the same values rather than left to inherit whichever skin the theme is carrying */
+html:not(.light)[data-look="3"] .mwc,html:not(.light)[data-look="6"] .mwc,html:not(.light)[data-look="9"] .mwc,
+html.light[data-look="3"] .mwc,html.light[data-look="6"] .mwc,html.light[data-look="9"] .mwc{--tx:#f2f5fa;--tx2:#c3cad6}
 html[data-look="3"] .homegrid .hg,html[data-look="3"] .homegrid .hg span,
 html[data-look="6"] .homegrid .hg,html[data-look="6"] .homegrid .hg span,
 html[data-look="9"] .homegrid .hg,html[data-look="9"] .homegrid .hg span{text-shadow:none}
 /* look 1 owns shape; the theme owns colour. The token block is split so a light user who picks
    look 1 gets paper and ink, not the dark terminal's glass. */
 html[data-look="1"]{--r:2px;--topbar:30px}
-html:not(.light)[data-look="1"]{--bg:#0a0b0f;--bg2:#101218;--glass:rgba(10,12,18,.92);--glass2:rgba(17,19,27,.96);--line:rgba(255,255,255,.22);--tx:#f2f4f8;--tx2:#9aa0ad}
-html.light[data-look="1"]{--bg:#f1f2f5;--bg2:#fbfbfd;--glass:rgba(255,255,255,.94);--glass2:rgba(248,249,252,.98);--line:rgba(10,20,50,.22);--tx:#101319;--tx2:#4d5567}
+html:not(.light)[data-look="1"]{--bg:#0a0b0f;--bg2:#101218;--glass:rgba(10,12,18,.92);--glass2:rgba(17,19,27,.96);--line:rgba(255,255,255,.22);--tx:#f2f4f8;--tx2:#9aa0ad;--wsh:6px 6px 0 rgba(0,0,0,.55)}
+html.light[data-look="1"]{--bg:#f1f2f5;--bg2:#fbfbfd;--glass:rgba(255,255,255,.94);--glass2:rgba(248,249,252,.98);--line:rgba(10,20,50,.22);--tx:#101319;--tx2:#4d5567;--wsh:6px 6px 0 rgba(10,20,50,.14)}
 html[data-look="1"] #wall{background:#0a0b0f!important;filter:none!important}
 html[data-look="1"] #wall:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--acRGB),.16),transparent 45%),repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px)}
 html[data-look="1"] #wall svg.const{opacity:0}
@@ -767,7 +770,11 @@ html[data-look="2"] #shelf{border-radius:28px;bottom:84px;left:20px;right:20px}
 html[data-look="2"] .lgrid2{gap:12px 6px}
 
 /* 3 DAYLIGHT - light cool surfaces, dark type, crisp 1px */
-html[data-look="3"]{--r:12px;--bg:#eef1f7;--bg2:#ffffff;--glass:rgba(255,255,255,.74);--glass2:rgba(255,255,255,.94);--line:rgba(15,23,42,.13);--tx:#0d1526;--tx2:#5a6478}
+/* look 3 is a light design; the theme still owns colour, so it gets a designed dark variant.
+   Geometry (--r 12px), type and accent are the look's and do not move; only surfaces and ink invert. */
+html[data-look="3"]{--r:12px}
+html.light[data-look="3"]{--bg:#eef1f7;--bg2:#ffffff;--glass:rgba(255,255,255,.74);--glass2:rgba(255,255,255,.94);--line:rgba(15,23,42,.13);--tx:#0d1526;--tx2:#5a6478}
+html:not(.light)[data-look="3"]{--bg:#11151c;--bg2:#171c25;--glass:rgba(24,29,38,.78);--glass2:rgba(28,34,44,.92);--line:rgba(255,255,255,.14);--tx:#eaf0f8;--tx2:#9aa7bb}
 html[data-look="3"] #wall{background:radial-gradient(ellipse at 18% 12%,#cdd9f5 0,transparent 55%),radial-gradient(ellipse at 88% 84%,#d3f0ff 0,transparent 55%),#eef1f7!important;filter:none!important}
 html[data-look="3"] #wall svg.const{opacity:.18;filter:invert(1)}
 html[data-look="3"] .topbar{background:rgba(255,255,255,.8);border-bottom:1px solid rgba(15,23,42,.13);color:#0d1526;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
@@ -793,9 +800,32 @@ html[data-look="3"] .calc .keys button{background:rgba(15,23,42,.06)}
 html[data-look="3"] #shelf{background:rgba(255,255,255,.96);border:1px solid rgba(15,23,42,.12);box-shadow:0 20px 60px rgba(20,30,60,.18)}
 html[data-look="3"] .sh-w{background:rgba(15,23,42,.05)}
 html[data-look="3"] .set .ust{background:rgba(15,23,42,.05)}
+/* look 3 at night: same 12px geometry, same type, same accent; the white surfaces become the card the
+   light design puts them on and the ink inverts. Nothing here changes shape. */
+html:not(.light)[data-look="3"] #surf[data-m="pill"]{background:rgba(28,34,44,.92);border-color:rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.42);color:#eaf0f8}
+html:not(.light)[data-look="3"] .win{background:#171c25;border-color:rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+html:not(.light)[data-look="3"] .win.focus{border-color:rgba(var(--acRGB),.7);box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1px rgba(var(--acRGB),.35)}
+html:not(.light)[data-look="3"] .topbar{background:rgba(23,28,37,.88);border-bottom-color:rgba(255,255,255,.12);color:#eaf0f8}
+html:not(.light)[data-look="3"] .tb{background:#1b2029;border-bottom-color:rgba(255,255,255,.10)}
+html:not(.light)[data-look="3"] .wb{color:#eaf0f8}
+html:not(.light)[data-look="3"] .inp{background:rgba(255,255,255,.06)}
+html:not(.light)[data-look="3"] .frow:active{background:rgba(255,255,255,.07)}
+html:not(.light)[data-look="3"] .frow,html:not(.light)[data-look="3"] .nrow{border-bottom-color:rgba(255,255,255,.08)}
+html:not(.light)[data-look="3"] .apphdr{border-bottom-color:rgba(255,255,255,.09)}
+html:not(.light)[data-look="3"] .mcard{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10)}
+html:not(.light)[data-look="3"] .bar,html:not(.light)[data-look="3"] .bigbar{background:rgba(255,255,255,.12)}
+html:not(.light)[data-look="3"] .calc .scr{background:rgba(255,255,255,.06)}
+html:not(.light)[data-look="3"] .calc .keys button{background:rgba(255,255,255,.07)}
+html:not(.light)[data-look="3"] #shelf{background:rgba(23,28,37,.96);border-color:rgba(255,255,255,.10);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+html:not(.light)[data-look="3"] .sh-w{background:rgba(255,255,255,.06)}
+html:not(.light)[data-look="3"] .set .ust{background:rgba(255,255,255,.06)}
 
 /* 4 MONO - greyscale surfaces, one accent, mono chrome type */
-html[data-look="4"]{--r:10px;--bg:#0c0c0d;--bg2:#141416;--glass:rgba(20,20,22,.80);--glass2:rgba(26,26,29,.90);--line:rgba(255,255,255,.12);--tx:#f0f0f0;--tx2:#8b8b8f;--wallA:#2a2a2c;--wallB:#3a3a3d;--wallC:#141416}
+/* look 4 is a dark greyscale design; the theme owns colour, so it gets a designed light variant.
+   Geometry (--r 10px), the mono chrome type and the single accent do not move; grey surfaces invert. */
+html[data-look="4"]{--r:10px}
+html:not(.light)[data-look="4"]{--bg:#0c0c0d;--bg2:#141416;--glass:rgba(20,20,22,.80);--glass2:rgba(26,26,29,.90);--line:rgba(255,255,255,.12);--tx:#f0f0f0;--tx2:#8b8b8f;--wallA:#2a2a2c;--wallB:#3a3a3d;--wallC:#141416;--wsh:0 20px 50px rgba(0,0,0,.6)}
+html.light[data-look="4"]{--bg:#f2f2f3;--bg2:#ffffff;--glass:rgba(255,255,255,.82);--glass2:rgba(248,248,249,.92);--line:rgba(0,0,0,.14);--tx:#141416;--tx2:#5f5f63;--wallA:#e6e6e8;--wallB:#d8d8db;--wallC:#f0f0f1;--wsh:0 20px 50px rgba(20,20,25,.16)}
 html[data-look="4"] #wall{background:radial-gradient(ellipse at 22% 16%,#2e2e31 0,transparent 58%),radial-gradient(ellipse at 82% 82%,#3d3d41 0,transparent 55%),#0b0b0c!important;filter:grayscale(1) contrast(1.05)!important}
 html[data-look="4"] #wall svg.const{opacity:.22;filter:grayscale(1)}
 html[data-look="4"] .topbar{background:rgba(14,14,15,.92);border-bottom:1px solid rgba(255,255,255,.12);font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -815,6 +845,24 @@ html[data-look="4"] .mcard{background:#1b1b1e;border-color:rgba(255,255,255,.08)
 html[data-look="4"] .gl{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#8b8b8f}
 html[data-look="4"] #shelf{background:#1a1a1d;border:1px solid rgba(255,255,255,.14)}
 html[data-look="4"] .sh-w{background:#212124}
+/* look 4 in daylight: the same greyscale design printed on paper. Grey surfaces invert, ink goes dark,
+   the accent and the 10px geometry stay exactly where they are. */
+html.light[data-look="4"] #wall{background:radial-gradient(ellipse at 22% 16%,#e6e6e9 0,transparent 58%),radial-gradient(ellipse at 82% 82%,#d9d9dd 0,transparent 55%),#f4f4f5!important}
+html.light[data-look="4"] .topbar{background:rgba(246,246,247,.94);border-bottom-color:rgba(0,0,0,.12)}
+html.light[data-look="4"] .widget .big{color:#141416}
+html.light[data-look="4"] .sbtn,html.light[data-look="4"] .lbtn{background:#ffffff;border-color:rgba(0,0,0,.14)}
+html.light[data-look="4"] #surf[data-m="pill"]{background:#ffffff;border-color:rgba(0,0,0,.14);box-shadow:0 10px 30px rgba(20,20,25,.14)}
+html.light[data-look="4"] .win{background:#ffffff;border-color:rgba(0,0,0,.12);box-shadow:var(--wsh)}
+html.light[data-look="4"] .tb{background:#f4f4f5;border-bottom-color:rgba(0,0,0,.10)}
+html.light[data-look="4"] .dot.c,html.light[data-look="4"] .dot.m,html.light[data-look="4"] .dot.x{background:#b8b8bd}
+html.light[data-look="4"] .tb .tt{color:#2a2a2e}
+html.light[data-look="4"] .frow,html.light[data-look="4"] .apphdr{border-bottom-color:rgba(0,0,0,.08)}
+html.light[data-look="4"] .nrow.on{background:rgba(0,0,0,.06)}
+html.light[data-look="4"] .set h4{color:#5f5f63}
+html.light[data-look="4"] .mcard{background:#f6f6f7;border-color:rgba(0,0,0,.08)}
+html.light[data-look="4"] .gl{color:#5f5f63}
+html.light[data-look="4"] #shelf{background:#ffffff;border-color:rgba(0,0,0,.12)}
+html.light[data-look="4"] .sh-w{background:#f2f2f3}
 
 /* 5 OLED - true black, hairline borders, no glow */
 html[data-look="5"]{--r:8px;--bg:#000;--bg2:#050506;--glass:rgba(0,0,0,.72);--glass2:rgba(9,9,11,.86);--line:rgba(255,255,255,.13);--tx:#f4f5f7;--tx2:#82868d}
@@ -1754,7 +1802,11 @@ html.light .homegrid .hg,html.light .homegrid .hg span{color:#0b0d12;text-shadow
    labels measured 2.0:1 over the dark blue of wall 208 in the light theme, and white ones measured 4.1:1
    over its bright band in the dark theme. Launcher labels therefore keep white ink in both themes, and
    the shadow is what makes it read on a bright wall. Measured, not guessed: see tools/check-walls.mjs. */
-html.light .homegrid .hg span{color:#fff;text-shadow:0 0 1px #000,0 0 2px #000,0 1px 2px rgba(0,0,0,.98),0 0 5px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6)}
+/* The icon label is chrome, not a look's decoration, so its ink is the theme's: dark ink on a light
+   wallpaper, the theme's own ink in dark. It used to be forced white in light theme with a five-layer
+   black halo - the halo existed to make the wrong ink legible in a screenshot, and it measured 1.1:1.
+   Do not re-add a halo to fix a label: fix the ink. A faint light halo stays for busy wallpapers. */
+html.light .homegrid .hg span{color:var(--tx);text-shadow:0 1px 2px rgba(255,255,255,.55)}
 .homegrid[data-inkpending] .hg span{visibility:hidden}
 /* look 2's top bar is a dark glass pill; over a light wallpaper it read as a grey slab and its
    title text (--tx2, dark in light theme) disappeared into it. Same pill, light fill, in light theme. */
@@ -2671,13 +2723,13 @@ html.light[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(255,255,255,.
 html[data-glass] #menu,html[data-glass] #launcher,html[data-glass] .glass:not(#mdock){
  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--gr),var(--gdk)!important;background-blend-mode:normal,soft-light,normal;
  -webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));
- border:1px solid rgba(255,255,255,.10)!important;
- box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 18px var(--gglow),var(--gsh)!important}
+ border-color:rgba(255,255,255,.10)!important;
+ box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 18px var(--gglow),var(--wsh,var(--gsh))!important}
 html[data-glass] .win{
  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 30%),var(--gr),rgba(14,18,28,var(--gwin))!important;
  -webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));
- border:1px solid rgba(255,255,255,.12)!important;
- box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 22px var(--gglow),var(--gsh)!important}
+ border-color:rgba(255,255,255,.12)!important;
+ box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 22px var(--gglow),var(--wsh,var(--gsh))!important}
 html[data-glass] #menu{box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 18px var(--gglow),0 24px 54px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35)!important}
 html[data-glass] .win .st3,html[data-glass] .win .st3s,html[data-glass] .win .st3m{background:transparent!important}
 html.light[data-glass] #menu,html.light[data-glass] #launcher,html.light[data-glass] .glass:not(#mdock){
@@ -9033,15 +9085,17 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
       English reason for the console; the code beside it lets this line speak the shell's language. */
    var bad=(typeof PROGS!=='undefined'&&PROGS.bad)?PROGS.bad:[];
    if(bad.length){
-    var why={not_a_file:ar()?'ليس ملفًّا':'not a file',bad_json:ar()?'JSON غير صالح':'not valid JSON',
-     not_object:ar()?'ليس كائن JSON':'not a JSON object',no_id:ar()?'بلا معرّف':'no id',
-     builtin:ar()?'معرّفه لتطبيق مدمج':'its id is a built-in app',no_name:ar()?'بلا اسم':'no name',
-     exec_missing:ar()?'برنامجه غير موجود على القرص':'its program is not on disk'};
+    /* the reasons are pack strings now (prog_bad_*). Five of them are subjectless fragments - "no id",
+       "not a JSON file" - so they only ever go in the reason slot beside the file name, never on their
+       own; the code beside each entry in progScan picks which one. An unknown code keeps the English
+       reason rather than inventing a key. */
+    var whyKey={not_a_file:'prog_bad_not_file',bad_json:'prog_bad_not_json',not_object:'prog_bad_not_object',
+     no_id:'prog_bad_no_id',builtin:'prog_bad_builtin',no_name:'prog_bad_no_name',exec_missing:'prog_bad_not_on_disk'};
     /* at the top of the list, not the bottom: a skipped program is a warning, and the list is long
        enough that a line at its end is a line nobody sees */
-    h='<div class="smsec"><b>'+esc(ar()?'لم تُحمَّل':'Not loaded')+'</b><span>'+bad.length+'</span></div>'+
+    h='<div class="smsec"><b>'+esc(t('prog_bad_title'))+'</b><span>'+bad.length+'</span></div>'+
      '<div class="smbad">'+bad.map(function(b){
-      return '<div class="b"><span class="f">'+esc(b[0])+'</span><span class="r">'+esc(why[b[2]]||b[1])+'</span></div>'}).join('')+'</div>'+h;
+      return '<div class="b"><span class="f">'+esc(b[0])+'</span><span class="r">'+esc(whyKey[b[2]]?t(whyKey[b[2]]):b[1])+'</span></div>'}).join('')+'</div>'+h;
    }
    wrap.innerHTML=h;
    moreBelow();

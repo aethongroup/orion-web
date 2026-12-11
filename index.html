@@ -3794,7 +3794,7 @@ if(K==='lang'){
   '<div style="margin-top:14px">'+['erase','keep'].map(m=>'<button class="opt '+(inst.mode===m?'on':'')+'" data-m="'+m+'"><span class="rd"></span><span>'+esc(t(m==='erase'?'d_erase':'d_keep'))+'<small>'+esc(t(m==='erase'?'d_erase_s':'d_keep_s'))+'</small></span></button>').join('')+'</div>'+
   '<label class="lbl">'+esc(t('d_size'))+': <b id="szv">'+inst.size+' GB</b></label><input type="range" id="sz" min="8" max="'+d.total+'" value="'+inst.size+'" style="width:100%;accent-color:var(--ac)"><div class="partbar" id="pbar"></div>';
   const bar=()=>{const p=Math.round(inst.size/d.total*100);$('#pbar').innerHTML='<i style="width:'+p+'%;background:var(--ac)">'+esc(t('d_sys'))+'</i><i style="width:'+(100-p)+'%;background:rgba(255,255,255,.12)">'+(p<100?esc(inst.mode==='keep'?t('d_data'):t('d_free')):'')+'</i>'};bar();
-  $('#sz').oninput=e=>{inst.size=+e.target.value;$('#szv').textContent=inst.size+' GB';bar()};
+  $('#sz').oninput=e=>{inst.size=+e.target.value;$('#szv').textContent=numF(inst.size)+' GB';bar()};
   ib.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{inst.disk=+b.dataset.d;renderInst()});ib.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{inst.mode=b.dataset.m;renderInst()});foot(t('next'))}
  else if(K==='user'){
   ib.innerHTML='<h2>'+esc(t('u_title'))+'</h2><p class="sub">'+esc(t('u_sub'))+'</p>'+
@@ -3808,7 +3808,7 @@ if(K==='lang'){
   foot(t('next'))}
  else if(K==='review'){
   const d=DISKS()[inst.disk];
-  ib.innerHTML='<h2>'+esc(t('r_title'))+'</h2><p class="sub">'+esc(t('r_sub'))+'</p>'+[[t('r_lang'),lname(inst.lang)],[t('r_disk'),d.name+' · '+inst.size+' GB'],[t('r_mode'),t(inst.mode==='erase'?'d_erase':'d_keep')],[t('r_user'),inst.name+' ('+inst.uname+')'],[t('r_host'),inst.host],[t('r_pass'),inst.pass?t('r_pass_y'):t('r_pass_n')]].map(r=>'<div class="sumrow"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('');
+  ib.innerHTML='<h2>'+esc(t('r_title'))+'</h2><p class="sub">'+esc(t('r_sub'))+'</p>'+[[t('r_lang'),lname(inst.lang)],[t('r_disk'),d.name+' · '+numF(inst.size)+' GB'],[t('r_mode'),t(inst.mode==='erase'?'d_erase':'d_keep')],[t('r_user'),inst.name+' ('+inst.uname+')'],[t('r_host'),inst.host],[t('r_pass'),inst.pass?t('r_pass_y'):t('r_pass_n')]].map(r=>'<div class="sumrow"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('');
   foot(t('install'))}
  else if(K==='install'){
   ib.innerHTML='<h2>'+esc(t('i_title'))+'</h2><p class="sub">'+esc(t('i_sub'))+'</p><div class="stepn" id="istepn"></div><div class="bigbar"><i id="ip"></i></div><div style="display:flex;justify-content:space-between;font-size:.85em;color:var(--tx2);margin-top:6px"><span id="ipt">0%</span><span id="ips"></span></div><div class="logline" id="ilog"></div><ul class="istate" id="isl">'+[1,2,3,4,5,6,7,8].map(i=>'<li id="is'+i+'"><span class="mk"></span>'+esc(t('s'+i))+'</li>').join('')+'</ul>';
@@ -4679,13 +4679,13 @@ function renderMon(w){
  const upd=async()=>{if(!b.isConnected)return;
   const cv=$('#mc',b);if(!cv)return;const dpr=devicePixelRatio||1;const cw=cv.clientWidth;cv.width=cw*dpr;cv.height=64*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,cw,64);
   g.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()||'#7c8cff';g.lineWidth=2;g.beginPath();const mx=Math.max(50,...lagHist);lagHist.forEach((v,i)=>{const x=i/89*cw,y=62-(v/mx)*58;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
-  const cur=lagHist.length?lagHist[lagHist.length-1]:0;$('#mcl').textContent=Math.round(cur)+' ms';$('#mcm').textContent='max '+Math.round(Math.max(0,...lagHist))+' ms';
+  const cur=lagHist.length?lagHist[lagHist.length-1]:0;$('#mcl').textContent=numF(Math.round(cur))+' ms';$('#mcm').textContent='max '+numF(Math.round(Math.max(0,...lagHist)))+' ms';
   const hp=performance.memory;const kv=(k,v)=>'<div class="kv"><span>'+esc(k)+'</span><span>'+esc(v)+'</span></div>';
   $('#mm').innerHTML=kv(t('m_ram'),navigator.deviceMemory?'≥ '+numF(navigator.deviceMemory)+' GB':t('m_na'))+(hp?'<div class="bar"><i style="width:'+Math.round(hp.usedJSHeapSize/hp.jsHeapSizeLimit*100)+'%"></i></div>'+kv(t('m_heap'),fmtB(hp.usedJSHeapSize)+' / '+fmtB(hp.jsHeapSizeLimit)):kv(t('m_heap'),t('m_na')));
   let est={usage:0,quota:0};try{est=await navigator.storage.estimate()}catch(e){}const used=bytesUsed();
-  $('#md').innerHTML=kv(t('m_disk_used'),fmtB(used)+' / '+S.disk.size+' GB')+'<div class="bar"><i style="width:'+Math.max(1,Math.min(100,used/(S.disk.size*1073741824)*100))+'%"></i></div>'+kv(t('m_quota'),est.quota?fmtB(est.usage)+' / '+fmtB(est.quota):t('m_na'));
+  $('#md').innerHTML=kv(t('m_disk_used'),fmtB(used)+' / '+numF(S.disk.size)+' GB')+'<div class="bar"><i style="width:'+Math.max(1,Math.min(100,used/(S.disk.size*1073741824)*100))+'%"></i></div>'+kv(t('m_quota'),est.quota?fmtB(est.usage)+' / '+fmtB(est.quota):t('m_na'));
   const c=navigator.connection;
-  $('#ms').innerHTML=kv(t('m_ver'),'ORION '+VER)+kv(t('m_host'),S.disk.host)+kv(t('m_cores'),navigator.hardwareConcurrency||t('m_na'))+kv(t('m_up'),fmtUp(upSec()))+kv(t('m_boots'),S.boots)+kv(t('m_net'),(navigator.onLine?t('m_online'):t('m_offline'))+(c&&c.effectiveType?' · '+c.effectiveType:''))+kv(t('m_batt'),battTxt||t('m_na'));
+  $('#ms').innerHTML=kv(t('m_ver'),'ORION '+VER)+kv(t('m_host'),S.disk.host)+kv(t('m_cores'),navigator.hardwareConcurrency?numF(navigator.hardwareConcurrency):t('m_na'))+kv(t('m_up'),fmtUp(upSec()))+kv(t('m_boots'),numF(S.boots))+kv(t('m_net'),(navigator.onLine?t('m_online'):t('m_offline'))+(c&&c.effectiveType?' · '+c.effectiveType:''))+kv(t('m_batt'),battTxt||t('m_na'));
   $('#mp').innerHTML='<tr><th>'+esc(t('m_pid'))+'</th><th>'+esc(t('f_name'))+'</th><th>'+esc(t('m_up'))+'</th><th></th></tr><tr><td>1</td><td>orion-init</td><td>'+fmtUp(upSec())+'</td><td></td></tr>'+WINS.map(x=>'<tr><td>'+x.id+'</td><td>'+esc(t(APPDEF[x.app].k))+'</td><td>'+fmtUp(Math.floor((Date.now()-x.born)/1000))+'</td><td>'+(x===w?'':'<button class="btn sm" data-k="'+x.id+'">'+esc(t('m_end'))+'</button>')+'</td></tr>').join('');
   b.querySelectorAll('[data-k]').forEach(k=>k.onclick=()=>{const x=WINS.find(o=>String(o.id)===k.dataset.k);if(x)closeWin(x);upd()})};
  upd();const iv=setInterval(upd,1000);w.clean.push(()=>clearInterval(iv))}
@@ -5849,7 +5849,7 @@ function drawNC(){const p=$('#ncp');if(!p)return;const L2=notifs();const loc=dtL
  const d=new Date(),y=d.getFullYear(),mo=d.getMonth();const first=new Date(y,mo,1).getDay();const dim=new Date(y,mo+1,0).getDate();
  const wd=[...Array(7)].map((_,i)=>new Date(2023,0,1+i).toLocaleDateString(loc,{weekday:'narrow'}));
  let h='<div class="calh">'+d.toLocaleDateString(loc,{month:'long',year:'numeric'})+'</div><div class="calg">'+wd.map(x=>'<i class="wd">'+esc(x)+'</i>').join('');
- for(let i=0;i<first;i++)h+='<i></i>';for(let i=1;i<=dim;i++)h+='<i class="'+(i===d.getDate()?'today':'')+'">'+i+'</i>';
+ for(let i=0;i<first;i++)h+='<i></i>';for(let i=1;i<=dim;i++)h+='<i class="'+(i===d.getDate()?'today':'')+'">'+numF(i)+'</i>';
  $('#ncc',p).innerHTML=h+'</div>'}
 /* ---------- quick settings ---------- */
 function toggleQS(){if($('#qsp')){closePanels();return}const p=panelShell('qsp');p.setAttribute('role','dialog');p.setAttribute('aria-label',t('qs_title'));drawQS()}
@@ -6130,7 +6130,7 @@ info('dev','sys','s3_dev','computer name host',()=>S.disk.host);
 btn('devr','sys','s3_rename','rename host',async()=>{const n=await modal({title:t('s3_dev'),input:true,ok:t('s3_save')});if(n&&n.trim()){S.disk.host=n.trim().replace(/\s+/g,'-');save();buildChrome();toast(t('st_saved'))}});
 info('cpu','sys','s3_cpu','processor cores',()=>cnt(navigator.hardwareConcurrency||1,'cores'));
 info('mem','sys','s3_mem','memory ram',()=>navigator.deviceMemory?(navigator.deviceMemory+' GB'):t('not_reported_by_this_browser'));
-info('disk','sys','s3_disk','storage disk',()=>S.disk.name+' · '+(S.disk.size>100000?fmtB(S.disk.size):S.disk.size+' GB'));
+info('disk','sys','s3_disk','storage disk',()=>S.disk.name+' · '+(S.disk.size>100000?fmtB(S.disk.size):numF(S.disk.size)+' GB'));
 info('upt','sys','s3_uptime','uptime',()=>fmtUp(upSec()));
 btn('upd','sys','s3_chk','update check',()=>checkUpdate(true),'s3_upd_d');
 btn('restart','sys','s3_restart','reboot',()=>reboot());
@@ -6941,7 +6941,7 @@ function repairScan(){
  if(bad&&typeof WINS!=='undefined'){for(const w of WINS.slice())if(!w.el||!w.el.isConnected)WINS=WINS.filter(x=>x!==w)}
  const d=drafts();let stale=0;for(const k in d){if(!node(k)){delete d[k];stale++}}
  if(stale)saveDrafts(d);out.push([t('rp_draft'),stale?t('rp_fixed')+' ('+stale+')':t('rp_ok'),true]);
- out.push([t('rp_store'),fmtB(fsUsed())+' / '+(S.disk.size>100000?fmtB(S.disk.size):S.disk.size+' GB'),true]);
+ out.push([t('rp_store'),fmtB(fsUsed())+' / '+(S.disk.size>100000?fmtB(S.disk.size):numF(S.disk.size)+' GB'),true]);
  return out}
 function repairPanel(){
  const p=panelShell('rpp','rpp');if(!p)return;const rows=repairScan();
@@ -7938,7 +7938,7 @@ registerStrings({
  window.instExtra=function(K,ib,foot){
   if(K!=='preflight')return typeof prev==='function'?prev(K,ib,foot):false;
   const d0=DISKS()[inst.disk]||{name:'disk'};
-  const sum=[[t('r_lang'),lname(inst.lang)],[t('r_disk'),(d0.name||'')+' · '+inst.size+' GB'],[t('r_mode'),t(inst.mode==='erase'?'d_erase':'d_keep')],[t('r_user'),inst.name+' ('+inst.uname+')'],[t('r_host'),inst.host],[t('r_pass'),inst.pass?t('r_pass_y'):t('r_pass_n')]];
+  const sum=[[t('r_lang'),lname(inst.lang)],[t('r_disk'),(d0.name||'')+' · '+numF(inst.size)+' GB'],[t('r_mode'),t(inst.mode==='erase'?'d_erase':'d_keep')],[t('r_user'),inst.name+' ('+inst.uname+')'],[t('r_host'),inst.host],[t('r_pass'),inst.pass?t('r_pass_y'):t('r_pass_n')]];
   ib.innerHTML='<div class="pfw"><div class="pfl2"><h2>'+esc(t('pf_title'))+'</h2><p class="sub">'+esc(t('pf_sub'))+'</p><div class="pfl" id="pfl"></div><div class="pfn" id="pfn"></div><button class="btn" id="pfre">'+esc(t('pf_rerun'))+'</button></div><div class="pfs">'+sum.map(r=>'<div class="sumrow"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('')+'</div></div>';
   let blocked=false;
   const row=(k,state,detail)=>{const li=document.createElement('div');li.className='pfr '+state;

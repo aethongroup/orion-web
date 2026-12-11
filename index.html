@@ -3095,14 +3095,17 @@ let S=null;
 /* a language loaded at runtime is not in L yet on the first tick: fall back to English, then to the key,
    never throw - a missing dictionary used to crash the desktop build and leave an empty login screen */
 /* The translation floor. A key is looked up in the reader's pack, then in English, and if it is in neither -
-   or if what arrived is not a key at all - the answer is the key wrapped in brackets, never the word
+   or if what arrived is not a key at all - the answer is the key in double square brackets, never the word
    "undefined" and never a bare key. "undefined" on a button reads as a rendering artefact and a bare key reads
    like a label; brackets read as a gap in a screenshot, in every language, without a console open.
+   ASCII brackets and not the mathematical ones: U+27E6/U+27E7 are drawn by whatever system font happens to
+   have them, because no face we ship carries that range, so on a device without one the marker becomes a
+   missing-glyph box - which looks like a font bug and gets ignored faster than the word "undefined" did.
    tools/check-t-keys.mjs refuses a tree where either can happen, so this is the last line of defence. */
 const t=k=>{const d=(L&&L[S&&S.lang||'en'])||(L&&L.en)||{};const e=(L&&L.en)||{};
  if(typeof k==='number')k=String(k);
- if(typeof k!=='string'||!k)return '\u27e6'+String(k)+'\u27e7';
- return d[k]??e[k]??('\u27e6'+k+'\u27e7')};
+ if(typeof k!=='string'||!k)return '[['+String(k)+']]';
+ return d[k]??e[k]??('[['+k+']]')};
 /* Window insets, measured and logged. The shell pads with env(safe-area-inset-*) in 44 places, so the
    number the safe-area gate reads has to be the same number the CSS uses. JS cannot read env() directly,
    so a hidden probe element carrying those paddings is measured instead. In an Android WebView at the

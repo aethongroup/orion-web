@@ -2794,6 +2794,13 @@ html.light[data-glass] #launcher{background:linear-gradient(180deg,rgba(255,255,
 @media (max-width:800px){#mdock .tb-tray-controls .tbtn>span{display:none}#mdock .tb-clock-display{min-width:0}}
 /* the phone bar stays sparse, but the notification centre has no other way in on a phone: no edge
    gesture, no widget, and the clock is not wired - measured at 360x740. So the bell keeps its place. */
+/* On a phone the dock holds more than 360 can fit: content measured 341px in a 334px box, and the
+   tray bell was 24px of that. The bell is a duplicate of the control beside it - the dock clock
+   already carries onclick=toggleNC with role=button and the same aria-label - so tapping the time
+   opens the notification centre in one step, from the same dock. The language button is not a
+   duplicate: its only other route is Settings > Personalisation > Change language, two steps, so it
+   stays and the bell goes. */
+@media (max-width:430px){#mdock #tbell{display:none}}
 @media (max-width:720px){#mdock .tb-tray-controls .tbtn:not(.clock):not(#tbell){display:none}#mdock .tb-pins{overflow-x:auto;overflow-y:hidden;flex:0 0 auto}#mdock .tb-start{flex:0 0 auto}#mdock .tb-clock-display{display:block}}
 </style>
 <script>
@@ -5816,7 +5823,19 @@ function banner(it){let box=$('#nbanner');if(!box){box=document.createElement('d
  b.onclick=()=>{close();it.read=true;save();updBell();if(APPDEF[it.app])openApp(it.app)};
  box.appendChild(b)}
 function unread(){return notifs().filter(n=>!n.read).length}
-function updBell(){const e=$('#tbell');if(!e)return;const u=unread();e.innerHTML=sv(dndOn()?'moon':'bell',16)+(u?'<i class="bdg2">'+(u>9?'9+':u)+'</i>':'');e.classList.toggle('dnd',dndOn())}
+/* The dock clock is meant to open the notification shade - its CSS already draws a pointer and the
+   wiring in buildChrome names #mdock .tb-clock - but buildChrome runs before the dock exists, so at
+   first boot the handler landed on nothing and a tap on the time did nothing at all. Measured at 360:
+   the element was there, 41x20, with no onclick, no role and no aria-label. Wiring it here, where it
+   runs after every build and guards itself, is what makes the bell a duplicate rather than a route. */
+function wireDockClock(){try{
+  var k=document.querySelector('#mdock .tb-clock')||document.querySelector('#mdock .tb-clock-display');
+  if(!k||k.__ncWired)return;
+  k.__ncWired=1;k.style.cursor='pointer';
+  k.onclick=function(){if(typeof toggleNC==='function')toggleNC()};
+  k.setAttribute('role','button');k.setAttribute('aria-label',t('nc_title'));
+}catch(e){}}
+function updBell(){wireDockClock();const e=$('#tbell');if(!e)return;const u=unread();e.innerHTML=sv(dndOn()?'moon':'bell',16)+(u?'<i class="bdg2">'+(u>9?'9+':u)+'</i>':'');e.classList.toggle('dnd',dndOn())}
 /* the bell icons: the shell's sv() set may not hold them, so draw our own */
 const sv=function(n,s,sw){const P={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',clip:'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2"/>',sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.4-4.4"/><circle cx="12" cy="17" r="1.5"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',bri:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',net:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>',pow:'<path d="M12 3v9"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/>',rec:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',pin:'<path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M12 12v8"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',apps:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'};
  if(P[n]){s=s||22;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>'}return svg(n,s,sw)};

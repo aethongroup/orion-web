@@ -4692,7 +4692,7 @@ function renderMon(w){
   $('#md').innerHTML=kv(t('m_disk_used'),fmtB(used)+' / '+numF(S.disk.size)+' GB')+'<div class="bar"><i style="width:'+Math.max(1,Math.min(100,used/(S.disk.size*1073741824)*100))+'%"></i></div>'+kv(t('m_quota'),est.quota?fmtB(est.usage)+' / '+fmtB(est.quota):t('m_na'));
   const c=navigator.connection;
   $('#ms').innerHTML=kv(t('m_ver'),'ORION '+VER)+kv(t('m_host'),S.disk.host)+kv(t('m_cores'),navigator.hardwareConcurrency?numF(navigator.hardwareConcurrency):t('m_na'))+kv(t('m_up'),fmtUp(upSec()))+kv(t('m_boots'),numF(S.boots))+kv(t('m_net'),(navigator.onLine?t('m_online'):t('m_offline'))+(c&&netGen(c.effectiveType)?' · '+netGen(c.effectiveType):''))+kv(t('m_batt'),battTxt||t('m_na'));
-  $('#mp').innerHTML='<tr><th>'+esc(t('m_pid'))+'</th><th>'+esc(t('f_name'))+'</th><th>'+esc(t('m_up'))+'</th><th></th></tr><tr><td>1</td><td>orion-init</td><td>'+fmtUp(upSec())+'</td><td></td></tr>'+WINS.map(x=>'<tr><td>'+x.id+'</td><td>'+esc(t(APPDEF[x.app].k))+'</td><td>'+fmtUp(Math.floor((Date.now()-x.born)/1000))+'</td><td>'+(x===w?'':'<button class="btn sm" data-k="'+x.id+'">'+esc(t('m_end'))+'</button>')+'</td></tr>').join('');
+  $('#mp').innerHTML='<tr><th>'+esc(t('m_pid'))+'</th><th>'+esc(t('f_name'))+'</th><th>'+esc(t('m_up'))+'</th><th></th></tr><tr><td data-num="id">1</td><td>orion-init</td><td>'+fmtUp(upSec())+'</td><td></td></tr>'+WINS.map(x=>'<tr><td data-num="id">'+x.id+'</td><td>'+esc(t(APPDEF[x.app].k))+'</td><td>'+fmtUp(Math.floor((Date.now()-x.born)/1000))+'</td><td>'+(x===w?'':'<button class="btn sm" data-k="'+x.id+'">'+esc(t('m_end'))+'</button>')+'</td></tr>').join('');
   b.querySelectorAll('[data-k]').forEach(k=>k.onclick=()=>{const x=WINS.find(o=>String(o.id)===k.dataset.k);if(x)closeWin(x);upd()})};
  upd();const iv=setInterval(upd,1000);w.clean.push(()=>clearInterval(iv))}
 /* ---------- Calculator ---------- */
@@ -5599,7 +5599,7 @@ function drawOverview(){
  for(let i=0;i<nWs;i++){const c=document.createElement('div');c.className='ovws'+(i===curWs?' cur':'');c.style.width=sw+'px';c.style.height=sh+'px';c.tabIndex=0;c.dataset.i=i;c.setAttribute('role','button');c.setAttribute('aria-label',tn('ws_n',{n:numF(i+1)}));
   const wl=document.createElement('div');wl.className='ovwl';c.appendChild(wl);
   const s=sw/B.W;WINS.filter(w=>w.ws===i&&!w.min).sort((a,b)=>(a.z||0)-(b.z||0)).forEach(w=>{const m=document.createElement('div');m.className='mw';Object.assign(m.style,{left:(w.x*s)+'px',top:(w.y*s)+'px',width:(w.w*s)+'px',height:(w.h*s)+'px'});const ic=document.createElement('i');m.appendChild(ic);wl.appendChild(m)});
-  const n=document.createElement('span');n.className='ovn';n.textContent=i+1;c.appendChild(n);
+  const n=document.createElement('span');n.className='ovn';n.textContent=numF(i+1);c.appendChild(n);
   const go=()=>{curWs=i;gotoWs(i)};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
   c.ondragover=e=>{e.preventDefault();c.classList.add('drop')};c.ondragleave=()=>c.classList.remove('drop');
   c.ondrop=e=>{e.preventDefault();c.classList.remove('drop');const id=+e.dataTransfer.getData('text/plain');const w=WINS.find(x=>x.id===id);if(w){moveToWs(w,i);drawOverview()}};
@@ -6135,7 +6135,7 @@ info('ver','sys','s3_ver','version build','ORION '+VER+' · '+BUILD);
 info('dev','sys','s3_dev','computer name host',()=>S.disk.host);
 btn('devr','sys','s3_rename','rename host',async()=>{const n=await modal({title:t('s3_dev'),input:true,ok:t('s3_save')});if(n&&n.trim()){S.disk.host=n.trim().replace(/\s+/g,'-');save();buildChrome();toast(t('st_saved'))}});
 info('cpu','sys','s3_cpu','processor cores',()=>cnt(navigator.hardwareConcurrency||1,'cores'));
-info('mem','sys','s3_mem','memory ram',()=>navigator.deviceMemory?(navigator.deviceMemory+' GB'):t('not_reported_by_this_browser'));
+info('mem','sys','s3_mem','memory ram',()=>navigator.deviceMemory?(numF(navigator.deviceMemory)+' GB'):t('not_reported_by_this_browser'));
 info('disk','sys','s3_disk','storage disk',()=>S.disk.name+' · '+(S.disk.size>100000?fmtB(S.disk.size):numF(S.disk.size)+' GB'));
 info('upt','sys','s3_uptime','uptime',()=>fmtUp(upSec()));
 btn('upd','sys','s3_chk','update check',()=>checkUpdate(true),'s3_upd_d');
@@ -6398,7 +6398,7 @@ info('pgova','perf','s3_p_govaline','available governors scaling_available_gover
 info('pceil','perf','s3_p_ceilline','clock ceiling frequency cpuinfo_max_freq scaling_max_freq',()=>perfCeil(),'s3_p_ceilline_d');
 info('ptur','perf','s3_p_turbline','turbo boost',()=>perfTurbo(),'s3_p_turbline_d');
 info('pcores','perf','s3_p_cores','logical processors cores threads cpu',()=>cnt(navigator.hardwareConcurrency||1,'cores'),'s3_p_cores_d');
-info('pmem','perf','s3_p_mem','memory ram',()=>navigator.deviceMemory?navigator.deviceMemory+' GB':t('not_reported_by_this_browser'),'s3_p_mem_d');
+info('pmem','perf','s3_p_mem','memory ram',()=>navigator.deviceMemory?numF(navigator.deviceMemory)+' GB':t('not_reported_by_this_browser'),'s3_p_mem_d');
 btn('pcheck','perf','s3_p_verify','check now refresh verify state',()=>{perfLoad();toast(t('s3_p_checking'))});
 note('pnote','perf','s3_p_note');
 setTimeout(perfLoad,1500);
@@ -6820,7 +6820,7 @@ function drawWidgets(){
   '<div class="mxr"><span>'+esc(t('s3_fused'))+'</span><b>'+fmtB(used)+'</b></div>';
  const nb=$('#mxnote');const nd=S.fs?node(home()+'/Notes'):null;
  const notes=nd?Object.keys(nd.c).filter(k=>nd.c[k].t==='f').sort((a,b)=>(nd.c[b].m||0)-(nd.c[a].m||0)):[];
- nb.innerHTML='<div class="mwh"><b>'+esc(t('a_notes'))+'</b><span>'+notes.length+'</span></div>'+
+ nb.innerHTML='<div class="mwh"><b>'+esc(t('a_notes'))+'</b><span>'+numF(notes.length)+'</span></div>'+
   (notes.length?'<button class="mxn" data-n="'+esc(notes[0])+'">'+esc(notes[0].replace(/\.txt$/,''))+'</button>':'<div class="mxe">'+esc(t('n_none2'))+'</div>');
  nb.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>openApp('notes',{path:home()+'/Notes/'+b.dataset.n}));
  const a=$('#mxact');
@@ -7740,7 +7740,7 @@ setTimeout(()=>{
       host.innerHTML=list.length?list.map(function(c){
         var s=langStats(c),rtl=langIsRtl(c);
         return '<button class="lngrow'+(c===S.lang?' on':'')+(c!=='en'&&s.pending>0?' part':'')+'" data-c="'+c+'">'+
-          '<span class="ln1" dir="'+(rtl?'rtl':'ltr')+'">'+esc(langNative(c))+'</span>'+
+          '<span class="ln1" data-tr="endonym" dir="'+(rtl?'rtl':'ltr')+'">'+esc(langNative(c))+'</span>'+
           '<span class="ln2">'+esc(langEnglish(c)!==langNative(c)?langEnglish(c):'')+(rtl?' · RTL':'')+'</span>'+
           (langProvText(c)?'<span class="ln4">'+esc(langProvText(c))+'</span>':'')+
           (langReviewedText(c)?'<span class="ln5">'+esc(langReviewedText(c))+'</span>':'')+
@@ -9133,16 +9133,16 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
    if(qq){
     var hits=all.filter(function(id){return nm(id).toLowerCase().indexOf(qq)>=0});
     var notes=noteHits().filter(function(n){return n.name.toLowerCase().indexOf(qq)>=0}).slice(0,8);
-    if(hits.length)h+='<div class="smsec"><b>'+esc(ar()?'التطبيقات':'Apps')+'</b><span>'+hits.length+'</span></div><div class="smtiles">'+hits.map(tile).join('')+'</div>';
-    if(notes.length)h+='<div class="smsec"><b>'+esc(ar()?'ملاحظات':'Notes')+'</b><span>'+notes.length+'</span></div><div class="smlist2">'+
+    if(hits.length)h+='<div class="smsec"><b>'+esc(ar()?'التطبيقات':'Apps')+'</b><span>'+numF(hits.length)+'</span></div><div class="smtiles">'+hits.map(tile).join('')+'</div>';
+    if(notes.length)h+='<div class="smsec"><b>'+esc(ar()?'ملاحظات':'Notes')+'</b><span>'+numF(notes.length)+'</span></div><div class="smlist2">'+
       notes.map(function(n){return '<button class="smrow" data-note="'+esc(n.path)+'">'+appIcon('notes')+'<span class="nm">'+esc(n.name)+'</span><span class="sub">'+esc(n.path.replace(home(),'~'))+'</span></button>'}).join('')+'</div>';
-    if(qq&&'lucid'.indexOf(qq)>=0)h+='<div class="smsec"><b>LUCID</b><span>1</span></div><div class="smlist2"><button class="smrow" data-lucid="1"><img class="ico" src="'+MARCSAFE+'" alt=""><span class="nm">LUCID</span><span class="sub">'+esc(t('ask_lucid'))+'</span></button></div>';
+    if(qq&&'lucid'.indexOf(qq)>=0)h+='<div class="smsec"><b>LUCID</b><span>'+numF(1)+'</span></div><div class="smlist2"><button class="smrow" data-lucid="1"><img class="ico" src="'+MARCSAFE+'" alt=""><span class="nm">LUCID</span><span class="sub">'+esc(t('ask_lucid'))+'</span></button></div>';
     if(!h)h='<div class="smempty">'+esc(ar()?'لا نتائج':'No results')+'</div>';
    }else{
     var pin=pinned().filter(function(id){return all.indexOf(id)>=0});
     var rest=all.filter(function(id){return pin.indexOf(id)<0}).sort(function(a,b){return nm(a).localeCompare(nm(b))});
-    if(pin.length)h+='<div class="smsec"><b>'+esc(ar()?'مثبّتة':'Pinned')+'</b><span>'+pin.length+'</span></div><div class="smtiles">'+pin.map(tile).join('')+'</div>';
-    h+='<div class="smsec"><b>'+esc(ar()?'كل التطبيقات':'All apps')+'</b><span>'+rest.length+'</span></div><div class="smlist2">'+rest.map(row).join('')+'</div>';
+    if(pin.length)h+='<div class="smsec"><b>'+esc(ar()?'مثبّتة':'Pinned')+'</b><span>'+numF(pin.length)+'</span></div><div class="smtiles">'+pin.map(tile).join('')+'</div>';
+    h+='<div class="smsec"><b>'+esc(ar()?'كل التطبيقات':'All apps')+'</b><span>'+numF(rest.length)+'</span></div><div class="smlist2">'+rest.map(row).join('')+'</div>';
    }
    /* A program the registry skipped must say so on screen, not only in the console. Same rule the host
       uses for a missing exec path: one line per entry, the file and the reason. progScan keeps the raw

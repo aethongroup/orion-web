@@ -13,10 +13,24 @@ script and length gates), and Arabic is refused there because it is hand-written
 Then: python3 tools/lang_apply.py /tmp/lang-batch.json --apply && python3 tools/lang_index.py
       python3 tools/provenance.py --lang-dir lang --seed && node tools/check-tree.mjs
 
-The route is the project's own worker. It returns a back-translation for every string and refuses one
-whose back-translation does not match, so a value that comes back at all has already survived that gate;
-nothing here counts a refusal as a translation. 4006 means the account is out of its daily free
-allocation: the run stops and says so rather than writing a batch of holes.
+The route is the project's own worker, and it does NOT return a back-translation on this path.
+/translate answers {in, out} or {in, out: null, rejected} and nothing else; the back-translation gate is
+instruct-only. So a value that comes back has passed the script and identical-text guards and nothing
+more, and that is not proof of sense: measured on 2026-12-11, "Due" came back as the number two in all
+six of ar, he, ru, cs, pl and tr, and took every phrase built on it with it (كمية 2, Сумма двойная,
+Ilość dwutlenku). This tool writes candidates, not translations. Before they count, a caller has to prove
+them - translate the batch's own answers back to English and compare them by the worker's own near() and
+senseKept() - or a person has to read them. tools/lang_apply.py does not prove sense either: it catches
+echo, placeholders, broken glyphs, script and length.
+
+On the instruct route the gate does run, with two holes of its own: a single word under five letters is
+never compared (Due, Tax, Paid, Date are exactly the short, common, ambiguous ones), and a short label
+whose sense did not survive comes back with the drift in a short_label field instead of being refused.
+short_label on a response is a refusal.
+
+The quota comes in two shapes, because the deployed worker is not the copy in this repo: rejected
+'model_error' with 4006, and rejected 'account_quota' with a sentence about the daily allocation. Either
+one stops the run and says so rather than writing a batch of holes.
 """
 import json, os, re, sys, time, urllib.request, urllib.error
 

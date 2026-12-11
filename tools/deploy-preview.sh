@@ -43,10 +43,23 @@ BUILD=$(printf '%s' "$STAMP" | grep -o 'orion-web-v[0-9]*' | head -1)
 
 node tools/files-list.mjs >/dev/null
 
-for g in check-tree check-packs check-theme-tokens check-icon-plates; do
+# The same gates the ship runs before its upload, because a preview is the build a person actually
+# opens: this script used to run four of ship.sh's eleven and look identical to a ship while doing it.
+# A red gate here aborts before the upload, exactly as it does in the ship.
+for g in check-tree check-packs check-products check-api-handlers check-theme-tokens check-icon-plates; do
   printf 'deploy-preview: %-20s ' "$g"
   node "tools/$g.mjs" >/tmp/gate.log 2>&1 && echo ok || { echo FAIL; tail -10 /tmp/gate.log; exit 1; }
 done
+printf 'deploy-preview: %-20s ' 'check-walls --quick'
+node tools/check-walls.mjs --quick --quiet >/tmp/gate.log 2>&1 && echo ok || { echo FAIL; tail -20 /tmp/gate.log; exit 1; }
+# --quick is this gate's own every-push mode: the phone width that carries the first-run launcher
+# assertion and the desktop width a reviewer opens. The full six-size table, including the three
+# contrast-only launcher cells, is the ship's run (ship.sh: node tools/check-walls.mjs --quiet).
+printf 'deploy-preview: %-20s ' check-launcher-scroll
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py >/tmp/gate.log 2>&1 && echo ok || { echo FAIL; tail -20 /tmp/gate.log; exit 1; }
+# Skipped, and named here so the two paths cannot look the same again: lang_index.py and provenance.py
+# generate lang/index.json (the commit already carries their output); check-api-json and
+# check-deploy-commit read the deployed URL, which does not exist until after the upload.
 
 echo "deploy-preview: uploading"
 npx --yes wrangler@3.90.0 pages deploy . --project-name="$PROJECT" \

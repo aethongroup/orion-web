@@ -1122,6 +1122,9 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 #bar.open #surf{bottom:calc(var(--dockh,84px) + 14px)}
 #toasts{top:auto;bottom:calc(var(--dockh,84px) + 14px);flex-direction:column-reverse}
 #nbanner{top:auto;bottom:calc(var(--dockh,84px) + 14px);inset-inline-end:12px}
+/* the launcher measures its footer band into --nbbot when it opens; with the panel open the notice
+   parks above that band instead of on it, and still sits above the panel itself (z 9700 vs 9500) */
+body.smopen #nbanner{top:auto;bottom:var(--nbbot,calc(var(--dockh,84px) + 14px))}
 #nbanner .nb{pointer-events:auto}
 #nbanner .nbt b{font-weight:600;font-size:.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nbanner .nbt span{overflow-wrap:anywhere}
@@ -8933,6 +8936,12 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
       the panel on both screens, so the lane sits on it - over the dock, never over a row of the list. */
    if(dr)want=dr.bottom-8;
    else want=Math.max(8,cr.top-8);
+   /* A notice raised while the panel is open must not sit on the panel's footer controls - Shelf,
+      Settings, Lock, Shut down are the buttons a person reaches for while reading it. Measure the
+      footer band and park the notice lane just above it (--nbbot); the CSS only uses that value
+      under body.smopen, so a closed launcher keeps the notice where the theme puts it. */
+   var ft=l.querySelector('.smfoot');var fr=ft?ft.getBoundingClientRect():null;
+   if(fr&&fr.height)document.documentElement.style.setProperty('--nbbot',Math.max(8,Math.round(innerHeight-fr.top+10))+'px');
    if(tl){var cur=parseFloat(getComputedStyle(tl).bottom)||0;var d=Math.round(tl.getBoundingClientRect().bottom-want);
     if(Math.abs(d)>1)document.documentElement.style.setProperty('--lbot',Math.round(cur+d)+'px')}}catch(e){}}
   placeMenu();requestAnimationFrame(placeMenu);setTimeout(placeMenu,400);setTimeout(placeMenu,900);window.addEventListener('resize',placeMenu);try{document.body.classList.add('smopen')}catch(e){}

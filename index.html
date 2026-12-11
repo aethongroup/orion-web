@@ -702,10 +702,14 @@ body:has(#vbadge) #installer[data-v="10"] .ibbar{padding-inline-start:118px}
    card's fill follows the theme's glass, so on the light theme it is a white card - and
    #c3cad6 ink on it measured 1.65:1. Look 9 reads its own theme-scoped ink instead. Looks 3
    and 6 still carry the rule and want the same measurement before anyone trusts it. */
-/* the media card is dark in both themes by design, so its ink does not invert - it is declared in
-   both paths with the same values rather than left to inherit whichever skin the theme is carrying */
-html:not(.light)[data-look="3"] .mwc,html:not(.light)[data-look="6"] .mwc,
-html.light[data-look="3"] .mwc,html.light[data-look="6"] .mwc{--tx:#f2f5fa;--tx2:#c3cad6}
+/* The rule that stood here declared light ink on .mwc for looks 3 and 6 in both themes, on the
+   premise that the card is dark in both. Deleted, and this is the measurement that deleted it. The
+   only elements carrying .mwc are the three desktop widget cards, and their text does not read --tx:
+   with the rule in place the card carried --tx #f2f5fa while its own text rendered #0b0d12 in the
+   light theme and #3c4457 under look 6 in dark. The premise was false too - the card follows the
+   theme's glass, so it is white on the light theme, where that ink would have measured 1.4:1 had
+   anything read it. A rule that looks like a fix and touches nothing is worse than no rule, because
+   the next person reads it as handled. Look 9 left the same list for the same reason. */
 html[data-look="3"] .homegrid .hg,html[data-look="3"] .homegrid .hg span,
 html[data-look="6"] .homegrid .hg,html[data-look="6"] .homegrid .hg span,
 html[data-look="9"] .homegrid .hg,html[data-look="9"] .homegrid .hg span{text-shadow:none}
@@ -914,6 +918,17 @@ html[data-look="6"] .frow{border-bottom:1px solid rgba(163,177,198,.30)}
 html[data-look="6"] .nrow{border-bottom:1px solid rgba(163,177,198,.30)}
 html[data-look="6"] .apphdr{border-bottom:1px solid rgba(163,177,198,.35)}
 html[data-look="6"] .mcard{background:#e7eaf0;border:0;box-shadow:inset 4px 4px 10px rgba(163,177,198,.55),inset -4px -4px 10px rgba(255,255,255,.95)}
+/* A look owns its ink and its fill, or it owns neither - half-ownership is what put #3c4457 ink on the
+   dark theme's glass at 1.16:1. Look 6 is a light design: it declares a light wall with !important, so
+   its cards take the same surface and the pairing stays inside the look. The proper fix is a dark
+   variant with the neumorph shadows inverted; until then the look reads as a light card in a dark
+   system rather than as a broken one. */
+/* The card is .mwc.glass, and every .glass element takes its fill from a !important rule further down
+   the file - html[data-glass] .glass:not(#mdock), which carries one id, so it outranks a selector with
+   one id and any number of classes. Two ids here is what it takes to win, and !important because the
+   other rule has it. Measured, not guessed: the first attempt with one id lost and the card stayed at
+   rgba(20,24,34,.62). */
+html[data-look="6"] #desktop #mxw .mwc{background:#e7eaf0!important;border:0!important;box-shadow:inset 4px 4px 10px rgba(163,177,198,.55),inset -4px -4px 10px rgba(255,255,255,.95)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html[data-look="6"] .calc .scr{background:#e2e6ee;box-shadow:inset 3px 3px 8px rgba(163,177,198,.6)}
 html[data-look="6"] .calc .keys button{background:#e7eaf0;box-shadow:4px 4px 10px rgba(163,177,198,.55),-4px -4px 10px rgba(255,255,255,.9)}
 html[data-look="6"] #shelf{background:#e7eaf0;border:0;box-shadow:20px 20px 50px rgba(163,177,198,.7),-16px -16px 44px rgba(255,255,255,.95)}

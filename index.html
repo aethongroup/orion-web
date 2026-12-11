@@ -3561,6 +3561,12 @@ function mkdirp(p,root){let n=root||S.fs;for(const s of parts(p)){if(!(s in n.c)
 function writeFile(p,data,root,x){const a=parts(p),nm=a.pop();const d=mkdirp('/'+a.join('/'),root);d.c[nm]=Object.assign(file(data,x),d.c[nm]&&d.c[nm].t==='f'?{}:{});d.c[nm].d=data;d.c[nm].m=Date.now();return d.c[nm]}
 function readFile(n){if(n.gen)return genFile(n.gen);return n.d}
 function fsize(n){if(n.t==='d')return Object.keys(n.c).length;return n.gen?genFile(n.gen).length:(n.d||'').length}
+/* A network generation is a technical designation, not a quantity a person counts: it reads 4G in
+   every locale and never ٤G. So it comes from a fixed set of tokens rather than from the browser's
+   own string, which is what let a bare number reach the digits rule in the first place. The gate
+   exempts exactly these four tokens; it does not exempt a shape that happens to look like them. */
+const NETGEN={'slow-2g':'2G','2g':'2G','3g':'3G','4g':'4G','5g':'5G'};
+function netGen(t){return NETGEN[String(t||'').toLowerCase()]||''}
 function fmtB(b){if(b<1024)return numF(b)+' B';if(b<1048576)return numF((b/1024).toFixed(1))+' KB';if(b<1073741824)return numF((b/1048576).toFixed(1))+' MB';return numF((b/1073741824).toFixed(1))+' GB'}
 function bytesUsed(){return JSON.stringify(S.fs||{}).length}
 const T0=Date.now();let bootAt=Date.now();
@@ -4685,7 +4691,7 @@ function renderMon(w){
   let est={usage:0,quota:0};try{est=await navigator.storage.estimate()}catch(e){}const used=bytesUsed();
   $('#md').innerHTML=kv(t('m_disk_used'),fmtB(used)+' / '+numF(S.disk.size)+' GB')+'<div class="bar"><i style="width:'+Math.max(1,Math.min(100,used/(S.disk.size*1073741824)*100))+'%"></i></div>'+kv(t('m_quota'),est.quota?fmtB(est.usage)+' / '+fmtB(est.quota):t('m_na'));
   const c=navigator.connection;
-  $('#ms').innerHTML=kv(t('m_ver'),'ORION '+VER)+kv(t('m_host'),S.disk.host)+kv(t('m_cores'),navigator.hardwareConcurrency?numF(navigator.hardwareConcurrency):t('m_na'))+kv(t('m_up'),fmtUp(upSec()))+kv(t('m_boots'),numF(S.boots))+kv(t('m_net'),(navigator.onLine?t('m_online'):t('m_offline'))+(c&&c.effectiveType?' · '+c.effectiveType:''))+kv(t('m_batt'),battTxt||t('m_na'));
+  $('#ms').innerHTML=kv(t('m_ver'),'ORION '+VER)+kv(t('m_host'),S.disk.host)+kv(t('m_cores'),navigator.hardwareConcurrency?numF(navigator.hardwareConcurrency):t('m_na'))+kv(t('m_up'),fmtUp(upSec()))+kv(t('m_boots'),numF(S.boots))+kv(t('m_net'),(navigator.onLine?t('m_online'):t('m_offline'))+(c&&netGen(c.effectiveType)?' · '+netGen(c.effectiveType):''))+kv(t('m_batt'),battTxt||t('m_na'));
   $('#mp').innerHTML='<tr><th>'+esc(t('m_pid'))+'</th><th>'+esc(t('f_name'))+'</th><th>'+esc(t('m_up'))+'</th><th></th></tr><tr><td>1</td><td>orion-init</td><td>'+fmtUp(upSec())+'</td><td></td></tr>'+WINS.map(x=>'<tr><td>'+x.id+'</td><td>'+esc(t(APPDEF[x.app].k))+'</td><td>'+fmtUp(Math.floor((Date.now()-x.born)/1000))+'</td><td>'+(x===w?'':'<button class="btn sm" data-k="'+x.id+'">'+esc(t('m_end'))+'</button>')+'</td></tr>').join('');
   b.querySelectorAll('[data-k]').forEach(k=>k.onclick=()=>{const x=WINS.find(o=>String(o.id)===k.dataset.k);if(x)closeWin(x);upd()})};
  upd();const iv=setInterval(upd,1000);w.clean.push(()=>clearInterval(iv))}

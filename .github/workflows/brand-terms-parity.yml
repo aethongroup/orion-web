@@ -1,0 +1,34 @@
+name: The brand list is the same in both repositories
+# tools/brand-terms.json here and aethon-desktop's tools/release/i18n-invariant-tokens.json are two
+# copies of one brand list with nothing holding them together. They agree today; the first edit on
+# either side makes them disagree, and nothing says so. check-tree gate 32 reads this file's own
+# copy, so a name added to the other side's list is invisible here.
+#
+# This reads both and fails on any name in one and not the other. tools/brand-terms-parity.mjs is the
+# same file aethon-desktop runs, unedited: it takes either shape on either side and names both files it
+# compared. The five forms the desktop list carries and this one does not (DATUM TECHNOLOGY GROUP, DATUM
+# HQ, ORION OS, LUCID AI, APK) are listed in the script with their reasons, so a sixth unlisted name is
+# red on both sides.
+#
+# An unreachable other side is exit 3, could-not-run, never a pass.
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    # A name added in aethon-desktop has to surface here too, and nothing in this repository pushes when
+    # that happens. Nightly is the backstop; a push here catches this side's own edits immediately.
+    - cron: '23 3 * * *'
+permissions:
+  contents: read
+jobs:
+  brand-terms-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: The check still catches a name on one side only, and still allows a listed form
+        run: node tools/brand-terms-parity.mjs --selftest
+      - name: orion-web's brand list and aethon-desktop's hold the same names
+        run: node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/tmp/parity-probe/tools/release/i18n-invariant-tokens.json

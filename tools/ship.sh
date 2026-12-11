@@ -119,6 +119,10 @@ python3 tools/lang_index.py
 python3 tools/provenance.py --lang-dir lang --index lang/index.json
 node tools/files-list.mjs
 node tools/check-tree.mjs
+# the other copy of the brand list: check-tree gate 32 judges this tree's copy, and a name added to
+# aethon-desktop's tools/release/i18n-invariant-tokens.json never reaches it. This compares the two and
+# refuses the ship on any name in one and not the other. Same file aethon-desktop runs, unedited.
+node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json
 # the language ratchet: no pack below its baseline, and the English reference cannot grow unnoticed
 node tools/check-packs.mjs
 # check-framing is retired: products are no longer embedded (all frame:false), so it found zero

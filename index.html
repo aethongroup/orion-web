@@ -1066,7 +1066,10 @@ html.nobatpct #tbat span{display:none}
 .ncx{border:0;background:none;color:var(--tx2);cursor:pointer;padding:2px;display:grid}.ncb{color:var(--tx2);font-size:.88em;margin-top:2px}
 .ncc{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.calh{font-weight:600;padding:0 2px 6px}
 .calg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:.85em}.calg i{font-style:normal;padding:4px 0;border-radius:8px}.calg .wd{color:var(--tx2);font-size:.8em}.calg .today{background:var(--ac);color:#fff;font-weight:700}
-#nbanner{position:absolute;top:calc(var(--topbar) + 8px);inset-inline-end:10px;z-index:9250;display:flex;flex-direction:column;gap:8px;width:min(360px,calc(100vw - 20px));pointer-events:none}
+/* A notice the shell raises must sit above the launcher panel and the dock band the launcher lifts,
+   or the one message the user needs is the one the panel covers. Every OS puts toasts above its
+   launcher for that reason; body.locked still hides the lane outright. */
+#nbanner{position:absolute;top:calc(var(--topbar) + 8px);inset-inline-end:10px;z-index:9700;display:flex;flex-direction:column;gap:8px;width:min(360px,calc(100vw - 20px));pointer-events:none}
 .nb{display:flex;gap:10px;padding:10px 12px;pointer-events:auto;cursor:pointer;animation:nbin .25s var(--spring)}.nb.out{opacity:0;transform:translateX(20px);transition:all .2s}
 .nbi{width:24px;height:24px;flex:none;display:block}.nbt{display:flex;flex-direction:column;min-width:0}.nbt span{color:var(--tx2);font-size:.88em}
 @keyframes nbin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -4117,14 +4120,14 @@ function progScan(){
  for(const f of names){
   if(!/\.json$/i.test(f))continue;
   const n=d.c[f];
-  if(!n||n.t!=='f'){PROGS.bad.push([f,'not a file']);continue}
-  let j=null;try{j=JSON.parse(readFile(n))}catch(e){PROGS.bad.push([f,'not valid JSON']);continue}
-  if(!j||typeof j!=='object'||Array.isArray(j)){PROGS.bad.push([f,'not a JSON object']);continue}
-  if(!j.id||typeof j.id!=='string'){PROGS.bad.push([f,'no id']);continue}
-  if(APPDEF[j.id]&&!APPDEF[j.id].prog){PROGS.bad.push([f,'id "'+j.id+'" is a built-in app']);continue}
-  if(!j.name_en&&!j.name_ar){PROGS.bad.push([f,'no name']);continue}
+  if(!n||n.t!=='f'){PROGS.bad.push([f,'not a file','not_a_file']);continue}
+  let j=null;try{j=JSON.parse(readFile(n))}catch(e){PROGS.bad.push([f,'not valid JSON','bad_json']);continue}
+  if(!j||typeof j!=='object'||Array.isArray(j)){PROGS.bad.push([f,'not a JSON object','not_object']);continue}
+  if(!j.id||typeof j.id!=='string'){PROGS.bad.push([f,'no id','no_id']);continue}
+  if(APPDEF[j.id]&&!APPDEF[j.id].prog){PROGS.bad.push([f,'id "'+j.id+'" is a built-in app','builtin']);continue}
+  if(!j.name_en&&!j.name_ar){PROGS.bad.push([f,'no name','no_name']);continue}
   const ex=progExecPath(j.exec);
-  if(!ex){PROGS.bad.push([f,'exec '+(j.exec||'(none)')+' is not on disk']);continue}
+  if(!ex){PROGS.bad.push([f,'exec '+(j.exec||'(none)')+' is not on disk','exec_missing']);continue}
   j._exec=ex;
   if(!APPDEF[j.id]){
    /* the registry's name goes into the two dictionaries under the program's id, so every surface that asks
@@ -8833,6 +8836,11 @@ try{Object.assign(L.en,{upd_ready:'Update ready',upd_sub:'A newer ORION is publi
 #launcher .lapp .ico{width:52px;height:52px;border-radius:15px}
 #launcher .lapp span{line-height:1.25;word-break:break-word}
 #launcher .smlist{display:flex;flex-direction:column;gap:2px}
+/* an entry the registry skipped: the file and why, in the list, never a silent skip */
+#launcher .smbad{display:flex;flex-direction:column;gap:4px;margin:0 0 14px}
+#launcher .smbad .b{display:flex;align-items:baseline;gap:10px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-size:.82em;color:var(--tx2)}
+#launcher .smbad .f{color:var(--tx);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:58%}
+#launcher .smbad .r{min-width:0}
 #launcher .smrow{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;background:none;border:0;color:var(--tx);font:inherit;font-size:.9em;cursor:pointer;text-align:start;width:100%}
 #launcher .smrow:hover,#launcher .smrow:focus-visible{background:rgba(255,255,255,.09);outline:none}
 #launcher .smrow .ico{width:30px;height:30px;border-radius:9px;flex:0 0 auto}
@@ -8988,6 +8996,21 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
     var rest=all.filter(function(id){return pin.indexOf(id)<0}).sort(function(a,b){return nm(a).localeCompare(nm(b))});
     if(pin.length)h+='<div class="smsec"><b>'+esc(ar()?'مثبّتة':'Pinned')+'</b><span>'+pin.length+'</span></div><div class="smtiles">'+pin.map(tile).join('')+'</div>';
     h+='<div class="smsec"><b>'+esc(ar()?'كل التطبيقات':'All apps')+'</b><span>'+rest.length+'</span></div><div class="smlist2">'+rest.map(row).join('')+'</div>';
+   }
+   /* A program the registry skipped must say so on screen, not only in the console. Same rule the host
+      uses for a missing exec path: one line per entry, the file and the reason. progScan keeps the raw
+      English reason for the console; the code beside it lets this line speak the shell's language. */
+   var bad=(typeof PROGS!=='undefined'&&PROGS.bad)?PROGS.bad:[];
+   if(bad.length){
+    var why={not_a_file:ar()?'ليس ملفًّا':'not a file',bad_json:ar()?'JSON غير صالح':'not valid JSON',
+     not_object:ar()?'ليس كائن JSON':'not a JSON object',no_id:ar()?'بلا معرّف':'no id',
+     builtin:ar()?'معرّفه لتطبيق مدمج':'its id is a built-in app',no_name:ar()?'بلا اسم':'no name',
+     exec_missing:ar()?'برنامجه غير موجود على القرص':'its program is not on disk'};
+    /* at the top of the list, not the bottom: a skipped program is a warning, and the list is long
+       enough that a line at its end is a line nobody sees */
+    h='<div class="smsec"><b>'+esc(ar()?'لم تُحمَّل':'Not loaded')+'</b><span>'+bad.length+'</span></div>'+
+     '<div class="smbad">'+bad.map(function(b){
+      return '<div class="b"><span class="f">'+esc(b[0])+'</span><span class="r">'+esc(why[b[2]]||b[1])+'</span></div>'}).join('')+'</div>'+h;
    }
    wrap.innerHTML=h;
    moreBelow();

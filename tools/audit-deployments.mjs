@@ -180,6 +180,7 @@ for (const p of projects) {
   const said = v.ok ? null : await selfDescribes(newest && newest.url);
   rows.push({ project: p.name, ok: v.ok, why: v.why, anonymous_in_history: anonymous, history_read: (deps || []).length,
               id: newest ? newest.id : null, created_on: newest ? newest.created_on : null,
+              url: newest ? newest.url : null,
               self_described: said, is_new_anonymous: !v.ok && !said && fresh.isNew, baseline_note: fresh.why });
 }
 
@@ -205,24 +206,59 @@ if (args.includes('--write-baseline')) {
  * is reported every run whether or not anything changed. */
 const PROBE_PATH = '/__orion-audit-must-not-exist-' + Math.random().toString(36).slice(2, 10) + '__';
 const catchAll = [];
+const redirecting = [];
 let probed = 0;
 async function probeOne(r) {
-  if (r.ok === null || !r.id) return; /* unreadable project, or one with no deployment to serve */
+  if (r.ok === null || !r.id || !r.url) return; /* unreadable project, or one with no deployment to serve */
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 10000);
   try {
-    const res = await fetch(`https://${r.project}.pages.dev${PROBE_PATH}`, { signal: ctl.signal, headers: { 'cache-control': 'no-cache' } });
+    /* The deployment's own URL, never <project>.pages.dev: a project whose subdomain is suffixed (orion is
+       orion-2t5.pages.dev) would otherwise be judged on somebody else's site. Measured on 2026-12-11:
+       orion.pages.dev is a web design agency's homepage, not ours. */
+    /* redirect: 'manual' because a 302 to somewhere that answers 200 is not the same fact as serving the
+       homepage for a path that cannot exist, and following it would report the two as one. */
+    const res = await fetch(r.url.replace(/\/$/, '') + PROBE_PATH, { signal: ctl.signal, redirect: 'manual', headers: { 'cache-control': 'no-cache' } });
     await res.text().catch(() => '');
     probed++;
-    if (res.status === 200) catchAll.push(r.project);
+    if (res.status === 200) catchAll.push(r);
+    else if (res.status >= 300 && res.status < 400) redirecting.push(r);
   } catch (e) {
     /* unreachable is not a catch-all and is not a pass: it is left out of the denominator */
   } finally { clearTimeout(t); }
 }
 for (let i = 0; i < rows.length; i += 8) await Promise.all(rows.slice(i, i + 8).map(probeOne));
 
+/* A catch-all host is only half a fact. What matters is whether anything can still be asked of it: a host
+ * whose /version.json answers with JSON can be probed for provenance even though its unknown paths return
+ * the homepage, and a host that answers /version.json with its own HTML cannot be probed at all. So each
+ * catch-all host is asked for /version.json and sorted by the content-type it answers with, rather than
+ * left for a person to work out from a 200. */
+const jsonOk = [];
+const opaque = [];
+async function contentTypeOf(url, pathname) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const res = await fetch(url.replace(/\/$/, '') + pathname, { signal: ctl.signal, headers: { 'cache-control': 'no-cache' } });
+    const body = await res.text().catch(() => '');
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    return { ct, body };
+  } catch (e) { return null; } finally { clearTimeout(t); }
+}
+for (let i = 0; i < catchAll.length; i += 8) {
+  await Promise.all(catchAll.slice(i, i + 8).map(async (r) => {
+    const got = await contentTypeOf(r.url, '/version.json');
+    if (!got) return;
+    /* JSON means a probe can read an answer; the body check is there because a host can label its own
+       HTML as JSON and still be answering with a page. */
+    if (got.ct.includes('json') && got.body.trim().startsWith('{')) jsonOk.push(r.project);
+    else opaque.push(r.project);
+  }));
+}
+
 if (args.includes('--json')) {
-  console.log(JSON.stringify({ account: ACCOUNT, projects: rows, catch_all: { probed, answers_200: catchAll.sort() } }, null, 1));
+  console.log(JSON.stringify({ account: ACCOUNT, projects: rows, catch_all: { probed, answers_200: catchAll.map((r) => r.project).sort(), redirects: redirecting.map((r) => r.project).sort(), json_at_version_json: jsonOk.sort(), html_at_version_json: opaque.sort() } }, null, 1));
 } else {
   const bad = rows.filter((r) => r.ok === false);
   const fresh = rows.filter((r) => r.is_new_anonymous);
@@ -237,8 +273,15 @@ if (args.includes('--json')) {
   console.log(`audit-deployments: ${rows.length - bad.length - unreachable}/${rows.length} projects' newest deployment names a commit; ${bad.length} anonymous (${selfs.length} of them say what they are in their own version.json or build.json, ${known.length} already anonymous before the alarm, ${fresh.length} new and unexplained); ${unreachable} unreadable`);
   if (probed) {
     console.log(catchAll.length
-      ? `catch-all: ${catchAll.length} of ${probed} projects answer 200 to a path that cannot exist, so their 404s and their missing pages read as content: ${catchAll.sort().join(', ')}`
+      ? `catch-all: ${catchAll.length} of ${probed} projects answer 200 to a path that cannot exist, so their 404s and their missing pages read as content: ${catchAll.map((r) => r.project).sort().join(', ')}`
       : `catch-all: every one of ${probed} projects answers 404 to a path that cannot exist, so a missing page reads as missing`);
+    if (redirecting.length) {
+      console.log(`catch-all, redirected: ${redirecting.length} of ${probed} send a path that cannot exist somewhere else instead of answering it, so the status says nothing about this host: ${redirecting.map((r) => r.project).sort().join(', ')}`);
+    }
+    if (catchAll.length) {
+      console.log(`catch-all, probeable: ${jsonOk.length} of ${catchAll.length} answer /version.json with JSON, so a file missing there still reads as missing: ${jsonOk.sort().join(', ') || 'none'}`);
+      console.log(`catch-all, opaque: ${opaque.length} of ${catchAll.length} answer /version.json with HTML too, so no probe can tell a served file from a missing one: ${opaque.sort().join(', ') || 'none'}`);
+    }
   }
   if (fresh.length) {
     console.log('');

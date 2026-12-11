@@ -6,14 +6,17 @@ cd "$(dirname "$0")/.."
 # .git IS the repository, and pointing GIT_DIR at a path that is not there makes the first git command
 # fail with "not a git repository" - which is exactly how the first CI run of this script died, one
 # line in. So the script resolves which of the two it has instead of assuming.
-if [ -d /downloads/orion-web.git ]; then
-  export GIT_DIR=/downloads/orion-web.git
+# The mirror path is a variable so the ship can be rehearsed against a scratch repository; the default is
+# the production mirror and a real ship never sets it.
+ORION_GIT_DIR="${ORION_GIT_DIR:-/downloads/orion-web.git}"
+if [ -d "$ORION_GIT_DIR" ]; then
+  export GIT_DIR="$ORION_GIT_DIR"
   export GIT_WORK_TREE="$(pwd)"
 fi
 # The one remote this ship reads from and writes to, resolved once: the tree's own where it has one
 # (CI checks the tree out over HTTPS with the token in the remote), and the SSH address where it does
 # not (this lane's bare mirror has no remote configured).
-SHIP_REMOTE=$(git remote get-url origin 2>/dev/null || echo git@github.com:aethongroup/orion-web.git)
+SHIP_REMOTE="${ORION_SHIP_REMOTE:-$(git remote get-url origin 2>/dev/null || echo git@github.com:aethongroup/orion-web.git)}"
 
 # Before anything is stamped: is this tree the newest one on the branch?
 #
@@ -55,8 +58,11 @@ fi
 #
 # The tag moves to the end for the opposite reason: a tag must name a build that shipped, so it is
 # written only after the live page and the deployment's own record have both been checked.
-if [ -d /downloads/orion-web.git ]; then
-  export GIT_DIR=/downloads/orion-web.git
+# The mirror path is a variable so the ship can be rehearsed against a scratch repository; the default is
+# the production mirror and a real ship never sets it.
+ORION_GIT_DIR="${ORION_GIT_DIR:-/downloads/orion-web.git}"
+if [ -d "$ORION_GIT_DIR" ]; then
+  export GIT_DIR="$ORION_GIT_DIR"
   export GIT_WORK_TREE="$(pwd)"
 fi
 # A dirty tree is refused, and the only way past it is to say so out loud. The commit the upload carries

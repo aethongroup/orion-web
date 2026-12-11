@@ -8,8 +8,13 @@ cd "$(dirname "$0")/.."
 # makes the first git command die with "fatal: not a git repository: '/downloads/orion-web.git'", which is how
 # the CI ship died after every gate had passed (run 48583460480, 15:48:17Z). Where the mirror is absent the
 # checkout's own .git is the repository, exactly as ship.sh resolves it.
-if [ -d /downloads/orion-web.git ]; then
-  export GIT_DIR=/downloads/orion-web.git
+# The mirror path is a variable so the ship can be rehearsed against a scratch repository. A branch that
+# cannot be exercised is a branch that is wrong the first time it matters, and the rehearsal cannot point
+# the production mirror at a scratch one without leaving that pointing behind for the next real ship.
+# Default unchanged: the production mirror.
+ORION_GIT_DIR="${ORION_GIT_DIR:-/downloads/orion-web.git}"
+if [ -d "$ORION_GIT_DIR" ]; then
+  export GIT_DIR="$ORION_GIT_DIR"
   export GIT_WORK_TREE="$(pwd)"
 fi
 BUILD=$(node -e 'process.stdout.write(require("./version.json").build)')

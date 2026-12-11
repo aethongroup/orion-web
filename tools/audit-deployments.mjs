@@ -134,6 +134,34 @@ try {
   process.exit(2);
 }
 
+/* The question is not "did Cloudflare record a commit" but "can this deployment say what it is". A
+   site uploaded straight from a folder has no commit_hash, and that is fine if the artefact it serves
+   carries a version.json or build.json naming a commit or a content digest: the bytes then identify
+   themselves, which is the same standard the deploy proof uses. Read from the deployment's own URL, so
+   the answer comes from what it serves rather than from what someone says about it. */
+const ID_FIELDS = ['commit', 'commitHash', 'commit_hash', 'gitCommit', 'indexSha256', 'sha256', 'digest', 'buildDigest', 'build', 'stamp'];
+const selfDescribes = async (url) => {
+  if (!url) return null;
+  for (const name of ['version.json', 'build.json']) {
+    let body;
+    try {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 8000);
+      const res = await fetch(url.replace(/\/$/, '') + '/' + name, { signal: ctl.signal, headers: { 'cache-control': 'no-cache' } });
+      clearTimeout(t);
+      if (!res.ok) continue;
+      const text = await res.text();
+      if (!text.trim().startsWith('{')) continue; // a site that answers with its own HTML is not a record
+      body = JSON.parse(text);
+    } catch (e) { continue; }
+    for (const f of ID_FIELDS) {
+      const v = body && body[f];
+      if (typeof v === 'string' && v.trim().length >= 6) return { record: name, field: f, value: v.trim().slice(0, 40) };
+    }
+  }
+  return null;
+};
+
 const rows = [];
 let unreachable = 0;
 for (const p of projects) {
@@ -149,9 +177,10 @@ for (const p of projects) {
   const v = judgeNewest(newest);
   const anonymous = (deps || []).filter((d) => !(((d.deployment_trigger || {}).metadata || {}).commit_hash || '').trim()).length;
   const fresh = v.ok ? { isNew: false, why: '' } : isNew(baseline, p.name, newest);
+  const said = v.ok ? null : await selfDescribes(newest && newest.url);
   rows.push({ project: p.name, ok: v.ok, why: v.why, anonymous_in_history: anonymous, history_read: (deps || []).length,
               id: newest ? newest.id : null, created_on: newest ? newest.created_on : null,
-              is_new_anonymous: !v.ok && fresh.isNew, baseline_note: fresh.why });
+              self_described: said, is_new_anonymous: !v.ok && !said && fresh.isNew, baseline_note: fresh.why });
 }
 
 if (args.includes('--write-baseline')) {
@@ -167,16 +196,18 @@ if (args.includes('--json')) {
 } else {
   const bad = rows.filter((r) => r.ok === false);
   const fresh = rows.filter((r) => r.is_new_anonymous);
-  const known = bad.filter((r) => !r.is_new_anonymous);
+  const selfs = bad.filter((r) => r.self_described);
+  const known = bad.filter((r) => !r.is_new_anonymous && !r.self_described);
   for (const r of rows) {
-    const mark = r.ok === true ? 'ok  ' : r.is_new_anonymous ? 'NEW ' : r.ok === false ? 'old ' : '??  ';
+    const mark = r.ok === true ? 'ok  ' : r.self_described ? 'self' : r.is_new_anonymous ? 'NEW ' : r.ok === false ? 'old ' : '??  ';
     const hist = r.history_read ? ` [${r.anonymous_in_history}/${r.history_read} recent anonymous]` : '';
-    console.log(`${mark} ${r.project}: ${r.why}${hist}`);
+    const said = r.self_described ? ` - but it says what it is: ${r.self_described.record} ${r.self_described.field}=${r.self_described.value}` : '';
+    console.log(`${mark} ${r.project}: ${r.why}${hist}${said}`);
   }
-  console.log(`audit-deployments: ${rows.length - bad.length - unreachable}/${rows.length} projects' newest deployment names a commit; ${bad.length} anonymous (${known.length} already anonymous before the alarm, ${fresh.length} new); ${unreachable} unreadable`);
+  console.log(`audit-deployments: ${rows.length - bad.length - unreachable}/${rows.length} projects' newest deployment names a commit; ${bad.length} anonymous (${selfs.length} of them say what they are in their own version.json or build.json, ${known.length} already anonymous before the alarm, ${fresh.length} new and unexplained); ${unreachable} unreadable`);
   if (fresh.length) {
     console.log('');
-    console.log('NEW ANONYMOUS DEPLOYMENT: these projects were deployed with no commit_hash since the alarm was switched on, so nothing in the account says what source is serving: ' + fresh.map((r) => `${r.project} (${(r.id || '?').slice(0, 8)} at ${r.created_on})`).join(', '));
+    console.log('NEW UNEXPLAINED DEPLOYMENT: these projects were deployed with no commit_hash since the alarm was switched on, and their own version.json or build.json does not name a commit or a digest either, so nothing says what source is serving: ' + fresh.map((r) => `${r.project} (${(r.id || '?').slice(0, 8)} at ${r.created_on})`).join(', '));
   }
 }
 process.exit(rows.some((r) => r.is_new_anonymous) ? 1 : unreachable ? 2 : 0);

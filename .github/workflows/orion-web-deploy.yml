@@ -14,11 +14,31 @@ name: ORION site deploy
 # trigger here runs. The headers that assert otherwise were true when written and are now stale, and
 # they were corrected in the same commit as this file rather than left to mislead the next reader.
 #
-# Why there is no path filter: this whole tree is the site. tools/ship.sh uploads the directory, so
-# every commit on main changes bytes the host serves - including BUILD-NOTES.md and tools/, which
-# wrangler uploads even though files.txt does not list them. A filter would be a guess about which
-# commits change the site, and the guess would be wrong in the direction that matters: a commit that
-# changed the site and did not deploy.
+# Why there is a path filter now, and what it costs. Until 2026-12-11 there was none, for a reason that
+# was true: tools/ship.sh runs `wrangler pages deploy .`, which uploads the whole directory, so a commit
+# touching only tools/ really did change bytes the host serves - measured, not assumed:
+# https://orion-2t5.pages.dev/tools/check-packs.mjs answers 200 on the deployment of 92e4cbb.
+#
+# The cost of that was paid on every record edit: a baseline or a gate script that no page reads still
+# ran the whole ship and created a production deployment. The page bytes did not change and the build id
+# did not move - the build id is the content digest of index.html (tools/stamp-build.mjs), so a file no
+# page reads cannot move it - but production's deployment record advanced to a commit that changed
+# nothing a visitor can see, and the deployment count grew for it. "Which commit is live" is a fact worth
+# being able to trust; a deploy that moves it for a reason nothing serves makes that fact noisier
+# without making it truer.
+#
+# So the trigger ignores the trees that are not the site: the gates and release scripts in tools/, the
+# tests, this workflow, the markdown, and the python requirements. It is an ignore list rather than a
+# list of site paths on purpose - anything not named here deploys, so a new directory of site files
+# cannot be added and then silently never deploy. A mistake in this list shows up as a deploy that did
+# not happen (loud, one line to fix) rather than as a site that quietly stopped updating.
+#
+# The trade, stated rather than hidden: the host still holds the tools/ and tests/ bytes it was last
+# given, so those copies follow the next deploy that touches the site instead of every commit. Nothing
+# served references them - index.html mentions tools/ only in comments, and files.txt is regenerated at
+# ship time, so it keeps describing the deployment it was made from. If the host tree should equal main
+# exactly on every commit, the answer is to stop uploading those trees at all, which is a change to
+# ship.sh's upload and its own proof, not a reason to redeploy for a file no page reads.
 #
 # Secrets it reads: CF_API_TOKEN, a Pages deploy token for account 958e5017e0e74e6858938ea978382ae9,
 # set on this repository in the same commit that added this file. A run that cannot read it fails at
@@ -56,6 +76,12 @@ name: ORION site deploy
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'tools/**'
+      - 'tests/**'
+      - '.github/**'
+      - '**/*.md'
+      - 'requirements.txt'
   workflow_dispatch:
     inputs:
       note:

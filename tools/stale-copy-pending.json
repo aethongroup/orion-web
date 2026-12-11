@@ -1,5 +1,5 @@
 {
- "_note": "Values replaced when the Reset copy was corrected on 2026-12-10: the row claimed the device was erased and that it returned to setup, and the handler only clears this browser profile and opens a Guest desktop. Each row is the hash of the value that was in the pack at that moment. tools/check-stale-copy.mjs fails while any pack still carries one of them, so a green tree cannot be read as \"the packs say the right thing\" before the fill. Rows clear themselves as the fill lands; when none remain, this file is finished and can be deleted.",
+ "_note": "Values replaced when the Reset copy was corrected on 2026-12-10: the row claimed the device was erased and that it returned to setup, and the handler only clears this browser profile and opens a Guest desktop. Each row is the hash of the value that was in the pack at that moment. tools/check-stale-copy.mjs fails while any pack still carries one of them, so a green tree cannot be read as \"the packs say the right thing\" before the fill. Rows clear themselves as the fill lands; when none remain, this file is finished and can be deleted. The three Arabic rows were removed on 2026-12-11: Arabic was corrected in the same commit that recorded these hashes, so its rows hashed the corrected value and could never clear without rewriting hand-written Arabic. Arabic already says this browser profile and the Guest desktop, and it is never machine-filled.",
  "rows": [
   {
    "locale": "af",
@@ -30,21 +30,6 @@
    "locale": "am",
    "key": "rc_reset_q",
    "old": "589cd25f9e629906"
-  },
-  {
-   "locale": "ar",
-   "key": "rc_reset",
-   "old": "f12371204ba44531"
-  },
-  {
-   "locale": "ar",
-   "key": "rc_reset_d",
-   "old": "b4f5d7d0fcfb864e"
-  },
-  {
-   "locale": "ar",
-   "key": "rc_reset_q",
-   "old": "65a3c18a7169c2b2"
   },
   {
    "locale": "az",

@@ -203,6 +203,14 @@ if [ -z "$DEPLOY" ]; then echo "ship: no deployment URL in the deploy output - r
 echo "ship: deployment $DEPLOY"
 beat "uploaded $DEPLOY, verifying"
 node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev
+# and the deploy carries its Functions bundle. A Pages site uploaded without functions/ answers every
+# path with its own page: a 200, alive-looking, wrong, and no error anywhere - the same shape as the
+# /api/* 404s that stood here until 2026-12-09. The assertion is aethon-desktop's, called at a pinned
+# commit rather than copied; the path is /probe, which exists only to prove the functions are being
+# invoked and answers 200 text/plain. /api/* is deliberately a JSON 404 on this site, so it cannot be
+# the positive. Proven to refuse: a preview deployed without functions/ answers /probe with the shell
+# HTML and this step exits 1.
+node tools/assert-pages-api.mjs "$DEPLOY" /probe
 # and every /api/* path answers as an API, not as the site's own HTML document. On 2026-12-10 this
 # site answered /api/apps with Pages' 404 page (text/html, 762 bytes) on five deploys in a row while
 # its own page called that path: nothing in this script looked, so nothing said anything.

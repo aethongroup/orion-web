@@ -3759,7 +3759,11 @@ const ICONURI={
 /* ---------- desktop / window manager ---------- */
 let WINS=[],zTop=10,pidN=100,dTimers=[],lagHist=[],lagStop=false;
 const APPDEF={
- files:{k:'a_files',w:560,h:440,r:renderFiles},term:{k:'a_term',w:600,h:420,r:renderTerm},notes:{k:'a_notes',w:620,h:440,r:renderNotes,notes:true},
+ /* notif: this app raises notifications under its own id, so it belongs in Settings' App notifications
+   list. Only apps that call notify({app:<their id>}) carry it: the list used to be every installed app,
+   which offered a mute switch for 31 apps that never notify anyone, and a control that does nothing is
+   worse than a short list. A new app gets a chip by gaining a notify path and this flag, not by existing. */
+ files:{k:'a_files',w:560,h:440,r:renderFiles,notif:1},term:{k:'a_term',w:600,h:420,r:renderTerm,notif:1},notes:{k:'a_notes',w:620,h:440,r:renderNotes,notes:true},
  edit:{k:'a_edit',w:560,h:440,r:renderNotes},set:{k:'a_set',w:520,h:520,r:renderSettings,single:true},mon:{k:'a_mon',w:520,h:540,r:renderMon,single:true},
  calc:{k:'a_calc',w:300,h:430,r:renderCalc,single:true},about:{k:'a_about',w:380,h:380,r:renderAbout,single:true},legal:{k:'privacy',w:860,h:660,r:renderLegal}};
 const PIN=['files','term','notes','set','mon'];
@@ -6311,7 +6315,14 @@ function rowHTML(c,showCat,grp){
   case 'walls':ctl='<div class="wls3">'+(window.WALLPICK||[0,1,2,3]).map(i=>'<button class="wl3 '+(S.settings.wall===i?'on':'')+'" data-wl="'+i+'" aria-label="'+esc(t('s3_wall'))+' '+i+'"><span class="wall '+(i>=301?'wmth':(i>=201?'wx wx'+i:'w'+i))+'"'+(i>=301?' data-wm="'+i+'"':'')+'></span></button>').join('')+'</div>';break;
   case 'lim':ctl='<div class="lim3" id="lim3">'+limRows()+'</div>';break;
   case 'accents':ctl='<div class="acs3">'+['#7c8cff','#4ee0ff','#3ddc97','#ff8a5b','#ff5f6d','#d77bff'].map(a=>'<button class="ac3 '+(S.settings.accent===a?'on':'')+'" data-ac="'+a+'" style="background:'+a+'" aria-label="'+a+'"></button>').join('')+'</div>';break;
-  case 'mutes':ctl='<div class="mut3">'+Object.keys(APPDEF).filter(id=>t(APPDEF[id].k)).map(id=>{const m=mx('mute')||{};const on=!!m[id];return '<button class="ch3 '+(on?'':'on')+'" data-mu="'+id+'" aria-pressed="'+(on?'false':'true')+'" aria-label="'+esc(t(APPDEF[id].k))+'">'+aic(id)+'<span>'+esc(t(APPDEF[id].k))+'</span></button>'}).join('')+'</div>';break;
+  case 'mutes':{
+   /* Every id this shell can write into the mute map gets a chip here, so a mute is always reversible from
+      the same panel: the system first (notify() files a notification that carries no app id under 'sys'),
+      then the apps that carry the notif flag. */
+   const mids=['sys'].concat(Object.keys(APPDEF).filter(id=>APPDEF[id].notif&&t(APPDEF[id].k)));
+   ctl='<div class="mut3">'+mids.map(id=>{const m=mx('mute')||{};const on=!!m[id];
+    const lab=id==='sys'?t('n_sys'):t(APPDEF[id].k);
+    return '<button class="ch3 '+(on?'':'on')+'" data-mu="'+id+'" aria-pressed="'+(on?'false':'true')+'" aria-label="'+esc(lab)+'">'+(id==='sys'?sv('bell',16):aic(id))+'<span>'+esc(lab)+'</span></button>'}).join('')+'</div>';break}
   case 'keys':ctl='<div class="kb3">'+SC.map(s=>{const cur=kbKeys(s);return '<div class="kbr"><span>'+esc(t(s.label))+'</span><span class="kbs">'+cur.map(k=>'<button class="kbk" data-kb="'+s.id+'" data-k="'+esc(k)+'" dir="ltr">'+esc(k)+'</button>').join('')+'</span></div>'}).join('')+'</div>';break;
   case 'name':ctl='<div class="fl3"><input class="inp" id="st3nm" value="'+esc(S.user.full)+'" aria-label="'+lab+'"><button class="btn sm" data-bt="namesave">'+esc(t('s3_save'))+'</button></div>';break;
   case 'pw':ctl='<div class="fl3"><input class="inp" id="st3pw" type="password" autocomplete="new-password" aria-label="'+lab+'"><button class="btn sm" data-bt="pwsave">'+esc(t('s3_save'))+'</button></div>';break;

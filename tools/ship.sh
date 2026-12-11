@@ -111,7 +111,26 @@ if [ "${ORION_SHIP_DETACHED:-0}" != "1" ]; then
   exit 0
 fi
 trap 'RC=$?; if [ "$RC" != 0 ]; then beat "failed exit $RC"; fi' EXIT
-beat "preflight ok, stamping"
+# ---------------------------------------------------------------- push, then deploy
+# A build number is a name, and on 2026-12-11 one name went to two builds: two lanes stamped
+# orion-web-v526 one second apart, each having read its own copy of the ledger, and both deployed. The
+# local clash check cannot see the other lane until its push lands, so the ordering is what closes it:
+# stamp, gate, commit, PUSH, and only then deploy. A push that loses the race throws the stamp away and
+# takes the number the winner left, which is cheap because at that point nothing is live.
+PUSH_TRIES=${ORION_PUSH_TRIES:-3}
+_attempt=1
+while :; do
+beat "stamping and gating (push attempt $_attempt of $PUSH_TRIES)"
+# where the tree was before this attempt stamped it, so a lost race can put it back exactly
+PRE_STAMP=$(git rev-parse HEAD)
+# the number must come from what the remote records, so the remote is re-read before every attempt.
+# An offline ship cannot read it, and says so: stamp-build then refuses unless ORION_SHIP_OFFLINE=1,
+# which is the same flag this line honours.
+if [ "${ORION_SHIP_OFFLINE:-0}" = "1" ]; then
+  echo "ship: ORION_SHIP_OFFLINE=1, so the pushed ledger was NOT re-read before this attempt"
+else
+  git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
+fi
 node tools/stamp-build.mjs
 python3 tools/lang_index.py
 # per-string provenance: fails the ship when a string has no record of who wrote it, then merges the
@@ -207,7 +226,28 @@ fi
 if [ "$(git rev-parse HEAD)" = "$SHIP_HEAD" ] && [ "${COMMIT_DIRTY:-0}" = "0" ]; then
   echo "ship: note - the build commit changed nothing, so $COMMIT is the commit the ship started from"
 fi
-beat "gates ok, uploading $COMMIT"
+# The push, before anything is deployed.
+if git push "$SHIP_REMOTE" HEAD:main; then
+  echo "ship: pushed commit $COMMIT"
+else
+  if [ "$_attempt" -ge "$PUSH_TRIES" ]; then
+    echo "ship: the push lost the race $_attempt times, so this run stops here. Nothing was deployed and the tree is not stamped." >&2
+    echo "ship: run it again once the other lane's push has settled." >&2
+    beat "failed: push rejected $PUSH_TRIES times"
+    exit 1
+  fi
+  echo "ship: push rejected - another lane got there first. Discarding this stamp and taking the number it left."
+  # Put the tree back exactly where this attempt found it: the commit is unmade with --soft so nothing
+  # in the working tree is touched by git itself, then the stamped files are restored from PRE_STAMP and
+  # the index is brought back with them. No reset --hard, so a file this ship did not write cannot be lost.
+  git reset -q --soft "$PRE_STAMP"
+  for _f in $(git diff --name-only HEAD); do git show "HEAD:$_f" > "$_f"; done
+  git add -A
+  _attempt=$((_attempt + 1))
+  sleep 5
+  continue
+fi
+beat "pushed $COMMIT, uploading"
 echo "ship: uploading commit $COMMIT"
 # The token comes from the environment when the ship runs in CI, and from the local vault when it
 # runs on an agent's machine. The caller never has to remember which: the script resolves it.
@@ -232,20 +272,20 @@ beat "uploaded $DEPLOY, verifying"
 # message names what was expected and what was seen at the last attempt (verify-live already prints both
 # digests per file). Bounded, never endless: eight attempts, fifteen seconds apart, about two minutes.
 VERIFY_TRIES=8
-_attempt=1
+_vattempt=1
 while :; do
   if node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev; then
-    [ "$_attempt" -gt 1 ] && echo "verify-live: passed on attempt $_attempt of $VERIFY_TRIES"
+    [ "$_vattempt" -gt 1 ] && echo "verify-live: passed on attempt $_vattempt of $VERIFY_TRIES"
     break
   fi
-  if [ "$_attempt" -ge "$VERIFY_TRIES" ]; then
+  if [ "$_vattempt" -ge "$VERIFY_TRIES" ]; then
     echo "verify-live FAILED: production still served the previous bytes after $VERIFY_TRIES attempts over about two minutes." >&2
     echo "verify-live FAILED: the per-file line above names the expected and the seen digest; this is not retried further." >&2
     beat "failed: verify-live after $VERIFY_TRIES attempts"
     exit 1
   fi
-  _attempt=$((_attempt + 1))
-  echo "verify-live: production not there yet, attempt $_attempt of $VERIFY_TRIES in 15s"
+  _vattempt=$((_vattempt + 1))
+  echo "verify-live: production not there yet, attempt $_vattempt of $VERIFY_TRIES in 15s"
   sleep 15
 done
 # and the deploy carries its Functions bundle. A Pages site uploaded without functions/ answers every
@@ -263,6 +303,7 @@ node tools/check-api-json.mjs --deploy "$DEPLOY"
 # The bytes are live and correct; now the record has to name where they came from.
 node tools/check-deploy-commit.mjs --project orion --account "$CLOUDFLARE_ACCOUNT_ID" --commit "$COMMIT"
 
+done
 # The tag is written only here, after the live page and the deployment record have both been proved.
 TAG="v$(node -e 'process.stdout.write(String(require("./version.json").build).replace(/^.*-v/,""))')"
 if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null 2>&1; then

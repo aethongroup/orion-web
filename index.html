@@ -63,8 +63,8 @@ html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,7
 
 </style>
 <style>
-:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px}
-html.light{--bg:#eef2fb;--wallfallback:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--tx:#0e1530;--tx2:#4b5878}
+:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--rule:var(--line);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px}
+html.light{--bg:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--rule:rgba(10,20,50,.48);--tx:#0e1530;--tx2:#4b5878}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:var(--fs)/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -116,7 +116,7 @@ html.light .w3{background:radial-gradient(ellipse at 50% 120%,#c3cdf0 0,transpar
 .btn.bad{background:var(--bad);border-color:transparent;color:#fff}
 .btn[disabled]{opacity:.4;pointer-events:none}
 .btn.sm{padding:5px 10px;min-height:32px;font-size:.88em}
-.inp{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.25);border-radius:10px;padding:10px 12px;min-height:42px;outline:none}
+.inp{width:100%;border:1px solid var(--rule);background:rgba(0,0,0,.25);border-radius:10px;padding:10px 12px;min-height:42px;outline:none}
 html.light .inp{background:rgba(255,255,255,.7)}
 .inp:focus{border-color:var(--ac)}
 .lbl{display:block;font-size:.8em;color:var(--tx2);margin:12px 0 5px}
@@ -295,6 +295,15 @@ table.pt td,table.pt th{padding:6px 4px;border-bottom:1px solid var(--line);text
 .off{background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#6b7694}
 /* ===== ORION 0.2 ===== */
 :root{--spring:cubic-bezier(.2,1.15,.3,1);--ease:cubic-bezier(.4,0,.2,1)}
+/* Motion and spacing the user asked for ("light and quick", icons not touching), kept as variables so a look can change them.
+   The window opens in a short fade and small rise with no blur: a blur filter on a large moving layer is the costly part on a phone's
+   WebView, and it was the slowest thing in the old 320 ms spring. */
+:root{--dur-open:.16s;--hg-gx-m:0px;--hg-gy-m:0px;--hg-gx:0px;--hg-gy:0px}
+/* The icon grid sits edge to edge, on the phone and on the desktop: the tiles are the spacing, and a gap between them is
+   space he asked not to have ("مش عايز مسافات", 2026-12-10 19:19). The four values stay variables so a look can set them
+   without touching the rules that use them, and each tile keeps its own padding, so the icons still breathe inside the
+   block while the tiles themselves touch. */
+@media(max-width:560px){:root{--hg-gx:var(--hg-gx-m);--hg-gy:var(--hg-gy-m)}}
 html[data-look=aurora]{--r:18px}html[data-look=ember]{--r:10px}html[data-look=void]{--r:6px;--glass:rgba(8,8,12,.78);--line:rgba(255,255,255,.18)}
 html.light[data-look=void]{--glass:rgba(255,255,255,.9);--line:rgba(0,0,0,.28)}
 html.tt *,html.tt{transition:background-color .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)!important}
@@ -347,8 +356,8 @@ html[dir=rtl] #surf{transform:translateX(-50%)}
 .sh-w small{font-size:.72em;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* windows */
 .win{box-shadow:0 22px 60px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.14);transform-origin:50% 100%}
-.win.opening{animation:wopen .32s var(--spring)}
-@keyframes wopen{from{transform:scale(.88) translateY(18px);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:blur(0)}}
+.win.opening{animation:wopen var(--dur-open) var(--ease)}
+@keyframes wopen{from{transform:scale(.97) translateY(8px);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:699px){.win{max-height:calc(100% - 80px)}}
 /* modal / gate */
 #modal{z-index:9800}
@@ -718,7 +727,13 @@ html[data-look="1"] .lapp .ico,html[data-look="1"] .eic,html[data-look="1"] .sh-
 html[data-look="1"] .gl{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em}
 
 /* 2 PILL - floating capsule shell, heavy blur, generous air */
-html[data-look="2"]{--r:24px;--glass:rgba(22,26,42,.40);--glass2:rgba(28,33,52,.52);--line:rgba(255,255,255,.16)}
+/* A skin owns shape, the theme owns colour. This rule used to carry --glass/--glass2/--line with the
+   dark palette's values and no light counterpart, and because it comes after html.light with the same
+   specificity it won in both themes: the light theme's own glass and hairlines were dead code, which is
+   why every light surface looked borderless. The colour now lives in a rule that names its theme. */
+html[data-look="2"]{--r:24px}
+html:not(.light)[data-look="2"]{--glass:rgba(22,26,42,.40);--glass2:rgba(28,33,52,.52);--line:rgba(255,255,255,.16)}
+html.light[data-look="2"]{--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14)}
 html[data-look="2"] #wall{filter:blur(6px) saturate(1.5);transform:scale(1.06)}
 html[data-look="2"] #wall svg.const{opacity:.25}
 html[data-look="2"] .topbar{inset-inline:16px;top:calc(14px + env(safe-area-inset-top));height:42px;padding-top:0;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,24,40,.42);backdrop-filter:blur(34px) saturate(1.6);-webkit-backdrop-filter:blur(34px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.28);padding-inline:10px}
@@ -1101,10 +1116,15 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 #nbanner .nbt b{font-weight:600;font-size:.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nbanner .nbt span{overflow-wrap:anywhere}
 
+/* --line is a decorative hairline: it separates rows, cards and pane edges, and it is deliberately
+   soft (1.39:1 in light). --rule is the boundary of something the user aims at - a search field,
+   a chip, a text input, a key - where the control's own fill is too close to the surface behind it
+   to show its extent, so the edge has to carry it at 3:1. Dark sets both to the same value, which
+   is why moving a control from --line to --rule cannot change the dark theme by one pixel. */
 /* ---- mix3: Settings app ---- */
 .st3{display:flex;height:100%;min-height:0;gap:0}
 .st3s{width:210px;flex:none;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding:8px}
-.st3sb{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;color:var(--tx2)}
+.st3sb{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--rule);border-radius:10px;margin-bottom:8px;color:var(--tx2)}
 .st3q{background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:.85em;width:100%}
 .st3nav{overflow:auto;display:flex;flex-direction:column;gap:2px}
 .st3c2{display:flex;align-items:center;gap:8px;padding:7px 8px;border:0;background:none;color:var(--tx2);border-radius:8px;text-align:start;font:inherit;font-size:.85em;cursor:pointer;width:100%}
@@ -1163,14 +1183,14 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 .ac3{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .ac3.on{border-color:var(--tx)}
 .mut3{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.ch3{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;color:var(--tx2);border-radius:8px;padding:4px 8px;font:inherit;font-size:.78em;cursor:pointer;opacity:.45}
+.ch3{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);background:none;color:var(--tx2);border-radius:8px;padding:4px 8px;font:inherit;font-size:.78em;cursor:pointer;opacity:.45}
 .ch3.on{opacity:1;color:var(--tx);border-color:rgba(var(--acRGB),.4)}
 .ch3 img{width:16px;height:16px}
 .kb3{margin-top:8px;max-height:320px;overflow:auto}
 .kbr{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.8em}
 .kbr>span:first-child{flex:1;color:var(--tx2)}
 .kbs{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.kbk{font:inherit;font-size:.92em;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--tx);cursor:pointer}
+.kbk{font:inherit;font-size:.92em;padding:2px 6px;border-radius:6px;border:1px solid var(--rule);background:rgba(255,255,255,.06);color:var(--tx);cursor:pointer}
 .kbg{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--glass2);border:1px solid var(--line);padding:8px 14px;border-radius:10px;z-index:9999;font-size:.85em;color:var(--tx)}
 .fl3{display:flex;gap:8px;align-items:center}
 .pm3{display:flex;flex-direction:column;gap:4px;margin-top:6px;min-width:220px}
@@ -1643,7 +1663,7 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
   body.narrowside .mxw #mwsys,body.narrowside .mxw #mxnote{display:block}
   /* the home grid: four columns of labelled tiles under the top bar, the widget stack below it */
   .homegrid{position:absolute;left:12px;right:12px;top:calc(var(--topbar) + 10px + env(safe-area-inset-top));
-    display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;z-index:2;pointer-events:auto}
+    display:grid;grid-template-columns:repeat(4,1fr);gap:var(--hg-gy-m) var(--hg-gx-m);z-index:2;pointer-events:auto}
   /* the desktop wallpaper is dark in every theme, but light theme makes the page text dark, so the
      labels inherited a colour that vanished into the wallpaper. They carry their own colour here. */
   .homegrid .hg{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;border:0;background:none;
@@ -1669,7 +1689,7 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
        visibly above the bar to read as "scroll for more" instead of "the bar is covering this". */
     bottom:calc(var(--dockh, 96px) + 26px + env(safe-area-inset-bottom));
     overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px;scrollbar-width:thin;
-    grid-template-columns:repeat(auto-fill,104px);gap:18px 8px;justify-items:center}
+    grid-template-columns:repeat(auto-fill,104px);gap:var(--hg-gy) var(--hg-gx);justify-items:center}
   .homegrid .hg{padding:8px 4px;border-radius:12px;color:var(--tx)}
   .homegrid .hg:hover{background:rgba(255,255,255,.06)}
   .homegrid .hg img,.homegrid .hg svg{width:52px;height:52px}
@@ -1710,7 +1730,7 @@ html.light[data-look="2"] .topbar{background:rgba(255,255,255,.62);border-color:
 html.light[data-look="2"] .topbar .tbtn{color:var(--tx)}</style>
 <style id="icfamcss">
 @media (max-width:430px){.oifam-grid{grid-template-columns:repeat(auto-fill,minmax(126px,1fr))!important}.oifam-card{padding:8px}.oifam-name{font-size:11.5px}.oifam-note{font-size:10.5px}.oifam-row{gap:3px}}
-@media (max-width:430px){.st3s{width:44px!important;min-width:44px!important}.st3sb,.st3nav{width:32px!important;min-width:32px!important}}
+@media (max-width:430px){.st3v2 .st3s{width:44px!important;min-width:44px!important}.st3v2 .st3sb,.st3v2 .st3nav{width:32px!important;min-width:32px!important}}
 /* The "more below" hint is a fade on the grid's own bottom edge with the chevron inside it, not a pill
    floating on the window's centre line: measured at 1280x800 the pill landed over the dock and read as a
    stray widget, and a chevron pinned to one column edge breaks when the column count changes with the
@@ -1763,7 +1783,7 @@ html.light #gmore{background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,va
  /* 10px is the floor: below it a label stops being readable, and only there does it ellipsis */
  .homegrid .hg span{font-size:10px;line-height:1.2;max-width:100%}
 }
-.homegrid{grid-auto-rows:auto;row-gap:10px;padding-bottom:10px}
+.homegrid{grid-auto-rows:auto;row-gap:var(--hg-gy);padding-bottom:10px}
 .homegrid .hg img,.homegrid .hg svg{width:36px;height:36px}
 .homegrid .hg span{font-size:10.5px;line-height:1.15;max-width:70px}}
 @media (prefers-reduced-motion:reduce){#gmore svg{animation:none}}
@@ -2583,9 +2603,18 @@ html[data-sbnav="off"] .st3c2{--ia:var(--ac)}
    Surfaces: bar #mdock, windows .win, menus #menu/.glass, launcher #launcher. Grain is an SVG
    noise layer at ~4% so big panes do not band. Needs backdrop-filter (Chromium 76+). */
 html{--gr:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .10 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-html[data-glass="1"]{--gbl:10px;--gsa:1.35;--gdk:rgba(14,18,28,.34);--glt:rgba(255,255,255,.62);--grim:rgba(255,255,255,.55);--gin:rgba(0,0,0,.18);--gsh:0 14px 38px rgba(0,0,0,.30);--gglow:transparent;--gwin:.50}
-html[data-glass="2"]{--gbl:34px;--gsa:1.15;--gdk:rgba(20,24,34,.62);--glt:rgba(255,255,255,.74);--grim:rgba(255,255,255,.30);--gin:rgba(0,0,0,.12);--gsh:0 16px 40px rgba(0,0,0,.34);--gglow:transparent;--gwin:.70}
-html[data-glass="3"]{--gbl:26px;--gsa:2.0;--gdk:rgba(var(--acRGB,70,100,240),.30);--glt:rgba(255,255,255,.52);--grim:rgba(255,255,255,.42);--gin:rgba(0,0,0,.30);--gsh:0 26px 60px rgba(0,0,0,.52),0 4px 14px rgba(0,0,0,.35);--gglow:rgba(var(--acRGB,70,100,240),.38);--gwin:.52}
+/* Same split as look 2: shape here, colour in the theme. The dark values are unchanged; the light
+   values are built from the light theme's own surfaces (white glass, and its rgba(10,20,50,..) ink) so
+   the glass family stays one family instead of six separate decisions. */
+html[data-glass="1"]{--gbl:10px;--gsa:1.35;--gwin:.50}
+html:not(.light)[data-glass="1"]{--gdk:rgba(14,18,28,.34);--glt:rgba(255,255,255,.62);--grim:rgba(255,255,255,.55);--gin:rgba(0,0,0,.18);--gsh:0 14px 38px rgba(0,0,0,.30);--gglow:transparent}
+html.light[data-glass="1"]{--gdk:rgba(255,255,255,.88);--glt:rgba(255,255,255,.90);--grim:rgba(255,255,255,.80);--gin:rgba(10,20,50,.06);--gsh:0 14px 38px rgba(10,20,50,.16);--gglow:transparent}
+html[data-glass="2"]{--gbl:34px;--gsa:1.15;--gwin:.70}
+html:not(.light)[data-glass="2"]{--gdk:rgba(20,24,34,.62);--glt:rgba(255,255,255,.74);--grim:rgba(255,255,255,.30);--gin:rgba(0,0,0,.12);--gsh:0 16px 40px rgba(0,0,0,.34);--gglow:transparent}
+html.light[data-glass="2"]{--gdk:rgba(255,255,255,.80);--glt:rgba(255,255,255,.90);--grim:rgba(255,255,255,.80);--gin:rgba(10,20,50,.06);--gsh:0 16px 40px rgba(10,20,50,.18);--gglow:transparent}
+html[data-glass="3"]{--gbl:26px;--gsa:2.0;--gwin:.52}
+html:not(.light)[data-glass="3"]{--gdk:rgba(var(--acRGB,70,100,240),.30);--glt:rgba(255,255,255,.52);--grim:rgba(255,255,255,.42);--gin:rgba(0,0,0,.30);--gsh:0 26px 60px rgba(0,0,0,.52),0 4px 14px rgba(0,0,0,.35);--gglow:rgba(var(--acRGB,70,100,240),.38)}
+html.light[data-glass="3"]{--gdk:rgba(var(--acRGB,70,100,240),.16);--glt:rgba(255,255,255,.90);--grim:rgba(255,255,255,.80);--gin:rgba(10,20,50,.06);--gsh:0 26px 60px rgba(10,20,50,.22),0 4px 14px rgba(10,20,50,.12);--gglow:rgba(var(--acRGB,70,100,240),.24)}
 html[data-glass] #mdock{-webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));backdrop-filter:blur(var(--gbl)) saturate(var(--gsa))}
 /* v360: a bar style that paints an opaque slab (9 is cream paper) still answers to the glass setting.
    With glass on, the dock and the in-app bar wear the launcher's own pane instead of a cream bar that
@@ -2593,7 +2622,8 @@ html[data-glass] #mdock{-webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--
 html[data-glass][data-bar="9"] #mdock.shell-bar,html[data-glass][data-bar="9"] .tbar,html[data-glass] .apv[data-bar="9"] .tbar{
  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--gr),var(--gdk)!important;
  background-blend-mode:normal,soft-light,normal;border-top:1px solid rgba(255,255,255,.10)!important;color:#e8ecf4}
-html[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(20,24,34,.62)}
+html:not(.light)[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(20,24,34,.62)}
+html.light[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(255,255,255,.72)}
 html[data-glass] #menu,html[data-glass] #launcher,html[data-glass] .glass:not(#mdock){
  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--gr),var(--gdk)!important;background-blend-mode:normal,soft-light,normal;
  -webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));
@@ -4230,6 +4260,9 @@ function buildHomeGrid(){
   try{progScan()}catch(e){console.warn('apps.d: scan failed, built-in apps only',e)}
   try{progBundled()}catch(e){console.warn('apps.d: the bundled registry could not be read',e)}
   var ids=(typeof appIds==='function')?appIds():Object.keys(APPDEF);
+  /* The desktop holds only the shortcuts the user pinned (the same pins the dock shows and Settings edits); every other app is one
+     click away in the launcher. A window-less wallpaper with a few chosen icons is what he asked for, and the launcher already lists all of them. */
+  try{const _pn=pins();ids=_pn.filter(function(id){return ids.indexOf(id)>=0})}catch(e){}
   if(!ids.length)console.warn('buildHomeGrid: APPDEF is empty, launcher grid built with no tiles');
   /* the launcher is grouped by what the app is for, not by which system it came from: one ORION
      mixes what Windows, macOS and Linux each do, so the categories are the same four everywhere and
@@ -4255,7 +4288,7 @@ function buildHomeGrid(){
   var heads=order.filter(function(c){return groups[c]&&groups[c].length}).map(function(c){
    var head='';try{head=t('grp_'+c)}catch(e){head=c}
    return '<div class="hgcat" data-g="'+c+'" style="grid-column:1/-1">'+esc(head)+'</div>'}).join('');
-  g.innerHTML=ids.map(tile).join('')+heads;
+  g.innerHTML=ids.map(tile).join('');
   g.querySelectorAll('.hg').forEach(function(b){b.onclick=function(){try{openApp(b.dataset.a)}catch(e){}}});
   /* place the grid from the real top bar, so it can never sit under it at any width */
   try{
@@ -4268,7 +4301,7 @@ function buildHomeGrid(){
      g.style.top=Math.round(br.bottom-dr.top+24)+'px';
      /* the widget column is anchored to the right edge and its left edge moves with the window, so the
         launcher's width is measured against it rather than fixed: a card must never sit on a tile. */
-    }else{g.style.top='';g.style.maxWidth=''}
+    }else{g.style.top=Math.round(br.bottom-dr.top+14)+'px';g.style.maxWidth=''}
     if(innerWidth>560){g.style.left='';g.style.right='';g.style.insetInlineStart='28px'}
     else{g.style.left='';g.style.right='';g.style.insetInlineStart=''}
    }
@@ -4437,7 +4470,7 @@ function termRun(line,w){
   res=f(a.slice(1),inp,w)||'';if(res==='__clear')return res;inp=res}
  if(redir){const p=norm(redir[1],w.st.cwd);const ex=node(p);if(ex&&ex.t==='d')throw new Error(redir[1]+': is a directory');const par=node('/'+parts(p).slice(0,-1).join('/'));if(!par||par.t!=='d')throw new Error(redir[1]+': no such directory');writeFile(p,(redir[0]==='>>'&&ex?ex.d:'')+res+(res.endsWith('\n')||!res?'':'\n'));save();return ''}
  return res.replace(/\n$/,'')}
-const fmtUp=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+'h ':'')+m+'m '+(s%60)+'s'};
+const fmtUp=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);/* Latin units inside an Arabic panel read as unfinished, so the units follow the language and the digits stay Latin, as every other number in the shell does. */if(typeof isAr==='function'&&isAr())return (h?h+' \u0633 ':'')+m+' \u062f '+(s%60)+' \u062b';return (h?h+'h ':'')+m+'m '+(s%60)+'s'};
 function need(n,msg){if(!n)throw new Error(msg);return n}
 const CMDS={
  help:()=>'help pwd ls cd cat echo mkdir touch rm mv cp grep wc head tail find tree\nclear whoami hostname uname date uptime free df ps kill neofetch history\nopen <app|file>  apps  theme dark|light  lang en|ar  wallpaper 1-4\ncalc <expr>  reboot  poweroff\nPipes (|) and > >> work: echo hi > a.txt ; ls | grep a',
@@ -5547,7 +5580,7 @@ const MXD={snap:1,assist:1,fly:1,anim:1,power:'balanced',dnd:0,focus:'',night:0,
  s_apps:1,s_set:1,s_files:1,s_notes:1,s_calc:1,s_cmd:1,s_clip:1,s_win:1,s_act:1,autolock:0,hc:0,rm:0,bigcur:0,clk24:1,secs:0,batpct:1,
  dockpos:'bottom',hide:0,dsize:48,badges:1,mag:1,stage:0,capfmt:'png',minws:2,mute:{},sqhist:[]};
 function mx(k){const m=S.settings.mx||(S.settings.mx={});return m[k]===undefined?MXD[k]:m[k]}
-function mxset(k,v){(S.settings.mx||(S.settings.mx={}))[k]=v;save();mxApply(k)}
+function mxset(k,v){(S.settings.mx||(S.settings.mx={}))[k]=v;save();mxApply(k);if(k==='pins'){try{buildHomeGrid()}catch(e){}}}
 /* Screen wake lock: the shell asks the browser to keep the display on while the setting is on.
    The platform drops the lock whenever the page is hidden, so it is asked for again on return. */
 let WAKE=null,WAKEWARN=0;
@@ -5934,7 +5967,7 @@ btn('devr','sys','s3_rename','rename host',async()=>{const n=await modal({title:
 info('cpu','sys','s3_cpu','processor cores',()=>cnt(navigator.hardwareConcurrency||1,'cores'));
 info('mem','sys','s3_mem','memory ram',()=>navigator.deviceMemory?(navigator.deviceMemory+' GB'):t('not_reported_by_this_browser'));
 info('disk','sys','s3_disk','storage disk',()=>S.disk.name+' · '+(S.disk.size>100000?fmtB(S.disk.size):S.disk.size+' GB'));
-info('upt','sys','s3_uptime','uptime',()=>upSec()+' s');
+info('upt','sys','s3_uptime','uptime',()=>fmtUp(upSec()));
 btn('upd','sys','s3_chk','update check',()=>checkUpdate(true),'s3_upd_d');
 btn('restart','sys','s3_restart','reboot',()=>reboot());
 btn('off','sys','s3_off','shutdown power',()=>powerOff());
@@ -6265,17 +6298,115 @@ function refreshSettings(){if(STWIN&&STWIN.render)STWIN.render()}
    dead code, and one of them was edited by mistake during the language-picker work because it looked
    live - which is the cost of leaving a shadowed copy in place. */
 var renderSettings=null;
+/* Three Settings directions. He said the current one does not please him and gave no detail, so the
+   choice is made by looking, not by asking: ?set=1|2|3 in the address picks the shape, and each one is
+   a different structure rather than a reskin of the same list.
+     1  grouped cards: one scrolling column, a card per section, no rail
+     2  the Windows-style rail: sections down the side, rows in the pane (this is today's shape)
+     3  ours: a glass hub of section tiles that opens into one section, with motion on the tap
+   All three keep the same hooks - #st3q, #st3rows, [data-cat], [data-tg], [data-sg], [data-rg],
+   [data-bt] - so the wiring after this function is one implementation and every direction gets it.
+   The variant is remembered for the session, because the shell rewrites the address as it goes. */
+function st3Set(){
+ try{
+  var m=/[?&]set=([1-4])(?:&|#|$)/.exec(location.search)||/[?&]set=([1-4])(?:&|#|$)/.exec(location.hash);
+  if(m){try{sessionStorage.setItem('orion.set',m[1])}catch(e2){}return m[1]}
+  var k=null;try{k=sessionStorage.getItem('orion.set')}catch(e3){}
+  return /^[1-4]$/.test(k||'')?k:'2';
+ }catch(e){return '2'}
+}
+function st3Search(q){return '<div class="st3sb">'+s3i('srch',16)+'<input id="st3q" class="st3q" placeholder="'+esc(t('s3_search'))+'" value="'+esc(q)+'" aria-label="'+esc(t('s3_search'))+'"></div>'}
+/* The mixed direction: direction 3's hub inside direction 2's rail, with the entries that are one job
+   merged into a single tile. The merges are by what a person is doing, not by what the code calls the
+   section: the desktop's windows and its bar/dock are one piece of furniture; finding a thing and the
+   keys that find it are one job; files and the clipboard are the same stuff going in and out; and how
+   the screen looks is one decision whether it is the theme or the display.
+   Labels are built from the category names that already exist in every pack, joined with a dot, so no
+   new string key is invented and nothing has to be translated again. */
+var STG=[
+ ['sys',['sys']],
+ ['perf',['perf']],
+ ['pers',['pers','disp']],
+ ['win',['win','dock']],
+ ['srch',['srch','keys']],
+ ['notif',['notif']],
+ ['files',['files','cap']],
+ ['acct',['acct']],
+ ['acc',['acc']]
+];
+function stgCats(id){for(var i=0;i<STG.length;i++)if(STG[i][0]===id)return STG[i][1];return []}
+function stgLabel(g){return g[1].map(function(c){return t('cat_'+c)}).join(' \u00b7 ')}
+function stgCount(g){var n=0;for(var i=0;i<g[1].length;i++)n+=rowsFor(g[1][i]).length;return n}
+function st3Shell(v,st,q,list,title,nav,body){
+ var empty='<p class="st3n">'+esc(t('s3_empty'))+'</p>';
+ if(v==='1'){
+  var cards;
+  if(q){
+   cards=list.length?'<section class="v1card"><h2><span>'+esc(title)+'</span></h2><div class="v1rows">'+list.map(function(c){return rowHTML(c,st.cat!=='all')}).join('')+'</div></section>':empty;
+  }else{
+   cards=SCAT.map(function(cat){
+    var rs=rowsFor(cat);if(!rs.length)return '';
+    return '<section class="v1card"><h2>'+s3i(SCATIC[cat],18)+'<span>'+esc(t('cat_'+cat))+'</span></h2><div class="v1rows">'+
+      rs.map(function(c){return rowHTML(c,false)}).join('')+'</div></section>';
+   }).join('');
+  }
+  return '<div class="st3 st3v1"><header class="v1h"><b>'+esc(t('a_set'))+'</b>'+st3Search(q)+'</header><div class="v1c" id="st3rows">'+cards+'</div></div>';
+ }
+  if(v==='4'){
+  /* One shape at a time. While he is choosing, the hub is the whole pane and nothing sits beside it;
+     the rail belongs to the inside of a section, where it is the way to another one. The search lives
+     in the hub because that is the screen where he is looking for a section; inside a section the rail
+     is the way back, and on a phone the rail is icon-only anyway. */
+  if(!st.v4in&&!q){st.cat='all';st.v4in=1}
+  if(st.cat!=='all')st.v4in=1;
+  var hub=STG.map(function(g){
+   return '<button class="v3t" data-cat="'+g[0]+'">'+s3i(SCATIC[g[1][0]],26)+'<b>'+esc(stgLabel(g))+'</b><i>'+stgCount(g)+'</i></button>';
+  }).join('');
+  if(st.cat==='all'&&!q)
+   return '<div class="st3 st3v4 v4pick"><header class="v3h"><b>'+esc(t('a_set'))+'</b>'+st3Search(q)+'</header>'+
+    '<div class="v4c"><div class="v3hub">'+hub+'</div></div></div>';
+  var rail=STG.map(function(g){
+   return '<button class="st3c2 '+(st.cat===g[0]?'on':'')+'" data-cat="'+g[0]+'" role="tab" aria-selected="'+(st.cat===g[0])+'">'+
+    s3i(SCATIC[g[1][0]])+'<span>'+esc(stgLabel(g))+'</span></button>';
+  }).join('');
+  return '<div class="st3 st3v4 v4sect"><aside class="st3s"><div class="st3nav" role="tablist" aria-label="'+esc(t('a_set'))+'">'+rail+'</div></aside>'+
+   '<section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3></header><div class="v4c">'+
+    '<div class="v3p"><button class="v3b" data-cat="all">'+s3i('grid',16)+'<span>'+esc(t('cat_all'))+'</span></button>'+
+    '<div class="st3r" id="st3rows">'+(list.length?list.map(function(c){return rowHTML(c,!!q)}).join(''):empty)+'</div></div>'+
+   '</div></section></div>';
+ }
+ if(v==='3'){
+  /* the hub is the home of this direction: a section is only shown after a tile is tapped, so a
+     fresh open lands on the tiles rather than on whichever section the window was last on */
+  if(!st.v3in&&!q){st.cat='all';st.v3in=1}
+  if(st.cat!=='all')st.v3in=1;
+  var hub=SCAT.map(function(cat){
+   var n=rowsFor(cat).length;
+   return '<button class="v3t" data-cat="'+cat+'">'+s3i(SCATIC[cat],26)+'<b>'+esc(t('cat_'+cat))+'</b><i>'+n+'</i></button>';
+  }).join('');
+  var pane=(st.cat==='all'&&!q)
+   ? '<div class="v3hub">'+hub+'</div>'
+   : '<div class="v3p"><button class="v3b" data-cat="all">'+s3i('grid',16)+'<span>'+esc(t('cat_all'))+'</span></button>'+
+     '<div class="st3r" id="st3rows">'+(list.length?list.map(function(c){return rowHTML(c,!!q)}).join(''):empty)+'</div></div>';
+  return '<div class="st3 st3v3"><header class="v3h"><b>'+esc(t('a_set'))+'</b>'+st3Search(q)+'</header><div class="v3c">'+pane+'</div></div>';
+ }
+ return '<div class="st3 st3v2"><aside class="st3s">'+st3Search(q)+nav+'</aside><section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3><span class="grow"></span></header><div class="st3r" id="st3rows">'+body+'</div></section></div>';
+}
 function renderSettings3(w){
  STWIN=w;const st=w.st;if(!st.cat)st.cat=st.sec?catOf(st.sec):'sys';
  const q=st.q||'';
  let list=rowsFor(st.cat);
+ if(st3Set()==='4'&&st.cat&&st.cat!=='all'){
+  var _g=stgCats(st.cat);
+  if(_g.length)list=_g.reduce(function(a,c){return a.concat(rowsFor(c))},[]);
+ }
  if(q){const ql=q.toLowerCase();list=SCTL.filter(c=>{if(!c.k)return false;const nm=t(c.k).toLowerCase();const en=(L.en[c.k]||'').toLowerCase();return nm.includes(ql)||en.includes(ql)||(c.kw||'').toLowerCase().includes(ql)})}
  const title=st.cat==='all'?t('cat_all'):t('cat_'+st.cat);
  const nav='<div class="st3nav" role="tablist" aria-label="'+esc(t('a_set'))+'">'+
    '<button class="st3c2 '+(!q&&st.cat==='all'?'on':'')+'" data-cat="all" role="tab" aria-selected="'+(!q&&st.cat==='all')+'">'+s3i('grid')+'<span>'+esc(t('cat_all'))+'</span></button>'+
    SCAT.map(c=>'<button class="st3c2 '+(st.cat===c&&!q?'on':'')+'" data-cat="'+c+'" role="tab" aria-selected="'+(st.cat===c&&!q)+'">'+s3i(SCATIC[c])+'<span>'+esc(t('cat_'+c))+'</span></button>').join('')+'</div>';
  const body=list.length?list.map(c=>rowHTML(c,q&&st.cat!=='all')).join(''):'<p class="st3n">'+esc(t('s3_empty'))+'</p>';
- w.body.innerHTML='<div class="st3"><aside class="st3s"><div class="st3sb">'+s3i('srch',16)+'<input id="st3q" class="st3q" placeholder="'+esc(t('s3_search'))+'" value="'+esc(q)+'" aria-label="'+esc(t('s3_search'))+'"></div>'+nav+'</aside><section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3><span class="grow"></span></header><div class="st3r" id="st3rows">'+body+'</div></section></div>';
+ w.body.innerHTML=st3Shell(st3Set(),st,q,list,title,nav,body);
  try{perfFit()}catch(e){}
  try{const sb=w.body.querySelector('#st3rows');if(sb){st3Fade(sb);sb.addEventListener('scroll',()=>st3Fade(sb),{passive:true})}}catch(e){}
  /* the category list scrolls too, and a half-cut item there reads the same way as a half-cut row */
@@ -6285,7 +6416,8 @@ function renderSettings3(w){
  const root=w.body;
  root.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;st.q='';st.sec=null;w.render()});
  const qi=$('#st3q',root);
- qi.oninput=()=>{st.q=qi.value;const keep=qi.selectionStart;w.render();const n=$('#st3q',w.body);if(n){n.focus();try{n.setSelectionRange(keep,keep)}catch(e){}}};
+ /* the search box lives in the hub, so a section has none to wire */
+ if(qi)qi.oninput=()=>{st.q=qi.value;const keep=qi.selectionStart;w.render();const n=$('#st3q',w.body);if(n){n.focus();try{n.setSelectionRange(keep,keep)}catch(e){}}};
  /* the window closes from its traffic lights; the header used to carry a second x, which read as
   closing the section rather than the window */
  root.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const c=SCTL.find(x=>x.id===b.dataset.tg);c.set(!c.get());b.classList.toggle('on',!!c.get());b.setAttribute('aria-checked',c.get()?'true':'false')});
@@ -6469,7 +6601,11 @@ function seedHome(S){
  note('Ideas.txt','Three things ORION should never do:\n\n1. hide a setting three menus deep.\n2. pretend an action worked.\n3. lose work because a tab closed.\n\nEverything else is detail.\n');
  note('Reading list.txt','Designing Interfaces - Jenifer Tidwell\nRefactoring UI - Wathan and Schoger\nThe Humane Interface - Jef Raskin\n');
  if((S.lang||'en')==='ar')note('أفكار.txt','أشياء أحب أن أراها في أوريون:\n\n- كل الإعدادات في مكان واحد مع بحث\n- لا شيء مزيف: لو المتصفح ما يقدرش، يقولها\n- نفس النظام بكل اللغات، ومنها العربي من اليمين\n');
- note('Week.txt','Sunday  - shell and settings\nMonday  - apps\nTuesday - problems register fixes\nWednesday - languages pass\n');
+ /* An Arabic session got a note called "Week" with English lines in it: the one piece of the
+    seeded desk that was never translated, and the fastest "not finished" signal in the panel.
+    One note or the other, not both - two notes about the same week is its own kind of wrong. */
+ if((S.lang||'en')==='ar')note('الأسبوع.txt','الأحد - الواجهة والإعدادات\nالاثنين - التطبيقات\nالثلاثاء - إصلاحات سجل المشكلات\nالأربعاء - مرور اللغات\n');
+ else note('Week.txt','Sunday  - shell and settings\nMonday  - apps\nTuesday - problems register fixes\nWednesday - languages pass\n');
 }
 APPSEED.push(seedHome);
 APPSEED.push(xdgInit);
@@ -6735,7 +6871,7 @@ setTimeout(()=>{
    '.app-view{flex-direction:row}'+
    '.app-view .lv{width:38%;max-width:230px;overflow:auto;border-inline-end:1px solid var(--line)}'+
    '.app-view .lv .it{display:block;width:100%;text-align:start;padding:9px 12px;border:0;background:transparent;color:var(--tx);font:inherit;font-size:.84em;border-bottom:1px solid var(--line);cursor:pointer}'+
-   '.app-view .lv .it[aria-current="true"]{background:color-mix(in oklab,var(--acc) 22%,transparent)}'+
+   '.app-view .lv .it[aria-current="true"]{background:color-mix(in oklab,var(--ac) 22%,transparent)}'+
    '.app-view .vp{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}'+
    '.app-view .vp .bar{flex:0 0 auto}'+
    '.app-view .bar,.app-pdf .bar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:.8em;flex-wrap:wrap}'+
@@ -6752,7 +6888,7 @@ setTimeout(()=>{
    '.app-clock .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:.82em}'+
    '.app-clock .grid .dw{color:var(--tx2);text-align:center;padding:4px 0}'+
    '.app-clock .grid .d{text-align:center;padding:7px 0;border-radius:7px}'+
-   '.app-clock .grid .d.today{background:color-mix(in oklab,var(--acc) 30%,transparent);font-weight:700}'+
+   '.app-clock .grid .d.today{background:color-mix(in oklab,var(--ac) 30%,transparent);font-weight:700}'+
    '.app-weather{flex-direction:column;padding:16px;gap:10px}'+
    '.app-weather .big{font-size:2.4em;font-variant-numeric:tabular-nums}'+
    '.app-weather .row{display:flex;gap:18px;flex-wrap:wrap;color:var(--tx2);font-size:.86em}'+
@@ -9275,7 +9411,7 @@ body{overscroll-behavior:none}
    100px minimum so the grid still reads as one rhythm in English. */
 /* the floor lives on the tile, not on the row: a row floor of 100px made every category heading cost a
    whole tile row on the launcher's wide layout, so a heading sat 90px above its own tiles. */
-.homegrid{grid-auto-rows:max-content;column-gap:8px;row-gap:8px;padding-bottom:4px;align-content:start}
+.homegrid{grid-auto-rows:max-content;column-gap:var(--hg-gx);row-gap:var(--hg-gy);padding-bottom:4px;align-content:start}
 .homegrid .hg{width:104px;height:auto;min-height:100px;justify-content:flex-start;align-items:center;padding:8px 2px 6px;gap:6px}
 .homegrid .hg img,.homegrid .hg svg{width:52px;height:52px;flex:none}
 /* A label wraps at a space, never inside a word: a mid-word break with no hyphen reads as a typo.
@@ -9301,7 +9437,10 @@ body{overscroll-behavior:none}
   .tb-tray,.tb-tray-controls{flex:0 0 auto}
 }
 @media (max-width:560px) and (orientation:portrait){
-  #mxw{max-height:152px;overflow:hidden}
+  /* the column keeps its height so it never reaches the icons, and scrolls inside that box: before, overflow was hidden, so the second card
+     was cut at the box edge with no way to reach it (measured at 360x740: content 196 px in a 152 px box). */
+  #mxw{max-height:152px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+  #mxw::-webkit-scrollbar{display:none}
   .homegrid{bottom:calc(236px + env(safe-area-inset-bottom));padding-bottom:8px}
 }
 
@@ -9373,7 +9512,7 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 </style>
 <style id="hgridphone">
 @media (max-width:430px){
- .homegrid{grid-auto-rows:auto!important;row-gap:10px!important;padding-bottom:12px!important}
+ .homegrid{grid-auto-rows:auto!important;row-gap:var(--hg-gy)!important;column-gap:var(--hg-gx)!important;padding-bottom:12px!important}
  .homegrid .hg img,.homegrid .hg svg{width:36px!important;height:36px!important}
  .homegrid .hg span{font-size:10.5px;line-height:1.15;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
  /* a 70px label box broke German words in the middle ("Einstellunge/n", "Medienplaye/r") because the
@@ -9446,6 +9585,76 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
      whole window at this size, and the widget column must not cover it. */
   .mxw .mwc:nth-of-type(n+2){display:none}
 }
+
+/* The icon is what carries the spacing now, not the tile: the gap between tiles is 0 and each icon is
+   drawn almost as wide as its tile, so the marks themselves sit close together - "لازقين في بعض",
+   2026-12-10 19:24. The size is a variable, and it scales with the tile on a phone (a quarter of the
+   width minus the row's side margins, less 10px of inset) so the same ~10px of air holds at every
+   phone width instead of opening up on a wider handset. The tile keeps its full size, so the tap
+   target is unchanged and stays well above 44px.
+   He then said the icons themselves were too big inside that tight arrangement ("دي حلوة بس صغر
+   الأيقونات", 20:30), so the mark is now about 60 percent of the tile with real air around it: 50 px
+   in the 82 px phone tile at 360, 54 px in the 89 px tile at 390, 62 px in the 104 px desktop tile.
+   The tiles still touch; only the drawing inside them shrank. */
+:root{--hg-ico:62px}
+@media (max-width:560px){:root{--hg-ico:calc(15vw - 4px)}}
+@media (min-width:561px) and (max-height:430px){:root{--hg-ico:48px}}
+.homegrid .hg img,.homegrid .hg svg{width:var(--hg-ico)!important;height:var(--hg-ico)!important}
+
+/* Settings direction 1: grouped cards, one scrolling column. */
+.st3v1{display:block;height:100%;min-height:0;overflow:hidden;background:var(--bg2)}
+.st3v1 .v1h{padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.st3v1 .v1h b{font-size:1.5em;letter-spacing:-.01em}
+.st3v1 .v1c{height:calc(100% - 104px);overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 60px;display:flex;flex-direction:column;gap:14px}
+.st3v1 .v1card{background:rgba(var(--acRGB),.07);border:1px solid var(--line);border-radius:16px;padding:2px 14px 6px}
+.st3v1 .v1card h2{font-size:.72em;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);margin:14px 0 4px;display:flex;align-items:center;gap:8px;font-weight:600}
+.st3v1 .v1rows .st3row:last-child{border-bottom:0}
+/* the search box is a row of its own in these two directions, so it has to take the full width;
+   inside the rail it is already constrained by the rail, which is why only these two need it */
+.st3v1 .st3sb,.st3v3 .st3sb{width:100%;box-sizing:border-box;margin-bottom:0}
+.st3v1 .st3q,.st3v3 .st3q{width:100%;min-width:0}
+
+/* Settings direction 2: the rail, with the pane header reading as a Windows section bar. */
+.st3v2 .st3s{width:236px}
+.st3v2 .st3h h3{font-weight:600}
+.st3v2 .st3r{padding:8px 18px 40px}
+
+/* Settings direction 3: ours - a glass hub of section tiles that opens into one section. */
+.st3v3{display:block;height:100%;min-height:0;overflow:hidden;background:var(--bg2)}
+.v3h{padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px}
+.v3h b{font-size:1.35em;letter-spacing:-.01em}
+.v3c{height:calc(100% - 104px);display:flex;flex-direction:column;min-height:0;padding:0 14px}
+.v3hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:40px}
+.v3t{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(var(--acRGB),.20),rgba(var(--acRGB),.06) 70%),transparent;color:var(--tx);font:inherit;cursor:pointer;transition:transform .16s cubic-bezier(.4,0,.2,1),background .16s}
+.v3t:active{transform:scale(.98)}
+.v3t b{flex:1;text-align:start;font-weight:600;font-size:.95em}
+.v3t i{font-style:normal;font-size:.75em;color:var(--tx2)}
+.v3p{display:flex;flex-direction:column;min-height:0;flex:1}
+.v3b{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:0 0 10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--tx);font:inherit;font-size:.85em;cursor:pointer}
+.v3p .st3r{flex:1;min-height:0;overflow-y:auto;padding:0 0 40px}
+
+/* Settings direction 4: the rail and the hub in one screen, with related sections merged. */
+.st3v4 .st3s{width:236px}
+/* two states, never both on screen: the hub fills the pane on its own, and the rail only exists
+   inside a section. flex-direction is the whole difference, so nothing animates sideways by accident */
+.st3v4.v4pick{flex-direction:column}
+.st3v4.v4sect{flex-direction:row}
+.st3v4 .v3h{border-bottom:1px solid var(--line)}
+.st3v4 .st3sb{width:100%;box-sizing:border-box;margin-bottom:0}
+.st3v4 .st3q{width:100%;min-width:0}
+.st3v4 .v4c{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 16px 0;overflow:hidden}
+.st3v4 .v3hub{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+/* the rail eats 236px, so a two-up hub in a 600px window squeezes a joined label into five
+   short lines; at 210px a narrow pane falls back to one tile per line and a wide window still
+   gets two, with nothing clamped or cut */
+@media (max-width:560px){.st3v4 .v4c{padding:10px 12px 0}}
+@media (prefers-reduced-motion:reduce){.v3t{transition:none}}
+/* In light the tile was the accent wash straight onto the white window, with nothing under it: no
+   material, so it read as a cream fill and the hub looked like a different product rather than the same
+   one lit differently. The wash now sits on the light theme's own surface, --bg2, so only the lighting
+   changes. Not --glass2: measured in the browser it resolves to the dark palette's rgba(28,33,52,.52)
+   inside a light session, and a slab of dark glass under a light wash is a grey tile. */
+html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(var(--acRGB),.02) 70%),var(--bg2)}
 </style>
 <script>/* settings: each scrolling column shows its fade only while there is more below it */
 (function(){

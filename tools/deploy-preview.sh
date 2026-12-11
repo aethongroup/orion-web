@@ -1,0 +1,80 @@
+#!/bin/sh
+# Deploy a preview of one commit, then prove it landed.
+#
+# Two things this exists to stop, both learned the hard way:
+#
+# 1. wrangler exits 0 without deploying. The deploy token has no User Details read, so the
+#    /memberships call fails with an authentication error; wrangler prints a login banner and a
+#    permissions hint, exits 0, and nothing is deployed. Setting CLOUDFLARE_ACCOUNT_ID alongside
+#    the token skips that call and the deploy goes through. An exit code from wrangler is not
+#    evidence that a deploy happened.
+#
+# 2. A deploy that lands is not a deploy that is correct. The only proof is the host serving the
+#    bytes we built, so this script reads the index back from the deployment URL and compares its
+#    sha256 with the one the stamp printed. Different bytes, no such build string, or a host that
+#    does not answer means the deploy failed, whatever the tool said.
+#
+# Usage: tools/deploy-preview.sh <commit-sha>
+# Needs: CLOUDFLARE_API_TOKEN in the environment (the pages deploy token), node, npx.
+set -e
+
+SHA="${1:?usage: tools/deploy-preview.sh <commit-sha>}"
+ACCOUNT=958e5017e0e74e6858938ea978382ae9
+PROJECT=orion
+SHORT=$(printf '%s' "$SHA" | cut -c1-7)
+OUT=/tmp/orion-preview-$SHORT
+
+[ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "deploy-preview: CLOUDFLARE_API_TOKEN is not set"; exit 1; }
+export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT"
+
+echo "deploy-preview: exporting $SHA"
+rm -rf "$OUT"; mkdir -p "$OUT"
+git -C "$(dirname "$0")/.." archive "$SHA" | tar -x -C "$OUT"
+
+cd "$OUT"
+echo "deploy-preview: stamping"
+STAMP=$(node tools/stamp-build.mjs)
+echo "$STAMP"
+WANT=$(printf '%s' "$STAMP" | sed -n 's/.*index sha256 \([0-9a-f]*\).*/\1/p')
+BUILD=$(printf '%s' "$STAMP" | grep -o 'orion-web-v[0-9]*' | head -1)
+[ -n "$WANT" ] || { echo "deploy-preview: could not read the index sha from the stamp"; exit 1; }
+# An empty build string makes the page check below vacuous - every page contains "". Fail instead.
+[ -n "$BUILD" ] || { echo "deploy-preview: could not read the build string from the stamp"; exit 1; }
+
+node tools/files-list.mjs >/dev/null
+
+for g in check-tree check-packs check-theme-tokens check-icon-plates; do
+  printf 'deploy-preview: %-20s ' "$g"
+  node "tools/$g.mjs" >/tmp/gate.log 2>&1 && echo ok || { echo FAIL; tail -10 /tmp/gate.log; exit 1; }
+done
+
+echo "deploy-preview: uploading"
+npx --yes wrangler@3.90.0 pages deploy . --project-name="$PROJECT" \
+  --branch="preview-$SHORT" --commit-hash="$SHA" >/tmp/wrangler.log 2>&1 || {
+    tail -20 /tmp/wrangler.log; exit 1; }
+URL=$(grep -Eo "https://[a-z0-9]+\.orion-2t5\.pages\.dev" /tmp/wrangler.log | tail -1)
+[ -n "$URL" ] || { echo "deploy-preview: wrangler printed no deployment URL"; tail -20 /tmp/wrangler.log; exit 1; }
+
+echo "deploy-preview: verifying the host serves the build we made"
+node - "$URL" "$WANT" "$BUILD" <<'NODE'
+const [url, want, build] = process.argv.slice(2);
+// A fresh Pages deployment can answer 500 or 404 for a few seconds while it propagates. Retry before
+// calling it a failure, but never retry into a wrong answer: the sha check below is what decides.
+let res, body;
+for (let i = 0; i < 8; i++) {
+  try {
+    res = await fetch(url + '/', { headers: { 'user-agent': 'Mozilla/5.0' }, redirect: 'follow' });
+    if (res.ok) { body = Buffer.from(await res.arrayBuffer()); break; }
+  } catch (e) { res = null; }
+  if (i === 7) break;
+  await new Promise(r => setTimeout(r, 3000));
+}
+if (!body) { console.log(`  FAIL ${url} answered ${res ? res.status : 'no response'} after 8 tries`); process.exit(1); }
+const got = (await import('node:crypto')).createHash('sha256').update(body).digest('hex');
+const text = body.toString('utf8');
+if (!got.startsWith(want)) { console.log(`  FAIL served index sha ${got.slice(0, 12)} is not the built ${want.slice(0, 12)}`); process.exit(1); }
+if (!text.includes(build)) { console.log(`  FAIL served page does not carry the build string ${build}`); process.exit(1); }
+console.log(`  ok ${url} serves ${build}, index sha256 ${got.slice(0, 12)}`);
+NODE
+
+echo "deploy-preview: done - $URL (branch preview-$SHORT)"

@@ -37,4 +37,6 @@ if (body) {
   else console.log('check-oauth-pin: the canonical handler still hashes to ' + h.slice(0, 12) + '…, which is what the pin was recorded against');
 }
 if (fails.length) { console.error('check-oauth-pin FAILED:'); for (const f of fails) console.error(' - ' + f); process.exit(1); }
-console.log('check-oauth-pin: ok');
+console.log('check-oauth-pin: ok (1 pin: ' + (m ? m[1] + (m[2] || '') : '?') +
+  ', handler sha256 ' + (body ? createHash('sha256').update(body).digest('hex').slice(0, 12) : 'not read') +
+  ', recorded pin ' + (body ? readFileSync(PIN, 'utf8').trim().split(/\s+/)[0].slice(0, 12) : 'missing') + ')');

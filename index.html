@@ -1153,11 +1153,23 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 .st3r.fade-t.fade-b,.st3nav.fade-t.fade-b,#fl.fade-t.fade-b{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
 .st3row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .st3row.wide{display:block}
+/* A row whose control is a segmented list can carry a paragraph for a label. With flex:1 the label
+   had no floor, so it shrank to a few characters and broke one word per line while the control kept
+   its intrinsic width - visible only at phone width, which is why it survived. Give the label a floor
+   and let the control drop under it when the row cannot hold both; a desktop row still reads as one
+   line. Scoped to rows that actually contain a segmented control, so toggle rows are untouched. */
+.st3row:has(.seg3){flex-wrap:wrap}
+.st3row:has(.seg3) .st3l{flex:1 1 180px;min-width:0}
+.st3row:has(.seg3) .seg3{flex:0 1 auto;max-width:100%}
 .st3l{flex:1;min-width:0}
 .st3k{font-size:.88em}
 .st3d{font-size:.76em;color:var(--tx2);margin-top:2px;line-height:1.45}
 .st3v{font-size:.82em;color:var(--tx2);text-align:end;direction:ltr}
 .st3c{font-size:.68em;color:var(--tx2);letter-spacing:.04em;text-transform:uppercase}
+/* a category heading inside a row is a heading, not a column: it takes the full line and the row
+   wraps under it, which is what makes a second block in a section read as its own group */
+.st3row:has(> .st3c){flex-wrap:wrap}
+.st3row> .st3c{flex:0 0 100%;margin:0 0 2px}
 .st3n{font-size:.78em;color:var(--tx2);line-height:1.55;margin:10px 0}
 .st3row.hl{background:rgba(var(--acRGB),.12);border-radius:8px}
 .sw3{width:40px;height:22px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.08);position:relative;cursor:pointer;flex:none;padding:0}
@@ -6261,6 +6273,15 @@ function rowsFor(cat){
  if(cat==='all')return SCTL.slice();
  return SCTL.filter(c=>c.cat===cat);
 }
+/* A section can hold rows from more than one category - Search & Launcher carries the keyboard
+   shortcuts - and without a heading the second block reads as a row that lost its control. The
+   label is the category's own existing string, shown where the category changes, and never on the
+   first row because the section title already names it. No new strings. */
+function rowsBody(list,q,st){
+ var multi=!q&&st3Set()==='4'&&st.cat&&st.cat!=='all';
+ return list.map(function(c,i){
+  return rowHTML(c,!!q||(multi&&i>0&&list[i-1].cat!==c.cat))}).join('')
+}
 function rowHTML(c,showCat){
  if(c.type==='note')return '<p class="st3n">'+esc(t(c.text))+'</p>';
  const lab=c.k?esc(t(c.k)):'';
@@ -6372,7 +6393,7 @@ function st3Shell(v,st,q,list,title,nav,body){
   return '<div class="st3 st3v4 v4sect"><aside class="st3s"><div class="st3nav" role="tablist" aria-label="'+esc(t('a_set'))+'">'+rail+'</div></aside>'+
    '<section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3></header><div class="v4c">'+
     '<div class="v3p"><button class="v3b" data-cat="all">'+s3i('grid',16)+'<span>'+esc(t('cat_all'))+'</span></button>'+
-    '<div class="st3r" id="st3rows">'+(list.length?list.map(function(c){return rowHTML(c,!!q)}).join(''):empty)+'</div></div>'+
+    '<div class="st3r" id="st3rows">'+(list.length?rowsBody(list,q,st):empty)+'</div></div>'+
    '</div></section></div>';
  }
  if(v==='3'){
@@ -6387,7 +6408,7 @@ function st3Shell(v,st,q,list,title,nav,body){
   var pane=(st.cat==='all'&&!q)
    ? '<div class="v3hub">'+hub+'</div>'
    : '<div class="v3p"><button class="v3b" data-cat="all">'+s3i('grid',16)+'<span>'+esc(t('cat_all'))+'</span></button>'+
-     '<div class="st3r" id="st3rows">'+(list.length?list.map(function(c){return rowHTML(c,!!q)}).join(''):empty)+'</div></div>';
+     '<div class="st3r" id="st3rows">'+(list.length?rowsBody(list,q,st):empty)+'</div></div>';
   return '<div class="st3 st3v3"><header class="v3h"><b>'+esc(t('a_set'))+'</b>'+st3Search(q)+'</header><div class="v3c">'+pane+'</div></div>';
  }
  return '<div class="st3 st3v2"><aside class="st3s">'+st3Search(q)+nav+'</aside><section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3><span class="grow"></span></header><div class="st3r" id="st3rows">'+body+'</div></section></div>';
@@ -6405,7 +6426,7 @@ function renderSettings3(w){
  const nav='<div class="st3nav" role="tablist" aria-label="'+esc(t('a_set'))+'">'+
    '<button class="st3c2 '+(!q&&st.cat==='all'?'on':'')+'" data-cat="all" role="tab" aria-selected="'+(!q&&st.cat==='all')+'">'+s3i('grid')+'<span>'+esc(t('cat_all'))+'</span></button>'+
    SCAT.map(c=>'<button class="st3c2 '+(st.cat===c&&!q?'on':'')+'" data-cat="'+c+'" role="tab" aria-selected="'+(st.cat===c&&!q)+'">'+s3i(SCATIC[c])+'<span>'+esc(t('cat_'+c))+'</span></button>').join('')+'</div>';
- const body=list.length?list.map(c=>rowHTML(c,q&&st.cat!=='all')).join(''):'<p class="st3n">'+esc(t('s3_empty'))+'</p>';
+ const body=list.length?rowsBody(list,q,st):'<p class="st3n">'+esc(t('s3_empty'))+'</p>';
  w.body.innerHTML=st3Shell(st3Set(),st,q,list,title,nav,body);
  try{perfFit()}catch(e){}
  try{const sb=w.body.querySelector('#st3rows');if(sb){st3Fade(sb);sb.addEventListener('scroll',()=>st3Fade(sb),{passive:true})}}catch(e){}

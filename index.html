@@ -703,7 +703,11 @@ html[data-look="3"] .mwc,html[data-look="6"] .mwc,html[data-look="9"] .mwc{--tx:
 html[data-look="3"] .homegrid .hg,html[data-look="3"] .homegrid .hg span,
 html[data-look="6"] .homegrid .hg,html[data-look="6"] .homegrid .hg span,
 html[data-look="9"] .homegrid .hg,html[data-look="9"] .homegrid .hg span{text-shadow:none}
-html[data-look="1"]{--r:2px;--bg:#0a0b0f;--bg2:#101218;--glass:rgba(10,12,18,.92);--glass2:rgba(17,19,27,.96);--line:rgba(255,255,255,.22);--tx:#f2f4f8;--tx2:#9aa0ad;--topbar:30px}
+/* look 1 owns shape; the theme owns colour. The token block is split so a light user who picks
+   look 1 gets paper and ink, not the dark terminal's glass. */
+html[data-look="1"]{--r:2px;--topbar:30px}
+html:not(.light)[data-look="1"]{--bg:#0a0b0f;--bg2:#101218;--glass:rgba(10,12,18,.92);--glass2:rgba(17,19,27,.96);--line:rgba(255,255,255,.22);--tx:#f2f4f8;--tx2:#9aa0ad}
+html.light[data-look="1"]{--bg:#f1f2f5;--bg2:#fbfbfd;--glass:rgba(255,255,255,.94);--glass2:rgba(248,249,252,.98);--line:rgba(10,20,50,.22);--tx:#101319;--tx2:#4d5567}
 html[data-look="1"] #wall{background:#0a0b0f!important;filter:none!important}
 html[data-look="1"] #wall:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--acRGB),.16),transparent 45%),repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px)}
 html[data-look="1"] #wall svg.const{opacity:0}
@@ -1755,7 +1759,19 @@ html.light .homegrid .hg span{color:#fff;text-shadow:0 0 1px #000,0 0 2px #000,0
 /* look 2's top bar is a dark glass pill; over a light wallpaper it read as a grey slab and its
    title text (--tx2, dark in light theme) disappeared into it. Same pill, light fill, in light theme. */
 html.light[data-look="2"] .topbar{background:rgba(255,255,255,.62);border-color:rgba(10,20,50,.12)}
-html.light[data-look="2"] .topbar .tbtn{color:var(--tx)}</style>
+html.light[data-look="2"] .topbar .tbtn{color:var(--tx)}
+/* look 1 in light: the same brutalist terminal, printed on paper. The rules above keep the shape
+   (square corners, monospace, 2px radius, hard offset shadow); only the colours are re-stated here,
+   so the look cannot take colour back from the theme and the dark variant is untouched. */
+html.light[data-look="1"] #wall{background:#f1f2f5!important}
+html.light[data-look="1"] #wall:after{background:linear-gradient(180deg,rgba(var(--acRGB),.10),transparent 45%),repeating-linear-gradient(0deg,rgba(10,20,50,.07) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(10,20,50,.07) 0 1px,transparent 1px 34px)}
+html.light[data-look="1"] .topbar{background:#e9ebef;border-bottom-color:rgba(10,20,50,.22)}
+html.light[data-look="1"] #bar{background:#e7e9ee;border-top-color:rgba(10,20,50,.26);box-shadow:inset 0 2px 0 rgba(var(--acRGB),.55),0 -8px 24px rgba(10,20,50,.10)}
+html.light[data-look="1"] .sbtn,html.light[data-look="1"] .lbtn{background:#fff;border-color:rgba(10,20,50,.24)}
+html.light[data-look="1"] #surf[data-m="pill"]{background:#fff;border-color:rgba(10,20,50,.24)}
+html.light[data-look="1"] .win{border-color:rgba(10,20,50,.24);box-shadow:6px 6px 0 rgba(10,20,50,.14)}
+html.light[data-look="1"] .tb{background:#eceef3;border-bottom-color:rgba(10,20,50,.16)}
+html.light[data-look="1"] #shelf{border-color:rgba(10,20,50,.20)}</style>
 <style id="icfamcss">
 @media (max-width:430px){.oifam-grid{grid-template-columns:repeat(auto-fill,minmax(126px,1fr))!important}.oifam-card{padding:8px}.oifam-name{font-size:11.5px}.oifam-note{font-size:10.5px}.oifam-row{gap:3px}}
 @media (max-width:430px){.st3v2 .st3s{width:44px!important;min-width:44px!important}.st3v2 .st3sb,.st3v2 .st3nav{width:32px!important;min-width:32px!important}}

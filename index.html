@@ -1260,7 +1260,7 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
    reference shows none, so it stays off in this look rather than becoming a stripe inside the pill. */
 body.dk9 #mdock.shell-bar:before{display:none}
 #mdock.away{transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none}
-#mdock .mdk{position:relative;width:var(--dsz);height:var(--dsz);flex:none;border:0;background:none;padding:0;cursor:pointer;border-radius:calc(var(--dsz)*.26);--mg:1;transform:scale(var(--mg));transform-origin:50% 100%;transition:transform .12s ease-out;outline:none;margin:0 calc((var(--mg) - 1)*var(--dsz)*.3)}
+#mdock .mdk{position:relative;width:var(--dsz);height:var(--dsz);flex:none;border:0;background:none;padding:0;cursor:pointer;border-radius:calc(var(--dsz)*.26);--mg:1;transform:scale(var(--mg));transform-origin:50% 100%;transition:transform .12s ease-out;outline:none;margin:0 calc((var(--mg) - 1)*var(--dsz)*.5)}
 #mdock .mdk:hover,#mdock .mdk:focus-visible{--mg:1.3}
 #mdock .mdk:focus-visible{box-shadow:0 0 0 3px rgba(var(--acRGB),.9)}
 #mdock .mdk:active{transform:scale(.92)}
@@ -6831,6 +6831,12 @@ function setBadge(id,n){BADGE[id]=n;renderDock()}
 function badgeFor(id){return (BADGE[id]||0)+(mx('badges')?notifs().filter(x=>!x.read&&x.app===id).length:0)}
 const _desktop4=desktop;
 desktop=function(){APPSEED.forEach(f=>{try{f(S)}catch(e){console.error('seed',e)}});_desktop4();ensureDock();renderDock();mxApply();updWsInd();try{applyWake()}catch(e){}};
+/* The dock reserves room for its own magnification: a tile that grows by (--mg - 1) * --dsz needs half
+   of that on each side, so the factor is .5 and the gaps between tiles hold at their rest value. It was
+   .3, which gave back less room than it took: at 848 the gaps fell from 6px to 3.1 and at 360 they went
+   negative (-4, -9, -8.9, -4), so the magnified tile sat on top of its neighbours and the row read as
+   broken rather than magnified. The magnification itself, its 120px radius and the .12s transition are
+   unchanged - only the arithmetic that decides how much room to reserve. */
 /* ---------- dock ---------- */
 const SPECIAL={launcher:{icon:()=>'<span class="ico dkl">'+sv('apps',26,1.6)+'</span>',label:()=>t('launcher'),run:()=>toggleLauncher()},
  lucid:{icon:()=>aic('lucid'),label:()=>'LUCID',run:()=>openLucid()}};
@@ -8830,12 +8836,14 @@ window.calmSet=function(n){var d=document.documentElement;if(!n){delete d.datase
 
 /* narrow phones: the dock must hold every pinned tile and the tray without clipping */
 @media (max-width:600px){
- #mdock{--dsz:38px;gap:4px;padding:6px 8px;border-radius:16px;overflow:hidden}
+ #mdock{--dsz:38px;gap:4px;padding:6px 8px;border-radius:16px;overflow:visible}
  /* the clock may not eat the pinned apps: it is time-only on phones and never wider than its own text */
  #mdock .tb-clock,#mdock .tb-clock-display{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:64px!important;overflow:hidden}
  #mdock .tb-clock .dt,#mdock .tb-clock-display .dt{display:none!important}
  #mdock .tb-pins{flex:1 1 auto;min-width:0}
- #mdock .mdk{margin:0}
+ /* the same room-for-its-own-growth arithmetic as the desktop rule above: this used to be margin:0,
+    which is why the magnified tile sat on top of its neighbours on a phone and nowhere else. */
+ #mdock .mdk{margin:0 calc((var(--mg) - 1)*var(--dsz)*.5)}
  #mdock .mdk>.ico,#mdock .mdk>img{border-radius:10px}
  #mdock .msep{display:none}
  #mdock .tb-tray{gap:5px}

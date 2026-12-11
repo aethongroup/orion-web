@@ -4036,14 +4036,20 @@ function progStrings(){try{
   prog_runs_elsewhere:'This program runs on the installed system. This build can show it and open its folder, but it cannot start it.',
   prog_gone:'This program is no longer on disk.',prog_launch_failed:'The installed system did not answer, so this build cannot start it.',
   prog_no_registry:'The list of installed programs could not be read, so this build shows its own apps only.',
-  prog_launch_elsewhere:'Starts on the installed system'});
+  prog_launch_elsewhere:'Starts on the installed system',
+  prog_bad_title:'Not loaded',prog_bad_not_file:'not a file',prog_bad_not_json:'not valid JSON',
+  prog_bad_not_object:'not a JSON object',prog_bad_no_id:'no id',prog_bad_builtin:'its id is a built-in app',
+  prog_bad_no_name:'no name',prog_bad_not_on_disk:'its program is not on disk'});
  Object.assign(L.ar,{prog_installed:'برنامج مثبَّت',prog_kind:'النوع',prog_exec:'يشتغل من',prog_opens:'يفتح',
   prog_size:'حجم الملف',prog_where:'المجلد',prog_open_folder:'افتح مجلده',prog_run:'تشغيل',
   prog_kind_app:'تطبيق',prog_kind_cmd:'أمر',prog_kind_media:'تطبيق وسائط',prog_kind_system:'أداة نظام',prog_kind_other:'برنامج',
   prog_runs_elsewhere:'هذا البرنامج يعمل على النظام المثبَّت. هذه النسخة تعرضه وتفتح مجلده، لكنها لا تشغّله.',
   prog_gone:'هذا البرنامج لم يعد على القرص.',prog_launch_failed:'لم يجب النظام المثبَّت، فهذه النسخة لا تستطيع تشغيله.',
   prog_no_registry:'تعذّرت قراءة قائمة البرامج المثبَّتة، فهذه النسخة تعرض تطبيقاتها وحدها.',
-  prog_launch_elsewhere:'يبدأ من النظام المثبَّت'});
+  prog_launch_elsewhere:'يبدأ من النظام المثبَّت',
+  prog_bad_title:'لم تُحمَّل',prog_bad_not_file:'ليس ملفًّا',prog_bad_not_json:'JSON غير صالح',
+  prog_bad_not_object:'ليس كائن JSON',prog_bad_no_id:'بلا معرّف',prog_bad_builtin:'معرّفه لتطبيق مدمج',
+  prog_bad_no_name:'بلا اسم',prog_bad_not_on_disk:'برنامجه غير موجود على القرص'});
 }catch(e){}}
 /* exec is a path, or a bare command name looked for where a system looks for commands */
 function progExecPath(ex){

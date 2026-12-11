@@ -1,6 +1,6 @@
 // Pre-deploy gate. Fails the ship if the tree cannot possibly work.
 // A string replace that deletes a chunk of the shell must not be deployable.
-import { readFileSync, writeFileSync, mkdtempSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -1375,6 +1375,28 @@ try {
   if (!compared) fails.push('the inline English compared 0 keys against lang/en.json - the parser found nothing, which reads the same as agreement and is not');
   console.log('check-tree: inline English - ' + compared + ' of ' + Object.keys(enPack).length + ' keys compared on the merged dictionary, ' + drift.length + ' drifting (' + overlays.length + ' overlays in page order, ' + namedResolved + ' named blocks resolved, ' + inlineOnly + ' inline keys the pack does not carry)');
   if (drift.length) fails.push('inline English has drifted from lang/en.json in ' + drift.length + ' key(s) (' + drift.slice(0, 6).join(', ') + ') - the pack is the reference, so land the page copy or the pack, whichever is right');
+}
+// 28. Two defects found on 2026-12-11 are pack-level, not string-level: one pack is written in two
+//     languages and one is half empty. Neither can be fixed by a fill, and both are invisible in a
+//     per-string review that only looks at the cells a lane touched. So they are recorded where a person
+//     will find them, and this gate keeps the record usable (fields present, locale real) instead of
+//     letting the note rot. An empty queue fails too: "no items" reads as "nothing to review", and that
+//     is not what an empty file would mean.
+{
+  const qp = join(root, 'tools/native-review-queue.json');
+  if (existsSync(qp)) {
+    const q = JSON.parse(readFileSync(qp, 'utf8'));
+    const items = Array.isArray(q.items) ? q.items : [];
+    const idx = JSON.parse(readFileSync(join(root, 'lang/index.json'), 'utf8'));
+    const bad = [];
+    for (const it of items) {
+      for (const f of ['id', 'locale', 'level', 'problem', 'ask']) if (!it[f]) bad.push((it.id || '?') + ': no ' + f);
+      if (it.locale && !idx[it.locale]) bad.push((it.id || '?') + ': locale ' + it.locale + ' is not in lang/index.json');
+    }
+    if (!items.length) fails.push(qp + ' lists no items - an empty queue reads as nothing to review, which is not what the file means');
+    else if (bad.length) fails.push(qp + ' is not usable: ' + bad.slice(0, 4).join('; '));
+    else console.log('check-tree: native review queue - ' + items.length + ' pack-level item(s): ' + items.map((i) => i.id).join(', '));
+  }
 }
 if (fails.length) {
   console.error('check-tree FAILED:');

@@ -1,0 +1,23 @@
+{
+ "why": "Pack-level defects a fill cannot fix and a per-string review would miss: they belong to a whole pack, not to the cells a lane touched. Each entry names the locale, what is wrong, the evidence in this tree, and the decision a native reader has to make. check-tree fails if this file stops being usable, so a note here cannot rot quietly.",
+ "items": [
+  {
+   "id": "ku-two-languages",
+   "locale": "ku",
+   "level": "pack",
+   "found": "2026-12-11",
+   "problem": "lang/ku.json is written in two different Kurdish languages, not one language in two scripts. 703 of its 915 written strings are Sorani in Arabic script (e.g. a_set = 'سازکارییەکان'), and 212 are Kurmanji in Latin script (e.g. tap_skip = 'Ji bo derbasbûnê bikirtînin', boot_live = 'Danişîna zindî dest pê dike...'). A reader who picks Kurdish gets whichever half the screen happens to need.",
+   "evidence": "lang/ku.json, counted by dominant script per value on 2026-12-11; lang/ku.json:rc_reset, rc_reset_d, rc_reset_q were written in Sorani in the same commit, matching the pack's majority, so they are not the cause and not the fix.",
+   "ask": "Decide which language ku.json is: Sorani (ckb) or Kurmanji (kmr). Whichever wins, the other half has to be rewritten rather than left in place, because a mixed pack is wrong in both languages. Do not split it into two picker entries without the owner's decision - that changes what he sees."
+  },
+  {
+   "id": "my-half-empty-and-offered",
+   "locale": "my",
+   "level": "pack",
+   "found": "2026-12-11",
+   "problem": "lang/my.json carries 558 of en.json's 1053 keys and 495 of them are blank, so nearly half the interface draws the gap marker in Burmese. It is offered in the picker: langCodes() in index.html lists every locale in lang/index.json with no coverage filter, so a reader can select Burmese today and land on gap markers.",
+   "evidence": "lang/index.json:my = {keys: 558, tot: 1053, done: 556, blank: 495, pending: 497}; index.html langCodes() (no coverage threshold) against lang/index.json.",
+   "ask": "Two decisions, both the owner's: whether Burmese stays offered in the picker while it is half empty (hiding a locale changes what he sees, so a lane must not do it), and whether it is finished by the fleet fill or dropped. It is on the fleet fill list."
+  }
+ ]
+}

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Per-string provenance for a language pack: two facts per string, never one standing in for the other.
 
-    origin    english-copy | authored | machine    was this written for this app, or produced by a
-                                                  translation engine, or is it the English string on purpose?
+    origin    english-copy | authored | machine | agent
+                                                  was this written for this app, produced by a translation
+                                                  engine, written by an assistant, or is it the English
+                                                  string on purpose?
     reviewed  none | person                       has a person checked it?
 
 Why two facts. A single mark conflated them and both answers it produced were false in one direction:
@@ -11,6 +13,15 @@ Arabic reader that the Arabic he is reading is engine output, which it is not - 
 app. So the record carries both facts and the product shows them separately: a machine label appears
 only where origin=machine, a reviewed line appears only where reviewed=person, and the absence of the
 machine label means exactly one thing - this was not translated by a machine.
+
+Why a fourth origin. `machine` means a translation engine wrote the value. When a lane writes a batch by
+hand because the engine is out of allocation, marking those cells `machine` makes the record nearly
+right, and a provenance field that is nearly right is worse than one that is absent: the next person
+reads it as a fact. `agent` says an assistant wrote it - not an engine, and no person has reviewed it.
+It carries no words in the product yet because the packs have no copy for it, so moving a cell from
+machine to agent changes what the record says and nothing about what the picker shows. When the engine
+redoes those cells they move to `machine` and the engine's pass is recorded as such. Keeping the two
+apart is the only way to answer "which cells did a model write by hand" later.
 
     lang/mt.json                     the pack, unchanged, exactly as the app reads it
     tools/provenance/mt.json         {"origin": {"a_set": "machine", ...}, "reviewed": []}
@@ -57,10 +68,11 @@ Exit codes: 0 clean, 1 violations, 2 unusable input, 3 nothing checked.
 """
 import argparse, glob, json, os, re, sys
 
-ORIGINS = ('english-copy', 'authored', 'machine')
+ORIGINS = ('english-copy', 'authored', 'machine', 'agent')
 PLACEHOLDER = re.compile(r'\{[a-zA-Z0-9_]+\}')
 DEFAULT_TEXT = {
     'authored': None,                   # nothing shown: written for the app, which is the default
+    'agent': None,                      # nothing shown yet: the packs carry no label copy for it
     'machine': 'Machine translation',
     'english-copy': 'English, same word in this language',
 }
@@ -106,7 +118,7 @@ def load_record(path):
 
 def check_locale(locale, pack, en, rec, strict):
     violations, warnings = [], []
-    counts = {'strings': 0, 'english-copy': 0, 'authored': 0, 'machine': 0,
+    counts = {'strings': 0, 'english-copy': 0, 'authored': 0, 'machine': 0, 'agent': 0,
               'reviewed_person': 0, 'unrecorded': 0, 'identical': 0, 'placeholder_only': 0}
     if rec is None:
         violations.append(('unrecorded', 'no record for %s: the whole pack ships unlabelled' % locale))
@@ -131,7 +143,7 @@ def check_locale(locale, pack, en, rec, strict):
                 violations.append(('placeholder_only_authored', '%s: value is only %r but is marked authored' % (key, value)))
         if locale != 'en' and en.get(key) is not None and value == en.get(key):
             counts['identical'] += 1
-            if mark in ('authored', 'machine'):
+            if mark in ('authored', 'machine', 'agent'):
                 warnings.append(('identical_marked_written', '%s: value is byte-identical to English but marked %s' % (key, mark)))
         if key in reviewed:
             counts['reviewed_person'] += 1
@@ -173,7 +185,7 @@ def hand_written_keys(root):
 
 def seed_record(locale, pack, en, rec, hand):
     """Fill origins that are not recorded yet, from evidence in this tree. Existing marks win."""
-    added = {'english-copy': 0, 'authored': 0, 'machine': 0}
+    added = {'english-copy': 0, 'authored': 0, 'machine': 0, 'agent': 0}
     origin = rec['origin']
     for key, value in pack.items():
         if not written(value) or key in origin:
@@ -203,6 +215,8 @@ def main():
     ap.add_argument('--labels', help='also write the full label map to this path')
     ap.add_argument('--seed', action='store_true', help='fill missing origins from evidence in this tree')
     ap.add_argument('--review', action='append', default=[], help='record "locale::key" as reviewed by a person')
+    ap.add_argument('--mark-agent', action='append', default=[], metavar='LOCALE::KEY',
+                    help='record "locale::key" as written by an assistant (origin=agent), not by an engine')
     ap.add_argument('--strict', action='store_true', help='treat warnings as failures')
     ap.add_argument('--json', help='write the full report to this path')
     args = ap.parse_args()
@@ -229,6 +243,23 @@ def main():
             json.dump({'origin': dict(sorted(rec['origin'].items())), 'reviewed': sorted(rec['reviewed'])},
                       fh, ensure_ascii=False, indent=0)
             fh.write('\n')
+
+    if args.mark_agent:
+        for pair in args.mark_agent:
+            if '::' not in pair:
+                print('UNUSABLE: --mark-agent wants "locale::key", got %r' % pair)
+                return 2
+            locale, key = pair.split('::', 1)
+            if locale not in packs:
+                print('UNUSABLE: no %s.json in %s' % (locale, args.lang_dir))
+                return 2
+            if not written(load_json(packs[locale]).get(key)):
+                print('UNUSABLE: %s::%s is not a written string in that pack' % (locale, key))
+                return 2
+            rec = load_record(rec_path(locale)) or {'origin': {}, 'reviewed': []}
+            rec['origin'][key] = 'agent'
+            save(locale, rec)
+        print('%d cell(s) marked agent' % len(args.mark_agent))
 
     if args.review:
         for pair in args.review:
@@ -258,8 +289,9 @@ def main():
             rec = load_record(rec_path(locale)) or {'origin': {}, 'reviewed': []}
             added = seed_record(locale, pack, en, rec, hand)
             save(locale, rec)
-            print('%s: %d origins written (authored +%d, machine +%d, english-copy +%d) -> %s'
-                  % (locale, len(rec['origin']), added['authored'], added['machine'], added['english-copy'], rec_path(locale)))
+            print('%s: %d origins written (authored +%d, machine +%d, agent +%d, english-copy +%d) -> %s'
+                  % (locale, len(rec['origin']), added['authored'], added['machine'], added['agent'],
+                     added['english-copy'], rec_path(locale)))
         if not args.index:
             return 0
 
@@ -286,11 +318,11 @@ def main():
         return 3
 
     width = max(len(l) for l in locales)
-    print('%-*s  %6s %8s %9s %8s %9s %6s' % (width, 'locale', 'strs', 'authored', 'machine', 'english', 'reviewed', 'unrec'))
+    print('%-*s  %6s %8s %9s %8s %7s %9s %6s' % (width, 'locale', 'strs', 'authored', 'machine', 'agent', 'english', 'reviewed', 'unrec'))
     for locale in locales:
         c = counts_by_locale[locale]
-        print('%-*s  %6d %8d %9d %8d %9d %6d' % (width, locale, c['strings'], c['authored'], c['machine'],
-                                                 c['english-copy'], c['reviewed_person'], c['unrecorded']))
+        print('%-*s  %6d %8d %9d %8d %7d %9d %6d' % (width, locale, c['strings'], c['authored'], c['machine'],
+                                                 c['agent'], c['english-copy'], c['reviewed_person'], c['unrecorded']))
     for bucket, detail in [(v[1], v[2]) for v in report['violations']][:40]:
         print('FAIL %-26s %s' % (bucket, detail))
     if len(report['violations']) > 40:

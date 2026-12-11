@@ -243,6 +243,18 @@ else
   git reset -q --soft "$PRE_STAMP"
   for _f in $(git diff --name-only HEAD); do git show "HEAD:$_f" > "$_f"; done
   git add -A
+  # A rejected push means the remote has a commit this tree does not, so discarding the stamp is only half
+  # of it: without bringing the tree onto that commit, every retry is rejected the same way and the loop
+  # just spends its attempts. -X ours because the files that conflict here are the ones the stamp writes,
+  # and this attempt's values are about to be thrown away anyway; the ledger entries on the other side are
+  # re-read by stamp-build from the pushed ref, so nothing is lost by preferring ours in the merge.
+  git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
+  if ! git -c user.name=ORION -c user.email=dev@aethongroup.example merge -q -X ours --no-edit refs/remotes/origin/main; then
+    echo "ship: the rejected push left a tree that could not be brought onto the remote's tip automatically, so this run stops here." >&2
+    echo "ship: nothing was deployed. Resolve it by hand and ship again." >&2
+    beat "failed: merge after a rejected push"
+    exit 1
+  fi
   _attempt=$((_attempt + 1))
   sleep 5
   continue

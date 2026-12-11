@@ -1168,6 +1168,9 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 .st3c{font-size:.68em;color:var(--tx2);letter-spacing:.04em;text-transform:uppercase}
 /* a category heading inside a row is a heading, not a column: it takes the full line and the row
    wraps under it, which is what makes a second block in a section read as its own group */
+/* a block that starts a group without a heading of its own takes the space a heading would have
+   taken, so the break reads as a section and not as a row that lost its control */
+.st3row.grp{margin-top:14px}
 .st3row:has(> .st3c){flex-wrap:wrap}
 .st3row> .st3c{flex:0 0 100%;margin:0 0 2px}
 .st3n{font-size:.78em;color:var(--tx2);line-height:1.55;margin:10px 0}
@@ -6279,10 +6282,18 @@ function rowsFor(cat){
    first row because the section title already names it. No new strings. */
 function rowsBody(list,q,st){
  var multi=!q&&st3Set()==='4'&&st.cat&&st.cat!=='all';
+ /* A heading that repeats the title of the row under it is not a section, it is a stutter: the first
+    keyboard-shortcuts row is called "Keyboard shortcuts" and its category is called "Keyboard &
+    Shortcuts", so the two stacked read as a mistake. Compared with case, spaces and punctuation
+    stripped, in whatever script the pack is in, so it holds in Arabic too - the block then takes
+    space instead of a heading, which is the other half of what separates a group. */
+ var flat=function(x){return String(x==null?'':x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')};
  return list.map(function(c,i){
-  return rowHTML(c,!!q||(multi&&i>0&&list[i-1].cat!==c.cat))}).join('')
+  var need=!!q||(multi&&i>0&&list[i-1].cat!==c.cat);
+  if(need&&c.k&&flat(t('cat_'+c.cat))===flat(t(c.k)))return rowHTML(c,false,true);
+  return rowHTML(c,need)}).join('')
 }
-function rowHTML(c,showCat){
+function rowHTML(c,showCat,grp){
  if(c.type==='note')return '<p class="st3n">'+esc(t(c.text))+'</p>';
  const lab=c.k?esc(t(c.k)):'';
  const desc=c.d?'<div class="st3d">'+esc(t(c.d))+'</div>':'';
@@ -6306,7 +6317,7 @@ function rowHTML(c,showCat){
   case 'pw':ctl='<div class="fl3"><input class="inp" id="st3pw" type="password" autocomplete="new-password" aria-label="'+lab+'"><button class="btn sm" data-bt="pwsave">'+esc(t('s3_save'))+'</button></div>';break;
   case 'perm':ctl='<div class="pm3">'+[['camera','s3_p_cam'],['microphone','s3_p_mic'],['geolocation','s3_p_geo'],['notifications','s3_p_notif'],['clipboard-read','s3_p_clip']].map(p=>'<div class="pmr"><span>'+esc(t(p[1]))+'</span><b data-pm="'+p[0]+'">…</b></div>').join('')+'<button class="btn sm" data-bt="askperm">'+esc(t('s3_p_ask'))+'</button><div class="st3d">'+esc(t('s3_p_ask_d'))+'</div></div>';break;
  }
- return '<div class="st3row'+(c.type==='looks'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='mutes'||c.type==='lim'?' wide':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
+ return '<div class="st3row'+(c.type==='looks'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='mutes'||c.type==='lim'?' wide':'')+(grp?' grp':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
 }
 function kbKeys(s){const m=(S.settings.mx||{}).kb||{};const over=m[s.id];return s.keys.map(k=>/^Ctrl\+Alt/.test(k)&&over?over:k)}
 function permState(n){return new Promise(r=>{try{navigator.permissions.query({name:n}).then(p=>r(p.state)).catch(()=>r('na'))}catch(e){r('na')}})}

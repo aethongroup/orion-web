@@ -19,13 +19,15 @@ name: ORION site deploy
 # touching only tools/ really did change bytes the host serves - measured, not assumed:
 # https://orion-2t5.pages.dev/tools/check-packs.mjs answers 200 on the deployment of 92e4cbb.
 #
-# The cost of that was paid on every record edit: a baseline or a gate script that no page reads still
-# ran the whole ship and created a production deployment. The page bytes did not change and the build id
-# did not move - the build id is the content digest of index.html (tools/stamp-build.mjs), so a file no
-# page reads cannot move it - but production's deployment record advanced to a commit that changed
-# nothing a visitor can see, and the deployment count grew for it. "Which commit is live" is a fact worth
-# being able to trust; a deploy that moves it for a reason nothing serves makes that fact noisier
-# without making it truer.
+# The cost of that was paid on every record edit, and it is larger than it looks, because the ship
+# re-stamps the build before it uploads. Measured on 2026-12-11 on the commit that only added the
+# key-space record to tools/packs-baseline.json (1fb7751, run 48728270767): the stamp moved
+# orion-web-v475 -> orion-web-v476, index.html's digest moved 2b4aeb4f... -> da24fc97..., and production
+# began serving a page that differs from the one before it - for a commit that changed no page. The
+# build id, which is the content digest of index.html with its own stamp normalised
+# (tools/stamp-build.mjs), stayed 74fe3de2ac5a, so the id did not move while the page did. "Which commit
+# is live" is a fact worth being able to trust; a deploy that moves it for a reason nothing serves makes
+# that fact noisier without making it truer.
 #
 # So the trigger ignores the trees that are not the site: the gates and release scripts in tools/, the
 # tests, this workflow, the markdown, and the python requirements. It is an ignore list rather than a

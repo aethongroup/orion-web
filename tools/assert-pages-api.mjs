@@ -18,6 +18,12 @@
  * so the shared script - which fails a 404 on purpose - would refuse a correct deployment there. /probe
  * is the only path on this site whose success means "the functions are live".
  *
+ * How to prove this still refuses, without touching anything a person may be looking at: deploy a copy
+ * of the tree with functions/ removed as a preview on its own branch, run this against that URL, then
+ * delete the deployment. An ALIASED preview cannot be deleted without ?force=true, and a force delete is
+ * the one operation in that sequence that can remove something somebody is watching - so prefer an
+ * unaliased branch preview, or a throwaway project, and let cleanup never need a force.
+ *
  * usage: node tools/assert-pages-api.mjs <base-url> [api-path] [--expect-json]
  * exit: 0 the path answered as data, 1 it did not, 3 the assertion itself could not be fetched or run
  */

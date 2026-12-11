@@ -202,7 +202,29 @@ DEPLOY=$(printf '%s\n' "$OUT" | grep -o 'https://[a-z0-9]*\.orion-2t5\.pages\.de
 if [ -z "$DEPLOY" ]; then echo "ship: no deployment URL in the deploy output - refusing to claim this landed" >&2; exit 1; fi
 echo "ship: deployment $DEPLOY"
 beat "uploaded $DEPLOY, verifying"
-node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev
+# The verifier reads production, and production is served by the edge: right after an upload the old bytes
+# can still be what a request sees for a short while. On 2026-12-11 that turned a good deploy into
+# "verify-live FAILED" plus no tag, which is worse than having no verifier at all - it teaches everyone to
+# ignore one. So the live check is retried over a bounded window instead of once, and if it still fails the
+# message names what was expected and what was seen at the last attempt (verify-live already prints both
+# digests per file). Bounded, never endless: eight attempts, fifteen seconds apart, about two minutes.
+VERIFY_TRIES=8
+_attempt=1
+while :; do
+  if node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev; then
+    [ "$_attempt" -gt 1 ] && echo "verify-live: passed on attempt $_attempt of $VERIFY_TRIES"
+    break
+  fi
+  if [ "$_attempt" -ge "$VERIFY_TRIES" ]; then
+    echo "verify-live FAILED: production still served the previous bytes after $VERIFY_TRIES attempts over about two minutes." >&2
+    echo "verify-live FAILED: the per-file line above names the expected and the seen digest; this is not retried further." >&2
+    beat "failed: verify-live after $VERIFY_TRIES attempts"
+    exit 1
+  fi
+  _attempt=$((_attempt + 1))
+  echo "verify-live: production not there yet, attempt $_attempt of $VERIFY_TRIES in 15s"
+  sleep 15
+done
 # and the deploy carries its Functions bundle. A Pages site uploaded without functions/ answers every
 # path with its own page: a 200, alive-looking, wrong, and no error anywhere - the same shape as the
 # /api/* 404s that stood here until 2026-12-09. The assertion is aethon-desktop's, called at a pinned

@@ -6152,7 +6152,7 @@ custom('wall','pers','s3_wall','wallpaper background','walls');
 custom('iconfam','pers','icons','icons app art','icons');
 tg('sbnav','pers','s3_sbnav','settings sidebar colour category',()=>S.settings.sbnav!=='off',v=>{S.settings.sbnav=v?'on':'off';save();applyTheme()});
 seg('fs','pers','s3_fs','text size font',()=>S.settings.fs,v=>{S.settings.fs=+v;save();applyTheme()},[[14,'14'],[16,'16'],[18,'18'],[20,'20']]);
-info('langcur','pers','st_lang','language locale',()=>langNative(S.lang));
+info('langcur','pers','st_lang','language locale',()=>{const p=langProvText(S.lang);return p?langNative(S.lang)+' · '+p:langNative(S.lang)});
 btn('lang','pers','lng_change','change language locale',()=>openLangPicker());
 
 /* Windows & Desktop */
@@ -7742,7 +7742,6 @@ setTimeout(()=>{
         return '<button class="lngrow'+(c===S.lang?' on':'')+(c!=='en'&&s.pending>0?' part':'')+'" data-c="'+c+'">'+
           '<span class="ln1" data-tr="endonym" dir="'+(rtl?'rtl':'ltr')+'">'+esc(langNative(c))+'</span>'+
           '<span class="ln2">'+(rtl?'RTL':'')+'</span>'+
-          (langProvText(c)?'<span class="ln4">'+esc(langProvText(c))+'</span>':'')+
           (langReviewedText(c)?'<span class="ln5">'+esc(langReviewedText(c))+'</span>':'')+
           '<span class="ln3">'+esc(c==='en'?t('lng_source'):(s.tot?tn('lng_cover',{n:numF(s.tr),m:numF(s.tot)}):''))+'</span>'+
           '</button>'}).join(''):'<div class="dim cnone">'+esc(t('sp_none'))+'</div>';

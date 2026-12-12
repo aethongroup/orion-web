@@ -1125,6 +1125,12 @@ html.light[data-look="5"] .win.focus{border-color:rgba(10,12,16,.34);box-shadow:
 html:not(.light)[data-look="6"]{--bg:#161b24;--bg2:#1b212c;--glass:rgba(27,33,44,.92);--glass2:rgba(30,36,48,.96);--line:rgba(255,255,255,.10);--tx:#e9eef7;--tx2:#a9b3c4}
 html:not(.light)[data-look="6"] .win{background:#1b212c;box-shadow:16px 16px 34px rgba(0,0,0,.55),-14px -14px 34px rgba(255,255,255,.045)}
 html:not(.light)[data-look="6"] .win.focus{box-shadow:18px 18px 38px rgba(0,0,0,.60),-14px -14px 34px rgba(255,255,255,.06),0 0 0 2px rgba(var(--acRGB),.35)}
+/* The dark half's buttons: html[data-look="6"] .btn paints #e7eaf0 in both themes, so on a dark desktop
+   the buttons stayed white while the ink went light with the theme and every glyph inside them vanished.
+   A neumorphic button in a dark room is a dark slab with a light rim, not a white one. */
+html:not(.light)[data-look="6"] .btn{background:#232a36;color:#e9eef7;box-shadow:5px 5px 12px rgba(0,0,0,.55),-5px -5px 12px rgba(255,255,255,.05)}
+html:not(.light)[data-look="6"] .btn.pri{color:#fff;box-shadow:5px 5px 14px rgba(0,0,0,.5),-4px -4px 12px rgba(255,255,255,.06)}
+html:not(.light)[data-look="6"] .apphdr{border-bottom-color:rgba(255,255,255,.10)}
 html.light[data-look="7"]{--bg:#fafafa;--bg2:#ffffff;--glass:rgba(255,255,255,.96);--glass2:#ffffff;--line:#000000;--tx:#000000;--tx2:#333333}
 html.light[data-look="7"] .win{border-color:#000;background:#fff;box-shadow:8px 8px 0 #000}
 html.light[data-look="7"] .win.focus{border-color:var(--ac);box-shadow:8px 8px 0 var(--ac)}
@@ -10551,17 +10557,14 @@ html[data-topmode="g9"] .topbar{inset-inline:auto;right:auto;left:50%;transform:
   top:calc(var(--stripB,0px) + 22px);width:min(66vw,820px);height:calc(var(--topbar) + 20px);
   border-radius:12px;border:1px solid var(--island-line,rgba(255,255,255,.22));
   padding-inline:18px;box-shadow:0 24px 54px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.22)}
-/* g10: two islands again, but asymmetric - the left island carries the search and the clock, the
-   right one only the tray, and they are different widths */
+/* g10: grown out of the dock. The bar sits on the dock's own top edge with square lower corners, so the
+   two surfaces read as one column rising from the bottom edge - the only look that is not on the top
+   edge at all. Nine of the ten are horizontal bars floating near the top; this one is not. */
 html[data-topmode="g10"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
-  top:calc(var(--stripB,0px) + 18px);width:min(92vw,1240px);height:auto;
-  border:0;background:none;box-shadow:none;padding:0;justify-content:space-between}
-html[data-topmode="g10"] .topbar>*{background:var(--island-surf,var(--glass));
-  border:1px solid var(--island-line,rgba(255,255,255,.22));border-radius:16px;
-  padding:7px 12px;box-shadow:0 12px 30px rgba(0,0,0,.26)}
-html[data-topmode="g10"] .topbar .l{flex:0 0 auto}
-html[data-topmode="g10"] .topbar .tbq{flex:1 1 auto;margin:0 6px}
-html[data-topmode="g10"] .topbar .r{flex:0 0 auto}
+  top:auto;bottom:calc(10px + env(safe-area-inset-bottom) + 50px);
+  width:clamp(300px,56vw,700px);height:calc(var(--topbar) + 8px);
+  border-radius:18px 18px 6px 6px;border:1px solid var(--island-line,rgba(255,255,255,.20));
+  padding-inline:18px;box-shadow:0 -14px 34px rgba(0,0,0,.28)}
 html[data-topmode="g1"] .topbar,html[data-topmode="g3"] .topbar,
 html[data-topmode="g2"] .topbar,html[data-topmode="g4"] .topbar,
 html[data-topmode="g6"] .topbar,html[data-topmode="g7"] .topbar,
@@ -10571,7 +10574,6 @@ html[data-topmode="g8"] .topbar,html[data-topmode="g9"] .topbar{background:var(-
 html[data-topmode="g6"] #mdock{bottom:calc(30px + env(safe-area-inset-bottom))}
 html[data-topmode="g7"] #mdock{bottom:calc(44px + env(safe-area-inset-bottom))}
 html[data-topmode="g9"] #mdock{bottom:calc(26px + env(safe-area-inset-bottom))}
-html[data-topmode="g10"] #mdock{bottom:calc(36px + env(safe-area-inset-bottom))}
 /* A light desktop puts a light island on a light wallpaper; the island's edge then has to come from
    the light theme's own ink or it disappears. */
 html.light[data-topmode] .topbar{--island-line:rgba(15,23,42,.16)}

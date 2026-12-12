@@ -5221,9 +5221,22 @@ function speak(text,force){if(!(force||SF.fromMic||S.settings.speak))return;if(!
 /* Inside the Android app the page is loaded from file://, where fetch refuses the scheme outright.
    The wrapper owns updating there and exposes ORION_HOST.updateState(); the page owns it everywhere
    else. One update path, not two. */
-const IN_APP=typeof window.ORION_HOST!=='undefined';
-const IS_EXE=!IN_APP&&location.protocol==='file:';
-const REMOTE=IS_EXE?'https://orion-2t5.pages.dev/':new URL('./',location.href).href;
+/* Which wrapper is this page inside, and what does only the wrapper know?
+   The desktop app used to be detected by location.protocol==='file:', and the wrapper then began
+   serving the page over orion://app/ - so the exe stopped being recognised and quietly took the
+   web path, updating nothing. The wrapper now says what it is (isDesktop), which platform it runs
+   on, and which version of itself it is, because neither can be read from the page: the page's own
+   VER is the web app's version, and the OS cannot be told apart (mac and mac-intel share a UA).
+   A wrapper that says it is the desktop app but forgets one of the two fields is a stated failure,
+   never a fallback to the web path: falling back is the defect this replaced. */
+const HOSTOBJ=window.ORION_HOST||null;
+const IS_DESKTOP=!!(HOSTOBJ&&HOSTOBJ.isDesktop);
+const IN_APP=!!HOSTOBJ&&!IS_DESKTOP;
+const DESK_OS=(IS_DESKTOP&&HOSTOBJ.platform)||'';
+const DESK_VER=(IS_DESKTOP&&HOSTOBJ.appVersion)||'';
+const DESK_FEED='https://datum-dl.pages.dev/version/orion/';
+const IS_EXE=IS_DESKTOP;
+const REMOTE=IS_DESKTOP?DESK_FEED:new URL('./',location.href).href;
 const UP={state:'idle',remote:null,at:0,err:''};
 const cmpV=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)?1:-1}return 0};
 const hms=(ts)=>techTime(new Date(ts),true);
@@ -5231,15 +5244,37 @@ function updText(){if(UP.state==='checking')return t('checking');if(UP.state==='
  if(UP.state==='available'){const r=UP.remote;return IS_EXE?tf('a_newer_orion_exe_exists_this_ex',{v1:r.exe.version}):tf('update_available_installed',{v1:r.version,v2:r.build,v3:VER})}
  if(UP.state==='current')return IS_EXE?tf('this_exe_is_the_latest_published',{v1:VER,v2:hms(UP.at)}):tf('up_to_date_matches_the_server_ch',{v1:VER,v2:BUILD,v3:UP.remote.version,v4:UP.remote.build,v5:hms(UP.at)});
  return tf('not_checked_yet_orion',{v1:VER})}
+/* The published build for this platform, from the feed the rest of the fleet uses. The route is
+   per product and per os, and it answers about the exe - which the site's own version.json never
+   could, because it carries the web app's version. Nothing here guesses: a missing platform or a
+   missing appVersion throws, and the row's own product and os are checked against what was asked. */
+async function desktopFeed(){
+ if(!DESK_OS)throw new Error('the app did not say which platform it is, so the update feed cannot be asked');
+ if(!DESK_VER)throw new Error('the app did not say which version it is, so there is nothing to compare');
+ const u=DESK_FEED+encodeURIComponent(DESK_OS)+'?t='+Date.now();
+ const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status+' from the '+DESK_OS+' feed');
+ const j=await r.json();
+ if(!j||!j.version||!j.url)throw new Error('the '+DESK_OS+' feed carries no version or no url');
+ if(j.product&&j.product!=='orion')throw new Error('the feed answered for '+j.product+', not orion');
+ if(j.os&&j.os!==DESK_OS)throw new Error('the feed answered for '+j.os+', not '+DESK_OS);
+ const f={version:String(j.version),url:String(j.url),file:j.file||'',sha256:String(j.sha256||'').toLowerCase(),sha256_url:j.sha256_url||'',tag:j.tag||'',published_at:j.published_at||''};
+ /* The feed and its sidecar are two statements about the same file. If they disagree, the download
+    cannot be verified by anyone, so it is not offered. */
+ if(f.sha256&&f.sha256_url){try{const sc=await fetch(f.sha256_url+'?t='+Date.now(),{cache:'no-store'});
+   if(sc.ok){const t=await sc.text();const m=(t.match(/[0-9a-f]{64}/i)||[''])[0].toLowerCase();
+     if(m&&m!==f.sha256)throw new Error('the '+DESK_OS+' feed and its sha256 sidecar disagree about '+f.file)}}catch(e){if(/disagree/.test(e.message))throw e}}
+ return f}
 async function checkUpdate(manual){UP.state='checking';updUI();if(manual)pill.on('work');
- try{const r=await fetch(REMOTE+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();UP.remote=j;UP.at=Date.now();
-  const newer=IS_EXE?(j.exe&&cmpV(j.exe.version,VER)>0):(cmpV(j.version,VER)>0||(j.version===VER&&j.build!==BUILD));UP.state=newer?'available':'current'}
+ try{if(IS_EXE){const f=await desktopFeed();UP.remote={exe:{version:f.version,url:f.url,sha256:f.sha256,file:f.file,tag:f.tag,published_at:f.published_at}};UP.at=Date.now();
+   UP.state=cmpV(f.version,DESK_VER)>0?'available':'current'}
+  else{const r=await fetch(REMOTE+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();UP.remote=j;UP.at=Date.now();
+   const newer=(cmpV(j.version,VER)>0||(j.version===VER&&j.build!==BUILD));UP.state=newer?'available':'current'}}
  catch(e){UP.state='error';UP.err=e.message||String(e)}pill.off('work');updUI();return UP}
 function updUI(){const e=$('#updbox');if(e)renderUpdBox(e);const b=$('#tupd');if(b)b.style.display=UP.state==='available'?'flex':'none'}
 function renderUpdBox(e){if(IN_APP){try{var u=(window.ORION_HOST&&window.ORION_HOST.updateState&&window.ORION_HOST.updateState())||{};
   var row=function(k,v){return '<div class="kv"><span>'+esc(k)+'</span><span>'+esc(v==null||v===''?'-':String(v))+'</span></div>'};
   e.innerHTML=row(t('installed'),'ORION '+VER+' · '+BUILD)+row(t('on_the_server'),(u.remoteVersion||'')+(u.remoteBuild?' · '+u.remoteBuild:''))+(u.when?row(t('on_the_server')+' · '+u.when,''):'')+(u.error?row('error',u.error):'')+'<div class="ust '+(u.state||'')+'" id="ust">'+esc(u.state||'')+'</div>';return}catch(x){}}e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+UP.remote.build):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'&&UP.remote.notes?'<ul class="ml">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul>':'')+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ubc" '+(UP.state==='checking'?'disabled':'')+'>'+esc(t('check_now'))+'</button>'+(UP.state==='available'?(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>'):'')+'</div>';
- $('#ubc',e).onclick=()=>checkUpdate(true);const d=$('#ubd',e);if(d)d.onclick=()=>openExternal(UP.remote.exe.url);const a=$('#uba',e);if(a)a.onclick=applyUpdate}
+ $('#ubc',e).onclick=()=>checkUpdate(true);const d=$('#ubd',e);if(d)d.onclick=()=>openExternal(UP.remote.exe.url);if(d&&UP.remote.exe.sha256)d.title='sha256 '+UP.remote.exe.sha256;const a=$('#uba',e);if(a)a.onclick=applyUpdate}
 async function applyUpdate(){
  if(IS_EXE)return;
  const ok=await modal({title:t('update_orion'),lines:[t('orion_downloads_the_new_build_and_re'),t('your_files_notes_and_settings_stay_a'),t('open_windows_are_closed_by_the_resta')],ok:t('update_and_restart')});if(!ok)return;

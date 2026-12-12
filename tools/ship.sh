@@ -176,6 +176,15 @@ node tools/check-walls.mjs --quiet
 # tile unreachable at 684x412, 1280x747 and 1440x841 while every gate in this file was green. A gate
 # that is not in the path passes by not running.
 PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py
+# The desktop icon grid against the bar: an icon tile must not sit under the dock, at phone and desktop
+# widths, for a left rail and a right rail, with the grid filled past what the phone draws so a short
+# grid cannot make it pass. The rails are measured from the dock's own box (--railR/--railL), the same
+# edges the layout uses. Written because a rail covered the grid's left column and the hand-measurement
+# said "0 under" and passed: an assertion is the difference between a measurement and a claim. It was
+# proven able to fail before it was wired in - `--control` removes the grid's rail inset and requires
+# the gate to go red, and the gate exits 2 if the control ever passes.
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-grid-rails.py --quiet
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-grid-rails.py --control --quiet
 # Clipping, at the two sizes the user named: nothing in any app may be wider than the screen it is in,
 # and no window may scroll sideways. Every app in APPDEF is opened at 1440x900 and 360x740 and the boxes
 # are asked of the browser, because a window that overflows by 40px still looks like a window in a

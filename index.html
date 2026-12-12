@@ -2894,8 +2894,12 @@ html[data-glass] #menu,html[data-glass] #launcher,html[data-glass] .glass:not(#m
  border-color:rgba(255,255,255,.10)!important;
  box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 18px var(--gglow),var(--wsh,var(--gsh))!important}
 html[data-glass] .win{
- background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 30%),var(--gr),rgba(14,18,28,var(--gwin))!important;
- -webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));
+ /* GLASS READS THE LOOK. Glass is a product requirement, so it always applies; what it must not do is
+    paint one hardcoded surface and call it ten looks. The tint, the alpha and the blur come from the
+    look (--gltint/--glalpha/--glblur), the glass level only sets a floor for the alpha so no look can
+    make a window solid enough to stop being glass, and the layering stays the material's own. */
+ background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 30%),var(--gr),rgba(var(--gltint,14,18,28),clamp(var(--gwin),var(--glalpha,var(--gwin)),.96))!important;
+ -webkit-backdrop-filter:blur(var(--glblur,var(--gbl))) saturate(var(--gsa));backdrop-filter:blur(var(--glblur,var(--gbl))) saturate(var(--gsa));
  border-color:rgba(255,255,255,.12)!important;
  box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 22px var(--gglow),var(--wsh,var(--gsh))!important}
 html[data-glass] #menu{box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 18px var(--gglow),0 24px 54px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35)!important}
@@ -2903,7 +2907,7 @@ html[data-glass] .win .st3,html[data-glass] .win .st3s,html[data-glass] .win .st
 html.light[data-glass] #menu,html.light[data-glass] #launcher,html.light[data-glass] .glass:not(#mdock){
  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%),var(--gr),var(--glt)!important;
  border-color:rgba(255,255,255,.55)!important;color:#0b0d12}
-html.light[data-glass] .win{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 30%),var(--gr),rgba(246,248,252,calc(var(--gwin) + .18))!important;border-color:rgba(255,255,255,.6)!important}
+html.light[data-glass] .win{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 30%),var(--gr),rgba(var(--gltint,246,248,252),clamp(var(--gwin),var(--glalpha,var(--gwin)),.97))!important;border-color:rgba(255,255,255,.6)!important}
 html.light[data-glass="3"] #menu,html.light[data-glass="3"] .win{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.10),inset 0 0 22px rgba(var(--acRGB,70,100,240),.22),0 22px 50px rgba(20,30,60,.28)!important}
 html.light[data-glass] #launcher{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--gr),var(--gdk)!important;color:#e8ecf4}
 .apx2 .apgl{display:flex;flex-wrap:wrap;gap:8px}
@@ -3330,6 +3334,49 @@ html[data-calm="2"] .smore{display:block;width:100%;margin:10px 0 0;padding:9px 
 /* ===== light theme text: a light surface always gets dark text, whatever palette is active. Some palettes carry light text and pair it with the light theme's white windows, which is unreadable. */
 html.light{--tx:#0e1530;--tx2:#4b5878}
 html.light .win,html.light #shelf,html.light #launcher,html.light #mdock,html.light #menu{--tx:#0e1530;--tx2:#4b5878;color:var(--tx)}
+/* THE LOOK'S INK REACHES ITS OWN WINDOW. html.light .win{--tx2:#4b5878} sits later in the sheet at
+   the same specificity as a look's token block, so every look's window wore the theme's ink and 07's
+   body line stayed faint however the look was written. These rules are .win-scoped and come last, so
+   the look owns its legibility. Generated from the look blocks above so the two cannot drift. */
+html.light[data-look="1"] .win{--tx:#101319;--tx2:#4d5567}
+html:not(.light)[data-look="1"] .win{--tx:#f2f4f8;--tx2:#9aa0ad}
+html.light[data-look="3"] .win{--tx:#0d1526;--tx2:#3d4759}
+html:not(.light)[data-look="3"] .win{--tx:#eaf0f8;--tx2:#c3cee0}
+html.light[data-look="4"] .win{--tx:#141416;--tx2:#5f5f63}
+html:not(.light)[data-look="4"] .win{--tx:#f0f0f0;--tx2:#8b8b8f}
+html.light[data-look="5"] .win{--tx:#0c0e12;--tx2:#4d545e}
+html:not(.light)[data-look="5"] .win{--tx:#f4f5f7;--tx2:#82868d}
+html.light[data-look="6"] .win{--tx:#3c4457;--tx2:#7d879c}
+html:not(.light)[data-look="6"] .win{--tx:#e9eef7;--tx2:#a9b3c4}
+html.light[data-look="7"] .win{--tx:#000000;--tx2:#333333}
+html:not(.light)[data-look="7"] .win{--tx:#ffffff;--tx2:#c2c2c2}
+html.light[data-look="8"] .win{--tx:#0a0f1c;--tx2:rgba(10,15,28,.74)}
+html:not(.light)[data-look="8"] .win{--tx:#ffffff;--tx2:rgba(255,255,255,.74)}
+html.light[data-look="9"] .win{--tx:#2b241b;--tx2:#6f6253}
+html:not(.light)[data-look="9"] .win{--tx:#efe6d4;--tx2:#b0a48f}
+html.light[data-look="10"] .win{--tx:#101722;--tx2:#46536a}
+html:not(.light)[data-look="10"] .win{--tx:#e9edf2;--tx2:#98a0ac}
+/* the surface each look asks its glass for: tint, alpha, blur */
+html:not(.light)[data-look="1"]{--gltint:24,28,36;--glalpha:.62;--glblur:22px}
+html.light[data-look="1"]{--gltint:30,36,50;--glalpha:.66;--glblur:22px}
+html:not(.light)[data-look="2"]{--gltint:18,22,34;--glalpha:.60;--glblur:40px}
+html.light[data-look="2"]{--gltint:236,240,250;--glalpha:.68;--glblur:40px}
+html:not(.light)[data-look="3"]{--gltint:22,27,37;--glalpha:.58;--glblur:26px}
+html.light[data-look="3"]{--gltint:255,255,255;--glalpha:.74;--glblur:26px}
+html:not(.light)[data-look="4"]{--gltint:18,18,20;--glalpha:.66;--glblur:18px}
+html.light[data-look="4"]{--gltint:255,255,255;--glalpha:.78;--glblur:18px}
+html:not(.light)[data-look="5"]{--gltint:3,3,4;--glalpha:.74;--glblur:12px}
+html.light[data-look="5"]{--gltint:255,255,255;--glalpha:.80;--glblur:12px}
+html:not(.light)[data-look="6"]{--gltint:30,36,48;--glalpha:.72;--glblur:30px}
+html.light[data-look="6"]{--gltint:231,234,240;--glalpha:.80;--glblur:30px}
+html:not(.light)[data-look="7"]{--gltint:16,16,16;--glalpha:.86;--glblur:0px}
+html.light[data-look="7"]{--gltint:250,250,250;--glalpha:.90;--glblur:0px}
+html:not(.light)[data-look="8"]{--gltint:18,22,36;--glalpha:.46;--glblur:44px}
+html.light[data-look="8"]{--gltint:255,255,255;--glalpha:.50;--glblur:44px}
+html:not(.light)[data-look="9"]{--gltint:29,26,22;--glalpha:.62;--glblur:16px}
+html.light[data-look="9"]{--gltint:251,247,238;--glalpha:.72;--glblur:16px}
+html:not(.light)[data-look="10"]{--gltint:25,29,35;--glalpha:.70;--glblur:24px}
+html.light[data-look="10"]{--gltint:247,249,252;--glalpha:.80;--glblur:24px}
 html.light .win .st3k,html.light .win .st3c2,html.light .win .tt{color:var(--tx)}
 html.light .win .st3v{color:var(--tx2)}
 html.light .win .st3d,html.light .win .st3nav .st3c2:not(.on){color:var(--tx2)}

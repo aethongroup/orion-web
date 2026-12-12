@@ -9100,6 +9100,9 @@ function shellWorkBox(){
     returns for the same reason the bar is. */
  /* A mode can own the top edge as well: the workspace strip floats over the work area, and a band that starts
     under it has its title bar covered. Measured from the strip's own rect. */
+ try{const sk=document.getElementById('sysK');
+  if(sk&&getComputedStyle(sk).display!=='none'){const r6=sk.getBoundingClientRect();
+   if(r6.height>0)box.y0=Math.max(box.y0,Math.round(r6.bottom-R.top)+8)}}catch(e){}
  try{const sw=document.getElementById('sysW');
   if(sw&&getComputedStyle(sw).display!=='none'){const r5=sw.getBoundingClientRect();
    if(r5.height>0)box.y0=Math.max(box.y0,Math.round(r5.bottom-R.top)+8)}}catch(e){}
@@ -10769,7 +10772,25 @@ html[data-accent] .st3bar i,html[data-accent] .pbar i{background:var(--ac)!impor
 .sysB .sbApps:hover{background:rgba(var(--acRGB),.16)}
 .sysB .sbIn{flex:1 1 auto;min-width:0;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);padding:0 10px;font:inherit;font-size:.86em}
 .sysB .sbSt{display:flex;gap:10px;align-items:center;color:var(--tx2);font-size:.8em}
-.sysW{position:absolute;inset-inline-start:50%;transform:translateX(-50%);top:62px;display:none;align-items:center;gap:6px;height:34px;
+/* centred with margin auto, not translateX: in an RTL interface inset-inline-start resolves to the right edge and
+   translateX(-50%) then pushes the bar further that way, so it was neither centred nor at the edge. */
+.sysK{position:absolute;inset-inline:0;margin-inline:auto;top:62px;display:none;align-items:center;gap:8px;
+ width:min(680px,72vw);height:44px;padding:0 12px;border-radius:12px;background:var(--glass2);border:1px solid var(--line);
+ backdrop-filter:blur(18px);z-index:460}
+.sysK .skg{color:var(--tx2);display:flex}
+.sysK .skIn{flex:1 1 auto;min-width:0;height:30px;border:0;background:none;color:var(--tx);font:inherit;font-size:.94em;outline:none}
+.sysK .skT{color:var(--tx2);font-size:.8em}
+.sysK .skOut{position:absolute;inset-inline:0;top:52px;display:none;background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:6px;max-height:320px;overflow:auto}
+.sysK .skR{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border:0;border-radius:8px;background:none;color:var(--tx);font:inherit;font-size:.86em;cursor:pointer;text-align:start}
+.sysK .skR img{width:20px;height:20px}
+.sysK .skR:hover{background:rgba(var(--acRGB),.16)}
+/* edge to edge: place() clamps every window 6px inside the glass, which is right for a window and wrong for a
+   sheet - measured, the sheet came out 1428 wide at 6 instead of 1440 at 0. */
+html[data-sys="8"] .win{border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.34)}
+html[data-sys="7"] .win.sheetw{border-radius:0;border-width:0 0 1px;box-shadow:none;inset-inline:0!important;width:auto!important}
+html[data-sys="7"] .win.sheetw .tb{height:30px;background:transparent;border-bottom:1px solid var(--line)}
+html[data-sys="7"] .win.sheetw .tt{font-size:.82em;font-weight:500;color:var(--tx2)}
+.sysW{position:absolute;inset-inline:0;margin-inline:auto;top:62px;display:none;align-items:center;gap:6px;height:34px;
  padding:0 8px;border-radius:10px;background:var(--glass2);border:1px solid var(--line);backdrop-filter:blur(16px);z-index:420}
 .sysW .swC{min-width:34px;height:26px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;
  border:1px solid transparent;border-radius:7px;background:none;color:var(--tx2);font:inherit;font-size:.8em;cursor:pointer}
@@ -11145,7 +11166,13 @@ const SYS=[
   launch:'panes',sw:'panes',win:'single',ws:'single',status:'pane',cmd:'pane'},
  {id:6,reg:'w12',en:'Stacked workspaces',ar:'مساحات مرصوفة',theme:'dark',
   why:'dark, because each workspace is a stack of bands and a dark ground keeps the band edges legible',
-  launch:'strip',sw:'strip',win:'bands',ws:'stacks',status:'strip',cmd:'palette'}
+  launch:'strip',sw:'strip',win:'bands',ws:'stacks',status:'strip',cmd:'palette'},
+ {id:7,reg:'w12',en:'Command first',ar:'الأمر أولاً',theme:'dark',
+  why:'dark, because the prompt is the only chrome and everything else is the answer to what you typed',
+  launch:'command',sw:'command',win:'sheet',ws:'single',status:'command',cmd:'command'},
+ {id:8,reg:'w12',en:'Icon desktop',ar:'سطح الأيقونات',theme:'dark',
+  why:'dark, because the icons are the only thing on the desktop and they need the wallpaper behind them',
+  launch:'desktop',sw:'desktop',win:'cascade',ws:'single',status:'tray',cmd:'palette'}
 ];
 function sysCur(){try{const v=parseInt(S.settings.sys,10);for(let i=0;i<SYS.length;i++)if(SYS[i].id===v)return SYS[i]}catch(e){}return null}
 function sysOn(){return !!sysCur()}
@@ -11172,6 +11199,23 @@ function sysPlace(w){
   if(idx<0||idx>=cols){w.tiled=false;return false}
   const wid=cols===1?B.W-g*2:Math.round((B.W-g*(cols+1))/cols);
   w.x=g+idx*(wid+g);w.y=B.top;w.w=wid;w.h=B.bot-B.top-4;w.max=false;w.tiled=true;return true;
+ }
+ if(m.win==='cascade'){
+  /* Cascade: windows overlap in a staircase so every title bar stays reachable, which is what a desktop of
+     icons does when you open things one after another. */
+  const idx=(w._ci===undefined?-1:w._ci);
+  if(idx<0){w.tiled=false;return false}
+  const step=34,baseX=Math.max(24,B.W*0.16),baseY=B.top+16;
+  w.w=Math.min(940,B.W-baseX-60);w.h=Math.min(600,B.bot-baseY-40);
+  w.x=baseX+idx*step;w.y=baseY+idx*step;
+  if(w.x+w.w>B.W-12)w.x=Math.max(12,B.W-w.w-12);
+  if(w.y+w.h>B.bot-8)w.y=Math.max(B.top,B.bot-w.h-8);
+  w.max=false;w.tiled=false;return true;
+ }
+ if(m.win==='sheet'){
+  /* A sheet: the window covers the work area edge to edge and keeps a slim header instead of a title bar, so
+     the app is the page and the chrome is a line. */
+  w.x=0;w.y=B.top-4;w.w=B.W;w.h=B.bot-B.top+4;w.max=true;w.tiled=true;return true;
  }
  if(m.win==='bands'){
   /* Bands: every window in the current workspace gets a full-width horizontal band, stacked. That is how a
@@ -11226,6 +11270,7 @@ function sysLayout(){
  if(m.win==='zone'){const zn=sysZones(B).length;WINS.forEach((w,i)=>{w._zi=i<zn?i:-1})}
  if(m.win==='stack'){WINS.forEach((w,i)=>{w._si=i})}
  if(m.win==='grid'){WINS.forEach((w,i)=>{w._gi=i})}
+ if(m.win==='cascade'){WINS.forEach((w,i)=>{w._ci=i})}
  if(m.win==='bands'){
   /* only the current workspace is in the stack; the rest are still open, in their own workspace */
   let k=0;WINS.forEach(w=>{w._bi=((w.ws||0)===curWs)?k++:-1});
@@ -11234,12 +11279,33 @@ function sysLayout(){
  /* one pane, one window: the others are in the list, not stacked behind the visible one */
  if(m.win==='single'){WINS.forEach(w=>{try{w.el.style.visibility=(!focused||focused===w)?'':'hidden'}catch(e){}})}
  if(m.win==='bands'){WINS.forEach(w=>{try{w.el.style.visibility=((w.ws||0)===curWs)?'':'hidden'}catch(e){}})}
+ WINS.forEach(w=>{try{w.el.classList.toggle('sheetw',m.win==='sheet')}catch(e){}})
 }
 
 /* --- chrome: bar, launcher, status --- */
 function sysChrome(){
  const m=sysCur(),d=document.documentElement;
  d.setAttribute('data-sys',m?String(m.id):'');
+ let kb=document.getElementById('sysK');
+ if(m&&m.launch==='command'){
+  if(!kb){kb=document.createElement('div');kb.id='sysK';kb.className='sysK';
+   kb.innerHTML='<span class="skg">'+sv('search',16)+'</span><input class="skIn" type="text" autocomplete="off" spellcheck="false"><div class="skOut"></div><span class="skT" id="sysKT"></span>';
+   document.getElementById('os').appendChild(kb);
+   const ki=kb.querySelector('.skIn');ki.placeholder=t('sp_ph');
+   const out=kb.querySelector('.skOut');
+   const paint=()=>{const v=ki.value.trim().toLowerCase();
+    const ids=appIds().filter(id=>!v||((APPDEF[id]&&APPDEF[id].k)?t(APPDEF[id].k):id).toLowerCase().indexOf(v)>=0||id.indexOf(v)>=0);
+    out.innerHTML=v?ids.slice(0,8).map(id=>'<button class="skR" data-app="'+id+'">'+aic(id)+'<span>'+esc((APPDEF[id]&&APPDEF[id].k)?t(APPDEF[id].k):id)+'</span></button>').join(''):'';
+    out.style.display=v&&ids.length?'block':'none';
+    out.querySelectorAll('.skR').forEach(b=>b.onclick=()=>{ki.value='';out.style.display='none';openApp(b.dataset.app);sysLayout()})};
+   ki.oninput=paint;
+   ki.onkeydown=e=>{if(e.key==='Enter'){const v=ki.value.trim();if(v){ki.value='';out.style.display='none';sysRun(v)}}
+    if(e.key==='Escape'){ki.value='';out.style.display='none';ki.blur()}};
+  }
+  kb.style.display='flex';
+  const kt=document.getElementById('sysKT');
+  if(kt){const d=new Date();kt.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+ } else if(kb) kb.style.display='none';
  let ws=document.getElementById('sysW');
  if(m&&m.launch==='strip'){
   if(!ws){ws=document.createElement('div');ws.id='sysW';ws.className='sysW';
@@ -11303,8 +11369,9 @@ function sysChrome(){
     belong to a mode that says so (the widget-first one), not to every mode. Leaving them on put desktop icons
     behind the rail and a widget card under it. */
  const dk=document.getElementById('mdock');
- if(dk)dk.style.display=(m&&m.launch!=='desktop')?'none':'';
- ['homegrid','mxw'].forEach(function(id){const el=document.getElementById(id);if(el)el.style.display=m?'none':''});
+ if(dk)dk.style.display=m?'none':'';   /* every mode owns its launch surface; the icon desktop's is the grid */
+ /* the icon grid is this system's launcher, so it stays for it and only for it */
+ ['homegrid','mxw'].forEach(function(id){const el=document.getElementById(id);if(el)el.style.display=(m&&m.launch!=='desktop')?'none':''});
  /* the rail starts under the top bar, measured rather than assumed: a fixed offset put its search field
     behind the bar at one window size and left a gap at another */
  /* every mode surface that hugs the left edge starts under the top bar, measured once, from the same place:

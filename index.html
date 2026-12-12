@@ -6887,6 +6887,9 @@ function snapRows(fl){try{
     const hdrH=fl.previousElementSibling?fl.previousElementSibling.offsetHeight:0;
     const newH=Math.round(tbH+hdrH+want);
     win.style.height=newH+'px';win.style.maxHeight='none';
+    /* and again on the next frame: place() runs after this render and writes the height back from the
+       window's state, so the last write of the frame has to be ours. */
+    requestAnimationFrame(function(){try{win.style.height=newH+'px'}catch(e){}});
     /* the window's height is also state: place() re-applies w.h from the model after this runs, and a stale
        w.h clipped the list mid-row at the window's edge however well the list itself was snapped. */
     try{const o0=WINS.find(function(x){return x.el===win});if(o0)o0.h=newH}catch(e){}

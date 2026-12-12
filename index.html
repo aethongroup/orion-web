@@ -2259,7 +2259,12 @@ html[data-bar="16"] #mdock.shell-bar{--bsurf:#dfe3ea}
 html[data-bar="20"] #mdock.shell-bar{--bsurf:#16181f}
 /* ---------- live position ---------- */
 html[data-pos="bottom"] #mdock.shell-bar{bottom:calc(10px + env(safe-area-inset-bottom));top:auto;left:50%;right:auto;transform:translateX(-50%)}
-html[data-pos="top"] #mdock.shell-bar{top:calc(10px + env(safe-area-inset-top));bottom:auto;left:50%;right:auto;transform:translateX(-50%)}
+/* At the top the bar sat 10px from the top edge, which is inside the status strip, so the two elements
+   occupied the same twenty-odd pixels and the strip painted over the bar. The strip is not one height:
+   it is var(--topbar) in most looks, 42px in look 2, and in look 2 it also floats 14px down from the
+   top, so no CSS formula from --topbar can know its bottom edge. --stripB is that edge, measured from
+   the element itself (see stripMeasure below), and the top position clears it. */
+html[data-pos="top"] #mdock.shell-bar{top:calc(var(--stripB,0px) + 10px);bottom:auto;left:50%;right:auto;transform:translateX(-50%)}
 /* A rail hugs its own content. With height:auto an absolutely positioned box resolves against its
    containing block instead of its children, so a five-icon rail drew a plate more than twice the
    height of the icons in it, with a long empty body below them. fit-content measures the children. */
@@ -7129,9 +7134,25 @@ function layoutBand(){
  const cw=$('#desktop > .widget'),mw=$('#mxw');
  const ch=cw?cw.getBoundingClientRect().height:0,wh=mw?mw.getBoundingClientRect().height:0;
  const band=Math.round(Math.max(d.getBoundingClientRect().height,ch,wh)+22);
+ try{if(window.stripMeasure)stripMeasure()}catch(e){}
  document.documentElement.style.setProperty('--bandh',band+'px');
 }
 addEventListener('resize',()=>{layoutBand();setTimeout(layoutBand,60)});
+/* The status strip's bottom edge, measured rather than assumed: --topbar is only its height in some looks,
+   and in look 2 the strip is a floating pill 14px below the top. The top bar position reads this so the
+   dock clears the strip instead of sharing its pixels. Refreshed on resize, on a position change and when
+   the look or the theme changes (the MutationObserver), because each of those can move the strip. */
+function stripMeasure(){
+  try{
+    const t=document.querySelector('.topbar');
+    const b=t?Math.round(t.getBoundingClientRect().bottom):0;
+    document.documentElement.style.setProperty('--stripB',b+'px');
+  }catch(e){}
+}
+window.stripMeasure=stripMeasure;
+try{addEventListener('resize',()=>{stripMeasure();setTimeout(stripMeasure,80)});}catch(e){}
+try{new MutationObserver(stripMeasure).observe(document.documentElement,{attributes:true,attributeFilter:['data-look','data-pos','class']});}catch(e){}
+try{if(document.readyState==='complete')setTimeout(stripMeasure,60);else addEventListener('load',()=>setTimeout(stripMeasure,60));}catch(e){}
 window.__layoutBand=layoutBand;
 /* apps icon for the launcher button */
 const _sv2=sv;

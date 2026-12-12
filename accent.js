@@ -9,21 +9,68 @@
    taken as a gold so no two rows read as one colour twice. Copy this table; never re-derive it elsewhere.
    The id in storage is a choice a person made in setup. Nothing in this file invents one. */
 (function(){
- var KEY='orion.accent', DEF=10;
+ var KEY='orion.accent', DEF=17;   /* an untouched install wears what Windows wears: #0078d4 */
+ /* 48 rows, Microsoft's own set in Microsoft's own order, read from microsoft/PowerToys
+    AppearanceSettingsViewModel.cs (WindowsColorSwatches) at main rather than recalled. night is the Windows
+    hex untouched; light is the same hue and saturation with lightness at 86% for a white surface; ink is
+    white or near-black, whichever clears 4.5 contrast on the tile - the light warm rows take dark ink, the
+    way Windows flips its own accent text. The ar name is the colour's name: data, not UI copy. */
  var T=[
-  {n:1, light:'#0e78bb', night:'#0f83cc', ink:'#ffffff'},
-  {n:2, light:'#0a826e', night:'#0b8e79', ink:'#ffffff'},
-  {n:3, light:'#8252f2', night:'#8d62f3', ink:'#ffffff'},
-  {n:4, light:'#dd2c11', night:'#ee361a', ink:'#ffffff'},
-  {n:5, light:'#efba2a', night:'#f1c241', ink:'#2a2000'},
-  {n:6, light:'#0b7e98', night:'#0c89a6', ink:'#ffffff'},
-  {n:7, light:'#df1171', night:'#ee2281', ink:'#ffffff'},
-  {n:8, light:'#53800a', night:'#5a8b0b', ink:'#ffffff'},
-  {n:9, light:'#b9580e', night:'#c9600f', ink:'#ffffff'},
-  {n:10,light:'#5663f2', night:'#6570f3', ink:'#ffffff'}];
- function byId(n){for(var i=0;i<T.length;i++)if(T[i].n===Number(n))return T[i];return T[DEF-1]}
+  {n:1, ar:'ذهبي', night:'#ffb900', light:'#db9f00', ink:'#1a1a1a'},
+  {n:2, ar:'برتقالي', night:'#ff8c00', light:'#db7800', ink:'#1a1a1a'},
+  {n:3, ar:'يوسفي', night:'#f7630c', light:'#d85407', ink:'#1a1a1a'},
+  {n:4, ar:'نحاسي', night:'#ca5010', light:'#ae450e', ink:'#ffffff'},
+  {n:5, ar:'طوبي', night:'#da3b01', light:'#bb3301', ink:'#ffffff'},
+  {n:6, ar:'مرجاني', night:'#ef6950', light:'#eb4627', ink:'#1a1a1a'},
+  {n:7, ar:'قرمزي', night:'#d13438', light:'#b7292d', ink:'#ffffff'},
+  {n:8, ar:'أحمر', night:'#ff4343', light:'#ff1616', ink:'#1a1a1a'},
+  {n:9, ar:'توتي', night:'#e74856', light:'#e22233', ink:'#1a1a1a'},
+  {n:10, ar:'ياقوتي', night:'#e81123', light:'#c80f1e', ink:'#ffffff'},
+  {n:11, ar:'وردي', night:'#ea005e', light:'#c90051', ink:'#ffffff'},
+  {n:12, ar:'خمري', night:'#c30052', light:'#a80047', ink:'#ffffff'},
+  {n:13, ar:'فوشيا', night:'#e3008c', light:'#c30078', ink:'#ffffff'},
+  {n:14, ar:'أرجواني', night:'#bf0077', light:'#a40066', ink:'#ffffff'},
+  {n:15, ar:'بنفسجي', night:'#c239b3', light:'#a7319a', ink:'#ffffff'},
+  {n:16, ar:'ليلكي', night:'#9a0089', light:'#840076', ink:'#ffffff'},
+  {n:17, ar:'أزرق', night:'#0078d4', light:'#0067b6', ink:'#ffffff'},
+  {n:18, ar:'كحلي', night:'#0063b1', light:'#005598', ink:'#ffffff'},
+  {n:19, ar:'لاڤندر', night:'#8e8cd8', light:'#6967cb', ink:'#1a1a1a'},
+  {n:20, ar:'نيلي', night:'#6b69d6', light:'#4846cc', ink:'#ffffff'},
+  {n:21, ar:'جمشتي', night:'#8764b8', light:'#734da8', ink:'#ffffff'},
+  {n:22, ar:'سحلبي', night:'#744da9', light:'#644291', ink:'#ffffff'},
+  {n:23, ar:'أوركيدي', night:'#b146c2', light:'#9b38ab', ink:'#ffffff'},
+  {n:24, ar:'عنابي', night:'#881798', light:'#751483', ink:'#ffffff'},
+  {n:25, ar:'سماوي', night:'#0099bc', light:'#0084a2', ink:'#1a1a1a'},
+  {n:26, ar:'فولاذي', night:'#2d7d9a', light:'#276b84', ink:'#ffffff'},
+  {n:27, ar:'فيروزي', night:'#00b7c3', light:'#009da8', ink:'#1a1a1a'},
+  {n:28, ar:'زمردي', night:'#038387', light:'#037174', ink:'#ffffff'},
+  {n:29, ar:'نعناعي', night:'#00b294', light:'#00997f', ink:'#1a1a1a'},
+  {n:30, ar:'طحلبي', night:'#018574', light:'#017264', ink:'#ffffff'},
+  {n:31, ar:'أخضر', night:'#00cc6a', light:'#00af5b', ink:'#1a1a1a'},
+  {n:32, ar:'غابي', night:'#10893e', light:'#0e7635', ink:'#ffffff'},
+  {n:33, ar:'فضي', night:'#7a7574', light:'#696564', ink:'#ffffff'},
+  {n:34, ar:'فحمي', night:'#5d5a58', light:'#504d4c', ink:'#ffffff'},
+  {n:35, ar:'دخاني', night:'#68768a', light:'#596577', ink:'#ffffff'},
+  {n:36, ar:'رصاصي', night:'#515c6b', light:'#464f5c', ink:'#ffffff'},
+  {n:37, ar:'صخري', night:'#567c73', light:'#4a6b63', ink:'#ffffff'},
+  {n:38, ar:'حجري', night:'#486860', light:'#3e5953', ink:'#ffffff'},
+  {n:39, ar:'زيتوني', night:'#498205', light:'#3f7004', ink:'#ffffff'},
+  {n:40, ar:'عشبي', night:'#107c10', light:'#0e6b0e', ink:'#ffffff'},
+  {n:41, ar:'رمادي', night:'#767676', light:'#656565', ink:'#ffffff'},
+  {n:42, ar:'جرافيتي', night:'#4c4a48', light:'#41403e', ink:'#ffffff'},
+  {n:43, ar:'أردوازي', night:'#69797e', light:'#5a686c', ink:'#ffffff'},
+  {n:44, ar:'حديدي', night:'#4a5459', light:'#40484d', ink:'#ffffff'},
+  {n:45, ar:'مريمي', night:'#647c64', light:'#566b56', ink:'#ffffff'},
+  {n:46, ar:'سرخسي', night:'#525e54', light:'#475148', ink:'#ffffff'},
+  {n:47, ar:'كموني', night:'#847545', light:'#72653b', ink:'#ffffff'},
+  {n:48, ar:'رملي', night:'#7e735f', light:'#6c6352', ink:'#ffffff'},
+ ];
+ function byId(n){for(var i=0;i<T.length;i++)if(T[i].n===Number(n))return T[i];for(var j=0;j<T.length;j++)if(T[j].n===DEF)return T[j];return T[0]}
  function isLight(){try{var d=document.documentElement;return d.classList.contains('light')||d.dataset.theme==='light'}catch(e){return false}}
- function choice(){try{var v=parseInt(localStorage.getItem(KEY),10);if(v>=1&&v<=10)return v}catch(e){}return DEF}
+ /* The ids are not a range: the table is the list. A record that names an id the table no longer has is
+    not a choice any more, so it falls back to the default instead of painting a colour nobody can see. */
+ function has(n){for(var i=0;i<T.length;i++)if(T[i].n===Number(n))return true;return false}
+ function choice(){try{var v=parseInt(localStorage.getItem(KEY),10);if(has(v))return v}catch(e){}return DEF}
  /* Move a colour's lightness in HLS and keep its hue and saturation. Used for the soft partner and for the
     wallpaper orbs, so both are the chosen colour rather than a second palette nobody chose. */
  function shift(hex,dl){
@@ -51,12 +98,17 @@
   if(d){h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h*=60}
   return h;
  }
+ /* Distance in RGB, not hue alone. With ten saturated rows hue was enough; with 48 - greys and muted tones
+    included - hue alone sent #34d399 to a desaturated slate because their hues are close and their colours
+    are not. RGB distance puts it on نعناعي, which is what a person would call it. */
  function nearest(hex){
   if(!/^#[0-9a-f]{6}$/i.test(String(hex||'')))return null;
-  var h=hue(hex),best=T[DEF-1],bd=999;
+  var t=String(hex).slice(1),tr=parseInt(t.slice(0,2),16),tg=parseInt(t.slice(2,4),16),tb=parseInt(t.slice(4,6),16);
+  var best=null,bd=1e9;
   for(var i=0;i<T.length;i++){
-   var dh=Math.abs(hue(T[i].night)-h);if(dh>180)dh=360-dh;
-   if(dh<bd){bd=dh;best=T[i]}
+   var h=T[i].night.slice(1),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+   var d=(tr-r)*(tr-r)+(tg-g)*(tg-g)+(tb-b)*(tb-b);
+   if(d<bd){bd=d;best=T[i]}
   }
   return best;
  }
@@ -85,7 +137,8 @@
  }catch(e){}}
  window.ORION_ACCENTS=T;
  window.ORION_ACCENT_KEY=KEY;
- window.orionAccentTable=function(){return T.map(function(a){return {n:a.n,light:a.light,night:a.night,ink:a.ink}})};
+ window.orionAccentIds=function(){return T.map(function(x){return x.n})};
+ window.orionAccentTable=function(){return T.map(function(a){return {n:a.n,ar:a.ar,light:a.light,night:a.night,ink:a.ink}})};
  window.orionAccent=function(){return resolved().hex};
  window.orionAccentChoice=choice;
  window.orionAccentResolved=resolved;

@@ -1385,7 +1385,10 @@ body.smopen #nbanner{top:auto;bottom:var(--nbbot,calc(var(--dockh,84px) + 14px))
 .wl3{width:76px;height:46px;border-radius:8px;border:1px solid var(--line);padding:0;overflow:hidden;position:relative;cursor:pointer;background:none}
 .wl3 .wall{position:absolute;inset:0}
 .wl3.on{outline:2px solid var(--ac)}
-.acs3{display:flex;flex-wrap:wrap;gap:8px}
+/* A strip that holds N swatches: the table is no longer ten rows and it is going to grow again, so the
+   layout is fixed-size circles in a grid that wraps - at 1440 they sit in one row, in a narrow phone pane
+   they wrap into rows of the same 26px circles instead of squeezing into one unreadable line. */
+.acs3{display:grid;grid-template-columns:repeat(auto-fill,26px);gap:8px;justify-content:start}
 .ac3{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .ac3.on{border-color:var(--tx)}
 .mut3{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}

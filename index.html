@@ -190,35 +190,6 @@ html.light .inp{background:rgba(255,255,255,.7)}
    inset, BACKGROUND may extend into it. A full-bleed bar therefore starts at 0, grows by the inset and
    pads its content past it - correct, not a defect. A floating object (a pill, a card) has edges, so
    the whole object moves below the inset. Measured 2026-12-10 at 360x740 with 47/34 insets. */
-/* The bar as an island, not a strip. In the Windows 12 register the system chrome floats and is
-   centred, so the top bar stops being a full-width strip and becomes a rounded island over the
-   desktop, with the depth coming from the surface underneath it. One element, four geometries, and
-   the geometry is set by the style rather than written into it: nothing here decides a colour.
-   data-topmode is absent on every existing style, so the twelve that ship today are untouched. */
-html[data-topmode="island"] .topbar{inset-inline:auto;left:50%;transform:translateX(-50%);
-  top:calc(var(--stripB,0px) + 14px);width:min(72vw,860px);height:calc(var(--topbar) + 10px);
-  border-radius:999px;border:1px solid var(--island-line,rgba(255,255,255,.26));
-  padding-inline:18px;box-shadow:0 18px 44px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.34)}
-html[data-topmode="wide"] .topbar{inset-inline:auto;left:50%;transform:translateX(-50%);
-  top:calc(var(--stripB,0px) + 18px);width:min(78vw,1040px);height:calc(var(--topbar) + 14px);
-  border-radius:26px;border:1px solid var(--island-line,rgba(255,255,255,.22));
-  padding-inline:24px;box-shadow:0 22px 54px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.28)}
-html[data-topmode="slim"] .topbar{inset-inline:auto;left:50%;transform:translateX(-50%);
-  top:calc(var(--stripB,0px) + 12px);width:min(54vw,620px);height:calc(var(--topbar) - 8px);
-  border-radius:999px;border:1px solid var(--island-line,rgba(255,255,255,.18));
-  padding-inline:14px;box-shadow:0 14px 34px rgba(0,0,0,.26)}
-html[data-topmode="split"] .topbar{inset-inline:auto;left:50%;transform:translateX(-50%);
-  top:calc(var(--stripB,0px) + 16px);width:min(84vw,1080px);height:calc(var(--topbar) + 12px);
-  border-radius:22px;border:1px solid var(--island-line,rgba(255,255,255,.20));
-  padding-inline:22px;gap:18px;justify-content:space-between;
-  box-shadow:0 20px 48px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.24)}
-html[data-topmode="island"] .topbar,html[data-topmode="wide"] .topbar,
-html[data-topmode="slim"] .topbar,html[data-topmode="split"] .topbar{background:var(--island-surf,var(--glass))}
-/* A light desktop puts a light island on a light wallpaper, and at 92vw a "wide" island read as the
-   full-width strip the register is trying to leave behind. So: the wide island is 78vw at most, and in
-   a light theme the island gets a line dark enough to hold its edge. Ink and surface stay the theme's;
-   this only says which of the theme's own values the island's edge uses. */
-html.light[data-topmode] .topbar{--island-line:rgba(15,23,42,.16)}
 .topbar{position:absolute;inset-inline:0;top:0;height:calc(var(--topbar) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:flex;align-items:center;justify-content:space-between;padding-inline:8px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:9000;font-size:.82em}
 .topbar .l,.topbar .r{display:flex;align-items:center;gap:6px;min-width:0}
 .topbar .l .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;color:var(--tx2)}
@@ -10433,6 +10404,44 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
    changes. Not --glass2: measured in the browser it resolves to the dark palette's rgba(28,33,52,.52)
    inside a light session, and a slab of dark glass under a light wash is a grey tile. */
 html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(var(--acRGB),.02) 70%),var(--bg2)}
+/* The bar as an island, not a strip. In the Windows 12 register the system chrome floats and is
+   centred, so the top bar stops being a full-width strip and becomes a rounded island over the
+   desktop. One element, five geometries, set by the style rather than written into it.
+   This block sits LAST in the cascade on purpose. `inset-inline:auto` alone did not hold: a look rule
+   (html[data-look="2"] .topbar{inset-inline:16px}) has the same specificity and came later, so the
+   island kept left:16px AND right:16px while its transform pulled it left by half its width - the
+   first frame was clipped at the left edge. So every mode here also sets right:auto, and the block
+   is placed after the look rules rather than before them. */
+html[data-topmode="island"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+  top:calc(var(--stripB,0px) + 14px);width:min(58vw,720px);height:calc(var(--topbar) + 10px);
+  border-radius:999px;border:1px solid var(--island-line,rgba(255,255,255,.26));
+  padding-inline:18px;box-shadow:0 18px 44px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.34)}
+html[data-topmode="slim"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+  top:calc(var(--stripB,0px) + 12px);width:min(38vw,470px);height:calc(var(--topbar) - 8px);
+  border-radius:999px;border:1px solid var(--island-line,rgba(255,255,255,.18));
+  padding-inline:14px;box-shadow:0 14px 34px rgba(0,0,0,.26)}
+html[data-topmode="split"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+  top:calc(var(--stripB,0px) + 16px);width:min(84vw,1080px);height:calc(var(--topbar) + 12px);
+  border-radius:22px;border:1px solid var(--island-line,rgba(255,255,255,.20));
+  padding-inline:22px;gap:18px;justify-content:space-between;
+  box-shadow:0 20px 48px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.24)}
+html[data-topmode="shelf"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+  top:calc(var(--stripB,0px) + 64px);width:min(62vw,780px);height:calc(var(--topbar) + 8px);
+  border-radius:20px;border:1px solid var(--island-line,rgba(255,255,255,.24));
+  padding-inline:20px;box-shadow:0 26px 60px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.30)}
+/* Two islands: the search and the tray stop sharing a surface, and the gap between them is part of
+   the design. The bar keeps its children; only the surface is cut in two by a transparent middle. */
+html[data-topmode="twin"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+  top:calc(var(--stripB,0px) + 14px);width:min(88vw,1160px);height:auto;
+  border:0;background:none;box-shadow:none;padding:0;justify-content:space-between}
+html[data-topmode="twin"] .topbar>*{background:var(--island-surf,var(--glass));
+  border:1px solid var(--island-line,rgba(255,255,255,.26));border-radius:999px;
+  padding:6px 14px;box-shadow:0 16px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.30)}
+html[data-topmode="island"] .topbar,html[data-topmode="split"] .topbar,
+html[data-topmode="slim"] .topbar,html[data-topmode="shelf"] .topbar{background:var(--island-surf,var(--glass))}
+/* A light desktop puts a light island on a light wallpaper; the island's edge then has to come from
+   the light theme's own ink or it disappears. */
+html.light[data-topmode] .topbar{--island-line:rgba(15,23,42,.16)}
 </style>
 <script>/* settings: each scrolling column shows its fade only while there is more below it */
 (function(){

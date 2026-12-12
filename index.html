@@ -4866,7 +4866,7 @@ function place(w){
   if(w.w>Wd-12)w.w=Wd-12;if(w.x+w.w>Wd-6)w.x=Math.max(6,Wd-w.w-6);if(w.x<6)w.x=6}catch(e){}
  const s=w.el.style;s.left=w.x+'px';s.top=w.y+'px';s.width=w.w+'px';s.height=w.h+'px';s.zIndex=w.z||10}
 function focus(w){zTop++;w.z=zTop;WINS.forEach(o=>o.el.classList.toggle('focus',o===w));w.el.style.zIndex=zTop;focused=w;if(w.min){}updTitle();buildDockRun()}
-function buildDockRun(){buildDock()}
+function buildDockRun(){buildDock();try{if(sysOn())sysLayout()}catch(e){}}
 function minimize0(w){w.min=true;w.el.classList.add('mini');if(focused===w){const o=[...WINS].filter(x=>!x.min&&x.ws==curWs).sort((a,b)=>b.z-a.z)[0];focused=o||null;if(o)focus(o)}updTitle();buildDock()}
 function restore0(w){w.min=false;w.el.classList.remove('mini');focus(w);buildDock()}
 function toggleMax(w){const B=bounds();w.el.classList.add('anim');if(w.snap&&typeof unsnapMark==='function'){const p=w.prev;unsnapMark(w);w.prev=p;w.x=p.x;w.y=p.y;w.w=p.w;w.h=p.h}
@@ -9098,6 +9098,14 @@ function shellWorkBox(){
     falls back to the viewport height. Setting y1 alone left the deck's tiles 38px under its bar. */
  /* A mode can own the left edge too. Measured from the rail's own rect, and set before the dock's early
     returns for the same reason the bar is. */
+ /* A mode can own the top edge as well: the workspace strip floats over the work area, and a band that starts
+    under it has its title bar covered. Measured from the strip's own rect. */
+ try{const sw=document.getElementById('sysW');
+  if(sw&&getComputedStyle(sw).display!=='none'){const r5=sw.getBoundingClientRect();
+   if(r5.height>0)box.y0=Math.max(box.y0,Math.round(r5.bottom-R.top)+8)}}catch(e){}
+ try{const pn=document.getElementById('sysP2');
+  if(pn&&getComputedStyle(pn).display!=='none'){const r4=pn.getBoundingClientRect();
+   if(r4.width>0){box.x0=Math.round(r4.right-R.left)+8;if(box.side===null)box.side='left'}}}catch(e){}
  try{const sr=document.getElementById('sysR');
   if(sr&&getComputedStyle(sr).display!=='none'){const r3=sr.getBoundingClientRect();
    if(r3.width>0){box.x0=Math.round(r3.right-R.left)+8;if(box.side===null)box.side='left'}}}catch(e){}
@@ -10761,6 +10769,26 @@ html[data-accent] .st3bar i,html[data-accent] .pbar i{background:var(--ac)!impor
 .sysB .sbApps:hover{background:rgba(var(--acRGB),.16)}
 .sysB .sbIn{flex:1 1 auto;min-width:0;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);padding:0 10px;font:inherit;font-size:.86em}
 .sysB .sbSt{display:flex;gap:10px;align-items:center;color:var(--tx2);font-size:.8em}
+.sysW{position:absolute;inset-inline-start:50%;transform:translateX(-50%);top:62px;display:none;align-items:center;gap:6px;height:34px;
+ padding:0 8px;border-radius:10px;background:var(--glass2);border:1px solid var(--line);backdrop-filter:blur(16px);z-index:420}
+.sysW .swC{min-width:34px;height:26px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;
+ border:1px solid transparent;border-radius:7px;background:none;color:var(--tx2);font:inherit;font-size:.8em;cursor:pointer}
+.sysW .swC i{font-style:normal;font-size:.85em;color:var(--tx2);opacity:.75}
+.sysW .swC.on{background:rgba(var(--acRGB),.2);border-color:rgba(var(--acRGB),.55);color:var(--tx)}
+.sysW .swC.add{border-style:dashed;border-color:var(--line)}
+.sysW .swT{margin-inline-start:8px;color:var(--tx2);font-size:.78em;padding-inline-start:8px;border-inline-start:1px solid var(--line)}
+html[data-sys="6"] .win{border-radius:10px;border-color:rgba(var(--acRGB),.24)}
+.sysP2{position:absolute;left:0;top:0;bottom:0;width:248px;display:none;flex-direction:column;gap:8px;padding:10px 8px;
+ background:var(--glass2);border-inline-end:1px solid var(--line);backdrop-filter:blur(18px);z-index:300}
+.sysP2 .pnIn{flex:none;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);padding:0 10px;font:inherit;font-size:.82em}
+.sysP2 .pnList{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.sysP2 .pnW{display:flex;align-items:center;gap:10px;padding:8px;border:0;border-radius:8px;background:none;color:var(--tx2);font:inherit;font-size:.82em;cursor:pointer;text-align:start}
+.sysP2 .pnW img{width:20px;height:20px;flex:none}
+.sysP2 .pnW span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sysP2 .pnW.on{background:rgba(var(--acRGB),.18);color:var(--tx)}
+.sysP2 .pnEmpty{color:var(--tx2);font-size:.82em;padding:8px}
+.sysP2 .pnFoot{flex:none;display:flex;justify-content:space-between;color:var(--tx2);font-size:.76em;padding:6px 8px;border-top:1px solid var(--line)}
+html[data-sys="5"] .win{border-radius:12px}
 .sysC{position:absolute;left:0;right:0;bottom:0;height:104px;display:none;align-items:center;gap:10px;padding:10px 14px;
  background:var(--glass2);border-top:1px solid var(--line);backdrop-filter:blur(18px);z-index:400}
 .sysC .scSt{flex:none;width:104px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -11111,7 +11139,13 @@ const SYS=[
   launch:'rail',sw:'rail',win:'stack',ws:'single',status:'rail',cmd:'rail'},
  {id:4,reg:'w12',en:'Live cards',ar:'البطاقات الحيّة',theme:'light',
   why:'light, because a board of cards is read at a glance and light surfaces let the content lead',
-  launch:'cards',sw:'cards',win:'grid',ws:'canvas',status:'pill',cmd:'palette'}
+  launch:'cards',sw:'cards',win:'grid',ws:'canvas',status:'pill',cmd:'palette'},
+ {id:5,reg:'w12',en:'Two panes',ar:'لوحتان',theme:'dark',
+  why:'dark, because a list beside a document is a reading surface and the document should be the brightest thing',
+  launch:'panes',sw:'panes',win:'single',ws:'single',status:'pane',cmd:'pane'},
+ {id:6,reg:'w12',en:'Stacked workspaces',ar:'مساحات مرصوفة',theme:'dark',
+  why:'dark, because each workspace is a stack of bands and a dark ground keeps the band edges legible',
+  launch:'strip',sw:'strip',win:'bands',ws:'stacks',status:'strip',cmd:'palette'}
 ];
 function sysCur(){try{const v=parseInt(S.settings.sys,10);for(let i=0;i<SYS.length;i++)if(SYS[i].id===v)return SYS[i]}catch(e){}return null}
 function sysOn(){return !!sysCur()}
@@ -11138,6 +11172,21 @@ function sysPlace(w){
   if(idx<0||idx>=cols){w.tiled=false;return false}
   const wid=cols===1?B.W-g*2:Math.round((B.W-g*(cols+1))/cols);
   w.x=g+idx*(wid+g);w.y=B.top;w.w=wid;w.h=B.bot-B.top-4;w.max=false;w.tiled=true;return true;
+ }
+ if(m.win==='bands'){
+  /* Bands: every window in the current workspace gets a full-width horizontal band, stacked. That is how a
+     workspace of five things stays readable at once without overlapping any of them. */
+  const idx=(w._bi===undefined?-1:w._bi);
+  if(idx<0){w.tiled=false;return false}
+  const g=8,n=Math.max(1,WINS.filter(x=>x._bi!==undefined&&x._bi>=0).length);
+  const hgt=Math.round((B.bot-B.top-g*(n+1))/n);
+  w.x=g;w.y=B.top+g+idx*(hgt+g);w.w=B.W-g*2;w.h=hgt;w.max=false;w.tiled=true;return true;
+ }
+ if(m.win==='single'){
+  /* One window at a time, in the pane beside the list. The rest are not behind it in the same space - they are
+     listed in the pane, which is the point of two panes: the list says what exists, the pane shows one. */
+  w.x=(B.left||0)+12;w.y=B.top+8;w.w=Math.max(320,B.W-(B.left||0)-24);w.h=B.bot-B.top-16;
+  w.max=false;w.tiled=true;return true;
  }
  if(m.win==='grid'){
   /* Cards: a board of cells, two across, so every open app is visible at once instead of stacked. The cell
@@ -11177,13 +11226,40 @@ function sysLayout(){
  if(m.win==='zone'){const zn=sysZones(B).length;WINS.forEach((w,i)=>{w._zi=i<zn?i:-1})}
  if(m.win==='stack'){WINS.forEach((w,i)=>{w._si=i})}
  if(m.win==='grid'){WINS.forEach((w,i)=>{w._gi=i})}
- WINS.forEach(w=>{if(sysPlace(w))place(w)});sysChrome();try{sysRailFill()}catch(e){}try{sysCardsFill()}catch(e){}
+ if(m.win==='bands'){
+  /* only the current workspace is in the stack; the rest are still open, in their own workspace */
+  let k=0;WINS.forEach(w=>{w._bi=((w.ws||0)===curWs)?k++:-1});
+ }
+ WINS.forEach(w=>{if(sysPlace(w))place(w)});sysChrome();try{sysRailFill()}catch(e){}try{sysCardsFill()}catch(e){}try{sysPanesFill()}catch(e){}try{sysWsFill()}catch(e){}
+ /* one pane, one window: the others are in the list, not stacked behind the visible one */
+ if(m.win==='single'){WINS.forEach(w=>{try{w.el.style.visibility=(!focused||focused===w)?'':'hidden'}catch(e){}})}
+ if(m.win==='bands'){WINS.forEach(w=>{try{w.el.style.visibility=((w.ws||0)===curWs)?'':'hidden'}catch(e){}})}
 }
 
 /* --- chrome: bar, launcher, status --- */
 function sysChrome(){
  const m=sysCur(),d=document.documentElement;
  d.setAttribute('data-sys',m?String(m.id):'');
+ let ws=document.getElementById('sysW');
+ if(m&&m.launch==='strip'){
+  if(!ws){ws=document.createElement('div');ws.id='sysW';ws.className='sysW';
+   document.getElementById('os').appendChild(ws);
+   ws.onclick=e=>{const b=e.target.closest('[data-ws]');if(!b)return;
+    if(b.dataset.ws==='new'){try{openSearch('')}catch(err){}return}
+    curWs=+b.dataset.ws;sysLayout()};
+  }
+  ws.style.display='flex';sysWsFill();
+ } else if(ws) ws.style.display='none';
+ let pane=document.getElementById('sysP2');
+ if(m&&m.launch==='panes'){
+  if(!pane){pane=document.createElement('div');pane.id='sysP2';pane.className='sysP2';
+   pane.innerHTML='<input class="pnIn" type="text" autocomplete="off" spellcheck="false"><div class="pnList"></div><div class="pnFoot" id="sysPF"></div>';
+   document.getElementById('os').appendChild(pane);
+   const pi=pane.querySelector('.pnIn');pi.placeholder=t('sp_ph');
+   pi.onkeydown=e=>{if(e.key==='Enter'){const v=pi.value.trim();pi.value='';sysRun(v)}};
+  }
+  pane.style.display='flex';
+ } else if(pane) pane.style.display='none';
  let strip=document.getElementById('sysC');
  if(m&&m.launch==='cards'){
   if(!strip){strip=document.createElement('div');strip.id='sysC';strip.className='sysC';
@@ -11231,10 +11307,35 @@ function sysChrome(){
  ['homegrid','mxw'].forEach(function(id){const el=document.getElementById(id);if(el)el.style.display=m?'none':''});
  /* the rail starts under the top bar, measured rather than assumed: a fixed offset put its search field
     behind the bar at one window size and left a gap at another */
- const railEl=document.getElementById('sysR');
- if(railEl){const tb=document.querySelector('.topbar');
-  railEl.style.top=tb?Math.round(tb.getBoundingClientRect().bottom+6)+'px':'0'}
+ /* every mode surface that hugs the left edge starts under the top bar, measured once, from the same place:
+    a fixed offset put the rail's field behind the bar and left the two-pane list's first row under it. */
+ const _tb=document.querySelector('.topbar');
+ const _tbTop=_tb?Math.round(_tb.getBoundingClientRect().bottom+6)+'px':'0';
+ ['sysR','sysP2'].forEach(function(id){const el=document.getElementById(id);if(el)el.style.top=_tbTop});
  sysLayoutDone=true;
+}
+function sysWsFill(){
+ const ws=document.getElementById('sysW');if(!ws)return;
+ const n=3;
+ let h='';
+ for(let i=0;i<n;i++){const c=WINS.filter(w=>((w.ws||0)===i)).length;
+  h+='<button class="swC'+(curWs===i?' on':'')+'" data-ws="'+i+'" aria-pressed="'+(curWs===i?'true':'false')+'">'+esc(String(i+1))+'<i>'+c+'</i></button>'}
+ h+='<button class="swC add" data-ws="new" aria-label="'+esc(t('ac_newws'))+'">+</button>';
+ const d=new Date();
+ h+='<span class="swT">'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span>';
+ ws.innerHTML=h;
+}
+function sysPanesFill(){
+ const pane=document.getElementById('sysP2');if(!pane)return;
+ const list=pane.querySelector('.pnList');if(!list)return;
+ const open=WINS.slice();
+ list.innerHTML=open.length?open.map(w=>'<button class="pnW'+(focused===w?' on':'')+'" data-w="'+w.id+'">'
+   +aic(w.app)+'<span>'+esc(w.title())+'</span></button>').join('')
+  :'<div class="pnEmpty">'+esc(t('sp_none'))+'</div>';
+ list.querySelectorAll('.pnW').forEach(b=>b.onclick=()=>{const w=WINS.find(x=>x.id===+b.dataset.w);if(w){focus(w);sysLayout()}});
+ const f=document.getElementById('sysPF');
+ if(f){const mm=sysCur()||{};
+  f.innerHTML='<span>'+open.length+'</span><span>'+esc(isAr()?(mm.ar||mm.en||''):(mm.en||''))+'</span>'}
 }
 function sysCardsFill(){
  const st=document.getElementById('sysC');if(!st)return;

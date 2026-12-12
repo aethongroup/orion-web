@@ -7165,7 +7165,14 @@ function stripMeasure(){
 }
 window.stripMeasure=stripMeasure;
 try{addEventListener('resize',()=>{stripMeasure();setTimeout(stripMeasure,80)});}catch(e){}
-try{new MutationObserver(stripMeasure).observe(document.documentElement,{attributes:true,attributeFilter:['data-look','data-pos','class']});}catch(e){}
+try{new MutationObserver(function(){
+  stripMeasure();
+  /* and the desktop grid again, because where it starts depends on both of these. A style applied from
+     the address lands after the shell's first grid build, and without this the grid kept the placement
+     it was given before the bar moved - measured on the live build: grid at 80px with the dock's bottom
+     at 90, then 114 and a 24px gap as soon as the grid was rebuilt. */
+  try{if(window.buildHomeGrid)buildHomeGrid()}catch(e){}
+}).observe(document.documentElement,{attributes:true,attributeFilter:['data-look','data-pos','class']});}catch(e){}
 try{if(document.readyState==='complete')setTimeout(stripMeasure,60);else addEventListener('load',()=>setTimeout(stripMeasure,60));}catch(e){}
 window.__layoutBand=layoutBand;
 /* apps icon for the launcher button */

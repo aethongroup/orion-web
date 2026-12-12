@@ -6878,7 +6878,13 @@ function snapRows(fl){try{
   /* the frame is sized from its content instead of by subtracting the leftover: a fixed height minus
      a computed slack is one rounding away from clipping the row it was meant to save. */
   const win=fl.closest('.win');
-  if(win){const cur=win.getBoundingClientRect().height;const newH=Math.round(cur-fl.clientHeight+want);
+  if(win){
+    /* the window's height is built from its parts, not from its current height: .wb is a flex child with
+       overflow:auto, so it never grows to its content and 'auto' left the list clipped 45px short of the
+       rows it had just been snapped to. Title bar + toolbar + the snapped list, plus the frame's borders. */
+    const tbH=(win.querySelector('.tb')||{offsetHeight:0}).offsetHeight;
+    const hdrH=fl.previousElementSibling?fl.previousElementSibling.offsetHeight:0;
+    const newH=Math.round(tbH+hdrH+want+2);
     win.style.height=newH+'px';win.style.maxHeight='none';
     /* the window's height is also state: place() re-applies w.h from the model after this runs, and a stale
        w.h clipped the list mid-row at the window's edge however well the list itself was snapped. */

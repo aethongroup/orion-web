@@ -4014,9 +4014,15 @@ function appUpMark(what){
  try{
   if(window.__orionUp)return;
   var fp=-1;try{var pe=performance.getEntriesByType('paint');for(var i=0;i<pe.length;i++){if(pe[i].name==='first-paint')fp=Math.round(pe[i].startTime)}}catch(e){}
-  window.__orionUp={what:what,now:Math.round(performance.now()),fp:fp};
+  /* Two words, and they answer different questions. what= is the SCREEN that came up: 'desktop' at
+     every width, plus 'login' and 'off'. mode= is the LAYOUT the page is in at that moment, read
+     from the same breakpoint the stylesheet uses (min-width 561 px). The Android gate read what= as
+     the layout and failed a phone for drawing its phone layout - a word that is true at every width
+     cannot be a verdict. mode= can be false, which is what makes it judgeable. */
+  var md=(window.matchMedia&&matchMedia('(min-width:561px)').matches)?'desktop':'phone';
+  window.__orionUp={what:what,mode:md,now:Math.round(performance.now()),fp:fp};
   try{performance.mark('orion:app-up')}catch(e){}
-  try{console.log('[orion] up now='+window.__orionUp.now+' fp='+fp+' what='+what)}catch(e){}
+  try{console.log('[orion] up now='+window.__orionUp.now+' fp='+fp+' what='+what+' mode='+md)}catch(e){}
   /* the page tells the opening screen itself, by event, so a missing report is visible at build time */
   try{window.dispatchEvent(new CustomEvent('orion:app-up',{detail:window.__orionUp}))}catch(e){}
  }catch(e){}

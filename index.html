@@ -3361,6 +3361,21 @@ const t=k=>{const d=(L&&L[S&&S.lang||'en'])||(L&&L.en)||{};const e=(L&&L.en)||{}
  if(typeof k==='number')k=String(k);
  if(typeof k!=='string'||!k)return '[['+String(k)+']]';
  return d[k]??e[k]??('[['+k+']]')};
+/* Calls into the app's host bridge. The bridge is a Java object on the other side of a WebView, and
+   an object that exists can still refuse to answer: on a warm start the page's own script runs before
+   the wrapper has injected it, and a call then throws "Java bridge method can't be invoked on a
+   non-injected object". That is a timing fact, not a broken app, so a call that refuses is retried
+   over a short bounded window, and only then does the caller settle on its own reason. Bounded on
+   purpose: a page that waits forever says nothing, and the honest thing to show meanwhile is that it
+   is reading. What this is not: a longer wait in a gate, where a slower runner would hide the same
+   bug instead of fixing it. */
+const HOST_WAIT_MS=[120,250,500,1000,2000];   /* five more tries, about 3.9 s in total, then settle */
+function hostCall(name,args){
+ const h=window.ORION_HOST;
+ if(!h||typeof h[name]!=='function')return {state:'absent',value:undefined,err:null};
+ try{return {state:'ok',value:h[name].apply(h,args||[]),err:null}}
+ catch(e){return {state:'notready',value:undefined,err:e}}
+}
 /* Window insets, measured and logged. The shell pads with env(safe-area-inset-*) in 44 places, so the
    number the safe-area gate reads has to be the same number the CSS uses. JS cannot read env() directly,
    so a hidden probe element carrying those paddings is measured instead. In an Android WebView at the
@@ -3403,7 +3418,10 @@ function geo(){
 function insetLog(tag){
  const v=insetProbe();
  let host='none';
- try{if(window.ORION_HOST&&typeof window.ORION_HOST.insets==='function')host=JSON.stringify(window.ORION_HOST.insets())}catch(e){host='error'}
+ const hi=hostCall('insets');
+ /* 'error' here means the bridge refused at this moment, not a verdict: this line is taken three
+    times - at boot, at 2.5 s, and on every resize - so a refusal at boot is not the last word. */
+ host=hi.state==='ok'?JSON.stringify(hi.value):(hi.state==='absent'?'none':'error');
  const line='[insets] padTop='+Math.round(v.top)+' padBottom='+Math.round(v.bottom)+
   ' padLeft='+Math.round(v.left)+' padRight='+Math.round(v.right)+
   ' vh='+Math.round(innerHeight)+' vw='+Math.round(innerWidth)+' dpr='+(window.devicePixelRatio||1)+
@@ -5275,9 +5293,23 @@ async function checkUpdate(manual){UP.state='checking';updUI();if(manual)pill.on
    const newer=(cmpV(j.version,VER)>0||(j.version===VER&&j.build!==BUILD));UP.state=newer?'available':'current'}}
  catch(e){UP.state='error';UP.err=e.message||String(e)}pill.off('work');updUI();return UP}
 function updUI(){const e=$('#updbox');if(e)renderUpdBox(e);const b=$('#tupd');if(b)b.style.display=UP.state==='available'?'flex':'none'}
-function renderUpdBox(e){if(IN_APP){try{var u=(window.ORION_HOST&&window.ORION_HOST.updateState&&window.ORION_HOST.updateState())||{};
+const UPDW={n:0};
+function renderUpdBox(e){
+ /* Same warm-start race as the performance panel. While the wrapper refuses the call the box says it
+    is checking and asks again; when there is no wrapper at all the page's own update path below is
+    the truth, and it is shown. It is not shown as a stand-in for a wrapper that has not answered,
+    which would put a page that cannot update itself where the app's own updater belongs. */
+ const upr=IN_APP?hostCall('updateState'):{state:'absent'};
+ if(IN_APP&&upr.state==='notready'&&UPDW.n<HOST_WAIT_MS.length){
+  e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+'</span></div><div class="ust idle" id="ust">'+esc(t('checking'))+'</div>';
+  const n=UPDW.n++;setTimeout(updUI,HOST_WAIT_MS[n]);
+  return}
+ UPDW.n=0;
+ if(IN_APP){
+  const u=(upr.state==='ok'&&upr.value)||{};
   var row=function(k,v){return '<div class="kv"><span>'+esc(k)+'</span><span>'+esc(v==null||v===''?'-':String(v))+'</span></div>'};
-  e.innerHTML=row(t('installed'),'ORION '+VER+' · '+BUILD)+row(t('on_the_server'),(u.remoteVersion||'')+(u.remoteBuild?' · '+u.remoteBuild:''))+(u.when?row(t('on_the_server')+' · '+u.when,''):'')+(u.error?row('error',u.error):'')+'<div class="ust '+(u.state||'')+'" id="ust">'+esc(u.state||'')+'</div>';return}catch(x){}}e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+UP.remote.build):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'&&UP.remote.notes?'<ul class="ml">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul>':'')+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ubc" '+(UP.state==='checking'?'disabled':'')+'>'+esc(t('check_now'))+'</button>'+(UP.state==='available'?(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>'):'')+'</div>';
+  e.innerHTML=row(t('installed'),'ORION '+VER+' · '+BUILD)+row(t('on_the_server'),(u.remoteVersion||'')+(u.remoteBuild?' · '+u.remoteBuild:''))+(u.when?row(t('on_the_server')+' · '+u.when,''):'')+(u.error?row('error',u.error):'')+'<div class="ust '+(u.state||'')+'" id="ust">'+esc(u.state||'')+'</div>';return}
+ e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+UP.remote.build):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'&&UP.remote.notes?'<ul class="ml">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul>':'')+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ubc" '+(UP.state==='checking'?'disabled':'')+'>'+esc(t('check_now'))+'</button>'+(UP.state==='available'?(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>'):'')+'</div>';
  $('#ubc',e).onclick=()=>checkUpdate(true);const d=$('#ubd',e);if(d)d.onclick=()=>openExternal(UP.remote.exe.url);if(d&&UP.remote.exe.sha256)d.title='sha256 '+UP.remote.exe.sha256;const a=$('#uba',e);if(a)a.onclick=applyUpdate}
 async function applyUpdate(){
  if(IS_EXE)return;
@@ -5989,6 +6021,27 @@ function idleReset(){clearTimeout(idleTm);idleT=Date.now();const m=mx('autolock'
 let _ac=null;
 function chime(f1,f2){if(!mx('snd'))return;const v=mx('vol')/100;if(v<=0)return;try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();const o=_ac.createOscillator(),g=_ac.createGain();o.type='sine';o.frequency.setValueAtTime(f1||880,_ac.currentTime);o.frequency.setValueAtTime(f2||1175,_ac.currentTime+.09);g.gain.setValueAtTime(.0001,_ac.currentTime);g.gain.exponentialRampToValueAtTime(.25*v,_ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,_ac.currentTime+.4);o.connect(g);g.connect(_ac.destination);o.start();o.stop(_ac.currentTime+.42)}catch(e){}}
 
+/* Notifications the wrapper has not taken yet. A bridge that refuses because it has not been injected
+   is a "not yet", so the notification is held and handed over a moment later instead of being dropped:
+   one delivered a second late is still the notification, and one dropped is a lost message. */
+const NOTQ={q:[],n:0};
+function notifyOsHost(title,body){
+ const r=hostCall('notifyOs',[title,body]);
+ if(r.state==='ok'||r.state==='absent'){NOTQ.q=[];NOTQ.n=0;return}
+ NOTQ.q.push([title,body]);if(NOTQ.q.length>5)NOTQ.q.shift();
+ if(NOTQ.n===0)notifyOsFlush();
+}
+function notifyOsFlush(){
+ if(!NOTQ.q.length||NOTQ.n>=HOST_WAIT_MS.length){NOTQ.q=[];NOTQ.n=0;return}
+ const d=HOST_WAIT_MS[NOTQ.n++];
+ setTimeout(function(){
+  if(!NOTQ.q.length){NOTQ.n=0;return}
+  const r=hostCall('notifyOs',NOTQ.q[0]);
+  if(r.state==='ok'){NOTQ.q.shift();NOTQ.n=0;if(NOTQ.q.length)notifyOsFlush();return}
+  if(r.state==='notready'){notifyOsFlush();return}
+  NOTQ.q=[];NOTQ.n=0;
+ },d);
+}
 /* ---------- notifications, DND and focus modes ---------- */
 const FOCUS=[['work','f_work',['term','notes','edit','files']],['sleep','f_sleep',[]],['personal','f_personal',['files','notes','calc']]];
 const fcur=()=>FOCUS.find(f=>f[0]===mx('focus'));
@@ -6004,7 +6057,7 @@ function notify(o){/* o:{app,title,body,actions:[[label,fn]],urgent} */
  /* In the app, and only while the page is not the thing on screen, the same notification is
     raised on the phone through the wrapper's bridge. The shell keeps its own copy either way,
     so the phone's notification is a second surface, never the record. */
- try{if(document.hidden&&window.ORION_HOST&&typeof ORION_HOST.notifyOs==='function')ORION_HOST.notifyOs(item.title,item.body)}catch(e){}
+ if(document.hidden)notifyOsHost(item.title,item.body);
  return item}
 function banner(it){let box=$('#nbanner');if(!box){box=document.createElement('div');box.id='nbanner';mxd().appendChild(box)}
  const b=document.createElement('div');b.className='nb glass';b.innerHTML='<span class="nbi">'+(it.app==='sys'?sv('bell',18):(APPDEF[it.app]?aic(it.app):sv('bell',18)))+'</span><div class="nbt"><b></b><span></span></div>';
@@ -6505,18 +6558,24 @@ registerStrings({
      cpufreq.policies[]: name, cpus, governor, available_governors[], cpuinfo_max_khz,
                          scaling_max_khz, scaling_min_khz, scaling_cur_khz, why
      cpufreq.turbo (true/false/null), cpufreq.turbo_why, cpufreq.why */
-const PERF={data:null,loaded:false,why:''};
-function perfHost(){
- try{const h=window.ORION_HOST;
-  if(h&&typeof h.perfJson==='function'){const r=h.perfJson();if(typeof r==='string'&&r)return r}
- }catch(e){}
- return null;
-}
-function perfLoad(){
- const raw=perfHost();
+const PERF={data:null,loaded:false,why:'',waiting:false};
+function perfNohost(){return (window.__orionShell||document.documentElement.classList.contains('shell'))?t('s3_p_nohost'):t('s3_p_unread')}
+function perfLoad(tryNo){
+ tryNo=tryNo||0;
+ const r=hostCall('perfJson');
+ if(r.state==='notready'){
+  /* The wrapper has the object but has not injected it yet - the case a warm phone start hits, where
+     the first load of this panel used to say the processor was not reported and the second one worked.
+     The panel says it is reading while the retries run, and only settles when they are spent. */
+  PERF.waiting=true;PERF.data=null;PERF.why=t('s3_p_reading');PERF.loaded=false;refreshSettings();
+  if(tryNo<HOST_WAIT_MS.length){setTimeout(()=>perfLoad(tryNo+1),HOST_WAIT_MS[tryNo]);return}
+  PERF.waiting=false;PERF.why=perfNohost();PERF.loaded=true;refreshSettings();return;
+ }
+ PERF.waiting=false;
+ const raw=(r.state==='ok'&&typeof r.value==='string'&&r.value)?r.value:null;
  if(raw){try{PERF.data=JSON.parse(raw);PERF.why=''}catch(e){PERF.data=null;PERF.why=t('s3_p_badhost')}}
  else if(window.ORION_PERF&&typeof window.ORION_PERF==='object'){PERF.data=window.ORION_PERF;PERF.why=''}
- else{PERF.data=null;PERF.why=(window.__orionShell||document.documentElement.classList.contains('shell'))?t('s3_p_nohost'):t('s3_p_unread')}
+ else{PERF.data=null;PERF.why=perfNohost()}
  PERF.loaded=true;refreshSettings();
 }
 function perfGhz(khz){return khz?numF((khz/1e6).toFixed(2))+' GHz':''}

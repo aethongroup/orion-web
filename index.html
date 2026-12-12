@@ -2064,6 +2064,12 @@ html[dir="rtl"] .wordmark{padding-inline-start:.42em}
 /* deliberate Latin tracking stays inside RTL pages: the wordmark and the BY DATUM line are Latin only */
 html[dir="rtl"] .wordmark{letter-spacing:.42em!important}
 html[dir="rtl"] .bydatum{letter-spacing:.3em!important}
+/* Arabic inside an LTR view keeps its marks too. The direction guard above covers the Arabic UI;
+   this covers an Arabic string shown in an English one - a taskbar title, an app name, a group
+   label, a settings header. It is scoped to the element that carries the language, so the Latin
+   labels beside it keep their tracking: the monospace small caps and the wordmark are meant to be
+   tracked and stay exactly as they are. */
+[lang="ar"],[lang^="ar-"]{letter-spacing:0!important;word-spacing:normal!important}
 </style>
 <style>
 /* window frame slots: present in the DOM, inert until a skin turns them on */
@@ -10683,6 +10689,47 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
   window.addEventListener('load',zero);
   [0,300,1000].forEach(function(ms){setTimeout(zero,ms)});
 }catch(e){}})();
+</script>
+<script>
+/* Arabic text must say it is Arabic. CSS cannot ask "is this text Arabic", so the elements that
+   hold it carry lang="ar" and the rule above leaves their letter-spacing alone. Only the nodes a
+   render adds are inspected, so the clock and the widgets cost nothing. */
+(function(){
+  try{
+    var host=document.getElementById('os')||document.body;
+    var busy=false;
+    function tag(el){
+      try{
+        if(!el)return;
+        if(el.nodeType===3){
+          var p=el.parentElement;
+          if(p&&!p.getAttribute('lang')&&/[\u0600-\u06FF]/.test(el.nodeValue||''))p.setAttribute('lang','ar');
+          return;
+        }
+        if(el.nodeType!==1)return;
+        if(el.getAttribute&&el.getAttribute('lang'))return;
+        var hasArabic=/[\u0600-\u06FF]/.test(el.textContent||'');
+        if(!hasArabic)return;
+        var kids=el.children,i,split=false;
+        for(i=0;i<kids.length;i++){if(/[\u0600-\u06FF]/.test(kids[i].textContent||'')){split=true;break}}
+        if(!split){el.setAttribute('lang','ar');return}
+        for(i=0;i<kids.length;i++)tag(kids[i]);
+        for(i=0;i<el.childNodes.length;i++)if(el.childNodes[i].nodeType===3)tag(el.childNodes[i]);
+      }catch(e){}
+    }
+    new MutationObserver(function(recs){
+      if(busy)return;busy=true;
+      try{
+        for(var i=0;i<recs.length;i++){
+          var r=recs[i];
+          if(r.type==='childList'){for(var j=0;j<r.addedNodes.length;j++)tag(r.addedNodes[j])}
+          else if(r.type==='characterData'&&r.target){tag(r.target)}
+        }
+      }finally{busy=false}
+    }).observe(host,{childList:true,subtree:true,characterData:true});
+    tag(host);
+  }catch(e){}
+})();
 </script>
 </body>
 </html>

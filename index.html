@@ -6873,8 +6873,9 @@ function snapRows(fl){try{
   const t0=Math.max(0,Math.round(rows[0].getBoundingClientRect().top-fl.getBoundingClientRect().top+fl.scrollTop));
   const fit=Math.floor((avail-t0)/step);if(fit<1)return;
   const want=t0+fit*step;const slack=avail-want;
-  if(slack<=0||slack>=step)return;
-  fl.style.flex='0 0 auto';fl.style.height=want+'px';
+  /* when the list is already an exact number of rows there is nothing to snap, but the window still has to be
+     sized to it - returning here left the window 45px short and the body clipped the last row. */
+  if(slack>0&&slack<step){fl.style.flex='0 0 auto';fl.style.height=want+'px';}
   /* the frame is sized from its content instead of by subtracting the leftover: a fixed height minus
      a computed slack is one rounding away from clipping the row it was meant to save. */
   const win=fl.closest('.win');
@@ -6884,7 +6885,7 @@ function snapRows(fl){try{
        rows it had just been snapped to. Title bar + toolbar + the snapped list, plus the frame's borders. */
     const tbH=(win.querySelector('.tb')||{offsetHeight:0}).offsetHeight;
     const hdrH=fl.previousElementSibling?fl.previousElementSibling.offsetHeight:0;
-    const newH=Math.round(tbH+hdrH+want+2);
+    const newH=Math.round(tbH+hdrH+want);
     win.style.height=newH+'px';win.style.maxHeight='none';
     /* the window's height is also state: place() re-applies w.h from the model after this runs, and a stale
        w.h clipped the list mid-row at the window's edge however well the list itself was snapped. */

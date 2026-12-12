@@ -6,8 +6,11 @@
 <meta name="color-scheme" content="dark">
 <title>ORION · Sign in</title>
 <meta name="robots" content="noindex">
+<script src="../accent.js"></script>
 <style>
-  :root{--bg:#07090f;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.12);--tx:#eef1fa;--tx2:#9aa4bd;--ac:#7c8cff}
+  /* --ac above is the default accent's night hex and exists only for the case the script does not load;
+     accent.js sets the real one, and an inline custom property outranks this rule. */
+  :root{--bg:#07090f;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.12);--tx:#eef1fa;--tx2:#9aa4bd;--ac:#5663f2}
   *{box-sizing:border-box}
   html,body{height:100%;margin:0}
   body{background:radial-gradient(120% 90% at 50% 0%,#141a2c 0%,var(--bg) 60%);color:var(--tx);

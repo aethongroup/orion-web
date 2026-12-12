@@ -26,12 +26,16 @@
 <link rel="icon" href="icon-256.png?v=543" sizes="256x256" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=543">
 <style id="pals">/* ===== colour palettes: THE source of palette names. JS derives every list from these rules ===== */
-html[data-pal="violet"]{--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--tx:#eaf0ff;--tx2:#9aa7c7;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350}
-html[data-pal="emerald"]{--ac:#34d399;--ac2:#8ef0c2;--ac3:#12a37a;--acRGB:52,211,153;--bg:#04100c;--bg2:#071a14;--glass:rgba(10,34,27,.62);--glass2:rgba(14,46,37,.78);--line:rgba(150,255,215,.14);--tx:#e6fff6;--tx2:#8fb8a9;--wallA:#0b6b4f;--wallB:#0e7a8a;--wallC:#073a2c}
-html[data-pal="amber"]{--ac:#ffb648;--ac2:#ff7a3d;--ac3:#e8890f;--acRGB:255,182,72;--bg:#0f0904;--bg2:#1a1207;--glass:rgba(42,27,10,.62);--glass2:rgba(56,37,14,.78);--line:rgba(255,220,160,.14);--tx:#fff4e4;--tx2:#c9a882;--wallA:#8a4a10;--wallB:#b3761b;--wallC:#3d2208}
-html[data-pal="rose"]{--ac:#ff5d7a;--ac2:#ff9ec4;--ac3:#e0325a;--acRGB:255,93,122;--bg:#0f0509;--bg2:#1a0a12;--glass:rgba(44,14,24,.62);--glass2:rgba(58,19,32,.78);--line:rgba(255,190,210,.14);--tx:#ffeaf1;--tx2:#c99aa9;--wallA:#7a1440;--wallB:#a3235a;--wallC:#3a0a1e}
-html[data-pal="azure"]{--ac:#4cc9f0;--ac2:#8ef0ff;--ac3:#1a8fd1;--acRGB:76,201,240;--bg:#040b12;--bg2:#071620;--glass:rgba(10,28,42,.62);--glass2:rgba(14,38,56,.78);--line:rgba(170,235,255,.14);--tx:#e8f7ff;--tx2:#9ec0d4;--wallA:#0d4a6b;--wallB:#1a6f9c;--wallC:#062a3d}
-html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,74;--bg:#080a06;--bg2:#101508;--glass:rgba(22,30,14,.62);--glass2:rgba(32,42,20,.78);--line:rgba(220,255,180,.14);--tx:#f2ffe6;--tx2:#a8bd93;--wallA:#3a5a10;--wallB:#1f6b3a;--wallC:#16240c}
+/* The colour half of a palette is NOT declared here. It lives in accent.js, one table for the whole
+   system, because a second copy of the same four variables is how a page ends up painting a colour
+   the accent step does not know about. What stays here is the half that is genuinely a palette:
+   the surface, the lines, the ink and the wallpaper's own three stops. */
+html[data-pal="violet"]{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--tx:#eaf0ff;--tx2:#9aa7c7;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350}
+html[data-pal="emerald"]{--bg:#04100c;--bg2:#071a14;--glass:rgba(10,34,27,.62);--glass2:rgba(14,46,37,.78);--line:rgba(150,255,215,.14);--tx:#e6fff6;--tx2:#8fb8a9;--wallA:#0b6b4f;--wallB:#0e7a8a;--wallC:#073a2c}
+html[data-pal="amber"]{--bg:#0f0904;--bg2:#1a1207;--glass:rgba(42,27,10,.62);--glass2:rgba(56,37,14,.78);--line:rgba(255,220,160,.14);--tx:#fff4e4;--tx2:#c9a882;--wallA:#8a4a10;--wallB:#b3761b;--wallC:#3d2208}
+html[data-pal="rose"]{--bg:#0f0509;--bg2:#1a0a12;--glass:rgba(44,14,24,.62);--glass2:rgba(58,19,32,.78);--line:rgba(255,190,210,.14);--tx:#ffeaf1;--tx2:#c99aa9;--wallA:#7a1440;--wallB:#a3235a;--wallC:#3a0a1e}
+html[data-pal="azure"]{--bg:#040b12;--bg2:#071620;--glass:rgba(10,28,42,.62);--glass2:rgba(14,38,56,.78);--line:rgba(170,235,255,.14);--tx:#e8f7ff;--tx2:#9ec0d4;--wallA:#0d4a6b;--wallB:#1a6f9c;--wallC:#062a3d}
+html[data-pal="lime"]{--bg:#080a06;--bg2:#101508;--glass:rgba(22,30,14,.62);--glass2:rgba(32,42,20,.78);--line:rgba(220,255,180,.14);--tx:#f2ffe6;--tx2:#a8bd93;--wallA:#3a5a10;--wallB:#1f6b3a;--wallC:#16240c}
 </style>
 <script>/* palette + theme + look before first paint: no flash of a default colour */
 (function(){try{
@@ -56,6 +60,7 @@ html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,7
  var f=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('nofirst')})})};
  if(document.readyState==='complete')f();else addEventListener('load',f);
 }catch(e){}})();</script>
+<script src="accent.js"></script>
 <style>html.nofirst *,html.nofirst *:before,html.nofirst *:after{transition:none!important;animation-duration:0s!important}/* RTL: a row that shows someone's own words takes its direction from those words. An English
    line in an Arabic UI keeps its punctuation at the end instead of being reordered by the
    container, and a long Arabic title truncates on its own trailing edge. */
@@ -64,7 +69,7 @@ html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,7
 
 </style>
 <style>
-:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--rule:var(--line);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px}
+:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--rule:var(--line);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#5663f2;--ac2:#7b85f5;--ac3:#7b85f5;--acRGB:86,99,242;--ac-ink:#ffffff;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px}
 html.light{--bg:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--rule:rgba(10,20,50,.48);--tx:#0e1530;--tx2:#4b5878}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* [hidden] is a browser default, not a rule: any class that sets display beats it, so an element marked
@@ -1380,7 +1385,7 @@ body.smopen #nbanner{top:auto;bottom:var(--nbbot,calc(var(--dockh,84px) + 14px))
 .wl3{width:76px;height:46px;border-radius:8px;border:1px solid var(--line);padding:0;overflow:hidden;position:relative;cursor:pointer;background:none}
 .wl3 .wall{position:absolute;inset:0}
 .wl3.on{outline:2px solid var(--ac)}
-.acs3{display:flex;gap:8px}
+.acs3{display:flex;flex-wrap:wrap;gap:8px}
 .ac3{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .ac3.on{border-color:var(--tx)}
 .mut3{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -3614,7 +3619,9 @@ function applyLang(){document.documentElement.lang=S.lang;document.documentEleme
    being computed once at boot, which is the defect that made a device log read "auto" after someone
    had picked dark. */
 var __themeSrc='stored';try{window.__themeSrc=__themeSrc}catch(e){}
-function applyTheme(){const d=document.documentElement;const __th=(S.settings.theme==='light'?'light':'dark');d.classList.toggle('light',__th==='light');d.dataset.theme=__th;d.dataset.themeSrc=__themeSrc;d.style.setProperty('--ac',S.settings.accent);d.style.setProperty('--fs',S.settings.fs+'px');d.dataset.sbnav=(S.settings.sbnav==='off'?'off':'on')}
+function applyTheme(){const d=document.documentElement;const __th=(S.settings.theme==='light'?'light':'dark');d.classList.toggle('light',__th==='light');d.dataset.theme=__th;d.dataset.themeSrc=__themeSrc;/* the accent is not painted from here any more: S.settings.accent is a leftover hex that a look or the
+   terminal wrote, and painting it here was the fourth writer of --ac - it would overwrite the person's own
+   choice on any theme flip. accent.js owns that variable, so this asks it. */try{window.orionAccentApply&&window.orionAccentApply()}catch(e){}d.style.setProperty('--fs',S.settings.fs+'px');d.dataset.sbnav=(S.settings.sbnav==='off'?'off':'on')}
 /* Launcher label ink, chosen from the wallpaper behind each label.
    One wallpaper frame carries a dark band and a near-white pastel and the labels sit on both: measured,
    near-black ink read 1.97:1 over wall 208's dark band and white read 3.81:1 over its pale side, so no single
@@ -5000,7 +5007,7 @@ const CMDS={
  apps:()=>Object.keys(APPDEF).join(' '),
  open:(a,i,w)=>{const x=a[0];if(!x)throw new Error('open: usage: open <app|file>');if(APPDEF[x]){openApp(x);return 'opened '+x}const p=norm(x,w.st.cwd);const n=need(node(p),x+': no such file');if(n.t==='d')openApp('files',{path:p});else openApp('edit',{path:p});return 'opened '+p},
  theme:a=>{if(!['dark','light'].includes(a[0]))throw new Error('usage: theme dark|light');S.settings.theme=a[0];try{__themeSrc='command';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();applyTheme();return 'theme: '+a[0]},
- accent:a=>{if(!/^#[0-9a-f]{6}$/i.test(a[0]||''))throw new Error('usage: accent #rrggbb');S.settings.accent=a[0];save();applyTheme();return 'accent: '+a[0]},
+ accent:a=>{if(!/^#[0-9a-f]{6}$/i.test(a[0]||''))throw new Error('usage: accent #rrggbb');S.settings.accent=a[0];var _r=window.orionAccentSet?window.orionAccentSet(a[0]):null;if(!_r)throw new Error('accent: no colour table');save();return 'accent: '+_r.hex+' ('+_r.n+')'},
  lang:a=>{if(!L[a[0]])throw new Error('usage: lang <code>');S.lang=a[0];save();applyLang();setTimeout(relangAll,0);return 'lang: '+a[0]},
  wallpaper:a=>{const n=+a[0];if(!(n>=1&&n<=4))throw new Error('usage: wallpaper 1-4');setWall(n-1);return 'wallpaper: '+n},
  reboot:()=>{setTimeout(reboot,400);return 'rebooting…'},poweroff:()=>{setTimeout(powerOff,400);return 'powering off…'},
@@ -5098,7 +5105,7 @@ const markImg=id=>'<img src="'+MARKS[id]+'" alt="" style="width:100%;height:100%
 Object.assign(APPDEF,{prod:{k:'a_prod',w:640,h:480,r:renderProduct}});
 L.en.a_prod='Product';L.ar.a_prod='منتج';
 const LOOKS=[{id:'orion',en:'Orion',ar:'أوريون',acc:'#7c8cff',wall:0},{id:'aurora',en:'Aurora',ar:'شفق',acc:'#3ddc97',wall:1},{id:'ember',en:'Ember',ar:'جمر',acc:'#ff8a5b',wall:2},{id:'void',en:'Void',ar:'فراغ',acc:'#dfe6ff',wall:3}];
-function setLook(id){const l=LOOKS.find(x=>x.id===id);if(!l)return;S.settings.look=id;S.settings.accent=l.acc;save();themeFx();applyTheme();setWall(l.wall)}
+function setLook(id){const l=LOOKS.find(x=>x.id===id);if(!l)return;S.settings.look=id;S.settings.accent=l.acc;/* a look still brings its colour, but it writes the choice rather than a hex the shell paints from two places */try{window.orionAccentSet&&window.orionAccentSet(l.acc)}catch(e){}save();themeFx();applyTheme();setWall(l.wall)}
 function themeFx(){const h=document.documentElement;h.classList.add('tt');setTimeout(()=>h.classList.remove('tt'),450)}
 function setMode(m){S.settings.theme=m;try{__themeSrc='setting';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();themeFx();applyTheme()}
 /* ---------- modal with confirm gate ---------- */
@@ -5726,7 +5733,15 @@ function approve({desc,irr,who}){return new Promise(res=>{
    the CSS cannot paint and nothing has to be thrown away and replaced with violet. */
 const PALS=(window.__PALS&&window.__PALS.length)?window.__PALS.slice():(function(){const o=[];try{const rs=document.getElementById("pals").sheet.cssRules;for(let i=0;i<rs.length;i++){const m=/\[data-pal="([a-z]+)"\]/.exec(rs[i].selectorText||"");if(m&&o.indexOf(m[1])<0)o.push(m[1])}}catch(e){}return o.length?o:["violet"]})();
 window.__PALS=PALS;
-const PALC={"azure":["#4cc9f0", "#8ef0ff", "Azure", "سماوي"],"teal":["#2dd4bf", "#7cf7e6", "Teal", "فيروزي"],"emerald":["#34d399", "#8ef0c2", "Emerald", "زمردي"],"lime":["#b6f34a", "#6ee7a8", "Lime", "ليموني"],"sand":["#e8c27a", "#f7e3b0", "Sand", "رملي"],"amber":["#ffb648", "#ff7a3d", "Amber", "كهرماني"],"crimson":["#ff4d4d", "#ff9b8a", "Crimson", "قرمزي"],"magenta":["#ff5ec4", "#ff9ee0", "Magenta", "أرجواني"],"rose":["#ff5d7a", "#ff9ec4", "Rose", "وردي"],"violet":["#7c8cff", "#4ee0ff", "Violet", "بنفسجي"],"graphite":["#b9c2cc", "#e3e9ef", "Graphite", "جرافيتي"]};
+/* The named palettes are a base surface plus a colour, and the colour half comes from accent.js: each name
+   resolves to an accent id, so a palette can never paint a hex the accent step does not know about. The
+   labels stay here because they are names, not colours. */
+const PALID={"azure":6,"teal":2,"emerald":2,"lime":8,"sand":5,"amber":5,"crimson":4,"magenta":7,"rose":7,"violet":10,"graphite":1};
+const PALLBL={"azure":["Azure","سماوي"],"teal":["Teal","فيروزي"],"emerald":["Emerald","زمردي"],"lime":["Lime","ليموني"],"sand":["Sand","رملي"],"amber":["Amber","كهرماني"],"crimson":["Crimson","قرمزي"],"magenta":["Magenta","أرجواني"],"rose":["Rose","وردي"],"violet":["Violet","بنفسجي"],"graphite":["Graphite","جرافيتي"]};
+const PALC=(function(){var o={},T=window.ORION_ACCENTS||[],sh=window.orionAccentShift||function(h){return h};
+ for(var k in PALID){var a=null;for(var i=0;i<T.length;i++)if(T[i].n===PALID[k])a=T[i];
+  if(!a)a=T[T.length-1];var l=PALLBL[k]||[k,k];o[k]=[a.night,sh(a.night,0.14),l[0],l[1]]}
+ return o})();
 const URLPAL=(/[?&]pal=([a-z]+)/.exec(location.search)||[0,''])[1];
 let _st=null;try{_st=JSON.parse(localStorage.getItem('orion.v1'))}catch(e){}
 const _sp=(_st&&_st.settings&&_st.settings.pal)||(_st&&_st.pal)||null;
@@ -5735,7 +5750,13 @@ let PAL=(URLPAL&&PALS.indexOf(URLPAL)>=0)?URLPAL:(PALS.indexOf(_sp)>=0?_sp:(PALS
 if(!PAL)PAL=(PALS.indexOf('violet')>=0?'violet':PALS[0]);   /* same fixed default as the pre-paint block, so a lost store cannot change the colour */
 document.documentElement.setAttribute('data-pal',PAL);
 if(!URLPAL){try{const j=(_st&&_st.v===1)?_st:{v:1};if(PALS.indexOf(j.pal)<0){j.pal=PAL;j.settings=Object.assign({},j.settings,{pal:PAL});localStorage.setItem('orion.v1',JSON.stringify(j))}}catch(e){}}
-function setPal(n,persist){if(PALS.indexOf(n)<0)return false;   /* refuse, never fall back */PAL=n;document.documentElement.setAttribute('data-pal',n);if(persist!==false){try{if(typeof S!=='undefined'&&S&&S.pal!==n){S.pal=n;S.settings.pal=n;save(true)}}catch(e){}}}
+/* A palette is a surface AND a colour, so choosing one moves the accent too. Without that line the palette
+   only repaints the background and the name in Settings stops matching what the shell is wearing - the
+   same "finished but not wired" shape the accent step had. */
+function setPal(n,persist){if(PALS.indexOf(n)<0)return false;   /* refuse, never fall back */PAL=n;document.documentElement.setAttribute('data-pal',n);
+ try{if(PALID[n])localStorage.setItem(window.ORION_ACCENT_KEY||'orion.accent',String(PALID[n]))}catch(e){}
+ try{window.orionAccentApply&&window.orionAccentApply()}catch(e){}
+ if(persist!==false){try{if(typeof S!=='undefined'&&S&&S.pal!==n){S.pal=n;S.settings.pal=n;save(true)}}catch(e){}}}
 window.ORION_PALS=PALS;window.ORION_PALC=PALC;window.setPal=setPal;
 const VARIANT=(/[?&]setup=(10|[1-9])/.exec(location.search)||[0,''])[1];
 if(VARIANT){const b=document.createElement('div');b.id='vbadge';b.textContent='SETUP '+VARIANT;document.body.appendChild(b)}
@@ -6092,69 +6113,17 @@ document.addEventListener('keyup',e=>{if(e.key==='Meta'&&metaAlone){metaAlone=fa
 window.addEventListener('blur',()=>{metaAlone=false});
 window.__mix={snapTo,unsnap,gotoWs,moveToWs,openOverview,closeOverview,toggleOverview,SC,get ws(){return curWs},get nWs(){return nWs},zoneRect,thumb};
 
-/* THE ACCENT IS THE COLOUR HE CHOSE IN SETUP. One id in storage (1-10), one table, and the whole system
-   reads it. The table is the setup lane's colours.ts, carried here so the shell and the installer cannot
-   disagree about what "clay" is: each row is the light hex, the night hex, and the ink that sits on top.
-   The random pick that used to overwrite the choice on every load is gone; nothing writes the id except a
-   person choosing one. */
-const ACCENTS=[
- {n:1,light:'#3f6f8f',night:'#4d84a6',ink:'#ffffff'},
- {n:2,light:'#2f7a6a',night:'#3d9384',ink:'#ffffff'},
- {n:3,light:'#6a5aa0',night:'#7d6cb8',ink:'#ffffff'},
- {n:4,light:'#a8543c',night:'#c06a50',ink:'#ffffff'},
- {n:5,light:'#a3822c',night:'#bd9a3d',ink:'#2a2000'},
- {n:6,light:'#2f7f92',night:'#3d97ab',ink:'#ffffff'},
- {n:7,light:'#9c4a70',night:'#b45c85',ink:'#ffffff'},
- {n:8,light:'#5f7a3a',night:'#748f4a',ink:'#ffffff'},
- {n:9,light:'#b8622a',night:'#cf7740',ink:'#ffffff'},
- {n:10,light:'#4a4f8f',night:'#5f65a8',ink:'#ffffff'}];
+/* The accent's table, resolver and applier live in accent.js, which loads in the head so the first paint
+   already carries the chosen colour. These names stay because the rest of the shell calls them - and they
+   are aliases to that one definition, not a second copy of it. */
+var ACCENTS=window.ORION_ACCENTS||[];
 const ACCENT_DEFAULT=10;
-const ACCENT_KEY='orion.accent';
+const ACCENT_KEY=(window.ORION_ACCENT_KEY||'orion.accent');
+var accentResolved=window.orionAccentResolved,accentShift=window.orionAccentShift,
+    accentChoice=window.orionAccentChoice,accApply=window.orionAccentApply;
 function accentById(n){for(var i=0;i<ACCENTS.length;i++)if(ACCENTS[i].n===Number(n))return ACCENTS[i];return ACCENTS[ACCENT_DEFAULT-1]}
-function accentIsLight(){try{return document.documentElement.classList.contains('light')||document.documentElement.dataset.theme==='light'}catch(e){return false}}
-function accentShift(hex,dl){
- var n=parseInt(String(hex).slice(1),16),r=((n>>16)&255)/255,g=((n>>8)&255)/255,b=(n&255)/255;
- var mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,sa=0,l=(mx+mn)/2;
- if(mx!==mn){var d=mx-mn;sa=l>0.5?d/(2-mx-mn):d/(mx+mn);
-  h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
- l=Math.min(0.92,Math.max(0.08,l+dl));
- var a=sa*Math.min(l,1-l);
- function f(k){var x=(k+h/30)%12;return l-a*Math.max(-1,Math.min(x-3,Math.min(9-x,1)))}
- function to(x){return Math.round(255*x).toString(16).padStart(2,'0')}
- return '#'+to(f(0))+to(f(8))+to(f(4));
-}
-function accentRGB(hex){var n=parseInt(String(hex).slice(1),16);return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255)}
-function accentChoice(){try{var v=parseInt(localStorage.getItem(ACCENT_KEY),10);if(v>=1&&v<=10)return v}catch(e){}return ACCENT_DEFAULT}
-function accentResolved(){
- var a=accentById(accentChoice()),th=accentIsLight()?'light':'night';
- var hex=th==='light'?a.light:a.night;
- return {n:a.n,hex:hex,soft:accentShift(hex,th==='light'?-0.16:0.14),ink:a.ink,theme:th};
-}
-try{window.orionAccent=function(){return accentResolved().hex};
- window.orionAccentChoice=accentChoice;
- window.orionAccentTable=function(){return ACCENTS.map(function(a){return {n:a.n,light:a.light,night:a.night,ink:a.ink}})};
-}catch(e){}
-function accApply(){try{
- var d=document.documentElement,r=accentResolved();
- d.style.setProperty('--ac',r.hex);
- d.style.setProperty('--ac2',r.soft);
- d.style.setProperty('--ac3',r.soft);
- d.style.setProperty('--acRGB',accentRGB(r.hex));
- d.style.setProperty('--ac-ink',r.ink);
- d.style.setProperty('--o19-accent',r.hex);
- d.style.setProperty('--o19-accent-soft',r.soft);
- d.style.setProperty('--o19-accent-ink',r.ink);
- d.dataset.accent=String(r.n);
- var h3=accentShift(r.hex,0.22),h4=accentShift(r.hex,-0.12);
- d.style.setProperty('--orb1',r.hex);d.style.setProperty('--orb2',h3);
- d.style.setProperty('--orb3',h4);d.style.setProperty('--orb4',r.soft);
-}catch(e){}}
-accApply();
-document.addEventListener('DOMContentLoaded',accApply);
-addEventListener('load',accApply);
-try{new MutationObserver(accApply).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']})}catch(e){}
-setTimeout(accApply,0);setTimeout(accApply,400);setTimeout(accApply,1500);
-
+/* Re-applied on load and shortly after: the theme class and the palette attribute both land after the head
+   script runs, and both change which hex is right. */
 addEventListener('load',accApply);
 setTimeout(accApply,0);setTimeout(accApply,400);setTimeout(accApply,1500);
 
@@ -6631,6 +6600,10 @@ btn('reset','sys','s3_reset','factory reset erase',async()=>{
 
 /* Personalisation */
 seg('theme','pers','st_theme','dark light mode',()=>S.settings.theme,v=>{setMode(v);toast(t('theme_toast'))},[['dark','st_dark'],['light','st_light']]);
+/* Placed here, between the theme and the look: those three are the same decision asked three ways - light or
+   dark, which colour, and what shape. Putting the accent after the wallpaper would file it under decoration,
+   which is the reading that made it disappear in the first place. */
+custom('accent','pers','s3_acc','accent colour system active',  'accents');
 custom('look','pers','s3_look','look shape theme','looks','s3_look_d');
 custom('wall','pers','s3_wall','wallpaper background','walls');
 custom('iconfam','pers','icons','icons app art','icons');
@@ -7014,7 +6987,10 @@ function rowHTML(c,showCat,grp){
   case 'icons':ctl='<div id="iconfam" class="icf3"></div>';break;
   case 'walls':ctl='<div class="wls3">'+(window.WALLPICK||[0,1,2,3]).map(i=>'<button class="wl3 '+(S.settings.wall===i?'on':'')+'" data-wl="'+i+'" aria-label="'+esc(t('s3_wall'))+' '+i+'"><span class="wall '+(i>=301?'wmth':(i>=201?'wx wx'+i:'w'+i))+'"'+(i>=301?' data-wm="'+i+'"':'')+'></span></button>').join('')+'</div>';break;
   case 'lim':ctl='<div class="lim3" id="lim3">'+limRows()+'</div>';break;
-  case 'accents':ctl='<div class="acs3">'+ACCENTS.map(a=>'<button class="ac3 '+(S.settings.accent===a?'on':'')+'" data-ac="'+a+'" style="background:'+a+'" aria-label="'+a+'"></button>').join('')+'</div>';break;
+  case 'accents':{/* the swatch is the hex that would actually be painted in this theme, and the value is the id the
+     record holds - the first pass compared a hex to an object and would have printed [object Object] */
+   const _cur=accentChoice(),_L=(window.orionAccentResolved&&window.orionAccentResolved().theme==='light');
+   ctl='<div class="acs3">'+ACCENTS.map(a=>'<button class="ac3 '+(_cur===a.n?'on':'')+'" data-ac="'+a.n+'" style="background:'+(_L?a.light:a.night)+'" aria-label="'+esc(t('s3_acc'))+' '+a.n+'" aria-pressed="'+(_cur===a.n?'true':'false')+'"></button>').join('')+'</div>';break}
   case 'mutes':{
    /* Every id this shell can write into the mute map gets a chip here, so a mute is always reversible from
       the same panel: the system first (notify() files a notification that carries no app id under 'sys'),
@@ -7029,7 +7005,7 @@ function rowHTML(c,showCat,grp){
   case 'updbox':ctl='<div class="upd3" id="updbox"></div>';break;
   case 'perm':ctl='<div class="pm3">'+[['camera','s3_p_cam'],['microphone','s3_p_mic'],['geolocation','s3_p_geo'],['notifications','s3_p_notif'],['clipboard-read','s3_p_clip']].map(p=>'<div class="pmr"><span>'+esc(t(p[1]))+'</span><b data-pm="'+p[0]+'">…</b></div>').join('')+'<button class="btn sm" data-bt="askperm">'+esc(t('s3_p_ask'))+'</button><div class="st3d">'+esc(t('s3_p_ask_d'))+'</div></div>';break;
  }
- return '<div class="st3row'+(c.type==='looks'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='updbox'||c.type==='mutes'||c.type==='lim'?' wide':'')+(grp?' grp':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
+ return '<div class="st3row'+(c.type==='accents'||c.type==='looks'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='updbox'||c.type==='mutes'||c.type==='lim'?' wide':'')+(grp?' grp':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
 }
 function kbKeys(s){const m=(S.settings.mx||{}).kb||{};const over=m[s.id];return s.keys.map(k=>/^Ctrl\+Alt/.test(k)&&over?over:k)}
 function permState(n){return new Promise(r=>{try{navigator.permissions.query({name:n}).then(p=>r(p.state)).catch(()=>r('na'))}catch(e){r('na')}})}
@@ -7177,7 +7153,7 @@ function renderSettings3(w){
  root.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{setWall(+b.dataset.wl);w.render()});
    try{wmThumbs(root)}catch(e){}
  root.querySelectorAll('[data-brk]').forEach(b=>b.onclick=()=>{mxset('dstyle',+b.dataset.brk);try{renderDock()}catch(e){}try{skinAttrs&&skinAttrs()}catch(e){}w.render();toast(t('theme_toast'))});
- root.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{S.settings.accent=b.dataset.ac;save();applyTheme();accApply();w.render()});
+ root.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{try{localStorage.setItem(window.ORION_ACCENT_KEY||'orion.accent',String(b.dataset.ac))}catch(e){};try{window.orionAccentApply&&window.orionAccentApply()}catch(e){};w.render()});
  root.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{const m=Object.assign({},mx('mute'));m[b.dataset.mu]=!m[b.dataset.mu];mxset('mute',m);b.classList.toggle('on',!m[b.dataset.mu]);b.setAttribute('aria-pressed',m[b.dataset.mu]?'false':'true')});
  root.querySelectorAll('[data-kb]').forEach(b=>b.onclick=()=>{
    const sid=b.dataset.kb;const k=b.dataset.k;if(!/^Ctrl\+Alt/.test(k)){toast(t('the_super_form_is_fixed_this_one_is'));return}
@@ -9532,7 +9508,7 @@ try{
   var _sl=typeof setLook==='function'?setLook:null;
   if(_sl){window.setLook=function(id){
     var l=LOOKS.find(function(x){return String(x.id)===String(id)});
-    if(l&&l.noWall){S.settings.look=String(id);S.settings.accent=l.acc;if(typeof save==='function')save();
+    if(l&&l.noWall){S.settings.look=String(id);S.settings.accent=l.acc;try{window.orionAccentSet&&window.orionAccentSet(l.acc)}catch(e){}if(typeof save==='function')save();
      if(typeof themeFx==='function')themeFx();if(typeof applyTheme==='function')applyTheme();
      document.documentElement.setAttribute('data-look',String(id));
      if(typeof redrawIcons==='function')redrawIcons();return}

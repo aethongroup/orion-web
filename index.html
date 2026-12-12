@@ -6092,36 +6092,69 @@ document.addEventListener('keyup',e=>{if(e.key==='Meta'&&metaAlone){metaAlone=fa
 window.addEventListener('blur',()=>{metaAlone=false});
 window.__mix={snapTo,unsnap,gotoWs,moveToWs,openOverview,closeOverview,toggleOverview,SC,get ws(){return curWs},get nWs(){return nWs},zoneRect,thumb};
 
-/* THE ACCENT BELONGS TO THE PERSON. One list, one source of truth, and nothing writes settings.accent
-   except the person choosing one. The default is the Orion look's own accent, stored at install by
-   defState(). A previous version picked a random accent per session, kept it in sessionStorage and wrote
-   it over the stored choice on every load, so the colour chosen at install or in Settings was destroyed
-   at the next launch and replaced by a number. */
-const ACCENTS=['#7c8cff','#4ee0ff','#3ddc97','#ff8a5b','#ff5f6d','#d77bff'];
-const ACCENT_DEFAULT='#7c8cff';
-function accentRGB(hex){var n=parseInt(hex.slice(1),16);return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255)}
-/* the one place a colour is resolved: the stored choice, or the default when nothing is stored or the
-   stored value is not a colour. It never invents a colour and never writes one back. */
-function accentResolved(){
- try{var a=S&&S.settings&&S.settings.accent;
-  if(typeof a==='string'&&/^#[0-9a-f]{6}$/i.test(a))return a;
- }catch(e){}
- return ACCENT_DEFAULT;
+/* THE ACCENT IS THE COLOUR HE CHOSE IN SETUP. One id in storage (1-10), one table, and the whole system
+   reads it. The table is the setup lane's colours.ts, carried here so the shell and the installer cannot
+   disagree about what "clay" is: each row is the light hex, the night hex, and the ink that sits on top.
+   The random pick that used to overwrite the choice on every load is gone; nothing writes the id except a
+   person choosing one. */
+const ACCENTS=[
+ {n:1,light:'#3f6f8f',night:'#4d84a6',ink:'#ffffff'},
+ {n:2,light:'#2f7a6a',night:'#3d9384',ink:'#ffffff'},
+ {n:3,light:'#6a5aa0',night:'#7d6cb8',ink:'#ffffff'},
+ {n:4,light:'#a8543c',night:'#c06a50',ink:'#ffffff'},
+ {n:5,light:'#a3822c',night:'#bd9a3d',ink:'#2a2000'},
+ {n:6,light:'#2f7f92',night:'#3d97ab',ink:'#ffffff'},
+ {n:7,light:'#9c4a70',night:'#b45c85',ink:'#ffffff'},
+ {n:8,light:'#5f7a3a',night:'#748f4a',ink:'#ffffff'},
+ {n:9,light:'#b8622a',night:'#cf7740',ink:'#ffffff'},
+ {n:10,light:'#4a4f8f',night:'#5f65a8',ink:'#ffffff'}];
+const ACCENT_DEFAULT=10;
+const ACCENT_KEY='orion.accent';
+function accentById(n){for(var i=0;i<ACCENTS.length;i++)if(ACCENTS[i].n===Number(n))return ACCENTS[i];return ACCENTS[ACCENT_DEFAULT-1]}
+function accentIsLight(){try{return document.documentElement.classList.contains('light')||document.documentElement.dataset.theme==='light'}catch(e){return false}}
+function accentShift(hex,dl){
+ var n=parseInt(String(hex).slice(1),16),r=((n>>16)&255)/255,g=((n>>8)&255)/255,b=(n&255)/255;
+ var mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,sa=0,l=(mx+mn)/2;
+ if(mx!==mn){var d=mx-mn;sa=l>0.5?d/(2-mx-mn):d/(mx+mn);
+  h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
+ l=Math.min(0.92,Math.max(0.08,l+dl));
+ var a=sa*Math.min(l,1-l);
+ function f(k){var x=(k+h/30)%12;return l-a*Math.max(-1,Math.min(x-3,Math.min(9-x,1)))}
+ function to(x){return Math.round(255*x).toString(16).padStart(2,'0')}
+ return '#'+to(f(0))+to(f(8))+to(f(4));
 }
-/* the welcome reads its colour from here rather than from an install seed, so the welcome and the shell
-   cannot disagree about the accent. */
-try{window.orionAccent=accentResolved}catch(e){}
-/* applyTheme itself is defined in a later script block, so this block sets the two variables itself
-   and re-applies them at the points where the shell rebuilds its theme. */
+function accentRGB(hex){var n=parseInt(String(hex).slice(1),16);return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255)}
+function accentChoice(){try{var v=parseInt(localStorage.getItem(ACCENT_KEY),10);if(v>=1&&v<=10)return v}catch(e){}return ACCENT_DEFAULT}
+function accentResolved(){
+ var a=accentById(accentChoice()),th=accentIsLight()?'light':'night';
+ var hex=th==='light'?a.light:a.night;
+ return {n:a.n,hex:hex,soft:accentShift(hex,th==='light'?-0.16:0.14),ink:a.ink,theme:th};
+}
+try{window.orionAccent=function(){return accentResolved().hex};
+ window.orionAccentChoice=accentChoice;
+ window.orionAccentTable=function(){return ACCENTS.map(function(a){return {n:a.n,light:a.light,night:a.night,ink:a.ink}})};
+}catch(e){}
 function accApply(){try{
- if(typeof S==='undefined'||!S||!S.settings)return;
- var d=document.documentElement;
- var a=accentResolved();
- d.style.setProperty('--ac',a);
- d.style.setProperty('--acRGB',accentRGB(a));
+ var d=document.documentElement,r=accentResolved();
+ d.style.setProperty('--ac',r.hex);
+ d.style.setProperty('--ac2',r.soft);
+ d.style.setProperty('--ac3',r.soft);
+ d.style.setProperty('--acRGB',accentRGB(r.hex));
+ d.style.setProperty('--ac-ink',r.ink);
+ d.style.setProperty('--o19-accent',r.hex);
+ d.style.setProperty('--o19-accent-soft',r.soft);
+ d.style.setProperty('--o19-accent-ink',r.ink);
+ d.dataset.accent=String(r.n);
+ var h3=accentShift(r.hex,0.22),h4=accentShift(r.hex,-0.12);
+ d.style.setProperty('--orb1',r.hex);d.style.setProperty('--orb2',h3);
+ d.style.setProperty('--orb3',h4);d.style.setProperty('--orb4',r.soft);
 }catch(e){}}
 accApply();
 document.addEventListener('DOMContentLoaded',accApply);
+addEventListener('load',accApply);
+try{new MutationObserver(accApply).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']})}catch(e){}
+setTimeout(accApply,0);setTimeout(accApply,400);setTimeout(accApply,1500);
+
 addEventListener('load',accApply);
 setTimeout(accApply,0);setTimeout(accApply,400);setTimeout(accApply,1500);
 
@@ -9321,7 +9354,10 @@ var ORBPAL=[['#4c8dff','#ff5ec4','#ffa24c','#3ee08a'],['#7b6cff','#ff8a5c','#ffd
  ['#2fa8ff','#c86bff','#ff7a7a','#7dff9e'],['#6ee7ff','#ff6bd6','#ffb86b','#a6ff6b'],
  ['#8ab4ff','#ff4fa3','#ff9d3d','#2fd9a3'],['#5f7bff','#ff7ae0','#ffc44d','#59f0c0'],
  ['#37c6ff','#ff5d8f','#ffc14d','#9dff7a'],['#8f7bff','#ff7bd0','#ffa663','#54e6c2']];
-var PAL=ORBPAL[Math.floor(Math.random()*ORBPAL.length)];
+/* The wallpaper's four orbs are the accent's own hue - not a fixed palette and not the random pick that
+   was here: the accent, the same hue turned +18, the same hue turned -12, and its soft tone. A chosen
+   colour now reaches the wallpaper instead of stopping at the buttons. */
+var PAL=(function(){try{var r=accentResolved();return [r.hex,accentShift(r.hex,0.22),accentShift(r.hex,-0.12),r.soft]}catch(e){return ORBPAL[0]}})();
 try{R.style.setProperty('--orb1',PAL[0]);R.style.setProperty('--orb2',PAL[1]);
  R.style.setProperty('--orb3',PAL[2]);R.style.setProperty('--orb4',PAL[3]);
  R.style.setProperty('--orbpal',String(Math.floor(Math.random()*1e6)));}catch(e){}
@@ -10687,6 +10723,33 @@ html:not(.light)[data-look="6"] #shelf{background:#1b212c;border:0;box-shadow:20
 html:not(.light)[data-look="6"] .sh-w{background:#1b212c;box-shadow:5px 5px 12px rgba(0,0,0,.5),-5px -5px 12px rgba(255,255,255,.06)}
 html:not(.light)[data-look="6"] .seg{border:0;box-shadow:inset 2px 2px 6px rgba(0,0,0,.6)}
 html:not(.light)[data-look="6"] .lapp .ico,html[data-look="6"] .eic{border-radius:16px}
+
+/* ===== THE CHOSEN COLOUR LANDS ON WHAT MEANS "THIS IS ACTIVE" =====
+   Without this the step is decoration: a clay install looked identical to the default. These are the
+   surfaces where a system colour is information rather than trim - dock and taskbar selection, the
+   running indicator, window borders and focus rings, the tray indicator, and primary buttons. The looks
+   keep their geometry, surfaces and ink; only the active colour comes from the person's choice. */
+html[data-accent] #mdock .mdk.run:after,
+html[data-accent] #mdock .mdk.foc:after{background:var(--ac)!important}
+html[data-accent] #mdock .mdk.foc{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 46%,transparent)!important}
+html[data-accent] #mdock .dk.run,
+html[data-accent] #mdock .tb-task.active,
+html[data-accent] #mdock .tb-task.on,
+html[data-accent] .tbar .task.on{
+  background:color-mix(in srgb,var(--ac) 18%,transparent)!important}
+html[data-accent] #mdock .dk.run:after,
+html[data-accent] .tbar .task.on:after{background:var(--ac)!important}
+html[data-accent] #mdock .dk.run{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 40%,transparent)!important}
+html[data-accent] .win.focus{border-color:color-mix(in srgb,var(--ac) 62%,transparent)!important}
+html[data-accent] .win.focus .tb{background:color-mix(in srgb,var(--ac) 10%,transparent)!important}
+html[data-accent] :is(button,.btn,.chip,.ac3,input,select,textarea,a[href],[tabindex]):focus-visible{
+  outline:2px solid var(--ac)!important;outline-offset:2px}
+html[data-accent] .btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2,var(--ac)))!important;color:var(--ac-ink,#fff)!important}
+html[data-accent] .tbtn.pri,html[data-accent] #mdock .tb-tray .upd,html[data-accent] .upd{
+  background:var(--ac)!important;color:var(--ac-ink,#fff)!important}
+html[data-accent] .tb-tray .tb-dot,html[data-accent] .tray-ind,html[data-accent] .tray-ind i{background:var(--ac)!important}
+html[data-accent] .frow .fico{color:var(--ac)!important}
+html[data-accent] .st3bar i,html[data-accent] .pbar i{background:var(--ac)!important}
 
 </style>
 <script>/* settings: each scrolling column shows its fade only while there is more below it */

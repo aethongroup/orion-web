@@ -3374,6 +3374,11 @@ const t=k=>{const d=(L&&L[S&&S.lang||'en'])||(L&&L.en)||{};const e=(L&&L.en)||{}
    is reading. What this is not: a longer wait in a gate, where a slower runner would hide the same
    bug instead of fixing it. */
 const HOST_WAIT_MS=[120,250,500,1000,2000];   /* five more tries, about 3.9 s in total, then settle */
+/* Then a slow watch. A WebView whose Java object is not attached yet can stay that way for longer than
+   any fast window, and a panel that gave up after four seconds would keep a verdict the device never
+   earned. The slow watch costs one call every four seconds, stops the moment the bridge answers, and
+   is bounded so a wrapper that never answers ends on the honest verdict instead of reading forever. */
+const HOST_SLOW_MS=4000, HOST_SLOW_MAX_MS=60000;
 function hostCall(name,args){
  const h=window.ORION_HOST;
  if(!h||typeof h[name]!=='function')return {state:'absent',value:undefined,err:null};
@@ -6577,7 +6582,7 @@ registerStrings({
      cpufreq.policies[]: name, cpus, governor, available_governors[], cpuinfo_max_khz,
                          scaling_max_khz, scaling_min_khz, scaling_cur_khz, why
      cpufreq.turbo (true/false/null), cpufreq.turbo_why, cpufreq.why */
-const PERF={data:null,loaded:false,why:'',waiting:false};
+const PERF={data:null,loaded:false,why:'',waiting:false,since:0};
 function perfNohost(){return (window.__orionShell||document.documentElement.classList.contains('shell'))?t('s3_p_nohost'):t('s3_p_unread')}
 function perfLoad(tryNo){
  tryNo=tryNo||0;
@@ -6585,11 +6590,15 @@ function perfLoad(tryNo){
  if(r.state==='notready'){
   /* The wrapper has the object but has not injected it yet - the case a warm phone start hits, where
      the first load of this panel used to say the processor was not reported and the second one worked.
-     The panel says it is reading while the retries run, and only settles when they are spent. */
+     The panel says it is reading while the fast retries run, then keeps a slow watch until the bridge
+     answers or the watch is spent. It never claims a reading it does not have. */
   PERF.waiting=true;PERF.data=null;PERF.why=t('s3_p_reading');PERF.loaded=false;refreshSettings();
+  const t0=PERF.since||(PERF.since=Date.now());
   if(tryNo<HOST_WAIT_MS.length){setTimeout(()=>perfLoad(tryNo+1),HOST_WAIT_MS[tryNo]);return}
-  PERF.waiting=false;PERF.why=perfNohost();PERF.loaded=true;refreshSettings();return;
+  if(Date.now()-t0<HOST_SLOW_MAX_MS){setTimeout(()=>perfLoad(HOST_WAIT_MS.length),HOST_SLOW_MS);return}
+  PERF.waiting=false;PERF.since=0;PERF.why=perfNohost();PERF.loaded=true;refreshSettings();return;
  }
+ PERF.since=0;
  PERF.waiting=false;
  const raw=(r.state==='ok'&&typeof r.value==='string'&&r.value)?r.value:null;
  if(raw){try{PERF.data=JSON.parse(raw);PERF.why=''}catch(e){PERF.data=null;PERF.why=t('s3_p_badhost')}}

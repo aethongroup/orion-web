@@ -98,19 +98,34 @@
   if(d){h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h*=60}
   return h;
  }
- /* Distance in RGB, not hue alone. With ten saturated rows hue was enough; with 48 - greys and muted tones
-    included - hue alone sent #34d399 to a desaturated slate because their hues are close and their colours
-    are not. RGB distance puts it on نعناعي, which is what a person would call it. */
+ /* Land a hex on a row: gate the candidates by chroma first, then measure RGB distance.
+    Why the gate: with ten saturated rows hue alone was enough. At 48 the set contains greys and muted tones,
+    and a pale blue-grey (#b9c2cc, saturation 16%) is genuinely closer in RGB to a pale violet than to any
+    grey in the set - so distance alone sent a grey to a purple. A desaturated input should land on a
+    desaturated row, and only an input that is genuinely mid-chroma is allowed to pick from everything. */
+ function hls(hex){
+  var n=parseInt(String(hex).slice(1),16),r=((n>>16)&255)/255,g=((n>>8)&255)/255,b=(n&255)/255;
+  var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+  var s=d?(l>0.5?d/(2-mx-mn):d/(mx+mn)):0;
+  return {s:s,l:l};
+ }
  function nearest(hex){
   if(!/^#[0-9a-f]{6}$/i.test(String(hex||'')))return null;
-  var t=String(hex).slice(1),tr=parseInt(t.slice(0,2),16),tg=parseInt(t.slice(2,4),16),tb=parseInt(t.slice(4,6),16);
-  var best=null,bd=1e9;
-  for(var i=0;i<T.length;i++){
-   var h=T[i].night.slice(1),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
-   var d=(tr-r)*(tr-r)+(tg-g)*(tg-g)+(tb-b)*(tb-b);
-   if(d<bd){bd=d;best=T[i]}
+  var src=hls(hex),t=String(hex).slice(1),tr=parseInt(t.slice(0,2),16),tg=parseInt(t.slice(2,4),16),tb=parseInt(t.slice(4,6),16);
+  /* 0.25 and 0.55 are the bands the set actually has: below 0.25 the rows are greys and muted stones, above
+     0.55 they are colours. An input between the two is allowed the whole table. */
+  var cap=src.s<0.25?0.32:(src.s<0.55?0.60:1.01);
+  var best=null,bd=1e9,found=0;
+  for(var pass=0;pass<2&&!found;pass++){
+   var lim=pass?1.01:cap;
+   for(var i=0;i<T.length;i++){
+    if(hls(T[i].night).s>lim)continue;
+    var h=T[i].night.slice(1),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+    var d=(tr-r)*(tr-r)+(tg-g)*(tg-g)+(tb-b)*(tb-b);
+    if(d<bd){bd=d;best=T[i];found=1}
+   }
   }
-  return best;
+  return best||T[0];
  }
  /* set() takes an id or a hex and is the only writer of the record. */
  function set(v){

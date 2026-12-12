@@ -9096,6 +9096,11 @@ function shellWorkBox(){
    if(r2.height>0){box.y1=Math.min(box.y1,Math.round(r2.top-R.top)-8);if(box.side===null)box.side='bottom'}}}catch(e){}
  /* side matters as much as y1: the live bounds() reads bot from y1 only when side is 'bottom' and otherwise
     falls back to the viewport height. Setting y1 alone left the deck's tiles 38px under its bar. */
+ /* A mode can own the left edge too. Measured from the rail's own rect, and set before the dock's early
+    returns for the same reason the bar is. */
+ try{const sr=document.getElementById('sysR');
+  if(sr&&getComputedStyle(sr).display!=='none'){const r3=sr.getBoundingClientRect();
+   if(r3.width>0){box.x0=Math.round(r3.right-R.left)+8;if(box.side===null)box.side='left'}}}catch(e){}
  const d=document.getElementById('mdock');
  if(!d)return box;
  try{if(mx('hide'))return box}catch(e){}
@@ -10756,6 +10761,21 @@ html[data-accent] .st3bar i,html[data-accent] .pbar i{background:var(--ac)!impor
 .sysB .sbApps:hover{background:rgba(var(--acRGB),.16)}
 .sysB .sbIn{flex:1 1 auto;min-width:0;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);padding:0 10px;font:inherit;font-size:.86em}
 .sysB .sbSt{display:flex;gap:10px;align-items:center;color:var(--tx2);font-size:.8em}
+.sysR{position:absolute;left:0;top:0;bottom:0;width:208px;display:none;flex-direction:column;gap:8px;padding:10px 8px;
+ background:var(--glass2);border-inline-end:1px solid var(--line);backdrop-filter:blur(18px);z-index:300}
+/* flex:none, because a flex column shrinks its children: the field was laid out 20px tall instead of 30 and
+   read as a clipped box. */
+.sysR .srIn{flex:none;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);padding:0 10px;font:inherit;font-size:.82em}
+.sysR .srApps{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.sysR .srA{display:flex;align-items:center;gap:10px;padding:7px 8px;border:0;border-radius:8px;background:none;color:var(--tx2);font:inherit;font-size:.82em;cursor:pointer;text-align:start;position:relative}
+.sysR .srA img{width:20px;height:20px;flex:none}
+.sysR .srA span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sysR .srA:hover{background:rgba(255,255,255,.06);color:var(--tx)}
+.sysR .srA.run{color:var(--tx)}
+.sysR .srA.foc{background:rgba(var(--acRGB),.18);color:var(--tx)}
+.sysR .srDot{width:4px;height:16px;border-radius:2px;background:var(--ac);flex:none}
+.sysR .srFoot{flex:none;display:flex;justify-content:space-between;color:var(--tx2);font-size:.78em;padding:6px 8px;border-top:1px solid var(--line)}
+html[data-sys="3"] .win{border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.42)}
 .sysL{position:absolute;inset:0;z-index:500;display:grid;place-items:center;background:rgba(0,0,0,.42);backdrop-filter:blur(10px)}
 /* The box scrolls, so the last row must be able to come clear of its bottom edge - a row cut in half by the
    box is the same defect as a half-cut row anywhere else. The tail is one row's height and the mask says
@@ -11069,7 +11089,10 @@ const SYS=[
   launch:'bar',sw:'taskbar',win:'tile',ws:'single',status:'bar',cmd:'bar'},
  {id:2,reg:'w12',en:'Zone canvas',ar:'لوحة المناطق',theme:'light',
   why:'light, because the zones are meant to read as sheets of paper laid on a desk',
-  launch:'grid',sw:'expose',win:'zone',ws:'zones',status:'tray',cmd:'palette'}
+  launch:'grid',sw:'expose',win:'zone',ws:'zones',status:'tray',cmd:'palette'},
+ {id:3,reg:'w12',en:'Left rail',ar:'الشريط الجانبي',theme:'dark',
+  why:'dark, because the rail is a permanent fixture and a bright one would compete with every window beside it',
+  launch:'rail',sw:'rail',win:'stack',ws:'single',status:'rail',cmd:'rail'}
 ];
 function sysCur(){try{const v=parseInt(S.settings.sys,10);for(let i=0;i<SYS.length;i++)if(SYS[i].id===v)return SYS[i]}catch(e){}return null}
 function sysOn(){return !!sysCur()}
@@ -11097,6 +11120,16 @@ function sysPlace(w){
   const wid=cols===1?B.W-g*2:Math.round((B.W-g*(cols+1))/cols);
   w.x=g+idx*(wid+g);w.y=B.top;w.w=wid;w.h=B.bot-B.top-4;w.max=false;w.tiled=true;return true;
  }
+ if(m.win==='stack'){
+  /* Sheets: each window a step down and across from the last, at a size an app can work in. The rail owns the
+     left edge, so the stack starts beside it. */
+  const idx=(w._si===undefined?-1:w._si);
+  if(idx<0){w.tiled=false;return false}
+  const x0=(bounds().left||0)+14, step=30;
+  w.x=x0+idx*step;w.y=B.top+10+idx*step;
+  w.w=Math.min(760,B.W-x0-30-idx*step);w.h=Math.min(560,B.bot-B.top-40-idx*step);
+  w.max=false;w.tiled=false;return true;
+ }
  if(m.win==='zone'){
   /* Four zones hold four windows. A fifth is an overlay on the canvas rather than a second window in the same
      zone, because two windows in one zone is one window hidden behind another with no way to say which. */
@@ -11112,13 +11145,26 @@ function sysLayout(){
  if(m.win==='tile'){const cols=Math.min(3,Math.max(1,Math.floor(B.W/360)));
   WINS.forEach((w,i)=>{w._ti=i<cols?i:-1});}
  if(m.win==='zone'){const zn=sysZones(B).length;WINS.forEach((w,i)=>{w._zi=i<zn?i:-1})}
- WINS.forEach(w=>{if(sysPlace(w))place(w)});sysChrome()
+ if(m.win==='stack'){WINS.forEach((w,i)=>{w._si=i})}
+ WINS.forEach(w=>{if(sysPlace(w))place(w)});sysChrome();try{sysRailFill()}catch(e){}
 }
 
 /* --- chrome: bar, launcher, status --- */
 function sysChrome(){
  const m=sysCur(),d=document.documentElement;
  d.setAttribute('data-sys',m?String(m.id):'');
+ let rail=document.getElementById('sysR');
+ if(m&&m.launch==='rail'){
+  if(!rail){
+   rail=document.createElement('div');rail.id='sysR';rail.className='sysR';
+   rail.innerHTML='<input class="srIn" type="text" autocomplete="off" spellcheck="false">'
+    +'<div class="srApps"></div><div class="srFoot" id="sysRF"></div>';
+   document.getElementById('os').appendChild(rail);
+   const ri=rail.querySelector('.srIn');ri.placeholder=t('sp_ph');
+   ri.onkeydown=e=>{if(e.key==='Enter'){const v=ri.value.trim();ri.value='';sysRun(v)}};
+  }
+  rail.style.display='flex';
+ } else if(rail) rail.style.display='none';
  let bar=document.getElementById('sysB');
  if(m&&m.launch==='bar'){
   if(!bar){bar=document.createElement('div');bar.id='sysB';bar.className='sysB';
@@ -11134,9 +11180,31 @@ function sysChrome(){
   bar.style.display='flex';sysStatus();
  } else if(bar) bar.style.display='none';
  /* the dock is the launch surface for every mode that does not name another one */
+ /* A mode owns the surface: its launcher replaces the dock, and the desktop's icon grid and widget strip
+    belong to a mode that says so (the widget-first one), not to every mode. Leaving them on put desktop icons
+    behind the rail and a widget card under it. */
  const dk=document.getElementById('mdock');
- if(dk)dk.style.display=(m&&(m.launch==='grid'||m.launch==='bar'))?'none':'';
+ if(dk)dk.style.display=(m&&m.launch!=='desktop')?'none':'';
+ ['homegrid','mxw'].forEach(function(id){const el=document.getElementById(id);if(el)el.style.display=m?'none':''});
+ /* the rail starts under the top bar, measured rather than assumed: a fixed offset put its search field
+    behind the bar at one window size and left a gap at another */
+ const railEl=document.getElementById('sysR');
+ if(railEl){const tb=document.querySelector('.topbar');
+  railEl.style.top=tb?Math.round(tb.getBoundingClientRect().bottom+6)+'px':'0'}
  sysLayoutDone=true;
+}
+function sysRailFill(){
+ const box=document.getElementById('sysR');if(!box)return;
+ const apps=box.querySelector('.srApps');if(!apps)return;
+ apps.innerHTML=appIds().map(id=>{
+  const run=WINS.some(w=>w.app===id),foc=focused&&focused.app===id;
+  return '<button class="srA'+(run?' run':'')+(foc?' foc':'')+'" data-app="'+id+'" aria-pressed="'+(foc?'true':'false')+'">'
+   +aic(id)+'<span>'+esc((APPDEF[id]&&APPDEF[id].k)?t(APPDEF[id].k):id)+'</span>'+(run?'<i class="srDot"></i>':'')+'</button>'}).join('');
+ apps.querySelectorAll('.srA').forEach(b=>b.onclick=()=>{const ex=WINS.find(w=>w.app===b.dataset.app);
+  if(ex&&!ex.min){focus(ex);sysLayout();return} openApp(b.dataset.app);sysLayout()});
+ const f=document.getElementById('sysRF');
+ if(f){const d=new Date();
+  f.innerHTML='<span>'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span><span>'+WINS.length+'</span>'}
 }
 function sysStatus(){
  const st=document.getElementById('sysSt');if(!st)return;

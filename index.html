@@ -231,8 +231,13 @@ html.light .inp{background:rgba(255,255,255,.7)}
 .rz.b{left:20px;right:20px;bottom:-6px;height:16px;cursor:ns-resize}
 .rz.br{right:-4px;bottom:-4px;width:30px;height:30px;cursor:nwse-resize}
 .rz.bl{left:-4px;bottom:-4px;width:30px;height:30px;cursor:nesw-resize}
-.rz.br:after,.rz.bl:after{content:"";position:absolute;bottom:7px;width:12px;height:12px;border-bottom:2px solid var(--tx2);opacity:.7}
+.rz.br:after{content:"";position:absolute;bottom:7px;width:12px;height:12px;border-bottom:2px solid var(--tx2);opacity:.7}
+/* The bottom-left corner keeps its drag area but draws nothing. It used to draw the same bracket as
+   the bottom-right one, and under a list that ends on a row it read as a stray rounded stub sitting
+   in the window's corner rather than as a grip. One grip on the window is enough to say resizable. */
+.rz.bl:after{content:none}
 .rz.br:after{right:7px;border-right:2px solid var(--tx2);border-radius:0 0 4px 0}
+.rz.bl{background:none}
 .rz.bl:after{left:7px;border-left:2px solid var(--tx2);border-radius:0 0 0 4px}
 /* launcher */
 #launcher{position:absolute;inset:0;z-index:9500;background:rgba(5,7,14,.55);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);display:flex;flex-direction:column;align-items:center;padding:calc(var(--topbar) + 24px + env(safe-area-inset-top)) 16px 90px}
@@ -801,8 +806,8 @@ html[data-look="2"] .lgrid2{gap:12px 6px}
 /* look 3 is a light design; the theme still owns colour, so it gets a designed dark variant.
    Geometry (--r 12px), type and accent are the look's and do not move; only surfaces and ink invert. */
 html[data-look="3"]{--r:12px}
-html.light[data-look="3"]{--bg:#eef1f7;--bg2:#ffffff;--glass:rgba(255,255,255,.74);--glass2:rgba(255,255,255,.94);--line:rgba(15,23,42,.13);--tx:#0d1526;--tx2:#5a6478}
-html:not(.light)[data-look="3"]{--bg:#11151c;--bg2:#171c25;--glass:rgba(24,29,38,.78);--glass2:rgba(28,34,44,.92);--line:rgba(255,255,255,.14);--tx:#eaf0f8;--tx2:#9aa7bb}
+html.light[data-look="3"]{--bg:#eef1f7;--bg2:#ffffff;--glass:rgba(255,255,255,.74);--glass2:rgba(255,255,255,.94);--line:rgba(15,23,42,.13);--tx:#0d1526;--tx2:#3d4759}
+html:not(.light)[data-look="3"]{--bg:#11151c;--bg2:#171c25;--glass:rgba(24,29,38,.78);--glass2:rgba(28,34,44,.92);--line:rgba(255,255,255,.14);--tx:#eaf0f8;--tx2:#c3cee0}
 html[data-look="3"] #wall{background:radial-gradient(ellipse at 18% 12%,#cdd9f5 0,transparent 55%),radial-gradient(ellipse at 88% 84%,#d3f0ff 0,transparent 55%),#eef1f7!important;filter:none!important}
 html[data-look="3"] #wall svg.const{opacity:.18;filter:invert(1)}
 html[data-look="3"] .topbar{background:rgba(255,255,255,.8);border-bottom:1px solid rgba(15,23,42,.13);color:#0d1526;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
@@ -4843,7 +4848,7 @@ function renderFiles(w){
  const names=Object.keys(nd.c).filter(nm=>nm[0]!=='.').sort((a,c)=>(nd.c[a].t==='d'?0:1)-(nd.c[c].t==='d'?0:1)||a.localeCompare(c));
  b.innerHTML='<div class="fm"><div class="apphdr"><button class="btn sm" id="fu" aria-label="'+esc(t('f_up'))+'">'+svg('up',16)+'</button><button class="btn sm" id="fh" aria-label="'+esc(t('f_home'))+'">'+svg('home',16)+'</button><span class="path">'+esc(st.path)+'</span><button class="btn sm" id="fnf">'+svg('folder',16)+'+</button><button class="btn sm" id="fnt">'+svg('doc',16)+'+</button><button class="btn sm" id="fim">'+esc(t('f_import'))+'</button><input type="file" id="fin" class="hidden" multiple></div><div style="flex:1;overflow:auto" id="fl">'+(names.length?names.map(nm=>{const c=nd.c[nm];const im=c.t==='f'&&isImg(c,nm);return '<button class="frow" data-n="'+esc(nm)+'"><span class="fico" style="color:'+(c.t==='d'?'var(--ac2)':im?'var(--ok)':'var(--tx2)')+'">'+svg(c.t==='d'?'folder':im?'img':'doc',30,1.5)+'</span><span class="nm">'+esc(c.t==='d'?dirLabel(nm):nm)+'<small>'+(c.t==='d'?esc(cnt(Object.keys(c.c).length,'f_items')):fmtB(fsize(c)))+'</small></span><span class="more" data-m="1">⋯</span></button>'}).join(''):'<div style="padding:30px;text-align:center;color:var(--tx2)">'+esc(t('f_empty'))+'</div>')+'</div></div>';
  /* the list ends on a half-row at most window heights; the fade makes that read as "more below" */
- try{const fl=$('#fl',b);if(fl){st3Fade(fl);fl.addEventListener('scroll',()=>st3Fade(fl),{passive:true})}}catch(e){}
+ try{const fl=$('#fl',b);if(fl){requestAnimationFrame(()=>{try{snapRows(fl);st3Fade(fl)}catch(e){}});fl.addEventListener('scroll',()=>st3Fade(fl),{passive:true})}}catch(e){}
  $('#fu',b).onclick=()=>{st.path='/'+parts(st.path).slice(0,-1).join('/');renderFiles(w)};$('#fh',b).onclick=()=>{st.path=home();renderFiles(w)};
  const mk=async(isDir)=>{const nm=await modal({title:t(isDir?'f_newf':'f_newt'),input:true,ok:t('create')});if(!nm||!nm.trim())return;const n=nm.trim().replace(/\//g,'-');if(nd.c[n]){toast(t('f_exists'));return}nd.c[n]=isDir?dir():file('');save();renderFiles(w)};
  $('#fnf',b).onclick=()=>mk(true);$('#fnt',b).onclick=()=>mk(false);
@@ -6766,6 +6771,22 @@ function perfFit(){
 try{addEventListener('resize',()=>{clearTimeout(window.__pfitT);window.__pfitT=setTimeout(()=>{perfFit();document.querySelectorAll('#st3rows,.st3nav').forEach(st3Fade)},120)})}catch(e){}
 /* Which edges of the settings list fade: the bottom while there is more below, the top once it is scrolled.
    Percentages, so a resize or a language change needs no second pass. */
+/* A window that ends on a sliced row reads as a layout accident, not as "there is more below": the
+   last visible row is cut through its glyphs and its icon looks like a stray stub under the list. So
+   the list box is snapped DOWN to a whole number of rows and the leftover height is taken off the
+   window, which then ends on a row border. The scroll fade still says there is more below. */
+function snapRows(fl){try{
+  const rows=fl.querySelectorAll('.frow');if(!rows||rows.length<2)return;
+  const step=rows[1].offsetTop-rows[0].offsetTop;if(step<10)return;
+  const avail=Math.max(fl.clientHeight,Math.round(fl.getBoundingClientRect().height));const fit=Math.floor(avail/step);if(fit<1)return;
+  const want=fit*step;const slack=avail-want;
+  if(slack<=0||slack>=step)return;
+  fl.style.flex='0 0 auto';fl.style.height=want+'px';
+  /* the frame is sized from its content instead of by subtracting the leftover: a fixed height minus
+     a computed slack is one rounding away from clipping the row it was meant to save. */
+  const win=fl.closest('.win');
+  if(win){win.style.height='auto';win.style.maxHeight='none'}
+}catch(e){}}
 function st3Fade(box){
  if(!box)return;
  const more=box.scrollHeight-box.clientHeight>1;
@@ -10412,33 +10433,77 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
    island kept left:16px AND right:16px while its transform pulled it left by half its width - the
    first frame was clipped at the left edge. So every mode here also sets right:auto, and the block
    is placed after the look rules rather than before them. */
-html[data-topmode="island"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+/* TEN BAR GEOMETRIES. The rule the set answers to: no two of the ten may share geometry. Ten looks
+   drawn from five shapes would break it - two looks on the same pill differ only by theme, and that
+   is one option, not two. So each look gets its own mode with its own width, top offset, height and
+   corner radius, and the dock and window chrome differ on top of that. g1..g10 are the ten. */
+html[data-topmode="g1"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
   top:calc(var(--stripB,0px) + 14px);width:min(58vw,720px);height:calc(var(--topbar) + 10px);
   border-radius:999px;border:1px solid var(--island-line,rgba(255,255,255,.26));
   padding-inline:18px;box-shadow:0 18px 44px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.34)}
-html[data-topmode="slim"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
-  top:calc(var(--stripB,0px) + 12px);width:min(38vw,470px);height:calc(var(--topbar) - 8px);
+html[data-topmode="g2"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+  top:calc(var(--stripB,0px) + 12px);width:min(52vw,660px);height:calc(var(--topbar) - 8px);
   border-radius:999px;border:1px solid var(--island-line,rgba(255,255,255,.18));
   padding-inline:14px;box-shadow:0 14px 34px rgba(0,0,0,.26)}
-html[data-topmode="split"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+html[data-topmode="g3"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
   top:calc(var(--stripB,0px) + 16px);width:min(84vw,1080px);height:calc(var(--topbar) + 12px);
   border-radius:22px;border:1px solid var(--island-line,rgba(255,255,255,.20));
   padding-inline:22px;gap:18px;justify-content:space-between;
   box-shadow:0 20px 48px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.24)}
-html[data-topmode="shelf"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+html[data-topmode="g4"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
   top:calc(var(--stripB,0px) + 64px);width:min(62vw,780px);height:calc(var(--topbar) + 8px);
   border-radius:20px;border:1px solid var(--island-line,rgba(255,255,255,.24));
   padding-inline:20px;box-shadow:0 26px 60px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.30)}
 /* Two islands: the search and the tray stop sharing a surface, and the gap between them is part of
    the design. The bar keeps its children; only the surface is cut in two by a transparent middle. */
-html[data-topmode="twin"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+html[data-topmode="g5"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
   top:calc(var(--stripB,0px) + 14px);width:min(88vw,1160px);height:auto;
   border:0;background:none;box-shadow:none;padding:0;justify-content:space-between}
-html[data-topmode="twin"] .topbar>*{background:var(--island-surf,var(--glass));
+html[data-topmode="g5"] .topbar>*{background:var(--island-surf,var(--glass));
   border:1px solid var(--island-line,rgba(255,255,255,.26));border-radius:999px;
   padding:6px 14px;box-shadow:0 16px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.30)}
-html[data-topmode="island"] .topbar,html[data-topmode="split"] .topbar,
-html[data-topmode="slim"] .topbar,html[data-topmode="shelf"] .topbar{background:var(--island-surf,var(--glass))}
+/* g6: a rounded rect, not a pill, and tighter - the window hangs closer under it */
+html[data-topmode="g6"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+  top:calc(var(--stripB,0px) + 10px);width:min(46vw,600px);height:calc(var(--topbar) + 4px);
+  border-radius:14px;border:1px solid var(--island-line,rgba(255,255,255,.22));
+  padding-inline:14px;box-shadow:0 10px 26px rgba(0,0,0,.30)}
+/* g7: dropped further than g4 and narrower, and it is a pill again - position and corner together */
+html[data-topmode="g7"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+  top:calc(var(--stripB,0px) + 84px);width:min(52vw,700px);height:calc(var(--topbar) - 2px);
+  border-radius:999px;border:1px solid var(--island-line,rgba(255,255,255,.20));
+  padding-inline:16px;box-shadow:0 30px 66px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.26)}
+/* g8: the flush band - edge to edge, no radius, a hairline under it. Nothing else in the set touches
+   the top edge of the screen. */
+html[data-topmode="g8"] .topbar{inset-inline:0;right:auto;left:0;transform:none;
+  top:var(--stripB,0px);width:auto;height:calc(var(--topbar) + 6px);
+  border-radius:0;border:0;border-bottom:1px solid var(--island-line,rgba(255,255,255,.16));
+  padding-inline:20px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+/* g9: the thick slab - taller than any other bar, short corners, and it carries the clock inside it */
+html[data-topmode="g9"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+  top:calc(var(--stripB,0px) + 22px);width:min(66vw,820px);height:calc(var(--topbar) + 20px);
+  border-radius:12px;border:1px solid var(--island-line,rgba(255,255,255,.22));
+  padding-inline:18px;box-shadow:0 24px 54px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.22)}
+/* g10: two islands again, but asymmetric - the left island carries the search and the clock, the
+   right one only the tray, and they are different widths */
+html[data-topmode="g10"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
+  top:calc(var(--stripB,0px) + 18px);width:min(92vw,1240px);height:auto;
+  border:0;background:none;box-shadow:none;padding:0;justify-content:space-between}
+html[data-topmode="g10"] .topbar>*{background:var(--island-surf,var(--glass));
+  border:1px solid var(--island-line,rgba(255,255,255,.22));border-radius:16px;
+  padding:7px 12px;box-shadow:0 12px 30px rgba(0,0,0,.26)}
+html[data-topmode="g10"] .topbar .l{flex:0 0 auto}
+html[data-topmode="g10"] .topbar .tbq{flex:1 1 auto;margin:0 6px}
+html[data-topmode="g10"] .topbar .r{flex:0 0 auto}
+html[data-topmode="g1"] .topbar,html[data-topmode="g3"] .topbar,
+html[data-topmode="g2"] .topbar,html[data-topmode="g4"] .topbar,
+html[data-topmode="g6"] .topbar,html[data-topmode="g7"] .topbar,
+html[data-topmode="g8"] .topbar,html[data-topmode="g9"] .topbar{background:var(--island-surf,var(--glass))}
+/* the dock is part of the geometry: on g6, g7, g9 and g10 it lifts off the bottom edge, so the pair
+   (bar, dock) is unique for all ten looks */
+html[data-topmode="g6"] #mdock{bottom:calc(30px + env(safe-area-inset-bottom))}
+html[data-topmode="g7"] #mdock{bottom:calc(44px + env(safe-area-inset-bottom))}
+html[data-topmode="g9"] #mdock{bottom:calc(26px + env(safe-area-inset-bottom))}
+html[data-topmode="g10"] #mdock{bottom:calc(36px + env(safe-area-inset-bottom))}
 /* A light desktop puts a light island on a light wallpaper; the island's edge then has to come from
    the light theme's own ink or it disappears. */
 html.light[data-topmode] .topbar{--island-line:rgba(15,23,42,.16)}

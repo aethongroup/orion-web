@@ -2885,6 +2885,13 @@ html[data-glass] .win{
  box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 22px var(--gglow),var(--wsh,var(--gsh))!important}
 html[data-glass] #menu{box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 18px var(--gglow),0 24px 54px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35)!important}
 html[data-glass] .win .st3,html[data-glass] .win .st3s,html[data-glass] .win .st3m{background:transparent!important}
+/* A window's frame is glass; its body is a backing. With the material at 0.70 alpha the widget card
+   behind a window read as ghost text inside the file list - '2s', '6.7 KB', 'First note' - which makes
+   the list look dirty rather than translucent. The content area carries the look's own tint at a
+   near-opaque alpha, so the frame still shows the desktop and the contents stay readable. */
+html[data-glass] .win .wb{background:rgba(var(--gltint,14,18,28),.95)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(1.1);backdrop-filter:blur(20px) saturate(1.1)}
+html[data-glass] .win .apphdr{background:rgba(var(--gltint,14,18,28),.95)!important}
 html.light[data-glass] #menu,html.light[data-glass] #launcher,html.light[data-glass] .glass:not(#mdock){
  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%),var(--gr),var(--glt)!important;
  border-color:rgba(255,255,255,.55)!important;color:#0b0d12}
@@ -4756,7 +4763,7 @@ let focused=null;
 function bounds(){const dd=dsk(),d=dd.getBoundingClientRect();const dk=document.getElementById('mdock')||dd.querySelector('.dock');
  const bot=dk?Math.round(dk.getBoundingClientRect().top-d.top)-8:dd.clientHeight-78;
  try{const t=document.querySelector('.topbar');if(t){const r=t.getBoundingClientRect(),d2=dd.getBoundingClientRect();
-   if(r.top-d2.top>d2.height/3)bot=Math.min(bot,Math.round(r.top-d2.top)-8)}}catch(e){}
+   if(r.top-d2.top>d2.height*0.35)bot=Math.min(bot,Math.round(r.top-d2.top)-8)}}catch(e){}
  return {W:dd.clientWidth,H:dd.clientHeight,top:areaTop()+4,bot:Math.min(bot,dd.clientHeight-8)}}
 /* Below the narrowest layout, shrink the whole desktop instead of reflowing it. ORION is meant to look
    like a desktop, so at 320 the honest answer is the same desktop at 0.89, not a different, phone-shaped
@@ -4837,8 +4844,11 @@ function place(w){
  }
  /* A window may not hang past an edge at any width, not only on a phone: a bar that sits low puts the
     window's own top below the screen, and then its title bar and content are unreachable. */
- try{const H=innerHeight,Wd=innerWidth;if(w.h>H-12)w.h=H-12;if(w.y+w.h>H-6)w.y=Math.max(6,H-w.h-6);
-  if(w.y<6)w.y=6;if(w.w>Wd-12)w.w=Wd-12;if(w.x+w.w>Wd-6)w.x=Math.max(6,Wd-w.w-6);if(w.x<6)w.x=6}catch(e){}
+ /* The work area, not the viewport: the bar and the dock take an edge, and a window that fills to the
+    screen edge ends under them with a chopped row showing. Clamped against bounds() at every width. */
+ try{const B=(typeof bounds==='function')?bounds():null;const Wd=innerWidth;
+  if(B){if(w.h>B.bot-B.top)w.h=B.bot-B.top;if(w.y<B.top)w.y=B.top;if(w.y+w.h>B.bot)w.y=Math.max(B.top,B.bot-w.h)}
+  if(w.w>Wd-12)w.w=Wd-12;if(w.x+w.w>Wd-6)w.x=Math.max(6,Wd-w.w-6);if(w.x<6)w.x=6}catch(e){}
  const s=w.el.style;s.left=w.x+'px';s.top=w.y+'px';s.width=w.w+'px';s.height=w.h+'px';s.zIndex=w.z||10}
 function focus(w){zTop++;w.z=zTop;WINS.forEach(o=>o.el.classList.toggle('focus',o===w));w.el.style.zIndex=zTop;focused=w;if(w.min){}updTitle();buildDockRun()}
 function buildDockRun(){buildDock()}
@@ -4905,7 +4915,10 @@ function renderFiles(w){
  const names=Object.keys(nd.c).filter(nm=>nm[0]!=='.').sort((a,c)=>(nd.c[a].t==='d'?0:1)-(nd.c[c].t==='d'?0:1)||a.localeCompare(c));
  b.innerHTML='<div class="fm"><div class="apphdr"><button class="btn sm" id="fu" aria-label="'+esc(t('f_up'))+'">'+svg('up',16)+'</button><button class="btn sm" id="fh" aria-label="'+esc(t('f_home'))+'">'+svg('home',16)+'</button><span class="path">'+esc(st.path)+'</span><button class="btn sm" id="fnf">'+svg('folder',16)+'+</button><button class="btn sm" id="fnt">'+svg('doc',16)+'+</button><button class="btn sm" id="fim">'+esc(t('f_import'))+'</button><input type="file" id="fin" class="hidden" multiple></div><div style="flex:1;overflow:auto" id="fl">'+(names.length?names.map(nm=>{const c=nd.c[nm];const im=c.t==='f'&&isImg(c,nm);return '<button class="frow" data-n="'+esc(nm)+'"><span class="fico" style="color:'+(c.t==='d'?'var(--ac2)':im?'var(--ok)':'var(--tx2)')+'">'+svg(c.t==='d'?'folder':im?'img':'doc',30,1.5)+'</span><span class="nm">'+esc(c.t==='d'?dirLabel(nm):nm)+'<small>'+(c.t==='d'?esc(cnt(Object.keys(c.c).length,'f_items')):fmtB(fsize(c)))+'</small></span><span class="more" data-m="1">⋯</span></button>'}).join(''):'<div style="padding:30px;text-align:center;color:var(--tx2)">'+esc(t('f_empty'))+'</div>')+'</div></div>';
  /* the list ends on a half-row at most window heights; the fade makes that read as "more below" */
- try{const fl=$('#fl',b);if(fl){requestAnimationFrame(()=>{try{snapRows(fl);st3Fade(fl)}catch(e){}});fl.addEventListener('scroll',()=>st3Fade(fl),{passive:true})}}catch(e){}
+ try{const fl=$('#fl',b);if(fl){requestAnimationFrame(()=>{try{snapRows(fl);st3Fade(fl)}catch(e){}});
+  /* once more after the window has been placed: place() runs after this render and can move or resize
+     the window, which changes the room the list has. snapRows is idempotent. */
+  setTimeout(()=>{try{snapRows(fl);st3Fade(fl)}catch(e){}},140);fl.addEventListener('scroll',()=>st3Fade(fl),{passive:true})}}catch(e){}
  $('#fu',b).onclick=()=>{st.path='/'+parts(st.path).slice(0,-1).join('/');renderFiles(w)};$('#fh',b).onclick=()=>{st.path=home();renderFiles(w)};
  const mk=async(isDir)=>{const nm=await modal({title:t(isDir?'f_newf':'f_newt'),input:true,ok:t('create')});if(!nm||!nm.trim())return;const n=nm.trim().replace(/\//g,'-');if(nd.c[n]){toast(t('f_exists'));return}nd.c[n]=isDir?dir():file('');save();renderFiles(w)};
  $('#fnf',b).onclick=()=>mk(true);$('#fnt',b).onclick=()=>mk(false);
@@ -6841,21 +6854,39 @@ function snapRows(fl){try{
   /* A window placed low - a bar that sits at the bottom puts one there - leaves less room than a row.
      Moving the list to fit would leave a one-row window, so the window itself goes back into the work
      area first, and its own state is moved with it or the next place() would put it back. */
+  /* the work area, not the raw viewport: on a phone the bar and the dock take the bottom, and a list that
+     fills to innerHeight ends behind them with a chopped row at the edge. */
+  let B=null;try{B=(typeof bounds==='function')?bounds():null}catch(e){}
+  const floorY=B?B.bot:(innerHeight-12);
   let top0=win0?win0.getBoundingClientRect().top:0;
-  let room=win0?innerHeight-top0-12:Infinity;
-  if(win0&&room<step*3&&typeof bounds==='function'){
-    const B=bounds();top0=B.top+4;win0.style.top=top0+'px';room=innerHeight-top0-12;
+  /* room is for the LIST, not the window: the title bar and toolbar above it take their own height, and
+     counting only the window's top put the list's floor below the bar by exactly that much. */
+  const hdr0=win0?Math.max(0,Math.round(win0.getBoundingClientRect().height-fl.clientHeight)):0;
+  let room=win0?floorY-top0-hdr0:Infinity;
+  if(win0&&room<step*3&&B){
+    top0=B.top+4;win0.style.top=top0+'px';room=floorY-top0;
     try{const o=WINS.find(function(x){return x.el===win0});if(o){o.y=top0}}catch(e){}
   }
   const avail=Math.min(Math.max(fl.clientHeight,Math.round(fl.getBoundingClientRect().height)),room);
-  const fit=Math.floor(avail/step);if(fit<1)return;
-  const want=fit*step;const slack=avail-want;
+  /* rows start at an offset inside the scroll box (list padding), so a height that is a whole multiple
+     of the row step still cuts the last row by that offset - the boundary has to be offset + n*step. */
+  const t0=Math.max(0,Math.round(rows[0].getBoundingClientRect().top-fl.getBoundingClientRect().top+fl.scrollTop));
+  const fit=Math.floor((avail-t0)/step);if(fit<1)return;
+  const want=t0+fit*step;const slack=avail-want;
   if(slack<=0||slack>=step)return;
   fl.style.flex='0 0 auto';fl.style.height=want+'px';
   /* the frame is sized from its content instead of by subtracting the leftover: a fixed height minus
      a computed slack is one rounding away from clipping the row it was meant to save. */
   const win=fl.closest('.win');
-  if(win){win.style.height='auto';win.style.maxHeight='none'}
+  if(win){const cur=win.getBoundingClientRect().height;const newH=Math.round(cur-fl.clientHeight+want);
+    win.style.height=newH+'px';win.style.maxHeight='none';
+    /* the window's height is also state: place() re-applies w.h from the model after this runs, and a stale
+       w.h clipped the list mid-row at the window's edge however well the list itself was snapped. */
+    try{const o0=WINS.find(function(x){return x.el===win});if(o0)o0.h=newH}catch(e){}
+    /* and the box itself may not end under the bar: with the height now content-sized, lift it until its
+       bottom clears the work area, and move its own state so the next place() does not put it back. */
+    try{const r=win.getBoundingClientRect();if(r.bottom>floorY){const ny=Math.max(B?B.top:6,floorY-r.height);
+      win.style.top=ny+'px';const o=WINS.find(function(x){return x.el===win});if(o)o.y=ny}}catch(e){}}
 }catch(e){}}
 function st3Fade(box){
  if(!box)return;
@@ -9049,6 +9080,10 @@ bounds=function(){const b=shellBoundsBase();const w=shellWorkBox();
  b.left=w.x0;b.right=w.x1;b.barSide=w.side;
  b.top=Math.max(b.top,w.y0);
  b.bot=(w.side==='bottom')?w.y1:(b.H-8);
+ /* a bar in the lower part of the screen bounds the work area from below: the work box ends at the dock,
+    and the bar sits on the dock's top edge, so a window filling to the box ends under the bar. */
+ try{const t=document.querySelector('.topbar');if(t){const r=t.getBoundingClientRect(),dd=dsk().getBoundingClientRect();
+  if(r.top-dd.top>dd.height*0.35)b.bot=Math.min(b.bot,Math.round(r.top-dd.top)-8)}}catch(e){}
  return b};
 /* Clamp only where the bar actually reserves space, so dragging a window partly
    off a free edge still behaves as it did before a side bar existed. */

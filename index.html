@@ -2260,8 +2260,11 @@ html[data-bar="20"] #mdock.shell-bar{--bsurf:#16181f}
 /* ---------- live position ---------- */
 html[data-pos="bottom"] #mdock.shell-bar{bottom:calc(10px + env(safe-area-inset-bottom));top:auto;left:50%;right:auto;transform:translateX(-50%)}
 html[data-pos="top"] #mdock.shell-bar{top:calc(10px + env(safe-area-inset-top));bottom:auto;left:50%;right:auto;transform:translateX(-50%)}
-html[data-pos="left"] #mdock.shell-bar{left:calc(10px + env(safe-area-inset-left));right:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;height:auto;max-height:calc(100vh - 20px);width:auto;padding:10px 8px;gap:6px}
-html[data-pos="right"] #mdock.shell-bar{right:calc(10px + env(safe-area-inset-right));left:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;height:auto;max-height:calc(100vh - 20px);width:auto;padding:10px 8px;gap:6px}
+/* A rail hugs its own content. With height:auto an absolutely positioned box resolves against its
+   containing block instead of its children, so a five-icon rail drew a plate more than twice the
+   height of the icons in it, with a long empty body below them. fit-content measures the children. */
+html[data-pos="left"] #mdock.shell-bar{left:calc(10px + env(safe-area-inset-left));right:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;height:fit-content;max-height:calc(100vh - 20px);width:auto;padding:10px 8px;gap:6px}
+html[data-pos="right"] #mdock.shell-bar{right:calc(10px + env(safe-area-inset-right));left:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;height:fit-content;max-height:calc(100vh - 20px);width:auto;padding:10px 8px;gap:6px}
 html[data-pos="centre"] #mdock.shell-bar{bottom:calc(26px + env(safe-area-inset-bottom));top:auto;left:50%;right:auto;transform:translateX(-50%)}
 html[data-pos="left"] #mdock.shell-bar>.tb-start,html[data-pos="left"] #mdock.shell-bar>.tb-pins,html[data-pos="left"] #mdock.shell-bar>.tb-tasks,html[data-pos="left"] #mdock.shell-bar>.tb-tray,html[data-pos="left"] #mdock.shell-bar>.tb-clock,
 html[data-pos="right"] #mdock.shell-bar>.tb-start,html[data-pos="right"] #mdock.shell-bar>.tb-pins,html[data-pos="right"] #mdock.shell-bar>.tb-tasks,html[data-pos="right"] #mdock.shell-bar>.tb-tray,html[data-pos="right"] #mdock.shell-bar>.tb-clock{flex-direction:column;width:100%}
@@ -2274,6 +2277,13 @@ html[data-pos="left"] #mdock.shell-bar .tb-clock,html[data-pos="right"] #mdock.s
 html[data-pos="left"] #mdock.shell-bar,html[data-pos="right"] #mdock.shell-bar{width:calc(var(--dsz) + 26px)}
 html[data-pos="left"] #mdock.shell-bar .tb-tray-controls,html[data-pos="right"] #mdock.shell-bar .tb-tray-controls{flex-direction:column;gap:6px;align-items:center}
 html[data-pos="left"] #mdock.shell-bar .tb-clock-display,html[data-pos="right"] #mdock.shell-bar .tb-clock-display{min-width:0;width:100%;padding:2px 0;text-align:center}
+/* In a rail the task group is a column, and a grouping that paints a plate behind it (grp 4 puts one
+   behind .tb-tasks, and a bar skin supplies its colour) used to stretch to the rail's full height and
+   paint an empty white slab when nothing was running - the first thing the eye caught beside the rail.
+   In a rail the group now hugs its own content, and an empty one paints nothing and takes no room.
+   Bottom and top bars are untouched: there the empty plate is the place running apps will land. */
+html[data-pos="left"] #mdock.shell-bar>.tb-tasks,html[data-pos="right"] #mdock.shell-bar>.tb-tasks{flex:0 0 auto}
+html[data-pos="left"] #mdock.shell-bar>.tb-tasks:empty,html[data-pos="right"] #mdock.shell-bar>.tb-tasks:empty{display:none}
 html[data-pos="left"] #mdock.shell-bar .tb-clock .dt,html[data-pos="right"] #mdock.shell-bar .tb-clock .dt{display:none}
 
 /* ---------- live grouping ---------- */

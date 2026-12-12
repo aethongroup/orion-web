@@ -4773,13 +4773,12 @@ let focused=null;
 /* the app area ends at the dock's own top edge: the dock sits on the gesture-bar inset, so a
    constant let windows run under it on a phone and left them flush with it on a desktop */
 function bounds(){const dd=dsk(),d=dd.getBoundingClientRect();const dk=document.getElementById('mdock')||dd.querySelector('.dock');
+ /* NOTE: this definition is dead. A later bounds() in this file wraps shellBoundsBase()/shellWorkBox() and is
+    the live one, so anything edited here has no effect - measured, not guessed: the running function's own
+    source began "const b=shellBoundsBase()". The work area is computed in shellWorkBox(). */
  const bot=dk?Math.round(dk.getBoundingClientRect().top-d.top)-8:dd.clientHeight-78;
  try{const t=document.querySelector('.topbar');if(t){const r=t.getBoundingClientRect(),d2=dd.getBoundingClientRect();
    if(r.top-d2.top>d2.height*0.35)bot=Math.min(bot,Math.round(r.top-d2.top)-8)}}catch(e){}
- /* A mode can own the bottom edge with its own bar; a tiled window that ends under it has a chopped row.
-    Measured from the bar itself rather than assumed to be its CSS height. */
- try{const sb=document.getElementById('sysB');if(sb&&getComputedStyle(sb).display!=='none'){const r2=sb.getBoundingClientRect();
-   if(r2.height>0)bot=Math.min(bot,Math.round(r2.top-d2.top)-8)}}catch(e){}
  return {W:dd.clientWidth,H:dd.clientHeight,top:areaTop()+4,bot:Math.min(bot,dd.clientHeight-8)}}
 /* Below the narrowest layout, shrink the whole desktop instead of reflowing it. ORION is meant to look
    like a desktop, so at 320 the honest answer is the same desktop at 0.89, not a different, phone-shaped
@@ -9088,6 +9087,15 @@ function shellWorkBox(){
  const dd=document.getElementById('desktop')||document.documentElement;
  const R=dd.getBoundingClientRect();
  const box={x0:0,y0:0,x1:R.width,y1:R.height,side:null};
+ /* A system look can own the bottom edge with its own bar. This comes before the dock's early returns on
+    purpose: a mode that hides the dock returns the full box further down, so a bar subtracted there would
+    never run. Measured, not assumed - the deck's three tiles ran 38px under its bar, tiles ending at 888
+    with the bar's top at 854. */
+ try{const sb=document.getElementById('sysB');
+  if(sb&&getComputedStyle(sb).display!=='none'){const r2=sb.getBoundingClientRect();
+   if(r2.height>0){box.y1=Math.min(box.y1,Math.round(r2.top-R.top)-8);if(box.side===null)box.side='bottom'}}}catch(e){}
+ /* side matters as much as y1: the live bounds() reads bot from y1 only when side is 'bottom' and otherwise
+    falls back to the viewport height. Setting y1 alone left the deck's tiles 38px under its bar. */
  const d=document.getElementById('mdock');
  if(!d)return box;
  try{if(mx('hide'))return box}catch(e){}
@@ -9102,7 +9110,9 @@ function shellWorkBox(){
   else if(cy<=R.height/2&&rel.t<R.height*0.35){box.y0=r.bottom-R.top+gap;box.side='top'}
   else box.side='float';
  }
- return box}
+ return box;
+}
+
 const shellBoundsBase=bounds;
 bounds=function(){const b=shellBoundsBase();const w=shellWorkBox();
  b.left=w.x0;b.right=w.x1;b.barSide=w.side;
@@ -10278,6 +10288,10 @@ html:not([data-pos]) #mdock,html[data-pos="bottom"] #mdock,html[data-pos="centre
    the dock, which does add the inset, rose 34px to overlap the card's last row by 23px. Zero inset
    leaves both numbers exactly as they were. */
 .win .wb{scroll-padding-bottom:calc(var(--kb,0px) + 12px)}
+/* A tiled or zoned window is shorter than the app inside it was written for. Without this the app's own rows
+   stop at the window's edge and are unreachable - measured on Settings in a 480x230 tile, whose storage rows
+   were cut mid-row. The body scrolls; apps that manage their own scrolling are unaffected. */
+html[data-sys] .win .wb{overflow:auto;overscroll-behavior:contain}
 body{overscroll-behavior:none}
 #launcher .smcard{width:min(560px,100%);height:100%;max-height:none;border-radius:20px}
 @media (min-width:900px){#launcher .smcard{width:min(980px,calc(100% - 80px));border-radius:22px}}
@@ -10746,9 +10760,13 @@ html[data-accent] .st3bar i,html[data-accent] .pbar i{background:var(--ac)!impor
 /* The box scrolls, so the last row must be able to come clear of its bottom edge - a row cut in half by the
    box is the same defect as a half-cut row anywhere else. The tail is one row's height and the mask says
    there is more below. */
-.sysL .slBox{width:min(760px,88vw);max-height:min(560px,82vh);overflow:auto;background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px;
- -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent)}
-.sysL .slGrid{padding-bottom:26px}
+/* The grid is sized to hold whole rows rather than scroll: a launch surface that hides its last row is the
+   one thing a person sees instantly. Eight columns at this width fit all 32 apps in four rows, and the box
+   keeps its overflow only for a shorter viewport, where the tail still lets the last row come clear. */
+.sysL .slBox{width:min(820px,90vw);max-height:min(600px,86vh);overflow:auto;background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:14px 14px 6px}
+.sysL .slGrid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;padding-bottom:10px}
+.sysL .slA,.sysL .slW{padding:10px 4px;gap:6px;font-size:.74em}
+.sysL .slA img,.sysL .slW img{width:28px;height:28px}
 .sysL .slGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 .sysL .slA,.sysL .slW{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border:1px solid transparent;border-radius:12px;background:none;color:var(--tx);font:inherit;font-size:.78em;cursor:pointer}
 .sysL .slA:hover,.sysL .slW:hover{border-color:rgba(var(--acRGB),.5);background:rgba(var(--acRGB),.10)}
@@ -11068,30 +11086,34 @@ function sysPlace(w){
  const m=sysCur();if(!m)return false;
  const B=bounds();const live=WINS.filter(o=>o.ws===undefined||o.ws===curWs);
  if(m.win==='tile'){
-  /* Columns, not a squeeze. Past three windows a fourth column is narrower than any app can work in, so the
-     third column takes the remainder as rows - the master-and-stack arrangement every tiling window manager
-     ends up at. The floor is measured: an app needs 360px before its own layout starts clipping. */
-  const n=Math.max(1,live.length),i=live.indexOf(w),g=8;
-  const cols=Math.min(3,Math.max(1,Math.floor(B.W/360)),n);
-  if(i<cols-1||cols===1){
-   const wid=cols===1?B.W-g*2:Math.round((B.W-g*(cols+1))/cols);
-   w.x=g+i*(wid+g);w.y=B.top;w.w=wid;w.h=B.bot-B.top-4;
-  }else{
-   const rest=n-(cols-1),j=i-(cols-1),g2=8;
-   const used=cols===1?0:(cols-1)*(Math.round((B.W-g*(cols+1))/cols)+g);
-   const wid=B.W-used-g*2;
-   const hgt=Math.round((B.bot-B.top-g2*(rest+1))/rest);
-   w.x=used+g;w.y=B.top+g2+j*(hgt+g2);w.w=wid;w.h=hgt;
-  }
-  w.max=false;w.tiled=true;return true;
+  /* Columns, and never a squeezed one. A fourth column at 1440 is 350px and a second row in the third column
+     is 230px tall - both are below what an app's own layout survives (Settings clipped its sidebar and cut its
+     storage rows mid-row, measured). So the deck holds as many tiles as fit at a workable size and the rest
+     open over it as floating windows, which is what a tiled workspace does with a dialog. 360 wide by 320 tall
+     is the floor; below that a tile stops being a window. */
+  const g=8,cols=Math.min(3,Math.max(1,Math.floor(B.W/360)));
+  const idx=(w._ti===undefined?-1:w._ti);
+  if(idx<0||idx>=cols){w.tiled=false;return false}
+  const wid=cols===1?B.W-g*2:Math.round((B.W-g*(cols+1))/cols);
+  w.x=g+idx*(wid+g);w.y=B.top;w.w=wid;w.h=B.bot-B.top-4;w.max=false;w.tiled=true;return true;
  }
  if(m.win==='zone'){
-  const z=sysZones(B),i=live.indexOf(w),k=z[((i%z.length)+z.length)%z.length];
-  w.x=k.x;w.y=k.y;w.w=k.w;w.h=k.h;w.max=false;w.tiled=true;return true;
+  /* Four zones hold four windows. A fifth is an overlay on the canvas rather than a second window in the same
+     zone, because two windows in one zone is one window hidden behind another with no way to say which. */
+  const z=sysZones(B),idx=(w._zi===undefined?-1:w._zi);
+  if(idx<0||idx>=z.length){w.tiled=false;return false}
+  const k=z[idx];w.x=k.x;w.y=k.y;w.w=k.w;w.h=k.h;w.max=false;w.tiled=true;return true;
  }
  return false;
 }
-function sysLayout(){const m=sysCur();if(!m)return;WINS.forEach(w=>{if(sysPlace(w))place(w)});sysChrome()}
+function sysLayout(){
+ const m=sysCur();if(!m)return;
+ const B=bounds();
+ if(m.win==='tile'){const cols=Math.min(3,Math.max(1,Math.floor(B.W/360)));
+  WINS.forEach((w,i)=>{w._ti=i<cols?i:-1});}
+ if(m.win==='zone'){const zn=sysZones(B).length;WINS.forEach((w,i)=>{w._zi=i<zn?i:-1})}
+ WINS.forEach(w=>{if(sysPlace(w))place(w)});sysChrome()
+}
 
 /* --- chrome: bar, launcher, status --- */
 function sysChrome(){

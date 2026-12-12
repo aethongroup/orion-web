@@ -4151,7 +4151,11 @@ const dsk=()=>$('#desktop');
 /* the app area starts at the bar's own bottom edge, not at its height: a look can offset the bar
    from the top (14px today) and a phone adds the status-bar inset inside it, and a window has to
    start below both or it is drawn under the status bar */
-const areaTop=()=>{const dd=dsk(),t=dd.querySelector('.topbar');if(!t)return 36;const r=t.getBoundingClientRect(),d=dd.getBoundingClientRect();return Math.round(r.bottom-d.top)};
+/* The bar is the header only when it is at the top. A look that grows its bar out of the dock puts it at
+   the bottom, and then the work area started BELOW the screen (top 838, bottom 826) and every window
+   opened past the bottom edge. A bar in the lower third bounds the area from below instead. */
+const areaTop=()=>{const dd=dsk(),t=dd.querySelector('.topbar');if(!t)return 36;const r=t.getBoundingClientRect(),d=dd.getBoundingClientRect();
+ const top=Math.round(r.top-d.top);return top>d.height/3?0:Math.round(r.bottom-d.top)};
 const areaBot=()=>dsk().clientHeight-(dsk().querySelector('.dock')?dsk().clientHeight-dsk().querySelector('.dock').offsetTop+0:72)-2;
 let deskBuilt=false;
 /* The app's own report of being up: the first moment a real screen of ORION is on screen.
@@ -4751,6 +4755,8 @@ let focused=null;
    constant let windows run under it on a phone and left them flush with it on a desktop */
 function bounds(){const dd=dsk(),d=dd.getBoundingClientRect();const dk=document.getElementById('mdock')||dd.querySelector('.dock');
  const bot=dk?Math.round(dk.getBoundingClientRect().top-d.top)-8:dd.clientHeight-78;
+ try{const t=document.querySelector('.topbar');if(t){const r=t.getBoundingClientRect(),d2=dd.getBoundingClientRect();
+   if(r.top-d2.top>d2.height/3)bot=Math.min(bot,Math.round(r.top-d2.top)-8)}}catch(e){}
  return {W:dd.clientWidth,H:dd.clientHeight,top:areaTop()+4,bot:Math.min(bot,dd.clientHeight-8)}}
 /* Below the narrowest layout, shrink the whole desktop instead of reflowing it. ORION is meant to look
    like a desktop, so at 320 the honest answer is the same desktop at 0.89, not a different, phone-shaped
@@ -4829,6 +4835,10 @@ function place(w){
  if(innerWidth<=430&&!w.max&&typeof bounds==='function'){
   try{const B=bounds(),M=6;w.w=Math.min(w.w,Math.max(200,B.W-2*M));w.h=Math.min(w.h,Math.max(140,B.bot-B.top-M));w.x=Math.max(M,Math.min(w.x,Math.max(M,B.W-w.w-M)));w.y=Math.max(B.top-4,Math.min(w.y,Math.max(B.top-4,B.bot-w.h-M)))}catch(e){}
  }
+ /* A window may not hang past an edge at any width, not only on a phone: a bar that sits low puts the
+    window's own top below the screen, and then its title bar and content are unreachable. */
+ try{const H=innerHeight,Wd=innerWidth;if(w.h>H-12)w.h=H-12;if(w.y+w.h>H-6)w.y=Math.max(6,H-w.h-6);
+  if(w.y<6)w.y=6;if(w.w>Wd-12)w.w=Wd-12;if(w.x+w.w>Wd-6)w.x=Math.max(6,Wd-w.w-6);if(w.x<6)w.x=6}catch(e){}
  const s=w.el.style;s.left=w.x+'px';s.top=w.y+'px';s.width=w.w+'px';s.height=w.h+'px';s.zIndex=w.z||10}
 function focus(w){zTop++;w.z=zTop;WINS.forEach(o=>o.el.classList.toggle('focus',o===w));w.el.style.zIndex=zTop;focused=w;if(w.min){}updTitle();buildDockRun()}
 function buildDockRun(){buildDock()}
@@ -6827,7 +6837,18 @@ try{addEventListener('resize',()=>{clearTimeout(window.__pfitT);window.__pfitT=s
 function snapRows(fl){try{
   const rows=fl.querySelectorAll('.frow');if(!rows||rows.length<2)return;
   const step=rows[1].offsetTop-rows[0].offsetTop;if(step<10)return;
-  const avail=Math.max(fl.clientHeight,Math.round(fl.getBoundingClientRect().height));const fit=Math.floor(avail/step);if(fit<1)return;
+  const win0=fl.closest('.win');
+  /* A window placed low - a bar that sits at the bottom puts one there - leaves less room than a row.
+     Moving the list to fit would leave a one-row window, so the window itself goes back into the work
+     area first, and its own state is moved with it or the next place() would put it back. */
+  let top0=win0?win0.getBoundingClientRect().top:0;
+  let room=win0?innerHeight-top0-12:Infinity;
+  if(win0&&room<step*3&&typeof bounds==='function'){
+    const B=bounds();top0=B.top+4;win0.style.top=top0+'px';room=innerHeight-top0-12;
+    try{const o=WINS.find(function(x){return x.el===win0});if(o){o.y=top0}}catch(e){}
+  }
+  const avail=Math.min(Math.max(fl.clientHeight,Math.round(fl.getBoundingClientRect().height)),room);
+  const fit=Math.floor(avail/step);if(fit<1)return;
   const want=fit*step;const slack=avail-want;
   if(slack<=0||slack>=step)return;
   fl.style.flex='0 0 auto';fl.style.height=want+'px';
@@ -10532,14 +10553,23 @@ html[data-topmode="g9"] .topbar{inset-inline:auto;right:auto;left:50%;transform:
   top:calc(var(--stripB,0px) + 22px);width:min(66vw,820px);height:calc(var(--topbar) + 20px);
   border-radius:12px;border:1px solid var(--island-line,rgba(255,255,255,.22));
   padding-inline:18px;box-shadow:0 24px 54px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.22)}
-/* g10: grown out of the dock. The bar sits on the dock's own top edge with square lower corners, so the
-   two surfaces read as one column rising from the bottom edge - the only look that is not on the top
-   edge at all. Nine of the ten are horizontal bars floating near the top; this one is not. */
+/* g10: grown out of the dock. Bar and dock are one column: the same width, the same axis, square
+   corners where they meet, and the dock keeps its own radius at the foot. The bar's bottom edge sits
+   exactly on the dock's top edge - computed from the dock's height below, not guessed. */
+html[data-topmode="g10"]{--g10w:clamp(300px,56vw,700px);--g10dock:56px}
 html[data-topmode="g10"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
-  top:auto;bottom:calc(10px + env(safe-area-inset-bottom) + 50px);
-  width:clamp(300px,56vw,700px);height:calc(var(--topbar) + 8px);
-  border-radius:18px 18px 6px 6px;border:1px solid var(--island-line,rgba(255,255,255,.20));
-  padding-inline:18px;box-shadow:0 -14px 34px rgba(0,0,0,.28)}
+  top:auto;bottom:calc(10px + env(safe-area-inset-bottom) + var(--g10dock));
+  width:var(--g10w);height:calc(var(--topbar) + 8px);
+  border-radius:16px 16px 0 0;border:1px solid var(--island-line,rgba(255,255,255,.20));
+  border-bottom:0;padding-inline:18px;box-shadow:0 -14px 34px rgba(0,0,0,.28)}
+/* the dock is pinned by its left edge to the same axis as the bar rather than centred by its own
+   transform: with a width forced on it, translateX(-50%) centred a box that no longer matched the
+   bar, and the two edges sat 12px apart. */
+/* !important because the dock is positioned by inline style from renderDock(): a plain rule loses to
+   the inline left/transform however specific it is, which is why the first attempt changed nothing. */
+html[data-topmode="g10"] #mdock{left:0!important;right:0!important;margin:0 auto!important;
+  transform:none!important;width:var(--g10w)!important;height:var(--g10dock)!important;
+  justify-content:center;border-radius:0 0 16px 16px;padding:0 12px;box-sizing:border-box}
 html[data-topmode="g1"] .topbar,html[data-topmode="g3"] .topbar,
 html[data-topmode="g2"] .topbar,html[data-topmode="g4"] .topbar,
 html[data-topmode="g6"] .topbar,html[data-topmode="g7"] .topbar,

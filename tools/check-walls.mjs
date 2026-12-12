@@ -73,6 +73,10 @@ const SIZES = [
   { w: 1280, h: 740, phone: false, contrastOnly: true },
   { w: 732, h: 380, phone: false, contrastOnly: true },
   { w: 1920, h: 1080, phone: false, contrastOnly: true },
+  // 844x390: the short landscape desktop. It was missing here, and a label contrast regression
+  // appeared at exactly this size and nowhere else, so a gate that does not measure a size cannot
+  // report it coming undone there.
+  { w: 844, h: 390, phone: false, contrastOnly: true },
 ];
 const SIZES_ONLY = arg('--sizes', '').split(',').map((n) => Number(n.trim())).filter(Boolean);
 // Two modes, because a gate that does not fit its window gets shortened by deleting viewports, which is

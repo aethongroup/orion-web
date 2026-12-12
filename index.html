@@ -2980,6 +2980,8 @@ function apApply(){
   d.dataset.grp=String(s.grp||1);
   try{if(window.layoutBand)layoutBand()}catch(e){}
   try{if(window.WINS)WINS.forEach(function(w){if(w.max){var B=bounds();w.y=B.top-4;w.x=B.left||0;w.w=(B.right||B.W)-(B.left||0);w.h=B.bot-B.top+4;if(window.place)place(w)}})}catch(e){}
+  /* the desktop grid clears the dock when the bar is at the top, so it is placed again after a move */
+  try{if(window.buildHomeGrid)buildHomeGrid()}catch(e){}
 }
 window.apApply=apApply;
 function apSet(k,id){
@@ -4655,11 +4657,17 @@ function buildHomeGrid(){
     /* below the bar's real bottom edge at every width: a category heading is the first thing in the
        grid now, and a fixed offset put it behind the bar's glass on a phone */
     var dr=d.getBoundingClientRect(),br=bar.getBoundingClientRect();
+    /* the dock is above the desktop when the bar is at the top position, so the grid has to clear the
+       lower of the two measured edges. Measured, not derived: the dock's height comes from its skin and
+       its top from the strip, so only its own box knows where it ends. */
+    var dk=document.getElementById('mdock');
+    var edge=br.bottom;
+    if(dk&&document.documentElement.dataset.pos==='top'){edge=Math.max(edge,dk.getBoundingClientRect().bottom)}
     if(innerWidth>560){
-     g.style.top=Math.round(br.bottom-dr.top+24)+'px';
+     g.style.top=Math.round(edge-dr.top+24)+'px';
      /* the widget column is anchored to the right edge and its left edge moves with the window, so the
         launcher's width is measured against it rather than fixed: a card must never sit on a tile. */
-    }else{g.style.top=Math.round(br.bottom-dr.top+14)+'px';g.style.maxWidth=''}
+    }else{g.style.top=Math.round(edge-dr.top+14)+'px';g.style.maxWidth=''}
     if(innerWidth>560){g.style.left='';g.style.right='';g.style.insetInlineStart='28px'}
     else{g.style.left='';g.style.right='';g.style.insetInlineStart=''}
    }
@@ -7147,6 +7155,12 @@ function stripMeasure(){
     const t=document.querySelector('.topbar');
     const b=t?Math.round(t.getBoundingClientRect().bottom):0;
     document.documentElement.style.setProperty('--stripB',b+'px');
+    /* and where the dock ends, for the content that has to start below it. At the top position the dock
+       is above the desktop, so the icon grid starts under the dock's measured bottom edge instead of
+       under the strip's: the same defect as the dock sharing pixels with the strip, one layer down. */
+    const k=document.getElementById('mdock');
+    const kb=k?Math.round(k.getBoundingClientRect().bottom):0;
+    document.documentElement.style.setProperty('--dockB',kb+'px');
   }catch(e){}
 }
 window.stripMeasure=stripMeasure;

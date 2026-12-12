@@ -9091,7 +9091,7 @@ function shellWorkBox(){
     purpose: a mode that hides the dock returns the full box further down, so a bar subtracted there would
     never run. Measured, not assumed - the deck's three tiles ran 38px under its bar, tiles ending at 888
     with the bar's top at 854. */
- try{const sb=document.getElementById('sysB');
+ try{const sb=document.getElementById('sysB')||document.getElementById('sysC');
   if(sb&&getComputedStyle(sb).display!=='none'){const r2=sb.getBoundingClientRect();
    if(r2.height>0){box.y1=Math.min(box.y1,Math.round(r2.top-R.top)-8);if(box.side===null)box.side='bottom'}}}catch(e){}
  /* side matters as much as y1: the live bounds() reads bot from y1 only when side is 'bottom' and otherwise
@@ -10761,6 +10761,22 @@ html[data-accent] .st3bar i,html[data-accent] .pbar i{background:var(--ac)!impor
 .sysB .sbApps:hover{background:rgba(var(--acRGB),.16)}
 .sysB .sbIn{flex:1 1 auto;min-width:0;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);padding:0 10px;font:inherit;font-size:.86em}
 .sysB .sbSt{display:flex;gap:10px;align-items:center;color:var(--tx2);font-size:.8em}
+.sysC{position:absolute;left:0;right:0;bottom:0;height:104px;display:none;align-items:center;gap:10px;padding:10px 14px;
+ background:var(--glass2);border-top:1px solid var(--line);backdrop-filter:blur(18px);z-index:400}
+.sysC .scSt{flex:none;width:104px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ border:1px solid var(--line);border-radius:12px;background:rgba(var(--acRGB),.12);color:var(--tx2);font-size:.72em}
+.sysC .scSt b{color:var(--tx);font-size:1.5em;font-weight:600;letter-spacing:.02em}
+.sysC .scRow{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
+.sysC .scA{flex:none;width:104px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05);color:var(--tx2);font:inherit;font-size:.72em;cursor:pointer}
+.sysC .scA img{width:26px;height:26px}
+.sysC .scA span{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sysC .scA.run{color:var(--tx);border-color:rgba(var(--acRGB),.42)}
+.sysC .scA.foc{background:rgba(var(--acRGB),.16);border-color:var(--ac);color:var(--tx)}
+.sysP{position:absolute;inset-block-start:66px;inset-inline-end:18px;display:none;align-items:center;gap:10px;height:30px;padding:0 12px;
+ border-radius:999px;background:var(--glass2);border:1px solid var(--line);color:var(--tx2);font-size:.78em;z-index:380}
+.sysP b{color:var(--tx);font-weight:600}
+html[data-sys="4"] .win{border-radius:14px;border-color:rgba(var(--acRGB),.22);box-shadow:0 10px 26px rgba(0,0,0,.16)}
 .sysR{position:absolute;left:0;top:0;bottom:0;width:208px;display:none;flex-direction:column;gap:8px;padding:10px 8px;
  background:var(--glass2);border-inline-end:1px solid var(--line);backdrop-filter:blur(18px);z-index:300}
 /* flex:none, because a flex column shrinks its children: the field was laid out 20px tall instead of 30 and
@@ -11092,7 +11108,10 @@ const SYS=[
   launch:'grid',sw:'expose',win:'zone',ws:'zones',status:'tray',cmd:'palette'},
  {id:3,reg:'w12',en:'Left rail',ar:'الشريط الجانبي',theme:'dark',
   why:'dark, because the rail is a permanent fixture and a bright one would compete with every window beside it',
-  launch:'rail',sw:'rail',win:'stack',ws:'single',status:'rail',cmd:'rail'}
+  launch:'rail',sw:'rail',win:'stack',ws:'single',status:'rail',cmd:'rail'},
+ {id:4,reg:'w12',en:'Live cards',ar:'البطاقات الحيّة',theme:'light',
+  why:'light, because a board of cards is read at a glance and light surfaces let the content lead',
+  launch:'cards',sw:'cards',win:'grid',ws:'canvas',status:'pill',cmd:'palette'}
 ];
 function sysCur(){try{const v=parseInt(S.settings.sys,10);for(let i=0;i<SYS.length;i++)if(SYS[i].id===v)return SYS[i]}catch(e){}return null}
 function sysOn(){return !!sysCur()}
@@ -11120,6 +11139,17 @@ function sysPlace(w){
   const wid=cols===1?B.W-g*2:Math.round((B.W-g*(cols+1))/cols);
   w.x=g+idx*(wid+g);w.y=B.top;w.w=wid;w.h=B.bot-B.top-4;w.max=false;w.tiled=true;return true;
  }
+ if(m.win==='grid'){
+  /* Cards: a board of cells, two across, so every open app is visible at once instead of stacked. The cell
+     height is what is left divided by the rows actually in use, never a fixed size, so two rows and three rows
+     both fill the board. */
+  const gidx=(w._gi===undefined?-1:w._gi);
+  if(gidx<0){w.tiled=false;return false}
+  const g=12,gn=Math.max(1,WINS.filter(x=>x._gi!==undefined&&x._gi>=0).length);
+  const gcols=2,grows=Math.max(1,Math.ceil(gn/gcols));
+  const cw=Math.round((B.W-g*(gcols+1))/gcols),ch=Math.round((B.bot-B.top-g*(grows+1))/grows);
+  w.x=g+(gidx%gcols)*(cw+g);w.y=B.top+g+Math.floor(gidx/gcols)*(ch+g);w.w=cw;w.h=ch;w.max=false;w.tiled=true;return true;
+ }
  if(m.win==='stack'){
   /* Sheets: each window a step down and across from the last, at a size an app can work in. The rail owns the
      left edge, so the stack starts beside it. */
@@ -11146,13 +11176,26 @@ function sysLayout(){
   WINS.forEach((w,i)=>{w._ti=i<cols?i:-1});}
  if(m.win==='zone'){const zn=sysZones(B).length;WINS.forEach((w,i)=>{w._zi=i<zn?i:-1})}
  if(m.win==='stack'){WINS.forEach((w,i)=>{w._si=i})}
- WINS.forEach(w=>{if(sysPlace(w))place(w)});sysChrome();try{sysRailFill()}catch(e){}
+ if(m.win==='grid'){WINS.forEach((w,i)=>{w._gi=i})}
+ WINS.forEach(w=>{if(sysPlace(w))place(w)});sysChrome();try{sysRailFill()}catch(e){}try{sysCardsFill()}catch(e){}
 }
 
 /* --- chrome: bar, launcher, status --- */
 function sysChrome(){
  const m=sysCur(),d=document.documentElement;
  d.setAttribute('data-sys',m?String(m.id):'');
+ let strip=document.getElementById('sysC');
+ if(m&&m.launch==='cards'){
+  if(!strip){strip=document.createElement('div');strip.id='sysC';strip.className='sysC';
+   strip.innerHTML='<div class="scSt" id="sysPS"></div><div class="scRow"></div>';
+   document.getElementById('os').appendChild(strip);}
+  strip.style.display='flex';sysCardsFill();
+ } else if(strip) strip.style.display='none';
+ /* Status lives in the strip's fixed left chip, not floating over the board: at the top right it sat on the
+    first card's title bar, which is the one place a card cannot afford to lose. */
+ if(m&&m.status==='pill'){const ps=document.getElementById('sysPS');
+  if(ps){const _d=new Date();
+   ps.innerHTML='<b>'+String(_d.getHours()).padStart(2,'0')+':'+String(_d.getMinutes()).padStart(2,'0')+'</b><span>'+WINS.length+'</span>'}}
  let rail=document.getElementById('sysR');
  if(m&&m.launch==='rail'){
   if(!rail){
@@ -11193,6 +11236,16 @@ function sysChrome(){
   railEl.style.top=tb?Math.round(tb.getBoundingClientRect().bottom+6)+'px':'0'}
  sysLayoutDone=true;
 }
+function sysCardsFill(){
+ const st=document.getElementById('sysC');if(!st)return;
+ const row=st.querySelector('.scRow');if(!row)return;
+ row.innerHTML=appIds().map(id=>{
+  const run=WINS.some(w=>w.app===id),foc=focused&&focused.app===id;
+  return '<button class="scA'+(run?' run':'')+(foc?' foc':'')+'" data-app="'+id+'">'+aic(id)
+   +'<span>'+esc((APPDEF[id]&&APPDEF[id].k)?t(APPDEF[id].k):id)+'</span></button>'}).join('');
+ row.querySelectorAll('.scA').forEach(b=>b.onclick=()=>{const ex=WINS.find(w=>w.app===b.dataset.app);
+  if(ex&&!ex.min){focus(ex);sysLayout();return}openApp(b.dataset.app);sysLayout()});
+}
 function sysRailFill(){
  const box=document.getElementById('sysR');if(!box)return;
  const apps=box.querySelector('.srApps');if(!apps)return;
@@ -11205,6 +11258,25 @@ function sysRailFill(){
  const f=document.getElementById('sysRF');
  if(f){const d=new Date();
   f.innerHTML='<span>'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span><span>'+WINS.length+'</span>'}
+ /* Whole rows or none. The list is taller than the rail, so its bottom edge lands inside a row and the frame
+    shows a clipped half-row - measured on the frame at x 120-180, y 840-850, not guessed. The list's height is
+    snapped down to a whole number of rows so the boundary falls between two of them, and the rows below are
+    reached by scrolling rather than by being half-visible at rest. */
+ try{
+  const first=apps.querySelector('.srA');if(first){
+   const step=first.getBoundingClientRect().height+2;   /* 2px is the list's own gap */
+   /* The space the list can have, worked out from the rail's own box rather than from the list's current
+      height: on the first pass the list has not been laid out yet, so its clientHeight is one row and the snap
+      shrank it to a single row with the footer floating in the middle. */
+   const railBox=document.getElementById('sysR');
+   const inEl=railBox?railBox.querySelector('.srIn'):null;
+   const avail=railBox?(railBox.clientHeight-((inEl?inEl.offsetHeight:0))+0):apps.clientHeight;
+   const avail2=railBox?Math.max(0,railBox.clientHeight-(inEl?inEl.offsetHeight:0)-(document.getElementById('sysRF')?document.getElementById('sysRF').offsetHeight:0)-28):avail;
+   if(step>0&&avail2>step){const snapped=Math.floor(avail2/step)*step-2;
+    if(snapped>0&&Math.abs(apps.offsetHeight-snapped)>0.5){/* flex:none matters: the list is the only flexible child, so a height alone is overridden by flex-grow and the snap never lands */
+     apps.style.flex='0 1 auto';apps.style.height=snapped+'px'}}
+  }
+ }catch(e){}
 }
 function sysStatus(){
  const st=document.getElementById('sysSt');if(!st)return;

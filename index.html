@@ -4592,6 +4592,11 @@ function buildHomeGrid(){
     if(innerWidth>560){g.style.left='';g.style.right='';g.style.insetInlineStart='28px'}
     else{g.style.left='';g.style.right='';g.style.insetInlineStart=''}
    }
+   /* The grid was just rebuilt, so its overflow may have just changed. Measured at 1280x691 with a
+      full launcher: the box held 604px of content in 502px and the chevron stayed at display:none
+      for about 220 ms until the next pass decided it. A screen that hides its own content while it
+      makes up its mind is the defect, so the measurement is taken here, in the call that changed it. */
+   try{if(window.orionGridHint)window.orionGridHint()}catch(e){}
   }catch(e){}
  }catch(e){console.warn('buildHomeGrid threw: '+(e&&e.message||e))}
 }
@@ -10473,6 +10478,9 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
   }
   else{m.style.opacity='0';m.style.display='none'}
  }catch(e){}}
+ /* Called by buildHomeGrid the moment the grid is rebuilt: the chevron's question is answered by
+    the same call that changed the answer, not by the next observer tick. */
+ try{window.orionGridHint=upd}catch(e){}
  function mk(){try{if(document.getElementById('gmore'))return upd();var d=document.createElement('div');d.id='gmore';d.setAttribute('aria-hidden','true');d.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';(document.getElementById('os')||document.body).appendChild(d);
   /* The chevron must follow the grid, not the events that happen to reach it. A renderer that draws
      the launcher after this runs, or that never fires a resize, leaves the measurement taken here

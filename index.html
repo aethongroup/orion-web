@@ -5234,7 +5234,11 @@ const IS_DESKTOP=!!(HOSTOBJ&&HOSTOBJ.isDesktop);
 const IN_APP=!!HOSTOBJ&&!IS_DESKTOP;
 const DESK_OS=(IS_DESKTOP&&HOSTOBJ.platform)||'';
 const DESK_VER=(IS_DESKTOP&&HOSTOBJ.appVersion)||'';
-const DESK_FEED='https://datum-dl.pages.dev/version/orion/';
+/* The worker host, not datum-dl.pages.dev: that route 302s to this one, and a cross-origin fetch
+   checks every hop - the 302 carries no access-control-allow-origin, so the fetch dies with
+   "Failed to fetch" before it ever reaches the JSON. Measured in the page, not with curl: curl
+   follows the redirect and reads the final header, which is the one that allows it. */
+const DESK_FEED='https://aethon-dl.aethongroup.workers.dev/version/orion/';
 const IS_EXE=IS_DESKTOP;
 const REMOTE=IS_DESKTOP?DESK_FEED:new URL('./',location.href).href;
 const UP={state:'idle',remote:null,at:0,err:''};

@@ -10045,7 +10045,15 @@ html[data-bar="10"] #mdock.shell-bar .msep2{display:block;width:14px;background:
 
 /* safe area + keyboard: nothing under the notch or the gesture bar, and the bottom chrome lifts above the soft keyboard */
 :root{--kb:0px}
-#mdock{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--kb,0px)))!important}
+/* The keyboard lift is a BOTTOM-anchored rule, so it now names the positions that anchor the dock to
+   the bottom. It used to match every position, and because it carries !important it pinned the dock's
+   bottom edge even when the bar was moved to the top: the box then spanned from top:10px to
+   bottom:10px, and any skin that sizes the dock with height:auto (5 and 8 do) filled that span - a bar
+   880 px tall covering the desktop. Skins that set an explicit height hid the bug, because an
+   over-constrained absolutely positioned box drops the bottom value instead of stretching. Found
+   2026-12-12 while rendering the twelve system styles; measured 880 px with skin 5 and 864 px with
+   skin 8 at the top, 46 px with skins 1, 3 and 9. */
+html:not([data-pos]) #mdock,html[data-pos="bottom"] #mdock,html[data-pos="centre"] #mdock{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--kb,0px)))!important}
 #launcher .sm{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(var(--smbottom,84px) + max(0px,var(--kb,0px)) + env(safe-area-inset-bottom))}
 /* Why the insets are here: this is the last rule that sets the phone start menu's padding, so it is
    the one that decides where the card starts and ends. Measured on 2026-12-10 with a 47px status-bar

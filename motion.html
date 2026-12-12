@@ -13,7 +13,13 @@
   body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
        padding:calc(16px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
   header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-  h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.01em}
+  h1{font-size:17px;margin:0;font-weight:600;letter-spacing:0}
+/* Arabic cannot be tracked: tracking pulls the marks (dots, shadda, tanween) off the letters and
+   scatters them. Every element under an RTL container keeps letter-spacing at zero, with the Latin
+   wordmark as the one deliberate exception - it is Latin and it is meant to be tracked.
+   This page had no such guard, so any Arabic line it renders inherited whatever tracking its
+   selector set. */
+html[dir="rtl"] *,html[dir="rtl"] *::before,html[dir="rtl"] *::after,[lang="ar"] *{letter-spacing:0!important;word-spacing:normal!important}
   .sub{color:var(--mut);font-size:12.5px;margin:2px 0 0}
   .grow{flex:1 1 auto}
   button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}

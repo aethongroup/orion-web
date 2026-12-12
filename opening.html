@@ -24,7 +24,17 @@ html,body{margin:0;height:100%;background:#000;font-family:ui-sans-serif,system-
 .mark{width:96px;height:96px;display:block;user-select:none;-webkit-user-drag:none}
 .word{font-size:26px;font-weight:800;letter-spacing:.34em;text-indent:.34em;line-height:1;direction:ltr}
 .sub{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6}
-.stage[dir="rtl"] .sub{text-transform:none;letter-spacing:.08em;font-size:12px}
+/* this rule tracked an Arabic subtitle: an RTL selector that then set .08em anyway.
+   Arabic keeps zero tracking here; the Latin wordmark below keeps its own. */
+.stage[dir="rtl"] .sub{text-transform:none;letter-spacing:0;font-size:12px}
+
+/* Arabic cannot be tracked: tracking pulls the marks (dots, shadda, tanween) off the letters and
+   scatters them. Every element under an RTL container keeps letter-spacing at zero, with the Latin
+   wordmark as the one deliberate exception - it is Latin and it is meant to be tracked.
+   This page had no such guard, so any Arabic line it renders inherited whatever tracking its
+   selector set. */
+.stage[dir="rtl"] *, .stage[dir="rtl"] *::before, .stage[dir="rtl"] *::after{letter-spacing:0!important;word-spacing:normal!important}
+.stage[dir="rtl"] .word{letter-spacing:.34em!important;text-indent:.34em}
 .glow{position:absolute;width:320px;height:320px;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(var(--acRGB),.45) 0,rgba(var(--acRGB),0) 62%);filter:blur(6px)}
 .paused .mark,.paused .word,.paused .sub,.paused .ring,.paused .arc,.paused .bar,.paused .dot,.paused .halves,.paused .wash,.paused .iris,.paused .caret,.paused .glow{

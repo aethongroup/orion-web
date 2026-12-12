@@ -8,6 +8,13 @@
   html,body{margin:0;height:100%;background:#07090f;color:#cfd6e6;font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
   main{min-height:100%;display:grid;place-content:center;text-align:center;padding:24px}
   b{display:block;font-size:19px;letter-spacing:.06em;margin:0 0 6px}
+/* Arabic cannot be tracked: tracking pulls the marks (dots, shadda, tanween) off the letters and
+   scatters them. Every element under an RTL container keeps letter-spacing at zero, with the Latin
+   wordmark as the one deliberate exception - it is Latin and it is meant to be tracked.
+   This page had no such guard, so any Arabic line it renders inherited whatever tracking its
+   selector set. */
+html[dir="rtl"] *,html[dir="rtl"] *::before,html[dir="rtl"] *::after,[lang="ar"] *{letter-spacing:0!important;word-spacing:normal!important}
+html[dir="rtl"] b,[lang="ar"] b{letter-spacing:.06em!important}
   p{margin:0;color:#8b93a7}
   a{display:inline-block;margin-top:18px;color:#7c8cff;text-decoration:none;border:1px solid #2a3040;border-radius:8px;padding:8px 16px}
 </style>

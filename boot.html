@@ -55,7 +55,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ground);color:va
 #bar{width:min(46vmin,260px);height:2px;background:var(--line);border-radius:2px;overflow:hidden}
 #fill{height:100%;width:0%;background:linear-gradient(90deg,var(--ac),var(--ac2));will-change:width}
 #status{font-size:12.5px;color:var(--dim);min-height:1.4em;text-align:center}
-html[dir="rtl"] #wordmark{letter-spacing:.3em}
+
+/* Arabic cannot be tracked: tracking pulls the marks (dots, shadda, tanween) off the letters and
+   scatters them. Every element under an RTL container keeps letter-spacing at zero, with the Latin
+   wordmark as the one deliberate exception - it is Latin and it is meant to be tracked.
+   This page had no such guard, so any Arabic line it renders inherited whatever tracking its
+   selector set. */
+html[dir="rtl"] *,html[dir="rtl"] *::before,html[dir="rtl"] *::after{letter-spacing:0!important;word-spacing:normal!important}
+html[dir="rtl"] #wordmark{letter-spacing:.3em!important}
 </style>
 </head>
 <body>

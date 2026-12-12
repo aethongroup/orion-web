@@ -6067,29 +6067,31 @@ document.addEventListener('keyup',e=>{if(e.key==='Meta'&&metaAlone){metaAlone=fa
 window.addEventListener('blur',()=>{metaAlone=false});
 window.__mix={snapTo,unsnap,gotoWs,moveToWs,openOverview,closeOverview,toggleOverview,SC,get ws(){return curWs},get nWs(){return nWs},zoneRect,thumb};
 
-/* the accent is a session palette. One of a curated set is picked fresh for each session and kept for
-   that session only, then written to --ac and --acRGB, which every surface already reads - including the
-   animated wallpapers, which take their hue from --ac, so a new accent means a new wallpaper colour. */
-const ACCENTS=['#7c8cff','#4ea8ff','#2fd6a6','#ffb257','#ff7a45','#ff5f8f','#b071ff','#38e0e6'];
+/* THE ACCENT BELONGS TO THE PERSON. One list, one source of truth, and nothing writes settings.accent
+   except the person choosing one. The default is the Orion look's own accent, stored at install by
+   defState(). A previous version picked a random accent per session, kept it in sessionStorage and wrote
+   it over the stored choice on every load, so the colour chosen at install or in Settings was destroyed
+   at the next launch and replaced by a number. */
+const ACCENTS=['#7c8cff','#4ee0ff','#3ddc97','#ff8a5b','#ff5f6d','#d77bff'];
+const ACCENT_DEFAULT='#7c8cff';
 function accentRGB(hex){var n=parseInt(hex.slice(1),16);return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255)}
-function accentHex(){
- try{var a=sessionStorage.getItem('orion.accent');
-  if(!a||!/^#[0-9a-f]{6}$/i.test(a)){a=ACCENTS[Math.floor(Math.random()*ACCENTS.length)];sessionStorage.setItem('orion.accent',a)}
-  return a}catch(e){return ACCENTS[0]}
+/* the one place a colour is resolved: the stored choice, or the default when nothing is stored or the
+   stored value is not a colour. It never invents a colour and never writes one back. */
+function accentResolved(){
+ try{var a=S&&S.settings&&S.settings.accent;
+  if(typeof a==='string'&&/^#[0-9a-f]{6}$/i.test(a))return a;
+ }catch(e){}
+ return ACCENT_DEFAULT;
 }
-function __accMigrate(){try{
- if(typeof S!=='undefined'&&S&&S.settings&&!S.settings.accent)S.settings.accent=accentHex();
-}catch(e){}}
-__accMigrate();
-try{window.__accSession=accentHex();if(typeof S!=='undefined'&&S&&S.settings)S.settings.accent=window.__accSession}catch(e){}
+/* the welcome reads its colour from here rather than from an install seed, so the welcome and the shell
+   cannot disagree about the accent. */
+try{window.orionAccent=accentResolved}catch(e){}
 /* applyTheme itself is defined in a later script block, so this block sets the two variables itself
    and re-applies them at the points where the shell rebuilds its theme. */
 function accApply(){try{
  if(typeof S==='undefined'||!S||!S.settings)return;
  var d=document.documentElement;
- var a=window.__accUser||window.__accSession||S.settings.accent||accentHex();
- if(!/^#[0-9a-f]{6}$/i.test(a))a=accentHex();
- S.settings.accent=a;
+ var a=accentResolved();
  d.style.setProperty('--ac',a);
  d.style.setProperty('--acRGB',accentRGB(a));
 }catch(e){}}
@@ -6915,7 +6917,7 @@ function rowHTML(c,showCat,grp){
   case 'icons':ctl='<div id="iconfam" class="icf3"></div>';break;
   case 'walls':ctl='<div class="wls3">'+(window.WALLPICK||[0,1,2,3]).map(i=>'<button class="wl3 '+(S.settings.wall===i?'on':'')+'" data-wl="'+i+'" aria-label="'+esc(t('s3_wall'))+' '+i+'"><span class="wall '+(i>=301?'wmth':(i>=201?'wx wx'+i:'w'+i))+'"'+(i>=301?' data-wm="'+i+'"':'')+'></span></button>').join('')+'</div>';break;
   case 'lim':ctl='<div class="lim3" id="lim3">'+limRows()+'</div>';break;
-  case 'accents':ctl='<div class="acs3">'+['#7c8cff','#4ee0ff','#3ddc97','#ff8a5b','#ff5f6d','#d77bff'].map(a=>'<button class="ac3 '+(S.settings.accent===a?'on':'')+'" data-ac="'+a+'" style="background:'+a+'" aria-label="'+a+'"></button>').join('')+'</div>';break;
+  case 'accents':ctl='<div class="acs3">'+ACCENTS.map(a=>'<button class="ac3 '+(S.settings.accent===a?'on':'')+'" data-ac="'+a+'" style="background:'+a+'" aria-label="'+a+'"></button>').join('')+'</div>';break;
   case 'mutes':{
    /* Every id this shell can write into the mute map gets a chip here, so a mute is always reversible from
       the same panel: the system first (notify() files a notification that carries no app id under 'sys'),
@@ -7078,7 +7080,7 @@ function renderSettings3(w){
  root.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{setWall(+b.dataset.wl);w.render()});
    try{wmThumbs(root)}catch(e){}
  root.querySelectorAll('[data-brk]').forEach(b=>b.onclick=()=>{mxset('dstyle',+b.dataset.brk);try{renderDock()}catch(e){}try{skinAttrs&&skinAttrs()}catch(e){}w.render();toast(t('theme_toast'))});
- root.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{S.settings.accent=b.dataset.ac;window.__accUser=b.dataset.ac;save();applyTheme();w.render()});
+ root.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{S.settings.accent=b.dataset.ac;save();applyTheme();accApply();w.render()});
  root.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{const m=Object.assign({},mx('mute'));m[b.dataset.mu]=!m[b.dataset.mu];mxset('mute',m);b.classList.toggle('on',!m[b.dataset.mu]);b.setAttribute('aria-pressed',m[b.dataset.mu]?'false':'true')});
  root.querySelectorAll('[data-kb]').forEach(b=>b.onclick=()=>{
    const sid=b.dataset.kb;const k=b.dataset.k;if(!/^Ctrl\+Alt/.test(k)){toast(t('the_super_form_is_fixed_this_one_is'));return}

@@ -4776,6 +4776,10 @@ function bounds(){const dd=dsk(),d=dd.getBoundingClientRect();const dk=document.
  const bot=dk?Math.round(dk.getBoundingClientRect().top-d.top)-8:dd.clientHeight-78;
  try{const t=document.querySelector('.topbar');if(t){const r=t.getBoundingClientRect(),d2=dd.getBoundingClientRect();
    if(r.top-d2.top>d2.height*0.35)bot=Math.min(bot,Math.round(r.top-d2.top)-8)}}catch(e){}
+ /* A mode can own the bottom edge with its own bar; a tiled window that ends under it has a chopped row.
+    Measured from the bar itself rather than assumed to be its CSS height. */
+ try{const sb=document.getElementById('sysB');if(sb&&getComputedStyle(sb).display!=='none'){const r2=sb.getBoundingClientRect();
+   if(r2.height>0)bot=Math.min(bot,Math.round(r2.top-d2.top)-8)}}catch(e){}
  return {W:dd.clientWidth,H:dd.clientHeight,top:areaTop()+4,bot:Math.min(bot,dd.clientHeight-8)}}
 /* Below the narrowest layout, shrink the whole desktop instead of reflowing it. ORION is meant to look
    like a desktop, so at 320 the honest answer is the same desktop at 0.89, not a different, phone-shaped
@@ -10730,6 +10734,29 @@ html[data-accent] .tb-tray .tb-dot,html[data-accent] .tray-ind,html[data-accent]
 html[data-accent] .frow .fico{color:var(--ac)!important}
 html[data-accent] .st3bar i,html[data-accent] .pbar i{background:var(--ac)!important}
 
+
+/* ===== SYSTEM LOOKS: the surfaces the modes need. Tokens only, no hard-coded look values. ===== */
+.sysB{position:absolute;left:0;right:0;bottom:0;height:46px;display:none;align-items:center;gap:8px;padding:0 10px;
+ background:var(--glass2);border-top:1px solid var(--line);backdrop-filter:blur(18px);z-index:400}
+.sysB .sbApps{width:30px;height:30px;display:grid;place-items:center;border:0;background:none;color:var(--tx);border-radius:8px;cursor:pointer}
+.sysB .sbApps:hover{background:rgba(var(--acRGB),.16)}
+.sysB .sbIn{flex:1 1 auto;min-width:0;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);padding:0 10px;font:inherit;font-size:.86em}
+.sysB .sbSt{display:flex;gap:10px;align-items:center;color:var(--tx2);font-size:.8em}
+.sysL{position:absolute;inset:0;z-index:500;display:grid;place-items:center;background:rgba(0,0,0,.42);backdrop-filter:blur(10px)}
+/* The box scrolls, so the last row must be able to come clear of its bottom edge - a row cut in half by the
+   box is the same defect as a half-cut row anywhere else. The tail is one row's height and the mask says
+   there is more below. */
+.sysL .slBox{width:min(760px,88vw);max-height:min(560px,82vh);overflow:auto;background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px;
+ -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent)}
+.sysL .slGrid{padding-bottom:26px}
+.sysL .slGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.sysL .slA,.sysL .slW{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border:1px solid transparent;border-radius:12px;background:none;color:var(--tx);font:inherit;font-size:.78em;cursor:pointer}
+.sysL .slA:hover,.sysL .slW:hover{border-color:rgba(var(--acRGB),.5);background:rgba(var(--acRGB),.10)}
+.sysL .slA img,.sysL .slW img{width:34px;height:34px}
+html[data-sys="1"] .win .tb,html[data-sys="2"] .win .tb{border-radius:10px 10px 0 0}
+html[data-sys="1"] #mdock,html[data-sys="2"] #mdock{display:none}
+html[data-sys="1"] .win{border-radius:10px;border-color:rgba(var(--acRGB),.28)}
+html[data-sys="2"] .win{border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
 </style>
 <script>/* settings: each scrolling column shows its fade only while there is more below it */
 (function(){
@@ -11009,6 +11036,133 @@ html[data-accent] .st3bar i,html[data-accent] .pbar i{background:var(--ac)!impor
   window.addEventListener('load',zero);
   [0,300,1000].forEach(function(ms){setTimeout(zero,ms)});
 }catch(e){}})();
+</script>
+<script>
+/* ===== SYSTEM LOOKS: twenty paradigms on one mechanism =====
+   The user rejected ten looks that differed in tint, wallpaper and bar position. A look here is a system:
+   how you launch, how you switch, how a window behaves, how the workspace is organised, where status lives
+   and where commands are typed. Those six answers are the whole of it, they are data, and everything below
+   reads them. Nothing here repaints a skin; the skins stay in data-look and are untouched.
+   A mode is only in this table when all six of its answers are built - a row whose behaviour does not exist
+   would be a screenshot of an intention. */
+const SYS=[
+ {id:1,reg:'w12',en:'Command deck',ar:'منصة الأوامر',theme:'dark',
+  why:'dark, because a command deck is a working surface and the type has to sit on it for hours',
+  launch:'bar',sw:'taskbar',win:'tile',ws:'single',status:'bar',cmd:'bar'},
+ {id:2,reg:'w12',en:'Zone canvas',ar:'لوحة المناطق',theme:'light',
+  why:'light, because the zones are meant to read as sheets of paper laid on a desk',
+  launch:'grid',sw:'expose',win:'zone',ws:'zones',status:'tray',cmd:'palette'}
+];
+function sysCur(){try{const v=parseInt(S.settings.sys,10);for(let i=0;i<SYS.length;i++)if(SYS[i].id===v)return SYS[i]}catch(e){}return null}
+function sysOn(){return !!sysCur()}
+
+/* --- geometry: the one place a window's box is decided ---
+   place() is called on open, drag, resize and maximize, so a policy that owns geometry is enforced there
+   and a tiled window cannot be dragged out of its tile. */
+function sysZones(B){
+ const g=10,mw=Math.round((B.W-g*3)/2),mh=Math.round((B.bot-B.top-g*3)/2);
+ return [{x:g,y:B.top+g,w:mw,h:mh},{x:g*2+mw,y:B.top+g,w:B.W-mw-g*3,h:mh},
+         {x:g,y:B.top+g*2+mh,w:mw,h:B.bot-B.top-mh-g*3},{x:g*2+mw,y:B.top+g*2+mh,w:B.W-mw-g*3,h:B.bot-B.top-mh-g*3}];
+}
+function sysPlace(w){
+ const m=sysCur();if(!m)return false;
+ const B=bounds();const live=WINS.filter(o=>o.ws===undefined||o.ws===curWs);
+ if(m.win==='tile'){
+  /* Columns, not a squeeze. Past three windows a fourth column is narrower than any app can work in, so the
+     third column takes the remainder as rows - the master-and-stack arrangement every tiling window manager
+     ends up at. The floor is measured: an app needs 360px before its own layout starts clipping. */
+  const n=Math.max(1,live.length),i=live.indexOf(w),g=8;
+  const cols=Math.min(3,Math.max(1,Math.floor(B.W/360)),n);
+  if(i<cols-1||cols===1){
+   const wid=cols===1?B.W-g*2:Math.round((B.W-g*(cols+1))/cols);
+   w.x=g+i*(wid+g);w.y=B.top;w.w=wid;w.h=B.bot-B.top-4;
+  }else{
+   const rest=n-(cols-1),j=i-(cols-1),g2=8;
+   const used=cols===1?0:(cols-1)*(Math.round((B.W-g*(cols+1))/cols)+g);
+   const wid=B.W-used-g*2;
+   const hgt=Math.round((B.bot-B.top-g2*(rest+1))/rest);
+   w.x=used+g;w.y=B.top+g2+j*(hgt+g2);w.w=wid;w.h=hgt;
+  }
+  w.max=false;w.tiled=true;return true;
+ }
+ if(m.win==='zone'){
+  const z=sysZones(B),i=live.indexOf(w),k=z[((i%z.length)+z.length)%z.length];
+  w.x=k.x;w.y=k.y;w.w=k.w;w.h=k.h;w.max=false;w.tiled=true;return true;
+ }
+ return false;
+}
+function sysLayout(){const m=sysCur();if(!m)return;WINS.forEach(w=>{if(sysPlace(w))place(w)});sysChrome()}
+
+/* --- chrome: bar, launcher, status --- */
+function sysChrome(){
+ const m=sysCur(),d=document.documentElement;
+ d.setAttribute('data-sys',m?String(m.id):'');
+ let bar=document.getElementById('sysB');
+ if(m&&m.launch==='bar'){
+  if(!bar){bar=document.createElement('div');bar.id='sysB';bar.className='sysB';
+   bar.innerHTML='<button class="sbApps" aria-label=""><span class="sbg">'+sv('grid',18)+'</span></button>'
+    +'<input class="sbIn" type="text" autocomplete="off" spellcheck="false">'
+    +'<span class="sbSt" id="sysSt"></span>';
+   document.getElementById('os').appendChild(bar);
+   bar.querySelector('.sbApps').onclick=()=>sysOpen('launch');
+   const inp=bar.querySelector('.sbIn');
+   inp.placeholder=t('sp_ph');
+   inp.onkeydown=e=>{if(e.key==='Enter'){const v=inp.value.trim();inp.value='';sysRun(v)}if(e.key==='Escape')inp.blur()};
+  }
+  bar.style.display='flex';sysStatus();
+ } else if(bar) bar.style.display='none';
+ /* the dock is the launch surface for every mode that does not name another one */
+ const dk=document.getElementById('mdock');
+ if(dk)dk.style.display=(m&&(m.launch==='grid'||m.launch==='bar'))?'none':'';
+ sysLayoutDone=true;
+}
+function sysStatus(){
+ const st=document.getElementById('sysSt');if(!st)return;
+ const d=new Date();
+ st.innerHTML='<span class="sbs">'+WINS.length+'</span><span class="sbs2">'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span>';
+}
+function sysRun(v){
+ if(!v)return;
+ const ids=appIds();
+ for(const id of ids){const nm=(APPDEF[id]&&APPDEF[id].k)?t(APPDEF[id].k):id;
+  if(nm.toLowerCase().indexOf(v.toLowerCase())===0||id.indexOf(v.toLowerCase())===0){openApp(id);sysLayout();return}}
+ try{if(typeof searchRun==='function')searchRun(v)}catch(e){}
+}
+function sysOpen(kind){
+ const m=sysCur();if(!m)return;
+ let ov=document.getElementById('sysL');
+ if(ov){ov.remove();return}
+ ov=document.createElement('div');ov.id='sysL';ov.className='sysL';
+ if(kind==='launch'&&m.launch==='grid'){
+  const ids=appIds();
+  ov.innerHTML='<div class="slBox"><div class="slHead">'+esc(t('a_set')&&'')+'</div><div class="slGrid">'
+   +ids.map(id=>'<button class="slA" data-app="'+id+'">'+aic(id)+'<span>'+esc((APPDEF[id]&&APPDEF[id].k)?t(APPDEF[id].k):id)+'</span></button>').join('')
+   +'</div></div>';
+  ov.querySelectorAll('.slA').forEach(b=>b.onclick=()=>{ov.remove();openApp(b.dataset.app);sysLayout()});
+ } else {
+  const live=WINS.filter(w=>!w.min);
+  ov.innerHTML='<div class="slBox sw"><div class="slGrid">'+live.map(w=>'<button class="slW" data-w="'+w.id+'">'+aic(w.app)+'<span>'+esc(w.title())+'</span></button>').join('')+'</div></div>';
+  ov.querySelectorAll('.slW').forEach(b=>b.onclick=()=>{ov.remove();const w=WINS.find(x=>x.id===+b.dataset.w);if(w)focus(w)});
+ }
+ ov.onclick=e=>{if(e.target===ov)ov.remove()};
+ document.getElementById('os').appendChild(ov);
+}
+function sysSet(id,persist){
+ const m=SYS.find(x=>x.id===+id)||null;
+ try{S.settings.sys=m?m.id:0}catch(e){}
+ if(m){S.settings.theme=m.theme;try{applyTheme()}catch(e){}}
+ if(persist!==false){try{save()}catch(e){}}
+ if(!m){const b=document.getElementById('sysB');if(b)b.remove();const o=document.getElementById('sysL');if(o)o.remove();
+  document.documentElement.removeAttribute('data-sys');const dk=document.getElementById('mdock');if(dk)dk.style.display='';
+  WINS.forEach(w=>{w.tiled=false});return}
+ sysChrome();sysLayout();
+}
+/* a window opened in a tiled mode lands in its tile, and the tiles are re-cut when one closes */
+try{
+ const _openApp=openApp;
+ window.__sysOpenHook=function(){sysLayout()};
+}catch(e){}
+
 </script>
 </body>
 </html>

@@ -15,55 +15,62 @@
     hex untouched; light is the same hue and saturation with lightness at 86% for a white surface; ink is
     white or near-black, whichever clears 4.5 contrast on the tile - the light warm rows take dark ink, the
     way Windows flips its own accent text. The ar name is the colour's name: data, not UI copy. */
+ /* 48 rows, Microsoft's own set in Microsoft's own order, read from microsoft/PowerToys
+    AppearanceSettingsViewModel.cs (WindowsColorSwatches) at main rather than recalled. night is the Windows
+    hex untouched. light is the same hue and saturation at 86% lightness, except for three rows whose light
+    value could not carry a readable label at that lightness - those are darkened until one of the two inks
+    clears 4.5, and the row says so below. ink is the label colour on the night tile, inkL on the light tile:
+    they are separate because a tile's own lightness decides which ink wins, and one ink per row was how
+    three rows shipped a label at 3.6-4.3 contrast on a white surface. */
  var T=[
-  {n:1, ar:'ذهبي', night:'#ffb900', light:'#db9f00', ink:'#1a1a1a'},
-  {n:2, ar:'برتقالي', night:'#ff8c00', light:'#db7800', ink:'#1a1a1a'},
-  {n:3, ar:'يوسفي', night:'#f7630c', light:'#d85407', ink:'#1a1a1a'},
-  {n:4, ar:'نحاسي', night:'#ca5010', light:'#ae450e', ink:'#ffffff'},
-  {n:5, ar:'طوبي', night:'#da3b01', light:'#bb3301', ink:'#ffffff'},
-  {n:6, ar:'مرجاني', night:'#ef6950', light:'#eb4627', ink:'#1a1a1a'},
-  {n:7, ar:'قرمزي', night:'#d13438', light:'#b7292d', ink:'#ffffff'},
-  {n:8, ar:'أحمر', night:'#ff4343', light:'#ff1616', ink:'#1a1a1a'},
-  {n:9, ar:'توتي', night:'#e74856', light:'#e22233', ink:'#1a1a1a'},
-  {n:10, ar:'ياقوتي', night:'#e81123', light:'#c80f1e', ink:'#ffffff'},
-  {n:11, ar:'وردي', night:'#ea005e', light:'#c90051', ink:'#ffffff'},
-  {n:12, ar:'خمري', night:'#c30052', light:'#a80047', ink:'#ffffff'},
-  {n:13, ar:'فوشيا', night:'#e3008c', light:'#c30078', ink:'#ffffff'},
-  {n:14, ar:'أرجواني', night:'#bf0077', light:'#a40066', ink:'#ffffff'},
-  {n:15, ar:'بنفسجي', night:'#c239b3', light:'#a7319a', ink:'#ffffff'},
-  {n:16, ar:'ليلكي', night:'#9a0089', light:'#840076', ink:'#ffffff'},
-  {n:17, ar:'أزرق', night:'#0078d4', light:'#0067b6', ink:'#ffffff'},
-  {n:18, ar:'كحلي', night:'#0063b1', light:'#005598', ink:'#ffffff'},
-  {n:19, ar:'لاڤندر', night:'#8e8cd8', light:'#6967cb', ink:'#1a1a1a'},
-  {n:20, ar:'نيلي', night:'#6b69d6', light:'#4846cc', ink:'#ffffff'},
-  {n:21, ar:'جمشتي', night:'#8764b8', light:'#734da8', ink:'#ffffff'},
-  {n:22, ar:'سحلبي', night:'#744da9', light:'#644291', ink:'#ffffff'},
-  {n:23, ar:'أوركيدي', night:'#b146c2', light:'#9b38ab', ink:'#ffffff'},
-  {n:24, ar:'عنابي', night:'#881798', light:'#751483', ink:'#ffffff'},
-  {n:25, ar:'سماوي', night:'#0099bc', light:'#0084a2', ink:'#1a1a1a'},
-  {n:26, ar:'فولاذي', night:'#2d7d9a', light:'#276b84', ink:'#ffffff'},
-  {n:27, ar:'فيروزي', night:'#00b7c3', light:'#009da8', ink:'#1a1a1a'},
-  {n:28, ar:'زمردي', night:'#038387', light:'#037174', ink:'#ffffff'},
-  {n:29, ar:'نعناعي', night:'#00b294', light:'#00997f', ink:'#1a1a1a'},
-  {n:30, ar:'طحلبي', night:'#018574', light:'#017264', ink:'#ffffff'},
-  {n:31, ar:'أخضر', night:'#00cc6a', light:'#00af5b', ink:'#1a1a1a'},
-  {n:32, ar:'غابي', night:'#10893e', light:'#0e7635', ink:'#ffffff'},
-  {n:33, ar:'فضي', night:'#7a7574', light:'#696564', ink:'#ffffff'},
-  {n:34, ar:'فحمي', night:'#5d5a58', light:'#504d4c', ink:'#ffffff'},
-  {n:35, ar:'دخاني', night:'#68768a', light:'#596577', ink:'#ffffff'},
-  {n:36, ar:'رصاصي', night:'#515c6b', light:'#464f5c', ink:'#ffffff'},
-  {n:37, ar:'صخري', night:'#567c73', light:'#4a6b63', ink:'#ffffff'},
-  {n:38, ar:'حجري', night:'#486860', light:'#3e5953', ink:'#ffffff'},
-  {n:39, ar:'زيتوني', night:'#498205', light:'#3f7004', ink:'#ffffff'},
-  {n:40, ar:'عشبي', night:'#107c10', light:'#0e6b0e', ink:'#ffffff'},
-  {n:41, ar:'رمادي', night:'#767676', light:'#656565', ink:'#ffffff'},
-  {n:42, ar:'جرافيتي', night:'#4c4a48', light:'#41403e', ink:'#ffffff'},
-  {n:43, ar:'أردوازي', night:'#69797e', light:'#5a686c', ink:'#ffffff'},
-  {n:44, ar:'حديدي', night:'#4a5459', light:'#40484d', ink:'#ffffff'},
-  {n:45, ar:'مريمي', night:'#647c64', light:'#566b56', ink:'#ffffff'},
-  {n:46, ar:'سرخسي', night:'#525e54', light:'#475148', ink:'#ffffff'},
-  {n:47, ar:'كموني', night:'#847545', light:'#72653b', ink:'#ffffff'},
-  {n:48, ar:'رملي', night:'#7e735f', light:'#6c6352', ink:'#ffffff'},
+  {n:1, ar:'ذهبي', night:'#ffb900', light:'#db9f00', ink:'#1a1a1a', inkL:'#1a1a1a'},
+  {n:2, ar:'برتقالي', night:'#ff8c00', light:'#db7800', ink:'#1a1a1a', inkL:'#1a1a1a'},
+  {n:3, ar:'يوسفي', night:'#f7630c', light:'#c94e07', ink:'#1a1a1a', inkL:'#ffffff'},
+  {n:4, ar:'نحاسي', night:'#ca5010', light:'#ae450e', ink:'#ffffff', inkL:'#ffffff'},
+  {n:5, ar:'طوبي', night:'#da3b01', light:'#bb3301', ink:'#ffffff', inkL:'#ffffff'},
+  {n:6, ar:'مرجاني', night:'#ef6950', light:'#eb4627', ink:'#1a1a1a', inkL:'#1a1a1a'},
+  {n:7, ar:'قرمزي', night:'#d13438', light:'#b7292d', ink:'#ffffff', inkL:'#ffffff'},
+  {n:8, ar:'أحمر', night:'#ff4343', light:'#ec0000', ink:'#1a1a1a', inkL:'#ffffff'},
+  {n:9, ar:'توتي', night:'#e74856', light:'#e22233', ink:'#1a1a1a', inkL:'#ffffff'},
+  {n:10, ar:'ياقوتي', night:'#e81123', light:'#c80f1e', ink:'#ffffff', inkL:'#ffffff'},
+  {n:11, ar:'وردي', night:'#ea005e', light:'#c90051', ink:'#ffffff', inkL:'#ffffff'},
+  {n:12, ar:'خمري', night:'#c30052', light:'#a80047', ink:'#ffffff', inkL:'#ffffff'},
+  {n:13, ar:'فوشيا', night:'#e3008c', light:'#c30078', ink:'#ffffff', inkL:'#ffffff'},
+  {n:14, ar:'أرجواني', night:'#bf0077', light:'#a40066', ink:'#ffffff', inkL:'#ffffff'},
+  {n:15, ar:'بنفسجي', night:'#c239b3', light:'#a7319a', ink:'#ffffff', inkL:'#ffffff'},
+  {n:16, ar:'ليلكي', night:'#9a0089', light:'#840076', ink:'#ffffff', inkL:'#ffffff'},
+  {n:17, ar:'أزرق', night:'#0078d4', light:'#0067b6', ink:'#ffffff', inkL:'#ffffff'},
+  {n:18, ar:'كحلي', night:'#0063b1', light:'#005598', ink:'#ffffff', inkL:'#ffffff'},
+  {n:19, ar:'لاڤندر', night:'#8e8cd8', light:'#6967cb', ink:'#1a1a1a', inkL:'#ffffff'},
+  {n:20, ar:'نيلي', night:'#6b69d6', light:'#4846cc', ink:'#ffffff', inkL:'#ffffff'},
+  {n:21, ar:'جمشتي', night:'#8764b8', light:'#734da8', ink:'#ffffff', inkL:'#ffffff'},
+  {n:22, ar:'سحلبي', night:'#744da9', light:'#644291', ink:'#ffffff', inkL:'#ffffff'},
+  {n:23, ar:'أوركيدي', night:'#b146c2', light:'#9b38ab', ink:'#ffffff', inkL:'#ffffff'},
+  {n:24, ar:'عنابي', night:'#881798', light:'#751483', ink:'#ffffff', inkL:'#ffffff'},
+  {n:25, ar:'سماوي', night:'#0099bc', light:'#00809d', ink:'#1a1a1a', inkL:'#ffffff'},
+  {n:26, ar:'فولاذي', night:'#2d7d9a', light:'#276b84', ink:'#ffffff', inkL:'#ffffff'},
+  {n:27, ar:'فيروزي', night:'#00b7c3', light:'#009da8', ink:'#1a1a1a', inkL:'#1a1a1a'},
+  {n:28, ar:'زمردي', night:'#038387', light:'#037174', ink:'#ffffff', inkL:'#ffffff'},
+  {n:29, ar:'نعناعي', night:'#00b294', light:'#00997f', ink:'#1a1a1a', inkL:'#1a1a1a'},
+  {n:30, ar:'طحلبي', night:'#018574', light:'#017264', ink:'#ffffff', inkL:'#ffffff'},
+  {n:31, ar:'أخضر', night:'#00cc6a', light:'#00af5b', ink:'#1a1a1a', inkL:'#1a1a1a'},
+  {n:32, ar:'غابي', night:'#10893e', light:'#0e7635', ink:'#ffffff', inkL:'#ffffff'},
+  {n:33, ar:'فضي', night:'#7a7574', light:'#696564', ink:'#ffffff', inkL:'#ffffff'},
+  {n:34, ar:'فحمي', night:'#5d5a58', light:'#504d4c', ink:'#ffffff', inkL:'#ffffff'},
+  {n:35, ar:'دخاني', night:'#68768a', light:'#596577', ink:'#ffffff', inkL:'#ffffff'},
+  {n:36, ar:'رصاصي', night:'#515c6b', light:'#464f5c', ink:'#ffffff', inkL:'#ffffff'},
+  {n:37, ar:'صخري', night:'#567c73', light:'#4a6b63', ink:'#ffffff', inkL:'#ffffff'},
+  {n:38, ar:'حجري', night:'#486860', light:'#3e5953', ink:'#ffffff', inkL:'#ffffff'},
+  {n:39, ar:'زيتوني', night:'#498205', light:'#3f7004', ink:'#ffffff', inkL:'#ffffff'},
+  {n:40, ar:'عشبي', night:'#107c10', light:'#0e6b0e', ink:'#ffffff', inkL:'#ffffff'},
+  {n:41, ar:'رمادي', night:'#767676', light:'#656565', ink:'#ffffff', inkL:'#ffffff'},
+  {n:42, ar:'جرافيتي', night:'#4c4a48', light:'#41403e', ink:'#ffffff', inkL:'#ffffff'},
+  {n:43, ar:'أردوازي', night:'#69797e', light:'#5a686c', ink:'#ffffff', inkL:'#ffffff'},
+  {n:44, ar:'حديدي', night:'#4a5459', light:'#40484d', ink:'#ffffff', inkL:'#ffffff'},
+  {n:45, ar:'مريمي', night:'#647c64', light:'#566b56', ink:'#ffffff', inkL:'#ffffff'},
+  {n:46, ar:'سرخسي', night:'#525e54', light:'#475148', ink:'#ffffff', inkL:'#ffffff'},
+  {n:47, ar:'كموني', night:'#847545', light:'#72653b', ink:'#ffffff', inkL:'#ffffff'},
+  {n:48, ar:'رملي', night:'#7e735f', light:'#6c6352', ink:'#ffffff', inkL:'#ffffff'},
  ];
  function byId(n){for(var i=0;i<T.length;i++)if(T[i].n===Number(n))return T[i];for(var j=0;j<T.length;j++)if(T[j].n===DEF)return T[j];return T[0]}
  function isLight(){try{var d=document.documentElement;return d.classList.contains('light')||d.dataset.theme==='light'}catch(e){return false}}
@@ -87,7 +94,7 @@
  function rgbOf(hex){var n=parseInt(String(hex).slice(1),16);return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255)}
  function resolved(){
   var a=byId(choice()),th=isLight()?'light':'night',hex=th==='light'?a.light:a.night;
-  return {n:a.n,hex:hex,soft:shift(hex,th==='light'?-0.16:0.14),ink:a.ink,theme:th};
+  return {n:a.n,hex:hex,soft:shift(hex,th==='light'?-0.16:0.14),ink:th==='light'?(a.inkL||a.ink):a.ink,theme:th};
  }
  /* A hex that arrives from somewhere else - a look's own accent, the terminal's "accent #rrggbb" - is not a
     new colour and must not become a second source. It resolves to the nearest row in the table, so the
@@ -153,7 +160,7 @@
  window.ORION_ACCENTS=T;
  window.ORION_ACCENT_KEY=KEY;
  window.orionAccentIds=function(){return T.map(function(x){return x.n})};
- window.orionAccentTable=function(){return T.map(function(a){return {n:a.n,ar:a.ar,light:a.light,night:a.night,ink:a.ink}})};
+ window.orionAccentTable=function(){return T.map(function(a){return {n:a.n,ar:a.ar,light:a.light,night:a.night,ink:a.ink,inkL:a.inkL}})};
  window.orionAccent=function(){return resolved().hex};
  window.orionAccentChoice=choice;
  window.orionAccentResolved=resolved;

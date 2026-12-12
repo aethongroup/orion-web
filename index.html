@@ -1115,6 +1115,27 @@ html[data-look="10"] #cin::placeholder{color:#4a525a}
 html[data-look="10"] .sico{color:#33393f}
 html[data-look="10"] .win{background:#191d23;border:1px solid rgba(255,255,255,.16);border-radius:8px;box-shadow:0 18px 46px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
 html[data-look="10"] .win.focus{border-color:rgba(var(--acRGB),.6);box-shadow:0 22px 56px rgba(0,0,0,.7),0 0 0 1px rgba(var(--acRGB),.3)}
+/* THE OTHER HALF OF FIVE CHROMES. A look with one theme is half a look: 5, 7, 8 and 10 were written in
+   dark ink only and 6 in light ink only, so five of ten could not be compared in one theme, and a look
+   that only exists in one theme cannot ship. Each of the five now carries its missing half with the same
+   geometry, border weight and shadow language as its own native theme - only surface and ink invert. */
+html.light[data-look="5"]{--bg:#f4f5f7;--bg2:#ffffff;--glass:rgba(255,255,255,.86);--glass2:rgba(255,255,255,.95);--line:rgba(10,12,16,.14);--tx:#0c0e12;--tx2:#4d545e}
+html.light[data-look="5"] .win{background:#fff;border-color:rgba(10,12,16,.16);box-shadow:0 0 0 1px rgba(10,12,16,.06),0 18px 40px rgba(15,23,42,.16)}
+html.light[data-look="5"] .win.focus{border-color:rgba(10,12,16,.34);box-shadow:0 0 0 1px rgba(10,12,16,.08),0 20px 46px rgba(15,23,42,.20)}
+html:not(.light)[data-look="6"]{--bg:#161b24;--bg2:#1b212c;--glass:rgba(27,33,44,.92);--glass2:rgba(30,36,48,.96);--line:rgba(255,255,255,.10);--tx:#e9eef7;--tx2:#a9b3c4}
+html:not(.light)[data-look="6"] .win{background:#1b212c;box-shadow:16px 16px 34px rgba(0,0,0,.55),-14px -14px 34px rgba(255,255,255,.045)}
+html:not(.light)[data-look="6"] .win.focus{box-shadow:18px 18px 38px rgba(0,0,0,.60),-14px -14px 34px rgba(255,255,255,.06),0 0 0 2px rgba(var(--acRGB),.35)}
+html.light[data-look="7"]{--bg:#fafafa;--bg2:#ffffff;--glass:rgba(255,255,255,.96);--glass2:#ffffff;--line:#000000;--tx:#000000;--tx2:#333333}
+html.light[data-look="7"] .win{border-color:#000;background:#fff;box-shadow:8px 8px 0 #000}
+html.light[data-look="7"] .win.focus{border-color:var(--ac);box-shadow:8px 8px 0 var(--ac)}
+html.light[data-look="8"]{--bg:#eef2fb;--bg2:rgba(255,255,255,.46);--glass:rgba(255,255,255,.50);--glass2:rgba(255,255,255,.62);--line:rgba(10,20,50,.16);--tx:#0a0f1c;--tx2:rgba(10,15,28,.74)}
+html.light[data-look="8"] .win{background:rgba(255,255,255,.52);box-shadow:0 28px 70px rgba(20,40,90,.18),inset 0 1px 0 rgba(255,255,255,.90),inset 0 0 0 1px rgba(255,255,255,.60)}
+html.light[data-look="8"] .win.focus{background:rgba(255,255,255,.62);box-shadow:0 32px 80px rgba(20,40,90,.22),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.80)}
+/* 10's body ink was the frame that read faintest: #46536a on #f7f9fc is the light half's own value, not
+   the dark half's grey reused. */
+html.light[data-look="10"]{--bg:#eef1f6;--bg2:#f7f9fc;--glass:rgba(255,255,255,.88);--glass2:rgba(255,255,255,.95);--line:rgba(15,23,42,.14);--tx:#101722;--tx2:#46536a}
+html.light[data-look="10"] .win{background:#f7f9fc;border-color:rgba(15,23,42,.14);box-shadow:0 18px 46px rgba(15,23,42,.14),inset 0 1px 0 rgba(255,255,255,.90)}
+html.light[data-look="10"] .win.focus{border-color:rgba(var(--acRGB),.6);box-shadow:0 22px 56px rgba(15,23,42,.18),0 0 0 1px rgba(var(--acRGB),.30)}
 html[data-look="10"] .tb{background:linear-gradient(180deg,#e8edf2 0,#b6c0ca 42%,#8f9aa6 52%,#c6cfd8 100%);border-bottom:1px solid rgba(0,0,0,.5);height:32px}
 html[data-look="10"] .rz.r,html[data-look="10"] .rz.l{top:32px}
 html[data-look="10"] .tb .tt{color:#14171b;font:600 12px/1 system-ui,sans-serif;letter-spacing:.01em}

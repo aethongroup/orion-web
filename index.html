@@ -4668,7 +4668,18 @@ function buildHomeGrid(){
      /* the widget column is anchored to the right edge and its left edge moves with the window, so the
         launcher's width is measured against it rather than fixed: a card must never sit on a tile. */
     }else{g.style.top=Math.round(edge-dr.top+14)+'px';g.style.maxWidth=''}
-    if(innerWidth>560){g.style.left='';g.style.right='';g.style.insetInlineStart='28px'}
+    /* a side rail owns a column of the screen, so the grid starts past the rail's measured edge. The
+       edges are physical because the rails are positioned physically (left:/right:), so this stays
+       right in a right-to-left layout too. */
+    var railEdge=dk?dk.getBoundingClientRect():null;
+    var railPos=document.documentElement.dataset.pos;
+    if(railEdge&&railPos==='left'){
+     g.style.insetInlineStart='';g.style.insetInlineEnd='';
+     g.style.left=Math.round(railEdge.right+12)+'px';g.style.right='12px';
+    }else if(railEdge&&railPos==='right'){
+     g.style.insetInlineStart='';g.style.insetInlineEnd='';
+     g.style.left='12px';g.style.right=Math.round(innerWidth-railEdge.left+12)+'px';
+    }else if(innerWidth>560){g.style.left='';g.style.right='';g.style.insetInlineStart='28px'}
     else{g.style.left='';g.style.right='';g.style.insetInlineStart=''}
    }
    /* The grid was just rebuilt, so its overflow may have just changed. Measured at 1280x691 with a
@@ -7161,6 +7172,13 @@ function stripMeasure(){
     const k=document.getElementById('mdock');
     const kb=k?Math.round(k.getBoundingClientRect().bottom):0;
     document.documentElement.style.setProperty('--dockB',kb+'px');
+    /* where a side rail ends, for the grid that has to start beside it: a rail on the left owns the
+       strip from its own left edge to its right edge, and the icon grid starts past that edge instead
+       of under it. Measured from the element, like the strip. */
+    const p2=document.documentElement.dataset.pos;
+    const kr=k?k.getBoundingClientRect():null;
+    document.documentElement.style.setProperty('--railR',(kr&&p2==='left'?Math.round(kr.right):0)+'px');
+    document.documentElement.style.setProperty('--railL',(kr&&p2==='right'?Math.round(kr.left):innerWidth)+'px');
   }catch(e){}
 }
 window.stripMeasure=stripMeasure;

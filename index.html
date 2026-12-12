@@ -433,6 +433,10 @@ html.light .bub{background:rgba(10,20,50,.07)}html.light .lm.u .bub{background:v
 .look{position:relative;height:64px;border-radius:12px;border:2px solid var(--line);overflow:hidden;color:#fff;font-size:.8em;font-weight:600;display:flex;align-items:flex-end;justify-content:center;padding:6px;background:none}
 .look span{position:relative;text-shadow:0 1px 4px #000}.look.on{border-color:var(--ac)}
 .ust{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);font-size:.88em}
+.updn{position:relative;display:flex;align-items:flex-start;gap:6px}
+.updn ul.ml{flex:1;min-width:0;margin:0}
+.updn:not(.open) ul.ml{max-height:1.45em;overflow:hidden}
+.updnb{padding:0 6px;min-height:0;line-height:1.2}
 .ust.available{background:rgba(255,180,84,.16)}.ust.current{background:rgba(61,220,151,.14)}.ust.error{background:rgba(255,95,109,.16)}.ust.checking{opacity:.7}
 .updb{background:var(--warn)!important;color:#241800!important;border-radius:10px;padding:2px 9px!important;font-weight:700;font-size:.8em;align-items:center}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -5308,11 +5312,12 @@ function renderUpdBox(e){
  if(IN_APP){
   const u=(upr.state==='ok'&&upr.value)||{};
   var row=function(k,v){return '<div class="kv"><span>'+esc(k)+'</span><span>'+esc(v==null||v===''?'-':String(v))+'</span></div>'};
-  e.innerHTML=row(t('installed'),'ORION '+VER+' · '+BUILD)+row(t('on_the_server'),(u.remoteVersion||'')+(u.remoteBuild?' · '+u.remoteBuild:''))+(u.when?row(t('on_the_server')+' · '+u.when,''):'')+(u.error?row('error',u.error):'')+'<div class="ust '+(u.state||'')+'" id="ust">'+esc(u.state||'')+'</div>';return}
+  e.innerHTML=row(t('installed'),'ORION '+VER+' · '+BUILD)+row(t('on_the_server'),(u.remoteVersion||'')+(u.remoteBuild?' · '+u.remoteBuild:'')+(u.when?' · '+u.when:''))+(u.error?row('error',u.error):'')+'<div class="ust '+(u.state||'')+'" id="ust">'+esc(u.state||'')+'</div>';return}
  /* The action comes before the notes, and this box carries no second Check now: the row directly
     above it in Settings is that button already, and with the notes list first the action fell below
     the fold of the screen the row lives in. */
- e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+UP.remote.build):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'?'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>')+'</div>':'')+(UP.state==='available'&&UP.remote.notes?'<ul class="ml">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul>':'');
+ e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+UP.remote.build):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'?'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>')+'</div>':'')+(UP.state==='available'&&UP.remote.notes?'<div class="updn'+(UP.notesOpen?' open':'')+'"><ul class="ml" id="updnl">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul><button class="btn sm updnb" id="ubn" aria-expanded="'+(UP.notesOpen?'true':'false')+'" aria-label="'+esc(t('s3_upd'))+'">'+(UP.notesOpen?'\u25B4':'\u25BE')+'</button></div>':'');
+ const nb=$('#ubn',e);if(nb)nb.onclick=()=>{UP.notesOpen=!UP.notesOpen;updUI()};
  const d=$('#ubd',e);if(d)d.onclick=()=>openExternal(UP.remote.exe.url);if(d&&UP.remote.exe.sha256)d.title='sha256 '+UP.remote.exe.sha256;const a=$('#uba',e);if(a)a.onclick=applyUpdate}
 async function applyUpdate(){
  if(IS_EXE)return;

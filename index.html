@@ -5309,8 +5309,11 @@ function renderUpdBox(e){
   const u=(upr.state==='ok'&&upr.value)||{};
   var row=function(k,v){return '<div class="kv"><span>'+esc(k)+'</span><span>'+esc(v==null||v===''?'-':String(v))+'</span></div>'};
   e.innerHTML=row(t('installed'),'ORION '+VER+' · '+BUILD)+row(t('on_the_server'),(u.remoteVersion||'')+(u.remoteBuild?' · '+u.remoteBuild:''))+(u.when?row(t('on_the_server')+' · '+u.when,''):'')+(u.error?row('error',u.error):'')+'<div class="ust '+(u.state||'')+'" id="ust">'+esc(u.state||'')+'</div>';return}
- e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+UP.remote.build):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'&&UP.remote.notes?'<ul class="ml">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul>':'')+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ubc" '+(UP.state==='checking'?'disabled':'')+'>'+esc(t('check_now'))+'</button>'+(UP.state==='available'?(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>'):'')+'</div>';
- $('#ubc',e).onclick=()=>checkUpdate(true);const d=$('#ubd',e);if(d)d.onclick=()=>openExternal(UP.remote.exe.url);if(d&&UP.remote.exe.sha256)d.title='sha256 '+UP.remote.exe.sha256;const a=$('#uba',e);if(a)a.onclick=applyUpdate}
+ /* The action comes before the notes, and this box carries no second Check now: the row directly
+    above it in Settings is that button already, and with the notes list first the action fell below
+    the fold of the screen the row lives in. */
+ e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+UP.remote.build):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'?'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>')+'</div>':'')+(UP.state==='available'&&UP.remote.notes?'<ul class="ml">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul>':'');
+ const d=$('#ubd',e);if(d)d.onclick=()=>openExternal(UP.remote.exe.url);if(d&&UP.remote.exe.sha256)d.title='sha256 '+UP.remote.exe.sha256;const a=$('#uba',e);if(a)a.onclick=applyUpdate}
 async function applyUpdate(){
  if(IS_EXE)return;
  const ok=await modal({title:t('update_orion'),lines:[t('orion_downloads_the_new_build_and_re'),t('your_files_notes_and_settings_stay_a'),t('open_windows_are_closed_by_the_resta')],ok:t('update_and_restart')});if(!ok)return;
@@ -6402,6 +6405,12 @@ info('mem','sys','s3_mem','memory ram',()=>navigator.deviceMemory?(numF(navigato
 info('disk','sys','s3_disk','storage disk',()=>S.disk.name+' · '+(S.disk.size>100000?fmtB(S.disk.size):numF(S.disk.size)+' GB'));
 info('upt','sys','s3_uptime','uptime',()=>fmtUp(upSec()));
 btn('upd','sys','s3_chk','update check',()=>checkUpdate(true),'s3_upd_d');
+/* The updater's own line, in the screen that already holds the update check. renderUpdBox wrote
+   into #updbox and nothing in the shell ever created that element, so the app's update state had
+   no surface: an updater with no reachable place to read it is the same as no updater, and it is
+   the kind of absence no red gate can report. The row shows the installed build, what the server
+   has, and the action when there is one. */
+custom('updbox','sys','s3_upd','update version build installed', 'updbox',null);
 btn('restart','sys','s3_restart','reboot',()=>reboot());
 btn('off','sys','s3_off','shutdown power',()=>powerOff());
 btn('reset','sys','s3_reset','factory reset erase',async()=>{
@@ -6746,9 +6755,10 @@ function rowHTML(c,showCat,grp){
   case 'keys':ctl='<div class="kb3">'+SC.map(s=>{const cur=kbKeys(s);return '<div class="kbr"><span>'+esc(t(s.label))+'</span><span class="kbs">'+cur.map(k=>'<button class="kbk" data-kb="'+s.id+'" data-k="'+esc(k)+'" dir="ltr">'+esc(k)+'</button>').join('')+'</span></div>'}).join('')+'</div>';break;
   case 'name':ctl='<div class="fl3"><input class="inp" id="st3nm" value="'+esc(S.user.full)+'" aria-label="'+lab+'"><button class="btn sm" data-bt="namesave">'+esc(t('s3_save'))+'</button></div>';break;
   case 'pw':ctl='<div class="fl3"><input class="inp" id="st3pw" type="password" autocomplete="new-password" aria-label="'+lab+'"><button class="btn sm" data-bt="pwsave">'+esc(t('s3_save'))+'</button></div>';break;
+  case 'updbox':ctl='<div class="upd3" id="updbox"></div>';break;
   case 'perm':ctl='<div class="pm3">'+[['camera','s3_p_cam'],['microphone','s3_p_mic'],['geolocation','s3_p_geo'],['notifications','s3_p_notif'],['clipboard-read','s3_p_clip']].map(p=>'<div class="pmr"><span>'+esc(t(p[1]))+'</span><b data-pm="'+p[0]+'">…</b></div>').join('')+'<button class="btn sm" data-bt="askperm">'+esc(t('s3_p_ask'))+'</button><div class="st3d">'+esc(t('s3_p_ask_d'))+'</div></div>';break;
  }
- return '<div class="st3row'+(c.type==='looks'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='mutes'||c.type==='lim'?' wide':'')+(grp?' grp':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
+ return '<div class="st3row'+(c.type==='looks'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='updbox'||c.type==='mutes'||c.type==='lim'?' wide':'')+(grp?' grp':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
 }
 function kbKeys(s){const m=(S.settings.mx||{}).kb||{};const over=m[s.id];return s.keys.map(k=>/^Ctrl\+Alt/.test(k)&&over?over:k)}
 function permState(n){return new Promise(r=>{try{navigator.permissions.query({name:n}).then(p=>r(p.state)).catch(()=>r('na'))}catch(e){r('na')}})}
@@ -6907,6 +6917,7 @@ function renderSettings3(w){
      if(!e.ctrlKey&&!e.altKey){toast(t('use_ctrl_or_alt_so_the_shortcut_neve'));return}
      const m=Object.assign({},(S.settings.mx||{}).kb||{});m[sid]=combo;mxset('kb',m);rebuildKB();w.render();toast(combo)};
    window.addEventListener('keydown',fin,true)});
+ try{updUI()}catch(e){}
  paintPerms(root);
  if(st.sec){const r=root.querySelector('[data-row="'+st.sec+'"]');if(r){r.classList.add('hl');r.scrollIntoView({block:'center'})}}
 }

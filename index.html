@@ -1534,6 +1534,44 @@ html:not(.light) body[class*="dk"] #mdock .mdk.foc:after{background:#fff}
    is the dot now, so that line goes with the rest of the colour. dk10's focused tile carries an accent tint, which
    is a tile state rather than the mark, and it is left alone. */
 body.dk9 #mdock .mdk.run{box-shadow:none}
+/* ===== running-state treatments. He asked for the running state to stop being a dot and to be a choice, so this
+   is its own axis, html[data-look="2"] body[data-run="1..10"], set from Settings > Dock & Top bar > running apps. It sits after every
+   dk direction on purpose: the dk layer repainted the old mark per style, which is how a change to the mark could
+   ship and never reach the default dock. One neutralising rule kills every variant's own mark first, then each
+   treatment draws in ink, glass or motion only - no accent, no hue. */
+html[data-look="2"] body[data-run] #mdock.shell-bar .mdk.run:after,html[data-look="2"] body[data-run] #mdock.shell-bar .mdk.foc:after{content:none!important}
+html[data-look="2"] body[data-run] #mdock.shell-bar .mdk.run{box-shadow:none}
+/* 1 the tile grows */
+html[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run{transform:scale(1.16)}
+html[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run:hover{transform:scale(1.3)}
+/* 2 a frosted glass plate behind the running tile */
+html[data-look="2"] body[data-run="2"] #mdock.shell-bar .mdk.run:before{content:"";position:absolute;inset:-3px;border-radius:calc(var(--dsz)*.3);background:rgba(255,255,255,.34);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 8px rgba(0,0,0,.16);z-index:-1}
+html:not(.light) html[data-look="2"] body[data-run="2"] #mdock.shell-bar .mdk.run:before{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.4)}
+/* 3 a liquid blob under the tile, the shape moving */
+html[data-look="2"] body[data-run="3"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:50%;bottom:-7px;width:22px;height:9px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,0) 72%);transform:translateX(-50%);border-radius:50%;animation:rs3 3.2s ease-in-out infinite}
+html:not(.light) html[data-look="2"] body[data-run="3"] #mdock.shell-bar .mdk.run:after{background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.8),rgba(255,255,255,0) 72%)}
+@keyframes rs3{0%,100%{border-radius:50% 50% 50% 50%;transform:translateX(-50%) scaleX(1)}33%{border-radius:60% 40% 45% 55%;transform:translateX(-52%) scaleX(1.12)}66%{border-radius:42% 58% 55% 45%;transform:translateX(-48%) scaleX(.94)}}
+@media (prefers-reduced-motion:reduce){html[data-look="2"] body[data-run="3"] #mdock.shell-bar .mdk.run:after{animation:none}}
+/* 4 the tile lifts */
+html[data-look="2"] body[data-run="4"] #mdock.shell-bar .mdk.run{transform:translateY(-5px);filter:drop-shadow(0 9px 12px rgba(0,0,0,.32))}
+html:not(.light) html[data-look="2"] body[data-run="4"] #mdock.shell-bar .mdk.run{filter:drop-shadow(0 9px 12px rgba(0,0,0,.6))}
+/* 5 a thin ink bar under the tile, full tile width */
+html[data-look="2"] body[data-run="5"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:1px;background:#000}
+html:not(.light) html[data-look="2"] body[data-run="5"] #mdock.shell-bar .mdk.run:after{background:#fff}
+/* 6 a glass tray the running tiles sit in */
+html[data-look="2"] body[data-run="6"] #mdock.shell-bar .mdk.run:before{content:"";position:absolute;inset:-5px -4px -6px;border-radius:calc(var(--dsz)*.32);background:rgba(255,255,255,.42);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 6px rgba(0,0,0,.10),0 3px 10px rgba(0,0,0,.14);z-index:-1}
+html:not(.light) html[data-look="2"] body[data-run="6"] #mdock.shell-bar .mdk.run:before{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px rgba(0,0,0,.45)}
+/* 7 a ring around the tile, ink only */
+html[data-look="2"] body[data-run="7"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;inset:0;border:2px solid #000;border-radius:calc(var(--dsz)*.26);background:none}
+html:not(.light) html[data-look="2"] body[data-run="7"] #mdock.shell-bar .mdk.run:after{border-color:#fff}
+/* 8 the glyph carries the state: the plate recedes and the glyph gains contrast */
+html[data-look="2"] body[data-run="8"] #mdock.shell-bar .mdk.run .ico img,html[data-look="2"] body[data-run="8"] #mdock.shell-bar .mdk.run img{filter:contrast(1.45) saturate(1.6) brightness(1.06);transform:scale(1.06)}
+/* 9 a corner mark, my own: two ink sides at the tile's top-left */
+html[data-look="2"] body[data-run="9"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:-2px;top:-2px;width:11px;height:11px;border-left:2px solid #000;border-top:2px solid #000;border-radius:4px 0 0 0}
+html:not(.light) html[data-look="2"] body[data-run="9"] #mdock.shell-bar .mdk.run:after{border-color:#fff}
+/* 10 twin ink ticks either side of the tile, my own */
+html[data-look="2"] body[data-run="10"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:-4px;top:50%;width:2px;height:12px;border-radius:1px;background:#000;transform:translateY(-50%);box-shadow:calc(var(--dsz) + 6px) 0 0 #000}
+html:not(.light) html[data-look="2"] body[data-run="10"] #mdock.shell-bar .mdk.run:after{background:#fff;box-shadow:calc(var(--dsz) + 6px) 0 0 #fff}
 
 /* ---- ten window chrome directions (same behaviour, only the frame) ---- */
 body.wx1 .win{border-radius:16px;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.30),0 2px 10px rgba(0,0,0,.16);background:var(--bg2)}
@@ -6731,6 +6769,7 @@ rng('minws','win','s3_minws','workspaces count',()=>mx('minws'),v=>{mxset('minws
 /* Dock */
 rng('dsize','dock','s3_dsize','dock icon size',()=>mx('dsize'),v=>mxset('dsize',v),36,64,2);
 custom('barstyle','dock','s3_bar','taskbar style','bars');
+custom('runstate','dock','s3_run','running apps','runbars');
 tg('hide','dock','s3_hide','auto hide',()=>mx('hide'),v=>mxset('hide',v?1:0));
 tg('badges','dock','s3_badges','badge counts',()=>mx('badges'),v=>mxset('badges',v?1:0));
 tg('mag','dock','s3_mag','magnify hover',()=>mx('mag'),v=>mxset('mag',v?1:0),'s3_mag_d');
@@ -7036,6 +7075,7 @@ function rowHTML(c,showCat,grp){
   case 'rng':{ctl='<div class="rng3"><input type="range" data-rg="'+c.id+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+c.get()+'" aria-label="'+lab+'"><b data-rv="'+c.id+'">'+c.get()+'</b></div>';break}
   case 'btn':ctl='<button class="btn sm" data-bt="'+c.id+'">'+lab+'</button>';break;
   case 'info':{const v=c.val?(typeof c.val==='function'?c.val():c.val):'';ctl='<span class="st3v" data-iv="'+c.id+'">'+esc(String(v))+'</span>';break}
+  case 'runbars':ctl='<div class="bars3">'+RUNSTATES.map(function(x){var on=(+(mx('rstyle'))||1)===x[0];return '<button class="br3'+(on?' on':'')+'" data-rsk="'+x[0]+'" aria-pressed="'+(on?'true':'false')+'"><b>'+x[0]+'</b><span class="brn">'+esc(isAr()?x[2]:x[1])+'</span></button>'}).join('')+'</div>';break;
   case 'bars':ctl='<div class="bars3">'+(window.AP_BARS||[]).map(function(x){var on=(+((S.settings.mx||{}).dstyle)||9)===x[0];return '<button class="br3'+(on?' on':'')+'" data-brk="'+x[0]+'" aria-pressed="'+(on?'true':'false')+'"><span class="brp" data-bar="'+x[0]+'"><i></i><i></i><i></i></span><b>'+x[0]+'</b><span class="brn">'+esc(isAr()?x[2]:x[1])+'</span></button>'}).join('')+'</div>';break;
   case 'looks':ctl='<div class="looks3">'+LOOKS.map(l=>'<button class="lk3 '+(S.settings.look===l.id?'on':'')+'" data-lk="'+l.id+'"><span class="lkw w'+l.wall+'"></span><b>'+esc(isAr()?l.ar:l.en)+'</b></button>').join('')+'</div>';break;
   case 'icons':ctl='<div id="iconfam" class="icf3"></div>';break;
@@ -7203,6 +7243,7 @@ function renderSettings3(w){
  root.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{setLook(b.dataset.lk);w.render();toast(t('theme_toast'))});
  root.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{setWall(+b.dataset.wl);w.render()});
    try{wmThumbs(root)}catch(e){}
+ root.querySelectorAll('[data-rsk]').forEach(b=>b.onclick=()=>{mxset('rstyle',+b.dataset.rsk);try{applyRunStyle()}catch(e){}w.render()});
  root.querySelectorAll('[data-brk]').forEach(b=>b.onclick=()=>{mxset('dstyle',+b.dataset.brk);try{renderDock()}catch(e){}try{skinAttrs&&skinAttrs()}catch(e){}w.render();toast(t('theme_toast'))});
  root.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{S.settings.accent=b.dataset.ac;window.__accUser=b.dataset.ac;try{window.orionAccentSet&&window.orionAccentSet(b.dataset.ac)}catch(e){}save();applyTheme();w.render()});
  root.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{const m=Object.assign({},mx('mute'));m[b.dataset.mu]=!m[b.dataset.mu];mxset('mute',m);b.classList.toggle('on',!m[b.dataset.mu]);b.setAttribute('aria-pressed',m[b.dataset.mu]?'false':'true')});
@@ -7299,6 +7340,9 @@ function ensureDock(){if($('#mdock'))return;const d=document.createElement('div'
  /* auto-hide */
  document.addEventListener('pointermove',e=>{if(!mx('hide'))return;const near=e.clientY>=innerHeight-6||d.matches(':hover');d.classList.toggle('away',!near&&!d.contains(document.activeElement))},true)}
 function dockApply(){const d=$('#mdock');if(!d)return;(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(clamp(18px,2.6vw,30px)*var(--dscale,1))')})();d.classList.toggle('away',!!mx('hide'));renderDock();if(typeof fitAll==='function')fitAll()}
+/* The running-state axis. One function sets it, one place reads it, so a dock direction can never paint over it. */
+var RUNSTATES=[[1,'Grow','تكبير'],[2,'Glass plate','لوح زجاج'],[3,'Liquid','سائل'],[4,'Lift','ارتفاع'],[5,'Ink bar','شريط حبر'],[6,'Glass tray','صينية زجاج'],[7,'Ring','حلقة'],[8,'Glyph','رمز'],[9,'Corner','زاوية'],[10,'Ticks','شرطتان']];
+function applyRunStyle(){document.body.dataset.run=String((+mx('rstyle'))||1)}
 function dockStyle(n){document.body.className=document.body.className.replace(/\bdk\d+\b/g,'').trim();document.body.classList.add('dk'+(n||1))}
 window.dockStyle=dockStyle;
 function renderDock(){const d=$('#mdock');if(!d)return;dockStyle(mx('dstyle')||1);
@@ -9042,7 +9086,7 @@ function shellRelocateTray(){const d=$('#mdock');if(!d)return;const tray=d.query
  const clock=d.querySelector('.tb-clock');const widget=$('#desktop > .widget');if(clock&&widget){clock.replaceChildren(widget);widget.classList.add('tb-clock-display')}
  if(tray&&!tray.querySelector('#tb-sound')){const b=document.createElement('button');b.id='tb-sound';b.className='tbtn';b.setAttribute('aria-label',t('qs_vol'));b.title=t('qs_vol');b.innerHTML=sv('vol',18);b.onclick=()=>{if(typeof toggleQS==='function')toggleQS();else openSettings('disp')};tray.prepend(b)}
 }
-renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();dockStyle(SKINBAR());d.classList.add('shell-bar');/* The launcher tile is the one tile the app-icon helper never made: it carries the ORION mark as a bare
+renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();dockStyle(SKINBAR());try{applyRunStyle()}catch(e){}d.classList.add('shell-bar');/* The launcher tile is the one tile the app-icon helper never made: it carries the ORION mark as a bare
    image, so under the plate it kept its own colours and read as the odd tile in the row. Wrapping it in
    the same .ico span the pins use gives every tile one structure and lets one rule serve them all. */
 (function(){const st=d.querySelector('.tb-start');const md=st&&st.querySelector('.mdk');if(!md)return;

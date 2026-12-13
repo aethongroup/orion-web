@@ -123,15 +123,13 @@ var Q=new URLSearchParams(location.search);
    paints the light value, a dark card the night one, both from the one table. Empty ?accent= means
    "ask accent.js"; a value there is a grading override. */
 var ACCENT=(Q.get('accent')||'');
+/* accent.js holds the accent as a hex and uses it as given, so the sheet paints that same hex on both cards.
+   It used to look the value up as a table row id, which stopped being true when a colour became a value. */
 function accentRgb(theme){
   if(ACCENT) return ACCENT;
-  var t=window.orionAccentTable?window.orionAccentTable():null;
-  if(!t||!t.length) return null;
-  var id=window.orionAccentChoice?window.orionAccentChoice():null, row=null;
-  for(var i=0;i<t.length;i++) if(t[i].n===Number(id)) row=t[i];
-  if(!row) for(var j=0;j<t.length;j++) if(t[j].n===17) row=t[j];
-  if(!row) row=t[0];
-  var m=parseInt(String(theme==='light'?row.light:row.night).slice(1),16);
+  var hex=window.orionAccent?window.orionAccent():null;
+  if(!hex||!/^#[0-9a-f]{6}$/i.test(hex)) return null;
+  var m=parseInt(String(hex).slice(1),16);
   return ((m>>16)&255)+','+((m>>8)&255)+','+(m&255);
 }
 var T=Q.get('t'), PAUSE=Q.get('pause')==='1';

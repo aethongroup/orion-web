@@ -5030,7 +5030,7 @@ const CMDS={
  apps:()=>Object.keys(APPDEF).join(' '),
  open:(a,i,w)=>{const x=a[0];if(!x)throw new Error('open: usage: open <app|file>');if(APPDEF[x]){openApp(x);return 'opened '+x}const p=norm(x,w.st.cwd);const n=need(node(p),x+': no such file');if(n.t==='d')openApp('files',{path:p});else openApp('edit',{path:p});return 'opened '+p},
  theme:a=>{if(!['dark','light'].includes(a[0]))throw new Error('usage: theme dark|light');S.settings.theme=a[0];try{__themeSrc='command';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();applyTheme();return 'theme: '+a[0]},
- accent:a=>{if(!/^#[0-9a-f]{6}$/i.test(a[0]||''))throw new Error('usage: accent #rrggbb');S.settings.accent=a[0];save();applyTheme();return 'accent: '+a[0]},
+ accent:a=>{if(!/^#[0-9a-f]{6}$/i.test(a[0]||''))throw new Error('usage: accent #rrggbb');S.settings.accent=a[0];try{window.orionAccentSet&&window.orionAccentSet(a[0])}catch(e){}save();applyTheme();return 'accent: '+a[0]},
  lang:a=>{if(!L[a[0]])throw new Error('usage: lang <code>');S.lang=a[0];save();applyLang();setTimeout(relangAll,0);return 'lang: '+a[0]},
  wallpaper:a=>{const n=+a[0];if(!(n>=1&&n<=4))throw new Error('usage: wallpaper 1-4');setWall(n-1);return 'wallpaper: '+n},
  reboot:()=>{setTimeout(reboot,400);return 'rebooting…'},poweroff:()=>{setTimeout(powerOff,400);return 'powering off…'},
@@ -5128,7 +5128,7 @@ const markImg=id=>'<img src="'+MARKS[id]+'" alt="" style="width:100%;height:100%
 Object.assign(APPDEF,{prod:{k:'a_prod',w:640,h:480,r:renderProduct}});
 L.en.a_prod='Product';L.ar.a_prod='منتج';
 const LOOKS=[{id:'orion',en:'Orion',ar:'أوريون',acc:'#7c8cff',wall:0},{id:'aurora',en:'Aurora',ar:'شفق',acc:'#3ddc97',wall:1},{id:'ember',en:'Ember',ar:'جمر',acc:'#ff8a5b',wall:2},{id:'void',en:'Void',ar:'فراغ',acc:'#dfe6ff',wall:3}];
-function setLook(id){const l=LOOKS.find(x=>x.id===id);if(!l)return;S.settings.look=id;S.settings.accent=l.acc;save();themeFx();applyTheme();setWall(l.wall)}
+function setLook(id){const l=LOOKS.find(x=>x.id===id);if(!l)return;S.settings.look=id;S.settings.accent=l.acc;try{window.orionAccentSet&&window.orionAccentSet(l.acc)}catch(e){}save();themeFx();applyTheme();setWall(l.wall)}
 function themeFx(){const h=document.documentElement;h.classList.add('tt');setTimeout(()=>h.classList.remove('tt'),450)}
 function setMode(m){S.settings.theme=m;try{__themeSrc='setting';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();themeFx();applyTheme()}
 /* ---------- modal with confirm gate ---------- */
@@ -6142,13 +6142,16 @@ try{window.__accSession=accentHex();if(typeof S!=='undefined'&&S&&S.settings)S.s
 function accApply(){try{
  if(typeof S==='undefined'||!S||!S.settings)return;
  var d=document.documentElement;
- var a=window.__accUser||window.__accSession||S.settings.accent||accentHex();
+ /* accent.js holds the accent record and is the only thing that applies it. This mirrors the record into the
+    shell's state; when there is no record yet, the session's colour seeds it. Nothing here writes --ac directly
+    while orionAccentSet exists, so no timer can put a second value back. */
+ var stored=null;try{stored=localStorage.getItem('orion.accent')}catch(e){}
+ var a=stored&&window.orionAccent?window.orionAccent():(window.__accUser||window.__accSession||S.settings.accent||accentHex());
  if(!/^#[0-9a-f]{6}$/i.test(a))a=accentHex();
  S.settings.accent=a;
+ if(window.orionAccentSet){window.orionAccentSet(a);return}
  d.style.setProperty('--ac',a);
  d.style.setProperty('--acRGB',accentRGB(a));
- var pf=window.orionAccentFill?window.orionAccentFill(a):null;
- if(pf){d.style.setProperty('--pri-ink',pf.ink);d.style.setProperty('--pri-a',pf.a);d.style.setProperty('--pri-b',pf.b)}
 }catch(e){}}
 accApply();
 document.addEventListener('DOMContentLoaded',accApply);
@@ -6629,6 +6632,9 @@ btn('reset','sys','s3_reset','factory reset erase',async()=>{
 /* Personalisation */
 seg('theme','pers','st_theme','dark light mode',()=>S.settings.theme,v=>{setMode(v);toast(t('theme_toast'))},[['dark','st_dark'],['light','st_light']]);
 custom('look','pers','s3_look','look shape theme','looks','s3_look_d');
+/* The accent swatches were rendered by the row switch but no row asked for them, so the control existed and
+   nobody could reach it while the session's colour came from elsewhere. One row, the six exact hexes. */
+custom('accent','pers','st_accent','accent colour color theme','accents','s3_look_d');
 custom('wall','pers','s3_wall','wallpaper background','walls');
 custom('iconfam','pers','icons','icons app art','icons');
 tg('sbnav','pers','s3_sbnav','settings sidebar colour category',()=>S.settings.sbnav!=='off',v=>{S.settings.sbnav=v?'on':'off';save();applyTheme()});
@@ -6971,7 +6977,7 @@ function rowHTML(c,showCat,grp){
   case 'updbox':ctl='<div class="upd3" id="updbox"></div>';break;
   case 'perm':ctl='<div class="pm3">'+[['camera','s3_p_cam'],['microphone','s3_p_mic'],['geolocation','s3_p_geo'],['notifications','s3_p_notif'],['clipboard-read','s3_p_clip']].map(p=>'<div class="pmr"><span>'+esc(t(p[1]))+'</span><b data-pm="'+p[0]+'">…</b></div>').join('')+'<button class="btn sm" data-bt="askperm">'+esc(t('s3_p_ask'))+'</button><div class="st3d">'+esc(t('s3_p_ask_d'))+'</div></div>';break;
  }
- return '<div class="st3row'+(c.type==='looks'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='updbox'||c.type==='mutes'||c.type==='lim'?' wide':'')+(grp?' grp':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
+ return '<div class="st3row'+(c.type==='looks'||c.type==='accents'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='updbox'||c.type==='mutes'||c.type==='lim'?' wide':'')+(grp?' grp':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
 }
 function kbKeys(s){const m=(S.settings.mx||{}).kb||{};const over=m[s.id];return s.keys.map(k=>/^Ctrl\+Alt/.test(k)&&over?over:k)}
 function permState(n){return new Promise(r=>{try{navigator.permissions.query({name:n}).then(p=>r(p.state)).catch(()=>r('na'))}catch(e){r('na')}})}
@@ -7119,7 +7125,7 @@ function renderSettings3(w){
  root.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{setWall(+b.dataset.wl);w.render()});
    try{wmThumbs(root)}catch(e){}
  root.querySelectorAll('[data-brk]').forEach(b=>b.onclick=()=>{mxset('dstyle',+b.dataset.brk);try{renderDock()}catch(e){}try{skinAttrs&&skinAttrs()}catch(e){}w.render();toast(t('theme_toast'))});
- root.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{S.settings.accent=b.dataset.ac;window.__accUser=b.dataset.ac;save();applyTheme();w.render()});
+ root.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{S.settings.accent=b.dataset.ac;window.__accUser=b.dataset.ac;try{window.orionAccentSet&&window.orionAccentSet(b.dataset.ac)}catch(e){}save();applyTheme();w.render()});
  root.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{const m=Object.assign({},mx('mute'));m[b.dataset.mu]=!m[b.dataset.mu];mxset('mute',m);b.classList.toggle('on',!m[b.dataset.mu]);b.setAttribute('aria-pressed',m[b.dataset.mu]?'false':'true')});
  root.querySelectorAll('[data-kb]').forEach(b=>b.onclick=()=>{
    const sid=b.dataset.kb;const k=b.dataset.k;if(!/^Ctrl\+Alt/.test(k)){toast(t('the_super_form_is_fixed_this_one_is'));return}

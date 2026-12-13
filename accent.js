@@ -77,7 +77,7 @@
  /* The ids are not a range: the table is the list. A record that names an id the table no longer has is
     not a choice any more, so it falls back to the default instead of painting a colour nobody can see. */
  function has(n){for(var i=0;i<T.length;i++)if(T[i].n===Number(n))return true;return false}
- function choice(){try{var v=parseInt(localStorage.getItem(KEY),10);if(has(v))return v}catch(e){}return DEF}
+ function choice(){return resolved().hex}
  /* Move a colour's lightness in HLS and keep its hue and saturation. Used for the soft partner and for the
     wallpaper orbs, so both are the chosen colour rather than a second palette nobody chose. */
  function shift(hex,dl){
@@ -120,9 +120,19 @@
   if(con(ink,other)<4.6)other=base;
   return {ink:ink,a:base,b:other,w:Math.round(Math.min(con(ink,base),con(ink,other))*100)/100};
  }
+ /* The accent in force is the hex in the record, used as given. The 48 rows are a palette of suggestions, not
+    a lookup: a colour a person chose is a value, and resolving it to the nearest row turned #d77bff into
+    #8e8cd8 and made the accent jump when a picker wrote one thing and this file read another. A record that
+    still holds a row number (older installs) is converted once to that row's hex for the current theme. */
  function resolved(){
-  var a=byId(choice()),th=isLight()?'light':'night',hex=th==='light'?a.light:a.night;
-  return {n:a.n,hex:hex,soft:shift(hex,th==='light'?-0.16:0.14),ink:th==='light'?(a.inkL||a.ink):a.ink,theme:th};
+  var th=isLight()?'light':'night',v=null;
+  try{v=localStorage.getItem(KEY)}catch(e){}
+  var hex=null;
+  if(v&&/^[0-9]+$/.test(v)){var r=byId(parseInt(v,10));hex=th==='light'?r.light:r.night;try{localStorage.setItem(KEY,hex)}catch(e){}}
+  else if(v&&/^#[0-9a-f]{6}$/i.test(String(v)))hex=String(v).toLowerCase();
+  if(!hex){var d=byId(DEF);hex=th==='light'?d.light:d.night}
+  var ink=con('#ffffff',hex)>=con('#1a1a1a',hex)?'#ffffff':'#1a1a1a';
+  return {n:nearest(hex).n,hex:hex,soft:shift(hex,th==='light'?-0.16:0.14),ink:ink,theme:th};
  }
  /* A hex that arrives from somewhere else - a look's own accent, the terminal's "accent #rrggbb" - is not a
     new colour and must not become a second source. It resolves to the nearest row in the table, so the
@@ -144,6 +154,7 @@
   var s=d?(l>0.5?d/(2-mx-mn):d/(mx+mn)):0;
   return {s:s,l:l};
  }
+ /* Display only: which row a hex is closest to, for the swatch's selected state. Never the value. */
  function nearest(hex){
   if(!/^#[0-9a-f]{6}$/i.test(String(hex||'')))return null;
   var src=hls(hex),t=String(hex).slice(1),tr=parseInt(t.slice(0,2),16),tg=parseInt(t.slice(2,4),16),tb=parseInt(t.slice(4,6),16);
@@ -163,12 +174,16 @@
   return best||T[0];
  }
  /* set() takes an id or a hex and is the only writer of the record. */
+ /* set() is the one writer of the accent record. A row id stores that row's hex for the current theme; a hex is
+    stored exactly as given, because a colour is a value. Every picker routes through here. */
  function set(v){
-  var row=(typeof v==='number'||/^[0-9]+$/.test(String(v)))?byId(v):nearest(v);
-  if(!row)return null;
-  try{localStorage.setItem(KEY,String(row.n))}catch(e){}
+  var th=isLight()?'light':'night',hex=null,row=null;
+  if(typeof v==='number'||/^[0-9]+$/.test(String(v))){row=byId(v);hex=th==='light'?row.light:row.night}
+  else if(/^#[0-9a-f]{6}$/i.test(String(v||'')))hex=String(v).toLowerCase();
+  if(!hex)return null;
+  try{localStorage.setItem(KEY,hex)}catch(e){}
   apply();
-  return {n:row.n,hex:resolved().hex};
+  return {n:row?row.n:nearest(hex).n,hex:hex};
  }
  function apply(){try{
   var d=document.documentElement,r=resolved();

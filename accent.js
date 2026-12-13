@@ -105,15 +105,33 @@
   return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];
  }
  function con(a,b){var x=lum(a),y=lum(b),hi=Math.max(x,y),lo=Math.min(x,y);return (hi+0.05)/(lo+0.05)}
+ /* White label first, as the Windows language does it: the accent keeps its hue and saturation and only its
+    lightness goes down, far enough that white clears 4.8 on the lighter end of the gradient. The floor is what
+    stops that from turning a pale yellow into a dark olive - below l=0.40 the colour has stopped being the
+    colour, so an accent that cannot carry white above the floor keeps its own brightness and takes the
+    near-black label instead. Which group a colour lands in is decided by measuring, not by its name. */
+ var FILL_FLOOR=0.40;
+ function lOf(hex){
+  var n=parseInt(String(hex).slice(1),16),r=((n>>16)&255)/255,g=((n>>8)&255)/255,b=(n&255)/255;
+  return (Math.max(r,g,b)+Math.min(r,g,b))/2;
+ }
  function fillFor(hex){
   if(!/^#[0-9a-f]{6}$/i.test(String(hex||'')))hex='#0078d4';
-  var ink=con('#ffffff',hex)>=con('#1a1a1a',hex)?'#ffffff':'#1a1a1a';
-  var base=hex;
-  if(con(ink,base)<4.8){
-   for(var st=0.02;st<=0.84;st+=0.02){
-    var up=shift(base,st),dn=shift(base,-st);
-    if(con(ink,up)>=4.8){base=up;break}
-    if(con(ink,dn)>=4.8){base=dn;break}
+  var ink='#ffffff', base=hex, ok=false;
+  var l0=lOf(hex), deepest=Math.max(0,Math.min(0.84,l0-FILL_FLOOR));
+  for(var st=0;st<=deepest+1e-9;st+=0.02){
+   var c=shift(hex,-st);
+   if(con('#ffffff',c)>=4.8){base=c;ok=true;break}
+  }
+  if(!ok){
+   ink=con('#ffffff',hex)>=con('#1a1a1a',hex)?'#ffffff':'#1a1a1a';
+   base=hex;
+   if(con(ink,base)<4.8){
+    for(var st2=0.02;st2<=0.84;st2+=0.02){
+     var up=shift(base,st2),dn=shift(base,-st2);
+     if(con(ink,up)>=4.8){base=up;break}
+     if(con(ink,dn)>=4.8){base=dn;break}
+    }
    }
   }
   var other=shift(base,ink==='#ffffff'?-0.12:0.12);

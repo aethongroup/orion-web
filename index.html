@@ -2022,7 +2022,7 @@ html.light #gmore{background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,va
    - the glass material comes from html[data-glass][data-bar] #mdock.shell-bar with !important.
    Everything below is scoped to body.dk9 on purpose: the other eleven looks are looks he did
    not ask about and must not change. */
-:root{--rs-dock-item:40px;--rs-dock-radius:8px;--rs-dock-pad:5px;--rs-dock-gap:7px;--rs-dock-blur:20px;--rs-dock-sat:1.5;--rs-icon-col:86px;--rs-icon-w:85px;--rs-icon-h:84px;--rs-icon-glyph:40px;--rs-icon-radius:5px;--rs-win-r:10px;--rs-win-shadow:3px 3px 20px 3px rgba(34,34,34,.19);--rs-bar-h:40px;--rs-bar-r:8px;--rs-bar-pad:12px}
+:root{--rs-dock-item:40px;--rs-dock-radius:8px;--rs-dock-pad:5px;--rs-dock-gap:7px;--rs-dock-blur:20px;--rs-dock-sat:1.5;--rs-icon-col:86px;--rs-icon-w:85px;--rs-icon-h:84px;--rs-icon-glyph:40px;--rs-icon-radius:5px;--rs-win-r:10px;--rs-win-shadow:3px 3px 20px 3px rgba(34,34,34,.19);--rs-bar-h:40px;--rs-bar-r:8px;--rs-bar-pad:12px;--rs-row-h:24px;--rs-row-pad:2px 8px}
 html[data-look="2"] body.dk9 #mdock.shell-bar{--dsz:var(--rs-dock-item)!important;padding:var(--rs-dock-pad);border-radius:var(--rs-dock-radius);gap:var(--rs-dock-gap);backdrop-filter:blur(var(--rs-dock-blur)) saturate(var(--rs-dock-sat))!important;-webkit-backdrop-filter:blur(var(--rs-dock-blur)) saturate(var(--rs-dock-sat))!important}
 html[data-look="2"] body.dk9 #mdock.shell-bar .mdk,html[data-look="2"] body.dk9 #mdock.shell-bar .tb-start .mdk,html[data-look="2"] body.dk9 #mdock.shell-bar .tb-pin{width:var(--rs-dock-item);height:var(--rs-dock-item);border-radius:calc(var(--rs-dock-radius) + 2px)}
 html[data-look="2"] .homegrid{grid-template-columns:repeat(auto-fill,var(--rs-icon-col))}
@@ -2030,6 +2030,7 @@ html[data-look="2"] .homegrid .hg{width:var(--rs-icon-w);min-height:var(--rs-ico
 html[data-look="2"]{--hg-ico:var(--rs-icon-glyph);--rs-spring:cubic-bezier(.14,1.02,.17,.03);--ease:var(--rs-spring);--dur-open:.32s;--dur-close:.24s}
 @keyframes rs-win-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 html[data-look="2"] .win{animation:rs-win-in .32s var(--rs-spring) both}
+html[data-look="2"] .win .st3c2{padding:var(--rs-row-pad);min-height:var(--rs-row-h)}
 html[data-look="2"] .homegrid .hg:active{transform:scale(.96)}
 </style>
 </head>

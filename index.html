@@ -3418,11 +3418,35 @@ html.light[data-look="10"] #updb .btn:not(.pri){--tx:#e9edf2;color:var(--tx)}
    take: look 7 paints a black button with a white border and look 8 a translucent white one over a dark window.
    Their own white label is what reads. Measured with the pale accents that produce a near-black label. */
 html[data-look="7"] .btn.pri,html[data-look="8"] .btn.pri{color:#fff}
-/* ...but only while their own dark fill is the one painting. Under the light theme the window is the theme's
-   light glass and their .btn fill follows it, so a white label sits on a light button: measured 1.06:1 on look 7
-   and about 1.0 on look 8. There the label takes the theme's ink. This is the light half those two looks do not
-   have yet; the palette pass gives them one and this rule goes away with it. */
-html.light[data-look="7"] .btn.pri,html.light[data-look="8"] .btn.pri{color:var(--tx)}
+/* ...but only while their own dark fill is the one painting. Look 8 paints rgba(255,255,255,.12) over the
+   window, so under the light theme its own fill is a light button and a white label measured about 1.0:1 there;
+   it takes the theme's ink instead. Look 7 is not in this rule any more: its buttons are the look's own #000 in
+   both themes (html[data-look="7"] .btn paints the background, so the accent fill never paints one) and the
+   theme's dark ink on that black measured 1.16:1. Lumping the two looks together was my error; the look's own
+   white is restored in the palette block below. */
+html.light[data-look="8"] .btn.pri{color:var(--tx)}
+/* ===== palette pass: every look owns its fill AND the ink that fill needs, in both themes. Each rule gives a
+   surface the look's own ink for the paint the look puts there; no paint changes and no other look moves.
+   Measured with one probe (composited fill luminance + WCAG ratio, every visible text node in the window, dock,
+   shelf and top bar) across twelve looks in both themes, before and after.
+   Look 7: every button is the look's #000 in both themes, so the label is the look's own #fff in both.
+     1.16:1 -> 21:1 on look 7 light; the theme's dark ink was the only thing wrong there.
+   Look 10: window buttons are the look's dark chip on the look's metal, so under the light theme they keep the
+     look's light ink #e9edf2 rather than the theme's dark: 1.59:1 -> 11.6:1. The top bar update chip is that same
+     metal under a !important light ink: #14171b -> 9.5:1 in the dark theme. The top bar search label sits on that
+     metal in both themes and was taking the theme's secondary ink (1.52:1 dark, 4.08:1 light): #2b3038 is the
+     first value in the look's own ink family that clears 4.5:1 on the metal's darkest band (4.64:1) and reads
+     11.3:1 on its lightest.
+   Look 5 under the light theme paints its window title bar black with the rest of its chrome, so the title takes
+     the look's light ink the body already has: 1.16:1 -> 19.3:1.
+   Look 6 under the dark theme keeps the look's light top bar (its palette is light in both themes), so its search
+     label takes the ink the light theme already gives that same fill: 2.99:1 -> 5.9:1. */
+html[data-look="7"] .btn{color:#fff}
+html.light[data-look="10"] .win .btn:not(.pri){color:#e9edf2}
+html[data-look="10"] #tupd{color:#14171b!important}
+html[data-look="10"] .tbq{color:#2b3038}
+html.light[data-look="5"] .win .tb .tt{color:#f4f5f7}
+html:not(.light)[data-look="6"] .tbq{color:#4b5878}
 /* ===== scrollbars: transparent track, thin rounded thumb, readable in both themes. Scrolling itself is untouched. */
 html{--sb:rgba(255,255,255,.22);--sbh:rgba(255,255,255,.34)}
 html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}

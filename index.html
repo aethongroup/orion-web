@@ -3397,7 +3397,33 @@ html.light .win .st3d,html.light .win .st3nav .st3c2:not(.on){color:var(--tx2)}
    the theme's dark ink - the body is what the look paints black, not the title.
    Both rules use only the look's own values on the surfaces the look paints; every other look keeps the theme's
    paint and the theme's ink. Measured with the same probe before and after, all twelve looks in both themes. */
-html:not(.light)[data-look="6"] .win{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 30%),var(--gr),rgba(231,234,240,var(--gwinl,.94))!important;border-color:rgba(255,255,255,.6)!important;--tx2:#4b5878}
+/* ===== look 6's dark half. The look paints every surface light - wall, top bar, dock, window, cards - so
+   under the dark theme it was a light look wearing the theme's dark ink, and the interim rule that rescued
+   that ink pinned the LIGHT window fill with !important. Measured on the served page: the dark window was
+   rgba(231,234,240,.94) at 0.821 against a light window's 0.938, and the desktop behind it was rgb(231,234,240)
+   in both themes, so the dark theme had no separation at all and no later fix could get past that line.
+   This replaces that rule rather than sitting beside it: the dark theme gets a real dark surface in the look's
+   own geometry (its 18px radius, its soft neumorphic shadows, inverted), and the ink moves with it in the same
+   change - #f2f4f8 on #14171c is 15.6:1, where the look's own #3c4457 on the same fill would be 1.9:1. */
+html:not(.light)[data-look="6"]{--bg:#0d0f13;--bg2:#14171c;--glass:rgba(18,21,26,.9);--glass2:rgba(22,25,31,.96);--line:rgba(255,255,255,.10);--tx:#f2f4f8;--tx2:#9aa4b4}
+html:not(.light)[data-look="6"] #wall{background:radial-gradient(ellipse at 20% 12%,#191d24 0,transparent 60%),radial-gradient(ellipse at 85% 85%,#151920 0,transparent 60%),#0d0f13!important;filter:none!important}
+html:not(.light)[data-look="6"] #wall svg.const{opacity:.10;filter:none}
+html:not(.light)[data-look="6"] .topbar{background:#14171c;border:0;box-shadow:0 6px 16px rgba(0,0,0,.5),0 -1px 0 rgba(255,255,255,.04);color:#f2f4f8}
+html:not(.light)[data-look="6"] .tbtn:active,html:not(.light)[data-look="6"] .tbtn.on{background:rgba(255,255,255,.08)}
+html:not(.light)[data-look="6"] .win{background:#14171c;border:0;border-radius:18px;box-shadow:14px 14px 34px rgba(0,0,0,.55),-8px -8px 24px rgba(255,255,255,.03)}
+html:not(.light)[data-look="6"] .win.focus{box-shadow:16px 16px 38px rgba(0,0,0,.6),-8px -8px 24px rgba(255,255,255,.04),0 0 0 2px rgba(var(--acRGB),.35)}
+html:not(.light)[data-look="6"] .tb{background:transparent;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:none}
+html:not(.light)[data-look="6"] .btn{background:#1b1f26;color:#f2f4f8;box-shadow:5px 5px 12px rgba(0,0,0,.5),-3px -3px 10px rgba(255,255,255,.04)}
+html:not(.light)[data-look="6"] .btn.pri{box-shadow:5px 5px 14px rgba(var(--acRGB),.35),-3px -3px 10px rgba(255,255,255,.05)}
+html:not(.light)[data-look="6"] .inp{background:#0f1216;color:#f2f4f8;box-shadow:inset 3px 3px 8px rgba(0,0,0,.55),inset -2px -2px 6px rgba(255,255,255,.04)}
+html:not(.light)[data-look="6"] .mcard{background:#14171c;box-shadow:inset 4px 4px 10px rgba(0,0,0,.5),inset -3px -3px 8px rgba(255,255,255,.04)}
+html:not(.light)[data-look="6"] #desktop #mxw .mwc{background:#14171c!important;border:0!important;box-shadow:inset 4px 4px 10px rgba(0,0,0,.5),inset -3px -3px 8px rgba(255,255,255,.04)!important}
+html:not(.light)[data-look="6"] #desktop #mdock.shell-bar{background:#14171c!important;border:0!important;box-shadow:0 -6px 16px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.04)!important}
+html:not(.light)[data-look="6"] .sbtn,html:not(.light)[data-look="6"] .lbtn{background:#14171c;border:0;box-shadow:8px 8px 18px rgba(0,0,0,.55),-6px -6px 16px rgba(255,255,255,.04)}
+html:not(.light)[data-look="6"] #surf[data-m="pill"]{background:#14171c;border:0;box-shadow:8px 8px 20px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.06)}
+html:not(.light)[data-look="6"] .frow,html:not(.light)[data-look="6"] .nrow,html:not(.light)[data-look="6"] .apphdr{border-color:rgba(255,255,255,.08)}
+html:not(.light)[data-look="6"] .calc .scr{background:#0f1216;box-shadow:inset 3px 3px 8px rgba(0,0,0,.55)}
+html:not(.light)[data-look="6"] .calc .keys button{background:#1b1f26;box-shadow:4px 4px 10px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)}
 html.light[data-look="5"] .win .wb,html.light[data-look="5"] .topbar,html.light[data-look="5"] #tbar,html.light[data-look="5"] #mdock,html.light[data-look="5"] #shelf{--tx:#f4f5f7;--tx2:#82868d;color:var(--tx)}
 /* The same split pair, found by sweeping every text node in all twelve looks in both themes. Each rule gives a
    surface the ink its own paint needs, from the look's own values, and nothing else moves.
@@ -3410,7 +3436,7 @@ html.light[data-look="5"] .win .wb,html.light[data-look="5"] .topbar,html.light[
    Look 10's update toast paints the theme's dark glass under the light theme while its buttons took the theme's
    dark ink, 1.2:1; the look's own #e9edf2 reads 12:1 there. Look 10's top bar is a light metal gradient and was
    never broken - the earlier reading of it used a colour average that ignored the gradient. */
-html[data-look="6"] .btn,html[data-look="6"] .btn.pri{color:#3c4457}
+html.light[data-look="6"] .btn,html.light[data-look="6"] .btn.pri{color:#3c4457}
 html.light[data-look="7"] .topbar,html.light[data-look="7"] .win .tb{--tx:#fff;--tx2:#c2c2c2;color:var(--tx)}
 html.light[data-look="8"] .topbar{--tx:#fff;--tx2:rgba(255,255,255,.74);color:var(--tx)}
 html.light[data-look="10"] #updb .btn:not(.pri){--tx:#e9edf2;color:var(--tx)}
@@ -3451,7 +3477,6 @@ html.light[data-look="10"] .win .btn:not(.pri){color:#e9edf2}
 html[data-look="10"] #tupd{color:#14171b!important}
 html[data-look="10"] .tbq{color:#2b3038}
 html.light[data-look="5"] .win .tb .tt{color:#f4f5f7}
-html:not(.light)[data-look="6"] .tbq{color:#4b5878}
 /* ===== scrollbars: transparent track, thin rounded thumb, readable in both themes. Scrolling itself is untouched. */
 html{--sb:rgba(255,255,255,.22);--sbh:rgba(255,255,255,.34)}
 html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}

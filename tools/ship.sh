@@ -159,7 +159,15 @@ node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url ht
 node tools/check-packs.mjs
 # check-framing is retired: products are no longer embedded (all frame:false), so it found zero
 # framed products and passed on that. check-products asks the question that still matters.
-node tools/check-products.mjs
+#
+# Exit 3 from it means a product could not be measured - the account or the edge refused to answer
+# (429/5xx on three attempts), not that the product is down. On 2026-12-13 that stopped a ship whose
+# only fault was sentrix answering 429 while every other product answered 200, and the run read as if
+# sentrix were dead. So the ship records it, carries on, and ends as could-not-measure rather than as
+# green: the page goes out, and the run still says a product was never seen. A 404 or a shell page
+# still exits 1 here and stops the ship, which is the difference that matters.
+UNMEASURED_PRODUCT=0
+node tools/check-products.mjs || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_PRODUCT=1; echo "ship: a product could not be measured (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
 # before the upload: every relative API path a page calls either has a handler in this tree or is the
 # installed host's own path, listed in tools/api-host-paths.json. A Pages site answers a missing
 # /api/<name> with its 404 document, which is HTML and looks alive, so nothing after the deploy can
@@ -338,3 +346,8 @@ git push "$SHIP_REMOTE" HEAD:main
 git push "$SHIP_REMOTE" "refs/tags/$TAG"
 beat "done: $TAG pushed"
 echo "ship: pushed the build commit and $TAG"
+if [ "${UNMEASURED_PRODUCT:-0}" = 1 ]; then
+  echo "COULD-NOT-RUN: the page shipped and one product was never measured (see check-products exit 3 above),"
+  echo "               so this run is neither a pass nor a red - it names what it could not see."
+  exit 3
+fi

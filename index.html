@@ -3385,6 +3385,19 @@ html.light .win,html.light #shelf,html.light #launcher,html.light #mdock,html.li
 html.light .win .st3k,html.light .win .st3c2,html.light .win .tt{color:var(--tx)}
 html.light .win .st3v{color:var(--tx2)}
 html.light .win .st3d,html.light .win .st3nav .st3c2:not(.on){color:var(--tx2)}
+/* A look owns its ink and its fill, or it owns neither. Two combinations split the pair, because look 6's palette
+   is light and look 5's is black and neither carries a theme variant, so the theme supplied one half each time.
+   Look 6 under the dark theme kept the look's slate ink and got the theme's dark window fill: its editor typed at
+   1.9:1 and its settings search sat at 1.92:1. Its window now wears the light fill its own palette names
+   (231,234,240 is its --bg2, with the same --gwinl the light theme uses), and its secondary ink takes the value
+   the light theme already gives that same fill (3.0:1 -> 6.6:1).
+   Look 5 under the light theme kept its black windows, dock, shelf and top bar and took the theme's dark ink: its
+   editor and settings search sat at 1.15:1, its dock labels at 1.17:1, its window title at 1.11:1. Those surfaces
+   keep the ink the look already names (#f4f5f7 / #82868d) where the look paints them black.
+   Both rules use only the look's own values on the surfaces the look paints; every other look keeps the theme's
+   paint and the theme's ink. Measured with the same probe before and after, all twelve looks in both themes. */
+html:not(.light)[data-look="6"] .win{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 30%),var(--gr),rgba(231,234,240,var(--gwinl,.94))!important;border-color:rgba(255,255,255,.6)!important;--tx2:#4b5878}
+html.light[data-look="5"] .win,html.light[data-look="5"] .topbar,html.light[data-look="5"] #tbar,html.light[data-look="5"] #mdock,html.light[data-look="5"] #shelf{--tx:#f4f5f7;--tx2:#82868d;color:var(--tx)}
 /* ===== scrollbars: transparent track, thin rounded thumb, readable in both themes. Scrolling itself is untouched. */
 html{--sb:rgba(255,255,255,.22);--sbh:rgba(255,255,255,.34)}
 html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}

@@ -34,7 +34,15 @@ git -C "$(dirname "$0")/.." archive "$SHA" | tar -x -C "$OUT"
 
 cd "$OUT"
 echo "deploy-preview: stamping"
-STAMP=$(node tools/stamp-build.mjs)
+# Exit 3 from the stamp means the bytes are already deployed and there was nothing to stamp (see ship.sh);
+# a preview of bytes that are already live has no work either, and says so instead of failing.
+PREVIEW_RC=0
+STAMP=$(node tools/stamp-build.mjs) || PREVIEW_RC=$?
+if [ "$PREVIEW_RC" = "3" ]; then
+  echo "deploy-preview: these bytes are already deployed, so there is nothing to preview - the sentence above names the build"
+  exit 0
+fi
+[ "$PREVIEW_RC" = "0" ] || exit "$PREVIEW_RC"
 echo "$STAMP"
 WANT=$(printf '%s' "$STAMP" | sed -n 's/.*index sha256 \([0-9a-f]*\).*/\1/p')
 BUILD=$(printf '%s' "$STAMP" | grep -o 'orion-web-v[0-9]*' | head -1)

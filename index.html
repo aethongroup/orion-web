@@ -2819,20 +2819,16 @@ html.light #desktop .dicon svg{filter:none}
 html.light .oic .oh{opacity:.46;stroke-width:3.9}
 .oic.sm .oh{display:none}
 /* settings sidebar: one tint per category so the list scans fast */
-.st3c2[data-cat="sys"]{--ia:#3b6ff5}
-.st3c2[data-cat="pers"]{--ia:#8b5cf6}
-.st3c2[data-cat="win"]{--ia:#0d9488}
-.st3c2[data-cat="dock"]{--ia:#d97706}
-.st3c2[data-cat="srch"]{--ia:#2563eb}
-.st3c2[data-cat="notif"]{--ia:#e11d48}
-.st3c2[data-cat="keys"]{--ia:#7c3aed}
-.st3c2[data-cat="files"]{--ia:#0284c7}
-.st3c2[data-cat="cap"]{--ia:#db2777}
-.st3c2[data-cat="disp"]{--ia:#ea580c}
-.st3c2[data-cat="acct"]{--ia:#9333ea}
-.st3c2[data-cat="acc"]{--ia:#0f766e}
-.st3c2[data-cat="app"]{--ia:#4f46e5}
-html.light .st3c2[data-cat="disp"]{--ia:#c2410c}
+/* ===== ink-only sidebar. Each Settings row carried its own hue - fourteen --ia values on .st3c2[data-cat],
+   read by both the glyph stroke and the wide soft halo behind it (the .oh group) - so the column was a row of
+   colours. He asked for shapes with no colour in his own words, twice, and the same direction stands for every
+   program. One rule now sets the whole column: a row added later inherits the ink instead of reintroducing a
+   hue. The halo is the device that carried the colour, so it goes, and the monoline glyph sits at the label's
+   own weight. Measured on the rendered sidebar: every glyph read its category colour before, every one reads
+   the theme's secondary ink after, and each is still distinguishable as itself at 18px (folder, bell, camera,
+   keyboard, keypad, monitor, sparkle). */
+.st3c2[data-cat]{--ia:var(--tx2)}
+.win .st3nav .oic .oh{display:none}
 /* Treatment A reaches the sidebar glyphs, not the labels: the nav icon takes the category tint and the
    word beside it keeps the text colour. Off (html[data-sbnav="off"]) puts every glyph on the one accent,
    which is treatment B; the row in Personalisation is what switches between them. */

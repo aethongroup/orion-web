@@ -134,15 +134,59 @@ jobs:
         id: guard
         shell: bash
         run: |
+          # What makes a commit a stamp commit is what it CHANGES, not who wrote it. The author check alone was
+          # defeated on 2026-12-13: a lane copied the CI identity out of tools/commit-build.sh, and its reskin was
+          # skipped as a stamp - a green run that deployed nothing. So the identity is only the cheap first
+          # question, and the answer comes from the diff.
           AUTHOR=$(git log -1 --format=%ae)
           echo "head commit $GITHUB_SHA authored by $AUTHOR"
-          if [ "$AUTHOR" = "dev@aethongroup.example" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "SKIP: this push is the build stamp commit a ship wrote after proving it was live."
-            echo "      Deploying it again would stamp a tree that is already served, so this run deploys nothing."
-          else
+          if [ "$AUTHOR" != "dev@aethongroup.example" ]; then
             echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "DEPLOY: not the CI identity."
+            exit 0
           fi
+          FILES=$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" 2>/dev/null) || FILES=""
+          if [ -z "$FILES" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "DEPLOY: this commit's file list could not be read (a shallow clone, a force-push or a parent that is gone), so it is not treated as a stamp."
+            exit 0
+          fi
+          echo "files this commit changes:"; printf '%s\n' "$FILES" | sed 's/^/  /'
+          # sw.js is NOT here on purpose: a service worker carries fetch logic, the precache list and routing.
+          # manifest.webmanifest and lang/index.json are NOT here either, decided by the generator owner on
+          # 2026-12-13: manifest.webmanifest is written by tools/make-app-icons.py, and lang/index.json is written
+          # by tools/lang_index.py and merged into by tools/provenance.py - both can change it for a reason that is
+          # not the stamp. Measured: lang/index.json already carries a content commit of its own, cc086f6, "The
+          # eight prog_bad_* labels the launcher shows for a program it could not load". A redundant deploy costs
+          # one build; a skipped real change costs the change.
+          OTHER=$(printf '%s\n' "$FILES" | grep -v -E '^(build\.json|version\.json|files\.txt|index\.html)$' | grep -c . || true)
+          if [ "$OTHER" != "0" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "DEPLOY: the CI identity changed source files, so this is not a stamp commit."
+            exit 0
+          fi
+          OLDID=$(git show "$GITHUB_SHA^:build.json" 2>/dev/null | sed -n 's/.*"build": *"\([^"]*\)".*/\1/p')
+          NEWID=$(git show "$GITHUB_SHA:build.json"  2>/dev/null | sed -n 's/.*"build": *"\([^"]*\)".*/\1/p')
+          echo "build id: ${OLDID:-?} -> ${NEWID:-?}"
+          if [ -z "$OLDID" ] || [ -z "$NEWID" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "DEPLOY: this commit's build id could not be read on one side, so it is not treated as a stamp."
+            exit 0
+          fi
+          if printf '%s\n' "$FILES" | grep -qx 'index\.html'; then
+            # The id must be the ONLY thing that changed on the line: strip it from both sides and compare what is
+            # left. Counting changed lines would say "changed" about every commit, because a diff always has a
+            # removed and an added line - that was wrong in the first draft of this rule and a fixture caught it.
+            REM=$(git diff "$GITHUB_SHA^" "$GITHUB_SHA" -- index.html | grep -E '^-[^-]' | sed -e 's/^-//' -e "s/${OLDID}//g" -e "s/${NEWID}//g" | sort)
+            ADD=$(git diff "$GITHUB_SHA^" "$GITHUB_SHA" -- index.html | grep -E '^\+[^+]' | sed -e 's/^+//' -e "s/${OLDID}//g" -e "s/${NEWID}//g" | sort)
+            if [ "$REM" != "$ADD" ]; then
+              echo "skip=false" >> "$GITHUB_OUTPUT"
+              echo "DEPLOY: index.html changed beyond the build id, so this is not a stamp commit."
+              exit 0
+            fi
+          fi
+          echo "skip=true" >> "$GITHUB_OUTPUT"
+          echo "SKIP: this push only wrote the build stamp a ship wrote after proving it was live."
 
       - name: The tree is the commit this run was created for
         if: steps.guard.outputs.skip != 'true'

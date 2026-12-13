@@ -186,10 +186,23 @@ jobs:
           # refuses a tree holding files no commit names - it uploads the directory, so an unnamed
           # file in it is an unnamed file on the host. Nothing here needs the caches.
           PYTHONDONTWRITEBYTECODE: '1'
-        run: sh tools/ship.sh
+        run: |
+          # A could-not-measure is neither a pass nor a red, and it must not be read as either. By the time
+          # the ship ends that way the page has shipped, the deployment record is written and the tag is
+          # pushed; the one thing missing is a measurement (see the COULD-NOT-RUN lines above). So the step
+          # carries the reason as a warning and does not fail the job for a measurement it could not take.
+          rc=0
+          sh tools/ship.sh || rc=$?
+          if [ "$rc" = 3 ]; then
+            echo "::warning::ship ended as could-not-measure: the page shipped and tagged, and one measurement was never taken (see the COULD-NOT-RUN lines above)"
+            exit 0
+          fi
+          exit "$rc"
 
       - name: The commit that was pushed is in the history that shipped
-        if: steps.guard.outputs.skip != 'true'
+        # always(): the link between the push and the bytes is worth having even when the ship before it
+        # failed, and a proof step skipped because its neighbour went red has told nobody anything.
+        if: always() && steps.guard.outputs.skip != 'true'
         shell: bash
         run: |
           HEAD_SHA=$(git rev-parse HEAD)

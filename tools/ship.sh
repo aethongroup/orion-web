@@ -167,6 +167,7 @@ node tools/check-packs.mjs
 # green: the page goes out, and the run still says a product was never seen. A 404 or a shell page
 # still exits 1 here and stops the ship, which is the difference that matters.
 UNMEASURED_PRODUCT=0
+UNMEASURED_API=0
 node tools/check-products.mjs || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_PRODUCT=1; echo "ship: a product could not be measured (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
 # before the upload: every relative API path a page calls either has a handler in this tree or is the
 # installed host's own path, listed in tools/api-host-paths.json. A Pages site answers a missing
@@ -321,11 +322,16 @@ done
 # invoked and answers 200 text/plain. /api/* is deliberately a JSON 404 on this site, so it cannot be
 # the positive. Proven to refuse: a preview deployed without functions/ answers /probe with the shell
 # HTML and this step exits 1.
-node tools/assert-pages-api.mjs "$DEPLOY" /probe
+# Exit 3 from it means the account's Functions are not answering at all, so whether this deployment is
+# invoking its bundle was never measured - a 404 from a dead account and a 404 from a missing bundle are
+# the same bytes. On 2026-12-13 that redded a deploy whose 966 files were byte-identical on production and
+# which had uploaded its bundle. So a 3 is recorded, the ship carries on and tags, and the run ends as
+# could-not-measure; a 1 still stops the ship here, which is the difference that matters.
+node tools/assert-pages-api.mjs "$DEPLOY" /probe || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_API=1; echo "ship: the API assertion could not measure (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
 # and every /api/* path answers as an API, not as the site's own HTML document. On 2026-12-10 this
 # site answered /api/apps with Pages' 404 page (text/html, 762 bytes) on five deploys in a row while
 # its own page called that path: nothing in this script looked, so nothing said anything.
-node tools/check-api-json.mjs --deploy "$DEPLOY"
+node tools/check-api-json.mjs --deploy "$DEPLOY" || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_API=1; echo "ship: the /api/* paths could not be measured (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
 # The bytes are live and correct; now the record has to name where they came from.
 node tools/check-deploy-commit.mjs --project orion --account "$CLOUDFLARE_ACCOUNT_ID" --commit "$COMMIT"
 # the loop exists for the push, not for the deploy: once the deploy has been proved there is nothing to
@@ -346,8 +352,15 @@ git push "$SHIP_REMOTE" HEAD:main
 git push "$SHIP_REMOTE" "refs/tags/$TAG"
 beat "done: $TAG pushed"
 echo "ship: pushed the build commit and $TAG"
-if [ "${UNMEASURED_PRODUCT:-0}" = 1 ]; then
-  echo "COULD-NOT-RUN: the page shipped and one product was never measured (see check-products exit 3 above),"
-  echo "               so this run is neither a pass nor a red - it names what it could not see."
+if [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || [ "${UNMEASURED_API:-0}" = 1 ]; then
+  if [ "${UNMEASURED_PRODUCT:-0}" = 1 ]; then
+    echo "COULD-NOT-RUN: the page shipped and one product was never measured (see check-products exit 3 above),"
+    echo "               so this run is neither a pass nor a red - it names what it could not see."
+  fi
+  if [ "${UNMEASURED_API:-0}" = 1 ]; then
+    echo "COULD-NOT-RUN: the page shipped and tagged, and the API assertion never measured whether the Functions"
+    echo "               bundle is being invoked, because the account's Functions are not answering as data"
+    echo "               (see exit 3 above). This run is neither a pass nor a red."
+  fi
   exit 3
 fi

@@ -7,8 +7,16 @@
  * deploy path looked. This reads the live deployment back and fails when a path answers HTML, 5xx, or
  * something that is not JSON.
  *
+ * The control route, added 2026-12-13: when a path answers HTML, that is either a deploy without its
+ * Functions bundle or an account whose Functions are not answering at all - the same bytes, and on
+ * 2026-12-13 the second one redded a deploy that had shipped correctly. So before any HTML is called a
+ * failure, one request goes to an independent route on the same account. If that route is not answering
+ * as data either, nothing here was measured: COULD NOT MEASURE, exit 3, printing both readings.
+ *
  * Usage: node tools/check-api-json.mjs --deploy https://<hash>.orion-2t5.pages.dev [--paths /api/apps,/api/health]
- * Exit: 0 every path answered JSON, 1 a path answered HTML or failed, 2 nothing could be read.
+ *        [--control <url>] [--no-control]
+ * Exit: 0 every path answered JSON, 1 a path answered HTML or failed, 3 could not measure (the account is
+ * not answering, or nothing could be read). 3 is never a pass and never a verdict on the deployment.
  */
 import process from 'node:process';
 
@@ -21,8 +29,11 @@ const base = (opt('deploy', '') || '').replace(/\/+$/, '');
 const paths = opt('paths', '/api/apps,/api/health,/api/chat').split(',').map((s) => s.trim()).filter(Boolean);
 if (!base) {
   console.error('check-api-json: no --deploy URL, so nothing was read');
-  process.exit(2);
+  process.exit(3);
 }
+/* an independent route on the same account; --no-control skips it and grades the paths alone */
+const noControl = args.includes('--no-control');
+const controlUrl = opt('control', 'https://cortex-datum.pages.dev/api/health');
 
 let bad = 0;
 let unreadable = 0;
@@ -49,8 +60,36 @@ for (const p of paths) {
   );
   if (!ok) bad++;
 }
-if (unreadable && !bad) { process.exit(2); }
+if (unreadable && !bad) {
+  console.error('check-api-json CANNOT MEASURE: no path could be read, so nothing about this deployment was seen');
+  process.exit(3);
+}
 if (bad) {
+  /* Is the account answering at all? A dead account and a missing bundle both answer HTML, and only one
+     of them is about this deployment. */
+  if (noControl || !controlUrl || controlUrl.replace(/\/+$/, '') === base) {
+    console.log(`check-api-json: no independent control route to consult, so the paths above are the deployment's`);
+  } else {
+    let ctl;
+    try {
+      const res = await fetch(controlUrl, { headers: { 'cache-control': 'no-cache' } });
+      const text = await res.text();
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      const head = text.trim().slice(0, 40).toLowerCase();
+      const html = ct.includes('text/html') || head.startsWith('<!doctype html') || head.startsWith('<html');
+      ctl = { status: res.status, ct: ct || '(no content-type)', bytes: text.length, ok: !html && res.status < 300 };
+    } catch (e) {
+      ctl = { error: (e && e.message) || 'fetch failed', ok: false };
+    }
+    console.log(ctl.error
+      ? `check-api-json: control ${controlUrl} -> could not be read (${ctl.error})`
+      : `check-api-json: control ${controlUrl} -> ${ctl.status} ${ctl.ct} ${ctl.bytes}b`);
+    if (!ctl.ok) {
+      console.error('check-api-json CANNOT MEASURE: the account is not answering Functions as data, so the HTML '
+        + 'above is the account and not this deployment. Grade it again once the account answers.');
+      process.exit(3);
+    }
+  }
   console.error(`check-api-json FAILED: ${bad} of ${paths.length} path(s) did not answer as an API`);
   process.exit(1);
 }

@@ -25,7 +25,9 @@
  * unaliased branch preview, or a throwaway project, and let cleanup never need a force.
  *
  * usage: node tools/assert-pages-api.mjs <base-url> [api-path] [--expect-json]
- * exit: 0 the path answered as data, 1 it did not, 3 the assertion itself could not be fetched or run
+ * exit: 0 the path answered as data, 1 it did not, 3 nothing was measured - the assertion could not be
+ * fetched or run, or the account's Functions are not answering so the path's answer says nothing about
+ * the deployment. 3 is never a pass and never a verdict on the deploy.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -33,8 +35,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 
-/* aethon-desktop, the commit that last touched tools/release/assert-pages-api.sh (2026-12-10T15:21:14Z). */
-const SHARED_REF = '46495e757b64a5d9a5c066cc49c07681aff6f139';
+/* aethon-desktop, the commit that last touched tools/release/assert-pages-api.sh (2026-12-13T15:25:44Z):
+ * the control route. It reads an independent route on the same account when the target does not answer
+ * as data, and ends as could-not-measure (3) instead of redding a deploy for an account-wide Functions
+ * outage - which is what happened to run 53 on this repository, whose bundle had been uploaded. */
+const SHARED_REF = 'b1f1ce96812868c0b71a6b09113b74de5f63b66f';
 const SCRIPT = 'tools/release/assert-pages-api.sh';
 const SUPPORT = 'tools/ci/require-binaries.sh';
 const TAKEN = 15000;

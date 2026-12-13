@@ -914,6 +914,7 @@
 /orion/index.html
 /requirements.txt
 /sw.js
+/tests/accent-pick.py
 /tests/fixtures/fraconly-open.js
 /tests/lang-boot-results.json
 /tests/lang-boot.html

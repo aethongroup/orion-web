@@ -1546,6 +1546,12 @@ html[data-look="2"] body[data-run] #mdock.shell-bar .mdk.run:after,html[data-loo
 html[data-look="2"] body[data-run] #mdock.shell-bar .mdk.run{box-shadow:none}
 /* 1 the tile grows */
 html[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run{transform:scale(1.16)}
+/* Grow is the default running state now, and a focused running tile is told apart by depth rather than by a mark:
+   the same size, a deeper shadow. A second size step was measured first and rejected - at scale 1.22 the focused
+   tile is 49px wide and its neighbour ends at 717 while its own box starts at 716, so it overlapped the running
+   tile beside it by a pixel. Depth costs no space and no ink. */
+html[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run.foc{filter:drop-shadow(0 5px 9px rgba(0,0,0,.38))}
+html:not(.light)[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run.foc{filter:drop-shadow(0 5px 10px rgba(0,0,0,.62))}
 html[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run:hover{transform:scale(1.3)}
 /* 2 a frosted glass plate behind the running tile */
 html[data-look="2"] body[data-run="2"] #mdock.shell-bar .mdk.run:before{content:"";position:absolute;inset:-3px;border-radius:calc(var(--dsz)*.3);background:rgba(255,255,255,.34);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 8px rgba(0,0,0,.16);z-index:-1}

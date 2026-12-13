@@ -2869,6 +2869,12 @@ html{--gr:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' w
    launcher is the only place that can know (orion-shell.py checks /dev/dri/renderD*), so it says
    so on the URL and the shell copies it onto <html data-gpu>. No attribute means no GPU, which is
    the safe side: the floor is a look, the thin fill on a machine without a blur is a defect. */
+/* The failure direction is deliberate: when the answer is not known the fill falls to the heavier
+   glass, never the lighter. Unreadable text is worse than a surface that reads a little solid, so a
+   machine is promoted to the design's thin fill only on positive evidence - a render node - and it
+   is never left there by default. The thin half is unverified on real hardware: no machine with a
+   render node has been photographed with the blur applying, so if a GPU machine reads solid, the
+   detection was optimistic rather than the look being wrong. */
 html[data-gpu="1"][data-glass="1"]{--gwin:.50;--gwinl:.68}
 html[data-gpu="1"][data-glass="2"]{--gwin:.70;--gwinl:.88}
 html[data-gpu="1"][data-glass="3"]{--gwin:.52;--gwinl:.70}

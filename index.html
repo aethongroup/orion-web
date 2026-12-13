@@ -1539,7 +1539,10 @@ body.dk9 #mdock .mdk.run{box-shadow:none}
    dk direction on purpose: the dk layer repainted the old mark per style, which is how a change to the mark could
    ship and never reach the default dock. One neutralising rule kills every variant's own mark first, then each
    treatment draws in ink, glass or motion only - no accent, no hue. */
-html[data-look="2"] body[data-run] #mdock.shell-bar .mdk.run:after,html[data-look="2"] body[data-run] #mdock.shell-bar .mdk.foc:after{content:none!important}
+/* The neutraliser has no !important on purpose: the treatments below set the same pseudo-element and win by coming
+   later, and an !important here would silently beat every one of them - which is exactly how four of the first ten
+   treatments rendered nothing at all. */
+html[data-look="2"] body[data-run] #mdock.shell-bar .mdk.run:after,html[data-look="2"] body[data-run] #mdock.shell-bar .mdk.foc:after{content:none}
 html[data-look="2"] body[data-run] #mdock.shell-bar .mdk.run{box-shadow:none}
 /* 1 the tile grows */
 html[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run{transform:scale(1.16)}
@@ -1548,7 +1551,7 @@ html[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run:hover{transform
 html[data-look="2"] body[data-run="2"] #mdock.shell-bar .mdk.run:before{content:"";position:absolute;inset:-3px;border-radius:calc(var(--dsz)*.3);background:rgba(255,255,255,.34);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 8px rgba(0,0,0,.16);z-index:-1}
 html:not(.light) html[data-look="2"] body[data-run="2"] #mdock.shell-bar .mdk.run:before{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.4)}
 /* 3 a liquid blob under the tile, the shape moving */
-html[data-look="2"] body[data-run="3"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:50%;bottom:-7px;width:22px;height:9px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,0) 72%);transform:translateX(-50%);border-radius:50%;animation:rs3 3.2s ease-in-out infinite}
+html[data-look="2"] body[data-run="3"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:50%;bottom:2px;width:26px;height:11px;background:radial-gradient(52% 50% at 46% 54%,rgba(0,0,0,.72),rgba(0,0,0,0) 74%);transform:translateX(-50%);border-radius:62% 38% 46% 54%;animation:rs3 3.2s ease-in-out infinite}
 html:not(.light) html[data-look="2"] body[data-run="3"] #mdock.shell-bar .mdk.run:after{background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.8),rgba(255,255,255,0) 72%)}
 @keyframes rs3{0%,100%{border-radius:50% 50% 50% 50%;transform:translateX(-50%) scaleX(1)}33%{border-radius:60% 40% 45% 55%;transform:translateX(-52%) scaleX(1.12)}66%{border-radius:42% 58% 55% 45%;transform:translateX(-48%) scaleX(.94)}}
 @media (prefers-reduced-motion:reduce){html[data-look="2"] body[data-run="3"] #mdock.shell-bar .mdk.run:after{animation:none}}
@@ -1556,21 +1559,21 @@ html:not(.light) html[data-look="2"] body[data-run="3"] #mdock.shell-bar .mdk.ru
 html[data-look="2"] body[data-run="4"] #mdock.shell-bar .mdk.run{transform:translateY(-5px);filter:drop-shadow(0 9px 12px rgba(0,0,0,.32))}
 html:not(.light) html[data-look="2"] body[data-run="4"] #mdock.shell-bar .mdk.run{filter:drop-shadow(0 9px 12px rgba(0,0,0,.6))}
 /* 5 a thin ink bar under the tile, full tile width */
-html[data-look="2"] body[data-run="5"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:1px;background:#000}
+html[data-look="2"] body[data-run="5"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:5px;right:5px;bottom:4px;height:3px;border-radius:2px;background:#000}
 html:not(.light) html[data-look="2"] body[data-run="5"] #mdock.shell-bar .mdk.run:after{background:#fff}
 /* 6 a glass tray the running tiles sit in */
 html[data-look="2"] body[data-run="6"] #mdock.shell-bar .mdk.run:before{content:"";position:absolute;inset:-5px -4px -6px;border-radius:calc(var(--dsz)*.32);background:rgba(255,255,255,.42);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 6px rgba(0,0,0,.10),0 3px 10px rgba(0,0,0,.14);z-index:-1}
 html:not(.light) html[data-look="2"] body[data-run="6"] #mdock.shell-bar .mdk.run:before{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px rgba(0,0,0,.45)}
 /* 7 a ring around the tile, ink only */
-html[data-look="2"] body[data-run="7"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;inset:0;border:2px solid #000;border-radius:calc(var(--dsz)*.26);background:none}
+html[data-look="2"] body[data-run="7"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;inset:2px;border:3px solid #000;border-radius:calc(var(--dsz)*.22);background:none}
 html:not(.light) html[data-look="2"] body[data-run="7"] #mdock.shell-bar .mdk.run:after{border-color:#fff}
 /* 8 the glyph carries the state: the plate recedes and the glyph gains contrast */
 html[data-look="2"] body[data-run="8"] #mdock.shell-bar .mdk.run .ico img,html[data-look="2"] body[data-run="8"] #mdock.shell-bar .mdk.run img{filter:contrast(1.45) saturate(1.6) brightness(1.06);transform:scale(1.06)}
 /* 9 a corner mark, my own: two ink sides at the tile's top-left */
-html[data-look="2"] body[data-run="9"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:-2px;top:-2px;width:11px;height:11px;border-left:2px solid #000;border-top:2px solid #000;border-radius:4px 0 0 0}
+html[data-look="2"] body[data-run="9"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-left:3px solid #000;border-top:3px solid #000;border-radius:6px 0 0 0}
 html:not(.light) html[data-look="2"] body[data-run="9"] #mdock.shell-bar .mdk.run:after{border-color:#fff}
 /* 10 twin ink ticks either side of the tile, my own */
-html[data-look="2"] body[data-run="10"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:-4px;top:50%;width:2px;height:12px;border-radius:1px;background:#000;transform:translateY(-50%);box-shadow:calc(var(--dsz) + 6px) 0 0 #000}
+html[data-look="2"] body[data-run="10"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:4px;top:50%;width:3px;height:18px;border-radius:2px;background:#000;transform:translateY(-50%);box-shadow:calc(var(--dsz) - 11px) 0 0 #000}
 html:not(.light) html[data-look="2"] body[data-run="10"] #mdock.shell-bar .mdk.run:after{background:#fff;box-shadow:calc(var(--dsz) + 6px) 0 0 #fff}
 
 /* ---- ten window chrome directions (same behaviour, only the frame) ---- */

@@ -1520,6 +1520,20 @@ body.dk10 #mdock .mdk.foc{background:rgba(var(--acRGB),.24);box-shadow:inset 0 0
 body.dk10 #mdock .mdk.run:after{display:block}
 body.dk10 #mdock .msep{display:none}
 body.dk10 #mdock .msep2{display:block;width:14px;background:none}
+/* ===== the running mark, once, after the ten dock directions. Every dk variant repainted the mark in its own
+   width, colour and shadow, so a mark set in the base rules was always painted over by the direction actually in
+   use - which is how a 5px ink dot shipped and the default dock still drew a 16px accent line. This rule carries
+   one class more than any dk variant, so it wins over all ten and the next direction inherits the mark instead of
+   repainting it: a 5px dot, pure black on the light theme and pure white on the dark, and focused the same ink at
+   9px so a running app and a focused app never read as the same mark. */
+body[class*="dk"] #mdock .mdk.run:after{content:"";position:absolute;left:50%;top:auto;bottom:-6px;width:5px;height:5px;border-radius:50%;background:#000;box-shadow:none;transform:translateX(-50%)}
+body[class*="dk"] #mdock .mdk.foc:after{left:50%;top:auto;bottom:-6px;width:9px;height:9px;border-radius:50%;background:#000;box-shadow:none;transform:translateX(-50%)}
+html:not(.light) body[class*="dk"] #mdock .mdk.run:after{background:#fff}
+html:not(.light) body[class*="dk"] #mdock .mdk.foc:after{background:#fff}
+/* dk9 expresses the running state twice: the dot, and a 3px accent line inset into the tile's bottom edge. The mark
+   is the dot now, so that line goes with the rest of the colour. dk10's focused tile carries an accent tint, which
+   is a tile state rather than the mark, and it is left alone. */
+body.dk9 #mdock .mdk.run{box-shadow:none}
 
 /* ---- ten window chrome directions (same behaviour, only the frame) ---- */
 body.wx1 .win{border-radius:16px;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.30),0 2px 10px rgba(0,0,0,.16);background:var(--bg2)}

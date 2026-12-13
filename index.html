@@ -93,7 +93,7 @@ button{cursor:pointer}
 .hidden{display:none!important}
 svg{display:block}
 /* boot */
-#boot{background:#000;color:#cfd8ff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:calc(14px + env(safe-area-inset-top)) 14px 14px}
+#boot{background:#000;color:#cfd8ff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:calc(14px + var(--sa-t)) 14px 14px}
 #boot .bios{display:flex;flex-direction:column;gap:6px}
 #boot pre{margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.5}
 #boot .ok{color:var(--ok)}
@@ -103,7 +103,7 @@ svg{display:block}
 .bydatum{font-size:11px;letter-spacing:.3em;color:var(--tx2);text-transform:uppercase}
 .pbar{width:min(220px,60vw);height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
 .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:4px;transition:width .25s}
-.skip{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:0;text-align:center;font-size:11px;color:#6b7694}
+.skip{position:absolute;bottom:calc(14px + var(--sa-b));inset-inline:0;text-align:center;font-size:11px;color:#6b7694}
 /* wallpapers */
 html.light .wall{background-color:#eef2fb}
 .wall{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#07090f}
@@ -137,7 +137,7 @@ html.light .inp{background:rgba(255,255,255,.7)}
 /* installer */
 #installer{background:#06080f}
 #installer .wall{opacity:.9}
-.inst{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+.inst{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(10px + var(--sa-t)) 10px calc(10px + var(--sa-b))}
 .icard{width:min(880px,100%);height:min(600px,100%);display:flex;overflow:hidden;background:var(--glass2)}
 .iside{width:210px;padding:22px 16px;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:rgba(0,0,0,.18)}
 .iside .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
@@ -195,16 +195,16 @@ html.light .inp{background:rgba(255,255,255,.7)}
    inset, BACKGROUND may extend into it. A full-bleed bar therefore starts at 0, grows by the inset and
    pads its content past it - correct, not a defect. A floating object (a pill, a card) has edges, so
    the whole object moves below the inset. Measured 2026-12-10 at 360x740 with 47/34 insets. */
-.topbar{position:absolute;inset-inline:0;top:0;height:calc(var(--topbar) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:flex;align-items:center;justify-content:space-between;padding-inline:8px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:9000;font-size:.82em}
+.topbar{position:absolute;inset-inline:0;top:0;height:calc(var(--topbar) + var(--sa-t));padding-top:var(--sa-t);display:flex;align-items:center;justify-content:space-between;padding-inline:8px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:9000;font-size:.82em}
 .topbar .l,.topbar .r{display:flex;align-items:center;gap:6px;min-width:0}
 .topbar .l .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;color:var(--tx2)}
 .tbtn{background:none;border:0;border-radius:8px;padding:4px 7px;min-height:28px;display:flex;align-items:center;gap:5px}
 .tbtn:active,.tbtn.on{background:rgba(255,255,255,.12)}
 .clock{font-variant-numeric:tabular-nums;font-weight:600}
-.ampm{font-size:1.15em;font-weight:500;line-height:.72;vertical-align:.02em;margin-inline-start:.12em;letter-spacing:0}.widget{position:absolute;inset-inline-start:22px;top:calc(var(--topbar) + 34px + env(safe-area-inset-top));pointer-events:none;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.ampm{font-size:1.15em;font-weight:500;line-height:.72;vertical-align:.02em;margin-inline-start:.12em;letter-spacing:0}.widget{position:absolute;inset-inline-start:22px;top:calc(var(--topbar) + 34px + var(--sa-t));pointer-events:none;text-shadow:0 2px 20px rgba(0,0,0,.4)}
 .widget .big{font-size:56px;font-weight:200;letter-spacing:-.02em;line-height:1}
 .widget .dt{color:var(--tx2);margin-top:4px}
-.dock{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100vw - 12px);display:flex;gap:6px;padding:7px 8px;z-index:9000;overflow-x:auto;scrollbar-width:none;border-radius:20px}
+.dock{position:absolute;bottom:calc(8px + var(--sa-b));left:50%;transform:translateX(-50%);max-width:calc(100vw - 12px);display:flex;gap:6px;padding:7px 8px;z-index:9000;overflow-x:auto;scrollbar-width:none;border-radius:20px}
 .dock::-webkit-scrollbar{display:none}
 .dk{position:relative;flex:none;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.06);display:grid;place-items:center;padding:0}
 .dk:active{transform:scale(.92)}
@@ -245,18 +245,18 @@ html.light .inp{background:rgba(255,255,255,.7)}
 .rz.bl{background:none}
 .rz.bl:after{left:7px;border-left:2px solid var(--tx2);border-radius:0 0 0 4px}
 /* launcher */
-#launcher{position:absolute;inset:0;z-index:9500;background:rgba(5,7,14,.55);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);display:flex;flex-direction:column;align-items:center;padding:calc(var(--topbar) + 24px + env(safe-area-inset-top)) 16px 90px}
+#launcher{position:absolute;inset:0;z-index:9500;background:rgba(5,7,14,.55);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);display:flex;flex-direction:column;align-items:center;padding:calc(var(--topbar) + 24px + var(--sa-t)) 16px 90px}
 #launcher .sb{width:min(420px,100%)}
 .lgrid{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 8px;width:min(560px,100%);overflow:auto}
 .lapp{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.78em;padding:4px}
 .lapp .ico{width:58px;height:58px;border-radius:16px}
-.lpow{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px}
+.lpow{position:absolute;bottom:calc(14px + var(--sa-b));display:flex;gap:8px}
 /* modal / toast */
 #modal{position:absolute;inset:0;z-index:9800;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}
 .mbox{width:min(360px,100%);padding:20px;background:var(--glass2)}
 .mbox h3{margin:0 0 6px}.mbox p{margin:0 0 10px;color:var(--tx2);font-size:.92em}
 .mbox .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-#toasts{position:absolute;inset-inline:0;top:calc(var(--topbar) + 8px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:6px;z-index:9900;pointer-events:none}
+#toasts{position:absolute;inset-inline:0;top:calc(var(--topbar) + 8px + var(--sa-t));display:flex;flex-direction:column;align-items:center;gap:6px;z-index:9900;pointer-events:none}
 .toast{padding:8px 14px;border-radius:20px;font-size:.84em;animation:tin .25s}
 @keyframes tin{from{opacity:0;transform:translateY(-8px)}}
 #menu{position:absolute;z-index:9700;min-width:170px;padding:6px}
@@ -333,7 +333,7 @@ html[data-look=aurora]{--r:18px}html[data-look=ember]{--r:10px}html[data-look=vo
 html.light[data-look=void]{--glass:rgba(255,255,255,.9);--line:rgba(0,0,0,.28)}
 html.tt *,html.tt{transition:background-color .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)!important}
 .dock,#launcher{display:none!important}
-#bar{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));height:48px;z-index:9000;pointer-events:none;touch-action:none}
+#bar{position:absolute;left:0;right:0;bottom:calc(10px + var(--sa-b));height:48px;z-index:9000;pointer-events:none;touch-action:none}
 #bar>*{pointer-events:auto}
 .sbtn,.lbtn{position:absolute;bottom:0;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;padding:0;transition:opacity .2s,transform .3s var(--spring)}
 .sbtn{inset-inline-start:10px}.lbtn{inset-inline-end:10px}
@@ -368,7 +368,7 @@ html[dir=rtl] #surf{transform:translateX(-50%)}
 .verbs{display:flex;gap:8px;flex-wrap:wrap}
 /* shelf */
 #shelfbg{position:absolute;inset:0;z-index:9050;background:rgba(0,0,0,.25)}
-#shelf{position:absolute;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-height:calc(100% - 90px);z-index:9100;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;animation:shin .34s var(--spring);box-shadow:0 20px 60px rgba(0,0,0,.5);background:var(--glass2)}
+#shelf{position:absolute;left:8px;right:8px;bottom:calc(66px + var(--sa-b));max-height:calc(100% - 90px);z-index:9100;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;animation:shin .34s var(--spring);box-shadow:0 20px 60px rgba(0,0,0,.5);background:var(--glass2)}
 #shelf.out{animation:shout .22s var(--ease) forwards}
 @keyframes shin{from{transform:translateY(40px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 @keyframes shout{to{transform:translateY(40px) scale(.96);opacity:0}}
@@ -482,7 +482,7 @@ html.light .bub{background:rgba(10,20,50,.07)}html.light .lm.u .bub{background:v
 #lpill[data-k=listen] .pd{background:var(--bad)}#lpill[data-k=wait] .pd{background:var(--warn)}#lpill[data-k=speak] .pd{background:var(--ok)}
 #lpill .tm{color:var(--tx2);font-variant-numeric:tabular-nums;font-size:.85em}
 @keyframes pulse2{50%{transform:scale(1.5);opacity:.5}}
-#appr{position:absolute;inset:0;z-index:9700;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px 12px calc(76px + env(safe-area-inset-bottom))}
+#appr{position:absolute;inset:0;z-index:9700;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px 12px calc(76px + var(--sa-b))}
 #appr.out{opacity:0;transition:opacity .16s}
 .acard{width:min(400px,100%);padding:16px;background:var(--glass2);animation:mpop .26s var(--spring);box-shadow:0 20px 60px rgba(0,0,0,.55)}
 .acard.gate{border-color:rgba(255,95,109,.5)}
@@ -493,7 +493,7 @@ html.light .bub{background:rgba(10,20,50,.07)}html.light .lm.u .bub{background:v
 kbd{font:11px ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 5px;opacity:.7}
 @media(pointer:coarse){kbd{display:none}}
 /* ===== setup variants ===== */
-#vbadge{position:fixed;z-index:99999;top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#fff;color:#000;font:700 13px/1 system-ui;letter-spacing:.12em;padding:6px 12px;border-radius:14px;pointer-events:none;opacity:.92}
+#vbadge{position:fixed;z-index:99999;top:calc(6px + var(--sa-t));left:50%;transform:translateX(-50%);background:#fff;color:#000;font:700 13px/1 system-ui;letter-spacing:.12em;padding:6px 12px;border-radius:14px;pointer-events:none;opacity:.92}
 .ictr,.iprog{display:none}
 @keyframes sIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
 html[dir=rtl] .imain.stepin .ibody{animation-name:sInR}
@@ -506,7 +506,7 @@ html[dir=rtl] .imain.stepin .ibody{animation-name:sInR}
 /* 2 full-screen steps */
 #installer[data-v="2"] .inst{padding:0}
 #installer[data-v="2"] .icard{width:100%;height:100%;border-radius:0;border:0;background:rgba(5,8,16,.55);flex-direction:column}
-#installer[data-v="2"] .iside{width:auto;flex-direction:row;background:none;border:0;padding:calc(26px + env(safe-area-inset-top)) 18px 0;justify-content:flex-start}
+#installer[data-v="2"] .iside{width:auto;flex-direction:row;background:none;border:0;padding:calc(26px + var(--sa-t)) 18px 0;justify-content:flex-start}
 #installer[data-v="2"] .iside .brand{display:none}
 #installer[data-v="2"] .iside .steps{display:flex;flex-direction:row;gap:4px;width:100%}
 #installer[data-v="2"] .istep{flex:1;padding:0;height:4px;border-radius:2px;background:rgba(255,255,255,.14)!important;overflow:hidden}
@@ -516,13 +516,13 @@ html[dir=rtl] .imain.stepin .ibody{animation-name:sInR}
 #installer[data-v="2"] .ibody{padding:34px 22px 10px}
 #installer[data-v="2"] .ibody h2{font-size:2em;line-height:1.15;margin:0 0 8px}
 #installer[data-v="2"] .imain.stepin .ibody{animation:sIn .36s var(--ease) both}
-#installer[data-v="2"] .ifoot{padding:12px 18px calc(18px + env(safe-area-inset-bottom))}
+#installer[data-v="2"] .ifoot{padding:12px 18px calc(18px + var(--sa-b))}
 #installer[data-v="2"] .ifoot .btn.pri{flex:1;min-height:48px;border-radius:14px}
 #installer[data-v="2"] #bCancel,#installer[data-v="2"] #bBack{border:0;background:none}
 /* 3 left rail */
 #installer[data-v="3"] .inst{padding:0}
 #installer[data-v="3"] .icard{width:100%;height:100%;border-radius:0;border:0;flex-direction:row;background:rgba(5,8,16,.6)}
-#installer[data-v="3"] .iside{width:58px;padding:calc(18px + env(safe-area-inset-top)) 0 18px;align-items:center;background:rgba(0,0,0,.35);border-inline-end:1px solid var(--line);gap:0}
+#installer[data-v="3"] .iside{width:58px;padding:calc(18px + var(--sa-t)) 0 18px;align-items:center;background:rgba(0,0,0,.35);border-inline-end:1px solid var(--line);gap:0}
 #installer[data-v="3"] .iside .brand{margin-bottom:14px}.iside .brand b{display:none}
 #installer[data-v="3"] .iside .steps{flex-direction:column;gap:0;align-items:center}
 #installer[data-v="3"] .istep{padding:0;flex-direction:column;background:none!important;position:relative;height:36px;width:28px;align-items:center}
@@ -532,7 +532,7 @@ html[dir=rtl] .imain.stepin .ibody{animation-name:sInR}
 #installer[data-v="3"] .istep.done::after{background:var(--ok)}
 #installer[data-v="3"] .istep i{width:24px;height:24px;font-size:11px;z-index:1}
 #installer[data-v="3"] .istep.on i{box-shadow:0 0 0 5px rgba(var(--acRGB),.25)}
-#installer[data-v="3"] .ictr{display:block;padding:calc(18px + env(safe-area-inset-top)) 18px 0;font:600 12px ui-monospace,monospace;color:var(--tx2);letter-spacing:.15em}
+#installer[data-v="3"] .ictr{display:block;padding:calc(18px + var(--sa-t)) 18px 0;font:600 12px ui-monospace,monospace;color:var(--tx2);letter-spacing:.15em}
 #installer[data-v="3"] .ictr span{color:var(--ac2)}
 #installer[data-v="3"] .imain.stepin .ibody{animation:sUp .34s var(--ease) both}
 #installer[data-v="3"] .ibody{padding:10px 16px}
@@ -549,7 +549,7 @@ html[dir=rtl] .imain.stepin .ibody{animation-name:sInR}
 #installer[data-v="5"] .iside{display:none}
 #installer[data-v="5"] .inst{padding:0}
 #installer[data-v="5"] .icard{width:100%;height:100%;border-radius:0;border:0;flex-direction:column;background:rgba(5,8,16,.5)}
-#installer[data-v="5"] .iprog{display:block;padding:calc(34px + env(safe-area-inset-top)) 22px 14px}
+#installer[data-v="5"] .iprog{display:block;padding:calc(34px + var(--sa-t)) 22px 14px}
 #installer[data-v="5"] .iprog b{display:block;font-size:4.2em;line-height:1;font-weight:800;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em}
 #installer[data-v="5"] .ipb{height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin:10px 0 6px;overflow:hidden}
 #installer[data-v="5"] .ipb i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .5s var(--ease)}
@@ -562,30 +562,30 @@ html[dir=rtl] .imain.stepin .ibody{animation-name:sInR}
 #installer[data-v="6"] .iside{display:none}
 #installer[data-v="6"] .inst{padding:0}
 #installer[data-v="6"] .icard{width:100%;height:100%;border-radius:0;border:0;background:#000;backdrop-filter:none;flex-direction:column}
-#installer[data-v="6"] .ictr{display:block;padding:calc(40px + env(safe-area-inset-top)) 26px 0;font:400 13px ui-monospace,monospace;color:#777;letter-spacing:.2em}
+#installer[data-v="6"] .ictr{display:block;padding:calc(40px + var(--sa-t)) 26px 0;font:400 13px ui-monospace,monospace;color:#777;letter-spacing:.2em}
 #installer[data-v="6"] .ibody{padding:22px 26px}
 #installer[data-v="6"] .ibody h2{font-size:2.3em;font-weight:300;letter-spacing:-.02em;margin:0 0 6px}
 #installer[data-v="6"] .opt,#installer[data-v="6"] .net,#installer[data-v="6"] .int{background:none;border:0;border-bottom:1px solid #222;border-radius:0}
 #installer[data-v="6"] .opt.on,#installer[data-v="6"] .net.sel,#installer[data-v="6"] .net.on{background:none;border-bottom-color:#fff}
 #installer[data-v="6"] .btn{background:none;border:0;border-bottom:1px solid #444;border-radius:0}
 #installer[data-v="6"] .btn.pri{background:#fff;color:#000;border:0;border-radius:2px}
-#installer[data-v="6"] .ifoot{padding:12px 26px calc(22px + env(safe-area-inset-bottom))}
+#installer[data-v="6"] .ifoot{padding:12px 26px calc(22px + var(--sa-b))}
 #installer[data-v="6"] .imain{flex:1;display:flex;flex-direction:column;min-height:0}
 #installer[data-v="6"] .imain.stepin .ibody{animation:sFade .5s both}
 #installer[data-v="6"] .bigbar{height:2px;border-radius:0}.imain .ibody{flex:1;overflow:auto}
 /* no sidebar, any variant */
 #installer .iside{display:none!important}
-#installer .ictr{display:block!important;padding:calc(14px + env(safe-area-inset-top)) 22px 0;font:600 12px system-ui;color:var(--tx2);letter-spacing:.06em;text-align:start}
+#installer .ictr{display:block!important;padding:calc(14px + var(--sa-t)) 22px 0;font:600 12px system-ui;color:var(--tx2);letter-spacing:.06em;text-align:start}
 #installer .ictr i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
 #installer .ictr i b{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
 #installer .icard{flex-direction:column!important}
 #installer[data-v="1"] .icard{width:min(720px,100%)}
-#installer[data-v="3"] .ictr{font-size:34px;font-weight:200;letter-spacing:-.02em;color:var(--tx);padding-top:calc(30px + env(safe-area-inset-top))}
+#installer[data-v="3"] .ictr{font-size:34px;font-weight:200;letter-spacing:-.02em;color:var(--tx);padding-top:calc(30px + var(--sa-t))}
 #installer[data-v="3"] .ictr i{height:1px;background:var(--line)}
 #installer[data-v="4"] .ictr{text-align:center}
 #installer[data-v="4"] .ictr i{width:60%;margin:8px auto 0}
 #installer[data-v="5"] .ictr{display:none!important}
-#installer[data-v="2"] .ictr{padding-top:calc(26px + env(safe-area-inset-top))}
+#installer[data-v="2"] .ictr{padding-top:calc(26px + var(--sa-t))}
 .dm{display:inline-block;width:14px;height:14px;vertical-align:-3px;margin-inline-end:6px}.dm svg{width:100%;height:100%}
 /* variants 7-10 */
 @keyframes aur{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
@@ -606,16 +606,16 @@ html[dir=rtl] .imain.stepin .ibody{animation-name:sInR}
 #installer[data-v="8"] .ibody{overflow:auto;flex:1}
 #installer[data-v="9"] .icard{width:100%;height:100%;border-radius:0;border:0;background:transparent;backdrop-filter:none}
 #installer[data-v="9"] .imain{display:flex;flex-direction:column;height:100%}
-#installer[data-v="9"] .ictr{background:radial-gradient(120% 140% at 50% 0%,rgba(var(--acRGB),.45),transparent 70%);padding:calc(36px + env(safe-area-inset-top)) 22px 26px;font-size:40px;font-weight:800;letter-spacing:-.03em;color:#fff}
+#installer[data-v="9"] .ictr{background:radial-gradient(120% 140% at 50% 0%,rgba(var(--acRGB),.45),transparent 70%);padding:calc(36px + var(--sa-t)) 22px 26px;font-size:40px;font-weight:800;letter-spacing:-.03em;color:#fff}
 #installer[data-v="9"] .ictr i{height:5px;margin-top:14px}
 #installer[data-v="9"] .ibody{flex:1;overflow:auto;background:var(--glass2);backdrop-filter:blur(24px);border-radius:28px 28px 0 0;padding:22px;margin-top:-14px;border-top:1px solid var(--line)}
-#installer[data-v="9"] .ifoot{background:var(--glass2);backdrop-filter:blur(24px);padding:10px 18px calc(16px + env(safe-area-inset-bottom))}
+#installer[data-v="9"] .ifoot{background:var(--glass2);backdrop-filter:blur(24px);padding:10px 18px calc(16px + var(--sa-b))}
 #installer[data-v="9"] .imain.stepin .ictr{animation:sFade .5s both}#installer[data-v="9"] .imain.stepin .ibody{animation:sheet .4s var(--spring) both}
 #installer[data-v="10"]{background:#05060d}
 #installer[data-v="10"] .wall{filter:blur(30px) saturate(1.6);transform:scale(1.3);animation:aur 18s ease infinite}
 #installer[data-v="10"] .icard{width:min(560px,100%);height:100%;border-radius:0;border:0;background:rgba(6,8,18,.35);backdrop-filter:blur(8px);margin:0 auto}
 #installer[data-v="10"] .imain{display:flex;flex-direction:column;height:100%}
-#installer[data-v="10"] .ictr{padding-top:calc(30px + env(safe-area-inset-top))}
+#installer[data-v="10"] .ictr{padding-top:calc(30px + var(--sa-t))}
 #installer[data-v="10"] .ictr i{height:2px;overflow:visible;position:relative}
 #installer[data-v="10"] .ictr i b{box-shadow:0 0 14px var(--ac2);position:relative}
 #installer[data-v="10"] .ictr i b::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px var(--ac2)}
@@ -625,13 +625,13 @@ html[dir=rtl] .imain.stepin .ibody{animation-name:sInR}
 #installer[data-v="10"] .imain.stepin .ibody>*:nth-child(2){animation-delay:.08s}#installer[data-v="10"] .imain.stepin .ibody>*:nth-child(3){animation-delay:.16s}#installer[data-v="10"] .imain.stepin .ibody>*:nth-child(n+4){animation-delay:.24s}
 #installer[data-v="10"] .opt,#installer[data-v="10"] .net,#installer[data-v="10"] .int{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;backdrop-filter:blur(10px)}
 #installer[data-v="10"] .btn.pri{border-radius:999px;animation:glow 2.4s ease infinite;min-height:46px}
-#installer[data-v="10"] .ifoot{padding:12px 22px calc(20px + env(safe-area-inset-bottom))}
-#installer[data-v="7"] .ifoot,#installer[data-v="8"] .ifoot{padding:12px 18px calc(18px + env(safe-area-inset-bottom))}
+#installer[data-v="10"] .ifoot{padding:12px 22px calc(20px + var(--sa-b))}
+#installer[data-v="7"] .ifoot,#installer[data-v="8"] .ifoot{padding:12px 18px calc(18px + var(--sa-b))}
 #installer[data-v="7"] .imain,#installer[data-v="7"] .icard{display:flex;flex-direction:column}#installer[data-v="7"] .imain{flex:1;min-height:0}#installer[data-v="7"] .ibody{flex:1;overflow:auto;padding:22px}
 
 /* ===== polish pass: light theme, badge, desktop measures, v6 editorial ===== */
-#vbadge{position:fixed;z-index:99999;top:calc(3px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#000;font:800 10px/1 system-ui;letter-spacing:.16em;padding:4px 9px;border-radius:8px;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}
-body:has(#vbadge) #installer[data-v] .ictr{padding-top:calc(42px + env(safe-area-inset-top))!important}
+#vbadge{position:fixed;z-index:99999;top:calc(3px + var(--sa-t));left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#000;font:800 10px/1 system-ui;letter-spacing:.16em;padding:4px 9px;border-radius:8px;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+body:has(#vbadge) #installer[data-v] .ictr{padding-top:calc(42px + var(--sa-t))!important}
 html.light #installer[data-v="2"] .icard{background:rgba(255,255,255,.74)}
 html.light #installer[data-v="3"] .icard{background:rgba(255,255,255,.84)}
 html.light #installer[data-v="5"] .icard{background:rgba(255,255,255,.72)}
@@ -788,7 +788,7 @@ html:not(.light)[data-look="2"]{--glass:rgba(22,26,42,.40);--glass2:rgba(28,33,5
 html.light[data-look="2"]{--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14)}
 html[data-look="2"] #wall{filter:blur(6px) saturate(1.5);transform:scale(1.06)}
 html[data-look="2"] #wall svg.const{opacity:.25}
-html[data-look="2"] .topbar{inset-inline:16px;top:calc(14px + env(safe-area-inset-top));height:42px;padding-top:0;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,24,40,.42);backdrop-filter:blur(34px) saturate(1.6);-webkit-backdrop-filter:blur(34px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.28);padding-inline:10px}
+html[data-look="2"] .topbar{inset-inline:16px;top:calc(14px + var(--sa-t));height:42px;padding-top:0;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,24,40,.42);backdrop-filter:blur(34px) saturate(1.6);-webkit-backdrop-filter:blur(34px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.28);padding-inline:10px}
 html[data-look="2"] .widget{top:calc(var(--topbar) + 46px);inset-inline-start:30px}
 html[data-look="2"] .widget .big{font-weight:100;font-size:64px}
 html[data-look="2"] #bar{height:64px;bottom:14px}
@@ -1248,7 +1248,7 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 @media(max-width:700px){.csg{grid-template-columns:1fr}#spot{top:8vh}}
 /* ===== ORION mix 4: dock; the 0.2 bar parts are retired ===== */
 #bar:not(.open) #surf,#bar:not(.open) .sbtn,#bar:not(.open) .lbtn{display:none!important}
-#mdock{--dsz:48px;position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:flex;align-items:flex-end;gap:8px;padding:8px 12px;border-radius:calc(var(--dsz)*.5);max-width:calc(100vw - 16px);overflow:visible;transition:transform .25s var(--ease,ease),opacity .25s}
+#mdock{--dsz:48px;position:absolute;left:50%;bottom:calc(10px + var(--sa-b));transform:translateX(-50%);z-index:9000;display:flex;align-items:flex-end;gap:8px;padding:8px 12px;border-radius:calc(var(--dsz)*.5);max-width:calc(100vw - 16px);overflow:visible;transition:transform .25s var(--ease,ease),opacity .25s}
 /* The dock is a pill of app tiles, not a bar. Measured on the reference at 848 wide: the dock is a
    floating pill about 22% of the screen wide, tiles about 22px with ~6px between them, a full radius and
    its own padding, sitting clear of the bottom edge. What ORION had was a 97%-wide strip carrying a
@@ -1866,12 +1866,12 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
    and the two widgets the narrow side panel hides are shown again here. */
 @media (max-width:560px){
   .mxw{display:flex;flex-direction:column;align-items:stretch;gap:8px;
-       top:calc(var(--topbar) + 10px + env(safe-area-inset-top));bottom:auto;
+       top:calc(var(--topbar) + 10px + var(--sa-t));bottom:auto;
        inset-inline:14px;width:auto;max-width:none;z-index:3}
   .mxw .mwc{white-space:normal}
   body.narrowside .mxw #mwsys,body.narrowside .mxw #mxnote{display:block}
   /* the home grid: four columns of labelled tiles under the top bar, the widget stack below it */
-  .homegrid{position:absolute;left:12px;right:12px;top:calc(var(--topbar) + 10px + env(safe-area-inset-top));
+  .homegrid{position:absolute;left:12px;right:12px;top:calc(var(--topbar) + 10px + var(--sa-t));
     display:grid;grid-template-columns:repeat(4,1fr);gap:var(--hg-gy-m) var(--hg-gx-m);z-index:2;pointer-events:auto}
   /* the desktop wallpaper is dark in every theme, but light theme makes the page text dark, so the
      labels inherited a colour that vanished into the wallpaper. They carry their own colour here. */
@@ -1880,14 +1880,14 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
   .homegrid .hg span{color:var(--tx);text-shadow:0 1px 2px rgba(0,0,0,.55)}
   .homegrid .hg img,.homegrid .hg svg{width:40px;height:40px;display:block}
   /* variant 1: the tiles own the top of the screen, the widget stack sits above the dock */
-  #mxw{top:auto!important;bottom:calc(50px + env(safe-area-inset-bottom) + 12px)!important}
+  #mxw{top:auto!important;bottom:calc(50px + var(--sa-b) + 12px)!important}
   .homegrid .hg span{font-size:10.5px;line-height:1.15;text-align:center;max-width:74px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;unicode-bidi:plaintext}
   .homegrid .hg:active{opacity:.7}
 }
 @media (min-width:561px){
   /* the same tiles on a wide screen: a pointer-sized grid anchored top-left, the widget cards stay bottom-right */
-  .homegrid{display:grid;position:absolute;inset-inline-start:28px;inset-inline-end:auto;top:calc(56px + 28px + env(safe-area-inset-top));
+  .homegrid{display:grid;position:absolute;inset-inline-start:28px;inset-inline-end:auto;top:calc(56px + 28px + var(--sa-t));
     width:auto;max-width:min(664px,calc(100% - 48px));
     /* the grid ends above the dock, not behind it: at 1280x800 the last category row sat under the
        bar and five apps could not be clicked at all. Bounded to the dock's own height, and it scrolls
@@ -1896,7 +1896,7 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
        box ended four pixels above the dock's top edge, so the row the box cut landed four pixels above
        the bar and read as tiles behind it - the ISO frame showed exactly that. A cut row has to be
        visibly above the bar to read as "scroll for more" instead of "the bar is covering this". */
-    bottom:calc(var(--dockh, 96px) + 26px + env(safe-area-inset-bottom));
+    bottom:calc(var(--dockh, 96px) + 26px + var(--sa-b));
     overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px;scrollbar-width:thin;
     grid-template-columns:repeat(auto-fill,104px);gap:var(--hg-gy) var(--hg-gx);justify-items:center}
   .homegrid .hg{padding:8px 4px;border-radius:12px;color:var(--tx)}
@@ -1961,7 +1961,7 @@ html.light[data-look="1"] #shelf{border-color:rgba(10,20,50,.20)}</style>
    stray widget, and a chevron pinned to one column edge breaks when the column count changes with the
    window. The mask softens all four sides so this is a fade and not a dark panel sitting on the wallpaper,
    and it only paints while the grid really has a row below the fold. */
-#gmore{position:absolute;left:12px;right:12px;bottom:calc(218px + env(safe-area-inset-bottom));height:40px;display:none;align-items:flex-end;justify-content:center;pointer-events:none;opacity:0;transition:opacity .18s ease;color:#fff;z-index:4;
+#gmore{position:absolute;left:12px;right:12px;bottom:calc(218px + var(--sa-b));height:40px;display:none;align-items:flex-end;justify-content:center;pointer-events:none;opacity:0;transition:opacity .18s ease;color:#fff;z-index:4;
   /* The hint is the grid's bottom edge, so it wears the panel's own material - the same glass the dock and
      the top bar use - and its box ends on that edge. It used to be a masked fade with no surface, which
      read as a smudge over the wallpaper with a chevron floating in it. A panel edge is not a plate behind
@@ -2273,7 +2273,7 @@ html[data-bar="15"] #mdock.shell-bar{--bsurf:linear-gradient(180deg,rgba(18,22,3
 html[data-bar="16"] #mdock.shell-bar{--bsurf:#dfe3ea}
 html[data-bar="20"] #mdock.shell-bar{--bsurf:#16181f}
 /* ---------- live position ---------- */
-html[data-pos="bottom"] #mdock.shell-bar{bottom:calc(10px + env(safe-area-inset-bottom));top:auto;left:50%;right:auto;transform:translateX(-50%)}
+html[data-pos="bottom"] #mdock.shell-bar{bottom:calc(10px + var(--sa-b));top:auto;left:50%;right:auto;transform:translateX(-50%)}
 /* At the top the bar sat 10px from the top edge, which is inside the status strip, so the two elements
    occupied the same twenty-odd pixels and the strip painted over the bar. The strip is not one height:
    it is var(--topbar) in most looks, 42px in look 2, and in look 2 it also floats 14px down from the
@@ -2283,9 +2283,9 @@ html[data-pos="top"] #mdock.shell-bar{top:calc(var(--stripB,0px) + 10px);bottom:
 /* A rail hugs its own content. With height:auto an absolutely positioned box resolves against its
    containing block instead of its children, so a five-icon rail drew a plate more than twice the
    height of the icons in it, with a long empty body below them. fit-content measures the children. */
-html[data-pos="left"] #mdock.shell-bar{left:calc(10px + env(safe-area-inset-left));right:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;height:fit-content;max-height:calc(100vh - 20px);width:auto;padding:10px 8px;gap:6px}
-html[data-pos="right"] #mdock.shell-bar{right:calc(10px + env(safe-area-inset-right));left:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;height:fit-content;max-height:calc(100vh - 20px);width:auto;padding:10px 8px;gap:6px}
-html[data-pos="centre"] #mdock.shell-bar{bottom:calc(26px + env(safe-area-inset-bottom));top:auto;left:50%;right:auto;transform:translateX(-50%)}
+html[data-pos="left"] #mdock.shell-bar{left:calc(10px + var(--sa-l));right:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;height:fit-content;max-height:calc(100vh - 20px);width:auto;padding:10px 8px;gap:6px}
+html[data-pos="right"] #mdock.shell-bar{right:calc(10px + var(--sa-r));left:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;height:fit-content;max-height:calc(100vh - 20px);width:auto;padding:10px 8px;gap:6px}
+html[data-pos="centre"] #mdock.shell-bar{bottom:calc(26px + var(--sa-b));top:auto;left:50%;right:auto;transform:translateX(-50%)}
 html[data-pos="left"] #mdock.shell-bar>.tb-start,html[data-pos="left"] #mdock.shell-bar>.tb-pins,html[data-pos="left"] #mdock.shell-bar>.tb-tasks,html[data-pos="left"] #mdock.shell-bar>.tb-tray,html[data-pos="left"] #mdock.shell-bar>.tb-clock,
 html[data-pos="right"] #mdock.shell-bar>.tb-start,html[data-pos="right"] #mdock.shell-bar>.tb-pins,html[data-pos="right"] #mdock.shell-bar>.tb-tasks,html[data-pos="right"] #mdock.shell-bar>.tb-tray,html[data-pos="right"] #mdock.shell-bar>.tb-clock{flex-direction:column;width:100%}
 html[data-pos="left"] #mdock.shell-bar .tb-pins,html[data-pos="left"] #mdock.shell-bar .tb-tasks,
@@ -3276,7 +3276,7 @@ var tries=0;
 .lgrid2 .lapp span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;max-height:2.4em;text-align:center}
 @media(max-width:420px){.lgrid2 .lapp span{font-size:.86em}.lgrid2{gap:10px 2px}}
 /* a toast must never cover the launcher's power row */
-body:has(#shelf) #toasts{top:calc(var(--topbar) + 10px + env(safe-area-inset-top));bottom:auto;flex-direction:column}
+body:has(#shelf) #toasts{top:calc(var(--topbar) + 10px + var(--sa-t));bottom:auto;flex-direction:column}
 /* v361: with the palette open the toast lane leaves the panel and sits on the dock band, on a desktop
    and on a phone alike. It never covers a row of the list. --lbot is measured when the palette opens. */
 body:has(#launcher) #toasts{top:auto;bottom:var(--lbot,96px);flex-direction:column-reverse;gap:4px}
@@ -3538,8 +3538,8 @@ function insetProbe(){
  try{
   const p=document.createElement('div');
   p.style.cssText='position:fixed;left:-9999px;top:-9999px;width:0;height:0;visibility:hidden;'+
-   'padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);'+
-   'padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)';
+   'padding-top:var(--sa-t);padding-bottom:var(--sa-b);'+
+   'padding-left:var(--sa-l);padding-right:var(--sa-r)';
   document.body.appendChild(p);
   const cs=getComputedStyle(p);
   const v={top:parseFloat(cs.paddingTop)||0,bottom:parseFloat(cs.paddingBottom)||0,left:parseFloat(cs.paddingLeft)||0,right:parseFloat(cs.paddingRight)||0};
@@ -9369,7 +9369,7 @@ window.calmSet=function(n){var d=document.documentElement;if(!n){delete d.datase
 /* drawn stand-in when an image cannot load: never a broken glyph */
 .imfix{display:inline-grid;place-items:center;overflow:hidden;background:linear-gradient(155deg,rgba(124,140,255,.55),rgba(78,224,255,.30));color:#fff;font:600 11px/1 system-ui,sans-serif;text-transform:uppercase}
 /* in-app update */
-#updb{position:fixed;z-index:12000;inset-inline:0;bottom:calc(max(var(--bandh,0px),var(--dockh,84px)) + env(safe-area-inset-bottom) + 12px);display:flex;justify-content:center;pointer-events:none}/* the update offer must never sit on the dock: --bandh is the measured distance from the bottom
+#updb{position:fixed;z-index:12000;inset-inline:0;bottom:calc(max(var(--bandh,0px),var(--dockh,84px)) + var(--sa-b) + 12px);display:flex;justify-content:center;pointer-events:none}/* the update offer must never sit on the dock: --bandh is the measured distance from the bottom
    of the viewport to the top of the dock, so the toast always clears the icons at any width */
 #updb .updt{pointer-events:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:min(560px,calc(100vw - 24px));padding:10px 12px;border-radius:14px;background:rgba(18,22,36,.94);color:#eaf0ff;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:.82em}
 #updb .updt b{font-weight:600}
@@ -9630,7 +9630,7 @@ try{Object.assign(L.en,{upd_ready:'Update ready',upd_sub:'A newer ORION is publi
 <style id="v26css">
 /* ===== start menu (v26): search, categories, pinned, all apps, user + power ===== */
 #launcher{padding:0!important;display:block!important;background:rgba(6,9,18,.55)!important}
-#launcher .sm{position:absolute;inset:calc(var(--topbar) + 10px + env(safe-area-inset-top)) 0 0 0;display:flex;flex-direction:column;align-items:center;padding:0 14px calc(16px + env(safe-area-inset-bottom))}
+#launcher .sm{position:absolute;inset:calc(var(--topbar) + 10px + var(--sa-t)) 0 0 0;display:flex;flex-direction:column;align-items:center;padding:0 14px calc(16px + var(--sa-b))}
 #launcher .smcard{width:min(980px,100%);height:100%;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;
  background:var(--glass2);border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);
  animation:smin .18s cubic-bezier(.2,.9,.2,1)}
@@ -10314,7 +10314,12 @@ html[data-bar="10"] #mdock.shell-bar .msep2{display:block;width:14px;background:
 .win .dot::after{content:none!important}
 
 /* safe area + keyboard: nothing under the notch or the gesture bar, and the bottom chrome lifts above the soft keyboard */
-:root{--kb:0px}
+:root{--kb:0px;--sa-t:env(safe-area-inset-top,0px);--sa-b:env(safe-area-inset-bottom,0px);--sa-l:env(safe-area-inset-left,0px);--sa-r:env(safe-area-inset-right,0px)}
+/* The insets are reserved with an offset on the box, not with padding inside it: a WebView paints its own
+   surface over the page's padding edge, so padding under the status bar is a reservation the system can
+   paint away. Measured on the fleet: the padded idiom put the bar's content 47px down and left the box
+   itself under the clock, so anything the box painted there was lost. */
+.topbar{top:var(--sa-t);height:var(--topbar);padding-top:0}
 /* The keyboard lift is a BOTTOM-anchored rule, so it now names the positions that anchor the dock to
    the bottom. It used to match every position, and because it carries !important it pinned the dock's
    bottom edge even when the bar was moved to the top: the box then spanned from top:10px to
@@ -10323,8 +10328,8 @@ html[data-bar="10"] #mdock.shell-bar .msep2{display:block;width:14px;background:
    over-constrained absolutely positioned box drops the bottom value instead of stretching. Found
    2026-12-12 while rendering the twelve system styles; measured 880 px with skin 5 and 864 px with
    skin 8 at the top, 46 px with skins 1, 3 and 9. */
-html:not([data-pos]) #mdock,html[data-pos="bottom"] #mdock,html[data-pos="centre"] #mdock{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--kb,0px)))!important}
-#launcher .sm{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(var(--smbottom,84px) + max(0px,var(--kb,0px)) + env(safe-area-inset-bottom))}
+html:not([data-pos]) #mdock,html[data-pos="bottom"] #mdock,html[data-pos="centre"] #mdock{bottom:calc(10px + max(var(--sa-b),var(--kb,0px)))!important}
+#launcher .sm{padding-top:calc(14px + var(--sa-t));padding-bottom:calc(var(--smbottom,84px) + max(0px,var(--kb,0px)) + var(--sa-b))}
 /* Why the insets are here: this is the last rule that sets the phone start menu's padding, so it is
    the one that decides where the card starts and ends. Measured on 2026-12-10 with a 47px status-bar
    inset and a 34px gesture-bar inset, the card began at 15px - its search field under the clock - and
@@ -10387,7 +10392,7 @@ body{overscroll-behavior:none}
 @media (max-width:560px) and (orientation:portrait){
   /* four tiles to a row at any phone width, and the launcher stops above the widget stack
      instead of running underneath it */
-  .homegrid{grid-template-columns:repeat(4,minmax(0,1fr));bottom:calc(266px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+  .homegrid{grid-template-columns:repeat(4,minmax(0,1fr));bottom:calc(266px + var(--sa-b));overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
   .homegrid .hg{width:100%}
   #mdock .mdk img,#mdock .mdk svg{width:24px!important;height:24px!important}
 }
@@ -10404,7 +10409,7 @@ body{overscroll-behavior:none}
      was cut at the box edge with no way to reach it (measured at 360x740: content 196 px in a 152 px box). */
   #mxw{max-height:152px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
   #mxw::-webkit-scrollbar{display:none}
-  .homegrid{bottom:calc(236px + env(safe-area-inset-bottom));padding-bottom:8px}
+  .homegrid{bottom:calc(236px + var(--sa-b));padding-bottom:8px}
 }
 
 /* the tray is display:none under 560px, which took the language switch with it: a phone could not
@@ -10491,7 +10496,7 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
    Here the dock padding matches the short dock, the footer stays on one line, the body keeps a floor
    and scrolls, and the pinned tiles shrink so a whole pinned row fits above the list. */
 @media (min-width:561px) and (max-height:430px){
-  #launcher .sm{padding:0 8px calc(74px + env(safe-area-inset-bottom))}
+  #launcher .sm{padding:0 8px calc(74px + var(--sa-b))}
   #launcher .smhead{padding:8px 12px}
   #launcher .smbody{min-height:150px}
   #launcher .smwrap{overflow-y:auto;padding:8px 10px 10px}
@@ -10518,7 +10523,7 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
    can hold. The tiles stay 21; nothing is removed, and the category headings step aside here only,
    the way the phone layout already drops them, because at this height each heading costs a row. */
 @media (min-width:561px) and (max-height:430px){
-  .homegrid{top:calc(56px + 10px + env(safe-area-inset-top))!important;
+  .homegrid{top:calc(56px + 10px + var(--sa-t))!important;
     grid-template-columns:repeat(auto-fill,80px)!important;
     column-gap:6px!important;row-gap:8px!important;align-content:start!important;padding-bottom:0!important}
   .homegrid .hgcat{display:none!important}
@@ -10685,7 +10690,7 @@ html[data-topmode="g9"] .topbar{inset-inline:auto;right:auto;left:50%;transform:
    exactly on the dock's top edge - computed from the dock's height below, not guessed. */
 html[data-topmode="g10"]{--g10w:clamp(300px,56vw,700px);--g10dock:56px}
 html[data-topmode="g10"] .topbar{inset-inline:auto;right:auto;left:50%;transform:translateX(-50%);
-  top:auto;bottom:calc(10px + env(safe-area-inset-bottom) + var(--g10dock));
+  top:auto;bottom:calc(10px + var(--sa-b) + var(--g10dock));
   width:var(--g10w);height:calc(var(--topbar) + 8px);
   border-radius:16px 16px 0 0;border:1px solid var(--island-line,rgba(255,255,255,.20));
   border-bottom:0;padding-inline:18px;box-shadow:0 -14px 34px rgba(0,0,0,.28)}
@@ -10703,9 +10708,9 @@ html[data-topmode="g6"] .topbar,html[data-topmode="g7"] .topbar,
 html[data-topmode="g8"] .topbar,html[data-topmode="g9"] .topbar{background:var(--island-surf,var(--glass))}
 /* the dock is part of the geometry: on g6, g7, g9 and g10 it lifts off the bottom edge, so the pair
    (bar, dock) is unique for all ten looks */
-html[data-topmode="g6"] #mdock{bottom:calc(30px + env(safe-area-inset-bottom))}
-html[data-topmode="g7"] #mdock{bottom:calc(44px + env(safe-area-inset-bottom))}
-html[data-topmode="g9"] #mdock{bottom:calc(26px + env(safe-area-inset-bottom))}
+html[data-topmode="g6"] #mdock{bottom:calc(30px + var(--sa-b))}
+html[data-topmode="g7"] #mdock{bottom:calc(44px + var(--sa-b))}
+html[data-topmode="g9"] #mdock{bottom:calc(26px + var(--sa-b))}
 /* A light desktop puts a light island on a light wallpaper; the island's edge then has to come from
    the light theme's own ink or it disappears. */
 html.light[data-topmode] .topbar{--island-line:rgba(15,23,42,.16)}
@@ -10828,7 +10833,7 @@ html[data-accent] .st3bar i,html[data-accent] .pbar i{background:var(--ac)!impor
    top - and the windows get the whole width back. Measured, not guessed: 208+8 left 144, 248+8 left 104,
    312 left 48. */
 @media (max-width:520px){
- #sysR{top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom));left:0;right:0;width:auto;height:46px;
+ #sysR{top:auto!important;bottom:calc(64px + var(--sa-b));left:0;right:0;width:auto;height:46px;
   flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;border-inline-end:0;border-top:1px solid var(--line);padding:0 6px}
  #sysR .srIn,#sysR .srFoot{display:none}
  #sysR .srApps{display:flex;flex-direction:row;align-items:center;gap:4px;overflow:visible;width:auto}

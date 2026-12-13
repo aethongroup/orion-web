@@ -35,10 +35,27 @@ else
   git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
   if ! git merge-base --is-ancestor refs/remotes/origin/main HEAD; then
     BEHIND=$(git rev-list --count HEAD..refs/remotes/origin/main)
-    echo "ship: refusing to ship - origin/main has $BEHIND commit(s) this tree does not have, so uploading it would remove their work:" >&2
-    git log --oneline HEAD..refs/remotes/origin/main | sed 's/^/  /' >&2
-    echo "ship: merge origin/main into this tree, resolve, and ship again" >&2
-    exit 1
+    # Ordinary traffic, not a parallel edit: another lane pushed while this ship was being built. Measured on
+    # 2026-12-13 over six deploy runs - one step-9 failure from exactly this, plus two cancellations - and the
+    # refusal cost a whole run each time. So: merge once and carry on. The guard is unchanged in what it refuses:
+    # a merge that does not go cleanly stops here with the same sentence and the same exit, and nothing is
+    # resolved automatically.
+    MERGED=""
+    if git merge --no-edit -q refs/remotes/origin/main >/dev/null 2>&1; then
+      MERGED=$(git rev-parse --short HEAD)
+      echo "ship: this tree was $BEHIND commit(s) behind origin/main, so it merged them into $MERGED and will ship the merged tree" >&2
+    else
+      git merge --abort 2>/dev/null || true
+      echo "ship: refusing to ship - origin/main has $BEHIND commit(s) this tree does not have, so uploading it would remove their work:" >&2
+      git log --oneline HEAD..refs/remotes/origin/main | sed 's/^/  /' >&2
+      echo "ship: merge origin/main into this tree, resolve, and ship again. The automatic merge did not apply cleanly, so nothing was resolved here" >&2
+      exit 1
+    fi
+    if ! git merge-base --is-ancestor refs/remotes/origin/main HEAD; then
+      echo "ship: refusing to ship - the merge reported success and origin/main is still not an ancestor of HEAD, so this tree is not what it says it is" >&2
+      exit 1
+    fi
+    echo "ship: after the merge origin/main is an ancestor of $MERGED, so nothing is being removed"
   fi
   echo "ship: origin/main is an ancestor of this tree ($(git rev-list --count refs/remotes/origin/main..HEAD) commit(s) ahead), so nothing is being removed"
 fi

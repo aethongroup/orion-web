@@ -3441,7 +3441,12 @@ html.light[data-look="8"] .btn.pri{color:var(--tx)}
      the look's light ink the body already has: 1.16:1 -> 19.3:1.
    Look 6 under the dark theme keeps the look's light top bar (its palette is light in both themes), so its search
      label takes the ink the light theme already gives that same fill: 2.99:1 -> 5.9:1. */
-html[data-look="7"] .btn{color:#fff}
+html[data-look="7"] .btn:not(.pri){color:#fff}
+/* ...and NOT the primary button, which is the case 24cc465 had right and my palette commit
+   over-generalised away. Rendered rather than computed, look 7's primary button under the light theme
+   is a light fill (221,225,230) - the accent fill, not the look's black - so the look's white label on it
+   measured 1.31:1. Its plain buttons are the look's black and keep the look's white (21:1). */
+html.light[data-look="7"] .btn.pri{color:var(--tx)}
 html.light[data-look="10"] .win .btn:not(.pri){color:#e9edf2}
 html[data-look="10"] #tupd{color:#14171b!important}
 html[data-look="10"] .tbq{color:#2b3038}

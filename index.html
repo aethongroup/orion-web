@@ -1283,8 +1283,14 @@ body.dk9 #mdock.shell-bar:before{display:none}
 #mdock .mdk:active{transform:scale(.92)}
 #mdock .mdk>.ico,#mdock .mdk>img{width:100%;height:100%;border-radius:calc(var(--dsz)*.26);display:block;box-shadow:0 4px 10px rgba(0,0,0,.35);object-fit:contain}
 #mdock .mdk .dkl{display:grid;place-items:center;background:none;color:var(--tx);box-shadow:none;border:0}
-#mdock .mdk.run:after{content:"";position:absolute;bottom:-6px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--tx2);transform:translateX(-50%)}
-#mdock .mdk.foc:after{width:14px;border-radius:3px;background:var(--ac2)}
+/* The running mark is a shape with no colour in it: a 5px dot, pure black on the light theme and pure white on
+   the dark one, taken from #000/#fff rather than from --tx (which is a navy in the light theme and a slate in the
+   dark one, so a mark drawn from it would still carry a hue). A focused running app gets a larger dot of the same
+   ink, so running and focused never read as the same mark without a colour being spent to tell them apart. */
+#mdock .mdk.run:after{content:"";position:absolute;bottom:-6px;left:50%;width:5px;height:5px;border-radius:50%;background:#000;transform:translateX(-50%)}
+html:not(.light) #mdock .mdk.run:after{background:#fff}
+#mdock .mdk.foc:after{width:9px;height:9px;border-radius:50%;background:#000}
+html:not(.light) #mdock .mdk.foc:after{background:#fff}
 #mdock .mdk.min>img{opacity:.55}
 #mdock .msep{width:1px;height:calc(var(--dsz)*.7);background:var(--line);align-self:center;flex:none}
 #mdock .mbd{position:absolute;top:-5px;inset-inline-end:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff453a;color:#fff;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.4);border:1.5px solid var(--bg2)}

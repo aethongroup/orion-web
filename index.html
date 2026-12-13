@@ -73,8 +73,8 @@ html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,7
 
 </style>
 <style>
-:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--rule:var(--line);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px}
-html.light{--bg:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--rule:rgba(10,20,50,.48);--tx:#0e1530;--tx2:#4b5878}
+:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--rule:var(--line);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px;--btn-d:0 1px 2px rgba(0,0,0,.30),0 3px 9px rgba(0,0,0,.32);--chip-bg:rgba(255,255,255,.08);--chip-line:rgba(255,255,255,.15);--ico-f:drop-shadow(0 5px 12px rgba(0,0,0,.40))}
+html.light{--btn-d:0 1px 2px rgba(10,20,50,.16),0 3px 9px rgba(10,20,50,.12);--chip-bg:rgba(10,20,50,.05);--chip-line:rgba(10,20,50,.14);--ico-f:drop-shadow(0 4px 10px rgba(10,20,50,.26));--bg:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--rule:rgba(10,20,50,.48);--tx:#0e1530;--tx2:#4b5878}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* [hidden] is a browser default, not a rule: any class that sets display beats it, so an element marked
    hidden can be laid out, focusable and invisible. Measured on another fleet origin as a 188x122 banner
@@ -128,7 +128,7 @@ html.light .w2{background:radial-gradient(ellipse at 15% 85%,#ffb3a8 0,transpare
 html.light .w3{background:radial-gradient(ellipse at 50% 120%,#c3cdf0 0,transparent 60%),#e9ecf6}
 /* glass */
 .glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-radius:var(--r)}
-.btn{border:1px solid var(--line);background:var(--glass2);border-radius:10px;padding:9px 16px;min-height:40px}
+.btn{border:1px solid var(--line);background:var(--glass2);border-radius:10px;padding:9px 16px;min-height:40px;box-shadow:var(--btn-d)}
 .btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac3));border-color:transparent;color:#fff;font-weight:600}
 .btn.bad{background:var(--bad);border-color:transparent;color:#fff}
 .btn[disabled]{opacity:.4;pointer-events:none}
@@ -202,7 +202,8 @@ html.light .inp{background:rgba(255,255,255,.7)}
 .topbar{position:absolute;inset-inline:0;top:var(--sa-t);height:var(--topbar);padding-top:0;display:flex;align-items:center;justify-content:space-between;padding-inline:8px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:9000;font-size:.82em}
 .topbar .l,.topbar .r{display:flex;align-items:center;gap:6px;min-width:0}
 .topbar .l .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;color:var(--tx2)}
-.tbtn{background:none;border:0;border-radius:8px;padding:4px 7px;min-height:28px;display:flex;align-items:center;gap:5px}
+.tbtn{background:var(--chip-bg);border:1px solid var(--chip-line);border-radius:8px;padding:4px 7px;min-height:28px;display:flex;align-items:center;gap:5px;box-shadow:var(--btn-d)}
+#tl{background:none;border:0;box-shadow:none}
 .tbtn:active,.tbtn.on{background:rgba(255,255,255,.12)}
 .clock{font-variant-numeric:tabular-nums;font-weight:600}
 .ampm{font-size:1.15em;font-weight:500;line-height:.72;vertical-align:.02em;margin-inline-start:.12em;letter-spacing:0}.widget{position:absolute;inset-inline-start:22px;top:calc(var(--topbar) + 34px + var(--sa-t));pointer-events:none;text-shadow:0 2px 20px rgba(0,0,0,.4)}
@@ -231,7 +232,7 @@ html.light .inp{background:rgba(255,255,255,.7)}
 .dot{width:clamp(10px,1.36vw,20px);height:clamp(10px,1.36vw,20px);border-radius:50%;border:0;padding:0;position:relative;box-shadow:inset 0 -1px 1px rgba(0,0,0,.16)}
 .dot::after{content:'';position:absolute;left:22%;top:14%;width:44%;height:36%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
 .dot:before{content:"";position:absolute;inset:-9px}
-.dot.c{background:#2d2a72}.dot.m{background:#4a91fb}.dot.x{background:#4ec5bd}
+.dot.c{background:var(--bad)}.dot.m{background:var(--warn)}.dot.x{background:var(--ok)}
 .tb .tt{flex:1;text-align:center;font-size:.85em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;padding-inline-end:56px}
 .wb{flex:1;min-height:0;overflow:auto;position:relative;container-type:inline-size;-webkit-user-select:text}
 .rz{position:absolute;z-index:3;touch-action:none}
@@ -248,7 +249,7 @@ html.light .inp{background:rgba(255,255,255,.7)}
 #launcher .sb{width:min(420px,100%)}
 .lgrid{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 8px;width:min(560px,100%);overflow:auto}
 .lapp{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.78em;padding:4px}
-.lapp .ico{width:58px;height:58px;border-radius:16px}
+.lapp .ico{width:58px;height:58px;border-radius:16px;filter:var(--ico-f)}
 .lpow{position:absolute;bottom:calc(14px + var(--sa-b));display:flex;gap:8px}
 /* modal / toast */
 #modal{position:absolute;inset:0;z-index:9800;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -447,7 +448,7 @@ html.light .bub{background:rgba(10,20,50,.07)}html.light .lm.u .bub{background:v
 .updn:not(.open) ul.ml{max-height:1.45em;overflow:hidden}
 .updnb{padding:0 6px;min-height:0;line-height:1.2}
 .ust.available{background:rgba(255,180,84,.16)}.ust.current{background:rgba(61,220,151,.14)}.ust.error{background:rgba(255,95,109,.16)}.ust.checking{opacity:.7}
-.updb{background:var(--warn)!important;color:#241800!important;border-radius:10px;padding:2px 9px!important;font-weight:700;font-size:.8em;align-items:center}
+.updb{background:var(--chip-bg)!important;color:var(--tx)!important;border:1px solid var(--chip-line);border-radius:10px;padding:2px 9px!important;font-weight:700;font-size:.8em;align-items:center;gap:6px;box-shadow:var(--btn-d)}.updb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac);flex:0 0 auto}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .clock,#tclk{white-space:nowrap}
 #tbar .r{gap:0}
@@ -1414,7 +1415,7 @@ body.smopen #nbanner{top:auto;bottom:var(--nbbot,calc(var(--dockh,84px) + 14px))
 .mxn:hover{opacity:1;color:var(--ac2)}
 .mxe{color:var(--tx2)}
 .mxg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.mxg button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);border-radius:9px;padding:7px 0;cursor:pointer;display:grid;place-items:center}
+.mxg button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);border-radius:9px;padding:7px 0;cursor:pointer;display:grid;place-items:center;box-shadow:var(--btn-d)}
 .mxg button:hover{background:rgba(var(--acRGB),.18)}
 @media (max-width:900px){.mxw{display:none}}
 
@@ -4264,7 +4265,7 @@ function datumCss(){
     '.da-host{display:inline-flex;align-items:center;margin-inline-end:6px;flex:0 0 auto;min-width:0}'+
     '#mdock.shell-bar .da-host{margin-inline-end:2px}'+
     /* the shared control brings its own size; ORION sets only the space around it */
-    '.da-host .datum-account-btn{padding:0 10px;font-size:12px;max-width:150px}'+
+    '.da-host .datum-account-btn{padding:0 10px;font-size:12px;max-width:150px;box-shadow:var(--btn-d)}'+
     /* in the dock the control is a tile like the pins beside it: same box, same radius, same surface,
        so it reads as a control that was put there rather than a dot that drifted in */
     /* the dock's other controls are bare glyphs on the bar, so the account control is one too: the

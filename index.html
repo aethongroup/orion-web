@@ -130,7 +130,7 @@ html.light .w3{background:radial-gradient(ellipse at 50% 120%,#c3cdf0 0,transpar
 /* glass */
 .glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-radius:var(--r)}
 .btn{border:1px solid var(--line);background:var(--glass2);border-radius:10px;padding:9px 16px;min-height:40px;box-shadow:var(--btn-d)}
-.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac3));border-color:transparent;color:#fff;font-weight:600}
+.btn.pri{background:linear-gradient(135deg,var(--pri-a,var(--ac)),var(--pri-b,var(--ac3)));border-color:transparent;color:var(--pri-ink,#fff);font-weight:600}
 .btn.bad{background:var(--bad);border-color:transparent;color:#fff}
 .btn[disabled]{opacity:.4;pointer-events:none}
 .btn.sm{padding:5px 10px;min-height:32px;font-size:.88em}
@@ -425,7 +425,7 @@ html.light .bub{background:rgba(10,20,50,.07)}html.light .lm.u .bub{background:v
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips.pad{padding:4px 10px}
 .chip{border:1px solid var(--line);background:var(--glass2);border-radius:14px;padding:5px 11px;font-size:.82em}
 .lfoot{display:flex;align-items:center;gap:8px;padding:6px 10px 10px}
-.mic{width:44px;height:44px;border-radius:22px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac3));color:#fff;display:flex;align-items:center;justify-content:center;touch-action:none}
+.mic{width:44px;height:44px;border-radius:22px;border:0;background:linear-gradient(135deg,var(--pri-a,var(--ac)),var(--pri-b,var(--ac3)));color:var(--pri-ink,#fff);display:flex;align-items:center;justify-content:center;touch-action:none}
 .mic.on{background:var(--bad);animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,95,109,.25)}}
 .lst{font-size:.75em;color:var(--tx2);flex:1}
@@ -6147,6 +6147,8 @@ function accApply(){try{
  S.settings.accent=a;
  d.style.setProperty('--ac',a);
  d.style.setProperty('--acRGB',accentRGB(a));
+ var pf=window.orionAccentFill?window.orionAccentFill(a):null;
+ if(pf){d.style.setProperty('--pri-ink',pf.ink);d.style.setProperty('--pri-a',pf.a);d.style.setProperty('--pri-b',pf.b)}
 }catch(e){}}
 accApply();
 document.addEventListener('DOMContentLoaded',accApply);

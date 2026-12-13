@@ -92,6 +92,34 @@
   return '#'+to(f(0))+to(f(8))+to(f(4));
  }
  function rgbOf(hex){var n=parseInt(String(hex).slice(1),16);return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255)}
+ /* The primary button's fill and label, decided by contrast rather than by the colour's name.
+    The label is whichever of white and near-black clears more against the accent; the two stops are the
+    accent's own hue and saturation with the lightness moved just far enough that the label clears 4.8 on the
+    lighter end and 4.6 on the other. Where white wins the fill goes deeper, where near-black wins it goes
+    lighter, so every accent a person can pick carries a readable label and no hue is invented.
+    Why here: accent.js is the one definition of the accent, and a fill derived anywhere else would be the
+    second copy this file exists to prevent. */
+ function lum(hex){
+  var n=parseInt(String(hex).slice(1),16);
+  var c=[((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255].map(function(v){return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});
+  return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];
+ }
+ function con(a,b){var x=lum(a),y=lum(b),hi=Math.max(x,y),lo=Math.min(x,y);return (hi+0.05)/(lo+0.05)}
+ function fillFor(hex){
+  if(!/^#[0-9a-f]{6}$/i.test(String(hex||'')))hex='#0078d4';
+  var ink=con('#ffffff',hex)>=con('#1a1a1a',hex)?'#ffffff':'#1a1a1a';
+  var base=hex;
+  if(con(ink,base)<4.8){
+   for(var st=0.02;st<=0.84;st+=0.02){
+    var up=shift(base,st),dn=shift(base,-st);
+    if(con(ink,up)>=4.8){base=up;break}
+    if(con(ink,dn)>=4.8){base=dn;break}
+   }
+  }
+  var other=shift(base,ink==='#ffffff'?-0.12:0.12);
+  if(con(ink,other)<4.6)other=base;
+  return {ink:ink,a:base,b:other,w:Math.round(Math.min(con(ink,base),con(ink,other))*100)/100};
+ }
  function resolved(){
   var a=byId(choice()),th=isLight()?'light':'night',hex=th==='light'?a.light:a.night;
   return {n:a.n,hex:hex,soft:shift(hex,th==='light'?-0.16:0.14),ink:th==='light'?(a.inkL||a.ink):a.ink,theme:th};
@@ -149,6 +177,10 @@
   d.style.setProperty('--ac3',r.soft);
   d.style.setProperty('--acRGB',rgbOf(r.hex));
   d.style.setProperty('--ac-ink',r.ink);
+  var pf=fillFor(r.hex);
+  d.style.setProperty('--pri-ink',pf.ink);
+  d.style.setProperty('--pri-a',pf.a);
+  d.style.setProperty('--pri-b',pf.b);
   d.style.setProperty('--o19-accent',r.hex);
   d.style.setProperty('--o19-accent-soft',r.soft);
   d.style.setProperty('--o19-accent-ink',r.ink);
@@ -166,6 +198,8 @@
  window.orionAccentResolved=resolved;
  window.orionAccentShift=shift;
  window.orionAccentApply=apply;
+ window.orionAccentFill=fillFor;
+ window.orionAccentContrast=con;
  window.orionAccentSet=set;
  window.orionAccentNearest=function(h){var r=nearest(h);return r?r.n:null};
  apply();

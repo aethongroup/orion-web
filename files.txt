@@ -5,6 +5,7 @@
 /README.md
 /_headers
 /_redirects
+/accent.js
 /apple-touch-icon.png
 /apps.d/registry.json
 /assets/1/about-d.svg

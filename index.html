@@ -789,7 +789,7 @@ html:not(.light)[data-look="2"]{--glass:rgba(22,26,42,.40);--glass2:rgba(28,33,5
 html.light[data-look="2"]{--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14)}
 html[data-look="2"] #wall{filter:blur(6px) saturate(1.5);transform:scale(1.06)}
 html[data-look="2"] #wall svg.const{opacity:.25}
-html[data-look="2"] .topbar{inset-inline:16px;top:calc(14px + var(--sa-t));height:42px;padding-top:0;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,24,40,.42);backdrop-filter:blur(34px) saturate(1.6);-webkit-backdrop-filter:blur(34px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.28);padding-inline:10px}
+html[data-look="2"] .topbar{inset-inline:16px;top:calc(14px + var(--sa-t));height:var(--rs-bar-h);padding-top:0;border-radius:var(--rs-bar-r);border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(var(--rs-dock-blur)) saturate(var(--rs-dock-sat));-webkit-backdrop-filter:blur(var(--rs-dock-blur)) saturate(var(--rs-dock-sat));box-shadow:0 10px 30px rgba(0,0,0,.18);padding-inline:var(--rs-bar-pad)}
 html[data-look="2"] .widget{top:calc(var(--topbar) + 46px);inset-inline-start:30px}
 html[data-look="2"] .widget .big{font-weight:100;font-size:64px}
 html[data-look="2"] #bar{height:64px;bottom:14px}
@@ -797,7 +797,7 @@ html[data-look="2"] .sbtn,html[data-look="2"] .lbtn{bottom:8px;width:52px;height
 html[data-look="2"] .sbtn{inset-inline-start:22px}html[data-look="2"] .lbtn{inset-inline-end:22px}
 html[data-look="2"] #surf[data-m="pill"]{border-radius:999px!important;width:min(460px,44vw)!important;height:52px!important;background:rgba(20,24,40,.44);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(40px) saturate(1.7);-webkit-backdrop-filter:blur(40px) saturate(1.7);box-shadow:0 16px 44px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.18);bottom:6px}
 html[data-look="2"] .sh{height:50px;min-height:50px;padding-inline-start:18px}
-html[data-look="2"] .win{border-radius:24px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-look="2"] .win{border-radius:var(--rs-win-r);border:0;box-shadow:var(--rs-win-shadow)}
 html[data-look="2"] .win.focus{border-color:rgba(var(--acRGB),.45);box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 1px rgba(var(--acRGB),.28),inset 0 1px 0 rgba(255,255,255,.16)}
 html[data-look="2"] .tb{height:44px;background:none;border-bottom:1px solid rgba(255,255,255,.08);padding-inline:14px}
 html[data-look="2"] .rz.r,html[data-look="2"] .rz.l{top:44px}
@@ -2008,6 +2008,29 @@ html.light #gmore{background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,va
 .homegrid .hg img,.homegrid .hg svg{width:36px;height:36px}
 .homegrid .hg span{font-size:10.5px;line-height:1.15;max-width:70px}}
 @media (prefers-reduced-motion:reduce){#gmore svg{animation:none}}
+</style>
+<style id="rs-tokens">
+/* ORION reskin tokens - chrome geometry and material, one place.
+   HOW THE SHELL PAINTS A LOOK, because it costs an hour to rediscover:
+   - the ten looks are body classes dk1..dk10; the default look is dk9;
+   - each look restates the dock itself (body.dkN #mdock ...), and two LATER unscoped rules
+     also own dock properties: #mdock.shell-bar{gap:8px} near the end of the sheet, and
+     #mdock.shell-bar .tb-start .mdk,#mdock.shell-bar .tb-pin{width:var(--dsz)}. Editing the
+     early dock rules alone changes nothing;
+   - --dsz (the dock tile size) is set INLINE BY JS as clamp(18px,2.6vw,30px), so a stylesheet
+     value only wins with !important on the dock element;
+   - the glass material comes from html[data-glass][data-bar] #mdock.shell-bar with !important.
+   Everything below is scoped to body.dk9 on purpose: the other eleven looks are looks he did
+   not ask about and must not change. */
+:root{--rs-dock-item:40px;--rs-dock-radius:8px;--rs-dock-pad:5px;--rs-dock-gap:7px;--rs-dock-blur:20px;--rs-dock-sat:1.5;--rs-icon-col:86px;--rs-icon-w:85px;--rs-icon-h:84px;--rs-icon-glyph:40px;--rs-icon-radius:5px;--rs-win-r:10px;--rs-win-shadow:3px 3px 20px 3px rgba(34,34,34,.19);--rs-bar-h:40px;--rs-bar-r:8px;--rs-bar-pad:12px}
+html[data-look="2"] body.dk9 #mdock.shell-bar{--dsz:var(--rs-dock-item)!important;padding:var(--rs-dock-pad);border-radius:var(--rs-dock-radius);gap:var(--rs-dock-gap);backdrop-filter:blur(var(--rs-dock-blur)) saturate(var(--rs-dock-sat))!important;-webkit-backdrop-filter:blur(var(--rs-dock-blur)) saturate(var(--rs-dock-sat))!important}
+html[data-look="2"] body.dk9 #mdock.shell-bar .mdk,html[data-look="2"] body.dk9 #mdock.shell-bar .tb-start .mdk,html[data-look="2"] body.dk9 #mdock.shell-bar .tb-pin{width:var(--rs-dock-item);height:var(--rs-dock-item);border-radius:calc(var(--rs-dock-radius) + 2px)}
+html[data-look="2"] .homegrid{grid-template-columns:repeat(auto-fill,var(--rs-icon-col))}
+html[data-look="2"] .homegrid .hg{width:var(--rs-icon-w);min-height:var(--rs-icon-h);padding:6px 4px 4px;gap:6px;border-radius:var(--rs-icon-radius)}
+html[data-look="2"]{--hg-ico:var(--rs-icon-glyph);--rs-spring:cubic-bezier(.14,1.02,.17,.03);--ease:var(--rs-spring);--dur-open:.32s;--dur-close:.24s}
+@keyframes rs-win-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+html[data-look="2"] .win{animation:rs-win-in .32s var(--rs-spring) both}
+html[data-look="2"] .homegrid .hg:active{transform:scale(.96)}
 </style>
 </head>
 <body>

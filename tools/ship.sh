@@ -154,7 +154,20 @@ if [ "${ORION_SHIP_OFFLINE:-0}" = "1" ]; then
 else
   git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
 fi
-node tools/stamp-build.mjs
+# Exit 3 from the stamp means there was nothing to do: these exact bytes are already deployed, so this run
+# has no work. That is a skip, not a failure - the site is right and only the run is empty (ORION deploy
+# 49162289174 went red after its tree had already shipped, because two pushes landed inside one deploy and
+# the older run shipped both). Exit 0 here, with the sentence already on stderr, so the run is green and the
+# log says why. A stamp that refuses for any other reason still exits 1 and still stops the ship.
+STAMP_RC=0
+node tools/stamp-build.mjs || STAMP_RC=$?
+if [ "$STAMP_RC" = "3" ]; then
+  echo "ship: nothing to ship - these bytes are already deployed; the sentence above names the build id they are deployed as"
+  exit 0
+fi
+if [ "$STAMP_RC" != "0" ]; then
+  exit "$STAMP_RC"
+fi
 python3 tools/lang_index.py
 # per-string provenance: fails the ship when a string has no record of who wrote it, then merges the
 # per-language summary the picker labels a language from into lang/index.json

@@ -34,6 +34,15 @@ html[data-pal="azure"]{--ac:#4cc9f0;--ac2:#8ef0ff;--ac3:#1a8fd1;--acRGB:76,201,2
 html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,74;--bg:#080a06;--bg2:#101508;--glass:rgba(22,30,14,.62);--glass2:rgba(32,42,20,.78);--line:rgba(220,255,180,.14);--tx:#f2ffe6;--tx2:#a8bd93;--wallA:#3a5a10;--wallB:#1f6b3a;--wallC:#16240c}
 </style>
 <script>/* palette + theme + look before first paint: no flash of a default colour */
+/* Whether this machine's compositor blurs a window's backdrop. The launcher is the only place that
+   can know - it checks for a DRM render node before it starts chromium, and passes ?gpu=1 when it
+   leaves the GPU on. Anything else (a browser, an old launcher, a machine without a render node)
+   reads as 0, and 0 is the fill that does not depend on a blur. Read here, before first paint, so
+   the window material never changes under the person after the desktop appears. */
+(function(){try{
+ var _g=/[?&]gpu=([01])(?:&|#|$)/.exec(location.search);
+ document.documentElement.dataset.gpu=(_g&&_g[1]==='1')?'1':'0';
+}catch(e){}})();
 (function(){try{
  var P=[];try{var _ps=document.getElementById("pals").sheet,_pr=_ps?_ps.cssRules:null;for(var _i=0;_pr&&_i<_pr.length;_i++){var _m=/\[data-pal="([a-z]+)"\]/.exec(_pr[_i].selectorText||"");if(_m&&P.indexOf(_m[1])<0)P.push(_m[1])}}catch(e){}
  if(!P.length)P=["violet"];   /* only a name the stylesheet can paint is ever offered */
@@ -2854,6 +2863,15 @@ html{--gr:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' w
    --gwinl is the same floor in the light theme, where the pane is white and the old
    calc(var(--gwin) + .18) would have overshot to opaque. The shell - dock, menus, launcher - is
    untouched: nothing reads text through it. */
+/* The fill above is the floor for a machine whose compositor does not blur a window's backdrop.
+   On a machine with a DRM render node the launcher leaves the GPU on and the blur does the work,
+   so the fill goes back to the design's own values: same three materials, 18 points thinner. The
+   launcher is the only place that can know (orion-shell.py checks /dev/dri/renderD*), so it says
+   so on the URL and the shell copies it onto <html data-gpu>. No attribute means no GPU, which is
+   the safe side: the floor is a look, the thin fill on a machine without a blur is a defect. */
+html[data-gpu="1"][data-glass="1"]{--gwin:.50;--gwinl:.68}
+html[data-gpu="1"][data-glass="2"]{--gwin:.70;--gwinl:.88}
+html[data-gpu="1"][data-glass="3"]{--gwin:.52;--gwinl:.70}
 html[data-glass="1"]{--gbl:10px;--gsa:1.35;--gwin:.76;--gwinl:.86}
 html:not(.light)[data-glass="1"]{--gdk:rgba(14,18,28,.34);--glt:rgba(255,255,255,.62);--grim:rgba(255,255,255,.55);--gin:rgba(0,0,0,.18);--gsh:0 14px 38px rgba(0,0,0,.30);--gglow:transparent}
 html.light[data-glass="1"]{--gdk:rgba(255,255,255,.88);--glt:rgba(255,255,255,.90);--grim:rgba(255,255,255,.80);--gin:rgba(10,20,50,.06);--gsh:0 14px 38px rgba(10,20,50,.16);--gglow:transparent}

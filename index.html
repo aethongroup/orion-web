@@ -65,6 +65,7 @@ html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,7
  var f=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('nofirst')})})};
  if(document.readyState==='complete')f();else addEventListener('load',f);
 }catch(e){}})();</script>
+<script src="accent.js"></script>
 <style>html.nofirst *,html.nofirst *:before,html.nofirst *:after{transition:none!important;animation-duration:0s!important}/* RTL: a row that shows someone's own words takes its direction from those words. An English
    line in an Arabic UI keeps its punctuation at the end instead of being reordered by the
    container, and a long Arabic title truncates on its own trailing edge. */
@@ -3593,7 +3594,7 @@ function applyLang(){document.documentElement.lang=S.lang;document.documentEleme
    being computed once at boot, which is the defect that made a device log read "auto" after someone
    had picked dark. */
 var __themeSrc='stored';try{window.__themeSrc=__themeSrc}catch(e){}
-function applyTheme(){const d=document.documentElement;const __th=(S.settings.theme==='light'?'light':'dark');d.classList.toggle('light',__th==='light');d.dataset.theme=__th;d.dataset.themeSrc=__themeSrc;d.style.setProperty('--ac',S.settings.accent);d.style.setProperty('--fs',S.settings.fs+'px');d.dataset.sbnav=(S.settings.sbnav==='off'?'off':'on')}
+function applyTheme(){const d=document.documentElement;const __th=(S.settings.theme==='light'?'light':'dark');d.classList.toggle('light',__th==='light');d.dataset.theme=__th;d.dataset.themeSrc=__themeSrc;try{window.orionAccentApply&&window.orionAccentApply()}catch(e){}d.style.setProperty('--fs',S.settings.fs+'px');d.dataset.sbnav=(S.settings.sbnav==='off'?'off':'on')}
 /* Launcher label ink, chosen from the wallpaper behind each label.
    One wallpaper frame carries a dark band and a near-white pastel and the labels sit on both: measured,
    near-black ink read 1.97:1 over wall 208's dark band and white read 3.81:1 over its pale side, so no single

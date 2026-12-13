@@ -3399,6 +3399,21 @@ html.light .win .st3d,html.light .win .st3nav .st3c2:not(.on){color:var(--tx2)}
    paint and the theme's ink. Measured with the same probe before and after, all twelve looks in both themes. */
 html:not(.light)[data-look="6"] .win{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 30%),var(--gr),rgba(231,234,240,var(--gwinl,.94))!important;border-color:rgba(255,255,255,.6)!important;--tx2:#4b5878}
 html.light[data-look="5"] .win .wb,html.light[data-look="5"] .topbar,html.light[data-look="5"] #tbar,html.light[data-look="5"] #mdock,html.light[data-look="5"] #shelf{--tx:#f4f5f7;--tx2:#82868d;color:var(--tx)}
+/* The same split pair, found by sweeping every text node in all twelve looks in both themes. Each rule gives a
+   surface the ink its own paint needs, from the look's own values, and nothing else moves.
+   Look 6's buttons are neumorphic: a light fill (its own #e7eaf0) with a hardcoded white label, which is white on
+   light in both themes - the Save button in the editor read 1.21:1. Its own ink #3c4457 reads 8.08:1.
+   Look 7's top bar and window title bar paint #000 in both themes, so under the light theme their dark ink read
+   1.10:1 and 1.17:1; the look's own #fff reads 20:1 and 18:1. Its dock is a light glass gradient in that theme,
+   so the dock keeps the theme's ink.
+   Look 8's top bar paints rgba(18,22,36,.42) in both themes: dark ink 1.10:1 -> its own #fff 17:1.
+   Look 10's update toast paints the theme's dark glass under the light theme while its buttons took the theme's
+   dark ink, 1.2:1; the look's own #e9edf2 reads 12:1 there. Look 10's top bar is a light metal gradient and was
+   never broken - the earlier reading of it used a colour average that ignored the gradient. */
+html[data-look="6"] .btn,html[data-look="6"] .btn.pri{color:#3c4457}
+html.light[data-look="7"] .topbar,html.light[data-look="7"] .win .tb{--tx:#fff;--tx2:#c2c2c2;color:var(--tx)}
+html.light[data-look="8"] .topbar{--tx:#fff;--tx2:rgba(255,255,255,.74);color:var(--tx)}
+html.light[data-look="10"] #updb .btn:not(.pri){--tx:#e9edf2;color:var(--tx)}
 /* ===== scrollbars: transparent track, thin rounded thumb, readable in both themes. Scrolling itself is untouched. */
 html{--sb:rgba(255,255,255,.22);--sbh:rgba(255,255,255,.34)}
 html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}

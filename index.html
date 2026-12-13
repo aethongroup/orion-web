@@ -3414,6 +3414,10 @@ html[data-look="6"] .btn,html[data-look="6"] .btn.pri{color:#3c4457}
 html.light[data-look="7"] .topbar,html.light[data-look="7"] .win .tb{--tx:#fff;--tx2:#c2c2c2;color:var(--tx)}
 html.light[data-look="8"] .topbar{--tx:#fff;--tx2:rgba(255,255,255,.74);color:var(--tx)}
 html.light[data-look="10"] #updb .btn:not(.pri){--tx:#e9edf2;color:var(--tx)}
+/* Looks that repaint the primary button do not paint the accent fill, so the solved label ink is not theirs to
+   take: look 7 paints a black button with a white border and look 8 a translucent white one over a dark window.
+   Their own white label is what reads. Measured with the pale accents that produce a near-black label. */
+html[data-look="7"] .btn.pri,html[data-look="8"] .btn.pri{color:#fff}
 /* ===== scrollbars: transparent track, thin rounded thumb, readable in both themes. Scrolling itself is untouched. */
 html{--sb:rgba(255,255,255,.22);--sbh:rgba(255,255,255,.34)}
 html.light{--sb:rgba(10,20,50,.24);--sbh:rgba(10,20,50,.38)}

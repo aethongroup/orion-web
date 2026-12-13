@@ -2031,17 +2031,6 @@ html[data-look="2"]{--hg-ico:var(--rs-icon-glyph);--rs-spring:cubic-bezier(.14,1
 @keyframes rs-win-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 html[data-look="2"] .win{animation:rs-win-in .32s var(--rs-spring) both}
 html[data-look="2"] .win .st3c2{padding:var(--rs-row-pad);min-height:var(--rs-row-h)}
-/* No chip behind an icon in the dock. Each dock button was painted as a raised tile - a gradient fill plus
-   rgba(0,0,0,.34) 0 3px 8px - with a white glyph on it, which at 40px reads as a dark rounded chip sitting on the
-   bar. The fill and its shadow are gone: the glyph sits on the dock's own surface and keeps its own colour
-   (filter:none, where the tile style had forced it white), the hover scale stays, the focus ring stays, and the
-   running state is the inset underline and the dot, neither of which the tile painted.
-   Scoped to the default look like the rest of the reskin. */
-html[data-look="2"] #mdock.shell-bar .tb-start .mdk,html[data-look="2"] #mdock.shell-bar .tb-pin{background:none!important;box-shadow:none!important;border:0!important}
-html[data-look="2"] #mdock .mdk img,html[data-look="2"] #mdock .mdk .ico{filter:none!important;box-shadow:none!important}
-html[data-look="2"] .lapp .ico,html[data-look="2"] #launcher .lapp .ico,html[data-look="2"] .homegrid .hg .ico{filter:none}
-html[data-look="2"] #mdock .mdk.run:after{background:var(--tx2)}
-html[data-look="2"] #mdock .mdk.foc:after{background:var(--ac2)}
 html[data-look="2"] .homegrid .hg:active{transform:scale(.96)}
 </style>
 </head>

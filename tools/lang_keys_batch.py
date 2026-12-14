@@ -49,8 +49,12 @@ def arg(name, default=None):
 
 def post(strings, code, model):
     base = 'zh-TW' if code.lower() == 'zh-tw' else code.split('-')[0]
+    # The worker records spend per product, and a call that does not name itself lands in the pool as
+    # "unknown" - which is how ORION's translation cost ended up merged with PRISM's, Majlis's and
+    # CORTEX's. The name is the whole point of the field: it is what separates one product's line from
+    # the other three in a pool of 10,000 neurons a day that every product draws on.
     body = json.dumps({'strings': strings, 'source': 'en', 'target': base, 'model': model,
-                       'max_tokens': 320, 'concurrency': 4}).encode()
+                       'max_tokens': 320, 'concurrency': 4, 'product': 'orion'}).encode()
     req = urllib.request.Request(WORKER, data=body, headers={
         'content-type': 'application/json',
         'user-agent': 'aethon-translate-client/1.0 (+https://aethongroup.com)'})

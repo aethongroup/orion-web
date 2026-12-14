@@ -324,7 +324,7 @@ table.pt td,table.pt th{padding:6px 4px;border-bottom:1px solid var(--line);text
 /* Motion and spacing the user asked for ("light and quick", icons not touching), kept as variables so a look can change them.
    The window opens in a short fade and small rise with no blur: a blur filter on a large moving layer is the costly part on a phone's
    WebView, and it was the slowest thing in the old 320 ms spring. */
-:root{--dur-open:.2s;--dur-close:.16s;--hg-gx-m:0px;--hg-gy-m:0px;--hg-gx:0px;--hg-gy:0px}
+:root{--dur-open:.2s;--dur-close:.16s;--hg-gx-m:0px;--hg-gy-m:0px;--hg-gx:0px;--hg-gy:0px;--hg-dock-clear:8px}
 /* The icon grid sits edge to edge, on the phone and on the desktop: the tiles are the spacing, and a gap between them is
    space he asked not to have ("مش عايز مسافات", 2026-12-10 19:19). The four values stay variables so a look can set them
    without touching the rules that use them, and each tile keeps its own padding, so the icons still breathe inside the
@@ -1967,7 +1967,18 @@ html.light #wall.w209,html.light #wall.wx209{background-image:url(wall/209-drape
        box ended four pixels above the dock's top edge, so the row the box cut landed four pixels above
        the bar and read as tiles behind it - the ISO frame showed exactly that. A cut row has to be
        visibly above the bar to read as "scroll for more" instead of "the bar is covering this". */
-    bottom:calc(var(--dockh, 96px) + 26px + var(--sa-b));
+    /* ...and that reserve is a dock HEIGHT plus a margin, which is the dock's top only if the dock sits
+       on the bottom edge. Skins lift it: look 2 at the smallest dock size leaves the dock's bottom 18px
+       up the screen, so the clearance the margin was meant to leave shrank from 16px to 8px - and a
+       taller or more lifted dock would put the last row behind glass with no way to scroll it out.
+       --bandh is the dock's TOP measured from the bottom edge (shellMeasureBar, kept current by the
+       dock's own ResizeObserver), so the floor follows the dock wherever it is. The floor is the
+       clearance the tightest combination already leaves, --hg-dock-clear, taken as a max() against the
+       reserve: measured at every dock size and every look, the floor is at or below today's inset in
+       all fifty combinations, so this changes no current geometry and only takes over when the dock
+       rises past it. --bandh defaults to 0px on purpose: before the dock is measured the floor must
+       not exist, or the grid would jump when the measurement lands. */
+    bottom:max(calc(var(--dockh, 96px) + 26px + var(--sa-b)), calc(var(--bandh, 0px) + var(--hg-dock-clear, 8px)));
     overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px;scrollbar-width:thin;
     grid-template-columns:repeat(auto-fill,104px);gap:var(--hg-gy) var(--hg-gx);justify-items:center}
   .homegrid .hg{padding:8px 4px;border-radius:12px;color:var(--tx)}
@@ -7362,7 +7373,12 @@ function ensureDock(){if($('#mdock'))return;const d=document.createElement('div'
  d.addEventListener('pointerleave',()=>d.querySelectorAll('.mdk').forEach(b=>b.style.removeProperty('--mg')));
  /* auto-hide */
  document.addEventListener('pointermove',e=>{if(!mx('hide'))return;const near=e.clientY>=innerHeight-6||d.matches(':hover');d.classList.toggle('away',!near&&!d.contains(document.activeElement))},true)}
-function dockApply(){const d=$('#mdock');if(!d)return;(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(clamp(18px,2.6vw,30px)*var(--dscale,1))')})();d.classList.toggle('away',!!mx('hide'));renderDock();if(typeof fitAll==='function')fitAll()}
+function dockApply(){const d=$('#mdock');if(!d)return;(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(clamp(18px,2.6vw,30px)*var(--dscale,1))')})();d.classList.toggle('away',!!mx('hide'));renderDock();if(typeof fitAll==='function')fitAll()
+/* the dock's own box is what the launcher grid measures itself against (--bandh, the dock's top from
+   the bottom edge), and a skin can MOVE the dock without resizing it, which the ResizeObserver cannot
+   see. Re-measure at the end of every dock setting change, so a skin that lifts the bar takes the
+   grid's floor with it instead of leaving the last row behind glass. */
+ try{shellMeasureBar()}catch(e){}}
 /* The running-state axis. One function sets it, one place reads it, so a dock direction can never paint over it. */
 var RUNSTATES=[[1,'Grow','تكبير'],[2,'Glass plate','لوح زجاج'],[3,'Liquid','سائل'],[4,'Lift','ارتفاع'],[5,'Ink bar','شريط حبر'],[6,'Glass tray','صينية زجاج'],[7,'Ring','حلقة'],[8,'Glyph','رمز'],[9,'Corner','زاوية'],[10,'Ticks','شرطتان']];
 function applyRunStyle(){document.body.dataset.run=String((+mx('rstyle'))||1)}
@@ -9183,7 +9199,13 @@ window.orionTrayExtras=orionTrayExtras;
 the build that creates the bar. */
 function shellMeasureBar(){const d=$('#mdock');if(!d)return;const r=d.getBoundingClientRect();if(!r.height||!r.width)return;const root=document.documentElement;root.style.setProperty('--bar-height',r.height+'px');root.style.setProperty('--dockh',r.height+'px');const band=Math.max(0,innerHeight-r.top);root.style.setProperty('--bandh',band+'px');root.style.setProperty('--bar-reserve-bottom',band+'px')/* the lane is absolutely positioned inside #desktop, so its top must be the bar's bottom measured in that
      same box, not in the viewport: --topbar is the look's nominal height and the real bar is taller. */
- try{const tb=$('.topbar'),host=$('#desktop');if(tb&&host){const b=tb.getBoundingClientRect(),h=host.getBoundingClientRect();root.style.setProperty('--tbar-b',Math.round(b.bottom-h.top)+'px')}}catch(e){}}
+ try{const tb=$('.topbar'),host=$('#desktop');if(tb&&host){const b=tb.getBoundingClientRect(),h=host.getBoundingClientRect();root.style.setProperty('--tbar-b',Math.round(b.bottom-h.top)+'px')}}catch(e){}
+ /* The launcher grid's box height is written by the launcher's own measurement (orionGridHint), snapped
+    to whole rows from the height the stylesheet gives it. So a new dock box - taller, or lifted off the
+    bottom edge - only reaches the grid if that measurement runs again: the CSS inset changes the height
+    the stylesheet offers, and a stale snapped height keeps the old box. This is the one place the dock
+    is measured, so the grid is re-asked here instead of from each caller. */
+ try{if(window.orionGridHint)window.orionGridHint()}catch(e){}}
 layoutBand=function(){shellMeasureBar();try{shellRemax()}catch(e){}
  setTimeout(()=>{try{shellMeasureBar();shellRemax()}catch(e){}},90);
  setTimeout(()=>{try{shellMeasureBar();shellRemax()}catch(e){}},320)};

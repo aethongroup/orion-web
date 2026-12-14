@@ -230,6 +230,49 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/check-clipping.py
 # as a tint. On 2026-12-10 all thirteen looks shipped one and no gate could see it, because a plate is
 # valid SVG and renders perfectly. Wired in while it was still red, so the artwork cannot land around it.
 node tools/check-icon-plates.mjs
+# THE PAGE'S OWN INLINE SCRIPTS HAVE TO PARSE BEFORE THIS TREE IS PUSHED. On 2026-12-14 a CSS rule was
+# inserted inside a JavaScript string in this page's inline script; the script stopped parsing, the shell never
+# built, and what served was a wallpaper and a clock. It sat at a preview URL for over an hour and was found by
+# looking at a video of a black page. Every other gate in this file reads the page as text - the markup was
+# well formed and the file was the file that was meant to ship. This one asks the parser, and names the line.
+python3 - <<'PYCHECK'
+import glob, os, re, subprocess, sys, tempfile
+NOT_JS = {'application/json', 'application/ld+json', 'importmap', 'text/template', 'text/x-template',
+          'text/html', 'application/x-template'}
+bad, checked, pages = [], 0, sorted(glob.glob('*.html'))
+for page in pages:
+    html = open(page, encoding='utf-8', errors='replace').read()
+    for m in re.finditer(r'<script\b([^>]*)>(.*?)</script\s*>', html, re.S | re.I):
+        attrs, code = m.group(1), m.group(2)
+        if re.search(r'\bsrc\s*=', attrs, re.I):
+            continue
+        t = re.search(r'\btype\s*=\s*["\']?([^"\'\s>]+)', attrs, re.I)
+        typ = (t.group(1) if t else 'text/javascript').lower()
+        if typ in NOT_JS:
+            continue
+        line = html[:m.start()].count('\n') + 1
+        fd, path = tempfile.mkstemp(suffix='.mjs' if typ == 'module' else '.js')
+        os.write(fd, code.encode()); os.close(fd)
+        r = subprocess.run(['node', '--check', path], capture_output=True, text=True)
+        os.unlink(path)
+        checked += 1
+        if r.returncode != 0:
+            # Say the page's line, not the temp file's: a number a person has to translate is a number they
+            # will not use, and a check whose output nobody can act on may as well not run.
+            shown = []
+            for l in [x for x in r.stderr.splitlines() if x.strip()][:2]:
+                m2 = re.match(r'^\S*\.m?js:(\d+)', l)
+                shown.append(l.replace(m2.group(0), 'page line %d' % (line + int(m2.group(1)) - 1), 1)
+                             if m2 else l)
+            bad.append('%s, script starting at line %d (type=%s): %s'
+                       % (page, line, typ, ' | '.join(shown)))
+if bad:
+    print("ship: refusing to ship - a page's own inline script does not parse:")
+    for b in bad:
+        print('  ' + b)
+    sys.exit(1)
+print('ship: %d inline script(s) across %d page(s) parse' % (checked, len(pages)))
+PYCHECK
 # A program whose mark this tree does not carry must not ask for the file either: the fallback to a
 # letter tile is right, the 404 and console error on every load are not. tools/check-prog-marks.mjs holds
 # the page's NOMARK list equal to the tree in both directions, so a mark that lands without the list being

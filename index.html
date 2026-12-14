@@ -5598,8 +5598,8 @@ const UP={state:'idle',remote:null,at:0,err:''};
 const cmpV=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)?1:-1}return 0};
 const hms=(ts)=>techTime(new Date(ts),true);
 function updText(){if(UP.state==='checking')return t('checking');if(UP.state==='error')return t('could_not_reach_the_update_server')+UP.err;
- if(UP.state==='available'){const r=UP.remote;return IS_EXE?tf('a_newer_orion_exe_exists_this_ex',{v1:r.exe.version}):tf('update_available_installed',{v1:r.version,v2:r.build,v3:BUILD})}
- if(UP.state==='current')return IS_EXE?tf('this_exe_is_the_latest_published',{v1:VER,v2:hms(UP.at)}):tf('up_to_date_matches_the_server_ch',{v1:VER,v2:BUILD,v3:UP.remote.version,v4:UP.remote.build,v5:hms(UP.at)});
+ if(UP.state==='available'){const r=UP.remote;return IS_EXE?tf('a_newer_orion_exe_exists_this_ex',{v1:r.exe.version}):tf('update_available_installed',{v1:r.version,v2:(r.stamp||r.build),v3:BUILD})}
+ if(UP.state==='current')return IS_EXE?tf('this_exe_is_the_latest_published',{v1:VER,v2:hms(UP.at)}):tf('up_to_date_matches_the_server_ch',{v1:VER,v2:BUILD,v3:UP.remote.version,v4:(UP.remote.stamp||UP.remote.build),v5:hms(UP.at)});
  return tf('not_checked_yet_orion',{v1:VER})}
 /* The published build for this platform, from the feed the rest of the fleet uses. The route is
    per product and per os, and it answers about the exe - which the site's own version.json never
@@ -5625,7 +5625,12 @@ async function checkUpdate(manual){UP.state='checking';updUI();if(manual)pill.on
  try{if(IS_EXE){const f=await desktopFeed();UP.remote={exe:{version:f.version,url:f.url,sha256:f.sha256,file:f.file,tag:f.tag,published_at:f.published_at}};UP.at=Date.now();
    UP.state=cmpV(f.version,DESK_VER)>0?'available':'current'}
   else{const r=await fetch(REMOTE+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();UP.remote=j;UP.at=Date.now();
-   const newer=(cmpV(j.version,VER)>0||(j.version===VER&&j.build!==BUILD));UP.state=newer?'available':'current'}}
+   /* version.json names one deploy twice: build is the digest of the shipped bytes and stamp is the tag
+      this page carries as BUILD. Comparing a digest to a tag can never match, so the panel claimed an
+      update for the build it was already running. Compare stamp to stamp; a feed with no stamp falls
+      back to the version alone rather than reading a digest as a newer build. */
+   const rs=String(j.stamp||'');
+   const newer=(cmpV(j.version,VER)>0||(j.version===VER&&!!rs&&rs!==BUILD));UP.state=newer?'available':'current'}}
  catch(e){UP.state='error';UP.err=e.message||String(e)}pill.off('work');updUI();return UP}
 function updUI(){const e=$('#updbox');if(e)renderUpdBox(e);const b=$('#tupd');if(b)b.style.display=UP.state==='available'?'flex':'none'}
 const UPDW={n:0};
@@ -5647,7 +5652,7 @@ function renderUpdBox(e){
  /* The action comes before the notes, and this box carries no second Check now: the row directly
     above it in Settings is that button already, and with the notes list first the action fell below
     the fold of the screen the row lives in. */
- e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+UP.remote.build):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'?'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>')+'</div>':'')+(UP.state==='available'&&UP.remote.notes?'<div class="updn'+(UP.notesOpen?' open':'')+'"><ul class="ml" id="updnl">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul><button class="btn sm updnb" id="ubn" aria-expanded="'+(UP.notesOpen?'true':'false')+'" aria-label="'+esc(t('s3_upd'))+'">'+(UP.notesOpen?'\u25B4':'\u25BE')+'</button></div>':'');
+ e.innerHTML='<div class="kv"><span>'+esc(t('installed'))+'</span><span>ORION '+VER+' · '+BUILD+(IS_EXE?' (exe)':'')+'</span></div><div class="kv"><span>'+esc(t('on_the_server'))+'</span><span>'+(UP.remote?esc(IS_EXE?'exe '+(UP.remote.exe&&UP.remote.exe.version):UP.remote.version+' · '+(UP.remote.stamp||UP.remote.build)):esc(t('not_checked')))+'</span></div><div class="ust '+UP.state+'" id="ust">'+esc(updText())+'</div>'+(UP.state==='available'?'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+(IS_EXE?'<button class="btn pri" id="ubd">'+esc(t('download_new_exe'))+'</button>':'<button class="btn pri" id="uba">'+esc(t('update_now'))+'</button>')+'</div>':'')+(UP.state==='available'&&UP.remote.notes?'<div class="updn'+(UP.notesOpen?' open':'')+'"><ul class="ml" id="updnl">'+UP.remote.notes.map(n=>'<li>'+esc(typeof n==='string'?n:tr(n.en,n.ar))+'</li>').join('')+'</ul><button class="btn sm updnb" id="ubn" aria-expanded="'+(UP.notesOpen?'true':'false')+'" aria-label="'+esc(t('s3_upd'))+'">'+(UP.notesOpen?'\u25B4':'\u25BE')+'</button></div>':'');
  const nb=$('#ubn',e);if(nb)nb.onclick=()=>{UP.notesOpen=!UP.notesOpen;updUI()};
  const d=$('#ubd',e);if(d)d.onclick=()=>openExternal(UP.remote.exe.url);if(d&&UP.remote.exe.sha256)d.title='sha256 '+UP.remote.exe.sha256;const a=$('#uba',e);if(a)a.onclick=applyUpdate}
 async function applyUpdate(){
@@ -9643,17 +9648,21 @@ function _bnum(s){var m=/(\d+)\s*$/.exec(String(s||''));return m?+m[1]:0}
 var _updSeen='';
 function updCheck(){
  fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-  if(!j||!j.build)return;
+  if(!j)return;
+  /* the same rule as the panel: stamp is the tag this page carries, build is a digest of the bytes.
+     A digest has no trailing number, so the banner's parse read it as 0 and the banner never fired. */
+  var js=String(j.stamp||j.build||'');
+  if(!js)return;
   /* a deploy that is older than what is running is a stale edge copy, not an update: a person who
      reloads and is told to reload again concludes the app is broken. Only a newer build counts. */
-  if(_bnum(j.build)<=_bnum(BUILD)){_updSeen='';return}
-  if(_updSeen===j.build){updBanner();return}
+  if(_bnum(js)<=_bnum(BUILD)){_updSeen='';return}
+  if(_updSeen===js){updBanner();return}
   /* first read of a newer build: ask once more before telling anyone, so one stale answer cannot
      raise a banner that a second read would contradict */
-  _updSeen=j.build;
+  _updSeen=js;
   setTimeout(function(){
    fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(k){
-    if(k&&k.build===j.build)updBanner();
+    if(k&&String(k.stamp||k.build||'')===js)updBanner();
    }).catch(function(){});
   },6000);
  }).catch(function(){});

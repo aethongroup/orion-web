@@ -5598,7 +5598,7 @@ const UP={state:'idle',remote:null,at:0,err:''};
 const cmpV=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)?1:-1}return 0};
 const hms=(ts)=>techTime(new Date(ts),true);
 function updText(){if(UP.state==='checking')return t('checking');if(UP.state==='error')return t('could_not_reach_the_update_server')+UP.err;
- if(UP.state==='available'){const r=UP.remote;return IS_EXE?tf('a_newer_orion_exe_exists_this_ex',{v1:r.exe.version}):tf('update_available_installed',{v1:r.version,v2:r.build,v3:VER,v4:BUILD})}
+ if(UP.state==='available'){const r=UP.remote;return IS_EXE?tf('a_newer_orion_exe_exists_this_ex',{v1:r.exe.version}):tf('update_available_installed',{v1:r.version,v2:r.build,v3:BUILD})}
  if(UP.state==='current')return IS_EXE?tf('this_exe_is_the_latest_published',{v1:VER,v2:hms(UP.at)}):tf('up_to_date_matches_the_server_ch',{v1:VER,v2:BUILD,v3:UP.remote.version,v4:UP.remote.build,v5:hms(UP.at)});
  return tf('not_checked_yet_orion',{v1:VER})}
 /* The published build for this platform, from the feed the rest of the fleet uses. The route is
@@ -8844,7 +8844,7 @@ updated_to_orion:'Updated to ORION {v1}',
 not_checked_yet_orion:'Not checked yet. ORION {v1}.',
 up_to_date_matches_the_server_ch:'Up to date: {v1} ({v2}) matches the server ({v3}, {v4}). Checked {v5}.',
 this_exe_is_the_latest_published:'This exe ({v1}) is the latest published exe. Checked {v2}.',
-update_available_installed:'Update available: {v1}, build {v2}. Installed build: {v4}.',
+update_available_installed:'Update available: {v1}, build {v2}. Installed build: {v3}.',
 a_newer_orion_exe_exists_this_ex:'A newer ORION exe exists: {v1}. This exe cannot replace itself; download the new one.',
 i_am_lucid_i_read_the_window_in:'I am LUCID. I read the window in front of you. {v1}',
 i_do_not_understand_that_i_am_a:'I do not understand that. I am a rule engine that matches patterns, not a language model. I can summarize or count the open note, describe the screen, find or open things, change theme or language, do arithmetic, save a note, and check updates. Say help for examples.',
@@ -9024,7 +9024,7 @@ updated_to_orion:'تم التحديث إلى ORION {v1}',
 not_checked_yet_orion:'لم يتم التحقق بعد. ORION {v1}.',
 up_to_date_matches_the_server_ch:'محدّث: {v1} ({v2}) يطابق الخادم ({v3}، {v4}). تم التحقق {v5}.',
 this_exe_is_the_latest_published:'هذا الملف ({v1}) هو أحدث exe منشور. تم التحقق {v2}.',
-update_available_installed:'تحديث متاح: {v1}، نسخة {v2}. النسخة المثبّتة: {v4}.',
+update_available_installed:'تحديث متاح: {v1}، نسخة {v2}. النسخة المثبّتة: {v3}.',
 a_newer_orion_exe_exists_this_ex:'يوجد إصدار أحدث من ORION exe: {v1}. لا يستطيع هذا الملف استبدال نفسه؛ نزّل الجديد.',
 i_am_lucid_i_read_the_window_in:'أنا LUCID. أقرأ النافذة التي أمامك. {v1}',
 i_do_not_understand_that_i_am_a:'لم أفهم ذلك. أنا محرك قواعد يطابق الأنماط وليس نموذجًا لغويًا. أستطيع تلخيص الملاحظة المفتوحة أو عدّها، ووصف الشاشة، والبحث عن الأشياء وفتحها، وتغيير السمة أو اللغة، والحساب، وحفظ ملاحظة، والتحقق من التحديثات. قل مساعدة لأمثلة.',

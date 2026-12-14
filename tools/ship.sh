@@ -303,6 +303,38 @@ fi
 # bytes were never the committed bytes: a killed run left a stamped tree behind, the next run's commit
 # swept it in, and on 2026-12-10 that produced a deployment whose version.json recorded one index hash
 # while serving another. One commit, one tree, and nothing in it that this ship did not write.
+# What this build wrote, recorded in the ledger entry the stamp just appended. The deploy guard asks this
+# record which files a stamp commit may touch, because a list kept by hand in the deploy workflow drifted from
+# the generator and on 2026-12-14 called a pure stamp commit "source files" - it listed build.json, version.json
+# and files.txt, and the stamp also writes boot.html, motion.html, opening.html, sw.js, manifest-files.json and
+# this ledger. Recorded here rather than in stamp-build.mjs so there is one place that knows the order of the
+# ship, and it is the file that already reads the ledger before stamping.
+BUILD_ID=$(python3 -c 'import json;print(json.load(open("build.json"))["build"])') || { echo "ship: build.json has no build id, so the files this ship wrote cannot be recorded" >&2; exit 1; }
+python3 - "$BUILD_ID" <<'PYLEDGER'
+import json, subprocess, sys
+bid = sys.argv[1]
+out = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, check=True).stdout
+files = []
+for line in out.splitlines():
+    if not line.strip():
+        continue
+    path = line[3:]
+    if " -> " in path:
+        path = path.split(" -> ", 1)[1]
+    files.append(path.strip().strip('"'))
+doc = json.load(open("tools/build-stamps.json"))
+rows = doc["stamps"] if isinstance(doc, dict) else doc
+for row in reversed(rows):
+    if isinstance(row, dict) and row.get("build") == bid:
+        row["files"] = sorted(set(files))
+        break
+else:
+    sys.exit("ship: the ledger has no entry for build %s, so the files it wrote cannot be recorded" % bid)
+with open("tools/build-stamps.json", "w") as f:
+    json.dump(doc, f, indent=1)
+    f.write("\n")
+print("ship: ledger entry for %s lists the %d file(s) this build wrote" % (bid, len(set(files))))
+PYLEDGER
 NO_TAG=1 sh tools/commit-build.sh
 COMMIT=$(git rev-parse HEAD)
 LEFT=$(git status --porcelain | grep -v '^??' || true)

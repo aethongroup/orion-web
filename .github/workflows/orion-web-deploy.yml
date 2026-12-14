@@ -214,6 +214,28 @@ jobs:
           fi
           exit "$rc"
 
+      # The shell moved, so the pin in the image repository is now behind the site, and the
+      # update channel is behind the shell. Both live in aethongroup/orion-os, and the only
+      # thing that knows a deploy happened is this workflow. Firing a dispatch here means the
+      # pin follows the site in minutes rather than at the next three-hourly tick, and the
+      # channel publish (one command, wherever the signing key lives) has a fresh pin to read.
+      #
+      # Not fatal: a dispatch that cannot be sent must not fail a deploy that already shipped.
+      - name: Tell the image repository the shell moved
+        if: steps.guard.outputs.skip != 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          if gh api -X POST "repos/aethongroup/orion-os/dispatches" \
+               -f event_type=shell-deployed \
+               -f "client_payload[sha]=$(git rev-parse HEAD)" >/dev/null 2>&1; then
+            echo "dispatched shell-deployed to aethongroup/orion-os"
+          else
+            echo "NOTE: could not dispatch shell-deployed to aethongroup/orion-os; the pin will move at the next three-hourly tick instead"
+          fi
+
       - name: The commit that was pushed is in the history that shipped
         # always(): the link between the push and the bytes is worth having even when the ship before it
         # failed, and a proof step skipped because its neighbour went red has told nobody anything.

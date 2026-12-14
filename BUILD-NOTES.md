@@ -493,3 +493,32 @@ varying. Where a slot does legitimately vary but a pack fills it with a literal,
 The other half of this key is deliberate too and is recorded at its call site: `lucid_files_one` puts the count
 in `{v3}` and the names in `{v2}`, and `lucid_files_many` has them the other way round, because the singular
 sentence reads "with 1 item: a, b" and the plural reads "with 5: a, b".
+
+## The launcher's first open blocks for about 170 ms, and it is show-time work, not the build
+
+Measured on v563, Chrome on a workstation (not the phone), first open after a fresh load, three tries:
+1440x900 blocks the main thread 165, 172 and 174 ms, always in two long tasks, worst single task 85 to
+100 ms. The same open at 360x740 and 320x568 blocks 0 to 69 ms. The second open of the same session costs
+zero, and opening a window costs one task of about 50 ms at 1440 against none at the phone widths.
+
+Three things were tried, and the numbers matter more than the conclusions:
+
+- Pre-building the launcher while the machine is idle - built, one frame to paint, removed - took the mean
+  from 170 ms to 133 ms across three fresh loads (153, 68, 178) and left the worst single task unmoved at
+  101 ms. Not shipped: inside the noise, and it does not earn its place.
+- `will-change: transform, opacity` on the window changed nothing measurable (486 ms to 482 ms of task
+  time around an open). `contain: paint` made it worse, 565 ms.
+- Removing the backdrop blur made it worse, not better: 486 ms to 554 ms around a window open, 265 ms to
+  347 ms around a launcher open. So the blur is not the demonstrated cause, whatever it looks like.
+
+What is established: the long task is attributed by the browser to the window, not to any DOM container;
+the script share of the open is 20 to 30 ms of the 170; and the gap scales with the area painted, which is
+why the phone widths are clean.
+
+One warning for whoever chases this. The decomposition harness used here - deltas of
+`Performance.getMetrics` around an action - disagreed with itself between runs by more than the effect it
+was measuring: the same window open reported 35.8 ms of script on one run and 5.3 ms on the next. A
+harness that disagrees with itself by more than the effect is broken before it is data. Take a real trace
+(categories: devtools.timeline, disabled-by-default-devtools.timeline.frame) rather than metric deltas, and
+measure the first open after a fresh load, because the second open of a session is always warm and will
+make any change look like it worked.

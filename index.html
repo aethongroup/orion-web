@@ -1385,7 +1385,7 @@ body.smopen #nbanner{top:auto;bottom:var(--nbbot,calc(var(--dockh,84px) + 14px))
 .lk3{border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;background:none;cursor:pointer;position:relative;height:62px}
 .lk3.on{outline:2px solid var(--ac)}
 .lkw{position:absolute;inset:0}
-.lk3 b{position:absolute;inset-inline:0;bottom:0;font-size:.66em;padding:3px;background:rgba(0,0,0,.45);color:#fff;font-weight:500}
+.lk3 b{position:absolute;inset-inline:0;bottom:0;font-size:.66em;padding:3px;background:rgba(0,0,0,.58);color:#fff;font-weight:500}
 .wls3{display:flex;gap:8px;margin-top:8px}
 .wl3{width:76px;height:46px;border-radius:8px;border:1px solid var(--line);padding:0;overflow:hidden;position:relative;cursor:pointer;background:none}
 .wl3 .wall{position:absolute;inset:0}
@@ -1832,6 +1832,11 @@ body.locked #toasts,body.locked #qset,body.locked #qs,body.locked #mdock,body.lo
 .limr span:last-child{font-size:.76em;color:var(--tx2);line-height:1.35}
 .limk{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:.72em;font-weight:700;margin-top:1px}
 .limr.no .limk{background:rgba(255,95,109,.16);color:var(--bad)}
+/* the mark is the state, so it has to be readable as a shape: on the light panel the accent
+   green and red measured 1.50 and 2.33 against their own tinted badge. These are the same hues,
+   darkened for the light theme only, and the dark theme keeps the accents it already passes on. */
+html.light .limr.no .limk{color:#c81f33}
+html.light .limr.yes .limk{color:#0a7a4a}
 .limr.yes .limk{background:rgba(61,220,151,.16);color:var(--ok)}
 @media (max-width:760px){.lim3{grid-template-columns:1fr}}
 
@@ -2924,6 +2929,7 @@ html[data-sbnav="off"] .st3c2{--ia:var(--ac)}
 .apx2 .apw.on{border-color:var(--ac,#4a6cf0);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac,#4a6cf0) 35%,transparent)}
 .apx2 .apmore{align-self:flex-start;appearance:none;border:0;background:none;color:var(--ac,#7fb2ff);
   font-weight:500;font-size:12px;line-height:1;padding:2px 0;cursor:pointer;opacity:.9}
+html.light .apx2 .apmore{color:#3038a4}
 .apx2 .apadv{border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
 .apx2 .apadv summary{cursor:pointer;display:flex;align-items:center;gap:4px;font-weight:600;font-size:12px;line-height:1.2;letter-spacing:.02em;opacity:.75;list-style:none;padding:4px 0 12px;position:static}
 .apx2 .apadv>.aprow,.apx2 .apadv>.apglass{position:relative;clear:both}

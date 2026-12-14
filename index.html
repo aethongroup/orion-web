@@ -10350,13 +10350,14 @@ html[data-bar="10"] #mdock.shell-bar .msep2{display:block;width:14px;background:
 
 
 /* window dots: no glyph inside; the ::before hit area is kept and ::after stays empty. The three differ in
-   outline as well as hue - close is the dot, minimise is a dash, maximise is a window - so the row reads by
-   shape for an eye that cannot separate amber from green. Written after the per-look dot rules so the shape
-   wins the tie inside a window, and the per-look colour, size and opacity are left exactly as they are. */
+   size as well as hue - close is the smallest, minimise is a dash, maximise is the largest - so the row reads
+   by outline for an eye that cannot separate amber from green. Only transform is used: a look that draws its
+   dots as squares keeps them squares, and every look keeps its own colour, corner, size and opacity. */
 .win .dot::before{content:""!important}
 .win .dot::after{content:none!important}
+body .win .dot.c{transform:scale(.8)}
 body .win .dot.m{transform:scaleX(1.45)}
-body .win .dot.x{border-radius:14%}
+body .win .dot.x{transform:scale(1.2)}
 
 /* safe area + keyboard: nothing under the notch or the gesture bar, and the bottom chrome lifts above the soft keyboard */
 :root{--kb:0px;--sa-t:env(safe-area-inset-top,0px);--sa-b:env(safe-area-inset-bottom,0px);--sa-l:env(safe-area-inset-left,0px);--sa-r:env(safe-area-inset-right,0px)}

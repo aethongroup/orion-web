@@ -522,3 +522,24 @@ harness that disagrees with itself by more than the effect is broken before it i
 (categories: devtools.timeline, disabled-by-default-devtools.timeline.frame) rather than metric deltas, and
 measure the first open after a fresh load, because the second open of a session is always warm and will
 make any change look like it worked.
+
+## An accent-coloured control's contrast is six numbers, and the card behind it moves with the accent
+
+Settings has controls whose ink is the accent (`All sixteen` in Apps is the one measured here), and the card
+they sit on is tinted by the same accent, so neither the ink nor the surface is a constant. Measured on v563
+in the dark theme, one accent at a time, ink from computed style and the surface sampled inside the box with
+the text hidden:
+
+violet 6.39, emerald 9.93, amber 8.92, rose 4.64, azure 8.54, lime 12.01
+
+The floor is 4.64 at rose, which clears 4.5 with 0.14 to spare, so nothing needs changing today. The point is
+that a single-accent audit is not an audit: the earlier dark pass ran only at the default accent and would
+have missed a failure at any of the other five. Every accent-following control gets swept across all six.
+
+The light theme does not have this shape any more: since v563 that control sets an explicit ink instead of
+the accent, and it holds 5.36 to 5.75 across the same six.
+
+Measurement trap, because it produced a false failure here twice: sampling a ring *around* the element picks
+up the neighbouring chips and returned 3.68 for violet where the true figure is 6.39. Hide the text
+(`-webkit-text-fill-color: transparent` on the element), sample the most common colour inside the element's
+own box, take the ink from computed style, and never read ink out of a pixel.

@@ -551,6 +551,23 @@
    "build": "ef13c88fdd91",
    "by": "deploy",
    "at": "2026-12-14T21:07:46.137Z"
+  },
+  {
+   "n": 565,
+   "build": "6cdcd9311844",
+   "by": "deploy",
+   "at": "2026-12-14T23:53:23.629Z",
+   "files": [
+    "boot.html",
+    "build.json",
+    "index.html",
+    "manifest-files.json",
+    "motion.html",
+    "opening.html",
+    "sw.js",
+    "tools/build-stamps.json",
+    "version.json"
+   ]
   }
  ]
 }

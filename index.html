@@ -6864,7 +6864,7 @@ const MIX3EN={
  s3_chk:'Check now',s3_power:'Power',s3_restart:'Restart',s3_off:'Shut down',
  s3_reset:'Reset ORION',s3_reset_d:'Erases every file, note and setting, then reloads.',
  s3_reset_q:'Reset ORION and erase everything?',
- s3_theme:'Appearance',s3_look:'Look',s3_look_d:'Shape and depth of the whole system.',
+ s3_theme:'Appearance',s3_look:'Look',s3_look_d:'Shape and depth of the whole system.', s3_accent_d:'The colour buttons, rings and focus states are drawn from.',
  s3_wall:'Wallpaper',s3_sbnav:'Sidebar colours',s3_fs:'Text size',s3_acc:'Accent colour',
  s3_snap:'Window snapping',s3_snap_d:'Drag a window to an edge or corner to snap it.',
  s3_assist:'Snap assist',s3_assist_d:'Offers the other windows for the free side.',
@@ -6965,7 +6965,7 @@ seg('theme','pers','st_theme','dark light mode',()=>S.settings.theme,v=>{setMode
 custom('look','pers','s3_look','look shape theme','looks','s3_look_d');
 /* The accent swatches were rendered by the row switch but no row asked for them, so the control existed and
    nobody could reach it while the session's colour came from elsewhere. One row, the six exact hexes. */
-custom('accent','pers','st_accent','accent colour color theme','accents','s3_look_d');
+custom('accent','pers','st_accent','accent colour color theme','accents','s3_accent_d');
 custom('wall','pers','s3_wall','wallpaper background','walls');
 custom('iconfam','pers','icons','icons app art','icons');
 tg('sbnav','pers','s3_sbnav','settings sidebar colour category',()=>S.settings.sbnav!=='off',v=>{S.settings.sbnav=v?'on':'off';save();applyTheme()});

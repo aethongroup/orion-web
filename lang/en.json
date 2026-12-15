@@ -560,6 +560,7 @@
 "s2": "Creating partitions",
 "s3": "Formatting the system partition",
 "s3_acc": "Accent colour",
+"s3_accent_d": "The colour buttons, rings and focus states are drawn from.",
 "s3_accnote": "Screen readers read the page through the browser; every control here has a label and a role.",
 "s3_anim": "Animations",
 "s3_anim_d": "Window and panel motion.",

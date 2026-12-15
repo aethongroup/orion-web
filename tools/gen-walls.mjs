@@ -24,6 +24,7 @@ const WALL = join(root, 'wall');
 const CHECK = process.argv.includes('--check');
 const JS_OUT = join(WALL, 'walls.gen.js');
 const CSS_OUT = join(WALL, 'walls.gen.css');
+const EXCL_PATH = join(WALL, 'excluded.json');
 
 if (!existsSync(WALL)) { console.error('could not run: no wall/ directory'); process.exit(2); }
 
@@ -37,14 +38,26 @@ for (const f of files) {
   d.files[(phone ? 'phone-' : '') + theme] = f;
 }
 
+/* a wallpaper he has named as excluded is not offered. The file stays in wall/ - this list only keeps
+   it out of the picker and out of the CSS, so nothing is lost and a wrong exclusion is one line to undo. */
+const excluded = existsSync(EXCL_PATH) ? (JSON.parse(readFileSync(EXCL_PATH, 'utf8')).excluded || {}) : {};
+
 const ids = [...dirs.keys()].sort();
 const problems = [];
 const usable = [];
+const parked = [];
 for (const id of ids) {
   const d = dirs.get(id);
+  const ex = new Set(excluded[id] || []);
+  for (const k of Object.keys(d.files)) if (ex.has(k.replace(/^phone-/, ''))) delete d.files[k];
   const has = (k) => !!d.files[k];
-  if (!has('dark') && !has('light')) { problems.push(`${id} ${d.name}: no desktop image at all`); continue; }
-  if (!has('dark') || !has('light')) problems.push(`${id} ${d.name}: one theme only (${has('dark') ? 'dark' : 'light'})`);
+  if (!has('dark') && !has('light')) {
+    if (ex.size) { parked.push(`${id} ${d.name}: excluded (${[...ex].join(', ')}) - files kept in wall/`); continue; }
+    problems.push(`${id} ${d.name}: no desktop image at all`); continue;
+  }
+  for (const theme of ['dark', 'light']) {
+    if (!has(theme) && !ex.has(theme)) problems.push(`${id} ${d.name}: ${theme} theme only, and ${theme === 'dark' ? 'light' : 'dark'} is not excluded`);
+  }
   usable.push(d);
 }
 
@@ -78,6 +91,7 @@ for (const d of usable) {
 }
 const css = rules.join('\n') + '\n';
 
+for (const p of parked) console.log('parked: ' + p);
 if (problems.length) {
   console.error('wall directory problems (each one is a tile that cannot be drawn in both themes):');
   for (const p of problems) console.error('  - ' + p);

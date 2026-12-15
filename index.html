@@ -3970,7 +3970,12 @@ function devLang(a){a=a||((typeof navigator!=='undefined'&&navigator.languages)|
   var b=t.split('-')[0];
   for(var j=0;j<LANGCODES.length;j++){var c=LANGCODES[j].toLowerCase();if(c===b||c.split('-')[0]===b)return LANGCODES[j]}}
  return 'en'}
-const defState=()=>({v:1,installed:false,lang:devLang(),user:null,settings:{theme:'dark',accent:'#7c8cff',wall:301,fs:16,look:'2',speak:false,sbnav:'on'},recents:[],disk:null,boots:0,fs:null,installedAt:0});
+/* The default wallpaper is per theme: he named 411 for dark, and its light drawing for day.
+   wall:0 means "whichever theme is showing", so a fresh shell and an untouched one both land on 411,
+   and the picker's current mark follows the theme instead of being frozen at boot. */
+const WALLDEF={dark:411,light:411};
+function wallCur(){const s=(S&&S.settings)||{};if(s.wall)return s.wall;const lt=document.documentElement.classList.contains('light');return WALLDEF[lt?'light':'dark']||0}
+const defState=()=>({v:1,installed:false,lang:devLang(),user:null,settings:{theme:'dark',accent:'#7c8cff',wall:0,fs:16,look:'2',speak:false,sbnav:'on'},recents:[],disk:null,boots:0,fs:null,installedAt:0});
 /* The address is an explicit instruction for this visit: a link that names a language has to open
    in that language, not in whatever the last visitor to this browser stored. Order is
    address > stored > system, and what the address said is written back so the next visit agrees. */
@@ -3997,12 +4002,16 @@ function addressState(st){
       taskbar and store rows read: the address has to reach it, not only the shell's mirror. */
    if(ok){try{localStorage.setItem('orion.iconfam',ic)}catch(e){}}}
   const wq=parseInt((q.get('wall')||'').trim(),10);
-  if(wq>=0&&(wq<=3||(wq>=201&&wq<=210)||(wq>=301&&wq<=310))&&st.settings.wall!==wq){st.settings.wall=wq;changed=true}
+  if(wq>=0&&(wq<=3||(wq>=201&&wq<=210)||(wq>=301&&wq<=310)||(wq>=401&&wq<=411))&&st.settings.wall!==wq){st.settings.wall=wq;changed=true}
   if(changed){try{localStorage.setItem(SKEY,JSON.stringify(st))}catch(e){}}
  }catch(e){}
  return st;
 }
-function load(){try{const j=JSON.parse(localStorage.getItem(SKEY));if(j&&j.v===1)return addressState(Object.assign(defState(),j,{settings:Object.assign(defState().settings,j.settings||{})}))}catch(e){}return addressState(defState())}
+function load(){try{const j=JSON.parse(localStorage.getItem(SKEY));if(j&&j.v===1){const st=Object.assign(defState(),j,{settings:Object.assign(defState().settings,j.settings||{})});
+  /* 301 was the wallpaper the shell shipped with before he named 411, so a stored 301 is that default
+     and not a decision; any other stored id is his choice and is kept. */
+  if(st.settings.wall===301)st.settings.wall=0;
+  return addressState(st)}}catch(e){}return addressState(defState())}
 let saveT=0;
 function save(now){clearTimeout(saveT);const f=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){toast(t('storage_full'))}};now?f():saveT=setTimeout(f,150)}
 /* ---------- fs ---------- */
@@ -4249,7 +4258,7 @@ function renderInst(){
  const el=$('#installer');const st=inst.step;
  const side='<div class="iside"><div class="brand"><div style="width:34px;height:34px">'+LOGO+'</div><b>ORION</b></div><div class="steps">'+STEPS.map((k,i)=>'<div class="istep '+(i===st?'on':i<st?'done':'')+'"><i>'+(i<st?'✓':i+1)+'</i><span>'+esc(t(k))+'</span></div>').join('')+'</div></div>';
  el.innerHTML='<div class="wall w0" style="position:absolute"></div><div class="inst"><div class="icard glass">'+side+'<div class="imain"><div class="ibody" id="ib"></div><div class="ifoot" id="if"></div></div></div></div>';
- el.firstChild.replaceWith(wallEl(S.settings.wall||0));
+ el.firstChild.replaceWith(wallEl(wallCur()));
  const ib=$('#ib'),ft=$('#if');const K=SK(st);requestAnimationFrame(()=>{const b=$('#ib');if(b){b.scrollTop=0;const u=()=>b.classList.toggle('more',b.scrollHeight-b.scrollTop-b.clientHeight>2);b.addEventListener('scroll',u,{passive:true});u()}});const bk=st>0&&K!=='install'&&K!=='done',canc=K!=='done';
  const foot=(nextLab,nextOk=true)=>{ft.innerHTML='<button class="btn" id="bBack" '+(bk?'':'style="visibility:hidden"')+'>'+esc(t('back'))+'</button><span class="sp"></span>'+(canc?'<button class="btn" id="bCancel">'+esc(t('cancel'))+'</button>':'')+'<button class="btn pri" id="bNext" '+(nextOk?'':'disabled')+'>'+esc(nextLab)+'</button>';
   $('#bBack').onclick=()=>{inst.step--;renderInst()};const c=$('#bCancel');if(c)c.onclick=cancelInst;$('#bNext').onclick=nextInst};
@@ -4340,7 +4349,7 @@ const UNLOCK_KEY='orion.unlocked';
 function markUnlocked(on){try{if(on)sessionStorage.setItem(UNLOCK_KEY,(S.user&&S.user.name)||'1');else sessionStorage.removeItem(UNLOCK_KEY)}catch(e){}}
 function lockNeeded(){try{return !!(S.installed&&S.user&&S.user.ph&&!isGuest()&&sessionStorage.getItem(UNLOCK_KEY)!==S.user.name)}catch(e){return !!(S.installed&&S.user&&S.user.ph&&!isGuest())}}
 function login(){
- markUnlocked(false);clearSplash();loggedIn=false;if(typeof deskBuilt!=='undefined'&&deskBuilt)closeLauncher();show('login');const el=$('#login');el.innerHTML='';el.appendChild(wallEl(S.settings.wall));
+ markUnlocked(false);clearSplash();loggedIn=false;if(typeof deskBuilt!=='undefined'&&deskBuilt)closeLauncher();show('login');const el=$('#login');el.innerHTML='';el.appendChild(wallEl(wallCur()));
  const c=document.createElement('div');c.className='lcard glass';c.style.position='relative';
  const has=!!S.user.ph;
  c.innerHTML='<div class="avatar" dir="'+(mono1(S.user.full).ar?'rtl':'ltr')+'" lang="'+(mono1(S.user.full).ar?'ar':'en')+'">'+esc(mono1(S.user.full).ch)+'</div><h3 style="margin:0 0 4px">'+esc(S.user.full)+'</h3><div style="color:var(--tx2);font-size:.85em;margin-bottom:14px">'+esc(t('lg_title'))+'</div>'+(has?'<input class="inp" id="lp" type="password" placeholder="'+esc(t('lg_pass'))+'" autocomplete="current-password"><div class="err" id="le"></div>':'<div style="color:var(--tx2);font-size:.82em;margin-bottom:8px">'+esc(t('lg_hint'))+'</div>')+'<button class="btn pri" id="lb" style="width:100%">'+esc(t('lg_in'))+'</button>';
@@ -4546,7 +4555,7 @@ function datumAccountStart(){
 }
 function desktop(){
  clearSplash();document.body.classList.remove('locked');deskBuilt=true;show('desktop');const el=dsk();el.innerHTML='';WINS=[];
- const wall=wallEl(S.settings.wall);wall.id='wall';el.appendChild(wall);
+ const wall=wallEl(wallCur());wall.id='wall';el.appendChild(wall);
  el.insertAdjacentHTML('beforeend','<div class="widget"><div class="big" id="wc"></div><div class="dt" id="wd"></div></div><div id="wins"></div><div class="topbar" id="tbar"></div><div id="bar"></div>');
  buildChrome();
  /* the desktop render empties #desktop (el.innerHTML='') and rebuilds the shell, which takes any
@@ -5348,7 +5357,7 @@ const CMDS={
  tree:(a,i,w)=>{const base=norm(a[0]||'.',w.st.cwd);const n=need(node(base),'tree: no such directory');const o=[base];const walk=(x,pre,depth)=>{if(depth>3)return;const ks=Object.keys(x.c).sort();ks.forEach((k,j)=>{const last=j===ks.length-1;o.push(pre+(last?'└── ':'├── ')+k+(x.c[k].t==='d'?'/':''));if(x.c[k].t==='d')walk(x.c[k],pre+(last?'    ':'│   '),depth+1)})};if(n.t==='d')walk(n,'',1);return o.slice(0,300).join('\n')},
  neofetch:()=>{const art=['   *     .  *','  .   ·   ★   ','    ★  ·  ·  ·','  ·   ·  ★    *','   *    .   .'];const info=[S.user.name+'@'+S.disk.host,'-----------------','OS: ORION '+VER,'Host: '+(navigator.platform||'web'),'Uptime: '+fmtUp(upSec()),'Shell: orion-sh','CPU: '+(navigator.hardwareConcurrency||'?')+' cores','Memory: '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'n/a'),'Theme: '+S.settings.theme,'Language: '+S.lang,'by DATUM'];return info.map((l,k)=>(art[k]||'               ').padEnd(18)+l).join('\n')}
 };
-function setWall(i){S.settings.wall=i;save();const o=$('#wall');if(o){const n=wallEl(i);n.id='wall';o.replaceWith(n)}}
+function setWall(i){S.settings.wall=i;save();const o=$('#wall');if(o){const n=wallEl(i||wallCur());n.id='wall';o.replaceWith(n)}wallMarkRefresh()}
 /* ---------- Settings ---------- */
 
 /* ---------- Monitor ---------- */
@@ -5426,7 +5435,9 @@ L.en.a_prod='Product';L.ar.a_prod='منتج';
 const LOOKS=[{id:'orion',en:'Orion',ar:'أوريون',acc:'#7c8cff',wall:0},{id:'aurora',en:'Aurora',ar:'شفق',acc:'#3ddc97',wall:1},{id:'ember',en:'Ember',ar:'جمر',acc:'#ff8a5b',wall:2},{id:'void',en:'Void',ar:'فراغ',acc:'#dfe6ff',wall:3}];
 function setLook(id){const l=LOOKS.find(x=>x.id===id);if(!l)return;S.settings.look=id;S.settings.accent=l.acc;try{window.orionAccentSet&&window.orionAccentSet(l.acc)}catch(e){}save();themeFx();applyTheme();setWall(l.wall)}
 function themeFx(){const h=document.documentElement;h.classList.add('tt');setTimeout(()=>h.classList.remove('tt'),450)}
-function setMode(m){S.settings.theme=m;try{__themeSrc='setting';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();themeFx();applyTheme()}
+function setMode(m){S.settings.theme=m;try{__themeSrc='setting';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();themeFx();applyTheme();wallMarkRefresh()}
+/* the picker's current mark is per theme, so a theme flip repaints it in place */
+function wallMarkRefresh(){try{var bs=document.querySelectorAll('[data-wl]');if(!bs.length)return;var cur=wallCur();for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',+bs[i].getAttribute('data-wl')===cur)}catch(e){}}
 /* ---------- modal with confirm gate ---------- */
 function modal({title,body,lines,input,val,ok,cancel,danger,irreversible}){return new Promise(res=>{const m=$('#modal');m.classList.remove('hidden');
  const irr=danger||irreversible;
@@ -7265,7 +7276,7 @@ function rowHTML(c,showCat,grp){
   case 'bars':ctl='<div class="bars3">'+(window.AP_BARS||[]).map(function(x){var on=(+((S.settings.mx||{}).dstyle)||9)===x[0];return '<button class="br3'+(on?' on':'')+'" data-brk="'+x[0]+'" aria-pressed="'+(on?'true':'false')+'"><span class="brp" data-bar="'+x[0]+'"><i></i><i></i><i></i></span><b>'+x[0]+'</b><span class="brn">'+esc(isAr()?x[2]:x[1])+'</span></button>'}).join('')+'</div>';break;
   case 'looks':ctl='<div class="looks3">'+LOOKS.map(l=>'<button class="lk3 '+(S.settings.look===l.id?'on':'')+'" data-lk="'+l.id+'"><span class="lkw w'+l.wall+'"></span><b>'+esc(isAr()?l.ar:l.en)+'</b></button>').join('')+'</div>';break;
   case 'icons':ctl='<div id="iconfam" class="icf3"></div>';break;
-  case 'walls':ctl='<div class="wls3">'+(window.WALLPICK||[0,1,2,3]).map(i=>'<button class="wl3 '+(S.settings.wall===i?'on':'')+'" data-wl="'+i+'" aria-label="'+esc(t('s3_wall'))+' '+i+'"><span class="wall '+(i>=301?'wmth':(i>=201?'wx wx'+i:'w'+i))+'"'+(i>=301?' data-wm="'+i+'"':'')+'></span></button>').join('')+'</div>';break;
+  case 'walls':ctl='<div class="wls3">'+(window.WALLPICK||[0,1,2,3]).map(i=>'<button class="wl3 '+(wallCur()===i?'on':'')+'" data-wl="'+i+'" aria-label="'+esc(t('s3_wall'))+' '+i+'"><span class="wall '+(i>=301&&i<=310?'wmth':(i>=201?'wx wx'+i:'w'+i))+'"'+(i>=301&&i<=310?' data-wm="'+i+'"':'')+'></span></button>').join('')+'</div>';break;
   case 'lim':ctl='<div class="lim3" id="lim3">'+limRows()+'</div>';break;
   case 'accents':ctl='<div class="acs3">'+['#7c8cff','#4ee0ff','#3ddc97','#ff8a5b','#ff5f6d','#d77bff'].map(a=>'<button class="ac3 '+(S.settings.accent===a?'on':'')+'" data-ac="'+a+'" style="background:'+a+'" aria-label="'+a+'"></button>').join('')+'</div>';break;
   case 'mutes':{
@@ -9526,7 +9537,7 @@ window.calmSet=function(n){var d=document.documentElement;if(!n){delete d.datase
     window.__wxiWrapped=1;
     var base=wallEl;
     wallEl=function(i){
-      if(!(i>=201&&i<=210)) return base(i);
+      if(!((i>=201&&i<=210)||(i>=401&&i<=411))) return base(i);
       var d=document.createElement('div');
       d.className='wall wx wx'+i;
       d.dataset.wxi=i;
@@ -9549,7 +9560,7 @@ window.calmSet=function(n){var d=document.documentElement;if(!n){delete d.datase
         var had=(S&&S.settings&&S.settings.wall)||0;
         baseLook(id);
         if(had>=201){ S.settings.wall=had; try{save()}catch(e){} var o=document.getElementById('wall'); if(o){var n=wallEl(had); n.id='wall'; o.replaceWith(n)} }
-        else if(!had){ try{setWall(208)}catch(e){} }
+        else if(!had){ try{setWall(0)}catch(e){} }
       };
     }
     window.wxiSet=function(n){ setWall(n) };

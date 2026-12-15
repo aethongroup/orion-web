@@ -1,0 +1,13 @@
+{
+  "note": "Wallpapers the user has named as excluded from the picker. The files stay in wall/ so nothing is lost; this list only keeps them out of the picker and out of the CSS. A theme listed here is not reported as a missing file.",
+  "excluded": {
+    "404": [
+      "dark",
+      "light"
+    ],
+    "407": [
+      "dark",
+      "light"
+    ]
+  }
+}

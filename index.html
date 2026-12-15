@@ -74,8 +74,8 @@ html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,7
 
 </style>
 <style>
-:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--rule:var(--line);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px;--btn-d:0 1px 2px rgba(0,0,0,.30),0 3px 9px rgba(0,0,0,.32);--chip-bg:rgba(255,255,255,.08);--chip-line:rgba(255,255,255,.15);--ico-f:drop-shadow(0 5px 12px rgba(0,0,0,.40))}
-html.light{--btn-d:0 1px 2px rgba(10,20,50,.16),0 3px 9px rgba(10,20,50,.12);--chip-bg:rgba(10,20,50,.05);--chip-line:rgba(10,20,50,.14);--ico-f:drop-shadow(0 4px 10px rgba(10,20,50,.26));--bg:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--rule:rgba(10,20,50,.48);--tx:#0e1530;--tx2:#4b5878}
+:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--rule:var(--line);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px;--btn-d:0 1px 2px rgba(0,0,0,.30),0 3px 9px rgba(0,0,0,.32);--btn-d-press:0 1px 2px rgba(0,0,0,.34);--chip-bg:rgba(255,255,255,.08);--chip-line:rgba(255,255,255,.15);--ico-f:drop-shadow(0 5px 12px rgba(0,0,0,.40))}
+html.light{--btn-d:0 1px 2px rgba(10,20,50,.16),0 3px 9px rgba(10,20,50,.12);--btn-d-press:0 1px 2px rgba(10,20,50,.20);--chip-bg:rgba(10,20,50,.05);--chip-line:rgba(10,20,50,.14);--ico-f:drop-shadow(0 4px 10px rgba(10,20,50,.26));--bg:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--rule:rgba(10,20,50,.48);--tx:#0e1530;--tx2:#4b5878}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* [hidden] is a browser default, not a rule: any class that sets display beats it, so an element marked
    hidden can be laid out, focusable and invisible. Measured on another fleet origin as a 188x122 banner
@@ -134,6 +134,21 @@ html.light .w3{background:radial-gradient(ellipse at 50% 120%,#c3cdf0 0,transpar
 .btn.bad{background:var(--bad);border-color:transparent;color:#fff}
 .btn[disabled]{opacity:.4;pointer-events:none}
 .btn.sm{padding:5px 10px;min-height:32px;font-size:.88em}
+/* ===== Lift: the button treatment picked for Al-Hayat, in ORION's own colours =====
+   It is not a second shadow system. The resting shadow is the shell's existing --btn-d, the
+   pressed shadow is the same family tightened to one layer (--btn-d-press, declared in the same
+   two theme blocks as --btn-d), and the fill is the palette's own accent with a highlight over
+   it, so every accent and both themes keep their colour. What travels between products is the
+   geometry and the press: filled gradient, dark label, a real shadow that collapses when the
+   button goes down, and a disabled button that is flat and dimmed with no shadow at all. */
+.btn{--lift-hi:rgba(255,255,255,.20);--lift-lo:rgba(0,0,0,.18);--lift-ink:#0a0e1a;
+ background-image:linear-gradient(180deg,var(--lift-hi),var(--lift-lo)),linear-gradient(180deg,var(--ac),var(--ac3));
+ border-color:transparent;color:var(--lift-ink);font-weight:600;
+ transform:translateY(0);transition:transform .09s ease,box-shadow .09s ease}
+.btn.pri{color:var(--lift-ink)}
+.btn:active:not([disabled]){transform:translateY(3px);box-shadow:var(--btn-d-press)}
+.btn[disabled],.btn[aria-disabled="true"]{background-image:none;background:var(--chip-bg);border-color:var(--line);
+ color:var(--tx2);box-shadow:none;transform:none;opacity:.55}
 .inp{width:100%;border:1px solid var(--rule);background:rgba(0,0,0,.25);border-radius:10px;padding:10px 12px;min-height:42px;outline:none}
 html.light .inp{background:rgba(255,255,255,.7)}
 .inp:focus{border-color:var(--ac)}

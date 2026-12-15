@@ -1,0 +1,26 @@
+name: The deployment audit, from the committed tree
+# Runs the audit that now lives in this repository, from the commit that carries it, so the numbers a
+# reader sees belong to a tree they can check out - not to somebody's worktree.
+#
+# The selftest runs first: an audit whose own cases do not pass is not evidence about deployments.
+on:
+  workflow_dispatch:
+jobs:
+  audit:
+    name: Selftest, then the audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_ACCOUNT_ID: '958e5017e0e74e6858938ea978382ae9'
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The token this needs is present
+        run: |
+          set -e
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "COULD-NOT-RUN: secrets.CF_API_TOKEN is not set, so the audit cannot read the account"; exit 3; }
+          echo "CF_API_TOKEN is readable (${#CLOUDFLARE_API_TOKEN} characters), not printed"
+      - name: The audit's own cases
+        run: node tools/audit-deployments.mjs --selftest
+      - name: The audit
+        run: node tools/audit-deployments.mjs

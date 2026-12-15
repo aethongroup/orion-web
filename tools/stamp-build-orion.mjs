@@ -40,6 +40,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { basename } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { treeId } from './build-id.mjs';
 
@@ -60,7 +61,13 @@ if (process.argv.includes('--selftest')) {
   const tmp = fsx.mkdtempSync(join(os.tmpdir(), 'orion-stamp-selftest-'));
   /* the copy has no remote, so the pushed-ledger check cannot read one: the selftest is about the
      derivation, not about which number is free, and it says so with the same flag an offline machine uses */
-  const run = (env) => spawnSync(process.execPath, [join(tmp, 'tools', 'stamp-build.mjs')],
+  /* THIS FILE'S OWN NAME, not a remembered one. The selftest re-runs the stamper inside the scratch copy, and it
+     used to spawn tools/stamp-build.mjs - the name this file had before the 2026-12-15 name-collision
+     resolution renamed it to stamp-build-orion.mjs. After the rename the selftest died on "Cannot find module"
+     and reported SELFTEST FAIL, so the one guard that proves "the same tree stamps twice to the same id, and an
+     unblanked id moves it" had not been running. Resolved from import.meta.url so a rename cannot break it again. */
+  const SELF = fileURLToPath(import.meta.url);
+  const run = (env) => spawnSync(process.execPath, [join(tmp, 'tools', basename(SELF))],
     { encoding: 'utf8', env: { ...process.env, ORION_SHIP_OFFLINE: '1', ...(env || {}) } });
   const idOf = () => JSON.parse(fsx.readFileSync(join(tmp, 'version.json'), 'utf8')).build;
   let bad = 0;
@@ -168,6 +175,20 @@ const raw = readFileSync(indexPath, 'utf8');
 // The id is derived from the tree as it stands, with every place that carries it blanked (tools/build-id.mjs
 // says which and why), so it names the content and not the number. It is computed before anything is
 // written, and stamping must not change it: stamp-build --selftest proves both halves of that.
+/* THE APP VERSION IS WRITTEN BEFORE THE ID IS DERIVED. Measured 2026-12-15: a commit that moved version.json
+   to 0.5.7 while index.html still said const VER='0.3.16' stamped one id and then verified another, because the
+   stamp writes VER from version.json and VER is content to the derivation. The six carriers then disagreed with
+   the tree on the first pass, and the ship stopped. So the page's version is written first, the id is derived
+   from the bytes that will ship, and every carrier is written from that one id. */
+const APPVER_RE = /const VER='[^']*'/;
+const withAppVerEarly = (src) => src.replace(APPVER_RE, "const VER='" + version.version + "'");
+for (const name of readdirSync(root)) {
+  if (!name.endsWith('.html')) continue;
+  const p = join(root, name);
+  const src = readFileSync(p, 'utf8');
+  const out = withAppVerEarly(src);
+  if (out !== src) writeFileSync(p, out);
+}
 const id = treeId(root);
 // The build id IS the tree id, not a second derivation that could drift from it: one implementation
 // (tools/build-id.mjs) decides what the bytes are, and the counter is the only thing that moves without

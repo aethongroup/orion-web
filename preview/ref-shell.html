@@ -11,7 +11,7 @@
   --ac:#7c8cff; --ac2:#4ee0ff;
   --bg:#07090f;
   --glass:rgba(22,27,42,.55);
-  --glass-strong:rgba(18,23,36,.78);
+  --glass-strong:rgba(18,23,36,.80);
   --line:rgba(255,255,255,.12);
   --line-soft:rgba(255,255,255,.07);
   --tx:#eaf0ff; --tx2:#9aa7c7;
@@ -30,7 +30,7 @@
 html[data-theme="light"]{
   --bg:#f4f6fb;
   --glass:rgba(255,255,255,.62);
-  --glass-strong:rgba(255,255,255,.86);
+  --glass-strong:rgba(255,255,255,.88);
   --line:rgba(12,18,34,.12);
   --line-soft:rgba(12,18,34,.07);
   --tx:#131a2b; --tx2:#4d5875;
@@ -45,14 +45,11 @@ html,body{height:100%}
 body{
   margin:0;background:var(--bg);color:var(--tx);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;
-  font-size:var(--fs-ui);overflow:hidden;
-  -webkit-font-smoothing:antialiased;
+  font-size:var(--fs-ui);overflow:hidden;-webkit-font-smoothing:antialiased;
 }
 :focus-visible{outline:2px solid var(--ac2);outline-offset:3px;border-radius:var(--r-item)}
-
 #wall{position:fixed;inset:0;background:var(--wall) center/cover no-repeat;z-index:0}
 
-/* ===== desktop icons: labelled column, top-left ===== */
 #icons{
   position:fixed;z-index:2;inset-block-start:calc(var(--gap-lg) + env(safe-area-inset-top));
   inset-inline-start:calc(var(--gap-lg) + env(safe-area-inset-left));
@@ -69,19 +66,16 @@ body{
 .dicon:hover{background:var(--line-soft)}
 .dicon:active{transform:translateY(1px)}
 
-/* ===== the system mark, screen centre ===== */
 #mark{position:fixed;z-index:1;inset:0;display:grid;place-items:center;pointer-events:none}
 #mark svg{width:min(30vmin,260px);height:auto;color:var(--mark);opacity:.92;
   filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}
 
-/* ===== dock: one floating capsule, centred off the bottom edge ===== */
 #dock{
   position:fixed;z-index:5;inset-block-end:calc(var(--gap-lg) + env(safe-area-inset-bottom));
   inset-inline-start:50%;transform:translateX(-50%);
   display:flex;align-items:center;gap:var(--gap);
   padding:calc(var(--pad) - 4px) var(--pad);
-  background:var(--glass);border:1px solid var(--line);
-  border-radius:var(--r-dock);
+  background:var(--glass);border:1px solid var(--line);border-radius:var(--r-dock);
   backdrop-filter:blur(var(--blur)) saturate(var(--sat));
   -webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));
   box-shadow:var(--shadow-dock);
@@ -96,6 +90,12 @@ body{
   content:"";position:absolute;inset-block-end:-5px;inset-inline-start:50%;transform:translateX(-50%);
   width:5px;height:5px;border-radius:var(--r-pill);background:var(--ac2);
 }
+.icoph{display:inline-block;color:var(--tx2)}
+.icoph svg{width:100%;height:100%;display:block}
+.dapp .icoph{width:100%;height:100%}
+.dicon .icoph{width:var(--icon-lg);height:var(--icon-lg)}
+.sitem .icoph{width:var(--icon);height:var(--icon)}
+.win .bar .icoph{width:20px;height:20px}
 .dsep{width:1px;align-self:stretch;background:var(--line);margin-inline:2px}
 .dbtn{
   height:var(--icon);min-width:var(--icon);border:0;background:transparent;color:var(--tx);
@@ -103,7 +103,6 @@ body{
 }
 .dbtn:hover{background:var(--line-soft)}
 
-/* clock capsule, separate from the app capsule */
 #clockcap{
   position:fixed;z-index:5;inset-block-end:calc(var(--gap-lg) + env(safe-area-inset-bottom));
   inset-inline-end:calc(var(--gap-lg) + env(safe-area-inset-right));
@@ -117,11 +116,10 @@ body{
 #clockcap .hm{font-size:var(--fs-title);font-weight:600;font-variant-numeric:tabular-nums}
 #clockcap .dt{font-size:var(--fs-label);color:var(--tx2)}
 
-/* ===== start menu: glass panel above the dock ===== */
 #start{
   position:fixed;z-index:6;inset-block-end:calc(var(--gap-lg) + var(--dock-h) + var(--gap-lg) + env(safe-area-inset-bottom));
   inset-inline-start:50%;transform:translateX(-50%) translateY(8px);
-  width:min(560px,calc(100vw - 2*var(--gap-lg)));
+  width:min(580px,calc(100vw - 2*var(--gap-lg)));
   background:var(--glass-strong);border:1px solid var(--line);border-radius:var(--r-dock);
   backdrop-filter:blur(calc(var(--blur) + 14px)) saturate(var(--sat));
   -webkit-backdrop-filter:blur(calc(var(--blur) + 14px)) saturate(var(--sat));
@@ -133,7 +131,7 @@ body{
   width:100%;border:1px solid var(--line);background:var(--line-soft);color:var(--tx);
   border-radius:var(--r-item);padding:10px 12px;font:inherit;margin-block-end:var(--gap);
 }
-#start .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap)}
+#start .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap)}
 .sitem{
   border:0;background:transparent;color:inherit;cursor:pointer;padding:var(--gap) 4px;
   border-radius:var(--r-tile);display:flex;flex-direction:column;align-items:center;gap:6px;
@@ -143,11 +141,10 @@ body{
 .sitem span{font-size:var(--fs-label);text-align:center;line-height:1.2;color:var(--tx)}
 #start .empty{padding:var(--gap);color:var(--tx2);font-size:var(--fs-label);text-align:center}
 
-/* ===== window ===== */
 .win:focus{outline:none}
 .win{
   position:fixed;z-index:4;inset-block-start:12vh;inset-inline-start:50%;transform:translateX(-50%);
-  width:min(720px,calc(100vw - 2*var(--gap-lg)));
+  width:min(760px,calc(100vw - 2*var(--gap-lg)));
   background:var(--glass-strong);border:1px solid var(--line);border-radius:var(--r-win);
   backdrop-filter:blur(calc(var(--blur) + 8px)) saturate(var(--sat));
   -webkit-backdrop-filter:blur(calc(var(--blur) + 8px)) saturate(var(--sat));
@@ -157,6 +154,7 @@ body{
   display:flex;align-items:center;gap:var(--gap);padding:10px var(--pad);
   border-block-end:1px solid var(--line-soft);
 }
+.win .bar img{width:20px;height:20px}
 .win .bar .ttl{font-size:var(--fs-title);font-weight:600;flex:1}
 .win .bar .ctl{display:flex;gap:6px}
 .win .bar .ctl button{
@@ -164,19 +162,32 @@ body{
   border-radius:var(--r-pill);cursor:pointer;line-height:1;font-size:12px;
 }
 .win .bar .ctl button:hover{background:var(--line-soft)}
-.win .body{padding:var(--pad);min-height:180px;color:var(--tx)}
-.win .body p{margin:0 0 10px;color:var(--tx2);max-width:56ch;line-height:1.55}
+.win .body{padding:var(--pad);min-height:170px;color:var(--tx)}
+.win .body p{margin:0 0 10px;color:var(--tx2);max-width:62ch;line-height:1.55}
+.win .body dl{display:grid;grid-template-columns:auto 1fr;gap:6px var(--gap);margin:0 0 10px;
+  font-size:var(--fs-label);color:var(--tx2)}
+.win .body dt{color:var(--tx2);opacity:.75}
+.win .body dd{margin:0;color:var(--tx);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr}
+
+#selftest{
+  position:fixed;z-index:9;inset:0;background:var(--bg);color:var(--tx);padding:24px;
+  overflow:auto;display:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;
+}
+#selftest[data-on="1"]{display:block}
+#selftest .pass{color:#4ee0ff}
+#selftest .fail{color:#ff7a7a}
+
+#docktime{display:none;font-variant-numeric:tabular-nums;font-size:var(--fs-label);color:var(--tx2);padding-inline:2px}
 
 @media (max-width:900px){
   :root{--icon:44px;--icon-lg:54px;--dock-h:56px}
   #icons{gap:2px}
   #clockcap .dt{display:none}
+  #start .grid{grid-template-columns:repeat(4,1fr)}
 }
-/* narrow viewports: one capsule only. The clock moves inside the dock instead of
-   colliding with it, and the dock stops being able to overflow the edge. */
-#docktime{display:none;font-variant-numeric:tabular-nums;font-size:var(--fs-label);color:var(--tx2);padding-inline:2px}
+/* narrow viewports: one capsule only, the clock moves inside the dock, nothing may overflow */
 @media (max-width:560px){
-  :root{--icon:38px;--icon-lg:48px;--dock-h:52px;--pad:10px;--gap:6px}
+  :root{--icon:36px;--icon-lg:48px;--dock-h:52px;--pad:10px;--gap:5px}
   #clockcap{display:none}
   #docktime{display:block}
   #dock{max-width:calc(100vw - 2*var(--gap-lg))}
@@ -185,9 +196,7 @@ body{
 </head>
 <body>
 <div id="wall"></div>
-
 <div id="icons" aria-label="Desktop"></div>
-
 <div id="mark" aria-hidden="true">
   <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
     <circle cx="100" cy="100" r="62" stroke="currentColor" stroke-width="10" opacity=".22"/>
@@ -195,44 +204,38 @@ body{
     <circle cx="100" cy="100" r="17" fill="currentColor" opacity=".9"/>
   </svg>
 </div>
-
-<div id="start" data-open="0" role="dialog" aria-label="Start" aria-modal="false">
-  <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="">
+<div id="start" data-open="0" role="dialog" aria-label="Start">
+  <input id="q" type="search" autocomplete="off" spellcheck="false">
   <div class="grid" id="sgrid"></div>
   <div class="empty" id="sempty" hidden></div>
 </div>
-
 <div id="dock" role="toolbar" aria-label="Apps"></div>
-
-<div id="clockcap" aria-label="Clock">
-  <span class="hm" id="hm">--:--</span>
-  <span class="dt" id="dt"></span>
-</div>
+<div id="clockcap" aria-label="Clock"><span class="hm" id="hm">--:--</span><span class="dt" id="dt"></span></div>
+<div id="selftest"></div>
 
 <script>
 "use strict";
-/* strings: nothing user-facing is written as a literal below this line */
 var L = {
-  en:{
-    start:"Start", apps:"Apps", search:"Search apps", nores:"No app matches that",
-    desktop:"Desktop", open:"Open", close:"Close", min:"Minimise", max:"Maximise",
-    theme:"Switch theme", clock:"Clock",
-    winTitle:"{app}", winBody:"This is the preview window. It opens from the dock and from the desktop, and it closes with the button in its title bar.",
-    langName:"English"
-  },
-  ar:{
-    start:"ابدأ", apps:"التطبيقات", search:"ابحث في التطبيقات", nores:"مفيش تطبيق بالاسم ده",
-    desktop:"سطح المكتب", open:"افتح", close:"إغلاق", min:"تصغير", max:"تكبير",
-    theme:"بدّل الوضع", clock:"الساعة",
-    winTitle:"{app}", winBody:"دي نافذة المعاينة. بتفتح من الشريط ومن سطح المكتب، وبتتقفل من الزرار اللي في شريط عنوانها.",
-    langName:"العربية"
-  }
+  en:{ start:"Start", search:"Search apps", nores:"No app matches that name", open:"Open",
+       close:"Close", min:"Minimise", max:"Maximise", theme:"Switch theme", clock:"Clock",
+       kind:{app:"app", media:"media", system:"system"},
+       installed:"This program is part of the installed system image. It does not run in the browser build, so the preview shows its registry entry rather than a fake window.",
+       entry:"Registry entry", title:"{app}" },
+  ar:{ start:"ابدأ", search:"ابحث في التطبيقات", nores:"مفيش تطبيق بالاسم ده", open:"افتح",
+       close:"إغلاق", min:"تصغير", max:"تكبير", theme:"بدّل الوضع", clock:"الساعة",
+       kind:{app:"تطبيق", media:"وسائط", system:"نظام"},
+       installed:"البرنامج ده جزء من صورة النظام المثبّتة، ومش بيشتغل في نسخة المتصفح، فالمعاينة بتعرض بياناته من السجل بدل ما تعرض نافذة وهمية.",
+       entry:"من السجل", title:"{app}" }
 };
 var lang = "en";
+function kindLabel(k){ var d = L[lang] || L.en; return ((d.kind || {})[k]) || ((L.en.kind || {})[k]) || k; }
 function t(k, vars){
-  var d = L[lang] || L.en, s = (d[k] !== undefined ? d[k] : (L.en[k] !== undefined ? L.en[k] : k));
-  if (vars) for (var p in vars) s = s.replace("{" + p + "}", vars[p]);
-  return s;
+  var d = L[lang] || L.en, v = d[k];
+  if (v === undefined) v = L.en[k];
+  if (v && typeof v === "object") v = (v[lang] || v.en);
+  if (v === undefined) return k;
+  if (vars) for (var p in vars) v = v.replace("{" + p + "}", vars[p]);
+  return v;
 }
 
 var GLYPH = {
@@ -245,65 +248,60 @@ var GLYPH = {
   }
 };
 
-/* the app list is our registry's shape: id, name, icon stem under assets/1 */
-var APPS = [
-  {id:"files",  n:{en:"Files",  ar:"الملفات"}},
-  {id:"browse", n:{en:"Browse", ar:"المتصفح"}},
-  {id:"notes",  n:{en:"Notes",  ar:"المذكرات"}},
-  {id:"calc",   n:{en:"Calc",   ar:"الحاسبة"}},
-  {id:"clock",  n:{en:"Clock",  ar:"الساعة"}},
-  {id:"media",  n:{en:"Media",  ar:"الوسائط"}},
-  {id:"cortex", n:{en:"Cortex", ar:"كورتكس"}},
-  {id:"edit",   n:{en:"Edit",   ar:"المحرر"}},
-  {id:"store",  n:{en:"Store",  ar:"المتجر"}},
-  {id:"about",  n:{en:"About",  ar:"حول"}}
-];
-var DOCK = APPS.slice(0,5);
+/* the app list is the real registry, read from apps.d/registry.json at boot.
+   Nothing here invents an app: if the file does not load, the dock says so. */
+var PROGS = [], DOCK = [], DESK = [];
+var REG_URL = "../apps.d/registry.json";
 
-function appName(a){ return (a.n && (a.n[lang] || a.n.en)) || a.id; }
-function iconSrc(stem){
+function iconFallback(img){
+  var box = document.createElement("span");
+  box.className = "icoph";
+  box.setAttribute("aria-hidden", "true");
+  box.innerHTML = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="6"/><circle cx="16" cy="16" r="4.5"/></svg>';
+  if (img.parentNode) img.parentNode.replaceChild(box, img);
+}
+function nameOf(p){ return lang === "ar" ? (p.name_ar || p.name_en || p.id) : (p.name_en || p.id); }
+function iconSrc(p){
   var theme = document.documentElement.getAttribute("data-theme") === "light" ? "l" : "d";
-  return "../assets/1/" + stem + "-" + theme + ".svg";
+  var dir = p.iconDir || "1";
+  var key = dir + "/" + p.id + "-" + theme;
+  /* the single-file review build carries its icons inline under this key */
+  if (window.__ICON_DATA__ && window.__ICON_DATA__[key]) return window.__ICON_DATA__[key];
+  return "../assets/" + dir + "/" + p.id + "-" + theme + ".svg";
 }
 
-/* ---------- desktop icons ---------- */
-var deskApps = APPS.slice(0,5);
 function renderDesktop(){
-  var host = document.getElementById("icons");
-  host.innerHTML = deskApps.map(function(a){
-    return '<button class="dicon" data-app="' + a.id + '" aria-label="' + t("open") + ' ' + appName(a) + '">' +
-      '<img src="' + iconSrc(a.id) + '" alt=""><span>' + appName(a) + '</span></button>';
+  document.getElementById("icons").innerHTML = DESK.map(function(p){
+    return '<button class="dicon" data-open-app="' + p.id + '" aria-label="' + t("open") + " " + nameOf(p) + '">' +
+      '<img src="' + iconSrc(p) + '" alt="" onerror="iconFallback(this)"><span>' + nameOf(p) + '</span></button>';
   }).join("");
 }
-/* ---------- dock ---------- */
 function renderDock(){
-  var d = document.getElementById("dock");
-  d.innerHTML = DOCK.map(function(a){
-    return '<button class="dapp" data-app="' + a.id + '" aria-label="' + t("open") + ' ' + appName(a) + '" aria-expanded="false">' +
-      '<img src="' + iconSrc(a.id) + '" alt=""></button>';
+  document.getElementById("dock").innerHTML = DOCK.map(function(p){
+    return '<button class="dapp" data-open-app="' + p.id + '" aria-label="' + t("open") + " " + nameOf(p) + '" aria-expanded="false">' +
+      '<img src="' + iconSrc(p) + '" alt="" onerror="iconFallback(this)"></button>';
   }).join("") +
   '<span class="dsep" aria-hidden="true"></span>' +
   '<button class="dbtn" id="startbtn" aria-label="' + t("start") + '" aria-expanded="false">' + GLYPH.start + '</button>' +
   '<button class="dbtn" id="themebtn" aria-label="' + t("theme") + '">' + GLYPH.theme() + '</button>' +
   '<span id="docktime" aria-hidden="true"></span>';
 }
-/* ---------- start menu ---------- */
 function renderStart(){
   document.getElementById("q").placeholder = t("search");
-  document.getElementById("start").setAttribute("aria-label", t("start"));
-  document.getElementById("sgrid").innerHTML = APPS.map(function(a){
-    return '<button class="sitem" data-app="' + a.id + '"><img src="' + iconSrc(a.id) + '" alt=""><span>' + appName(a) + '</span></button>';
-  }).join("");
   document.getElementById("sempty").textContent = t("nores");
+  document.getElementById("sgrid").innerHTML = PROGS.map(function(p){
+    return '<button class="sitem" data-open-app="' + p.id + '"><img src="' + iconSrc(p) + '" alt="" onerror="iconFallback(this)"><span>' + nameOf(p) + '</span></button>';
+  }).join("");
 }
 function filterStart(q){
   var term = (q || "").trim().toLowerCase(), shown = 0;
   Array.prototype.forEach.call(document.querySelectorAll(".sitem"), function(el){
-    var a = APPS.filter(function(x){ return x.id === el.dataset.app; })[0];
-    var hit = !term || appName(a).toLowerCase().indexOf(term) > -1 || a.id.indexOf(term) > -1;
+    var p = PROGS.filter(function(x){ return x.id === el.dataset.openApp; })[0];
+    var hit = !term || nameOf(p).toLowerCase().indexOf(term) > -1 || p.id.indexOf(term) > -1;
     el.hidden = !hit; if (hit) shown++;
   });
   document.getElementById("sempty").hidden = shown > 0;
+  return shown;
 }
 function startOpen(v){
   var s = document.getElementById("start"), b = document.getElementById("startbtn");
@@ -312,41 +310,42 @@ function startOpen(v){
   if (v){ document.getElementById("q").value = ""; filterStart(""); document.getElementById("q").focus(); }
 }
 
-/* ---------- windows ---------- */
 var zTop = 10;
 function openApp(id){
-  var a = APPS.filter(function(x){ return x.id === id; })[0]; if (!a) return;
+  var p = PROGS.filter(function(x){ return x.id === id; })[0]; if (!p) return null;
   var prev = document.querySelector('.win[data-app="' + id + '"]');
-  if (prev){ prev.style.zIndex = ++zTop; prev.focus(); return; }
+  if (prev){ prev.style.zIndex = ++zTop; prev.focus(); return prev; }
   var w = document.createElement("section");
-  w.className = "win"; w.dataset.app = id; w.tabIndex = -1;
-  w.style.zIndex = ++zTop;
+  w.className = "win"; w.dataset.app = id; w.tabIndex = -1; w.style.zIndex = ++zTop;
   w.innerHTML =
-    '<div class="bar"><span class="ttl">' + t("winTitle", {app: appName(a)}) + '</span>' +
+    '<div class="bar"><img src="' + iconSrc(p) + '" alt="" onerror="iconFallback(this)"><span class="ttl">' + t("title", {app: nameOf(p)}) + '</span>' +
     '<span class="ctl">' +
       '<button data-act="min" aria-label="' + t("min") + '">–</button>' +
       '<button data-act="max" aria-label="' + t("max") + '">▢</button>' +
       '<button data-act="close" aria-label="' + t("close") + '">✕</button>' +
     '</span></div>' +
-    '<div class="body"><p>' + t("winBody") + '</p></div>';
+    '<div class="body">' +
+      '<dl><dt>' + t("entry") + '</dt><dd>' + p.id + '</dd>' +
+      '<dt>exec</dt><dd>' + (p.exec || p.id) + '</dd>' +
+      '<dt>kind</dt><dd>' + kindLabel(p.kind) + '</dd></dl>' +
+      '<p>' + t("installed") + '</p>' +
+    '</div>';
   w.addEventListener("mousedown", function(){ w.style.zIndex = ++zTop; });
   w.querySelector(".ctl").addEventListener("click", function(e){
-    var act = e.target && e.target.dataset && e.target.dataset.act;
-    if (!act) return;
+    var act = e.target && e.target.dataset && e.target.dataset.act; if (!act) return;
     if (act === "close") w.remove();
     else if (act === "min") w.style.display = "none";
     else if (act === "max"){
       var max = w.dataset.max === "1";
       w.dataset.max = max ? "0" : "1";
       w.style.insetBlockStart = max ? "12vh" : "4vh";
-      w.style.width = max ? "min(720px,calc(100vw - 2*var(--gap-lg)))" : "calc(100vw - 4*var(--gap-lg))";
+      w.style.width = max ? "min(760px,calc(100vw - 2*var(--gap-lg)))" : "calc(100vw - 4*var(--gap-lg))";
     }
   });
-  document.body.appendChild(w);
-  w.focus();
+  document.body.appendChild(w); w.focus();
+  return w;
 }
 
-/* ---------- theme ---------- */
 function setTheme(v){
   document.documentElement.setAttribute("data-theme", v);
   try{ localStorage.setItem("orion.preview.theme", v); }catch(e){}
@@ -356,40 +355,96 @@ function toggleTheme(){
   setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
 }
 
-/* ---------- clock: real time, nothing invented ---------- */
 function tick(){
   var now = new Date();
   var loc = lang === "ar" ? "ar-EG" : undefined;
-  document.getElementById("hm").textContent =
-    now.toLocaleTimeString(loc, {hour:"2-digit", minute:"2-digit", hour12:false});
-  var dk = document.getElementById("docktime"); if (dk) dk.textContent = document.getElementById("hm").textContent;
-  document.getElementById("dt").textContent =
-    now.toLocaleDateString(loc, {day:"numeric", month:"numeric", year:"numeric"});
+  var hm = now.toLocaleTimeString(loc, {hour:"2-digit", minute:"2-digit", hour12:false});
+  document.getElementById("hm").textContent = hm;
+  var dk = document.getElementById("docktime"); if (dk) dk.textContent = hm;
+  document.getElementById("dt").textContent = now.toLocaleDateString(loc, {day:"numeric", month:"numeric", year:"numeric"});
 }
-setInterval(tick, 1000 * 15);
+setInterval(tick, 15000);
 
-/* ---------- wiring ---------- */
 document.addEventListener("click", function(e){
-  var appEl = e.target.closest && e.target.closest("[data-app]");
-  if (appEl){ openApp(appEl.dataset.app); startOpen(false); return; }
+  var appEl = e.target.closest && e.target.closest("[data-open-app]");
+  if (appEl){ openApp(appEl.dataset.openApp); startOpen(false); return; }
   if (e.target.id === "startbtn"){ startOpen(document.getElementById("start").dataset.open !== "1"); return; }
   if (e.target.id === "themebtn"){ toggleTheme(); return; }
   if (!e.target.closest || !e.target.closest("#start")) startOpen(false);
 });
-document.addEventListener("keydown", function(e){
-  if (e.key === "Escape"){ startOpen(false); }
-});
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") startOpen(false); });
 document.getElementById("q").addEventListener("input", function(e){ filterStart(e.target.value); });
+
+/* ---------- load the real registry ---------- */
+function setRegistry(progs){
+  PROGS = progs.map(function(p){
+    var q = {id:p.id, name_en:p.name_en, name_ar:p.name_ar, exec:p.exec, kind:p.kind};
+    q.iconDir = /^(prism|forge|eon|redline|files|browse|notes|calc|clock|media|cortex|edit|store|about)$/.test(p.id) ? "1" : "progs";
+    return q;
+  });
+  DOCK = PROGS.slice(0,5);
+  DESK = PROGS.slice(0,5);
+  renderDesktop(); renderDock(); renderStart(); filterStart(""); tick();
+  var h = (location.hash || "").replace("#","");
+  if (h === "start") startOpen(true);
+  else if (h === "win" && PROGS[0]) openApp(PROGS[0].id);
+  else if (h === "selftest") runSelfTest();
+}
+function loadRegistry(){
+  if (window.__ORION_REG__){ setRegistry(window.__ORION_REG__.programs || []); return; }
+  fetch(REG_URL).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(j){ setRegistry(j.programs || []); })
+    .catch(function(err){
+      document.getElementById("dock").innerHTML =
+        '<span style="padding:0 12px;color:var(--tx2)">apps.d/registry.json: ' + String(err.message || err) + '</span>';
+    });
+}
+
+/* ---------- self test: every interaction the preview claims, asserted ---------- */
+function runSelfTest(){
+  var out = [], pass = 0, fail = 0;
+  function ok(name, cond){ (cond ? pass++ : fail++); out.push((cond ? '<span class="pass">PASS</span> ' : '<span class="fail">FAIL</span> ') + name); }
+  var dockApps = document.querySelectorAll(".dapp");
+  ok("registry loaded, dock holds 5 apps", PROGS.length >= 5 && dockApps.length === 5);
+  ok("desktop column mirrors the dock", document.querySelectorAll(".dicon").length === 5);
+  ok("start menu lists every registry program", document.querySelectorAll(".sitem").length === PROGS.length);
+  startOpen(true);
+  ok("start menu opens", document.getElementById("start").dataset.open === "1");
+  var shown = filterStart(PROGS[0].id);
+  ok("search narrows to a match", shown >= 1 && shown < PROGS.length);
+  filterStart("");
+  var w = openApp(PROGS[0].id);
+  ok("window opens with the app title", !!w && w.querySelector(".ttl").textContent === nameOf(PROGS[0]));
+  ok("window body carries the real registry id", !!w && w.querySelector(".body dd").textContent === PROGS[0].id);
+  var again = openApp(PROGS[0].id);
+  ok("reopening focuses the same window, no duplicate", again === w && document.querySelectorAll('.win[data-app="' + PROGS[0].id + '"]').length === 1);
+  w.querySelector('[data-act="max"]').click();
+  ok("maximise widens the window", w.dataset.max === "1");
+  w.querySelector('[data-act="min"]').click();
+  ok("minimise hides the window", w.style.display === "none");
+  w.style.display = "";
+  w.querySelector('[data-act="close"]').click();
+  ok("close removes the window", document.querySelectorAll(".win").length === 0);
+  startOpen(true); document.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape"}));
+  ok("Escape closes the start menu", document.getElementById("start").dataset.open === "0");
+  var before = document.documentElement.getAttribute("data-theme");
+  toggleTheme();
+  var after = document.documentElement.getAttribute("data-theme");
+  ok("theme toggles", before !== after && (after === "light" || after === "dark"));
+  ok("theme choice is remembered", localStorage.getItem("orion.preview.theme") === after);
+  toggleTheme();
+  var el = document.getElementById("selftest");
+  el.dataset.on = "1";
+  el.innerHTML = '<h3 style="margin:0 0 12px">preview self test: ' + pass + " passed, " + fail + " failed</h3>" + out.join("<br>");
+  return {pass:pass, fail:fail};
+}
 
 (function boot(){
   var saved = null;
   try{ saved = localStorage.getItem("orion.preview.theme"); }catch(e){}
   if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
-  renderDesktop(); renderDock(); renderStart(); filterStart(""); tick();
-  var h = (location.hash || "").replace("#","");
-  if (h === "start") startOpen(true);
-  else if (h === "win") openApp("files");
   document.getElementById("clockcap").setAttribute("aria-label", t("clock"));
+  loadRegistry();
 })();
 </script>
 </body>

@@ -31,6 +31,30 @@ Open it directly:
 - No third-party code, no network requests, no fonts beyond the system stack.
 - The clock reads the real time; nothing on the page is invented data.
 
+## The app list is the real registry
+
+Both builds read `apps.d/registry.json` and render the twelve programs it lists with
+their own names (en/ar), their own icons from `assets/progs` or `assets/1`, and their
+own `exec` and `kind`. A program with no icon in `assets/` gets the neutral geometric
+placeholder, the same treatment the shipped shell gives a program without a tile. The
+window shows the program's registry entry and says plainly that the program runs on the
+installed system, not in the browser build; it does not invent a fake app surface.
+
+## Self test
+
+Open with `#selftest` to run fourteen assertions against the live page: registry load,
+dock and desktop counts, start menu contents, search narrowing, window open/focus/
+maximise/minimise/close, Escape closing the menu, and the theme toggle persisting. It
+prints pass/fail on the page. All fourteen pass in both builds.
+
+## Single-file review build
+
+`python3 preview/build-standalone.py` writes `preview/orion-shell-review.html`: one file,
+about 0.26 MB, with the two wallpapers downscaled to 1600 px JPEG data URIs, every app
+icon inlined as an SVG data URI, and the registry inlined as JSON. It opens from a chat
+attachment on a phone with no network and no sibling files. Rebuild it after changing
+`ref-shell.html`.
+
 ## Not done yet
 
 - Drag, resize, snap, and taskbar grouping.

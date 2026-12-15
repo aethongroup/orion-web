@@ -21,7 +21,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const SKIP = new Set(['tools', '.git', 'node_modules', 'functions']);
+/* functions/ is NOT skipped. It was, and that made the id describe a tree that is not the one Pages
+   deploys: on 2026-12-15 a commit that added functions/api/probe.js derived the same id as the build
+   before it, the stamp read "these bytes are already deployed", the ship went green, and production
+   kept serving a tree without the route. The id names the bytes that are deployed, so a Function is
+   part of it. The cost is real and accepted: every edit under functions/ spends a build number and a
+   tag, because the bytes changed and the id must say so. */
+const SKIP = new Set(['tools', '.git', 'node_modules']);
 const EXCLUDE = new Set(['files.txt', 'manifest-files.json']);
 const TEXT = new Set(['.html', '.js', '.mjs', '.json', '.css', '.txt', '.md', '.webmanifest', '.svg', '.xml']);
 

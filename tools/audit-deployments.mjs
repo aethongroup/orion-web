@@ -69,11 +69,18 @@ if (args.includes('--self-test')) {
   cases.push(['an anonymous deployment newer than the baseline must be NEW', recNew, null, { bl: bl, project: 'p', wantNew: true }]);
   cases.push(['the baseline deployment itself must NOT be new', recOld, null, { bl: bl, project: 'p', wantNew: false }]);
   cases.push(['a project with no baseline entry must be NEW', recNew, null, { bl: { projects: {} }, project: 'q', wantNew: true }]);
+  /* An explained deployment is not an alarm, and an explanation for a different deployment is not one
+     either: the point of keying on the id is that the next anonymous deploy of the same project still fires. */
+  const blX = { projects: { p: { id: 'old-1', created_on: '2026-12-01T00:00:00Z' } } };
+  cases.push(['an explained deployment must NOT be new', recNew, null,
+    { bl: { projects: blX.projects, explained: { p: [{ id: 'new-2' }] } }, project: 'p', wantNew: false }]);
+  cases.push(['an explanation for another deployment must still be NEW', recNew, null,
+    { bl: { projects: blX.projects, explained: { p: [{ id: 'other' }] } }, project: 'p', wantNew: true }]);
 
   let bad = 0;
   for (const [name, r, want, nw] of cases) {
     if (nw) {
-      const got = isNew(nw.bl, nw.project, r).isNew;
+      const got = isNewUnexplained(nw.bl, nw.project, r);
       if (got !== nw.wantNew) { bad++; console.error(`self-test FAILED: ${name} -> ${got}`); }
       else console.log(`self-test ok: ${name}`);
       continue;
@@ -119,6 +126,22 @@ function isNew(bl, project, rec) {
   const bt = Date.parse(b.created_on || '');
   if (Number.isFinite(t) && Number.isFinite(bt) && t <= bt) return { isNew: false, why: 'older than the baseline' };
   return { isNew: true, why: 'newer than the baseline (' + (b.created_on || '?') + ')' };
+}
+
+/* A deployment can be anonymous and still be known. When someone proves what an anonymous deployment
+   came from - a commit in a named repo, and a served file whose bytes match - the honest record says
+   that, with the evidence, rather than either hiding the row or counting it as unexplained forever. The
+   row stays in the output marked "expl"; only the count of new and UNEXPLAINED deployments drops. An
+   explanation is keyed by the deployment id, so a later anonymous deploy of the same project is still
+   an alarm. */
+function explainedFor(bl, project, rec) {
+  const list = ((bl.explained || {})[project]) || [];
+  if (!rec) return null;
+  return list.find((e) => e && e.id && e.id === rec.id) || null;
+}
+
+function isNewUnexplained(bl, project, rec) {
+  return isNew(bl, project, rec).isNew && !explainedFor(bl, project, rec);
 }
 
 const history = parseInt(arg('history', '20'), 10) || 20;
@@ -185,11 +208,14 @@ for (const p of projects) {
   const v = judgeNewest(newest);
   const anonymous = (deps || []).filter((d) => !(((d.deployment_trigger || {}).metadata || {}).commit_hash || '').trim()).length;
   const fresh = v.ok ? { isNew: false, why: '' } : isNew(baseline, p.name, newest);
+  const explained = v.ok ? null : explainedFor(baseline, p.name, newest);
+  const unexplained = v.ok ? false : isNewUnexplained(baseline, p.name, newest);
   const said = v.ok ? null : await selfDescribes(newest && newest.url);
   rows.push({ project: p.name, ok: v.ok, why: v.why, anonymous_in_history: anonymous, history_read: (deps || []).length,
               id: newest ? newest.id : null, created_on: newest ? newest.created_on : null,
               url: newest ? newest.url : null,
-              self_described: said, is_new_anonymous: !v.ok && !said && fresh.isNew, baseline_note: fresh.why });
+              self_described: said, explained: explained, is_new_anonymous: !v.ok && !said && unexplained, baseline_note: fresh.why,
+              baseline_text: (((baseline.projects || {})[p.name] || {}).note) || null });
 }
 
 if (args.includes('--write-baseline')) {
@@ -271,14 +297,16 @@ if (args.includes('--json')) {
   const bad = rows.filter((r) => r.ok === false);
   const fresh = rows.filter((r) => r.is_new_anonymous);
   const selfs = bad.filter((r) => r.self_described);
-  const known = bad.filter((r) => !r.is_new_anonymous && !r.self_described);
+  const exps = bad.filter((r) => r.explained && !r.is_new_anonymous);
+  const known = bad.filter((r) => !r.is_new_anonymous && !r.self_described && !r.explained);
   for (const r of rows) {
-    const mark = r.ok === true ? 'ok  ' : r.self_described ? 'self' : r.is_new_anonymous ? 'NEW ' : r.ok === false ? 'old ' : '??  ';
+    const mark = r.ok === true ? 'ok  ' : r.self_described ? 'self' : (r.explained && !r.is_new_anonymous) ? 'expl' : r.is_new_anonymous ? 'NEW ' : r.id === null ? 'none' : r.ok === false ? 'old ' : '??  ';
     const hist = r.history_read ? ` [${r.anonymous_in_history}/${r.history_read} recent anonymous]` : '';
-    const said = r.self_described ? ` - but it says what it is: ${r.self_described.record} ${r.self_described.field}=${r.self_described.value}` : '';
-    console.log(`${mark} ${r.project}: ${r.why}${hist}${said}`);
+    const said = r.self_described ? ` - but it says what it is: ${r.self_described.record} ${r.self_described.field}=${r.self_described.value}`
+      : (r.explained && !r.is_new_anonymous) ? ` - explained: ${r.explained.reason} (${r.explained.evidence})` : '';
+    console.log(`${mark} ${r.project}: ${r.why}${hist}${said}${r.baseline_text ? ' - note: ' + r.baseline_text : ''}`);
   }
-  console.log(`audit-deployments: ${rows.length - bad.length - unreachable}/${rows.length} projects' newest deployment names a commit; ${bad.length} anonymous (${selfs.length} of them say what they are in their own version.json or build.json, ${known.length} already anonymous before the alarm, ${fresh.length} new and unexplained); ${unreachable} unreadable`);
+  console.log(`audit-deployments: ${rows.length - bad.length - unreachable}/${rows.length} projects' newest deployment names a commit; ${bad.length} anonymous (${selfs.length} of them say what they are in their own version.json or build.json, ${known.length} already anonymous before the alarm, ${exps.length} explained with evidence, ${fresh.length} new and unexplained); ${unreachable} unreadable`);
   if (probed) {
     console.log(catchAll.length
       ? `catch-all: ${catchAll.length} of ${probed} projects answer 200 to a path that cannot exist, so their 404s and their missing pages read as content: ${catchAll.map((r) => r.project).sort().join(', ')}`

@@ -241,7 +241,27 @@
    "id": "a4882ca9",
    "created_on": "2026-12-11T10:48:22.170896Z",
    "commit": "anonymous"
+  },
+  "almahdy-store-gate": {
+   "id": null,
+   "created_on": null,
+   "commit": "no production deployment, by design",
+   "note": "a gate store, not a product site: a preview Pages project with no domain and no production deployment, authorised by main on 2026-12-15 so the Al-Mahdi emulator gate can wipe and seed a store without touching his live data. Serving no commit is the intended state; an anonymous production deployment appearing here is still an alarm."
   }
  },
- "amended": "2026-12-11T10:53Z: datum-c01-ember through datum-c06-ice added by hand, not by --write-baseline. They are the six colour directions of the DATUM site, published ad_hoc from an uncommitted tree in a 31-second burst so the user could pick a palette, and named as intentional by main on 2026-12-11. Adding them here records them as known history rather than resetting every other project's baseline entry."
+ "amended": "2026-12-11T10:53Z: datum-c01-ember through datum-c06-ice added by hand, not by --write-baseline. They are the six colour directions of the DATUM site, published ad_hoc from an uncommitted tree in a 31-second burst so the user could pick a palette, and named as intentional by main on 2026-12-11. Adding them here records them as known history rather than resetting every other project's baseline entry.\n2026-12-15T18:20Z: almahdy-store-gate added by hand, not by --write-baseline. It is a gate store: a preview Pages project with no domain, created on main's authority so the Al-Mahdi emulator gate can wipe and seed a store without touching live data, and it has no production deployment by design. Recorded here so a future reader does not have to ask, and so the hourly line stops counting it as new.",
+ "explained": {
+  "astra-0705b83f": [
+   {
+    "id": "c41ed4a0-6f6a-49e0-bc58-bd47a13248ba",
+    "short_id": "c41ed4a0",
+    "created_on": "2026-12-13T00:58:03.846611Z",
+    "reason": "the site lane button-depth deploy",
+    "evidence": "commit 9ba40e2 in aethongroup/astra; build.json at https://astra-0705b83f.pages.dev serves commit 9ba40e2, index digest f9cf4714, 15 files, generated 01:06:40Z (checked by main); the next deployment 7bbf2b7b records commit_hash 9ba40e26713d",
+    "recorded_at": "2026-12-13T03:07:30+02:00",
+    "recorded_by": "orion shell task agent",
+    "note": "no longer the newest deployment, so it is out of the anonymous count already; recorded here so the machine-readable record names its source instead of leaving it anonymous forever"
+   }
+  ]
+ }
 }

@@ -62,6 +62,7 @@ READ = "(function(){try{return localStorage.getItem('orion.boot.m')||'[]'}catch(
 COUNT = "(function(){try{return JSON.parse(localStorage.getItem('orion.boot.m')||'[]').length}catch(e){return -1}})()"
 
 OPEN_PICKER = """(function(){try{openLangPicker();return 'ok'}catch(e){return 'ERR '+e.message}})()"""
+CURRENT = "(function(){try{return (window.S&&S.settings&&S.settings.lang)||(window.S&&S.lang)||'ar'}catch(e){return 'ar'}})()"
 PICK = """(function(code){
   var rows=[].slice.call(document.querySelectorAll('.lngrow'));
   var hit=rows.filter(function(r){return (r.getAttribute('data-l')||r.dataset.l||'')===code})[0]
@@ -115,7 +116,9 @@ def main():
         print('  picker:', c.js(OPEN_PICKER))
         time.sleep(0.6)
         print('  pick:', c.js(PICK + "('%s')" % code))
-        return wait_desktop()
+        ok = wait_desktop()
+        print('  url:', c.js('location.search'))
+        return ok
 
     try:
         c.viewport(a.width, height, dpr=1, mobile=a.width < 600)
@@ -123,9 +126,10 @@ def main():
         c.cmd('Page.addScriptToEvaluateOnNewDocument', {'source': INSTRUMENT})
 
         if a.cold_switch:
-            # a cold load, then the switch: the switch's reload is then the second document
+            # a cold load, then the switch: the switch's reload is then the second document.
+            # Nothing is cleared: a person switching language is not a first run, and clearing
+            # storage here made every switch measure a first-run boot instead of a switch.
             c.goto(origin + '/index.html', wait=0.2)
-            c.js("try{localStorage.clear()}catch(e){}")
             if wait_desktop():
                 before = c.js(COUNT)
                 if switch(a.lang):
@@ -134,14 +138,15 @@ def main():
                     print(json.dumps({'scenario': 'cold-switch', 'at': tag, 'measured': row}))
 
         if a.warm_reload:
-            before = c.js(COUNT)
             c.cmd('Page.reload', {})
             if wait_desktop():
                 time.sleep(0.6)
                 print(json.dumps({'scenario': 'warm-reload-no-language-change', 'at': tag, 'measured': last()}))
 
         if a.warm_switch:
-            other = 'en' if a.lang == 'ar' else 'ar'
+            cur = c.js(CURRENT) or 'ar'
+            other = 'en' if cur == 'ar' else 'ar'
+            print('  current:', cur, '-> picking', other)
             if switch(other):
                 time.sleep(0.6)
                 print(json.dumps({'scenario': 'warm-switch', 'at': tag, 'measured': last()}))

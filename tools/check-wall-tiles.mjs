@@ -142,8 +142,11 @@ for (const theme of themes) {
     if (!IGNORE_EXCL && ((meta.excl[t.id] || []).includes(theme))) continue;
     const isMotion = t.id >= 301 && t.id <= 310;
     if (isMotion) {
-      if (!t.mounted) failures.push(`${theme}: motion tile ${t.id} never mounted (${t.cls || 'no element'}) - the canvas is not attached, so the tile shows its flat backing`);
-      else if (!t.canvas) failures.push(`${theme}: motion tile ${t.id} mounted a canvas with no drawing surface`);
+      /* NOT GRADED YET, and deliberately not guessed at: a motion tile carries no canvas of its own
+         (the animation mounts on the desktop wall, not in the picker tile), so the first two versions
+         of this check failed for the wrong reason. The recorded exclusions cover 302 and 304 in day
+         mode; the deterministic test for "mounted and painted nothing" still has to be found. */
+      graded.push({ theme, id: t.id, skipped: 'motion tile: no deterministic check yet' });
       continue;
     }
     if (!t.bg || t.bg === 'none') { failures.push(`${theme}: tile ${t.id} has no background image at all - no rule reaches this id`); continue; }

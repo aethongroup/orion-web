@@ -327,13 +327,29 @@ rows = doc["stamps"] if isinstance(doc, dict) else doc
 for row in reversed(rows):
     if isinstance(row, dict) and row.get("build") == bid:
         row["files"] = sorted(set(files))
+        # The tree this build wrote, file by file, as git object ids. The deploy guard's question is "is
+        # this commit's tree the tree the ship wrote", and one hash per file answers it without the guard
+        # knowing what a stamp looks like. A shape rule over index.html cannot: the stamped page carries a
+        # meta build, a meta stamp and sixteen ?v= references, so a rule that strips only the build id
+        # refused this ship's own commit (9d0b03d / 6cdcd9311844) on 2026-12-15 while accepting a planted
+        # title change on a one-line fixture. The ledger cannot record its own hash - a file cannot contain
+        # it - so the guard checks that this file is listed and does not compare its bytes.
+        hashes = {}
+        for p in sorted(set(files)):
+            if p == "tools/build-stamps.json":
+                continue
+            r = subprocess.run(["git", "hash-object", "--", p], capture_output=True, text=True)
+            if r.returncode != 0:
+                sys.exit("ship: git hash-object could not read %s, so the ledger cannot record the tree this build wrote" % p)
+            hashes[p] = r.stdout.strip()
+        row["hashes"] = hashes
         break
 else:
     sys.exit("ship: the ledger has no entry for build %s, so the files it wrote cannot be recorded" % bid)
 with open("tools/build-stamps.json", "w") as f:
     json.dump(doc, f, indent=1)
     f.write("\n")
-print("ship: ledger entry for %s lists the %d file(s) this build wrote" % (bid, len(set(files))))
+print("ship: ledger entry for %s lists the %d file(s) this build wrote, with %d hash(es)" % (bid, len(set(files)), len(row.get("hashes") or {})))
 PYLEDGER
 NO_TAG=1 sh tools/commit-build.sh
 COMMIT=$(git rev-parse HEAD)

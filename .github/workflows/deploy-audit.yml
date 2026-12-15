@@ -3,8 +3,22 @@ name: The deployment audit, from the committed tree
 # reader sees belong to a tree they can check out - not to somebody's worktree.
 #
 # The selftest runs first: an audit whose own cases do not pass is not evidence about deployments.
+#
+# The run also records its own line in tools/deploy-audit-series.txt and commits it, because the series
+# used to live in one person's sandbox and a baseline is worth what its history is worth. The line is
+# written even when the audit comes back red - that is the line a reader most needs - and the job then
+# fails with the audit's own exit code, so a red audit still reads as red.
 on:
   workflow_dispatch:
+
+permissions:
+  # Read the account with the Cloudflare secret, and write one line back to the series.
+  contents: write
+
+# One audit at a time: two runs appending to the same file would race for the same line.
+concurrency:
+  group: deploy-audit-series
+  cancel-in-progress: false
 jobs:
   audit:
     name: Selftest, then the audit
@@ -15,6 +29,9 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # a real history, so the series commit can be rebased onto whatever landed while the audit ran
+          fetch-depth: 0
       - name: The token this needs is present
         run: |
           set -e
@@ -23,4 +40,39 @@ jobs:
       - name: The audit's own cases
         run: node tools/audit-deployments.mjs --selftest
       - name: The audit
-        run: node tools/audit-deployments.mjs
+        id: audit
+        # Its verdict is carried to the end of the job rather than ending it here: the line has to be
+        # recorded either way, and a run that went red is the one whose numbers matter most.
+        run: |
+          set +e
+          node tools/audit-deployments.mjs 2>&1 | tee /tmp/audit.out
+          rc=${PIPESTATUS[0]}
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Record the line in the series
+        run: |
+          set -euo pipefail
+          # grep is allowed to find nothing: with pipefail a bare command substitution would end the
+          # step with exit 1 and no message, which reads as a broken workflow rather than as an audit
+          # that printed no summary.
+          summary="$(grep -E '^audit-deployments:' /tmp/audit.out | tail -1 || true)"
+          if [ -z "$summary" ]; then
+            echo 'COULD-NOT-RUN: the audit printed no summary line, so there is nothing to record'
+            exit 3
+          fi
+          line="$(TZ=Africa/Cairo date +%Y-%m-%dT%H:%M:%S%z) $summary"
+          printf '%s\n' "$line" >> tools/deploy-audit-series.txt
+          git config user.name 'ORION audit'
+          git config user.email 'build@datumhq.pages.dev'
+          git add tools/deploy-audit-series.txt
+          git commit -q -m "audit: $(printf '%s' "$line" | cut -c1-19) from run ${GITHUB_RUN_ID}" -m "$(printf '%s' "$line" | cut -d' ' -f2-)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: The audit's verdict
+        if: always()
+        run: |
+          rc='${{ steps.audit.outputs.rc }}'
+          echo "audit exit: ${rc:-unknown}"
+          [ "$rc" = '0' ] || exit "${rc:-3}"

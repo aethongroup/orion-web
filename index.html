@@ -2169,6 +2169,8 @@ html[data-look="2"] .win{animation:rs-win-in .32s var(--rs-spring) both}
 html[data-look="2"] .win .st3c2{padding:var(--rs-row-pad);min-height:var(--rs-row-h)}
 html[data-look="2"] .homegrid .hg:active{transform:scale(.96)}
 </style>
+<link rel="stylesheet" href="wall/walls.gen.css">
+<script src="wall/walls.gen.js"></script>
 </head>
 <body>
 <script>/* app-shell guard: inside the Android wrapper the platform splash is the only opening. The payload
@@ -9549,7 +9551,14 @@ window.calmSet=function(n){var d=document.documentElement;if(!n){delete d.datase
 (function(){
   var NAMES=[[201,'Fold sweep','\u0627\u0646\u062b\u0646\u0627\u0621'],[202,'Layer waves','\u0637\u0628\u0642\u0627\u062a'],[203,'Twist loop','\u0627\u0644\u062a\u0648\u0627\u0621'],[204,'Silk folds','\u062d\u0631\u064a\u0631'],[205,'Bloom','\u062a\u0641\u062a\u0651\u062d'],[206,'Night glow','\u062a\u0648\u0647\u0651\u062c \u0644\u064a\u0644\u064a'],[207,'Cascade','\u0634\u0644\u0627\u0644'],[208,'Orbit arcs','\u0623\u0642\u0648\u0627\u0633'],[209,'Drape','\u0633\u062f\u0644\u0629'],[210,'Quiet','\u0647\u0627\u062f\u0626']];
   var ORDER=[208,203,205,201,202,204,206,207,209,210];
-  window.WALLPICK=[301,302,303,304,305,306,307,308,309,310].concat(ORDER,[0,1,2,3]);
+  /* The picker's list is the wall directory, not a literal. wall/walls.gen.js is written from that
+     directory by tools/gen-walls.mjs, so a file with no tile and a tile with no file are both
+     impossible; the motion walls (301-310) and the four gradients are drawn by the shell itself and
+     have no file, so they are added here rather than being enumerated. */
+  var _motion=[301,302,303,304,305,306,307,308,309,310];
+  var _files=(window.WALLPICK||[]).slice();
+  if(!_files.length){try{console.error('wall/walls.gen.js did not load: the picker would offer no wallpaper')}catch(e){}}
+  window.WALLPICK=_motion.concat(_files,[0,1,2,3]);
   var tries=0;
   (function boot(){
     if(typeof wallEl!=='function'||typeof setWall!=='function'){ if(++tries<300) return setTimeout(boot,80); return; }

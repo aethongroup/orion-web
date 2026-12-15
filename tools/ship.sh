@@ -199,6 +199,7 @@ node tools/files-list.mjs
 # stale copy is a report quoting the wrong tree. It runs here, after the manifest, because the manifest
 # is the last writer of a copy.
 node tools/check-build-id.mjs
+node tools/gen-walls.mjs --check
 node tools/check-tree.mjs
 # the other copy of the brand list: check-tree gate 32 judges this tree's copy, and a name added to
 # aethon-desktop's tools/release/i18n-invariant-tokens.json never reaches it. This compares the two and

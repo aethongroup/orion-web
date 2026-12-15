@@ -202,6 +202,9 @@ html.light .inp{background:rgba(255,255,255,.7)}
    the whole object moves below the inset. Measured 2026-12-10 at 360x740 with 47/34 insets. */
 .topbar{position:absolute;inset-inline:0;top:var(--sa-t);height:var(--topbar);padding-top:0;display:flex;align-items:center;justify-content:space-between;padding-inline:8px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:9000;font-size:.82em}
 .topbar .l,.topbar .r{display:flex;align-items:center;gap:6px;min-width:0}
+#tnet,#tbat{display:flex;align-items:center;color:var(--tx)}
+#tnet.off{opacity:.6}
+#tbat.unk{opacity:.6}
 .topbar .l .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;color:var(--tx2)}
 .tbtn{background:var(--chip-bg);border:1px solid var(--chip-line);border-radius:8px;padding:4px 7px;min-height:28px;display:flex;align-items:center;gap:5px;box-shadow:var(--btn-d)}
 #tl{background:none;border:0;box-shadow:none}
@@ -4547,10 +4550,105 @@ function stopDesktop(){deskBuilt=false;dTimers.forEach(clearInterval);dTimers=[]
 function startLag(){lagStop=false;lagHist=[];let exp=performance.now()+250;const f=()=>{if(lagStop)return;const n=performance.now();lagHist.push(Math.max(0,n-exp));if(lagHist.length>90)lagHist.shift();exp=n+250;setTimeout(f,250)};setTimeout(f,250)}
 function tickClock(){const d=new Date();const loc=dtLoc();const a=$('#tclk'),b=$('#wc'),c=$('#wd');
  if(a)a.innerHTML=clockHTML(d);if(b)b.innerHTML=clockHTML(d);if(c)c.textContent=d.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'})}
+/* ===== the bar's battery and network: the device's own answer, or the word for not having one =====
+   Both used to be drawn once and left. The battery read the Battery Status API but printed the number
+   beside the glyph, and a browser that refused the API left the slot empty rather than saying so. The
+   network was a wifi glyph with its opacity dropped when navigator.onLine was false: a wifi symbol for a
+   connection nobody had checked, and nothing at all for a cable, a phone line, or a machine that cannot
+   tell. What is here now: the number inside the glyph, the glyph drawn from what the platform says the
+   link is, and an explicit unknown when the platform will not say.
+   Sources, in order: the ORION host (/api/power, /api/net, present only on the installed system), then
+   the browser's own APIs, then unknown. The host answer wins because on the ISO it is the machine's
+   /sys/class/power_supply and /sys/class/net, not a page's guess about them. */
 let battTxt='';
-function netUpdate(){const e=$('#tnet');if(e)e.style.opacity=navigator.onLine?1:.35}
+const DEV={batt:null,net:null,host:false};
+function battSvg(){
+ const b=DEV.batt||{known:false};
+ const pct=b.known?Math.max(0,Math.min(100,Math.round(b.level*100))):null;
+ const bolt=b.known&&b.charging;
+ const w=pct===null?0:22.4*(pct/100);
+ /* the percentage sits inside the body; three digits fit because the type is tabular and 8px inside a
+    23px body, and the body is 23 because the number has to be readable at a glance rather than a hint */
+ return '<svg width="41" height="17" viewBox="0 0 41 17" aria-hidden="true" focusable="false" style="display:block">'
+  +(bolt?'<path d="M6.4 1.4 1.6 9.5h3.3L3.7 15.4l5.2-8.6H5.3z" fill="var(--ok)"/>':'')
+  +'<rect x="10.6" y="1.6" width="26.2" height="13.8" rx="3" fill="none" stroke="currentColor" stroke-opacity=".5"/>'
+  +'<rect x="37.6" y="5.6" width="2.6" height="5.8" rx="1.1" fill="currentColor" fill-opacity=".5"/>'
+  /* the fill is the level, and the digits sit on top of it with a thin stroke in the bar's own colour:
+     that is what keeps them readable where the fill ends, which a plain fill behind the text did not at
+     37% - the digits' own edge landed on the boundary and the number stopped reading as a level */
+  +'<rect x="12.4" y="3.4" width="22.4" height="10.2" rx="1.8" fill="currentColor" fill-opacity=".08"/>'
+  +(pct===null?'':'<rect x="12.4" y="3.4" width="'+w.toFixed(2)+'" height="10.2" rx="1.8" fill="'+(bolt?'var(--ok)':'var(--ac)')+'" fill-opacity=".55"/>')
+  +'<text x="23.7" y="11.1" text-anchor="middle" font-size="9.2" font-weight="700" fill="currentColor" style="font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--bg);stroke-width:1.7px;stroke-linejoin:round">'
+  +(pct===null?'–':pct)+'</text></svg>';
+}
+function netSvg(){
+ const n=DEV.net||{online:null,kind:'unknown'};
+ if(n.online===false)return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2.5 9.2a15 15 0 0 1 19 0M5.5 12.6a10 10 0 0 1 13 0M8.7 16a5 5 0 0 1 6.6 0M12 19.4v.01"/><path d="M3.5 3.5 20.5 20.5" stroke="var(--bad)"/></svg>';
+ const ic={wifi:'<path d="M2.5 9.2a15 15 0 0 1 19 0M5.5 12.6a10 10 0 0 1 13 0M8.7 16a5 5 0 0 1 6.6 0M12 19.4v.01"/>',
+  cellular:'<path d="M4 20v-4M9.3 20v-8M14.6 20v-12M20 20V4"/>',
+  ethernet:'<rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V5h10v3"/>',
+  unknown:'<circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8M12 3.5c2.6 2.6 4 5.6 4 8.5s-1.4 5.9-4 8.5c-2.6-2.6-4-5.6-4-8.5s1.4-5.9 4-8.5z"/>'}[n.kind]||'';
+ return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+ic+'</svg>';
+}
+function netWords(){const n=DEV.net||{};if(n.online===null||n.online===undefined)return t('m_na');
+ if(n.online===false)return t('qs_offline');return t('qs_online')}
+function battWords(){const b=DEV.batt||{};if(!b.known)return t('m_na');
+ return Math.round(b.level*100)+'%'+(b.charging?' · '+t('m_charging'):'')}
+function paintBar(){
+ const e=$('#tbat');
+ if(e){e.innerHTML=battSvg();const w=t('m_batt')+': '+battWords();e.title=w;e.setAttribute('aria-label',w);e.classList.toggle('unk',!(DEV.batt&&DEV.batt.known))}
+ const n=$('#tnet');
+ if(n){n.innerHTML=netSvg();const w=t('qs_net')+': '+netWords();n.title=w;n.setAttribute('aria-label',w);n.classList.toggle('off',DEV.net&&DEV.net.online===false)}
+ /* the quick settings panel is a window that may be open while the level changes, so the two rows that
+    repeat these numbers are updated where they stand instead of being rebuilt under the pointer */
+ try{const q=$('#qbat');if(q)q.textContent=t('qs_batt')+': '+(battTxt||(DEV.batt&&DEV.batt.src==='host'?t('m_na'):t('qs_nobatt')));
+  const nt=document.querySelector('.qt[data-q="net"] small');if(nt)nt.textContent=netWords()}catch(e2){}
+}
+function netRead(){
+ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ const online=(typeof navigator.onLine==='boolean')?navigator.onLine:null;
+ let kind='unknown';
+ if(c&&typeof c.type==='string'){if(c.type==='wifi'||c.type==='cellular'||c.type==='ethernet')kind=c.type}
+ if(online===false)kind='offline';
+ return {online:online,kind:kind,eff:(c&&c.effectiveType)||''};
+}
+function netUpdate(){DEV.net=netRead();paintBar()}
 addEventListener('online',netUpdate);addEventListener('offline',netUpdate);
-async function battUpdate(){try{const b=await navigator.getBattery();const f=()=>{const e=$('#tbat');if(e)e.innerHTML=svg('batt',16)+'<span>'+numF(Math.round(b.level*100))+'%</span>';battTxt=numF(Math.round(b.level*100))+'%'+(b.charging?' ('+t('m_charging')+')':'')};f();b.onlevelchange=f;b.onchargingchange=f}catch(e){}}
+try{const _c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;if(_c&&_c.addEventListener)_c.addEventListener('change',netUpdate)}catch(e){}
+/* the browser's battery, watched rather than sampled */
+async function battWatch(){
+ try{
+  if(!navigator.getBattery)throw new Error('no battery api');
+  const b=await navigator.getBattery();
+  const set=()=>{DEV.batt={known:true,level:b.level,charging:!!b.charging,src:'browser'};
+   battTxt=Math.round(b.level*100)+'%'+(b.charging?' ('+t('m_charging')+')':'');paintBar()};
+  set();b.addEventListener('levelchange',set);b.addEventListener('chargingchange',set);
+ }catch(e){DEV.batt={known:false,src:'none'};battTxt='';paintBar()}
+}
+/* the ORION host, when this shell is the installed system: /sys/class/power_supply and /sys/class/net,
+   read by the machine rather than inferred by the page. Absent in a browser, and absent is not a number. */
+async function hostWatch(){
+ let any=false;
+ try{
+  const r=await fetch('/api/power',{cache:'no-store'});
+  if(r.ok){const j=await r.json();
+   if(j&&j.orion_host){any=true;
+    DEV.batt=j.present?{known:true,level:(j.level||0)/100,charging:!!j.charging,src:'host'}:{known:false,src:'host'};
+    battTxt=DEV.batt.known?(Math.round(DEV.batt.level*100)+'%'+(DEV.batt.charging?' ('+t('m_charging')+')':'')):'';}}
+ }catch(e){}
+ try{
+  const r=await fetch('/api/net',{cache:'no-store'});
+  if(r.ok){const j=await r.json();
+   if(j&&j.orion_host){any=true;DEV.net={online:!!j.online,kind:j.kind||'unknown',iface:j.iface||'',src:'host'}}}
+ }catch(e){}
+ DEV.host=any;
+ if(any)paintBar();
+ return any;
+}
+function battUpdate(){netUpdate();battWatch();hostWatch()}
+/* the host can change without an event the page hears (a cable, a charger, a battery going down a step),
+   so the installed system is re-read on a slow timer; a browser is not polled because it pushes. */
+setInterval(()=>{if(DEV.host)hostWatch()},15000);
 function buildDock(){
  const d=$('#dock');if(!d)return;const run=[...new Set(WINS.map(w=>w.app))];const ids=[...PIN,...run.filter(x=>!PIN.includes(x))];
  d.innerHTML='<button class="dk" id="dkl" aria-label="'+esc(t('launcher'))+'" style="background:rgba(124,140,255,.25)"><span style="width:26px;height:26px;color:var(--tx)">'+orionMark(26)+'</span></button><span class="dk sep"></span>'+ids.map(id=>{const ws=WINS.filter(w=>w.app===id);return '<button class="dk '+(ws.length?'run':'')+(ws.length&&ws.every(w=>w.min)?' min':'')+'" data-a="'+id+'" aria-label="'+esc(t(APPDEF[id].k))+'">'+appIcon(id)+'</button>'}).join('');
@@ -5744,7 +5842,7 @@ try{
 /* ---------- chrome (no dock) ---------- */
 function buildChrome(){
  const tb=$('#tbar');
- tb.innerHTML='<div class="l"><button class="tbtn" id="tl" aria-label="'+esc(t('launcher'))+'"><span style="width:28px;height:28px;display:block">'+LOGO+'</span></button><span class="ttl" id="tt"></span><span class="bname" aria-hidden="true">ORION</span></div><button class="tbq" id="tbq" aria-label="'+esc(t('tb_search'))+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>'+esc(t('tb_search'))+'</span></button><div class="r"><button class="tbtn updb" id="tupd" style="display:none" aria-label="'+esc(t('update'))+'">'+esc(t('update'))+'</button><span class="tbtn" style="padding:4px" id="tnet">'+svg('wifi',16)+'</span><span class="tbtn" id="tbat" style="padding:4px"></span><button class="tbtn" id="tlang" aria-label="'+esc(t('ins_lang'))+'" title="'+esc(t('ins_lang'))+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg></button><span class="clock tbtn" id="tclk"></span><button class="tbtn" id="tpow" aria-label="'+esc(t('pw_title'))+'">'+svg('power',16)+'</button></div>';
+ tb.innerHTML='<div class="l"><button class="tbtn" id="tl" aria-label="'+esc(t('launcher'))+'"><span style="width:28px;height:28px;display:block">'+LOGO+'</span></button><span class="ttl" id="tt"></span><span class="bname" aria-hidden="true">ORION</span></div><button class="tbq" id="tbq" aria-label="'+esc(t('tb_search'))+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>'+esc(t('tb_search'))+'</span></button><div class="r"><button class="tbtn updb" id="tupd" style="display:none" aria-label="'+esc(t('update'))+'">'+esc(t('update'))+'</button><span class="tbtn" style="padding:4px" id="tnet" role="button" tabindex="0"></span><span class="tbtn" id="tbat" style="padding:2px 4px" role="button" tabindex="0"></span><button class="tbtn" id="tlang" aria-label="'+esc(t('ins_lang'))+'" title="'+esc(t('ins_lang'))+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg></button><span class="clock tbtn" id="tclk"></span><button class="tbtn" id="tpow" aria-label="'+esc(t('pw_title'))+'">'+svg('power',16)+'</button></div>';
  $('#tl').onclick=toggleLauncher;$('#tbq').onclick=()=>{$('#launcher')?closeLauncher():openLauncher(1)};$('#tupd').onclick=()=>{openApp('set');setTimeout(()=>{const w=WINS.find(x=>x.app==='set');const u=w&&w.body.querySelector('[data-sec=upd]');if(u)u.scrollIntoView()},80)};
  $('#tlang').onclick=()=>{if(typeof openLangPicker==='function')openLangPicker();else{S.lang=isAr()?'en':'ar';save();applyLang();relangAll();buildBar();toast(t('lang_toast'))}};
  $('#tpow').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();menu(isAr()?r.left:r.right-170,r.bottom+6,[[t('lock'),()=>login()],[t('restart'),reboot],[t('shutdown'),powerOff]].concat(isGuest()?[[t('install'),()=>{stopDesktop();bootToken++;installer(true)}]]:[]))};
@@ -6513,9 +6611,9 @@ function drawQS(){const p=$('#qsp');if(!p)return;const act=(id)=>{
   else if(id==='shot'){closePanels();setTimeout(()=>capture('full'),250);return}
   drawQS()};
  const tile=(id,ic,lb,sub,on)=>'<button class="qt'+(on?' on':'')+'" data-q="'+id+'" aria-pressed="'+(on?'true':'false')+'"><span class="qti">'+sv(ic,20)+'</span><span class="qtl"><b>'+esc(lb)+'</b><small>'+esc(sub||'')+'</small></span></button>';
- const pw=mx('power');const on=navigator.onLine;
+ const pw=mx('power');const on=!(DEV.net&&DEV.net.online===false);
  p.innerHTML='<div class="qgrid">'
-  +tile('net','net',t('qs_net'),on?t('qs_online'):t('qs_offline'),on)
+  +tile('net','net',t('qs_net'),netWords(),on)
   +tile('dnd','moon',t('qs_dnd'),dndOn()?t('on'):t('off'),dndOn())
   +tile('night','sun',t('qs_night'),mx('night')?t('on'):t('off'),!!mx('night'))
   +tile('theme','moon',t('qs_theme'),S.settings.theme==='light'?t('off'):t('on'),S.settings.theme!=='light')
@@ -6525,7 +6623,7 @@ function drawQS(){const p=$('#qsp');if(!p)return;const act=(id)=>{
   +tile('shot','cam',t('qs_shot'),'',false)+'</div>'
   +'<label class="qsl">'+sv('vol',18)+'<input type="range" min="0" max="100" id="qvol" aria-label="'+esc(t('qs_vol'))+'" value="'+mx('vol')+'"><span id="qvv">'+mx('vol')+'</span></label>'
   +'<label class="qsl">'+sv('bri',18)+'<input type="range" min="30" max="100" id="qbri" aria-label="'+esc(t('qs_bri'))+'" value="'+mx('bright')+'"><span id="qbv">'+mx('bright')+'</span></label>'
-  +'<div class="qbat" id="qbat">'+esc(t('qs_batt'))+': '+esc(battTxt||t('qs_nobatt'))+'</div>'
+  +'<div class="qbat" id="qbat">'+esc(t('qs_batt'))+': '+esc(battTxt||(DEV.batt&&DEV.batt.src==='host'?t('m_na'):t('qs_nobatt')))+'</div>'
   +'<div class="qfoot"><button class="btn sm" id="qset">'+sv('gear',14)+' '+esc(t('qs_settings'))+'</button><button class="btn sm" id="qlock">'+sv('lock',14)+' '+esc(t('qs_lock'))+'</button></div>';
  p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>act(b.dataset.q));
  $('#qvol',p).oninput=e=>{mxset('vol',+e.target.value);$('#qvv',p).textContent=e.target.value};$('#qvol',p).onchange=()=>chime(660,880);

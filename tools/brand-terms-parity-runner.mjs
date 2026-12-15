@@ -20,9 +20,9 @@
  * rather than a change that silently alters this repository's release gate. Bump SHARED_REF deliberately.
  *
  * Usage, identical to the shared check because the arguments are forwarded untouched:
- *   node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url <the other list>
- *   node tools/brand-terms-parity.mjs --selftest
- *   node tools/brand-terms-parity.mjs --shared-ref <commit> ...   # run a different pinned revision
+ *   node tools/brand-terms-parity-runner.mjs --local tools/brand-terms.json --remote-url <the other list>
+ *   node tools/brand-terms-parity-runner.mjs --selftest
+ *   node tools/brand-terms-parity-runner.mjs --shared-ref <commit> ...   # run a different pinned revision
  *
  * exit: whatever the shared check exits (0 same names, 1 divergence, 3 could not run), and 3 when the
  * shared check itself could not be fetched, because an unrunnable gate is never a pass.

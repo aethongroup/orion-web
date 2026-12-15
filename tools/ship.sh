@@ -439,16 +439,21 @@ done
 # and the deploy carries its Functions bundle. A Pages site uploaded without functions/ answers every
 # path with its own page: a 200, alive-looking, wrong, and no error anywhere - the same shape as the
 # /api/* 404s that stood here until 2026-12-09. The assertion is aethon-desktop's, called at a pinned
-# commit rather than copied; the path is /probe, which exists only to prove the functions are being
-# invoked and answers 200 text/plain. /api/* is deliberately a JSON 404 on this site, so it cannot be
-# the positive. Proven to refuse: a preview deployed without functions/ answers /probe with the shell
-# HTML and this step exits 1.
+# commit rather than copied; the path is /api/probe, which answers 200 application/json and exists only
+# when the bundle does. It used to be /probe, a text/plain marker, and on 2026-12-15 the gates lane read
+# the same 200 and concluded the marker must be a static file, which would have made this step
+# decoration. The local Pages router settles it: with functions/ present /probe answers 200 text/plain,
+# and with functions/ removed it answers 404 text/html like any unknown path. Both are true, but a
+# marker that is text/plain cannot be told apart from a static file by its own bytes, so the gate now
+# reads a route whose content type can only come from a Function. functions/api/[[path]].js answers
+# every other /api/* path with a JSON 404, so /api/probe is the one /api path whose 200 means the bundle
+# ran. --expect-json makes the shared script refuse anything that is not JSON.
 # Exit 3 from it means the account's Functions are not answering at all, so whether this deployment is
 # invoking its bundle was never measured - a 404 from a dead account and a 404 from a missing bundle are
 # the same bytes. On 2026-12-13 that redded a deploy whose 966 files were byte-identical on production and
 # which had uploaded its bundle. So a 3 is recorded, the ship carries on and tags, and the run ends as
 # could-not-measure; a 1 still stops the ship here, which is the difference that matters.
-node tools/assert-pages-api.mjs "$DEPLOY" /probe || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_API=1; echo "ship: the API assertion could not measure (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
+node tools/assert-pages-api.mjs "$DEPLOY" /api/probe --expect-json || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_API=1; echo "ship: the API assertion could not measure (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
 # and every /api/* path answers as an API, not as the site's own HTML document. On 2026-12-10 this
 # site answered /api/apps with Pages' 404 page (text/html, 762 bytes) on five deploys in a row while
 # its own page called that path: nothing in this script looked, so nothing said anything.

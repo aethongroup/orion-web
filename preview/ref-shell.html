@@ -23,6 +23,12 @@
   --dock-h:64px;
   --icon:52px; --icon-lg:64px;
   --fs-label:12px; --fs-ui:13.5px; --fs-title:14px;
+  --btn-top:rgba(255,255,255,.20); --btn-bottom:rgba(255,255,255,.05);
+  --btn-edge:rgba(255,255,255,.16); --btn-ink:var(--tx);
+  --btn-lift:0 2px 5px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.28);
+  --btn-lift-hot:0 4px 12px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(0,0,0,.3);
+  --dot-close-top:#ff8f8f; --dot-close-bottom:#e05555; --dot-close-ink:#3a0b0b;
+  --update-bg:var(--ac); --update-ink:#0b1020;
   --shadow-dock:0 18px 40px rgba(0,0,0,.42);
   --shadow-win:0 28px 70px rgba(0,0,0,.55);
   --wall:url("../wall/208-orbit-arcs-dark.jpg");
@@ -36,6 +42,12 @@ html[data-theme="light"]{
   --line-soft:rgba(12,18,34,.07);
   --tx:#131a2b; --tx2:#4d5875;
   --ink-shadow:0 1px 2px rgba(255,255,255,.7);
+  --btn-top:rgba(255,255,255,.96); --btn-bottom:rgba(236,240,250,.86);
+  --btn-edge:rgba(12,18,34,.14); --btn-ink:#16203a;
+  --btn-lift:0 2px 5px rgba(20,28,50,.18), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(20,28,50,.10);
+  --btn-lift-hot:0 4px 12px rgba(20,28,50,.24), inset 0 1px 0 rgba(255,255,255,1), inset 0 -1px 0 rgba(20,28,50,.14);
+  --dot-close-top:#ff9a9a; --dot-close-bottom:#d94a4a; --dot-close-ink:#3a0b0b;
+  --update-bg:var(--ac); --update-ink:#0b1020;
   --shadow-dock:0 18px 40px rgba(20,28,50,.18);
   --shadow-win:0 28px 70px rgba(20,28,50,.22);
   --wall:url("../wall/208-orbit-arcs-light.jpg");
@@ -87,6 +99,9 @@ body{
 }
 .dapp img{width:100%;height:100%;display:block}
 .dapp:hover{background:var(--line-soft)}
+.dapp[data-state="focused"]{background:var(--line-soft)}
+.dapp[data-state="focused"]::after{background:var(--ac2);width:6px;height:6px}
+.dapp[data-state="min"]::after{background:var(--tx2);opacity:.55}
 .dapp[aria-expanded="true"]::after{
   content:"";position:absolute;inset-block-end:-5px;inset-inline-start:50%;transform:translateX(-50%);
   width:5px;height:5px;border-radius:var(--r-pill);background:var(--ac2);
@@ -99,10 +114,14 @@ body{
 .win .bar .icoph{width:20px;height:20px}
 .dsep{width:1px;align-self:stretch;background:var(--line);margin-inline:2px}
 .dbtn{
-  height:var(--icon);min-width:var(--icon);border:0;background:transparent;color:var(--tx);
+  height:var(--icon);min-width:var(--icon);border:1px solid var(--btn-edge);color:var(--btn-ink);
+  background:linear-gradient(180deg,var(--btn-top),var(--btn-bottom));
+  box-shadow:var(--btn-lift);
   border-radius:var(--r-item);cursor:pointer;display:grid;place-items:center;font-size:16px;
+  transition:box-shadow .14s ease, transform .14s ease;
 }
-.dbtn:hover{background:var(--line-soft)}
+.dbtn:hover{box-shadow:var(--btn-lift-hot);transform:translateY(-1px)}
+.dbtn:active{transform:translateY(0);box-shadow:var(--btn-lift)}
 
 #clockcap{
   position:fixed;z-index:5;inset-block-end:calc(var(--gap-lg) + env(safe-area-inset-bottom));
@@ -169,10 +188,21 @@ body{
 .win .bar .ttl{font-size:var(--fs-title);font-weight:600;flex:1}
 .win .bar .ctl{display:flex;gap:6px}
 .win .bar .ctl button{
-  width:26px;height:26px;border:1px solid var(--line);background:transparent;color:var(--tx);
+  width:26px;height:26px;border:1px solid var(--btn-edge);color:var(--btn-ink);
+  background:linear-gradient(180deg,var(--btn-top),var(--btn-bottom));
+  box-shadow:var(--btn-lift);
   border-radius:var(--r-pill);cursor:pointer;line-height:1;font-size:12px;
+  display:grid;place-items:center;transition:box-shadow .14s ease,transform .14s ease;
 }
-.win .bar .ctl button:hover{background:var(--line-soft)}
+.win .bar .ctl button:hover{box-shadow:var(--btn-lift-hot);transform:translateY(-1px)}
+/* the three controls must be tellable apart at a glance: a bar, a square, a cross,
+   and only the cross carries the closing colour */
+.win .bar .ctl button[data-act="close"]{
+  background:linear-gradient(180deg,var(--dot-close-top),var(--dot-close-bottom));
+  color:var(--dot-close-ink);border-color:rgba(0,0,0,.18);
+}
+.win .bar .ctl button[data-act="min"] svg,
+.win .bar .ctl button[data-act="max"] svg{width:11px;height:11px;display:block}
 .win .body{padding:var(--pad);min-height:170px;color:var(--tx)}
 .win .body p{margin:0 0 10px;color:var(--tx2);max-width:62ch;line-height:1.55}
 .win .body dl{display:grid;grid-template-columns:auto 1fr;gap:6px var(--gap);margin:0 0 10px;
@@ -181,7 +211,7 @@ body{
 .win .body dd{margin:0;color:var(--tx);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr}
 
 #selftest{
-  position:fixed;z-index:9;inset:0;background:var(--bg);color:var(--tx);padding:24px;
+  position:fixed;z-index:9999;inset:0;background:var(--bg);color:var(--tx);padding:24px;
   overflow:auto;display:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;
 }
 #selftest[data-on="1"]{display:block}
@@ -232,12 +262,22 @@ var L = {
        close:"Close", min:"Minimise", max:"Maximise", theme:"Switch theme", clock:"Clock", resize:"Resize",
        kind:{app:"app", media:"media", system:"system"},
        installed:"This program is part of the installed system image. It does not run in the browser build, so the preview shows its registry entry rather than a fake window.",
-       entry:"Registry entry", title:"{app}" },
+       entry:"Registry entry", title:"{app}",
+       launch_ok:"The system accepted the launch. {app} starts as a real window on the machine, outside this browser.",
+       launch_nohost:"No system host answered, so nothing was launched: this window describes the program, it does not run it.",
+       launch_refused:"The system refused the launch ({why}).",
+       launch_failed:"The launch request failed (HTTP {status}).",
+       launch_pending:"Asking the system to start {app}..." },
   ar:{ start:"ابدأ", search:"ابحث في التطبيقات", nores:"مفيش تطبيق بالاسم ده", open:"افتح",
        close:"إغلاق", min:"تصغير", max:"تكبير", theme:"بدّل الوضع", clock:"الساعة", resize:"تغيير الحجم",
        kind:{app:"تطبيق", media:"وسائط", system:"نظام"},
        installed:"البرنامج ده جزء من صورة النظام المثبّتة، ومش بيشتغل في نسخة المتصفح، فالمعاينة بتعرض بياناته من السجل بدل ما تعرض نافذة وهمية.",
-       entry:"من السجل", title:"{app}" }
+       entry:"من السجل", title:"{app}",
+       launch_ok:"النظام قبل التشغيل. {app} هيفتح كنافذة حقيقية على الجهاز، بره المتصفح.",
+       launch_nohost:"مفيش مضيف نظام رد، فمفيش حاجة اتشغلت: النافذة دي بتوصف البرنامج ومش بتشغله.",
+       launch_refused:"النظام رفض التشغيل ({why}).",
+       launch_failed:"طلب التشغيل فشل (HTTP {status}).",
+       launch_pending:"بنجهّز {app} على النظام..." }
 };
 var lang = "en";
 function kindLabel(k){ var d = L[lang] || L.en; return ((d.kind || {})[k]) || ((L.en.kind || {})[k]) || k; }
@@ -323,6 +363,39 @@ function startOpen(v){
 }
 
 var zTop = 10;
+var HOST = null, activeId = null;
+/* The installed system answers /api/health with orion_host:1 and serves /api/apps, where a POST
+   {cmd:"launch",app:<registry id>} starts the program. On the web neither path exists, and this file
+   never pretends otherwise: it asks, and it reports what came back. */
+function hostPresent(){
+  if (HOST !== null) return Promise.resolve(HOST);
+  return fetch("/api/health", {cache:"no-store"})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){ HOST = !!(j && j.orion_host); return HOST; })
+    .catch(function(){ HOST = false; return false; });
+}
+function progLaunch(id){
+  var key = String(id || "");
+  if (!key || key.indexOf("/") >= 0 || key.charAt(0) === ".") return Promise.resolve({ok:false, why:"bad-id"});
+  return hostPresent().then(function(up){
+    if (!up) return {ok:false, why:"no-host"};
+    return fetch("/api/apps", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({cmd:"launch", app:key})
+    }).then(function(r){ return {ok: !!r.ok, status: r.status}; })
+      .catch(function(){ return {ok:false, why:"unreachable"}; });
+  });
+}
+function launchLine(w, p, res){
+  var el = w.querySelector(".lstate"); if (!el) return;
+  var txt;
+  if (res.ok) txt = t("launch_ok", {app: nameOf(p)});
+  else if (res.why === "no-host") txt = t("launch_nohost");
+  else if (res.status) txt = t("launch_failed", {status: res.status});
+  else txt = t("launch_refused", {why: res.why || "unknown"});
+  el.textContent = txt;
+  el.dataset.state = res.ok ? "launched" : (res.why === "no-host" ? "nohost" : "refused");
+}
 var EDGE = 0;
 function px(n){ return Math.round(n) + "px"; }
 function metrics(){
@@ -376,6 +449,26 @@ function applySnap(w, zone){
 function dockState(id, on){
   var b = document.querySelector('.dapp[data-open-app="' + id + '"]');
   if (b) b.setAttribute("aria-expanded", on ? "true" : "false");
+  dockPaint();
+}
+/* one dock button stands for every window that app has: open, focused, or minimised */
+function dockPaint(){
+  Array.prototype.forEach.call(document.querySelectorAll(".dapp"), function(b){
+    var id = b.dataset.openApp;
+    var w = document.querySelector('.win[data-app="' + id + '"]');
+    var st = "closed";
+    if (w) st = w.style.display === "none" ? "min" : (activeId === id ? "focused" : "open");
+    b.dataset.state = st;
+  });
+}
+function toggleWindow(id){
+  var w = document.querySelector('.win[data-app="' + id + '"]');
+  if (!w) return false;
+  if (w.style.display === "none"){ w.style.display = ""; w.style.zIndex = ++zTop; activeId = id; }
+  else if (activeId === id){ w.style.display = "none"; }
+  else { w.style.zIndex = ++zTop; activeId = id; }
+  dockPaint();
+  return true;
 }
 function openApp(id){
   var p = PROGS.filter(function(x){ return x.id === id; })[0]; if (!p) return null;
@@ -388,15 +481,16 @@ function openApp(id){
   w.innerHTML =
     '<div class="bar"><img src="' + iconSrc(p) + '" alt="" onerror="iconFallback(this)"><span class="ttl">' + t("title", {app: nameOf(p)}) + '</span>' +
     '<span class="ctl">' +
-      '<button data-act="min" aria-label="' + t("min") + '">–</button>' +
-      '<button data-act="max" aria-label="' + t("max") + '">▢</button>' +
-      '<button data-act="close" aria-label="' + t("close") + '">✕</button>' +
+      '<button data-act="min" aria-label="' + t("min") + '"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 5.5h7"/></svg></button>' +
+      '<button data-act="max" aria-label="' + t("max") + '"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.4"/></svg></button>' +
+      '<button data-act="close" aria-label="' + t("close") + '"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l6 6M8.5 2.5l-6 6"/></svg></button>' +
     '</span></div>' +
     '<div class="body">' +
       '<dl><dt>' + t("entry") + '</dt><dd>' + p.id + '</dd>' +
       '<dt>exec</dt><dd>' + (p.exec || p.id) + '</dd>' +
       '<dt>kind</dt><dd>' + kindLabel(p.kind) + '</dd></dl>' +
       '<p>' + t("installed") + '</p>' +
+      '<p class="lstate" role="status" data-state="pending">' + t("launch_pending", {app: nameOf(p)}) + '</p>' +
     '</div>' +
     '<span class="grip" title="' + t("resize") + '"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 8 8 20M20 14l-6 6"/></svg></span>';
   document.body.appendChild(w);
@@ -460,14 +554,16 @@ function openApp(id){
   grip.addEventListener("pointerup", endResize);
   grip.addEventListener("pointercancel", endResize);
 
-  w.addEventListener("mousedown", function(){ w.style.zIndex = ++zTop; });
+  w.addEventListener("mousedown", function(){ w.style.zIndex = ++zTop; activeId = id; dockPaint(); });
   w.querySelector(".ctl").addEventListener("click", function(e){
     var act = e.target && e.target.dataset && e.target.dataset.act; if (!act) return;
-    if (act === "close"){ w.remove(); dockState(id, false); }
+    if (act === "close"){ w.remove(); if (activeId === id) activeId = null; dockState(id, false); }
     else if (act === "min"){ w.style.display = "none"; dockState(id, false); }
     else if (act === "max"){ w.dataset.max === "1" ? unmax(w) : max(w); }
   });
   dockState(id, true);
+  activeId = id;
+  progLaunch(id).then(function(res){ launchLine(w, p, res); });
   return w;
 }
 function max(w){
@@ -502,7 +598,12 @@ setInterval(tick, 15000);
 
 document.addEventListener("click", function(e){
   var appEl = e.target.closest && e.target.closest("[data-open-app]");
-  if (appEl){ openApp(appEl.dataset.openApp); startOpen(false); return; }
+  if (appEl){
+    var appId = appEl.dataset.openApp;
+    var wasDock = appEl.classList && appEl.classList.contains("dapp");
+    if (!(wasDock && toggleWindow(appId))) openApp(appId);
+    startOpen(false); return;
+  }
   if (e.target.id === "startbtn"){ startOpen(document.getElementById("start").dataset.open !== "1"); return; }
   if (e.target.id === "themebtn"){ toggleTheme(); return; }
   if (!e.target.closest || !e.target.closest("#start")) startOpen(false);
@@ -621,10 +722,52 @@ function runSelfTest(){
   ok("double clicking again restores the old box", W.dataset.max === "0");
   W.querySelector('[data-act="close"]').click();
   ok("closing clears the dock state", document.querySelector('.dapp[data-open-app="' + PROGS[1].id + '"]').getAttribute("aria-expanded") === "false");
-  var el = document.getElementById("selftest");
-  el.dataset.on = "1";
-  el.innerHTML = '<h3 style="margin:0 0 12px">preview self test: ' + pass + " passed, " + fail + " failed</h3>" + out.join("<br>");
-  return {pass:pass, fail:fail};
+  /* dock grouping: one button per app, and it knows which state that app is in */
+  var wG = openApp(PROGS[1].id);
+  activeId = PROGS[1].id; dockPaint();
+  ok("the dock marks the focused app", document.querySelector('.dapp[data-open-app="' + PROGS[1].id + '"]').dataset.state === "focused");
+  toggleWindow(PROGS[1].id);
+  ok("clicking the focused dock button minimises its window",
+     wG.style.display === "none" && document.querySelector('.dapp[data-open-app="' + PROGS[1].id + '"]').dataset.state === "min");
+  toggleWindow(PROGS[1].id);
+  ok("clicking it again restores the same window", wG.style.display === "" && document.querySelector('.dapp[data-open-app="' + PROGS[1].id + '"]').dataset.state === "focused");
+  wG.remove(); dockPaint();
+  ok("closing puts the dock button back to closed", document.querySelector('.dapp[data-open-app="' + PROGS[1].id + '"]').dataset.state === "closed");
+
+  function finish(){
+    var el = document.getElementById("selftest");
+    el.dataset.on = "1";
+    el.innerHTML = '<h3 style="margin:0 0 12px">preview self test: ' + pass + " passed, " + fail + " failed</h3>" + out.join("<br>");
+    return {pass:pass, fail:fail};
+  }
+
+  /* the launch wiring, against a stubbed host: this proves the request shape and the three states,
+     not that a real machine answers - that can only be proved on the machine */
+  var calls = [], realFetch = window.fetch;
+  window.fetch = function(u, o){
+    calls.push({url:String(u), opt:o || {}});
+    if (String(u).indexOf("/api/health") >= 0)
+      return Promise.resolve({ok:true, json:function(){ return Promise.resolve({orion_host:1}); }});
+    if (String(u).indexOf("/api/apps") >= 0) return Promise.resolve({ok:true, status:200});
+    return Promise.resolve({ok:false, status:404});
+  };
+  HOST = null;
+  var wL = openApp(PROGS[2].id);
+  setTimeout(function(){
+    var post = calls.filter(function(c){ return c.url.indexOf("/api/apps") >= 0; })[0];
+    ok("the window asks /api/health before it launches", calls.some(function(c){ return c.url.indexOf("/api/health") >= 0; }));
+    ok("the launch posts cmd=launch with the registry id and no path",
+       !!post && (function(){ try{ var b = JSON.parse(post.opt.body); return b.cmd === "launch" && b.app === PROGS[2].id; }catch(e){ return false; } })());
+    ok("an accepted launch is reported in the window", wL.querySelector(".lstate").dataset.state === "launched");
+    window.fetch = function(){ return Promise.reject(new Error("offline")); };
+    HOST = null;
+    var wN = openApp(PROGS[3].id);
+    setTimeout(function(){
+      ok("with no host the window says nothing was launched", wN.querySelector(".lstate").dataset.state === "nohost");
+      window.fetch = realFetch; HOST = null;
+      finish();
+    }, 80);
+  }, 80);
 }
 
 (function boot(){

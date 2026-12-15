@@ -1405,7 +1405,8 @@ body.smopen #nbanner{top:auto;bottom:var(--nbbot,calc(var(--dockh,84px) + 14px))
 .kbg{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--glass2);border:1px solid var(--line);padding:8px 14px;border-radius:10px;z-index:9999;font-size:.85em;color:var(--tx)}
 .fl3{display:flex;gap:8px;align-items:center}
 .pm3{display:flex;flex-direction:column;gap:4px;margin-top:6px;min-width:220px}
-.pmr{display:flex;justify-content:space-between;gap:10px;font-size:.8em;color:var(--tx2)}
+.pmr{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8em;color:var(--tx2)}
+.pmr>span{flex:1}
 .pmr b.granted{color:var(--ok)}.pmr b.denied{color:var(--bad)}
 
 /* ---- mix4: desktop widgets ---- */
@@ -6726,7 +6727,8 @@ const MIX3EN={
  s3_perm:'Permissions',s3_perm_d:'What this browser has granted this page right now.',
  s3_p_cam:'Camera',s3_p_mic:'Microphone',s3_p_geo:'Location',s3_p_notif:'Notifications',s3_p_clip:'Clipboard read',
  s3_p_granted:'Allowed',s3_p_denied:'Blocked',s3_p_prompt:'Ask',s3_p_na:'Not reported by this browser',
- s3_p_ask:'Ask the browser',s3_p_ask_d:'Opens the browser prompt for camera and microphone.',
+ s3_p_scr:'Screen capture',s3_p_nodev:'The browser found no device to open.',s3_p_busy:'Another app is holding that device, so the browser could not open it.',
+ s3_p_ask:'Ask the browser',s3_p_ask_d:'Each button opens the browser prompt for that one permission, and the state beside it is what the browser reports.',
  s3_hc:'High contrast',s3_bigcur:'Large pointer',s3_rm:'Reduce motion',s3_rm_d:'Stops non-essential motion, including the first frame.',
  s3_clk24:'24-hour clock',s3_secs:'Show seconds',
  s3_accnote:'Screen readers read the page through the browser; every control here has a label and a role.',
@@ -6899,7 +6901,8 @@ registerStrings({
   s3_p_state:'الحالة على هذا الجهاز',s3_p_state_d:'مقروءة من ORION نفسه، لا من مفتاح محفوظ',
   s3_p_cam:'الكاميرا',s3_p_mic:'الميكروفون',s3_p_geo:'الموقع',s3_p_notif:'الإشعارات',s3_p_clip:'قراءة الحافظة',
   s3_p_granted:'مسموح',s3_p_denied:'محظور',s3_p_prompt:'يسأل',s3_p_na:'لا يبلّغ عنه هذا المتصفح',
-  s3_p_ask:'اطلب من المتصفح',s3_p_ask_d:'يفتح نافذة المتصفح لطلب الكاميرا والميكروفون.',
+  s3_p_scr:'التقاط الشاشة',s3_p_nodev:'لم يجد المتصفح جهازًا لفتحه.',s3_p_busy:'تطبيق آخر يستخدم ذلك الجهاز، فلم يستطع المتصفح فتحه.',
+  s3_p_ask:'اطلب من المتصفح',s3_p_ask_d:'كل زرّ يفتح نافذة المتصفح لطلب ذلك الإذن وحده، والحالة بجانبه هي ما يبلّغ به المتصفح.',
   s3_p_reading:'جاري القراءة...',s3_p_unread:'لا يمكن قراءته من علامة تبويب المتصفح',
   s3_p_nofreq:'النواة لا تكشف عن التحكم في التردد',
   s3_p_turbo:'تيربو',s3_p_on:'مفعّل',s3_p_off:'متوقف',
@@ -7142,13 +7145,17 @@ function rowHTML(c,showCat,grp){
   case 'name':ctl='<div class="fl3"><input class="inp" id="st3nm" value="'+esc(S.user.full)+'" aria-label="'+lab+'"><button class="btn sm" data-bt="namesave">'+esc(t('s3_save'))+'</button></div>';break;
   case 'pw':ctl='<div class="fl3"><input class="inp" id="st3pw" type="password" autocomplete="new-password" aria-label="'+lab+'"><button class="btn sm" data-bt="pwsave">'+esc(t('s3_save'))+'</button></div>';break;
   case 'updbox':ctl='<div class="upd3" id="updbox"></div>';break;
-  case 'perm':ctl='<div class="pm3">'+[['camera','s3_p_cam'],['microphone','s3_p_mic'],['geolocation','s3_p_geo'],['notifications','s3_p_notif'],['clipboard-read','s3_p_clip']].map(p=>'<div class="pmr"><span>'+esc(t(p[1]))+'</span><b data-pm="'+p[0]+'">…</b></div>').join('')+'<button class="btn sm" data-bt="askperm">'+esc(t('s3_p_ask'))+'</button><div class="st3d">'+esc(t('s3_p_ask_d'))+'</div></div>';break;
+  /* Only the permissions something in this shell really asks for: the camera the Camera app opens, the
+     microphone Lucid's voice button opens, and the screen share the recorder opens. A row for a permission
+     no feature uses would be a row that exists to look complete, so Location, Notifications and Clipboard
+     read are gone until an app needs them, and then they come back with the feature behind them. */
+  case 'perm':ctl='<div class="pm3">'+[['camera','s3_p_cam'],['microphone','s3_p_mic'],['display-capture','s3_p_scr']].map(p=>'<div class="pmr"><span>'+esc(t(p[1]))+'</span><b data-pm="'+p[0]+'">…</b><button class="btn sm" data-bt="askperm" data-pmk="'+p[0]+'">'+esc(t('s3_p_ask'))+'</button></div>').join('')+'<div class="st3d">'+esc(t('s3_p_ask_d'))+'</div></div>';break;
  }
  return '<div class="st3row'+(c.type==='looks'||c.type==='accents'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='updbox'||c.type==='mutes'||c.type==='lim'?' wide':'')+(grp?' grp':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
 }
 function kbKeys(s){const m=(S.settings.mx||{}).kb||{};const over=m[s.id];return s.keys.map(k=>/^Ctrl\+Alt/.test(k)&&over?over:k)}
 function permState(n){return new Promise(r=>{try{navigator.permissions.query({name:n}).then(p=>r(p.state)).catch(()=>r('na'))}catch(e){r('na')}})}
-async function paintPerms(root){for(const n of ['camera','microphone','geolocation','notifications','clipboard-read']){const e=root.querySelector('[data-pm="'+n+'"]');if(!e)continue;const st=await permState(n);e.textContent=st==='granted'?t('s3_p_granted'):st==='denied'?t('s3_p_denied'):st==='prompt'?t('s3_p_prompt'):t('s3_p_na');e.className=st}}
+async function paintPerms(root){for(const n of ['camera','microphone','display-capture']){const e=root.querySelector('[data-pm="'+n+'"]');if(!e)continue;const st=await permState(n);e.textContent=st==='granted'?t('s3_p_granted'):st==='denied'?t('s3_p_denied'):st==='prompt'?t('s3_p_prompt'):t('s3_p_na');e.className=st}}
 
 let STWIN=null;
 function refreshSettings(){if(STWIN&&STWIN.render)STWIN.render()}
@@ -7286,7 +7293,11 @@ function renderSettings3(w){
    const id=b.dataset.bt;const c=SCTL.find(x=>x.id===id);
    if(id==='namesave'){const n=$('#st3nm',root).value.trim();if(n){S.user.full=n;save();buildChrome();toast(t('st_saved'))}return}
    if(id==='pwsave'){const p=$('#st3pw',root).value;if(!p)return;S.user.ph=await hashPw(p);save();markUnlocked(true);$('#st3pw',root).value='';toast(t('st_saved'));return}
-   if(id==='askperm'){if(!mediaOK())return;try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});s.getTracks().forEach(t2=>t2.stop());toast(t('s3_p_granted'))}catch(e){toast(t('s3_p_denied'))}paintPerms(root);return}
+   /* The row's own button asks for the row's own permission. One button for two of them granted a
+      permission the person never meant to give, and left the third with no way to be granted at all. */
+   if(id==='askperm'){const k=b.dataset.pmk;if(!mediaOK())return;
+    try{const s=k==='display-capture'?await navigator.mediaDevices.getDisplayMedia({video:true}):await navigator.mediaDevices.getUserMedia(k==='camera'?{video:true}:{audio:true});s.getTracks().forEach(t2=>t2.stop());toast(t('s3_p_granted'))}catch(e){const nm=(e&&e.name)||'';toast(nm==='NotFoundError'||nm==='OverconstrainedError'?t('s3_p_nodev'):nm==='NotReadableError'?t('s3_p_busy'):t('s3_p_denied'))}
+    paintPerms(root);return}
    if(c&&c.run)c.run()});
  root.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{setLook(b.dataset.lk);w.render();toast(t('theme_toast'))});
  root.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{setWall(+b.dataset.wl);w.render()});

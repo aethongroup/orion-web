@@ -12,13 +12,18 @@ class Chrome:
         # launcher that only a fresh profile was missing. So the default is a throwaway profile, and a
         # returning-user case is asked for explicitly with profile='/tmp/cdpprof'.
         self.port = port
+        # ORION_CDP_HEADFUL=1 runs the same probe in a real browser on a real display (Xvfb counts):
+        # a headless renderer answers some questions differently - fonts, backdrop-filter, and how
+        # long a first paint takes - so the instrument is named in every number it produces.
+        headless = [] if os.environ.get('ORION_CDP_HEADFUL') == '1' else ['--headless=new']
         self.proc = subprocess.Popen([
-            'google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu',
+            'google-chrome'] + headless + ['--no-sandbox', '--disable-gpu',
             '--hide-scrollbars', '--allow-file-access-from-files',
             '--remote-debugging-port=%d' % port,
             '--user-data-dir=' + (profile or _tmp_profile()),
             '--window-size=%d,%d' % (width, height),
             '--force-device-scale-factor=%d' % dpr,
+            '--no-first-run', '--no-default-browser-check', '--disable-dev-shm-usage',
             'about:blank'
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.ws = None

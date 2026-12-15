@@ -20,6 +20,16 @@
 <meta name="build" content="9415e4304d9d">
 <meta name="stamp" content="orion-web-v569">
 <title>ORION by DATUM</title>
+<script>/* A language switch reloads the page. That reload is not a boot, and a person changing a
+   preference has not restarted the machine, so the opening screen is skipped on that one path.
+   The flag is set by the switch itself, read here - before the opening layer's own script runs -
+   and cleared in the same breath, so the next real boot plays the opening as it always did. */
+try{
+  if(sessionStorage.getItem('orion.lang.switch')==='1'){
+    window.__orionSkipOpening=true;
+    sessionStorage.removeItem('orion.lang.switch');
+  }
+}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=569">
 <link rel="icon" href="favicon-32.png?v=569" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png?v=569" sizes="16x16" type="image/png">
@@ -4060,7 +4070,17 @@ function menu(x,y,items){closeMenu();const m=document.createElement('div');m.id=
  setTimeout(()=>document.addEventListener('pointerdown',closeMenu,{once:true,capture:true}),0)}
 function closeMenu(){const m=$('#menu');if(m)m.remove()}
 function dropUpdBanner(){try{const u=document.getElementById('updb');if(u)u.remove()}catch(e){}}
-function show(id){for(const s of ['boot','installer','login','desktop','off'])$('#'+s).classList.toggle('hidden',s!==id);if(id==='installer')dropUpdBanner()}
+/* The one way a screen is shown. When it is the desktop, everything that can cover it is removed
+   in the same call: the opening layer, its static first-paint twin, and the boot screen. A reveal
+   that is two steps is a reveal that can be half-done, and the half-done state is a running system
+   behind a logo. */
+function show(id){
+ for(const s of ['boot','installer','login','desktop','off'])$('#'+s).classList.toggle('hidden',s!==id);
+ if(id==='installer')dropUpdBanner();
+ if(id==='desktop'){
+  for(const o of ['orionopen','orionopen-static']){const e=document.getElementById(o);if(e)e.remove()}
+ }
+}
 function clearSplash(){try{const sp=$('#sp');if(sp)sp.classList.remove('on');const b=$('#boot');if(b&&!b.classList.contains('hidden'))b.classList.add('hidden')}catch(e){}}
 try{window.addEventListener('unhandledrejection',function(){try{const b=$('#boot');if(b&&!b.classList.contains('hidden')){clearSplash();try{if(S.installed){if(lockNeeded())login();else desktop()}else installer(true)}catch(e2){}}}catch(e){}})}catch(e){}
 /* ---------- icons ---------- */
@@ -8587,6 +8607,8 @@ setTimeout(()=>{
      the choice so a shared link opens in the same language. */
   function langSet2(c){
     S.lang=c;try{hostLang()}catch(e){}
+    /* this reload is a preference change, not a boot: mark it so the opening is skipped */
+    try{sessionStorage.setItem('orion.lang.switch','1')}catch(e){}
     try{save()}catch(e){}
     try{var u=new URL(location.href);u.searchParams.set('lang',c);location.replace(u.toString());return}catch(e){}
     try{location.reload()}catch(e){}

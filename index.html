@@ -84,8 +84,8 @@ html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,7
 
 </style>
 <style>
-:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--rule:var(--line);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px;--btn-d:0 1px 2px rgba(0,0,0,.30),0 3px 9px rgba(0,0,0,.32);--btn-d-press:0 1px 2px rgba(0,0,0,.34);--chip-bg:rgba(255,255,255,.08);--chip-line:rgba(255,255,255,.15);--ico-f:drop-shadow(0 5px 12px rgba(0,0,0,.40))}
-html.light{--btn-d:0 1px 2px rgba(10,20,50,.16),0 3px 9px rgba(10,20,50,.12);--btn-d-press:0 1px 2px rgba(10,20,50,.20);--chip-bg:rgba(10,20,50,.05);--chip-line:rgba(10,20,50,.14);--ico-f:drop-shadow(0 4px 10px rgba(10,20,50,.26));--bg:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--rule:rgba(10,20,50,.48);--tx:#0e1530;--tx2:#4b5878}
+:root{--bg:#07090f;--bg2:#0d1119;--glass:rgba(22,27,42,.62);--glass2:rgba(30,36,56,.78);--line:rgba(255,255,255,.10);--rule:var(--line);--tx:#eaf0ff;--tx2:#9aa7c7;--ac:#7c8cff;--ac2:#4ee0ff;--ac3:#5a6bff;--acRGB:124,140,255;--wallA:#3b2f8f;--wallB:#0e6c9a;--wallC:#1b2350;--ok:#3ddc97;--warn:#ffb454;--bad:#ff5f6d;--r:14px;--fs:16px;--topbar:34px;--dock:62px;--btn-d:0 1px 2px rgba(0,0,0,.30),0 3px 9px rgba(0,0,0,.32);--well:inset 0 1px 3px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.10);--btn-d-press:0 1px 2px rgba(0,0,0,.34);--chip-bg:rgba(255,255,255,.08);--chip-line:rgba(255,255,255,.15);--ico-f:drop-shadow(0 5px 12px rgba(0,0,0,.40))}
+html.light{--btn-d:0 1px 2px rgba(10,20,50,.16),0 3px 9px rgba(10,20,50,.12);--well:inset 0 1px 3px rgba(10,20,50,.16),inset 0 0 0 1px rgba(10,20,50,.10);--btn-d-press:0 1px 2px rgba(10,20,50,.20);--chip-bg:rgba(10,20,50,.05);--chip-line:rgba(10,20,50,.14);--ico-f:drop-shadow(0 4px 10px rgba(10,20,50,.26));--bg:#eef2fb;--bg2:#fff;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.88);--line:rgba(10,20,50,.14);--rule:rgba(10,20,50,.48);--tx:#0e1530;--tx2:#4b5878}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* [hidden] is a browser default, not a rule: any class that sets display beats it, so an element marked
    hidden can be laid out, focusable and invisible. Measured on another fleet origin as a 188x122 banner
@@ -254,10 +254,13 @@ html.light .inp{background:rgba(255,255,255,.7)}
 .win.anim{transition:left .18s,top .18s,width .18s,height .18s}
 .tb{height:38px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;background:rgba(0,0,0,.18);touch-action:none;direction:ltr;cursor:grab}
 .dots{display:flex;gap:clamp(2px,.4vw,6px);align-items:center}
-/* The dots are the reference's, measured: 1.36% of screen width, 0.4% between them, a deep navy, a mid
-   blue and a teal, each with a specular highlight. ORION carried 1.89% and 0.94% in flat macOS red,
-   amber and green, which is a different idea of what the dots are, not a size difference. Measured on
-   video-d27fa72a at 848 wide: 11-12px dots, 3-4px gaps, rgb(45,42,114), rgb(74,145,251), rgb(78,197,189). */
+/* The dots carry the system's three states, not three shades of one colour: --bad, --warn, --ok.
+   The reference measured 1.36% of screen width, 0.4% between them, and a navy, a mid blue and a teal
+   (video-d27fa72a at 848 wide: 11-12px, 3-4px gaps, rgb(45,42,114), rgb(74,145,251), rgb(78,197,189)).
+   The size and the spacing are the reference's; the colour is a decision made after he said three
+   shades of one circle cannot be told apart at a glance. A look that wants its dots monochrome has
+   to separate them some other way - see looks 4 and 7 below - because identical dots are the one
+   thing this file does not do. */
 .dot{width:clamp(10px,1.36vw,20px);height:clamp(10px,1.36vw,20px);border-radius:50%;border:0;padding:0;position:relative;box-shadow:inset 0 -1px 1px rgba(0,0,0,.16)}
 .dot::after{content:'';position:absolute;left:22%;top:14%;width:44%;height:36%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
 .dot:before{content:"";position:absolute;inset:-9px}
@@ -278,7 +281,7 @@ html.light .inp{background:rgba(255,255,255,.7)}
 #launcher .sb{width:min(420px,100%)}
 .lgrid{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 8px;width:min(560px,100%);overflow:auto}
 .lapp{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.78em;padding:4px}
-.lapp .ico{width:58px;height:58px;border-radius:16px;filter:var(--ico-f)}
+.lapp .ico{width:58px;height:58px;border-radius:16px;filter:var(--ico-f);box-shadow:var(--btn-d)}
 .lpow{position:absolute;bottom:calc(14px + var(--sa-b));display:flex;gap:8px}
 /* modal / toast */
 #modal{position:absolute;inset:0;z-index:9800;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -364,6 +367,11 @@ html.tt *,html.tt{transition:background-color .4s var(--ease),color .4s var(--ea
 .dock,#launcher{display:none!important}
 #bar{position:absolute;left:0;right:0;bottom:calc(10px + var(--sa-b));height:48px;z-index:9000;pointer-events:none;touch-action:none}
 #bar>*{pointer-events:auto}
+/* Depth, in one sentence: raised depth belongs to an actionable control sitting on a panel; rows
+   separate, fields recess, and the dock is its own family because it sits on the wallpaper.
+   So: .btn and .tbtn (raised, --btn-d), .st3c2 rows (a hairline between them and a pressed state,
+   never a shadow), .tbq and other fields (--well, recessed), .lapp tiles (--btn-d on the tile), and
+   .sbtn/.lbtn (their own inset-plus-drop family, below and in the look blocks, on purpose). */
 .sbtn,.lbtn{position:absolute;bottom:0;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;padding:0;transition:opacity .2s,transform .3s var(--spring)}
 .sbtn{inset-inline-start:10px}.lbtn{inset-inline-end:10px}
 .lbtn img{width:30px;height:30px;border-radius:9px}
@@ -476,15 +484,16 @@ html.light .bub{background:rgba(10,20,50,.07)}html.light .lm.u .bub{background:v
 .updn ul.ml{flex:1;min-width:0;margin:0}
 .updn:not(.open) ul.ml{max-height:1.45em;overflow:hidden}
 .updnb{padding:0 6px;min-height:0;line-height:1.2}
-.ust.available{background:rgba(255,180,84,.16)}.ust.current{background:rgba(61,220,151,.14)}.ust.error{background:rgba(255,95,109,.16)}.ust.checking{opacity:.7}
+.ust.available{background:var(--chip-bg);box-shadow:inset 0 0 0 1px var(--chip-line)}
+.ust.available:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-inline-end:7px;vertical-align:middle}.ust.current{background:rgba(61,220,151,.14)}.ust.error{background:rgba(255,95,109,.16)}.ust.checking{opacity:.7}
 .updb{background:var(--chip-bg)!important;color:var(--tx)!important;border:1px solid var(--chip-line);border-radius:10px;padding:2px 9px!important;font-weight:700;font-size:.8em;align-items:center;gap:6px;box-shadow:var(--btn-d)}.updb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac);flex:0 0 auto}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .clock,#tclk{white-space:nowrap}
 #tbar .r{gap:0}
 /* the bar is the search field: an empty pill reads as a broken input, so it carries the magnifier and
    the words, and a click anywhere on it opens the palette that actually searches. */
-.tbq{flex:1;display:flex;align-items:center;gap:8px;min-width:0;margin:0 10px;padding:6px 10px;border:0;background:none;color:var(--tx2);font:inherit;font-size:.92em;text-align:start;cursor:text;border-radius:10px}
-.tbq:hover{background:rgba(255,255,255,.05);color:var(--tx)}
+.tbq{flex:1;display:flex;align-items:center;gap:8px;min-width:0;margin:0 10px;padding:6px 10px;border:0;background:var(--chip-bg);color:var(--tx2);font:inherit;font-size:.92em;text-align:start;cursor:text;border-radius:10px;box-shadow:var(--well)}
+.tbq:hover{color:var(--tx)}
 .tbq svg{flex:none;opacity:.8}
 .tbq span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:640px){.tbq span{display:none}.tbq{justify-content:center}}
@@ -902,7 +911,11 @@ html[data-look="4"] #surf[data-m="pill"]{background:#1a1a1d;border:1px solid rgb
 html[data-look="4"] .win{background:#151517;border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 html[data-look="4"] .win.focus{border-color:var(--ac);box-shadow:0 22px 56px rgba(0,0,0,.7),0 0 0 1px var(--ac)}
 html[data-look="4"] .tb{background:#1c1c1f;border-bottom:1px solid rgba(255,255,255,.10)}
-html[data-look="4"] .dot.c,html[data-look="4"] .dot.m,html[data-look="4"] .dot.x{background:#5a5a5f}
+/* monochrome look: no hue to spend, so the difference is value and form - a dark disc, a ring,
+   a light disc - instead of three of the same circle */
+html[data-look="4"] .dot.c{background:#3a3a3d}
+html[data-look="4"] .dot.m{background:transparent;box-shadow:inset 0 0 0 2px #a0a0a4}
+html[data-look="4"] .dot.x{background:#f2f2f2}
 html[data-look="4"] .tb .tt{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#d8d8da}
 html[data-look="4"] .frow{border-bottom:1px solid rgba(255,255,255,.07)}
 html[data-look="4"] .apphdr{border-bottom:1px solid rgba(255,255,255,.07)}
@@ -921,7 +934,9 @@ html.light[data-look="4"] .sbtn,html.light[data-look="4"] .lbtn{background:#ffff
 html.light[data-look="4"] #surf[data-m="pill"]{background:#ffffff;border-color:rgba(0,0,0,.14);box-shadow:0 10px 30px rgba(20,20,25,.14)}
 html.light[data-look="4"] .win{background:#ffffff;border-color:rgba(0,0,0,.12);box-shadow:var(--wsh)}
 html.light[data-look="4"] .tb{background:#f4f4f5;border-bottom-color:rgba(0,0,0,.10)}
-html.light[data-look="4"] .dot.c,html.light[data-look="4"] .dot.m,html.light[data-look="4"] .dot.x{background:#b8b8bd}
+html.light[data-look="4"] .dot.c{background:#d0d0d4}
+html.light[data-look="4"] .dot.m{background:transparent;box-shadow:inset 0 0 0 2px #5f5f63}
+html.light[data-look="4"] .dot.x{background:#141416}
 html.light[data-look="4"] .tb .tt{color:#2a2a2e}
 html.light[data-look="4"] .frow,html.light[data-look="4"] .apphdr{border-bottom-color:rgba(0,0,0,.08)}
 html.light[data-look="4"] .nrow.on{background:rgba(0,0,0,.06)}
@@ -1025,7 +1040,10 @@ html[data-look="7"] .win.focus{border-color:var(--ac);box-shadow:8px 8px 0 var(-
 html[data-look="7"] .tb{background:#000;border-bottom:2px solid #fff;height:34px}
 html[data-look="7"] .rz.r,html[data-look="7"] .rz.l{top:34px}
 html[data-look="7"] .dot{width:13px;height:13px;border-radius:0;border:2px solid #fff;background:#000!important}
-html[data-look="7"] .dot.c{background:var(--bad)!important;border-color:var(--bad)}
+/* look 7 is black, white and square; the discs stay black and the ring says which one it is */
+html[data-look="7"] .dot.c{border-color:var(--bad)}
+html[data-look="7"] .dot.m{border-color:var(--warn)}
+html[data-look="7"] .dot.x{border-color:var(--ok)}
 html[data-look="7"] .tb .tt{font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
 html[data-look="7"] .apphdr{border-bottom:2px solid #fff;padding:6px 8px}
 html[data-look="7"] .frow{border-bottom:1px solid rgba(255,255,255,.28);min-height:44px;padding:6px 10px}
@@ -1348,11 +1366,14 @@ body.smopen #nbanner{top:auto;bottom:var(--nbbot,calc(var(--dockh,84px) + 14px))
 /* ---- mix3: Settings app ---- */
 .st3{display:flex;height:100%;min-height:0;gap:0}
 .st3s{width:210px;flex:none;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding:8px}
-.st3sb{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--rule);border-radius:10px;margin-bottom:8px;color:var(--tx2)}
+.st3sb{display:flex;align-items:center;gap:6px;padding:6px 8px;border:0;background:var(--chip-bg);box-shadow:var(--well);border-radius:10px;margin-bottom:8px;color:var(--tx2)}
 .st3q{background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:.85em;width:100%}
 .st3nav{overflow:auto;display:flex;flex-direction:column;gap:2px}
 .st3c2{display:flex;align-items:center;gap:8px;padding:7px 8px;border:0;background:none;color:var(--tx2);border-radius:8px;text-align:start;font:inherit;font-size:.85em;cursor:pointer;width:100%}
 .st3c2.on{background:rgba(var(--acRGB),.18);color:var(--tx)}
+/* a row separates, it does not rise: a hairline between rows and an answer when pressed */
+.st3c2 + .st3c2{box-shadow:inset 0 1px 0 var(--line)}
+.st3c2:active{background:rgba(var(--acRGB),.26)}
 .st3m{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 .st3h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .st3h h3{font-size:.95em;margin:0}

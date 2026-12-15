@@ -648,7 +648,7 @@
 "s3_p_unread": "not readable from this browser tab",
 "s3_p_verify": "Verify state",
 "s3_perm": "Permissions",
-"s3_perm_d": "What this browser has granted this page right now.",
+"s3_perm_d": "What this machine has answered for this page, right now.",
 "s3_power": "Power",
 "s3_pw": "New password",
 "s3_pw_d": "Leave empty to keep the current one.",

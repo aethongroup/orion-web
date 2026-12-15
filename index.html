@@ -6832,7 +6832,7 @@ const MIX3EN={
  s3_screen:'Screen',s3_screen_d:'The browser reports this size; it cannot change the panel resolution or refresh rate.',
  s3_name:'Your name',s3_save:'Save',s3_pw:'New password',s3_pw_d:'Leave empty to keep the current one.',
  s3_lock:'Lock now',s3_signout:'Sign out',
- s3_perm:'Permissions',s3_perm_d:'What this browser has granted this page right now.',
+ s3_perm:'Permissions',s3_perm_d:'What this machine has answered for this page, right now.',
  s3_p_cam:'Camera',s3_p_mic:'Microphone',s3_p_geo:'Location',s3_p_notif:'Notifications',s3_p_clip:'Clipboard read',
  s3_p_granted:'Allowed',s3_p_denied:'Blocked',s3_p_prompt:'Ask',s3_p_na:'Not reported by this browser',
  s3_p_scr:'Screen capture',s3_p_nodev:'The browser found no device to open.',s3_p_busy:'Another app is holding that device, so the browser could not open it.',
@@ -7257,13 +7257,43 @@ function rowHTML(c,showCat,grp){
      microphone Lucid's voice button opens, and the screen share the recorder opens. A row for a permission
      no feature uses would be a row that exists to look complete, so Location, Notifications and Clipboard
      read are gone until an app needs them, and then they come back with the feature behind them. */
-  case 'perm':ctl='<div class="pm3">'+[['camera','s3_p_cam'],['microphone','s3_p_mic'],['display-capture','s3_p_scr']].map(p=>'<div class="pmr"><span>'+esc(t(p[1]))+'</span><b data-pm="'+p[0]+'">…</b><button class="btn sm" data-bt="askperm" data-pmk="'+p[0]+'">'+esc(t('s3_p_ask'))+'</button></div>').join('')+'<div class="st3d">'+esc(t('s3_p_ask_d'))+'</div></div>';break;
+  case 'perm':ctl='<div class="pm3" id="pm3"><div class="st3d">'+esc(t('s3_p_reading'))+'</div></div>';break;
  }
  return '<div class="st3row'+(c.type==='looks'||c.type==='accents'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='updbox'||c.type==='mutes'||c.type==='lim'?' wide':'')+(grp?' grp':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
 }
 function kbKeys(s){const m=(S.settings.mx||{}).kb||{};const over=m[s.id];return s.keys.map(k=>/^Ctrl\+Alt/.test(k)&&over?over:k)}
 function permState(n){return new Promise(r=>{try{navigator.permissions.query({name:n}).then(p=>r(p.state)).catch(()=>r('na'))}catch(e){r('na')}})}
-async function paintPerms(root){for(const n of ['camera','microphone','display-capture']){const e=root.querySelector('[data-pm="'+n+'"]');if(!e)continue;const st=await permState(n);e.textContent=st==='granted'?t('s3_p_granted'):st==='denied'?t('s3_p_denied'):st==='prompt'?t('s3_p_prompt'):t('s3_p_na');e.className=st}}
+/* The kinds this shell has a feature behind, and the words each is shown with. */
+const PERM_LABEL={'user-media-video':'s3_p_cam','user-media-audio':'s3_p_mic','user-media':'s3_p_cam',
+ 'display-capture':'s3_p_scr','geolocation':'s3_p_geo','notifications':'s3_p_notif'};
+/* On the installed system the answer lives in the shell host's record, not in the browser: WebKit
+   tells a page nothing about what it was allowed, so a row read from navigator.permissions there
+   would be a guess. /api/perm is that record - granted, refused, and absent for never asked - and
+   the rows are built from it. A kind in the record with no feature behind it is still shown: some
+   page asked for it, and a decision a person made must not be hidden from them. */
+function hostPermRows(h){
+ const seen={};const rows=[];
+ (h.decisions||[]).forEach(d=>{seen[d.kind]=d.decision});
+ const word=d=>d==='allow'?t('s3_p_granted'):d==='deny'?t('s3_p_denied'):t('s3_p_prompt');
+ const cls=d=>d==='allow'?'granted':d==='deny'?'denied':'';
+ const add=(kind,label)=>{const d=seen[kind];rows.push('<div class="pmr"><span>'+esc(label)+'</span><b class="'+cls(d)+'">'+esc(word(d))+'</b></div>')};
+ ['user-media-video','user-media-audio','display-capture'].forEach(k=>add(k,t(PERM_LABEL[k])));
+ Object.keys(seen).forEach(k=>{if(['user-media-video','user-media-audio','display-capture'].indexOf(k)>=0)return;
+  add(k,PERM_LABEL[k]?t(PERM_LABEL[k]):k)});
+ return rows.join('');
+}
+function browserPermRows(){
+ return [['camera','s3_p_cam'],['microphone','s3_p_mic'],['display-capture','s3_p_scr']].map(p=>'<div class="pmr"><span>'+esc(t(p[1]))+'</span><b data-pm="'+p[0]+'">…</b><button class="btn sm" data-bt="askperm" data-pmk="'+p[0]+'">'+esc(t('s3_p_ask'))+'</button></div>').join('')
+  +'<div class="st3d">'+esc(t('s3_p_ask_d'))+'</div>';
+}
+async function paintPerms(root){
+ const box=root.querySelector('#pm3');if(!box)return;
+ let host=null;
+ try{const r=await fetch('/api/perm',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.orion_host)host=j}}catch(e){}
+ if(host){box.innerHTML=hostPermRows(host);return}
+ box.innerHTML=browserPermRows();
+ for(const n of ['camera','microphone','display-capture']){const e=box.querySelector('[data-pm="'+n+'"]');if(!e)continue;const st=await permState(n);e.textContent=st==='granted'?t('s3_p_granted'):st==='denied'?t('s3_p_denied'):st==='prompt'?t('s3_p_prompt'):t('s3_p_na');e.className=st}
+}
 
 let STWIN=null;
 function refreshSettings(){if(STWIN&&STWIN.render)STWIN.render()}

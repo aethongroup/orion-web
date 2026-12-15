@@ -121,7 +121,12 @@ for (const theme of themes) {
     tiles: [].slice.call(document.querySelectorAll('.wls3 [data-wl]')).map(function(b){
       var r = b.getBoundingClientRect();
       var sp = b.querySelector('.wall');
+      var cs = sp ? getComputedStyle(sp) : null;
+      var cv = sp ? sp.querySelector('canvas') : null;
       return {id:+b.getAttribute('data-wl'), cls:sp?sp.className:null,
+              bg: cs ? cs.backgroundImage : 'none',
+              mounted: sp ? !!sp.__wm : false,
+              canvas: cv ? (cv.width > 0 && cv.height > 0) : false,
               x:Math.round(r.x), y:Math.round(r.y), w:Math.round(r.width), h:Math.round(r.height)};
     })
   })})()`));
@@ -130,6 +135,27 @@ for (const theme of themes) {
   // a motion tile is an animation, so one dark frame proves nothing: sample three, keep the best.
   // the pixels are read by the browser itself - the screenshot goes back into the page as an image,
   // is drawn to a canvas, and the tile rects are measured from the canvas.
+  /* The deterministic half, and the half that matters: a tile whose id has no rule, whose file does
+     not load, or whose motion canvas never mounted is empty no matter what a frame happens to show.
+     Pixels come after this, as the second line, because a painted canvas can still be a black square. */
+  for (const t of meta.tiles) {
+    if (!IGNORE_EXCL && ((meta.excl[t.id] || []).includes(theme))) continue;
+    const isMotion = t.id >= 301 && t.id <= 310;
+    if (isMotion) {
+      if (!t.mounted) failures.push(`${theme}: motion tile ${t.id} never mounted (${t.cls || 'no element'}) - the canvas is not attached, so the tile shows its flat backing`);
+      else if (!t.canvas) failures.push(`${theme}: motion tile ${t.id} mounted a canvas with no drawing surface`);
+      continue;
+    }
+    if (!t.bg || t.bg === 'none') { failures.push(`${theme}: tile ${t.id} has no background image at all - no rule reaches this id`); continue; }
+    /* the four gradient walls (0-3) are painted by the shell itself and have no file by design */
+    if (t.id >= 0 && t.id <= 3 && /gradient\(/.test(t.bg)) continue;
+    const m = /url\("?([^")]+)"?\)/.exec(t.bg);
+    if (!m) { failures.push(`${theme}: tile ${t.id} has no image url in its background (${t.bg})`); continue; }
+    const file = m[1].split('/').pop();
+    const r = await fetch(`http://127.0.0.1:${PORT}/wall/${file}`).catch(() => null);
+    if (!r || !r.ok) failures.push(`${theme}: tile ${t.id} points at wall/${file}, which does not load (${r ? r.status : 'no answer'})`);
+  }
+
   const samples = [];
   const NS = Number(process.env.CW_TILES_SAMPLES || 3);
   for (let k = 0; k < NS; k++) {

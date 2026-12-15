@@ -143,6 +143,10 @@ trap 'RC=$?; if [ "$RC" != 0 ]; then beat "failed exit $RC"; fi' EXIT
 PUSH_TRIES=${ORION_PUSH_TRIES:-3}
 _attempt=1
 while :; do
+if [ "${SKIP_STAMP:-0}" = "1" ]; then
+  COMMIT=$(git rev-parse HEAD)
+  echo "ship: no new build number is spent - the bytes are unchanged since the last stamp, and this run deploys $COMMIT because production is behind it"
+else
 beat "stamping and gating (push attempt $_attempt of $PUSH_TRIES)"
 # where the tree was before this attempt stamped it, so a lost race can put it back exactly
 PRE_STAMP=$(git rev-parse HEAD)
@@ -162,8 +166,25 @@ fi
 STAMP_RC=0
 node tools/stamp-build-orion.mjs || STAMP_RC=$?
 if [ "$STAMP_RC" = "3" ]; then
-  echo "ship: nothing to ship - these bytes are already deployed; the sentence above names the build id they are deployed as"
-  exit 0
+  # The stamp says these bytes carry the id that was last stamped. That is NOT the same claim as
+  # "production is serving them", and on 2026-12-15 the difference cost a route: functions/api/probe.js
+  # landed on main, build-id.mjs leaves functions/ out of the derivation, so the id did not move, the stamp
+  # exited 3, this script exited 0, and the run went green while production still served e1d5545 from
+  # ninety minutes earlier. /api/probe answered 404 from the catch-all and nothing anywhere was red.
+  # The only evidence a skip may rest on is the newest production deployment's own commit.
+  DECIDE_RC=0
+  node tools/ship-decide.mjs --shipped "$(git rev-parse HEAD)" --project orion || DECIDE_RC=$?
+  if [ "$DECIDE_RC" = "0" ]; then
+    echo "ship: SKIP - production already serves this commit, so this run deployed nothing."
+    echo "ship: SKIP - this is a skip, not a deploy; the line above names the deployment that is already serving it."
+    exit 0
+  fi
+  if [ "$DECIDE_RC" = "2" ]; then
+    echo "ship: the newest production deployment could not be read, so this run may NOT skip; it deploys the tree instead" >&2
+  fi
+  # Deploy the tree without spending a number: the bytes are unchanged, only production is behind them.
+  SKIP_STAMP=1
+  continue
 fi
 if [ "$STAMP_RC" != "0" ]; then
   exit "$STAMP_RC"
@@ -395,6 +416,7 @@ else
   sleep 5
   continue
 fi
+fi
 beat "pushed $COMMIT, uploading"
 echo "ship: uploading commit $COMMIT"
 # The token comes from the environment when the ship runs in CI, and from the local vault when it
@@ -465,6 +487,13 @@ node tools/check-deploy-commit.mjs --project orion --account "$CLOUDFLARE_ACCOUN
 break
 done
 # The tag is written only here, after the live page and the deployment record have both been proved.
+# A run that deployed without stamping has no new build number to name, so it writes no tag: the tag that
+# names these bytes already exists from the run that stamped them.
+if [ "${SKIP_STAMP:-0}" = "1" ]; then
+  echo "ship: no tag - this run deployed unchanged bytes and spent no build number"
+  beat "done: deployed without a new build number"
+  exit 0
+fi
 TAG="v$(node -e 'process.stdout.write(String(require("./version.json").build).replace(/^.*-v/,""))')"
 if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null 2>&1; then
   echo "ship: tag $TAG already exists"

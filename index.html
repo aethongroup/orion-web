@@ -3558,6 +3558,15 @@ html:not(.light)[data-look="6"] .frow,html:not(.light)[data-look="6"] .nrow,html
 html:not(.light)[data-look="6"] .calc .scr{background:#0f1216;box-shadow:inset 3px 3px 8px rgba(0,0,0,.55)}
 html:not(.light)[data-look="6"] .calc .keys button{background:#1b1f26;box-shadow:4px 4px 10px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)}
 html.light[data-look="5"] .win .wb,html.light[data-look="5"] .topbar,html.light[data-look="5"] #tbar,html.light[data-look="5"] #mdock,html.light[data-look="5"] #shelf{--tx:#f4f5f7;--tx2:#82868d;color:var(--tx)}
+/* Look 5 is the one look whose light theme still failed, and it failed on both of its surfaces: the
+   bar is a translucent black over the light wallpaper, so it renders mid-grey, and the ink on it is
+   the look's own #82868d. Measured on the revealed desktop, with the sample points taken from the
+   live rects: field 1.89:1, bar 1.75:1. The bar is now opaque black in both themes and the ink is
+   chosen against it, which is the pair this look already used in the dark theme. The selector carries
+   #tbar as well as .topbar: the rule above it sets --tx2 through the id, and a class-only rule of the
+   same weight loses to it - which is how the first version of this rule shipped a black bar with the
+   old grey ink still on it. */
+html.light[data-look="5"] .topbar,html.light[data-look="5"] #tbar,html.light[data-look="5"] .tb{background:#000;--tx:#f4f5f7;--tx2:#aab0b8;--chip-bg:#101014;--chip-line:rgba(255,255,255,.22);color:#f4f5f7}
 /* The same split pair, found by sweeping every text node in all twelve looks in both themes. Each rule gives a
    surface the ink its own paint needs, from the look's own values, and nothing else moves.
    Look 6's buttons are neumorphic: a light fill (its own #e7eaf0) with a hardcoded white label, which is white on

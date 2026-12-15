@@ -92,8 +92,11 @@ def main():
 
         if a.shot_ar:
             c.js("(function(){try{langSet('ar');return 'ok'}catch(e){return 'ERR '+e.message}})()")
-            time.sleep(1.5)
-            c.js(OPEN); time.sleep(0.8)
+            # switching the language reloads the page, so the boot and the opening animation have to
+            # finish before a window can be opened; a shot taken inside that window is the splash
+            time.sleep(5.0)
+            print('after reload, win:', c.js("(typeof WINS!=='undefined')?WINS.length:-1"))
+            c.js(OPEN); time.sleep(1.2)
             c.js(SEARCH); time.sleep(0.5)
             c.js(CLICKROW); time.sleep(0.8)
             print('ar rows:', c.js(ROWS))

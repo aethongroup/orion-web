@@ -191,6 +191,14 @@ def selftest():
         srv.shutdown()
     for f in fails:
         print('check-reveal --selftest: FAIL - ' + f)
+    if fails:
+        # Where the noise is seen, explain it. A mutant aimed at one case can redden another, and
+        # that is a guard doing its job rather than a flaky case: when case 1's bug is planted (a
+        # covering test that only knows one name), nothing this document recorded survives, so
+        # case 2's guard - the one that refuses to pass on an empty set - reports as well.
+        print('check-reveal --selftest: note - a mutant aimed at one case can redden another. Case 2 '
+              'reports alongside case 1 because it refuses to pass when the filter leaves nothing '
+              'from this document; that is a guard, not flakiness.')
     print('check-reveal --selftest: %s (3 cases: a name the page does not have, a stale document, '
           'state the person keeps)' % ('FAIL' if fails else 'ok'))
     return 1 if fails else 0

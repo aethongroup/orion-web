@@ -141,7 +141,12 @@ jobs:
           # to move, so this paragraph is the reminder.
           # The ledger decides, and --stamp-files is only the fallback. --ledger names the stamp's own record:
           # the guard reads tools/build-stamps.json FROM THE COMMIT, finds the entry whose build id matches
-          # build.json, and skips the push only when every path the commit changed is listed by that entry.
+          # build.json, and asks whether this commit's tree is the tree the ship wrote: every path the commit
+          # changed must be listed by that entry, and each listed file's blob hash in the commit must equal the
+          # hash the ship recorded for it. A path list alone could not answer it (every real stamp lists
+          # index.html), and a shape rule over the page could not either (the stamped page carries a meta
+          # build, a meta stamp and sixteen ?v= references). An entry with no hashes refuses rather than
+          # skipping, so tools/ship.sh records them from the same commit that ships - the two land together.
           # Before this, the decision came from the list below, and orion-web's own stamp writes more than that
           # list names (boot.html, motion.html, opening.html, sw.js, manifest-files.json, the ledger itself), so
           # every legitimate stamp commit read as "changed source files": a test whose answer was the same
@@ -149,7 +154,7 @@ jobs:
           # for a commit with no ledger entry, and it keeps manifest.webmanifest and lang/index.json OUT of the
           # stamp list, because make-app-icons.py, lang_index.py and provenance.py can change them for reasons
           # that are not the stamp (lang/index.json already carries a content commit of its own, cc086f6).
-          GUARD_SHA=289e556bf72ece63158eac513fb7cc39c0f93df4
+          GUARD_SHA=4ad0a7b1d3e58ae8683cda91cc8f13049d82ef1b
           GUARD_URL="https://raw.githubusercontent.com/aethongroup/aethon-desktop/${GUARD_SHA}/tools/ci/deploy-guard-content.sh"
           if ! curl -fsSL "$GUARD_URL" -o /tmp/deploy-guard-content.sh; then
             echo "skip=false" >> "$GITHUB_OUTPUT"

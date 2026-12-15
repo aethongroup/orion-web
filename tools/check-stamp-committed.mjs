@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // A stamp that is not committed is a version number that exists only on one machine.
 //
-// Why this exists: from v417 to v421 tools/stamp-build.mjs rewrote sw.js, boot.html, motion.html and
+// Why this exists: from v417 to v421 tools/stamp-build-orion.mjs rewrote sw.js, boot.html, motion.html and
 // opening.html on every release, and those four were never added to the commit. The working tree was
 // consistent and the deploy served the new build, so every gate passed, while the repo's own record of
 // what it serves still said orion-web-v416 in the service worker cache name, five releases behind.
@@ -87,7 +87,7 @@ if (!fails.length) {
     /* the counter for this release, or the content id for it: anything else is a value left behind */
     const wrong = seen.filter((v) => v !== num && v !== version.build);
     if (!hits.length) { fails.push(rel + ' carries no build stamp at all'); continue; }
-    if (wrong.length) { fails.push(rel + ' still carries ' + [...new Set(wrong)].slice(0, 3).join(', ') + ' where version.json says ' + build + ' - run tools/stamp-build.mjs'); continue; }
+    if (wrong.length) { fails.push(rel + ' still carries ' + [...new Set(wrong)].slice(0, 3).join(', ') + ' where version.json says ' + build + ' - run tools/stamp-build-orion.mjs'); continue; }
     carrying++;
   }
   if (!stamped.length) fails.push('no tracked file carries a build stamp - the scan found nothing, which reads the same as everything agreeing and is not');

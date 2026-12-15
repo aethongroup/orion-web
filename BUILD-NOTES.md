@@ -58,7 +58,7 @@ that only reads at full size is decoration - check it at 320 wide before shippin
 
 ## The build stamp is written, not typed
 
-`tools/stamp-build.mjs` reads the build from `version.json` - the single source - and writes
+`tools/stamp-build-orion.mjs` reads the build from `version.json` - the single source - and writes
 `<meta name="build" content="...">` into `index.html` as the last step before the gates; `ship.sh`
 runs it. Gate 20 fails the build if the stamp and `version.json` disagree, which can only happen if
 someone edits the page by hand afterwards.
@@ -206,7 +206,7 @@ only, and the profile that matters most is the one nobody has used yet. Probes n
 
 Follow-on: every versioned reference comes from the build id (2026-12-08, build orion-web-v283)
 
-Every ?v= token in index.html is written by tools/stamp-build.mjs from the build string, and it prints how
+Every ?v= token in index.html is written by tools/stamp-build-orion.mjs from the build string, and it prints how
 many it stamped (21 at the time of writing). This exists because manifest.webmanifest sat at ?v=218 for
 about sixty builds: a token that nothing owns drifts, and it drifts silently because nothing reads it. If
 you add a versioned reference, write it as ?v=<anything> and let the stamp own the number; do not type one.

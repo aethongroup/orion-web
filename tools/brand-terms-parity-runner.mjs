@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+/* RUNNER, not a copy: this fetches aethon-desktop's tools/release/brand-terms-parity.mjs at a pinned commit and
+ * runs it. Renamed from tools/brand-terms-parity.mjs on 2026-12-15 because the org scan read the two names as
+ * one file: a runner that executes the shared check is not the shared check, and the basename said it was.
+ */
 /* This repository does not carry the brand-terms check. It calls the one in aethon-desktop.
  *
  * Why this is a runner and not a copy. This file used to be a copy of

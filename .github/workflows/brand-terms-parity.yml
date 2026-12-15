@@ -6,7 +6,7 @@ name: The brand list is the same in both repositories
 #
 # This reads both and fails on any name in one and not the other.
 #
-# The check itself is not in this repository. tools/brand-terms-parity.mjs here is a runner: it fetches
+# The check itself is not in this repository. tools/brand-terms-parity-runner.mjs here is a runner: it fetches
 # aethon-desktop/tools/release/brand-terms-parity.mjs at a pinned commit and runs it with these
 # arguments. It used to be a copy of that file, and the copy had already drifted from it before anyone
 # looked. One check, one place, and the pin is the one-line bump that makes a change on the other side
@@ -31,6 +31,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: The shared check still catches a name on one side only, and still allows a listed form
-        run: node tools/brand-terms-parity.mjs --selftest
+        run: node tools/brand-terms-parity-runner.mjs --selftest
       - name: orion-web's brand list and aethon-desktop's hold the same names
-        run: node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json
+        run: node tools/brand-terms-parity-runner.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json

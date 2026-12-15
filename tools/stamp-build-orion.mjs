@@ -1,4 +1,15 @@
 #!/usr/bin/env node
+/* ORION-WEB'S OWN BUILD STAMPER - deliberately not aethon-desktop's tools/release/stamp-build.mjs.
+ *
+ * NAME COLLISION, resolved 2026-12-15: the org scan read this file and the shared tools/release/stamp-build.mjs
+ * as the same file because the basenames matched. They are not the same tool. The shared one takes
+ * --src/--out/--product and stamps a tree handed to it, for products whose page is served from a web
+ * directory. This one takes no arguments: it stamps THIS tree, derives the id from the deployed bytes
+ * through ./build-id.mjs, refuses a number the pushed ledger already carries, and writes version.json and
+ * build.json. Adopting the shared bytes here would replace the orion-web-vNNN stamp contract every consumer
+ * compares - a behaviour change, not a copy fix - so this file keeps its behaviour and its own name.
+ * The shared one, if you want it, is aethongroup/aethon-desktop tools/release/stamp-build.mjs.
+ */
 // Two identifiers, each with one job.
 //
 // The STAMP is an identifier consumers compare for equality - the APK, the ISO, the published-surface

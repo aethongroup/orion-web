@@ -160,7 +160,7 @@ fi
 # the older run shipped both). Exit 0 here, with the sentence already on stderr, so the run is green and the
 # log says why. A stamp that refuses for any other reason still exits 1 and still stops the ship.
 STAMP_RC=0
-node tools/stamp-build.mjs || STAMP_RC=$?
+node tools/stamp-build-orion.mjs || STAMP_RC=$?
 if [ "$STAMP_RC" = "3" ]; then
   echo "ship: nothing to ship - these bytes are already deployed; the sentence above names the build id they are deployed as"
   exit 0
@@ -182,7 +182,7 @@ node tools/check-tree.mjs
 # the other copy of the brand list: check-tree gate 32 judges this tree's copy, and a name added to
 # aethon-desktop's tools/release/i18n-invariant-tokens.json never reaches it. This compares the two and
 # refuses the ship on any name in one and not the other. Same file aethon-desktop runs, unedited.
-node tools/brand-terms-parity.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json
+node tools/brand-terms-parity-runner.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json
 # the language ratchet: no pack below its baseline, and the English reference cannot grow unnoticed.
 # The record also carries the key list it was taken against and a sha256 over it, so a re-cut key space
 # refuses the ship (exit 3, both key sets printed) instead of being compared as if nothing had moved.

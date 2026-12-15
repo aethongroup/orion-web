@@ -888,14 +888,14 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   for (const k of asked) if (!(k in en)) fails.push('the code asks for t(' + k + ') but lang/en.json does not carry it');
 }
 
-// 20. the build stamp in the page must be the build the artifact carries. tools/stamp-build.mjs writes
+// 20. the build stamp in the page must be the build the artifact carries. tools/stamp-build-orion.mjs writes
 //     it from version.json during the ship; this gate catches a page that was edited by hand afterwards,
 //     which is the only way the two can disagree.
 {
   const v = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
   const m = html.match(/<meta name="build" content="([^"]*)">/);
   if (!m) fails.push('index.html carries no <meta name="build"> - the page cannot say which build a browser is holding');
-  else if (m[1] !== v.build) fails.push('the page is stamped ' + m[1] + ' but version.json says ' + v.build + ' - run tools/stamp-build.mjs');
+  else if (m[1] !== v.build) fails.push('the page is stamped ' + m[1] + ' but version.json says ' + v.build + ' - run tools/stamp-build-orion.mjs');
 }
 
 // 21. the share card is referenced by the page, so the file must exist and be the size the page

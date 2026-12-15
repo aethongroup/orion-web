@@ -25,7 +25,7 @@ name: ORION site deploy
 # orion-web-v475 -> orion-web-v476, index.html's digest moved 2b4aeb4f... -> da24fc97..., and production
 # began serving a page that differs from the one before it - for a commit that changed no page. The
 # build id, which is the content digest of index.html with its own stamp normalised
-# (tools/stamp-build.mjs), stayed 74fe3de2ac5a, so the id did not move while the page did. "Which commit
+# (tools/stamp-build-orion.mjs), stayed 74fe3de2ac5a, so the id did not move while the page did. "Which commit
 # is live" is a fact worth being able to trust; a deploy that moves it for a reason nothing serves makes
 # that fact noisier without making it truer.
 #

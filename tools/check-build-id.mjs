@@ -63,7 +63,7 @@ for (const name of ['sw.js', 'orion-open.js']) {
 if (fails.length) {
   console.error('check-build-id FAILED: ' + fails.length + ' cop' + (fails.length === 1 ? 'y' : 'ies') + ' of the id disagree with the tree:');
   for (const f of fails) console.error(' - ' + f);
-  console.error('check-build-id: the id is derived from ' + files + ' deployed files; run tools/stamp-build.mjs to write every copy again');
+  console.error('check-build-id: the id is derived from ' + files + ' deployed files; run tools/stamp-build-orion.mjs to write every copy again');
   process.exit(1);
 }
 console.log('check-build-id: ok (id ' + id + ' over ' + files + ' files, ' + seen.length + ' copies agree: ' + seen.join(', ') + ')');

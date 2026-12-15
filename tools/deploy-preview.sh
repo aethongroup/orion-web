@@ -37,7 +37,7 @@ echo "deploy-preview: stamping"
 # Exit 3 from the stamp means the bytes are already deployed and there was nothing to stamp (see ship.sh);
 # a preview of bytes that are already live has no work either, and says so instead of failing.
 PREVIEW_RC=0
-STAMP=$(node tools/stamp-build.mjs) || PREVIEW_RC=$?
+STAMP=$(node tools/stamp-build-orion.mjs) || PREVIEW_RC=$?
 if [ "$PREVIEW_RC" = "3" ]; then
   echo "deploy-preview: these bytes are already deployed, so there is nothing to preview - the sentence above names the build"
   exit 0

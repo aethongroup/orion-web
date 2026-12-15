@@ -5,6 +5,9 @@
     "/api/health": "GET /api/health is served by orion_host.py and answers {\"orion_host\":1}. The same path on another project is that project's own handler.",
     "/api/fs/list": "served by orion_host.py",
     "/api/fs/read": "served by orion_host.py",
-    "/api/open": "served by orion_host.py"
+    "/api/open": "served by orion_host.py",
+    "/api/power": "GET /api/power is served by the ORION host, present only on the installed system: index.html's own comment (the sources it reads, in order) names it as the first source for power, and the call is guarded by r.ok so a web origin answers it with nothing and the page moves on. The web cannot know a battery or an AC state.",
+    "/api/net": "GET /api/net is the same shape as /api/power: the host's own network source, named in the same comment, guarded by r.ok. A web origin has no network state to report.",
+    "/api/perm": "GET /api/perm is the host's permission record - granted, refused, or absent for never asked - read at index.html:7327 with a try/catch and an r.ok test. Only the installed system can answer it; on the web the call is expected to fail and does."
   }
 }

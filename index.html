@@ -4548,6 +4548,16 @@ function greetWhenReady(){
 }
 function stopDesktop(){deskBuilt=false;dTimers.forEach(clearInterval);dTimers=[];lagStop=true;for(const w of WINS.slice())closeWin(w,true);WINS=[];window.removeEventListener('resize',fitAll)}
 function startLag(){lagStop=false;lagHist=[];let exp=performance.now()+250;const f=()=>{if(lagStop)return;const n=performance.now();lagHist.push(Math.max(0,n-exp));if(lagHist.length>90)lagHist.shift();exp=n+250;setTimeout(f,250)};setTimeout(f,250)}
+/* The shell host draws its own windows - the permission prompt among them - and the language
+   chosen here is the only place that answer exists, so it is handed over rather than guessed
+   there. Nothing is posted when there is no host: in a browser the message channel is absent
+   and this is a no-op, which is the honest state rather than a second copy of the choice. */
+function hostLang(){
+ try{
+  var h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.orion;
+  if(h&&h.postMessage)h.postMessage(JSON.stringify({cmd:'lang',lang:(S.lang||'ar')}));
+ }catch(e){}
+}
 function tickClock(){const d=new Date();const loc=dtLoc();const a=$('#tclk'),b=$('#wc'),c=$('#wd');
  if(a)a.innerHTML=clockHTML(d);if(b)b.innerHTML=clockHTML(d);if(c)c.textContent=d.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'})}
 /* ===== the bar's battery and network: the device's own answer, or the word for not having one =====
@@ -5846,7 +5856,7 @@ function buildChrome(){
  $('#tl').onclick=toggleLauncher;$('#tbq').onclick=()=>{$('#launcher')?closeLauncher():openLauncher(1)};$('#tupd').onclick=()=>{openApp('set');setTimeout(()=>{const w=WINS.find(x=>x.app==='set');const u=w&&w.body.querySelector('[data-sec=upd]');if(u)u.scrollIntoView()},80)};
  $('#tlang').onclick=()=>{if(typeof openLangPicker==='function')openLangPicker();else{S.lang=isAr()?'en':'ar';save();applyLang();relangAll();buildBar();toast(t('lang_toast'))}};
  $('#tpow').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();menu(isAr()?r.left:r.right-170,r.bottom+6,[[t('lock'),()=>login()],[t('restart'),reboot],[t('shutdown'),powerOff]].concat(isGuest()?[[t('install'),()=>{stopDesktop();bootToken++;installer(true)}]]:[]))};
- netUpdate();battUpdate();tickClock();updTitle();updUI()}
+ hostLang();netUpdate();battUpdate();tickClock();updTitle();updUI()}
 var _rlPend=0,_rlBusy=false,_rlAgain=false,_rlState={on:false,until:0,sc:[],snap:[]};
 function _rlPath(el,root){var p=[],n=el;while(n&&n!==root){var q=n.parentNode;if(!q)break;p.unshift([].indexOf.call(q.children,n));n=q}return p}
 function _rlAt(p,root){var n=root;for(var i=0;i<p.length;i++){if(!n||!n.children[p[i]])return null;n=n.children[p[i]]}return n}
@@ -8531,7 +8541,7 @@ setTimeout(()=>{
      path closes reliably - so the page is repainted by construction instead, and the address carries
      the choice so a shared link opens in the same language. */
   function langSet2(c){
-    S.lang=c;
+    S.lang=c;try{hostLang()}catch(e){}
     try{save()}catch(e){}
     try{var u=new URL(location.href);u.searchParams.set('lang',c);location.replace(u.toString());return}catch(e){}
     try{location.reload()}catch(e){}

@@ -136,6 +136,17 @@ body{
 #clockcap .hm{font-size:var(--fs-title);font-weight:600;font-variant-numeric:tabular-nums}
 #clockcap .dt{font-size:var(--fs-label);color:var(--tx2)}
 
+.lrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.lbtn{
+  appearance:none;cursor:pointer;font:inherit;font-size:var(--fs-label);font-weight:650;letter-spacing:.01em;
+  color:var(--btn-ink);padding:8px 16px;border-radius:9px;border:1px solid var(--btn-edge);
+  background:linear-gradient(180deg,var(--btn-top),var(--btn-bottom));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),var(--btn-lift);
+  transition:transform .12s ease,box-shadow .12s ease
+}
+.lbtn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--btn-lift-hot)}
+.lbtn:active{transform:translateY(0)}
+.lbtn[disabled]{cursor:default;opacity:.6;transform:none}
 #start{
   position:fixed;z-index:6;inset-block-end:calc(var(--gap-lg) + var(--dock-h) + var(--gap-lg) + env(safe-area-inset-bottom));
   inset-inline-start:50%;transform:translateX(-50%) translateY(8px);
@@ -264,7 +275,8 @@ var L = {
        installed:"This program is part of the installed system image. It does not run in the browser build, so the preview shows its registry entry rather than a fake window.",
        entry:"Registry entry", title:"{app}",
        launch_ok:"The system accepted the launch. {app} starts as a real window on the machine, outside this browser.",
-       launch_nohost:"No system host answered, so nothing was launched: this window describes the program, it does not run it.",
+       launch_run:"Launch",
+      launch_nohost:"No system host answered, so nothing was launched: this window describes the program, it does not run it.",
        launch_refused:"The system refused the launch ({why}).",
        launch_failed:"The launch request failed (HTTP {status}).",
        launch_pending:"Asking the system to start {app}..." },
@@ -274,7 +286,8 @@ var L = {
        installed:"البرنامج ده جزء من صورة النظام المثبّتة، ومش بيشتغل في نسخة المتصفح، فالمعاينة بتعرض بياناته من السجل بدل ما تعرض نافذة وهمية.",
        entry:"من السجل", title:"{app}",
        launch_ok:"النظام قبل التشغيل. {app} هيفتح كنافذة حقيقية على الجهاز، بره المتصفح.",
-       launch_nohost:"مفيش مضيف نظام رد، فمفيش حاجة اتشغلت: النافذة دي بتوصف البرنامج ومش بتشغله.",
+       launch_run:"تشغيل",
+      launch_nohost:"مفيش مضيف نظام رد، فمفيش حاجة اتشغلت: النافذة دي بتوصف البرنامج ومش بتشغله.",
        launch_refused:"النظام رفض التشغيل ({why}).",
        launch_failed:"طلب التشغيل فشل (HTTP {status}).",
        launch_pending:"بنجهّز {app} على النظام..." }
@@ -490,12 +503,22 @@ function openApp(id){
       '<dt>exec</dt><dd>' + (p.exec || p.id) + '</dd>' +
       '<dt>kind</dt><dd>' + kindLabel(p.kind) + '</dd></dl>' +
       '<p>' + t("installed") + '</p>' +
-      '<p class="lstate" role="status" data-state="pending">' + t("launch_pending", {app: nameOf(p)}) + '</p>' +
+      '<div class="lrow"><button class="lbtn" data-act="launch">' + t("launch_run") + '</button>' +
+      '<p class="lstate" role="status" data-state="pending">' + t("launch_pending", {app: nameOf(p)}) + '</p></div>' +
     '</div>' +
     '<span class="grip" title="' + t("resize") + '"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 8 8 20M20 14l-6 6"/></svg></span>';
   document.body.appendChild(w);
   box(w, Math.round((m.vw - wd) / 2), Math.round(m.vh * 0.12), wd, ht);
   w.focus();
+  /* the one control that can start a real program: it asks the host, and whatever the answer is,
+     the window says it. With no host it says nothing was launched rather than implying it ran. */
+  var lb = w.querySelector('.lbtn');
+  if (lb) lb.onclick = function(){
+    if (lb.disabled) return;
+    lb.disabled = true;
+    var el = w.querySelector('.lstate'); if (el){ el.dataset.state = 'pending'; el.textContent = t('launch_pending', {app: nameOf(p)}); }
+    progLaunch(p.id).then(function(res){ launchLine(w, p, res); lb.disabled = false; });
+  };
 
   /* move: drag the title bar, snap at the edges */
   var bar = w.querySelector(".bar"), drag = null;
@@ -631,6 +654,12 @@ function setRegistry(progs){
     var b = openApp(PROGS[1].id); applySnap(b, "right");
     b.style.zIndex = ++zTop; b.focus();
   }
+  else if ((h === "launch" || h === "launch-light") && PROGS[0]){
+    if (h === "launch-light") setTheme("light");
+    /* review hook: the program window with its Launch control pressed once, so the no-host answer is visible */
+    var lw = openApp(PROGS[0].id), lbtn = lw && lw.querySelector(".lbtn");
+    if (lbtn) lbtn.click();
+  }
   else if (h === "demo-snap" && PROGS[0]){
     /* review hook: frozen mid-drag, so the snap preview itself is visible */
     var w2 = openApp(PROGS[0].id), bar2 = w2.querySelector(".bar");
@@ -763,6 +792,7 @@ function runSelfTest(){
     HOST = null;
     var wN = openApp(PROGS[3].id);
     setTimeout(function(){
+      ok("the program window carries a Launch control", !!(wN.querySelector(".lbtn")));
       ok("with no host the window says nothing was launched", wN.querySelector(".lstate").dataset.state === "nohost");
       window.fetch = realFetch; HOST = null;
       finish();

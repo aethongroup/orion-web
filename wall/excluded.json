@@ -9,5 +9,19 @@
       "dark",
       "light"
     ]
+  },
+  "motion": {
+    "302": [
+      "light"
+    ],
+    "304": [
+      "light"
+    ]
+  },
+  "reasons": {
+    "404": "he named it out, both themes",
+    "407": "he named it out, both themes",
+    "302": "motion tile 302 (Slow aurora curtains) renders as a solid black square in day mode - the canvas mounts with nothing painted, and a motion wall has no image file to fall back to. Out of the light picker until it draws in light.",
+    "304": "motion tile 304 (Layered parallax) renders as a solid black square in day mode, same as 302. Out of the light picker until it draws in light."
   }
 }

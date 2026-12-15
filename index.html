@@ -3975,6 +3975,11 @@ function devLang(a){a=a||((typeof navigator!=='undefined'&&navigator.languages)|
    and the picker's current mark follows the theme instead of being frozen at boot. */
 const WALLDEF={dark:411,light:411};
 function wallCur(){const s=(S&&S.settings)||{};if(s.wall)return s.wall;const lt=document.documentElement.classList.contains('light');return WALLDEF[lt?'light':'dark']||0}
+/* a wallpaper the user named out, or a motion tile that draws nothing in this theme, is not offered in
+   that theme. The list is recorded in wall/excluded.json with the reason, not filtered in silence. */
+function wallTheme(){return document.documentElement.classList.contains('light')?'light':'dark'}
+function wallExcludedForTheme(i){const x=window.WALLEXCL||{};const th=wallTheme();return ((x[i]||[]).indexOf(th)>=0)}
+function wallOfferable(){return (window.WALLPICK||[0,1,2,3]).filter(function(i){return !wallExcludedForTheme(i)})}
 const defState=()=>({v:1,installed:false,lang:devLang(),user:null,settings:{theme:'dark',accent:'#7c8cff',wall:0,fs:16,look:'2',speak:false,sbnav:'on'},recents:[],disk:null,boots:0,fs:null,installedAt:0});
 /* The address is an explicit instruction for this visit: a link that names a language has to open
    in that language, not in whatever the last visitor to this browser stored. Order is
@@ -7276,7 +7281,7 @@ function rowHTML(c,showCat,grp){
   case 'bars':ctl='<div class="bars3">'+(window.AP_BARS||[]).map(function(x){var on=(+((S.settings.mx||{}).dstyle)||9)===x[0];return '<button class="br3'+(on?' on':'')+'" data-brk="'+x[0]+'" aria-pressed="'+(on?'true':'false')+'"><span class="brp" data-bar="'+x[0]+'"><i></i><i></i><i></i></span><b>'+x[0]+'</b><span class="brn">'+esc(isAr()?x[2]:x[1])+'</span></button>'}).join('')+'</div>';break;
   case 'looks':ctl='<div class="looks3">'+LOOKS.map(l=>'<button class="lk3 '+(S.settings.look===l.id?'on':'')+'" data-lk="'+l.id+'"><span class="lkw w'+l.wall+'"></span><b>'+esc(isAr()?l.ar:l.en)+'</b></button>').join('')+'</div>';break;
   case 'icons':ctl='<div id="iconfam" class="icf3"></div>';break;
-  case 'walls':ctl='<div class="wls3">'+(window.WALLPICK||[0,1,2,3]).map(i=>'<button class="wl3 '+(wallCur()===i?'on':'')+'" data-wl="'+i+'" aria-label="'+esc(t('s3_wall'))+' '+i+'"><span class="wall '+(i>=301&&i<=310?'wmth':(i>=201?'wx wx'+i:'w'+i))+'"'+(i>=301&&i<=310?' data-wm="'+i+'"':'')+'></span></button>').join('')+'</div>';break;
+  case 'walls':ctl='<div class="wls3">'+wallOfferable().map(i=>'<button class="wl3 '+(wallCur()===i?'on':'')+'" data-wl="'+i+'" aria-label="'+esc(t('s3_wall'))+' '+i+'"><span class="wall '+(i>=301&&i<=310?'wmth':(i>=201?'wx wx'+i:'w'+i))+'"'+(i>=301&&i<=310?' data-wm="'+i+'"':'')+'></span></button>').join('')+'</div>';break;
   case 'lim':ctl='<div class="lim3" id="lim3">'+limRows()+'</div>';break;
   case 'accents':ctl='<div class="acs3">'+['#7c8cff','#4ee0ff','#3ddc97','#ff8a5b','#ff5f6d','#d77bff'].map(a=>'<button class="ac3 '+(S.settings.accent===a?'on':'')+'" data-ac="'+a+'" style="background:'+a+'" aria-label="'+a+'"></button>').join('')+'</div>';break;
   case 'mutes':{

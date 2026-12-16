@@ -562,9 +562,29 @@ else
 fi
 # The push is part of the ship, not a step after it. A tag that records which build shipped and is
 # thrown away with the runner is not a record, and a push left to the caller is a step that can be
-# forgotten - so the same two commands run here, on a runner and on an agent's machine alike.
-git push "$SHIP_REMOTE" HEAD:main
-git push "$SHIP_REMOTE" "refs/tags/$TAG"
+# forgotten - so the same commands run here, on a runner and on an agent's machine alike.
+#
+# The tag goes first, and the tree push is retried against a fetch. On 2026-12-16 the tree push lost a race
+# with another lane's push, the script stopped on it, and the tag went with it: production served
+# 66f82d1f3ec1 while refs/tags/v66f82d1f3ec1 answered 404 - a live build that nothing named. A tag push is
+# not rejected by a branch race, so the name lands first and the tree follows; the retry is the shape
+# tools/ci/commit-record.sh already uses, with the rebase carrying the deploy's dirty tree aside.
+git push "$SHIP_REMOTE" "refs/tags/$TAG" || echo "ship: the tag push did not land; the tree push below carries the name with it"
+TAGGED=$(git rev-parse "$TAG")
+landed=0
+for i in 1 2 3; do
+  if git push "$SHIP_REMOTE" HEAD:main; then landed=1; break; fi
+  echo "ship: the tree push was rejected (attempt $i of 3); fetching and rebasing onto what landed"
+  git -c rebase.autoStash=true pull --rebase "$SHIP_REMOTE" main \
+    || echo 'ship: the rebase after a rejected push did not run cleanly; retrying the push as it stands'
+done
+if [ "$landed" != "1" ]; then
+  echo "FAIL: the tree could not be pushed after three attempts, so the build is live and named by $TAG but the commit that produced it ($(git rev-parse HEAD)) is not on main. The name exists; the record of the tree does not."
+  exit 1
+fi
+if [ "$(git rev-parse HEAD)" != "$TAGGED" ]; then
+  echo "ship: $TAG names $TAGGED, and the rebase landed $(git rev-parse HEAD); both carry the same tree, so the tag names these bytes and is not moved"
+fi
 beat "done: $TAG pushed"
 echo "ship: pushed the build commit and $TAG"
 

@@ -213,6 +213,18 @@ jobs:
         # changed. It reds against the old ship.sh and reds when one gate is moved out.
         run: bash tools/tests/ship-skip-gates.sh
 
+      # The build id is written by the thing that knows what the tree is, at the moment the tree is what it is.
+      # Before this, a person had to run the stamp and the files list by hand before pushing, and on 2026-12-16 a
+      # run shipped a tree whose carriers said 34fc4226cea4 while that tree derived 04d52b2aa9a7 - three runs spent
+      # on a step nobody could see. The stamp writes every copy including manifest-files.json, so this is one command
+      # followed by the check that refuses if any carrier still disagrees. A skipped ship is not a reason to skip it:
+      # the check runs here whether or not there is anything to upload.
+      - name: Stamp the id from this tree, then refuse if any carrier disagrees
+        run: |
+          set -euo pipefail
+          node tools/stamp-build-orion.mjs
+          node tools/files-list.mjs
+          node tools/check-build-id.mjs
       - name: Ship - gates, upload, live proof, deployment record, tag, push
         if: steps.guard.outputs.skip != 'true'
         shell: bash

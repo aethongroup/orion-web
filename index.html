@@ -1993,7 +1993,7 @@ html.light .wsw.wx209{background-image:url(wall/209-drape-light.jpg)}
     grid-template-columns:repeat(auto-fill,104px);gap:var(--hg-gy) var(--hg-gx);justify-items:center}
   .homegrid .hg{padding:8px 4px;border-radius:12px;color:var(--tx)}
   .homegrid .hg:hover{background:rgba(255,255,255,.06)}
-  .homegrid .hg img,.homegrid .hg svg{width:52px;height:52px}
+  .homegrid .hg img,.homegrid .hg svg{width:64px;height:64px}
   .homegrid .hg span{font-size:12px;max-width:100px;color:var(--tx);text-shadow:0 1px 2px rgba(0,0,0,.55)}
 }
 /* Launcher label legibility: a shadow, not a plate. A plate read as a form field on every tile;
@@ -4132,6 +4132,16 @@ const appGlyph=id=>{const ok=g=>!!(g&&/<(path|circle|rect|line|polyline)/.test(g
    rather than redrawn, so two tiles never look the same. Placeholder until real art. */
 const APPICONFX={edit:'hue-rotate(228deg) saturate(.92) brightness(.98)'};
 const appIconBase=id=>{if(!(typeof ICONURI!=='undefined'&&ICONURI[id])&&typeof window.__premIcon==='function'){try{ICONURI[id]=window.__premIcon(id)}catch(e){}}return (typeof ICONURI!=='undefined'&&ICONURI[id])?'<img class="ico" alt="" draggable="false" src="'+ICONURI[id]+'"'+(APPICONFX[id]?' style="filter:'+APPICONFX[id]+'"':'')+'>':'<div class="ico" style="background:linear-gradient(135deg,'+appCol(id)[0]+','+appCol(id)[1]+');color:#fff">'+appGlyph(id)+'</div>';};
+/* One icon set for every surface: assets/icons5 (the icon lane's number-5 set, 20 apps, idle/hover/
+   running, rasterised at exact sizes and shipped with its generator). Nothing here redraws an icon:
+   the desktop and launcher take the exact-size PNG, the dock takes the vector master so it stays
+   sharp at the size its own CSS gives it. Unknown ids and installed programs keep their own marks. */
+const ICON5='about arc browse calc cam clock edit files media mon net notes pdf prod set shot store term view weather'.split(' ');
+const ICON5SIZE=[16,24,32,40,48,58,64,96];
+const icon5=(id,size)=>{if(ICON5.indexOf(id)<0)return null;var s=ICON5SIZE.indexOf(size)>=0?size:64;
+ return '<img class="ico o5" data-app="'+id+'" data-size="'+s+'" alt="" draggable="false" src="assets/icons5/png/'+id+'-'+s+'.png">'};
+const icon5v=(id,state)=>{if(ICON5.indexOf(id)<0)return null;
+ return '<img class="ico o5" data-app="'+id+'" alt="" draggable="false" src="assets/icons5/svg/'+id+'-'+(state||'idle')+'.svg">'};
 const appIcon=id=>{try{/* an installed program draws its own mark (PNG or SVG from its entry) on every surface that asks by id, not only the launcher tile */const _d=typeof APPDEF!=='undefined'&&APPDEF[id];if(_d&&_d.prog&&typeof progGlyph==='function')return progGlyph(_d.prog)}catch(e){}try{const _oi=window.OrionIcons&&window.OrionIcons.html(id);if(_oi)return _oi}catch(e){}return appIconBase(id)};
 /* An icon family file that cannot be fetched - a bundle without assets/, a local origin that blocks
    the request - must fall back to the shell's own icon, never to a broken image or to the ORION mark.
@@ -5067,7 +5077,7 @@ function buildHomeGrid(){
   var tile=function(id){var def=APPDEF[id];if(!def)return '';
    var lab='';try{lab=def.label?def.label():t(def.k)}catch(e){lab=def.k}
    var cat=(typeof APP_CAT!=='undefined'&&APP_CAT[id])||'system';
-   return '<button class="lapp hg" data-a="'+id+'" data-g="'+cat+'">'+(def.prog?progGlyph(def.prog):appIcon(id))+'<span>'+esc(lab)+'</span></button>'};
+   return '<button class="lapp hg" data-a="'+id+'" data-g="'+cat+'">'+(def.prog?progGlyph(def.prog):(icon5(id,40)||appIcon(id)))+'<span>'+esc(lab)+'</span></button>'};
   var heads=order.filter(function(c){return groups[c]&&groups[c].length}).map(function(c){
    var head='';try{head=t('grp_'+c)}catch(e){head=c}
    return '<div class="hgcat" data-g="'+c+'" style="grid-column:1/-1">'+esc(head)+'</div>'}).join('');
@@ -6279,7 +6289,7 @@ function cnts(k,o){
  for(const a in vals)s=s.split('{'+a+'}').join(vals[a]);
  return s;
 }
-const aic=id=>{try{return appIcon(id)||''}catch(e){return '<span style="width:20px;height:20px;display:block">&#9632;</span>'}};
+const aic=id=>{try{return icon5v(id)||appIcon(id)||''}catch(e){return '<span style="width:20px;height:20px;display:block">&#9632;</span>'}};
 const mxd=()=>document.getElementById('desktop');
 const vis=w=>w.ws==curWs;
 
@@ -8191,6 +8201,18 @@ setTimeout(()=>{
       (canInline?'<div class="stage"><iframe class="pdffr" src="'+s.url+'" title="PDF"></iframe></div>'
         :'<div class="empty" style="flex-direction:column;gap:10px;height:auto;padding:28px">'+esc(t('pdf_blocked'))+
          '<button id="pop2" style="margin-top:6px">'+esc(t('pdf_open'))+'</button></div>');
+    /* A frame that the page is not allowed to draw - or a browser with no PDF plugin - must say so.
+       An empty pane under a file's name is the one outcome this window may not produce. */
+    var _st=b.querySelector('.stage');
+    if(_st){
+      var _why=function(msg){try{_st.outerHTML='<div class="empty" style="flex-direction:column;gap:10px;height:auto;padding:28px">'+esc(msg)+'</div>'}catch(e){}};
+      document.addEventListener('securitypolicyviolation',function(e){
+        if(e&&/frame-src/.test(String(e.violatedDirective||'')))_why(t('pdf_blocked'));
+      },{once:true});
+      setTimeout(function(){var f=b.querySelector('.pdffr');
+        if(f&&f.isConnected&&(!f.contentWindow||f.getBoundingClientRect().height<2))_why(t('pdf_blocked'));
+      },4000);
+    }
     b.querySelector('#pop').onclick=function(){window.open(s.url,'_blank')};
     var p2=b.querySelector('#pop2'); if(p2)p2.onclick=function(){window.open(s.url,'_blank')};
     win.clean.push(function(){try{URL.revokeObjectURL(s.url)}catch(e){}});
@@ -10149,7 +10171,7 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
   /* an installed program wears the same icon here as it does on the desktop: the registry's own if it has
      one, otherwise the tile generated from its name. appIcon() only knows the built-in apps, so a program
      drawn with it came out as the generic default while its desktop tile was correct. */
-  function progIco(id){var d=APPDEF[id];return (d&&d.prog)?progGlyph(d.prog):appIcon(id)}
+  function progIco(id){var d=APPDEF[id];return (d&&d.prog)?progGlyph(d.prog):(icon5(id,58)||appIcon(id))}
   function tile(id){
    return '<button class="lapp" data-a="'+id+'" title="'+esc(nm(id))+'">'+progIco(id)+'<span class="lb">'+esc(nm(id))+'</span></button>';
   }
@@ -11271,10 +11293,13 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
 <style id="mix-2-6">
 /* What remains of the mix now that the bar is the shell's own: the depth behind a window, the
    quick-settings card's radius, and one correction to the bar skin the user picked tonight.
-   Nothing here touches the bar's geometry or surface - those are the shell's. */
-.win:not(.focus){z-index:1!important;opacity:.82!important;transform:scale(.965)!important;filter:saturate(.72) brightness(.92)!important}
+   Nothing here touches the bar's geometry or surface - those are the shell's.
+   The window's depth is above the desktop widget cards (#mxw sits at z-index 3): a window that
+   overlaps a card must cover it, and the cards come back when nothing covers them. Before this the
+   focused window tied with the cards at 3 and lost on DOM order, so the cards drew over it. */
+.win:not(.focus){z-index:4!important;opacity:.82!important;transform:scale(.965)!important;filter:saturate(.72) brightness(.92)!important}
 html.light .win:not(.focus){opacity:.9!important;filter:saturate(.9) brightness(.99)!important}
-.win.focus{z-index:3!important}
+.win.focus{z-index:5!important}
 #ncp.ppanel{border-radius:20px!important;padding:16px 18px!important}
 
 /* Bar skin 8 (Glass, the skin Cap is drawn with) hardcodes color:#fff for the whole bar, which is

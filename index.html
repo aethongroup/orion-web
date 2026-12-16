@@ -5178,14 +5178,19 @@ function openApp(id,opts){
  const def=APPDEF[id];if(!def)return;
  if(def.single){const ex=WINS.find(w=>w.app===id);if(ex){if(ex.min)restore(ex);else focus(ex);return ex}}
  const B=bounds();const phone=B.W<700;const n=WINS.length;
- let w=phone?Math.min(B.W-12,520):Math.min(def.w,B.W-60),h=phone?B.bot-B.top-4:Math.min(def.h,B.bot-B.top-20);
- /* A panel that is mostly a list gets a share of the work area instead of a fixed height, so a desktop
-    screen shows the list rather than four rows and a fold. h stays the floor and the cap still holds. */
- if(!phone&&def.hvh){const avail=B.bot-B.top;h=Math.min(Math.max(def.h,Math.round(avail*def.hvh)),avail-20)}
- if(!phone&&id==='calc')w=Math.min(def.w,B.W-40);
- if(phone&&(id==='calc'||id==='about')){h=Math.min(h,id==='calc'?440:400)}
- let x=phone?(B.W-w)/2:Math.max(8,(B.W-w)/2-100+(n%6)*28),y=phone?B.top+2+(n%4)*8*(h<B.bot-B.top-40?2:0):B.top+10+(n%6)*28;
- if(y+h>B.bot+20)y=Math.max(B.top,B.bot-h);
+ /* The window opens the way Windows 11 opens one, from the platform's own documented rules:
+    - Microsoft's window-management guidance: a restored size "typically the most useful without
+      being full screen", never maximised or near maximised by default, and the window "must be
+      entirely visible and sized to fit within the work area".
+    - The same page: the minimum supported effective resolution is 800x600 with the taskbar reserved.
+    - The blank WinUI 3 app, Windows 11's own modern template, opens at about half the screen
+      (microsoft-ui-xaml discussion #9994).
+    - GetSystemMetrics SM_CXMINTRACK / SM_CYMINTRACK: the smallest a frame can be dragged to,
+      136x39 at 100% scale, overridable per window through WM_GETMINMAXINFO.
+    - The user's own size for that app wins once they have resized it (same guidance: save the size
+      and restore it on redisplay, per user). */
+ const box=winBox(id,def,B,phone,n);
+ let w=box.w,h=box.h,x=box.x,y=box.y;
  const win={id:++pidN,app:id,opts:opts||{},st:{},x,y,w,h,min:false,max:false,born:Date.now(),clean:[],
   title(){const o=this.opts;return id==='edit'&&this.st.path?this.st.path.split('/').pop():(def.label?def.label():t(def.k))},render(){def.r(this);var tt=this.el&&this.el.querySelector('.tt');if(tt)tt.textContent=this.title();if(typeof _rlApply==='function')_rlApply(this)}};
  const el=document.createElement('div');el.className='win';el.innerHTML='<div class="tb"><div class="dots"><button class="dot c" aria-label="'+esc(t('sc_close'))+'"></button><button class="dot m" aria-label="'+esc(t('sc_min'))+'"></button><button class="dot x" aria-label="'+esc(t('sc_max'))+'"></button></div><div class="tt"></div></div><div class="wtabbar" role="tablist"></div><div class="wtools"></div><div class="wb"></div><div class="wstatus"></div><div class="wover"></div><div class="rz r"></div><div class="rz l"></div><div class="rz b"></div><div class="rz br"></div><div class="rz bl"></div>';
@@ -5195,6 +5200,48 @@ function openApp(id,opts){
  dragInit(win);resizeInit(win);pinchInit(win);
  $('.tb',el).addEventListener('dblclick',()=>toggleMax(win));
  win.render();focus(win);buildDock();return win}
+/* The window rules in one place; the sentence behind each number is in openApp above. */
+const WIN_TRACK={w:136,h:39};      /* SM_CXMINTRACK / SM_CYMINTRACK, 100% scale */
+const WIN_USABLE={w:320,h:240};    /* the smallest this shell's content stays usable at */
+const WIN_MINRES={w:800,h:600};    /* Microsoft's minimum supported effective resolution */
+/* A window keeps the size its own app declares, capped at seven tenths of the work area so it is
+   never near-maximised, and floored at half the work area for an app that declares nothing - which
+   is what Windows 11's own WinUI template opens at. */
+const WIN_SHARE=.7;
+const WIN_SHARE_MIN=.5;
+function winMinFor(id,def){
+  const mn=(def&&def.mn)||{};
+  return {w:Math.max(WIN_TRACK.w,mn.w||WIN_USABLE.w),h:Math.max(WIN_TRACK.h,mn.h||WIN_USABLE.h)};
+}
+function winRemember(id,box){
+  try{const m=S.settings.winbox||(S.settings.winbox={});m[id]={w:Math.round(box.w),h:Math.round(box.h),x:Math.round(box.x),y:Math.round(box.y)};save()}catch(e){}
+}
+function winBox(id,def,B,phone,n){
+  const avail=B.bot-B.top, mn=winMinFor(id,def), left=B.left||0, wide=B.W;
+  if(phone){
+    /* the phone layout keeps the work area to itself; that is the shell's own rule, not a size */
+    const pw=Math.min(B.W-12,520);
+    return {w:pw,h:avail-4,x:(B.W-pw)/2,y:B.top+2};
+  }
+  const mem=(S.settings.winbox||{})[id];
+  let w=mem?mem.w:Math.min(def.w||Math.round(wide*WIN_SHARE_MIN),Math.round(wide*WIN_SHARE));
+  let h=mem?mem.h:Math.min(def.h||Math.round(avail*WIN_SHARE_MIN),Math.round(avail*WIN_SHARE));
+  /* A panel that is mostly a list gets a share of the work area instead of a fixed height, so a
+     desktop screen shows the list rather than four rows and a fold. h stays the floor. */
+  if(!mem&&def.hvh){h=Math.min(Math.max(def.h,Math.round(avail*def.hvh)),Math.round(avail*WIN_SHARE))}
+  if(!mem&&(id==='calc'||id==='about')){w=Math.min(def.w,wide-40);h=Math.min(def.h,avail-40)}
+  w=Math.max(mn.w,Math.min(w,wide-16));h=Math.max(mn.h,Math.min(h,avail-8));
+  /* at the documented minimum resolution, or when the usable minimum does not fit, the window fills
+     the work area rather than hanging off it clipped */
+  if(wide<=WIN_MINRES.w||avail<=WIN_MINRES.h||mn.w>wide-16||mn.h>avail-8){w=wide;h=avail;return {w,h,x:left,y:B.top}}
+  /* centred in the work area; further windows of the same launch step down-right the way Windows
+     cascades, and nothing may leave the work area */
+  const step=(n%6)*28;
+  let x=left+Math.round((wide-w)/2)+step, y=B.top+Math.round((avail-h)/2)+step;
+  if(mem){x=Math.max(left,Math.min(mem.x,left+wide-w));y=Math.max(B.top,Math.min(mem.y,B.bot-h))}
+  if(x+w>left+wide)x=left+wide-w; if(y+h>B.bot)y=B.bot-h; if(x<left)x=left; if(y<B.top)y=B.top;
+  return {w,h,x,y};
+}
 function place(w){
  /* phone: a window may not hang off the screen - both edges stay visible after any resize or rotation */
  if(innerWidth<=430&&!w.max&&typeof bounds==='function'){
@@ -5218,12 +5265,12 @@ function dragInit(w){const tb=$('.tb',w.el);let s=null;
  const up=()=>{s=null;tb.style.cursor=''};tb.addEventListener('pointerup',up);tb.addEventListener('pointercancel',up)}
 function resizeInit(w){w.el.querySelectorAll('.rz').forEach(h=>{let s=null;const k=h.className.replace('rz ','');
  h.addEventListener('pointerdown',e=>{e.stopPropagation();w.__userSized=true;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y,w:w.w,h:w.h};h.setPointerCapture(e.pointerId);if(w.max){w.max=false;w.el.classList.remove('maxd')}if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);focus(w)});
- h.addEventListener('pointermove',e=>{if(!s)return;const B=bounds();const kk=window.__osK||1;const dx=(e.clientX-s.px)/kk,dy=(e.clientY-s.py)/kk;const mw=Math.min(220,B.W-10),mh=150;
+ h.addEventListener('pointermove',e=>{if(!s)return;const B=bounds();const kk=window.__osK||1;const dx=(e.clientX-s.px)/kk,dy=(e.clientY-s.py)/kk;const mn=winMinFor(w.app,APPDEF[w.app]||{}),mw=Math.min(mn.w,B.W-10),mh=Math.min(mn.h,B.bot-B.top-10);
   if(k.includes('r')&&k!=='br'||k==='br'){w.w=Math.max(mw,Math.min(B.W-s.x+40,s.w+dx))}
   if(k==='l'||k==='bl'){const nw=Math.max(mw,s.w-dx);w.x=s.x+(s.w-nw);w.w=nw}
   if(k==='b'||k==='br'||k==='bl'){w.h=Math.max(mh,Math.min(B.bot+30-s.y,s.h+dy))}
   place(w)});
- const up=()=>{s=null};h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)})}
+ const up=()=>{s=null;if(w&&w.app)winRemember(w.app,{w:w.w,h:w.h,x:w.x,y:w.y})};h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)})}
 let pinching=false;
 function pinchInit(w){let s=null;const el=w.el;
  el.addEventListener('touchstart',e=>{if(e.touches.length===2){pinching=true;const a=e.touches[0],b=e.touches[1];s={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),w:w.w,h:w.h,cx:w.x+w.w/2,cy:w.y+w.h/2};if(w.max){w.max=false;w.el.classList.remove('maxd')}focus(w)}},{passive:true});

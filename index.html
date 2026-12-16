@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="34fc4226cea4">
+<meta name="build" content="b6fec2e94650">
 <meta name="stamp" content="orion-web-v610">
 <title>ORION by DATUM</title>
 <script>/* A language switch reloads the page. That reload is not a boot, and a person changing a
@@ -2004,6 +2004,11 @@ html:not(.light) .homegrid .hg span{text-shadow:0 0 1px #000,0 0 2px #000,0 1px 
   margin:2px 0 -2px;padding:0 4px;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none;unicode-bidi:plaintext}
 html[dir="rtl"] .homegrid .hgcat{letter-spacing:0}
 @media (max-width:560px){.homegrid .hgcat{display:none}}
+/* The system, notes and actions cards are absolutely positioned on the desktop and they were being cut
+   mid-sentence by the dock at phone width - a half-drawn card behind a dock reads as a bug, not as a
+   widget. Hidden there rather than shrunk: the big clock and date stay, and the home grid is the phone's
+   own surface for everything the cards were shortcuts to. Nothing is lost on a desktop. */
+@media (max-width:560px){#mwsys,#mxnote,#mxact{display:none}}
 /* group order on a wide screen only: the DOM keeps registry order for the phone */
 @media (min-width:561px){
  .homegrid .hgcat[data-g="work"]{order:1}.homegrid .hg[data-g="work"]{order:2}
@@ -3656,13 +3661,13 @@ const L={en:{
  st_look:'Appearance',st_theme:'Theme',st_dark:'Dark',st_light:'Light',st_accent:'Accent color',st_wall:'Wallpaper',st_size:'Text size',st_lang:'Language',st_acct:'Account',st_sys:'System',
  st_namechg:'Display name',st_passchg:'New password (empty removes it)',st_apply:'Apply',st_saved:'Saved',st_reset:'Reset ORION',st_reset_q:'This erases the install, your files, notes and settings, and returns to the installer.',st_reset_s:'Erase everything and start over',
  w_nebula:'Nebula',w_aurora:'Aurora',w_ember:'Ember',w_void:'Void',
- m_cpu:'UI load (event loop delay)',m_mem:'Memory',m_disk:'Disk',m_net:'Network',m_proc:'Processes',m_sys:'System',m_cores:'CPU cores',m_ram:'Device memory',m_heap:'JS heap',m_batt:'Battery',m_up:'Uptime',m_boots:'Boots',m_disk_used:'Used by ORION',m_quota:'Browser quota',m_end:'End',m_na:'not available',m_online:'Online',m_offline:'Offline',m_charging:'charging',m_ver:'Version',m_host:'Host',m_pid:'PID',
+ m_cpu:'UI load (event loop delay)',m_ms:'{n} ms',m_ms_max:'max {n} ms',m_mem:'Memory',m_disk:'Disk',m_net:'Network',m_proc:'Processes',m_sys:'System',m_cores:'CPU cores',m_ram:'Device memory',m_heap:'JS heap',m_batt:'Battery',m_up:'Uptime',m_boots:'Boots',m_disk_used:'Used by ORION',m_quota:'Browser quota',m_end:'End',m_na:'not available',m_online:'Online',m_offline:'Offline',m_charging:'charging',m_ver:'Version',m_host:'Host',m_pid:'PID',
  ab_sub:'Video & Design Studio · A Product of DATUM Technology Group',ab_ver:'Version',ab_this:'This machine',ab_req:'Requirements',ab_cores:'Logical cores',ab_mem:'Memory',ab_mem_none:'not reported by this browser',ab_screen:'Screen',ab_engine:'Engine',ab_uptime:'Uptime',ab_store:'Browser storage quota',ab_host:'Installed system',ab_host_yes:'present',ab_host_no:'running in a browser',ab_met:'met',ab_short:'not met',ab_unreadable:'cannot be read here',ab_req_mem:'4 GB RAM, 8 GB recommended',ab_req_disk:'40 GB free disk',ab_req_boot:'UEFI or Legacy BIOS with Secure Boot',ab_build:'Build',ab_real:'A browser-based preview of the ORION desktop. It runs entirely on your device.',privacy:'Privacy',terms:'Terms',guest:'Guest',first_run_toast:'This is the live demo. Setup is in the power menu when you want a real install.',
  c_clear:'C',
  pw_title:'Power',on:'on',off:'off',
  lang_toast:'Language changed',theme_toast:'Theme changed',saved_toast:'Saved',
  sess:'Session',welcome_back:'Welcome, {n}',
- a_arc:'Archive',a_browse:'Browser',a_cam:'Camera',a_clock:'Clock',a_media:'Media player',a_net:'Network',a_pdf:'PDF viewer',a_prod:'Product',a_shot:'Screenshot',a_store:'Store',a_view:'Image viewer',a_weather:'Weather',cat_app:'Appearance',ins_preflight:'Preflight',pdf_blocked:'This PDF can\'t be shown here. Download it and open it on your device.',
+ a_arc:'Archive',a_browse:'Browser',a_cam:'Camera',a_clock:'Clock',a_media:'Media player',a_net:'Network',a_pdf:'PDF viewer',a_prod:'Product',prod_none:'This window shows a product. Open one from the Store.',a_shot:'Screenshot',a_store:'Store',a_view:'Image viewer',a_weather:'Weather',cat_app:'Appearance',ins_preflight:'Preflight',pdf_blocked:'This PDF can\'t be shown here. Download it and open it on your device.',
  more:'More',more_settings:'More settings',seed_welcome:'Welcome to ORION, {v1}.\n\nThis is a real file in your ORION home folder. Open it from Files, edit it, and the change is kept after a reload.\n\nTry the Terminal: type `help`.',seed_note:'Notes are stored as files in ~/Notes.',seed_note_name:'First note',seed_music:'Audio playback is not part of this build yet.',pl_cores_one:'core',pl_cores_other:'cores',pl_f_items_one:'item',pl_f_items_other:'items',pl_n_chars_one:'character',pl_n_chars_other:'characters',pl_ws_windows_one:'window',pl_ws_windows_other:'windows',pl_cores_zero:'cores',pl_f_items_zero:'items',pl_n_chars_zero:'characters',pl_ws_windows_zero:'windows',
 },ar:{
  lang_name:'العربية',bios_1:'برنامج الإقلاع DATUM ‏1.0',bios_2:'جهاز ORION الافتراضي، الإقلاع الآمن مفعّل',tap_skip:'المس للتخطي',
@@ -3685,14 +3690,14 @@ const L={en:{
  cancelled:'أُلغي التثبيت. لم يتغيّر شيء.',
  lg_title:'أهلًا بعودتك',lg_pass:'كلمة المرور',lg_in:'تسجيل الدخول',lg_bad:'كلمة المرور غير صحيحة.',lg_hint:'لا توجد كلمة مرور. سجّل الدخول مباشرة.',
  launcher:'التطبيقات',search:'بحث',lock:'قفل',restart:'إعادة التشغيل',shutdown:'إيقاف التشغيل',power_on:'المس للتشغيل',
- a_files:'الملفات',a_prod:'المنتج',a_term:'الطرفية',a_notes:'الملاحظات',a_set:'الإعدادات',a_mon:'مراقب النظام',a_calc:'الآلة الحاسبة',a_about:'حول ORION',a_edit:'محرر النصوص',
+ a_files:'الملفات',a_prod:'المنتج',prod_none:'هذه النافذة تعرض منتجًا. افتح واحدًا من المتجر.',a_term:'الطرفية',a_notes:'الملاحظات',a_set:'الإعدادات',a_mon:'مراقب النظام',a_calc:'الآلة الحاسبة',a_about:'حول ORION',a_edit:'محرر النصوص',
  f_home:'الرئيسية',f_places:'الأماكن',dir_home:'الرئيسية',dir_documents:'المستندات',dir_downloads:'التنزيلات',dir_pictures:'الصور',dir_music:'الموسيقى',dir_videos:'الفيديوهات',dir_projects:'المشاريع',dir_desktop:'سطح المكتب',dir_notes:'الملاحظات',f_up:'أعلى',f_newf:'مجلد جديد',f_newt:'ملف جديد',f_import:'استيراد',f_empty:'هذا المجلد فارغ.',fs_missing:'نظام الملفات غير موجود، فلا يوجد ما يُعرض هنا.',fs_missing_how:'«الإصلاح» في الإعدادات يعيد بناءه.',f_name:'الاسم',f_items:'عنصر',f_img:'صورة',f_exists:'هذا الاسم موجود بالفعل.',f_cant:'لا يمكن تنفيذ ذلك:',f_del_q:'حذف هذا العنصر؟ لا يمكن التراجع.',f_imported:'تم الاستيراد',f_toobig:'الملف كبير جدًا (الحد ١ ميجابايت).',
  n_new:'ملاحظة جديدة',n_title:'بدون عنوان',n_saved:'تم الحفظ',n_saving:'جارٍ الحفظ…',n_unsaved:'تغييرات غير محفوظة',n_chars:'حرف',n_del_q:'حذف هذه الملاحظة؟',n_list:'الملاحظات',
  t_welcome:'هذه طرفية ORION، اكتب help لرؤية الأوامر',t_nf:'الأمر غير موجود',
  st_look:'المظهر',st_theme:'السمة',st_dark:'داكن',st_light:'فاتح',st_accent:'لون التمييز',st_wall:'الخلفية',st_size:'حجم النص',st_lang:'اللغة',st_acct:'الحساب',st_sys:'النظام',
  st_namechg:'الاسم المعروض',st_passchg:'كلمة مرور جديدة (اتركها فارغة لإزالتها)',st_apply:'تطبيق',st_saved:'تم الحفظ',st_reset:'إعادة ضبط ORION',st_reset_q:'سيُمسح التثبيت وملفاتك وملاحظاتك وإعداداتك ويعود النظام إلى المثبّت.',st_reset_s:'مسح كل شيء والبدء من جديد',
  w_nebula:'سديم',w_aurora:'شفق',w_ember:'جمر',w_void:'فراغ',
- m_cpu:'حِمل الواجهة (تأخر حلقة الأحداث)',m_mem:'الذاكرة',m_disk:'القرص',m_net:'الشبكة',m_proc:'العمليات',m_sys:'النظام',m_cores:'أنوية المعالج',m_ram:'ذاكرة الجهاز',m_heap:'ذاكرة جافاسكربت',m_batt:'البطارية',m_up:'مدة التشغيل',m_boots:'مرات الإقلاع',m_disk_used:'المستخدم من ORION',m_quota:'حصة المتصفح',m_end:'إنهاء',m_na:'غير متاح',m_online:'متصل',m_offline:'غير متصل',m_charging:'قيد الشحن',m_ver:'الإصدار',m_host:'الجهاز',m_pid:'المعرّف',
+ m_cpu:'حِمل الواجهة (تأخر حلقة الأحداث)',m_ms:'{n} مللي ثانية',m_ms_max:'بحد أقصى {n} مللي ثانية',m_mem:'الذاكرة',m_disk:'القرص',m_net:'الشبكة',m_proc:'العمليات',m_sys:'النظام',m_cores:'أنوية المعالج',m_ram:'ذاكرة الجهاز',m_heap:'ذاكرة جافاسكربت',m_batt:'البطارية',m_up:'مدة التشغيل',m_boots:'مرات الإقلاع',m_disk_used:'المستخدم من ORION',m_quota:'حصة المتصفح',m_end:'إنهاء',m_na:'غير متاح',m_online:'متصل',m_offline:'غير متصل',m_charging:'قيد الشحن',m_ver:'الإصدار',m_host:'الجهاز',m_pid:'المعرّف',
  ab_sub:'استوديو الفيديو والتصميم · منتج من DATUM Technology Group',ab_ver:'الإصدار',ab_real:'معاينة داخل المتصفح لسطح مكتب ORION. تعمل بالكامل على جهازك.',
  c_clear:'C',
  pw_title:'الطاقة',on:'يعمل',off:'متوقف',
@@ -4251,7 +4256,7 @@ async function boot(){
  const bl=$('#bl');const line=s=>{bl.innerHTML+=s+'\n'};
  const w=ms=>skip?0:sleep(D(ms));
  line(esc(t('bios_1')));await w(350);line(esc(t('bios_2')));await w(400);
- line('cpu: '+(navigator.hardwareConcurrency||'?')+' cores   mem: '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'n/a')+'   disk: '+(S.installed?'vda ('+S.disk.name+')':'live'));await w(350);
+ line('cpu: '+(navigator.hardwareConcurrency||'?')+' '+cph(navigator.hardwareConcurrency||0,'cores')+'   mem: '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'n/a')+'   disk: '+(S.installed?'vda ('+S.disk.name+')':'live'));await w(350);
  const msgs=S.installed?['[ <span class=ok>OK</span> ] Mounted / (orionfs)','[ <span class=ok>OK</span> ] Loaded kernel modules','[ <span class=ok>OK</span> ] Started window manager','[ <span class=ok>OK</span> ] Started session services','[ <span class=ok>OK</span> ] Reached target graphical']:['[ <span class=ok>OK</span> ] Mounted live image','[ <span class=ok>OK</span> ] Loaded kernel modules','[ <span class=ok>OK</span> ] Started installer service'];
  for(const m of msgs){if(my!==bootToken)return;line(m);await w(220)}
  line(esc(S.installed?t('boot_sys'):t('boot_live')));await w(300);
@@ -5225,10 +5230,22 @@ function openApp(id,opts){
       and restore it on redisplay, per user). */
  const box=winBox(id,def,B,phone,n);
  let w=box.w,h=box.h,x=box.x,y=box.y;
+ /* A window whose height is the whole work area cannot move vertically: the drag's clamp range is zero.
+    A title bar that looks draggable and silently is not is a claim about a capability that is not there,
+    so that window opens as a maximised one - the maximise dot shows the restore glyph and a drag restores
+    it to the box below, which is the behaviour Windows has. This is the guard, in the code rather than in
+    a comment: a window may not sit at the full work area while pretending to be an ordinary window. */
+ const _avail=B.bot-B.top;
+ const _share=phone
+  ? {w:Math.min(320,B.W-16),h:Math.min(Math.round(_avail*.6),Math.max(winMinFor(id,def).h,_avail-8))}
+  : {w:Math.min(Math.round(B.W*WIN_SHARE),Math.max(winMinFor(id,def).w,B.W-16)),
+     h:Math.min(Math.round(_avail*WIN_SHARE),Math.max(winMinFor(id,def).h,_avail-8))};
+ const _fullArea=!!box.fullArea;
  const win={id:++pidN,app:id,opts:opts||{},st:{},x,y,w,h,min:false,max:false,born:Date.now(),clean:[],
   title(){const o=this.opts;return id==='edit'&&this.st.path?this.st.path.split('/').pop():(def.label?def.label():t(def.k))},render(){def.r(this);var tt=this.el&&this.el.querySelector('.tt');if(tt)tt.textContent=this.title();if(typeof _rlApply==='function')_rlApply(this)}};
  const el=document.createElement('div');el.className='win';el.innerHTML='<div class="tb"><div class="dots"><button class="dot c" aria-label="'+esc(t('sc_close'))+'"></button><button class="dot m" aria-label="'+esc(t('sc_min'))+'"></button><button class="dot x" aria-label="'+esc(t('sc_max'))+'"></button></div><div class="tt"></div></div><div class="wtabbar" role="tablist"></div><div class="wtools"></div><div class="wb"></div><div class="wstatus"></div><div class="wover"></div><div class="rz r"></div><div class="rz l"></div><div class="rz b"></div><div class="rz br"></div><div class="rz bl"></div>';
- win.__baseH=h;win.el=el;win.body=$('.wb',el);$('.tt',el).textContent=win.title();$('#wins').appendChild(el);WINS.push(win);place(win);winOrigin(el,id);el.classList.add('opening');el.addEventListener('animationend',()=>{el.classList.remove('opening');el.style.transformOrigin=''},{once:true});
+ win.__baseH=h;win.el=el;
+ if(_fullArea){win.max=true;win.prev={x:Math.max(0,Math.round((B.W-_share.w)/2)),y:B.top+Math.round((_avail-_share.h)/2),w:_share.w,h:_share.h};el.classList.add('maxd')}win.body=$('.wb',el);$('.tt',el).textContent=win.title();$('#wins').appendChild(el);WINS.push(win);place(win);winOrigin(el,id);el.classList.add('opening');el.addEventListener('animationend',()=>{el.classList.remove('opening');el.style.transformOrigin=''},{once:true});
  $('.dot.c',el).onclick=e=>{e.stopPropagation();closeWin(win)};$('.dot.m',el).onclick=e=>{e.stopPropagation();minimize(win)};$('.dot.x',el).onclick=e=>{e.stopPropagation();toggleMax(win)};
  el.addEventListener('pointerdown',()=>{if(focused!==win)focus(win)},true);
  dragInit(win);resizeInit(win);pinchInit(win);
@@ -5255,7 +5272,7 @@ function winBox(id,def,B,phone,n){
   if(phone){
     /* the phone layout keeps the work area to itself; that is the shell's own rule, not a size */
     const pw=Math.min(B.W-12,520);
-    return {w:pw,h:avail-4,x:(B.W-pw)/2,y:B.top+2};
+    return {w:pw,h:avail-4,x:(B.W-pw)/2,y:B.top+2,fullArea:true};
   }
   const mem=(S.settings.winbox||{})[id];
   let w=mem?mem.w:Math.min(def.w||Math.round(wide*WIN_SHARE_MIN),Math.round(wide*WIN_SHARE));
@@ -5267,7 +5284,16 @@ function winBox(id,def,B,phone,n){
   w=Math.max(mn.w,Math.min(w,wide-16));h=Math.max(mn.h,Math.min(h,avail-8));
   /* at the documented minimum resolution, or when the usable minimum does not fit, the window fills
      the work area rather than hanging off it clipped */
-  if(wide<=WIN_MINRES.w||avail<=WIN_MINRES.h||mn.w>wide-16||mn.h>avail-8){w=wide;h=avail;return {w,h,x:left,y:B.top}}
+  /* A minimum-resolution test compared against the WORK AREA is true on every 768-tall screen, because the
+     area there is 600px once the bar and the dock are taken - and the symptom it produces is not a sizing
+     bug, it is a drag that does not move: the window fills the area, so the drag's clamp has a range of
+     zero. That is what this line said before it was corrected, and it cost three separate reports.
+     The rule is about the SCREEN, not the work area. Measured against the work area it
+     fired on every 768-tall screen - the work area there is 600px once the bar and the dock are taken,
+     which is exactly WIN_MINRES.h - so every window opened at the whole work area on the most common
+     laptop size, and a window that fills the area cannot be dragged vertically because the drag's clamp
+     range collapses to zero. B.H is the viewport, which is what Microsoft's number is about. */
+  if(B.W<=WIN_MINRES.w||B.H<=WIN_MINRES.h||mn.w>wide-16||mn.h>avail-8){w=wide;h=avail;return {w,h,x:left,y:B.top,fullArea:true}}
   /* centred in the work area; further windows of the same launch step down-right the way Windows
      cascades, and nothing may leave the work area */
   const step=(n%6)*28;
@@ -5476,7 +5502,7 @@ function renderMon(w){
  const upd=async()=>{if(!b.isConnected)return;
   const cv=$('#mc',b);if(!cv)return;const dpr=devicePixelRatio||1;const cw=cv.clientWidth;cv.width=cw*dpr;cv.height=64*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,cw,64);
   g.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()||'#7c8cff';g.lineWidth=2;g.beginPath();const mx=Math.max(50,...lagHist);lagHist.forEach((v,i)=>{const x=i/89*cw,y=62-(v/mx)*58;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
-  const cur=lagHist.length?lagHist[lagHist.length-1]:0;$('#mcl').textContent=numF(Math.round(cur))+' ms';$('#mcm').textContent='max '+numF(Math.round(Math.max(0,...lagHist)))+' ms';
+  const cur=lagHist.length?lagHist[lagHist.length-1]:0;$('#mcl').textContent=tn('m_ms',{n:numF(Math.round(cur))});$('#mcm').textContent=tn('m_ms_max',{n:numF(Math.round(Math.max(0,...lagHist)))});
   const hp=performance.memory;const kv=(k,v)=>'<div class="kv"><span>'+esc(k)+'</span><span>'+esc(v)+'</span></div>';
   $('#mm').innerHTML=kv(t('m_ram'),navigator.deviceMemory?'≥ '+numF(navigator.deviceMemory)+' GB':t('m_na'))+(hp?'<div class="bar"><i style="width:'+Math.round(hp.usedJSHeapSize/hp.jsHeapSizeLimit*100)+'%"></i></div>'+kv(t('m_heap'),fmtB(hp.usedJSHeapSize)+' / '+fmtB(hp.jsHeapSizeLimit)):kv(t('m_heap'),t('m_na')));
   let est={usage:0,quota:0};try{est=await navigator.storage.estimate()}catch(e){}const used=bytesUsed();
@@ -5781,7 +5807,13 @@ function openShelf(){if($('#shelf'))return;if(SF.mode!=='pill')surfMode('pill');
 /* the shelf used to rebind toggleLauncher/openLauncher here, which left the real launcher above unreachable.
    The top-left button and the dock now open the searchable launcher; the shelf opens from the launcher's own row. */
 /* ---------- products ---------- */
-function renderProduct(w){const p=prodById(w.opts.pid);if(!p){w.body.textContent='?';return}w.title=function(){return p.name};w.el.querySelector('.tt').textContent=p.name;const b=w.body;b.style.overflow='hidden';
+function renderProduct(w){const p=prodById(w.opts.pid);if(!p){
+ /* A body that is a question mark is the shell admitting nothing. Same rule as the lock screen's
+    "no password is set" line: a surface that cannot do the thing says why and where to go instead. This
+    window is opened by a product tile with the product attached; opened on its own it has nothing to
+    show, so it says that and offers the place the products live. */
+ w.body.innerHTML='<div class="ncempty" style="display:grid;gap:12px;justify-items:start"><p>'+esc(t('prod_none'))+'</p><button class="btn" id="pnstore">'+esc(t('a_store'))+'</button></div>';
+ const _b=w.body.querySelector('#pnstore');if(_b)_b.onclick=()=>{closeWin(w);openApp('store')};return}w.title=function(){return p.name};w.el.querySelector('.tt').textContent=p.name;const b=w.body;b.style.overflow='hidden';
  const panel=why=>{b.innerHTML='<div class="pp"><div class="pmark">'+markImg(p.id)+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(tr(p.en,p.ar))+'</p><div class="pnote">'+esc(why)+'</div><button class="btn pri" id="pob">'+esc(t('open_in_browser'))+'</button><small dir="ltr">'+esc(p.url)+'</small></div>';$('#pob',b).onclick=()=>openExternal(p.url)};
  if(!p.frame)return panel(tr(p.why_en,p.why_ar));
  if(!navigator.onLine)return panel(t('you_are_offline_so_this_app_cannot_l'));
@@ -7026,7 +7058,12 @@ function openSearch(init){if($('#spot')){closePanels();return}closeLauncher();if
    const d=document.createElement('div');d.className='spr'+(i===sel?' sel':'');d.id='spr'+i;d.setAttribute('role','option');d.setAttribute('aria-selected',i===sel?'true':'false');d.innerHTML='<span class="spi2">'+r.icon+'</span><span class="sptt"></span><span class="spsb"></span>';$('.sptt',d).textContent=r.title;$('.spsb',d).textContent=r.sub||'';
    d.onclick=()=>run(i);d.onpointermove=()=>{if(sel!==i){sel=i;mark()}};l.appendChild(d)});mark()};
  const mark=()=>{l.querySelectorAll('.spr').forEach((e,i)=>{e.classList.toggle('sel',i===sel);e.setAttribute('aria-selected',i===sel?'true':'false')});const e=$('#spr'+sel,l);if(e){e.scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant','spr'+sel)}};
- const run=i=>{const r=res[i];if(!r)return;const h=(S.settings.mx.sqhist||[]).filter(x=>x!==q.value);if(q.value.trim()){h.unshift(q.value);S.settings.mx.sqhist=h.slice(0,20);save()}closePanels();setTimeout(r.run,30)};
+ /* A row for an app that is already open raises that window instead of opening a second copy: the row
+    says the app's name and the app is already there. Two windows for one app is worse than the click it
+    saves. A row that opens a document, a setting or an action still runs its own run. */
+ const run=i=>{const r=res[i];if(!r)return;const h=(S.settings.mx.sqhist||[]).filter(x=>x!==q.value);if(q.value.trim()){h.unshift(q.value);S.settings.mx.sqhist=h.slice(0,20);save()}
+  const ex=(r.key&&r.key.indexOf('app:')===0)?WINS.find(w=>w.app===r.key.slice(4)):null;
+  closePanels();if(ex){setTimeout(()=>{if(ex.min)restore(ex);else focus(ex)},30);return}setTimeout(r.run,30)};
  q.oninput=()=>{sel=0;draw()};
  q.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(res.length-1,sel+1);mark()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);mark()}else if(e.key==='Enter'){e.preventDefault();run(sel)}else if(e.key==='Escape'){e.stopPropagation();closePanels()}else if(e.key==='Tab'){e.preventDefault();sel=(sel+(e.shiftKey?-1:1)+res.length)%Math.max(1,res.length);mark()}};
  if(init)q.value=init;draw();q.focus()}

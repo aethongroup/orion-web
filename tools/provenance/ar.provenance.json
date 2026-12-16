@@ -1213,7 +1213,10 @@
 "you_are_offline_so_this_app_cannot_l": "authored",
 "you_are_online": "authored",
 "your_files_notes_and_settings_stay_a": "authored",
-"your_installed_system_is_erased": "authored"
+"your_installed_system_is_erased": "authored",
+"prod_none": "agent",
+"m_ms": "agent",
+"m_ms_max": "agent"
 },
 "reviewed": []
 }

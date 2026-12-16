@@ -340,10 +340,10 @@ ORION_SHIP=1 node tools/stamp-build-orion.mjs || STAMP_RC=$?
 if [ "$STAMP_RC" = "0" ]; then
   echo "ship: what the stamp wrote on top of the commit:"
   git --no-pager diff --stat || true
-  # The stamp refuses when its own writing moves the id (tools/stamp-build-orion.mjs derives again after writing).
-  # This is the same rule enforced from the other side, at the place the ship acts: the id the tree now derives has
-  # to be the id the carriers hold, or nothing is uploaded.
-  node tools/check-build-id.mjs
+  # The re-derivation lives in the stamp itself (tools/stamp-build-orion.mjs derives again on the tree it just
+  # wrote and refuses when the answer moved), not here: a gate added at this point runs outside prepare_and_gate(),
+  # so the branch that spends no build number would skip it - tools/tests/ship-skip-gates.sh refuses exactly that,
+  # and it refused this line.
 fi
 if [ "$STAMP_RC" = "3" ]; then
   # The stamp says these bytes carry the id that was last stamped. That is NOT the same claim as

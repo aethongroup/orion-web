@@ -177,6 +177,12 @@ node tools/files-list.mjs
 node tools/check-build-id.mjs
 node tools/gen-walls.mjs --check
 node tools/check-tree.mjs
+# every flag this ship, or a workflow, passes to a script under tools/ must be a flag that script lists. A script
+# that ignores an unknown flag does the wrong thing and exits 0: on 2026-12-16 the deploy audit's case step asked for
+# --selftest, the script implements --self-test, and the step that was supposed to prove the instrument ran the live
+# audit instead. This reads the callers so the two cannot drift, and it names both directions - the scripts refuse an
+# unknown flag, and this refuses a caller that passes one.
+node tools/ci/check-flags.mjs
 # the other copy of the brand list: check-tree gate 32 judges this tree's copy, and a name added to
 # aethon-desktop's tools/release/i18n-invariant-tokens.json never reaches it. This compares the two and
 # refuses the ship on any name in one and not the other. Same file aethon-desktop runs, unedited.

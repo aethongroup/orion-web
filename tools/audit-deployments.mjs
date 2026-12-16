@@ -332,7 +332,11 @@ if (args.includes('--json')) {
   }
   if (fresh.length) {
     console.log('');
-    console.log('NEW UNEXPLAINED DEPLOYMENT: these projects were deployed with no commit_hash since the alarm was switched on, and their own version.json or build.json does not name a commit or a digest either, so nothing says what source is serving: ' + fresh.map((r) => `${r.project} (${(r.id || '?').slice(0, 8)} at ${r.created_on})`).join(', '));
+    /* The whole id, not the first eight characters. An explanation is keyed by the deployment id, so the one
+       line a person has to act on is the one line that must carry the key in full - the short form in the row
+       above is for reading, and 2026-12-16 showed the difference: the alarm named 445137c3 and the baseline
+       cannot be written from that. */
+    console.log('NEW UNEXPLAINED DEPLOYMENT: these projects were deployed with no commit_hash since the alarm was switched on, and their own version.json or build.json does not name a commit or a digest either, so nothing says what source is serving: ' + fresh.map((r) => `${r.project} (${r.id || '?'} at ${r.created_on})`).join(', '));
   }
 }
 process.exit(rows.some((r) => r.is_new_anonymous) ? 1 : unreachable ? 2 : 0);

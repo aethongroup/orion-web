@@ -67,7 +67,11 @@ jobs:
           [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "COULD-NOT-RUN: secrets.CF_API_TOKEN is not set, so the audit cannot read the account"; exit 3; }
           echo "CF_API_TOKEN is readable (${#CLOUDFLARE_API_TOKEN} characters), not printed"
       - name: The audit's own cases
-        run: node tools/audit-deployments.mjs --selftest
+        # --self-test, which is the flag the script implements. This said --selftest, which it does not, and the
+        # script ignored the unknown flag and ran the live audit in this step: the case step went red on a new
+        # anonymous deployment and the run reported three failures that said nothing about the instrument. The
+        # script now refuses a flag it does not know rather than falling through.
+        run: node tools/audit-deployments.mjs --self-test
       - name: The audit
         id: audit
         # Its verdict is carried to the end of the job rather than ending it here: the line has to be

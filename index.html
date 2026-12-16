@@ -11732,5 +11732,17 @@ html[dir="rtl"] .term>.out>div:dir(rtl){text-align:right}
 .lgfail b{color:var(--tx);font-size:15px}
 .lgfail-u{font-size:12.5px;opacity:.8;word-break:break-all;max-width:44ch}
 </style>
+<style id="inner7">
+/* The media player at phone width. An audio clip has three small things to show - its mark, its name
+   and the transport - and the card holding them was the window's only child, so flex stretched it to
+   the full height: a 584px black stage around a 54px player, which reads as a video that failed. The
+   card now sizes to what it holds and sits at the top; the window keeps its own surface below it, the
+   way the network log and the store already do. Video is untouched: a clip fills its stage, so the
+   stretch is the point there. */
+@media (max-width:560px){
+  html[data-glass] .app-media .mstage:has(> .mcard){flex:0 1 auto}
+  html[data-glass] .app-media .mcard{flex:0 0 auto;justify-content:flex-start;padding:26px 20px 24px}
+}
+</style>
 </body>
 </html>

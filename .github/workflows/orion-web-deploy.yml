@@ -237,6 +237,27 @@ jobs:
           fi
           exit "$rc"
 
+      # The deployment record, written where the deployment happened. provenance-check reads it from the
+      # repository the surface names (tools/ci/surfaces.json in aethon-desktop now points orion-2t5 at this
+      # repository), and the recorder asks the host which deployment is newest rather than trusting the log:
+      # a run that shipped nothing leaves someone else's deployment on top, and the line is only written when
+      # the host names this run's commit, or a stamped commit made inside this run's window.
+      #
+      # A failure here does not undo a deployment that is already live and verified, and it must not be
+      # silent either: the line is what makes the deployment attributable, so the step fails and the record
+      # commit is retried by commit-record.sh, which treats its own line already on the remote as done.
+      - name: Record it, so provenance can trace this surface to this run
+        if: steps.guard.outputs.skip != 'true'
+        shell: bash
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '958e5017e0e74e6858938ea978382ae9' }}
+        run: |
+          set -euo pipefail
+          node tools/ci/record-deployment.mjs --surface orion-2t5 --project orion --from-host \
+            --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --workflow orion-web-deploy.yml
+          bash tools/ci/commit-record.sh orion-2t5
+
       # The shell moved, so the pin in the image repository is now behind the site, and the
       # update channel is behind the shell. Both live in aethongroup/orion-os, and the only
       # thing that knows a deploy happened is this workflow. Firing a dispatch here means the

@@ -624,6 +624,7 @@
   "s2": "machine",
   "s3": "machine",
   "s3_acc": "machine",
+  "s3_accent_d": "agent",
   "s3_accnote": "machine",
   "s3_anim": "machine",
   "s3_anim_d": "machine",

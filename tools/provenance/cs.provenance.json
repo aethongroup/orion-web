@@ -429,6 +429,7 @@
 "m_up": "machine",
 "m_ver": "machine",
 "md_none": "machine",
+"md_open_hint": "machine",
 "md_title": "machine",
 "microphone_permission_was_denied": "machine",
 "more": "machine",
@@ -988,8 +989,7 @@
 "you_are_offline_so_this_app_cannot_l": "machine",
 "you_are_online": "machine",
 "your_files_notes_and_settings_stay_a": "machine",
-"your_installed_system_is_erased": "machine",
-"md_open_hint": "machine"
+"your_installed_system_is_erased": "machine"
 },
 "reviewed": []
 }

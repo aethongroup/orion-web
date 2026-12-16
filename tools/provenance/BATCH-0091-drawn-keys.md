@@ -6,11 +6,11 @@ recorded as a batch, and a reader deserves to see which pass and how big it was 
 
 ## What was recorded, and when
 
-- Patch `0091-drawn-keys-complete`, applied in commit `17a44ed` on 2026-12-17, filled the keys the
-  shell draws into every pack that was short of them. Measured against `17a44ed^`: 220 distinct keys
-  across 94 locales, 2,801 (locale, key) cells, and no new English key - English already carried
-  every one of them.
-- Recorded origins: **2,774 `agent`** and **27 `english-copy`** (those 27 are byte-identical to the
+- Patch `0091-rec-drawn-keys-complete-vs-main-f329f98`, applied on 2026-12-17 against main `f329f98`,
+  filled the keys the shell draws into every pack that was short of them. Measured against `f329f98`:
+  2,710 (locale, key) cells added and no cell main already carried changed - the patch overlays the
+  packs rather than replacing them, which is why it was rebuilt rather than rebased.
+- Recorded origins: **2,686 `agent`** and **24 `english-copy`** (those 24 are byte-identical to the
   English string, which is what `english-copy` means).
 
 ## Why `agent`, and what it does not claim
@@ -30,6 +30,6 @@ language is owed for these cells: a person who speaks the language reads them an
 `provenance.py --review <locale>::<key>`, which moves the cell from "an assistant wrote this" to
 "a person checked this". Until then the picker shows no reviewed line for them, which is the truth.
 
-The 2,801 ids, exactly: every cell added between `17a44ed^` and `17a44ed` under `lang/`. Reproduce with
+The 2,710 ids, exactly: every cell this patch adds to the packs under `lang/`. Reproduce with
 
-    git diff 17a44ed^ 17a44ed -- lang | grep '^+' | grep -o '"[a-z0-9_]*":'
+    git diff f329f98 HEAD -- lang | grep '^+' | grep -o '"[a-z0-9_]*":'

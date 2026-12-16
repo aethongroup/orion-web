@@ -225,6 +225,15 @@
 "prog_kind_system",
 "prog_launch_failed"
 ],
+"no": [
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_zero",
+"pl_f_items_zero",
+"pl_n_chars_zero",
+"pl_ws_windows_zero"
+],
 "hi": [
 "icf_w18_d",
 "icf_w18_n",
@@ -339,6 +348,29 @@
 "prog_kind_media",
 "prog_kind_system",
 "prog_launch_failed"
+],
+"es": [
+"boot_load",
+"boot_merge",
+"boot_ready",
+"grp_system",
+"grp_tools",
+"grp_work",
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_one",
+"pl_cores_other",
+"pl_cores_zero",
+"pl_f_items_one",
+"pl_f_items_other",
+"pl_f_items_zero",
+"pl_n_chars_one",
+"pl_n_chars_other",
+"pl_n_chars_zero",
+"pl_ws_windows_one",
+"pl_ws_windows_other",
+"pl_ws_windows_zero"
 ],
 "ny": [
 "boot_load",
@@ -712,6 +744,15 @@
 "prog_kind_media",
 "prog_kind_system",
 "prog_launch_failed"
+],
+"da": [
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_zero",
+"pl_f_items_zero",
+"pl_n_chars_zero",
+"pl_ws_windows_zero"
 ],
 "sd": [
 "boot_load",
@@ -1306,6 +1347,15 @@
 "prog_kind_system",
 "prog_launch_failed"
 ],
+"it": [
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_zero",
+"pl_f_items_zero",
+"pl_n_chars_zero",
+"pl_ws_windows_zero"
+],
 "hu": [
 "icf_w18_d",
 "icf_w18_n",
@@ -1430,6 +1480,15 @@
 "prog_kind_media",
 "prog_kind_system",
 "prog_launch_failed"
+],
+"ro": [
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_zero",
+"pl_f_items_zero",
+"pl_n_chars_zero",
+"pl_ws_windows_zero"
 ],
 "ta": [
 "boot_load",
@@ -1722,6 +1781,15 @@
 "prog_kind_system",
 "prog_launch_failed"
 ],
+"cs": [
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_zero",
+"pl_f_items_zero",
+"pl_n_chars_zero",
+"pl_ws_windows_zero"
+],
 "gl": [
 "icf_w18_d",
 "icf_w18_n",
@@ -1757,6 +1825,15 @@
 "prog_kind_media",
 "prog_kind_system",
 "prog_launch_failed"
+],
+"sv": [
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_zero",
+"pl_f_items_zero",
+"pl_n_chars_zero",
+"pl_ws_windows_zero"
 ],
 "ceb": [
 "ap_wallpaper",
@@ -1888,6 +1965,15 @@
 "prog_kind_media",
 "prog_kind_system",
 "prog_launch_failed"
+],
+"tr": [
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_zero",
+"pl_f_items_zero",
+"pl_n_chars_zero",
+"pl_ws_windows_zero"
 ],
 "sq": [
 "ap_wallpaper",
@@ -2132,6 +2218,15 @@
 "prog_kind_system",
 "prog_launch_failed"
 ],
+"nl": [
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_zero",
+"pl_f_items_zero",
+"pl_n_chars_zero",
+"pl_ws_windows_zero"
+],
 "zu": [
 "boot_load",
 "boot_merge",
@@ -2183,6 +2278,15 @@
 "prog_kind_system",
 "prog_launch_failed"
 ],
+"id": [
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_zero",
+"pl_f_items_zero",
+"pl_n_chars_zero",
+"pl_ws_windows_zero"
+],
 "pa": [
 "boot_load",
 "boot_merge",
@@ -2203,6 +2307,15 @@
 "prog_kind_media",
 "prog_kind_system",
 "prog_launch_failed"
+],
+"pl": [
+"lng_prov_english_copy",
+"lng_prov_machine",
+"m_ms_max",
+"pl_cores_zero",
+"pl_f_items_zero",
+"pl_n_chars_zero",
+"pl_ws_windows_zero"
 ],
 "ka": [
 "icf_w18_d",

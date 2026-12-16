@@ -637,12 +637,17 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
      so the number that has to fall is the one on the screen, not a fleet total nobody can close. */
   {
     const cpath = join(root, 'tools', 'english-survivors-ceiling.json');
+    /* The record of English values this base has carried before, so the instrument can still see a pack
+       that was never translated after the English wording changed. Optional: a repo with no record file
+       measures against today's English only, and the instrument says so in its output. */
+    const histPath = join(root, 'tools', 'english-base-history.json');
+    const histArgs = existsSync(histPath) ? ['--history', histPath] : [];
     let cel = null; try { cel = JSON.parse(readFileSync(cpath, 'utf8')); } catch (e) { cel = null; }
     if (!cel || !cel.surfaces) fails.push('tools/english-survivors-ceiling.json is missing or has no surfaces - the English-survivors count has no ceiling, so it can only grow');
     else {
       let out = '';
       try {
-        out = execFileSync(process.execPath, [join(root, 'tools', 'lang-english-survivors.mjs'), '--packs', join(root, 'lang'), '--base', join(root, 'lang', 'en.json'), '--keys-file', join(root, 'tools', 'surfaces.json'), '--allow', join(root, 'tools', 'english-survivors-allow.json'), '--json'], { encoding: 'utf8', maxBuffer: 1 << 28 });
+        out = execFileSync(process.execPath, [join(root, 'tools', 'lang-english-survivors.mjs'), '--packs', join(root, 'lang'), '--base', join(root, 'lang', 'en.json'), '--keys-file', join(root, 'tools', 'surfaces.json'), ...histArgs, '--allow', join(root, 'tools', 'english-survivors-allow.json'), '--json'], { encoding: 'utf8', maxBuffer: 1 << 28 });
       } catch (e) { out = ''; }
       let d = null; try { d = JSON.parse(out); } catch (e) { d = null; }
       if (!d || !d.perSurface) fails.push('the English-survivors instrument did not run - a check that skips is a gate that lies, so this fails instead of printing nothing');
@@ -657,7 +662,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
         /* The per-surface run only selects the named keys, so the whole-shell number is measured on its own:
            one run answers "how does this screen read", the other answers "how does the shell read". */
         let all = null;
-        try { all = JSON.parse(execFileSync(process.execPath, [join(root, 'tools', 'lang-english-survivors.mjs'), '--packs', join(root, 'lang'), '--base', join(root, 'lang', 'en.json'), '--all', '--allow', join(root, 'tools', 'english-survivors-allow.json'), '--json'], { encoding: 'utf8', maxBuffer: 1 << 28 })); } catch (e) { all = null; }
+        try { all = JSON.parse(execFileSync(process.execPath, [join(root, 'tools', 'lang-english-survivors.mjs'), '--packs', join(root, 'lang'), '--base', join(root, 'lang', 'en.json'), '--all', '--allow', join(root, 'tools', 'english-survivors-allow.json'), ...histArgs, '--json'], { encoding: 'utf8', maxBuffer: 1 << 28 })); } catch (e) { all = null; }
         if (!all) fails.push('the English-survivors instrument did not run over the whole shell - the total would be a number nobody measured');
         const tot = Object.values(d.perSurface).reduce((a, s) => a + s.whole + s.partial, 0);
         const lines = Object.entries(d.perSurface).map(([n, s]) => n + ' ' + (s.whole + s.partial)).join(', ');

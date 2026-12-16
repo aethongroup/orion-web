@@ -1,0 +1,12 @@
+{
+  "note": "The English values each key has carried before today. tools/lang-english-survivors.mjs reads this and counts a token from any of them as English, so a wording change cannot make a pack that was never translated stop looking English. Every entry names the change that made it history, by patch id rather than commit sha, because the sha a lane assigns is not the one written here. Add an entry in the same commit that changes an English value; an entry with no changed_by or date is refused by the instrument.",
+  "keys": {
+    "search": [
+      {
+        "value": "Search apps",
+        "changed_by": "0062 - the launcher field now opens the whole search, so its label stopped naming apps alone",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

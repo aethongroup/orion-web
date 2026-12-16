@@ -28,6 +28,10 @@
 //                      token appears the wrong number of times, or well-formed. A pack that hard-codes the thing
 //                      the slot exists to substitute is as broken as one with no value, and a same/different test
 //                      against English can only call both of them "not English" - so they are counted apart.
+//   --history FILE     JSON of English values this base has carried before: {"keys":{key:[{value,changed_by,date}]}}.
+//                      A token from an older English value still counts as English, and a pack value equal to an
+//                      older base counts as whole. Without it a wording change silently stops the instrument
+//                      seeing the packs that were never translated, which is the one failure it exists to catch.
 //   --json             machine-readable output
 //
 // The token test, precisely: the English value is scrubbed of placeholder slots (<name>), paths (~/x,
@@ -39,7 +43,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const argv = process.argv.slice(2);
-const opt = { packs: '', base: '', keys: [], keysFile: '', all: false, allow: '', brands: [], minToken: 3, json: false, templates: [] };
+const opt = { packs: '', base: '', keys: [], keysFile: '', all: false, allow: '', brands: [], minToken: 3, json: false, templates: [], history: '' };
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   const next = () => argv[++i];
@@ -52,6 +56,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--brands') opt.brands.push(...String(next()).split(',').map((s) => s.trim()).filter(Boolean));
   else if (a === '--min-token') opt.minToken = +next();
   else if (a === '--templates') opt.templates.push(...String(next()).split(',').map((x) => x.trim()).filter(Boolean));
+  else if (a === '--history') opt.history = next();
   else if (a === '--json') opt.json = true;
   else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url)).toString().split('\n').slice(0, 34).join('\n')); process.exit(0); }
   else { console.error('unknown option: ' + a); process.exit(2); }
@@ -62,6 +67,23 @@ const DEFAULT_BRANDS = ['ORION', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX',
 const brandSet = new Set([...DEFAULT_BRANDS, ...opt.brands].map((s) => s.toLowerCase()));
 
 const base = JSON.parse(readFileSync(opt.base, 'utf8'));
+/* The bases this key has carried before, from the record file. An instrument that only knows today's
+   English always loses the strings it was built to find the moment the wording changes: the pack that
+   still says the old sentence stops looking English, the count falls, and the ceiling follows it down.
+   So a token from any earlier English value of the same key counts as English too, and a value equal to
+   an earlier base is reported whole. The record is read, never inferred: every entry names the change
+   that made it history. */
+let histKeys = {};
+if (opt.history) {
+  let h = null;
+  try { h = JSON.parse(readFileSync(opt.history, 'utf8')); } catch (e) { console.error('lang-english-survivors: history unreadable: ' + e.message); process.exit(2); }
+  if (!h || typeof h !== 'object' || !h.keys || typeof h.keys !== 'object') { console.error('lang-english-survivors: history must be {"keys":{key:[{value,changed_by,date}]}}'); process.exit(2); }
+  for (const [k, list] of Object.entries(h.keys)) {
+    if (!Array.isArray(list)) { console.error('lang-english-survivors: history entry for ' + k + ' is not a list'); process.exit(2); }
+    histKeys[k] = list.filter((x) => x && typeof x.value === 'string' && x.value.trim() && x.changed_by && x.date);
+    if (histKeys[k].length !== list.length) { console.error('lang-english-survivors: history entry for ' + k + ' has a value with no changed_by/date - an unattributed base change is what this file exists to prevent'); process.exit(2); }
+  }
+}
 let keys = [];
 let surfaces = null;
 if (opt.all) keys = Object.keys(base);
@@ -131,9 +153,11 @@ for (const lang of Object.keys(packs).sort()) {
   for (const key of keys) {
     const e = base[key], v = p[key];
     if (typeof e !== 'string' || !e.trim() || typeof v !== 'string' || !v.trim()) continue;
-    const enTokens = [...new Set(tokensOf(e, opt.minToken).map(normTok))].filter((t) => !brandSet.has(t));
+    const hist = histKeys[key] || [];
+    const enAll = [e, ...hist.map((x) => x.value)];
+    const enTokens = [...new Set(enAll.flatMap((v) => tokensOf(v, opt.minToken)).map(normTok))].filter((t) => !brandSet.has(t));
     if (!enTokens.length) continue;
-    const whole = v.trim() === e.trim();
+    const whole = enAll.some((x) => v.trim() === x.trim());
     const vTokens = new Set(tokensOf(v, 1).map(normTok));
     const survived = enTokens.filter((t) => vTokens.has(t));
     if (!survived.length) continue;

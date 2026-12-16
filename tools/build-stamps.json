@@ -1471,6 +1471,13 @@
    "evidence": "local run, not deployed",
    "at": "2026-12-16T21:26:56.360Z",
    "note": "This stamp is the one commit 05ce856 owed and wrongly said it did not need. 05ce856's message says the build id is unchanged at 76ab1f5426ec and that the language packs are not part of the deployed walk; both are false - the packs are in the walk, the patch moved the id, and check-build-id had already refused on that tree before the commit was made. The message is left as it was because rewriting a pushed commit is worse than a wrong message with a correction beside it."
+  },
+  {
+   "n": 618,
+   "build": "41e3f92aedab",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-16T21:32:21.175Z"
   }
  ]
 }

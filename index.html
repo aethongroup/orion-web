@@ -11524,6 +11524,18 @@ html #mdock.shell-bar .tb-pin.run.foc:after{opacity:1}
    app disappears. In light mode Terminal is the strongest tile of the six and nothing is applied. */
 html:not(.light) #mdock.shell-bar .tb-pins>.tb-pin[data-pin="term"]>img,
 html:not(.light) #mdock.shell-bar .tb-pins>.tb-pin[data-pin="term"]>.ico{filter:brightness(2.2)!important}
+/* The running tile kept the ink silhouette the rest of the bar lost. On bar skin 8 the rule that forces
+   one colour per tile is written for .tb-pin.run and .tb-pin.foc with a specificity this block did not
+   outrank, so the app someone was using was the one app drawn as a flat shape: white on the dark pill,
+   and solid black on the light one, where a black folder or a black cloud reads as a failed image
+   rather than as a state. The state is already carried by the mark under the art and by the hover pool,
+   so the art stays on every tile, running or not. */
+html #mdock.shell-bar .tb-pins>.tb-pin.run>img,
+html #mdock.shell-bar .tb-pins>.tb-pin.run>.ico,
+html #mdock.shell-bar .tb-pins>.tb-pin.run>.ico>img,
+html #mdock.shell-bar .tb-pins>.tb-pin.foc>img,
+html #mdock.shell-bar .tb-pins>.tb-pin.foc>.ico,
+html #mdock.shell-bar .tb-pins>.tb-pin.foc>.ico>img{filter:none!important;opacity:1!important}
 </style>
 <style id="aboutcss">
 /* About: the sections the spec asks for. Two columns, and the value never wider than its column so a long

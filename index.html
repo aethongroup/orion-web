@@ -1293,13 +1293,13 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 @media(max-width:700px){.csg{grid-template-columns:1fr}#spot{top:8vh}}
 /* ===== ORION mix 4: dock; the 0.2 bar parts are retired ===== */
 #bar:not(.open) #surf,#bar:not(.open) .sbtn,#bar:not(.open) .lbtn{display:none!important}
-#mdock{--dsz:48px;position:absolute;left:50%;bottom:calc(10px + var(--sa-b));transform:translateX(-50%);z-index:9000;display:flex;align-items:flex-end;gap:8px;padding:8px 12px;border-radius:calc(var(--dsz)*.5);max-width:calc(100vw - 16px);overflow:visible;transition:transform .25s var(--ease,ease),opacity .25s}
+#mdock{--dsz:48px;--d6tile:56px;position:absolute;left:50%;bottom:calc(10px + var(--sa-b));transform:translateX(-50%);z-index:9000;display:flex;align-items:flex-end;gap:8px;padding:8px 12px;border-radius:calc(var(--dsz)*.5);max-width:calc(100vw - 16px);overflow:visible;transition:transform .25s var(--ease,ease),opacity .25s}
 /* The dock is a pill of app tiles, not a bar. Measured on the reference at 848 wide: the dock is a
    floating pill about 22% of the screen wide, tiles about 22px with ~6px between them, a full radius and
    its own padding, sitting clear of the bottom edge. What ORION had was a 97%-wide strip carrying a
    clock, a network readout and a tray, which is a different object rather than a different finish. */
-#mdock.shell-bar{width:auto;max-width:min(94vw,560px);padding:6px;border-radius:999px;gap:6px;align-items:center}
-#mdock.shell-bar .mdk{width:var(--dsz);height:var(--dsz);border-radius:7px;padding:0;display:grid;place-items:center}
+#mdock.shell-bar{width:auto;max-width:min(94vw,640px);padding:10px 14px;border-radius:26px;gap:4px;align-items:center}
+#mdock.shell-bar .mdk{width:var(--dsz);height:var(--dsz);border-radius:16px;padding:0;display:grid;place-items:center}
 #mdock.shell-bar .mdk svg,#mdock.shell-bar .mdk .ico{width:78%;height:78%}
 #mdock.shell-bar .tb-lab{display:none}
 /* Reference tiles are coloured plates carrying a light glyph, not bare outlines, so the pill reads as a
@@ -2252,7 +2252,7 @@ html[dir="rtl"] .bydatum{letter-spacing:.3em!important}
 #mdock.shell-bar .tb-pin.run:after{content:"";position:absolute;left:50%;bottom:calc(var(--dsz)*.02);width:calc(var(--dsz)*.34);height:max(3px,calc(var(--dsz)*.06));border-radius:999px;transform:translateX(-50%);background:currentColor;opacity:.9}
 #mdock.shell-bar .tb-pin.run.min:after{width:max(4px,calc(var(--dsz)*.1));height:max(4px,calc(var(--dsz)*.1));border-radius:50%;opacity:.55}
 #mdock.shell-bar .tb-pin.foc:after{opacity:1}
-#mdock.shell-bar .tb-start .mdk>svg,#mdock.shell-bar .tb-pin>svg,#mdock.shell-bar .tb-start .mdk>img,#mdock.shell-bar .tb-pin>img{width:calc(var(--dsz)*.62);height:calc(var(--dsz)*.62);border-radius:calc(var(--dsz)*.18);box-shadow:none;display:block;margin:auto}
+#mdock.shell-bar .tb-start .mdk>svg,#mdock.shell-bar .tb-pin>svg,#mdock.shell-bar .tb-start .mdk>img,#mdock.shell-bar .tb-pin>img{width:calc(var(--dsz)*.464);height:calc(var(--dsz)*.464);border-radius:0;box-shadow:none;display:block;margin:auto}
 #mdock.shell-bar .tb-start .mdk .ico,#mdock.shell-bar .tb-pin .ico{width:calc(var(--dsz)*.62);height:calc(var(--dsz)*.62);border-radius:calc(var(--dsz)*.18);box-shadow:none}
 #mdock.shell-bar .tb-start .mdk .ico svg,#mdock.shell-bar .tb-pin .ico svg{width:100%;height:100%}
 #mdock.shell-bar .tb-task{display:flex;align-items:center;gap:6px;height:calc(var(--dsz) - 2px);padding:0 9px 0 5px;border:1px solid transparent;border-radius:9px;background:none;color:inherit;font:inherit;cursor:pointer;max-width:190px}
@@ -3059,7 +3059,7 @@ html.light[data-glass] #launcher{background:linear-gradient(180deg,rgba(255,255,
    duplicate: its only other route is Settings > Personalisation > Change language, two steps, so it
    stays and the bell goes. */
 @media (max-width:430px){#mdock #tbell{display:none}}
-@media (max-width:720px){#mdock .tb-tray-controls .tbtn:not(.clock):not(#tbell){display:none}#mdock .tb-pins{overflow-x:auto;overflow-y:hidden;flex:0 0 auto}#mdock .tb-start{flex:0 0 auto}#mdock .tb-clock-display{display:block}}
+@media (max-width:720px){#mdock{--d6tile:44px}#mdock .tb-tray-controls .tbtn:not(.clock):not(#tbell){display:none}#mdock .tb-pins{overflow-x:auto;overflow-y:hidden;flex:0 0 auto}#mdock .tb-start{flex:0 0 auto}#mdock .tb-clock-display{display:block}}
 </style>
 <script>
 /* ============================================================
@@ -7759,7 +7759,7 @@ function ensureDock(){if($('#mdock'))return;const d=document.createElement('div'
  d.addEventListener('pointerleave',()=>d.querySelectorAll('.mdk').forEach(b=>b.style.removeProperty('--mg')));
  /* auto-hide */
  document.addEventListener('pointermove',e=>{if(!mx('hide'))return;const near=e.clientY>=innerHeight-6||d.matches(':hover');d.classList.toggle('away',!near&&!d.contains(document.activeElement))},true)}
-function dockApply(){const d=$('#mdock');if(!d)return;(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(clamp(18px,2.6vw,30px)*var(--dscale,1))')})();d.classList.toggle('away',!!mx('hide'));renderDock();if(typeof fitAll==='function')fitAll()
+function dockApply(){const d=$('#mdock');if(!d)return;(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(var(--d6tile)*var(--dscale,1))')})();d.classList.toggle('away',!!mx('hide'));renderDock();if(typeof fitAll==='function')fitAll()
 /* the dock's own box is what the launcher grid measures itself against (--bandh, the dock's top from
    the bottom edge), and a skin can MOVE the dock without resizing it, which the ResizeObserver cannot
    see. Re-measure at the end of every dock setting change, so a skin that lifts the bar takes the
@@ -7772,7 +7772,7 @@ function dockStyle(n){document.body.className=document.body.className.replace(/\
 window.dockStyle=dockStyle;
 function renderDock(){const d=$('#mdock');if(!d)return;dockStyle(mx('dstyle')||1);
  const run=[...new Set(WINS.map(w=>w.app))];const P=pins().filter(id=>SPECIAL[id]||APPDEF[id]);const ids=[...P,...run.filter(x=>!P.includes(x)&&APPDEF[x])];
- (function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(clamp(18px,2.6vw,30px)*var(--dscale,1))')})();
+ (function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(var(--d6tile)*var(--dscale,1))')})();
  let h='<button class="mdk sp" data-s="launcher" aria-label="'+esc(t('launcher'))+'" title="'+esc(t('launcher'))+'">'+SPECIAL.launcher.icon()+'</button><span class="msep"></span>';
  let sepDone=false;
  ids.forEach(id=>{const sp=SPECIAL[id];const _runOnly=!P.includes(id)&&WINS.some(w=>w.app===id);if(_runOnly&&!sepDone){sepDone=true;h+='<span class="msep2" aria-hidden="true"></span>'}const ws=WINS.filter(w=>w.app===id);const nm=sp?sp.label():t(APPDEF[id].k);const b=sp?0:badgeFor(id);const pinned=P.includes(id);
@@ -9631,7 +9631,7 @@ renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();dockStyle(SKI
    the same .ico span the pins use gives every tile one structure and lets one rule serve them all. */
 (function(){const st=d.querySelector('.tb-start');const md=st&&st.querySelector('.mdk');if(!md)return;
  const im=md.querySelector('img');if(!im||md.querySelector('.ico'))return;
- const w=document.createElement('span');w.className='ico';md.replaceChild(w,im);w.appendChild(im)})();(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(clamp(18px,2.6vw,30px)*var(--dscale,1))')})();
+ const w=document.createElement('span');w.className='ico';md.replaceChild(w,im);w.appendChild(im)})();(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(var(--d6tile)*var(--dscale,1))')})();
  if(!d.querySelector('.tb-tasks'))d.innerHTML='<div class="tb-start"></div><div class="tb-pins"></div><div class="tb-tasks" role="group"></div><div class="tb-tray"></div><div class="tb-clock"></div>';
  const start=d.querySelector('.tb-start');start.innerHTML='<button class="mdk sp" aria-label="'+esc(t('launcher'))+'" title="'+esc(t('launcher'))+'">'+SPECIAL.launcher.icon()+'</button>';start.firstElementChild.onclick=()=>SPECIAL.launcher.run();
  /* One button per app, Windows 11's shape: a pinned app that is running is the same button with a

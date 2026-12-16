@@ -222,6 +222,11 @@ jobs:
         run: node tools/check-build-id.mjs
       # The tree the ship stamps has to be the tree the commit holds. On 2026-12-16 a run derived one id from the
       # commit and another from what it was about to ship, and nothing printed which files moved. This names them.
+      - name: Point 1 - every deployed path and its hash, before the ship
+        run: |
+          set -euo pipefail
+          node tools/ci/tree-hashes.mjs > /tmp/tree-1.txt
+          echo "$(wc -l < /tmp/tree-1.txt) paths hashed before the ship"
       - name: What is in this tree that is not in the commit
         run: |
           set -euo pipefail
@@ -270,6 +275,31 @@ jobs:
       # A failure here does not undo a deployment that is already live and verified, and it must not be
       # silent either: the line is what makes the deployment attributable, so the step fails and the record
       # commit is retried by commit-record.sh, which treats its own line already on the remote as done.
+      - name: Point 2 and 3 - hash the tree again after the ship and name what moved
+        if: always()
+        run: |
+          set -uo pipefail
+          node tools/ci/tree-hashes.mjs > /tmp/tree-2.txt || true
+          sleep 2
+          node tools/ci/tree-hashes.mjs > /tmp/tree-3.txt || true
+          echo "point 1: $(wc -l < /tmp/tree-1.txt) paths, point 2: $(wc -l < /tmp/tree-2.txt), point 3: $(wc -l < /tmp/tree-3.txt)"
+          for pair in "1 2" "2 3"; do
+            set -- $pair
+            echo "--- diff point $1 against point $2"
+            if diff -u "/tmp/tree-$1.txt" "/tmp/tree-$2.txt" > /tmp/tree-diff.txt; then
+              echo "    no path changed"
+            else
+              grep -E '^[+-][0-9a-f]{64} |^[+-]UNREADABLE ' /tmp/tree-diff.txt | head -40
+              echo "    ($(grep -cE '^[+-][0-9a-f]{64} ' /tmp/tree-diff.txt) lines differ)"
+            fi
+          done
+          echo "--- the ids each point derives"
+          for n in 1 2 3; do
+            id=$(node -e "import('./tools/build-id.mjs').then(m=>process.stdout.write(m.treeId('.')))")
+            echo "    point $n derives $id"
+          done
+          echo "--- is anything in the deployed paths ignored by git?"
+          git status --porcelain --ignored | grep -E '^!!' | head -20 || echo "    nothing ignored in this tree"
       - name: Record it, so provenance can trace this surface to this run
         if: steps.guard.outputs.skip != 'true'
         shell: bash

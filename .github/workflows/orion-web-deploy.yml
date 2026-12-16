@@ -388,6 +388,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Python packages the preview's gates import
+        # The same two the deploy job installs, for the same reason: Pillow and websocket-client are absent
+        # from the runner image, and check-launcher-scroll.py dies on 'No module named websocket' before
+        # anything is deployed. Measured on run 49911028059, the preview's first run with the token present:
+        # every gate green up to that one, then ModuleNotFoundError.
+        run: python3 -m pip install --quiet --disable-pip-version-check -r requirements.txt
       - name: Preview, with the gates and the read-back
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}

@@ -335,7 +335,14 @@ STAMP_RC=0
 # skip shipping while production served an older build.
 # The order is printed on every run, because the file's line numbers are not the order a run takes: a call inside a
 # function can be defined above the stamp and still run after it.
-echo "ship: order: prepare_and_gate has run, the stamp runs now"
+# Every generator that writes a deployed path runs here, immediately before the stamp, so the stamp describes the
+# tree that will actually ship. lang/index.json was the file that moved on 2026-12-16: 18,277 bytes at the pre-ship
+# check and 31,820 bytes after the stamp, which is a generated file being written after the id that describes it.
+# Nothing may write a deployed path after this point; the hash assertion below enforces it.
+python3 tools/lang_index.py
+python3 tools/provenance.py --lang-dir lang --index lang/index.json
+node tools/files-list.mjs
+echo "ship: order: generators have run, the stamp runs now"
 node tools/ci/tree-hashes.mjs > /tmp/ship-pre-stamp.txt
 ORION_SHIP=1 node tools/stamp-build-orion.mjs || STAMP_RC=$?
 node tools/ci/tree-hashes.mjs > /tmp/ship-post-stamp.txt

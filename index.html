@@ -8417,27 +8417,56 @@ setTimeout(()=>{
     load();
   },css:''});
 
+  /* The browser. One window holds several tabs, each with its own address and its own back and
+     forward trail, and the bar above them carries the three controls every browser has. A word that
+     is not an address becomes a search. The web build cannot put a page inside a page when the site
+     forbids it, so a page that refuses the frame is opened in a full browser tab instead, and the
+     note under the stage says so before anyone wonders. */
   registerApp({id:'browse',w:820,h:580,single:false,name:{en:'Browser',ar:'المتصفح'},render:function(win){
     var b=win.body,s=win.st;
-    b.innerHTML='<div class="bar"><input id="addr" type="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="'+esc(t('br_hint'))+'" value="'+esc(s.url||'')+'"><button id="go">'+esc(t('br_go'))+'</button>'+
-      '<button id="ext">'+esc(t('br_ext'))+'</button></div>'+
-      '<div class="stage"><iframe id="fr" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" allow="camera; microphone" onload="try{this.setAttribute(\'data-loaded\',\'1\');var s=this.closest(\'.app-browse\');if(s){var e=s.querySelector(\'.ext\');if(e)e.hidden=true}}catch(e){}" onerror="try{var s=this.closest(\'.app-browse\');if(s){var e=s.querySelector(\'.ext\');if(e)e.hidden=false}}catch(e){}"></iframe>'+
+    function fresh(u){return {url:u||'',hist:(u?[u]:[]),hi:(u?-0+0: -1)}}
+    if(!s.tabs||!s.tabs.length){s.tabs=[fresh(s.url||'')];s.act=0}
+    if(typeof s.act!=='number'||s.act>=s.tabs.length)s.act=0;
+    var T=s.tabs[s.act];
+    var CH='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+    var gBack=CH+'<path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
+    var gFwd=CH+'<path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
+    var gRel=CH+'<path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M19 4.6V8h-3.4"/></svg>';
+    var gNew=CH+'<path d="M12 6v12M6 12h12"/></svg>';
+    var gX=CH+'<path d="M7 7l10 10M17 7L7 17"/></svg>';
+    function title(tb){var u=tb.url||'';if(!u)return t('br_title');try{return u.replace(/^https?:\/\//,'').split('/')[0].replace(/^www\./,'')}catch(e){return u}}
+    b.innerHTML='<div class="btabs"><div class="btablist">'+
+        s.tabs.map(function(tb,i){return '<button class="btab'+(i===s.act?' on':'')+'" data-t="'+i+'"><span class="btl">'+esc(title(tb))+'</span><span class="btx" data-x="'+i+'" role="button" aria-label="'+esc(t('close'))+'">'+gX+'</span></button>'}).join('')+
+      '</div><button class="bic bnew" id="bnew" aria-label="'+esc(t('open'))+'">'+gNew+'</button></div>'+
+      '<div class="bbar"><button class="bic" id="bback">'+gBack+'</button><button class="bic" id="bfwd">'+gFwd+'</button><button class="bic" id="brel">'+gRel+'</button>'+
+      '<input id="addr" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="'+esc(t('br_hint'))+'" value="'+esc(T.url||'')+'">'+
+      '<button id="go" class="bgo">'+esc(t('br_go'))+'</button><button id="ext">'+esc(t('br_ext'))+'</button></div>'+
+      '<div class="stage"><iframe id="fr" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" allow="camera; microphone; fullscreen" src="'+esc(T.url||'about:blank')+'"></iframe>'+
       '<div class="ext" id="extbox" hidden><b>'+esc(t('br_ext_h'))+'</b><p>'+esc(t('br_ext_d'))+'</p><button id="ext2">'+esc(t('br_ext_btn'))+'</button></div></div>'+
       '<div class="note">'+esc(t('br_frame_note'))+'</div>';
     var fr=b.querySelector('#fr'),addr=b.querySelector('#addr'),box=b.querySelector('#extbox');
-    function openExt(){ if(s.url) window.open(s.url,'_blank','noopener') }
-    function go(){
-      var v=(addr.value||'').trim(); if(!v)return;
-      if(!/^https?:\/\//i.test(v))v='https://'+v;
-      s.url=v; box.hidden=true;
-      try{ fr.removeAttribute('data-loaded'); }catch(e){}
-      fr.src=v;
-    }
+    function isAddr(v){return /^[a-z]+:\/\//i.test(v)||(/^[^\s]+\.[a-z]{2,}([\/?#]|$)/i.test(v))}
+    function searchFor(q){return 'https://duckduckgo.com/?q='+encodeURIComponent(q)}
+    function push(u){T.url=u;T.hist=T.hist.slice(0,Math.max(0,T.hi+1));T.hist.push(u);T.hi=T.hist.length-1;load()}
+    function load(){box.hidden=true;try{fr.removeAttribute('data-loaded')}catch(e){};fr.src=T.url||'about:blank';
+      /* a page that cannot be fetched at all is a failure the frame cannot show: the probe decides */
+      try{fetch(T.url,{mode:'no-cors',cache:'no-store',credentials:'omit'}).catch(function(){box.hidden=false})}catch(e){}
+      var tl=b.querySelector('.btab.on .btl');if(tl)tl.textContent=title(T);addr.value=T.url||''}
+    function go(){var v=(addr.value||'').trim();if(!v)return;push(isAddr(v)?(/^[a-z]+:\/\//i.test(v)?v:'https://'+v):searchFor(v))}
+    function pick(i){if(i===s.act)return;s.act=i;win.render()}
+    function closeTab(i){s.tabs.splice(i,1);if(!s.tabs.length)s.tabs=[fresh('')];if(s.act>=s.tabs.length)s.act=s.tabs.length-1;else if(i<s.act)s.act--;win.render()}
+    b.querySelectorAll('[data-t]').forEach(function(x){x.onclick=function(e){if(e.target.closest('[data-x]'))return;pick(+x.dataset.t)}});
+    b.querySelectorAll('[data-x]').forEach(function(x){x.onclick=function(e){e.stopPropagation();closeTab(+x.dataset.x)}});
+    b.querySelector('#bnew').onclick=function(){s.tabs.push(fresh(''));s.act=s.tabs.length-1;win.render()};
+    b.querySelector('#bback').onclick=function(){if(T.hi>0){T.hi--;T.url=T.hist[T.hi];load()}};
+    b.querySelector('#bfwd').onclick=function(){if(T.hi<T.hist.length-1){T.hi++;T.url=T.hist[T.hi];load()}};
+    b.querySelector('#brel').onclick=function(){load()};
     b.querySelector('#go').onclick=go;
-    b.querySelector('#ext').onclick=openExt;
-    b.querySelector('#ext2').onclick=openExt;
+    b.querySelector('#ext').onclick=function(){if(T.url)window.open(T.url,'_blank','noopener')};
+    b.querySelector('#ext2').onclick=function(){if(T.url)window.open(T.url,'_blank','noopener')};
     addr.onkeydown=function(e){if(e.key==='Enter')go()};
-    if(s.url){addr.value=s.url; fr.src=s.url;}
+    fr.onload=function(){box.hidden=true;fr.setAttribute('data-loaded','1');var tl=b.querySelector('.btab.on .btl');if(tl)tl.textContent=title(T)};
+    if(T.url){addr.value=T.url}
   },css:''});
 
   registerApp({id:'media',w:640,h:420,single:false,name:{en:'Media player',ar:'مشغّل الوسائط'},render:function(win){
@@ -11724,7 +11753,7 @@ html[dir="rtl"] .term>.out>div:dir(rtl){text-align:right}
 .lgtext p{margin:0 0 10px}
 .lgtext ul,.lgtext ol{margin:0 0 10px;padding-inline-start:20px}
 .lgtext li{margin:0 0 5px}
-.lgtext a{color:var(--acc);text-decoration:none}
+.lgtext a{color:var(--ac);text-decoration:none}
 .lgtext a:hover{text-decoration:underline}
 .lgtext hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .lgtext code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(127,127,127,.14);padding:1px 4px;border-radius:4px}
@@ -11762,6 +11791,35 @@ html[dir="rtl"] .term>.out>div:dir(rtl){text-align:right}
 @media (max-width:560px){
   html[data-glass] .app-shot .clab, html[data-glass] .app-cam .clab{font-size:.76em;font-weight:600;letter-spacing:.02em;color:var(--tx2);padding:12px 14px 6px;border-top:1px solid var(--line)}
   html[data-glass] .app-shot .cnone, html[data-glass] .app-cam .cnone{padding:8px 14px 20px;font-size:.9em;color:var(--tx2)}
+}
+</style>
+<style id="inner9">
+/* The browser's own surface, in the system's direction: a tab strip on the pane, each tab a card that
+   sits proud of it, the active tab joined to the bar under it by its own fill and one hairline; then
+   the controls and the address in a band; the page below on the pane's own ground. Every measure comes
+   from the tokens the shell already carries, so both grounds and both languages follow. */
+.app-browse{background:var(--bg2);color:var(--tx)}
+.app-browse .btabs{display:flex;align-items:flex-end;gap:6px;padding:8px 8px 0;flex:0 0 auto;border-bottom:1px solid var(--line)}
+.app-browse .btablist{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.app-browse .btablist::-webkit-scrollbar{display:none}
+.app-browse .btab{display:flex;align-items:center;gap:8px;max-width:190px;min-width:96px;flex:0 0 auto;padding:7px 9px 8px;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;background:color-mix(in oklab,var(--tx) 5%,transparent);color:var(--tx2);font:inherit;font-size:.8em;cursor:pointer;position:relative;top:1px}
+.app-browse .btab .btl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+.app-browse .btab .btx{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;flex:0 0 auto;opacity:.7}
+.app-browse .btab .btx:hover{background:color-mix(in oklab,var(--tx) 14%,transparent);opacity:1}
+.app-browse .btab.on{background:var(--bg2);color:var(--tx);border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 1px 0 var(--bg2)}
+.app-browse .bic{display:grid;place-items:center;width:30px;height:30px;padding:0;flex:0 0 auto;border-radius:8px;background:transparent;border:1px solid transparent;color:var(--tx2);cursor:pointer}
+.app-browse .bic:hover{background:color-mix(in oklab,var(--tx) 10%,transparent);color:var(--tx)}
+.app-browse .bnew{margin:0 0 6px;border:1px solid var(--line)}
+.app-browse .bbar{display:flex;align-items:center;gap:6px;padding:8px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.app-browse .bbar input{flex:1 1 auto;min-width:0;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in oklab,var(--tx) 7%,transparent);color:var(--tx);font:inherit;font-size:.86em}
+.app-browse .bbar input:focus{outline:2px solid color-mix(in oklab,var(--ac) 55%,transparent);outline-offset:1px}
+.app-browse .bgo{height:30px;padding:0 12px;flex:0 0 auto;border-radius:999px;background:var(--ac);color:#fff;border:1px solid transparent;font:inherit;font-size:.86em;cursor:pointer}
+.app-browse #ext{height:30px;padding:0 10px;flex:0 0 auto;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--tx2);font:inherit;font-size:.82em;cursor:pointer}
+@media (max-width:560px){
+  .app-browse .bbar{flex-wrap:wrap;gap:6px 4px}
+  .app-browse .bbar input{order:-1;flex:1 1 100%;height:34px}
+  .app-browse #ext{display:none}
+  .app-browse .btab{min-width:84px;max-width:150px}
 }
 </style>
 </body>

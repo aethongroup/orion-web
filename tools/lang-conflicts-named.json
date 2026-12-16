@@ -1,36 +1,5 @@
 {
- "why": "Ninety keys where two products disagree and neither the surface nor the frequency can settle which word the language uses: af s3_p_geo is Lokalisasie in PRISM and Ligging in CORTEX, and knowing it renders on the permissions list beside Camera does not tell you which word Afrikaans uses for a permission's location. Picking by frequency would be a guess with a number attached. They are named here, per key, with both options and the source product, because a known issue left in a chat message is the same as unknown in a month. Any one a native reader settles lands as a fill and its line leaves this file. The ceiling only falls: 90, and it is the length of the list.",
- "ceiling": 2,
- "conflicts": [
-  {
-   "key": "upd_later",
-   "lang": "my",
-   "english": "Later",
-   "options": {
-    "နောက်မှ": [
-     "PRISM"
-    ],
-    "နောက်တော့": [
-     "CORTEX"
-    ]
-   },
-   "surface": "---- updates: check on launch and while open, offer reload in-app ---- > updBanner",
-   "how": "call site"
-  },
-  {
-   "key": "update_now",
-   "lang": "my",
-   "english": "Update now",
-   "options": {
-    "ယခု အပ်ဒိတ်လုပ်ရန်": [
-     "PRISM"
-    ],
-    "ယခု Update လုပ်ပါ။": [
-     "CORTEX"
-    ]
-   },
-   "surface": "---------- updates ---------- > renderUpdBox",
-   "how": "call site"
-  }
- ]
+ "why": "Ninety keys where two products disagree and neither the surface nor the frequency can settle which word the language uses: af s3_p_geo is Lokalisasie in PRISM and Ligging in CORTEX, and knowing it renders on the permissions list beside Camera does not tell you which word Afrikaans uses for a permission's location. Picking by frequency would be a guess with a number attached. They are named here, per key, with both options and the source product, because a known issue left in a chat message is the same as unknown in a month. Any one a native reader settles lands as a fill and its line leaves this file. The ceiling only falls: 90, and it is the length of the list. Two lines left on 2026-12-17: my upd_later and update_now were filled from the option the pack already used for the same word, so the conflict is settled in the pack rather than named here, and the ceiling fell to the length of the list.",
+ "ceiling": 0,
+ "conflicts": []
 }

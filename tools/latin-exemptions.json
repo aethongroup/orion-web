@@ -313,6 +313,47 @@
     "UEFI",
     "BIOS"
    ]
+  },
+  "shell_app_names_and_scheme": {
+   "reason": "The shell's own app names and the https scheme stay Latin in every pack: they are the words on the dock and in the Files window title, and a pack that transliterates them stops matching the app it names. https is a protocol name, not prose.",
+   "tokens": [
+    "Files",
+    "Terminal",
+    "Terminal:",
+    "https",
+    "https.",
+    "Store",
+    "Power Menu"
+   ]
+  },
+  "ui_and_web_technical_terms": {
+   "reason": "The shell's technical nouns and the browser APIs it names stay Latin inside a translated sentence: a pack that invents its own word for backdrop blur, local storage or safe mode stops matching the settings page it describes and the developer looking it up. Ordinary UI words (Settings, Files list, dock label) are still translated. In Georgian, Armenian, Malayalam, Mongolian, Tajik and Kurdish the case ending attaches to a Latin name with a hyphen (https-ით, Files-ից, Files-ൽ, dock-ს), so the token is the name plus a native suffix and the suffix is not English.",
+   "tokens": [
+    "backdrop blur",
+    "backdrop",
+    "blur",
+    "local storage",
+    "storage",
+    "safe mode",
+    "safe",
+    "mode",
+    "snapshot",
+    "Snapshot",
+    "workspace",
+    "dock",
+    "grid",
+    "widget",
+    "shell",
+    "manifest",
+    "build",
+    "Super",
+    "PID",
+    "Deflate",
+    "https-",
+    "Files-",
+    "Terminal-",
+    "dock-"
+   ]
   }
  },
  "_not_exempt": {

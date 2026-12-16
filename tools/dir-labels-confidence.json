@@ -77,6 +77,27 @@
    "pack": "الفيديوهات",
    "csv": "مقاطع الفيديو",
    "reason": "ORION already names Videos this way in lang/ar.json. Consistency inside the product beats matching an external OS, so the pack's word wins and the CSV value is recorded here rather than landed."
+  },
+  {
+   "lang": "ku",
+   "key": "dir_documents",
+   "pack": "بەڵگەنامەکان",
+   "csv": "Belge",
+   "reason": "The record's Kurmanji value is in Latin letters and this pack is Sorani in Arabic script, which is why the row was rejected in the first place. The pack's own Sorani word is kept: a Kurdish folder name in the wrong alphabet looks finished and is worse than an English one."
+  },
+  {
+   "lang": "ku",
+   "key": "dir_downloads",
+   "pack": "داگرتنەکان",
+   "csv": "Dakêşan",
+   "reason": "The record's Kurmanji value is in Latin letters and this pack is Sorani in Arabic script, which is why the row was rejected in the first place. The pack's own Sorani word is kept: a Kurdish folder name in the wrong alphabet looks finished and is worse than an English one."
+  },
+  {
+   "lang": "ku",
+   "key": "dir_pictures",
+   "pack": "وێنەکان",
+   "csv": "Wêne",
+   "reason": "The record's Kurmanji value is in Latin letters and this pack is Sorani in Arabic script, which is why the row was rejected in the first place. The pack's own Sorani word is kept: a Kurdish folder name in the wrong alphabet looks finished and is worse than an English one."
   }
  ],
  "counts": {
@@ -92,20 +113,14 @@
   {
    "lang": "ku",
    "keys": [
-    "dir_documents",
-    "dir_pictures",
-    "dir_downloads",
     "dir_music",
     "dir_videos"
    ],
    "record_values": [
-    "Belge",
-    "Wêne",
-    "Dakêşan",
     "Muzîk",
     "Vîdyo"
    ],
-   "reason": "The record supplies Kurmanji in Latin letters and this pack is Sorani in Arabic script - the same mismatch that made four Kurdish fills be taken back out on 2026-12-09. Nothing landed: the five rows stay gaps until the language agent writes them in the pack's own script. A Kurdish folder name in the wrong alphabet is worse than an English one, because it looks finished."
+   "reason": "Same alphabet mismatch as the rest of the row. These two were not in the 2026-12-17 pass that wrote the other three in Sorani, so they stay gaps until a native reader writes them, rather than taking a Latin Kurmanji word in a Sorani pack."
   }
  ],
  "records": [
@@ -1083,5 +1098,22 @@
    "note": "Maltese keeps Desktop and Proġetti, which is the Maltese convention but reads as an oversight in a diff. Recorded as a loan and listed for a native reader."
   }
  ],
- "why": "2026-12-09: he dir_home recorded here as the pointed form; the pack is now unpointed (v418 Hebrew niqqud strip), so the record follows the pack. Yiddish entries are untouched."
+ "why": "2026-12-09: he dir_home recorded here as the pointed form; the pack is now unpointed (v418 Hebrew niqqud strip), so the record follows the pack. Yiddish entries are untouched.",
+ "resolved": [
+  {
+   "lang": "ku",
+   "keys": [
+    "dir_documents",
+    "dir_downloads",
+    "dir_pictures"
+   ],
+   "written": [
+    "بەڵگەنامەکان",
+    "داگرتنەکان",
+    "وێنەکان"
+   ],
+   "date": "2026-12-17",
+   "reason": "The rejection was about the alphabet, not the words: the record supplies Kurmanji in Latin letters and this pack is Sorani in Arabic script. The three folder names are now written in the pack's own Sorani script, so the rows are no longer gaps and the rejection has done its job. dir_music and dir_videos stay out because they were not in this pass."
+  }
+ ]
 }

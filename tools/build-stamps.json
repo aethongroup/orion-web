@@ -1421,6 +1421,20 @@
    "build": "b6fec2e94650",
    "by": "deploy",
    "at": "2026-12-16T20:44:05.078Z"
+  },
+  {
+   "n": 611,
+   "build": "dc35a301906a",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-16T21:15:42.623Z"
+  },
+  {
+   "n": 612,
+   "build": "dc35a301906a",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-16T21:15:46.138Z"
   }
  ]
 }

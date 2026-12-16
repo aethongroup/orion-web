@@ -14,7 +14,7 @@
 "a_notes": "Notes",
 "a_pdf": "PDF viewer",
 "a_prod": "Product",
-  "prod_none": "This window shows a product. Open one from the Store.",
+"prod_none": "This window shows a product. Open one from the Store.",
 "a_set": "Settings",
 "a_shot": "Screenshot",
 "a_store": "Store",
@@ -361,8 +361,8 @@
 "m_charging": "charging",
 "m_cores": "CPU cores",
 "m_cpu": "UI load (event loop delay)",
-  "m_ms": "{n} ms",
-  "m_ms_max": "max {n} ms",
+"m_ms": "{n} ms",
+"m_ms_max": "max {n} ms",
 "m_disk": "Disk",
 "m_disk_used": "Used by ORION",
 "m_end": "End",
@@ -1093,5 +1093,7 @@
 "ab_req_boot": "UEFI or Legacy BIOS with Secure Boot",
 "ab_build": "Build",
 "s3_dockstyle": "Dock style",
-"s3_runstyle": "Running app marker"
+"s3_runstyle": "Running app marker",
+"seed_week_name": "Week",
+"seed_week_body": "Sunday  - shell and settings\nMonday  - apps\nTuesday - problems register fixes\nWednesday - languages pass\n"
 }

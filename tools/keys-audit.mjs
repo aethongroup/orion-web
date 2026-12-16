@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+/* Every key the shell asks for, and whether English carries it.
+ *
+ * The gates already refuse a tree where a t('literal') or a registration key is missing from en.json.
+ * This prints the same question as a list rather than as a pass, because the ISO build's fetch step
+ * repairs missing keys inside the build and the size of that repair is the number that matters: if a
+ * key the shell asks for is not in en.json, no pack can ever carry it, and the fetch fills it with
+ * English on every build forever.
+ *
+ *   node tools/keys-audit.mjs [--html index.html] [--lang lang]
+ *
+ * Prints, in this order:
+ *   1. keys asked for by the shell and absent from en.json, one per line, with file:line and the call;
+ *   2. how many keys were scanned, split by how they arrive (literal, registration, plural family);
+ *   3. en.json keys that at least one pack does not carry, with how many packs lack them - the other
+ *      direction, which is the size of the translation job rather than a defect in the shell.
+ */
+import fs from 'fs';
+import path from 'path';
+
+const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i >= 0 ? process.argv[i + 1] : d; };
+const HTML = arg('html', 'index.html');
+const LANGDIR = arg('lang', 'lang');
+if (!fs.existsSync(HTML) || !fs.existsSync(path.join(LANGDIR, 'en.json'))) {
+  console.error(`keys-audit: could not run: missing ${HTML} or ${LANGDIR}/en.json`);
+  process.exit(2);
+}
+const src = fs.readFileSync(HTML, 'utf8');
+const en = JSON.parse(fs.readFileSync(path.join(LANGDIR, 'en.json'), 'utf8'));
+const lineAt = (pos) => src.slice(0, pos).split('\n').length;
+
+const asked = [];   // {key, line, how, call}
+
+/* 1. t('literal') - the commonest form, and the one a missing key breaks outright. */
+for (const m of src.matchAll(/\bt\(\s*(['"])([^'"\\]{1,80})\1\s*\)/g)) {
+  asked.push({ key: m[2], line: lineAt(m.index), how: 'literal', call: "t('" + m[2] + "')" });
+}
+
+/* 2. keys that arrive as registration data. Each Settings helper takes its key as argument 3 and its
+ *    description, where it has one, as the last argument. The first argument is a state id (s_apps,
+ *    s_win), not a translation key, and treating it as one is how a naive scan invents findings. */
+const HELPERS = ['tg', 'seg', 'rng', 'btn', 'info', 'custom', 'note'];
+const splitArgs = (call) => {
+  const args = []; let cur = '', d = 0, q = null;
+  for (const ch of call) {
+    if (q) { cur += ch; if (ch === q) q = null; continue; }
+    if (ch === "'" || ch === '"') { q = ch; cur += ch; continue; }
+    if ('([{'.includes(ch)) d++;
+    if (')]}'.includes(ch)) d--;
+    if (ch === ',' && d === 0) { args.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  args.push(cur.trim());
+  return args;
+};
+for (const h of HELPERS) {
+  const re = new RegExp(`(^|[^A-Za-z0-9_.$])${h}\\(`, 'g');
+  for (const m of src.matchAll(re)) {
+    const at = m.index + m[1].length;
+    let i = at + h.length + 1, depth = 1, q = null;
+    while (i < src.length && depth) {
+      const ch = src[i];
+      if (q) { if (ch === '\\') i++; else if (ch === q) q = null; }
+      else if (ch === "'" || ch === '"') q = ch;
+      else if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+      i++;
+    }
+    const args = splitArgs(src.slice(at + h.length + 1, i - 1));
+    const cand = [];
+    if (args.length > 2) cand.push(args[2]);
+    if (args.length > 5) cand.push(args[args.length - 1]);
+    for (const a of cand) {
+      const mm = /^(['"])([A-Za-z0-9_]+)\1$/.exec(a);
+      if (!mm) continue;
+      asked.push({ key: mm[2], line: lineAt(at), how: 'registration', call: `${h}(... '${mm[2]}' ...)` });
+    }
+  }
+}
+
+/* 3. plural families: cph(n,'family') and tn('pl_...') read plf_<family>_<category>. The family is not
+ *    a key, so it is reported separately rather than counted as a missing key. */
+const families = new Set();
+for (const m of src.matchAll(/cph\(\s*[^,]+,\s*(['"])([a-z_]+)\1\s*\)/g)) families.add(m[2]);
+for (const m of src.matchAll(/['"]plf_([a-z_]+)_(?:zero|one|two|few|many|other)['"]/g)) families.add(m[1]);
+
+const enKeys = new Set(Object.keys(en).filter((k) => typeof en[k] === 'string' && en[k].trim()));
+const uniq = new Map();
+for (const a of asked) if (!uniq.has(a.key)) uniq.set(a.key, a);
+
+const missing = [...uniq.values()].filter((a) => !enKeys.has(a.key)).sort((x, y) => x.line - y.line);
+/* The asked-for set is the list another lane should refuse on: the keys the shell actually asks for, not
+   every key English defines. Writing it here means the ISO build can be gated on what the shell uses, and a
+   family nobody has written yet cannot make its refusal permanent. */
+const writeIdx = process.argv.indexOf('--write-asked');
+if (writeIdx >= 0) {
+  const out = process.argv[writeIdx + 1] || 'tools/asked-for-keys.json';
+  const list = [...uniq.keys()].sort();
+  fs.writeFileSync(out, JSON.stringify({ note: 'Every key the shell asks for: t(\'literal\') keys and the keys handed to tg, seg, rng, btn, info, custom and note as data. Written by tools/keys-audit.mjs --write-asked. A lane that fills missing keys should gate on this list rather than on every key en.json defines.', keys: list }, null, 1) + '\n');
+  console.log('wrote ' + list.length + ' asked-for keys to ' + out);
+}
+
+console.log('== keys the shell asks for that lang/en.json does not carry ==');
+if (!missing.length) console.log('none');
+for (const a of missing) console.log(`${HTML}:${a.line}\t${a.key}\t${a.how}\t${a.call}`);
+
+const byHow = {};
+for (const a of uniq.values()) byHow[a.how] = (byHow[a.how] || 0) + 1;
+console.log('');
+console.log(`== scanned ==\n${uniq.size} distinct keys asked for (${Object.entries(byHow).map(([k, v]) => `${k} ${v}`).join(', ')}), ${families.size} plural families (${[...families].sort().join(', ')}), ${enKeys.size} keys English defines`);
+
+/* 4. the other direction: English keys a pack does not carry. This is the translation job, not a defect. */
+const packs = {};
+for (const f of fs.readdirSync(LANGDIR)) {
+  if (!f.endsWith('.json') || f === 'index.json' || f === 'en.json') continue;
+  try { packs[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(LANGDIR, f), 'utf8')); } catch { /* an unreadable pack is the pack check's problem */ }
+}
+const lack = new Map();
+for (const [code, d] of Object.entries(packs)) {
+  for (const k of enKeys) if (!(k in d)) lack.set(k, (lack.get(k) || 0) + 1);
+}
+const worst = [...lack.entries()].sort((a, b) => b[1] - a[1]);
+console.log('');
+console.log(`== English keys some pack does not carry ==\n${worst.length} keys are absent from at least one of ${Object.keys(packs).length} packs, ${worst.reduce((n, [, c]) => n + c, 0)} cells in all`);
+for (const [k, c] of worst.slice(0, 40)) console.log(`${k}\t${c} pack(s)`);
+if (worst.length > 40) console.log(`... ${worst.length - 40} more`);
+
+/* A gate, not a report: a key the shell asks for and English does not carry can only ever render as a
+   gap, so the exit code says so. */
+if (missing.length) {
+  console.log('');
+  console.log(`FAIL: ${missing.length} key(s) asked for and not defined in English.`);
+  process.exit(1);
+}

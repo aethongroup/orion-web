@@ -438,6 +438,76 @@
    "key": "dir_desktop",
    "token": "Desktop",
    "reason": "recorded loan: the language keeps the English word for this folder, and the record in tools/dir-labels-confidence.json says so. A loan that is written down is not a miss; it stays visible here rather than being counted as untranslated prose"
+  },
+  {
+   "lang": "pl",
+   "key": "icf_w18_n",
+   "token": "Gradient",
+   "class": "loan",
+   "reason": "recorded loan: gradient is the standard technical term for this fill in this language, the word a designer there writes, and the pack already carries it in the icf_1_* cells. It is here so the survivors count measures untranslated prose rather than a shared technical term"
+  },
+  {
+   "lang": "ro",
+   "key": "icf_w18_n",
+   "token": "Gradient",
+   "class": "loan",
+   "reason": "recorded loan: gradient is the standard technical term for this fill in this language, the word a designer there writes, and the pack already carries it in the icf_1_* cells. It is here so the survivors count measures untranslated prose rather than a shared technical term"
+  },
+  {
+   "lang": "ro",
+   "key": "icf_w18_d",
+   "token": "Gradient",
+   "class": "loan",
+   "reason": "recorded loan: gradient is the standard technical term for this fill in this language, the word a designer there writes, and the pack already carries it in the icf_1_* cells. It is here so the survivors count measures untranslated prose rather than a shared technical term"
+  },
+  {
+   "lang": "da",
+   "key": "icf_w18_d",
+   "token": "under",
+   "class": "loan",
+   "reason": "Scandinavian preposition, same spelling as English: \"under\" is the Danish, Norwegian and Swedish word that puts the dot texture under the glyph, so nothing English survives in this cell"
+  },
+  {
+   "lang": "no",
+   "key": "icf_w18_d",
+   "token": "under",
+   "class": "loan",
+   "reason": "Scandinavian preposition, same spelling as English: \"under\" is the Danish, Norwegian and Swedish word that puts the dot texture under the glyph, so nothing English survives in this cell"
+  },
+  {
+   "lang": "sv",
+   "key": "icf_w18_d",
+   "token": "under",
+   "class": "loan",
+   "reason": "Scandinavian preposition, same spelling as English: \"under\" is the Danish, Norwegian and Swedish word that puts the dot texture under the glyph, so nothing English survives in this cell"
+  },
+  {
+   "lang": "no",
+   "key": "ap_glass",
+   "token": "Glass",
+   "class": "loan",
+   "reason": "Norwegian spells the glass skin \"Glass\"; the English word and the Norwegian word are the same five letters, and the Norwegian one is the word a reader expects for that material"
+  },
+  {
+   "lang": "sv",
+   "key": "ap_taskbar_position",
+   "token": "position",
+   "class": "loan",
+   "reason": "Swedish says \"position\" for where the taskbar sits, spelled exactly as the English word; it is the Swedish term, not untranslated English"
+  },
+  {
+   "lang": "da",
+   "key": "ap_start_from",
+   "token": "Start",
+   "class": "loan",
+   "reason": "Danish says \"Start fra\" for this control; \"start\" is the Danish verb and the English word at once, and the Danish one is what a reader expects"
+  },
+  {
+   "lang": "no",
+   "key": "ap_start_from",
+   "token": "Start",
+   "class": "loan",
+   "reason": "Norwegian says \"Start fra\" for this control; \"start\" is the Norwegian verb and the English word at once, and the Norwegian one is what a reader expects"
   }
  ]
 }

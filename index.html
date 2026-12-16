@@ -276,7 +276,20 @@ html.light .inp{background:rgba(255,255,255,.7)}
 .rz.br:after,.rz.bl:after{content:"";position:absolute;bottom:7px;width:12px;height:12px;border-bottom:2px solid var(--tx2);opacity:.7}
 .rz.br:after{right:7px;border-right:2px solid var(--tx2);border-radius:0 0 4px 0}
 .rz.bl:after{left:7px;border-left:2px solid var(--tx2);border-radius:0 0 0 4px}
-/* launcher */
+
+
+/* On a desktop the window sits inside a work area, and six pixels of overhang past the frame is a comfortable grab
+   with a mouse. On a phone the window is at the viewport edge, so the same six pixels are off the screen and the
+   left handle is half ungrabbable - measured by check-clipping at 320x568 and 360x740: div.rz left=-6 right=10 and
+   left=-5 right=9. Below the phone breakpoint the handles sit flush inside the frame instead. */
+@media (max-width:520px){
+.rz.r{right:0}
+.rz.l{left:0}
+.rz.b{bottom:0}
+.rz.br,.rz.bl{bottom:0}
+.rz.br{right:0}
+.rz.bl{left:0}
+}/* launcher */
 #launcher{position:absolute;inset:0;z-index:9500;background:rgba(5,7,14,.55);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);display:flex;flex-direction:column;align-items:center;padding:calc(var(--topbar) + 24px + var(--sa-t)) 16px 90px}
 #launcher .sb{width:min(420px,100%)}
 .lgrid{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 8px;width:min(560px,100%);overflow:auto}

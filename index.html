@@ -8697,7 +8697,9 @@ setTimeout(()=>{
         /* a row whose description is its own name says it twice - "الطرفية" over "الطرفية" - which reads
            as a copy-paste fault rather than as a description. The description only appears when it adds
            something the name did not already say. */
-        if(desc===nm)desc='';
+        /* the comparison ignores case: English ships "Text Editor" as the name and "Text editor" as the
+           description, so an exact match left the row saying the same words twice. */
+        if(desc.trim().toLowerCase()===nm.trim().toLowerCase())desc='';
         var on=pins.indexOf(id)>=0;
         return '<div class="sr"><div class="sic">'+appIcon(id)+'</div>'+
           '<div class="smd"><b>'+esc(nm)+'</b><span>'+esc(desc)+'</span></div>'+

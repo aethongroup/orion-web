@@ -10502,7 +10502,14 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
   function hostName(){try{return (S.disk&&S.disk.host)||'orion-pc'}catch(e){return 'orion-pc'}}
 
   wrap.addEventListener('scroll',moreBelow,{passive:true});
-  sb.oninput=function(){q=sb.value;draw()};
+  /* v611: one search, one behaviour. The field no longer filters the panel it sits in: typing in it
+     hands the text to the search overlay, and the overlay is the only place results appear. The
+     panel keeps its look, its field, its Esc badge and its tiles, and the launcher's list stays
+     whole underneath. The filter branch in draw() stays where it is rather than being deleted: the
+     overlay searches a superset of what that branch searched (apps, settings, files, notes,
+     windows), so nothing it could find has been lost. isComposing is skipped so an Arabic word is
+     handed over once, whole, at the end of composition instead of a letter at a time. */
+  sb.oninput=function(e){if(e&&e.isComposing)return;var v=sb.value;if(!v.trim())return;openSearch(v)};
   sb.onkeydown=function(e){
    if(e.key==='Escape'){e.stopPropagation();closeLauncher();return}
    if(e.key==='Enter'){var f=wrap.querySelector('[data-a],[data-note],[data-lucid]');if(f)f.click();return}

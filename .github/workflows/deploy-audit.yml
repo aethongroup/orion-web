@@ -40,6 +40,27 @@ jobs:
         with:
           # a real history, so the series commit can be rebased onto whatever landed while the audit ran
           fetch-depth: 0
+      - name: The series is not already silent
+        id: silent
+        # A monitor whose only failure mode is silence needs something that notices the silence. This reads
+        # the newest line before anything else runs and records how old it is; the last step turns that into
+        # a red run. It is measured here, at the start, so the number describes the gap this run inherited
+        # rather than the line this run is about to write.
+        run: |
+          set -euo pipefail
+          newest="$(tail -1 tools/deploy-audit-series.txt)"
+          stamp="$(printf '%s' "$newest" | cut -d' ' -f1)"
+          if ! then_s="$(date -d "$stamp" +%s 2>/dev/null)"; then
+            echo "SILENT SERIES: the newest line's timestamp '$stamp' cannot be parsed, so the age of the series is unknown"
+            echo "age_m=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Minutes, not hours: an integer hour count truncates 2h34m to 2 and a two-hour threshold then
+          # never fires, which is the kind of guard that reports clean on the gap it was built for.
+          age_m=$(( ( $(date +%s) - then_s ) / 60 ))
+          echo "newest line: $stamp (${age_m} minutes old)"
+          echo "age_m=$age_m" >> "$GITHUB_OUTPUT"
+
       - name: The token this needs is present
         run: |
           set -e
@@ -75,8 +96,33 @@ jobs:
           git config user.email 'build@datumhq.pages.dev'
           git add tools/deploy-audit-series.txt
           git commit -q -m "audit: $(printf '%s' "$line" | cut -c1-19) from run ${GITHUB_RUN_ID}" -m "$(printf '%s' "$line" | cut -d' ' -f2-)"
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          # The push races every other thing that lands on main, and a rejected push used to end the run
+          # with the line already committed on a runner that then died - three hours of silence on
+          # 2026-12-16, which is exactly the shape this loop exists to remove. Bounded, with a fresh
+          # rebase each time, and a loud exit when the attempts run out.
+          pushed=0
+          for attempt in 1 2 3 4; do
+            git fetch -q origin "${GITHUB_REF_NAME}"
+            git rebase --autostash "origin/${GITHUB_REF_NAME}" >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; echo "rebase attempt ${attempt} conflicted"; sleep $((attempt * 3)); continue; }
+            if git push -q origin "HEAD:${GITHUB_REF_NAME}" 2>/tmp/push.err; then pushed=1; break; fi
+            echo "push attempt ${attempt} rejected: $(tail -1 /tmp/push.err)"
+            sleep $((attempt * 3))
+          done
+          [ "$pushed" = 1 ] || { echo 'COULD-NOT-RUN: the series line could not be pushed after 4 attempts'; exit 3; }
+          echo "series line pushed on attempt ${attempt}"
+
+      - name: The series was not silent before this run
+        if: always()
+        # The line for this run is written by now, so a red here reports the gap without leaving one: the
+        # next run starts from a fresh line. A gap that is only visible to whoever happens to read the file
+        # is a gap that is found hours later by eye, which is how this one was found.
+        run: |
+          age='${{ steps.silent.outputs.age_m }}'
+          if [ -n "$age" ] && [ "$age" -gt 120 ]; then
+            echo "SILENT SERIES: the newest line was $((age / 60))h$((age % 60))m old when this run started. This run has written one, so the series is current again, but the time before it is a gap and the steps above are where the reason will be."
+            exit 1
+          fi
+          echo "the series was ${age:-unknown} minutes old when this run started"
 
       - name: The audit's verdict
         if: always()

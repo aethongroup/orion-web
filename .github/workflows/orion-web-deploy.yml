@@ -248,15 +248,28 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # A workflow's own GITHUB_TOKEN is scoped to THIS repository and cannot POST a
+          # dispatch to another one. Every dispatch from this step was refused for that reason
+          # and the refusal was swallowed, so the pin fell back to the three-hourly tick and
+          # nobody knew: on 2026-12-16 the site served v577 while the image pinned v572. The
+          # secret below is a token that can reach aethongroup/orion-os (Actions: write there);
+          # until it exists this falls back to GITHUB_TOKEN and says so.
+          GH_TOKEN: ${{ secrets.ORION_OS_DISPATCH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
-          if gh api -X POST "repos/aethongroup/orion-os/dispatches" \
+          # Not fatal: a dispatch that cannot be sent must not fail a deploy that already
+          # shipped. But it is not silent either - the reason goes in the log, because a pin
+          # that stops following the site is invisible until somebody compares two builds.
+          if out=$(gh api -X POST "repos/aethongroup/orion-os/dispatches" \
                -f event_type=shell-deployed \
-               -f "client_payload[sha]=$(git rev-parse HEAD)" >/dev/null 2>&1; then
+               -f "client_payload[sha]=$(git rev-parse HEAD)" 2>&1); then
             echo "dispatched shell-deployed to aethongroup/orion-os"
           else
             echo "NOTE: could not dispatch shell-deployed to aethongroup/orion-os; the pin will move at the next three-hourly tick instead"
+            echo "the API said: ${out}"
+            if [ -z "${ORION_OS_DISPATCH_TOKEN:-}" ]; then
+              echo "and ORION_OS_DISPATCH_TOKEN is not set in this repository, so this used GITHUB_TOKEN, which cannot reach another repository"
+            fi
           fi
 
       - name: The commit that was pushed is in the history that shipped

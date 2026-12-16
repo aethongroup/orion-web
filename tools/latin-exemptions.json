@@ -306,6 +306,13 @@
     "online",
     "boost"
    ]
+  },
+  "firmware_and_boot_names": {
+   "reason": "firmware interface and boot-mode names: they are printed in Latin on the machine's own setup screen, so an Arabic sentence about them keeps the two names and translates the rest",
+   "tokens": [
+    "UEFI",
+    "BIOS"
+   ]
   }
  },
  "_not_exempt": {

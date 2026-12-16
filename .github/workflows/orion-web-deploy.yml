@@ -218,14 +218,22 @@ jobs:
           # A could-not-measure is neither a pass nor a red, and it must not be read as either. Since
           # 2026-12-16 the ship stops before the tag when a measurement could not run: the bytes are live at
           # the deployment it names, no tag is written, and the build is not named as shipped (see
-          # tools/tests/ship-unmeasured.sh, which fails if the tag moves back above that branch). The step
-          # carries the reason as a warning rather than a red, but the warning says what is true: nothing
-          # was named, and this run is not a completed ship.
+          # tools/tests/ship-unmeasured.sh, which fails if the tag moves back above that branch).
+          # Red, not a green with a warning: a run that cannot say what it shipped has not finished
+          # shipping, and the run's conclusion is a claim about the ship. The message names which of the
+          # two states it is, because they need different reactions - bytes live and untagged is a site
+          # serving a build nothing names, while nothing uploaded is a deploy that never happened.
+          outcome="${RUNNER_TEMP:-/tmp}/ship-outcome"
+          rm -f "$outcome"
           rc=0
-          sh tools/ship.sh || rc=$?
+          SHIP_OUTCOME_FILE="$outcome" sh tools/ship.sh || rc=$?
           if [ "$rc" = 3 ]; then
-            echo "::warning::ship ended as could-not-measure: the bytes are live at the deployment it named and NO TAG WAS WRITTEN, because one measurement was never taken (see the COULD-NOT-RUN lines above). This run is not a completed ship."
-            exit 0
+            if [ -s "$outcome" ]; then
+              echo "::error::ship ended as could-not-measure: the bytes ARE LIVE AND UNTAGGED at $(cat "$outcome"), because one measurement was never taken (see the COULD-NOT-RUN lines above). The site serves this build and no tag names it."
+            else
+              echo "::error::ship ended as could-not-measure BEFORE anything was uploaded: NOTHING WAS DEPLOYED and nothing was tagged (see the COULD-NOT-RUN lines above)."
+            fi
+            exit 3
           fi
           exit "$rc"
 

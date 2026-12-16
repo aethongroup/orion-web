@@ -41,12 +41,20 @@ else
     printf '%s\n' "$block"
     echo 'echo "NO-EXIT: the branch fell through without exiting"'
   } > "$tmp"
-  out=$(sh "$tmp" 2>&1); rc=$?
+  outcome=$(mktemp); rm -f "$outcome"
+  out=$(SHIP_OUTCOME_FILE="$outcome" sh "$tmp" 2>&1); rc=$?
   rm -f "$tmp"
   [ "$rc" = 3 ] || say_fail "the could-not-measure branch exited $rc, not 3"
   case "$out" in *"NO-EXIT"*) say_fail "the could-not-measure branch did not exit";; esac
   case "$out" in *"done:"*) say_fail "the could-not-measure branch still reports a completed ship";; esac
   case "$out" in *"no tag"*) : ;; *) say_fail "the could-not-measure branch does not say it wrote no tag";; esac
+  # the caller tells "live and untagged" from "nothing uploaded" by this file, so it has to name the deployment
+  if [ ! -s "$outcome" ]; then
+    say_fail "the could-not-measure branch wrote no outcome file, so a caller cannot tell it from a ship that uploaded nothing"
+  else
+    case "$(cat "$outcome")" in bytes-live-untagged\ https://*) : ;; *) say_fail "the outcome file says '$(cat "$outcome")', not the deployment it left live";; esac
+  fi
+  rm -f "$outcome"
 fi
 
 if [ "$fail" = 0 ]; then echo "PASS: an unmeasured ship names its deployment, writes no tag, and exits 3"; fi

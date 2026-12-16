@@ -504,6 +504,10 @@ if [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || [ "${UNMEASURED_API:-0}" = 1 ]; then
   fi
   echo "ship: the bytes at $DEPLOY are live and verify-live passed, but this run did not measure what they"
   echo "      do, so it writes no tag and claims no completed ship. This is not a pass and not a red."
+  # The caller has to be able to tell "live and untagged" from "nothing uploaded", because the two need
+  # different reactions. The file is written outside the tree on purpose: ship.sh refuses a tree holding
+  # a file no commit names, and the next run would refuse this one's leavings.
+  printf 'bytes-live-untagged %s\n' "$DEPLOY" > "${SHIP_OUTCOME_FILE:-${TMPDIR:-/tmp}/ship-outcome}" 2>/dev/null || true
   beat "could-not-measure: live at $DEPLOY, no tag"
   exit 3
 fi

@@ -242,10 +242,16 @@ jobs:
           DIRTY=$(git status --porcelain)
           if [ -z "$DIRTY" ]; then echo "clean: every file here is the commit's"; else echo "not the commit:"; printf '%s\n' "$DIRTY"; fi
       - name: Ship - gates, upload, live proof, deployment record, tag, push
+        id: ship
         if: steps.guard.outputs.skip != 'true'
         shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          # verify-live --from-host reads CF_API_TOKEN, and this step only ever passed the same secret as
+          # CLOUDFLARE_API_TOKEN. So the from-host proof could not run, the ship called that could-not-measure,
+          # and it wrote no tag: on 2026-12-17 that left v622, v623 and v624 live on the host and named by
+          # nothing, while the run's own log said "verify-live: ok". One name, one line.
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           ORION_SHIP_DETACHED: '1'
           # The gates run python that would otherwise write __pycache__ beside itself, and ship.sh
           # refuses a tree holding files no commit names - it uploads the directory, so an unnamed
@@ -368,7 +374,14 @@ jobs:
             echo "      so what is live does not contain the push this run was created for."
             exit 1
           fi
-          echo "shipped $HEAD_SHA, a descendant of the pushed $GITHUB_SHA"
+          # "shipped" is a claim about the ship step, not about this one. On 2026-12-17 the ship ended as
+          # could-not-measure - bytes live, no tag - and this line still said "shipped", which is the one
+          # sentence a reader would take as the run's own verdict. A pushed tree is not a shipped build.
+          if [ "${{ steps.ship.outcome }}" = "success" ]; then
+            echo "shipped $HEAD_SHA, a descendant of the pushed $GITHUB_SHA"
+          else
+            echo "PUSHED, NOT SHIPPED: $HEAD_SHA is a descendant of the pushed $GITHUB_SHA, and the ship step ended '${{ steps.ship.outcome }}' - see its message for whether anything was uploaded and whether a tag was written"
+          fi
           echo "build  $(node -e 'process.stdout.write(require("./version.json").build)')"
           echo "record $(cat build.json | tr -d '\n')"
 

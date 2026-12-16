@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="c38c543261be">
+<meta name="build" content="3361fd4287ed">
 <meta name="stamp" content="orion-web-v582">
 <title>ORION by DATUM</title>
 <script>/* A language switch reloads the page. That reload is not a boot, and a person changing a
@@ -4830,19 +4830,26 @@ function progBundled(){
  fetch(url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(doc){
   let arr=(doc&&Array.isArray(doc.programs))?doc.programs:(Array.isArray(doc)?doc:null);
   if(!arr)throw new Error('no programs list');
-  let n=0;
+  let n=0,skipped=0;
+  /* A registry row copied from the image is a claim about a machine, and this build is not that machine:
+     nothing in it can exec a Linux binary. So a row becomes a tile only when the shell already has a
+     surface the tile can open - a product with its own window. Every other row is a program that cannot
+     start here, and a tile that cannot start its program is a promise the first screen must not make.
+     Where the image's own apps.d exists, progScan reads that instead and every real program keeps its tile. */
   arr.forEach(function(j){
    if(!j||!j.id||typeof j.id!=='string'||!j.id)return;
    if(APPDEF[j.id])return;
+   let prod=null;try{prod=prodById(j.id)||null}catch(e){prod=null}
+   if(!prod){skipped++;return}
    try{L.en[j.id]=j.name_en||j.name_ar||j.id;L.ar[j.id]=j.name_ar||j.name_en||j.id}catch(e){}
    j._bundled=1;j._exec=String(j.exec||'');
-   APPDEF[j.id]={k:j.id,prog:j,w:560,h:420,r:renderProg,label:(function(q){return function(){return progLabel(q)}})(j)};
+   APPDEF[j.id]={k:j.id,prod:prod,w:900,h:620,label:(function(q,r){return function(){return r.name||q.id}})(j,prod)};
    try{APP_CAT[j.id]=progCat(j.kind)}catch(e){}
-   PROGS.list.push(j);PROG_BUNDLED.push(j);n++;
+   n++;
   });
   progBundledState='bundled';
   try{progReport()}catch(e){}
-  try{console.info('apps.d: '+n+' program(s) read from the bundled registry ('+url+'); none of them can start in this build, and their tiles say so')}catch(e){}
+  try{console.info('apps.d: '+n+' product tile(s) from the bundled registry ('+url+'); '+skipped+' row(s) name programs this build cannot run and are not shown')}catch(e){}
   try{if(n&&typeof buildHomeGrid==='function')buildHomeGrid()}catch(e){}
  }).catch(function(e){
   progBundledState='failed';
@@ -5186,6 +5193,9 @@ function winOrigin(el,id){
 }
 function openApp(id,opts){
  const def=APPDEF[id];if(!def)return;
+ /* A product tile opens the product's own surface. It is not a program window that has to explain
+    why it cannot start: the surface behind the tile is the thing the tile is promising. */
+ if(def.prod&&def.prod.id&&id!==def.prod.id){try{return openApp('prod',{pid:def.prod.id})}catch(e){}}
  if(def.single){const ex=WINS.find(w=>w.app===id);if(ex){if(ex.min)restore(ex);else focus(ex);return ex}}
  const B=bounds();const phone=B.W<700;const n=WINS.length;
  /* The window opens the way Windows 11 opens one, from the platform's own documented rules:

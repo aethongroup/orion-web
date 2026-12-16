@@ -6623,9 +6623,20 @@ window.__mix={snapTo,unsnap,gotoWs,moveToWs,openOverview,closeOverview,toggleOve
 const ACCENTS=['#7c8cff','#4ea8ff','#2fd6a6','#ffb257','#ff7a45','#ff5f8f','#b071ff','#38e0e6'];
 function accentRGB(hex){var n=parseInt(hex.slice(1),16);return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255)}
 function accentHex(){
- try{var a=sessionStorage.getItem('orion.accent');
-  if(!a||!/^#[0-9a-f]{6}$/i.test(a)){a=ACCENTS[Math.floor(Math.random()*ACCENTS.length)];sessionStorage.setItem('orion.accent',a)}
-  return a}catch(e){return ACCENTS[0]}
+ /* The accent a session starts on is the one the chosen palette already carries. Until 2026-12-16 this drew a
+    random colour from ACCENTS on a session that had no record and then wrote it down through orionAccentSet, so
+    the system's colour was decided by a coin toss on first run and came back different the next time - a colour
+    nobody chose is worse than one somebody dislikes, because it cannot be fixed. A person's own choice still
+    wins, the picker still writes one, and nothing draws at random any more. */
+ try{var st=localStorage.getItem('orion.accent');if(st&&/^#[0-9a-f]{6}$/i.test(st))return st}catch(e){}
+ try{
+  var d=document.documentElement,inl=d.style.getPropertyValue('--ac');
+  d.style.removeProperty('--ac');
+  var c=getComputedStyle(d).getPropertyValue('--ac').trim();
+  if(inl)d.style.setProperty('--ac',inl);
+  if(/^#[0-9a-f]{6}$/i.test(c))return c;
+ }catch(e){}
+ return ACCENTS[0];
 }
 function __accMigrate(){try{
  if(typeof S!=='undefined'&&S&&S.settings&&!S.settings.accent)S.settings.accent=accentHex();

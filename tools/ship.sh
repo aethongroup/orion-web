@@ -569,7 +569,14 @@ fi
 # 66f82d1f3ec1 while refs/tags/v66f82d1f3ec1 answered 404 - a live build that nothing named. A tag push is
 # not rejected by a branch race, so the name lands first and the tree follows; the retry is the shape
 # tools/ci/commit-record.sh already uses, with the rebase carrying the deploy's dirty tree aside.
-git push "$SHIP_REMOTE" "refs/tags/$TAG" || echo "ship: the tag push did not land; the tree push below carries the name with it"
+tag_pushed=0
+for i in 1 2 3; do
+  if git push "$SHIP_REMOTE" "refs/tags/$TAG"; then tag_pushed=1; break; fi
+  echo "ship: the tag push did not land (attempt $i of 3); fetching and retrying"
+  git fetch -q "$SHIP_REMOTE" 2>/dev/null || true
+  sleep $((i * 2))
+done
+[ "$tag_pushed" = "1" ] || echo "ship: the tag push did not land in three attempts; the tree push below carries the name with it and the check at the end of this step is what decides"
 TAGGED=$(git rev-parse "$TAG")
 landed=0
 for i in 1 2 3; do
@@ -585,6 +592,16 @@ fi
 if [ "$(git rev-parse HEAD)" != "$TAGGED" ]; then
   echo "ship: $TAG names $TAGGED, and the rebase landed $(git rev-parse HEAD); both carry the same tree, so the tag names these bytes and is not moved"
 fi
+# The name is checked against the remote, not assumed from the pushes above. A live build that nothing names
+# is the state this step exists to make impossible: two pushes, a race and a rebase are three ways to lose a
+# name, and only a read of the remote says whether it landed. One last attempt, then a loud failure.
+if ! git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG" | grep -q "refs/tags/$TAG$"; then
+  echo "ship: the tag is not on the remote after the pushes; writing it once more"
+  git push "$SHIP_REMOTE" "refs/tags/$TAG" || true
+  git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG" | grep -q "refs/tags/$TAG$" \
+    || { echo "FAIL: these bytes are live and nothing on the remote names them. $TAG could not be pushed, so the build is deployed and unrecorded - repair the tag by hand and treat this run as a failure."; exit 1; }
+fi
+echo "ship: the remote carries $TAG at $(git rev-parse "$TAG")"
 beat "done: $TAG pushed"
 echo "ship: pushed the build commit and $TAG"
 

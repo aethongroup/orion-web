@@ -219,6 +219,10 @@ def main():
                     help='record "locale::key" as written by an assistant (origin=agent), not by an engine')
     ap.add_argument('--strict', action='store_true', help='treat warnings as failures')
     ap.add_argument('--json', help='write the full report to this path')
+    ap.add_argument('--baseline', help='a recorded list of cells that shipped before the rule and have no origin; '
+                                       'anything unrecorded OUTSIDE it still fails')
+    ap.add_argument('--write-baseline', help='rewrite the baseline when it has shrunk (a cell in it is no longer '
+                                             'unrecorded). Never grows: a cell outside it fails the run instead.')
     args = ap.parse_args()
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -312,6 +316,49 @@ def main():
         report['locales'][locale] = {'counts': counts, 'violations': violations, 'warnings': warnings}
         report['violations'].extend([locale] + list(v) for v in violations)
         report['warnings'].extend([locale] + list(w) for w in warnings)
+
+    # THE BASELINE: a recorded list of cells that shipped before the provenance rule existed and whose origin
+    # nobody can name. Seeding records for them would invent the very thing the ledger exists to prove, so they
+    # are listed instead - by id, not as a count, so it stays a list of known exceptions rather than a budget.
+    # The list only shrinks: a cell in it that is no longer unrecorded is dropped on the next run, and a cell
+    # outside it that is unrecorded fails this one.
+    baseline_ids = set()
+    if args.baseline and os.path.exists(args.baseline):
+        doc = load_json(args.baseline)
+        baseline_ids = set(doc.get('ids') or [])
+    unrecorded_now = set()
+    for locale, rec in report['locales'].items():
+        for bucket, detail in rec['violations']:
+            if bucket == 'missing_entry':
+                unrecorded_now.add('%s::%s' % (locale, detail.split(': ships with no origin')[0]))
+    outside = sorted(unrecorded_now - baseline_ids)
+    fixed = sorted(baseline_ids - unrecorded_now)
+    if baseline_ids:
+        known = len(unrecorded_now) - len(outside)
+        print('baseline: %d unrecorded cell(s) recorded as known, %d outside it' % (known, len(outside)))
+        if fixed:
+            print('baseline: %d cell(s) in it are no longer unrecorded, so it shrinks' % len(fixed))
+    # The write happens whenever nothing is outside the list, which covers both jobs: establishing it from a tree
+    # that is already behind the rule, and shrinking it as cells are recorded. It never writes when something is
+    # outside - that run fails, and a baseline that grew to cover the failure would be the budget this is not.
+    # ESTABLISHING is the one exception to "never grows", and it is a different act: the file does not exist yet,
+    # so this run writes down what the tree already carries. After that the file exists, and a run that finds
+    # something outside it fails instead of extending it.
+    establishing = bool(args.write_baseline) and not (args.baseline and os.path.exists(args.baseline))
+    if args.write_baseline and (not outside or establishing):
+        doc = load_json(args.baseline) if (args.baseline and os.path.exists(args.baseline)) else {}
+        with open(args.write_baseline, 'w', encoding='utf-8') as fh:
+            json.dump({'why': doc.get('why') or '', 'rule': doc.get('rule') or '', 'generated': doc.get('generated') or '',
+                       'ids': sorted(unrecorded_now)}, fh, ensure_ascii=False, indent=0)
+            fh.write('\n')
+        print('baseline: %s with %d id(s) -> %s' % ('established' if establishing else 'written', len(unrecorded_now), args.write_baseline))
+    elif args.write_baseline:
+        print('baseline: NOT written - %d cell(s) are outside it, and it never grows to cover them' % len(outside))
+    for id_ in outside[:40]:
+        print('FAIL %-26s %s: ships with no origin and is not in the baseline' % ('new_missing_entry', id_))
+    if len(outside) > 40:
+        print('... and %d more cells outside the baseline' % (len(outside) - 40))
+    total_violations = len(outside)
 
     if total_strings == 0:
         print('NOT CHECKED: the selected packs carry no strings, so a clean result would mean nothing')

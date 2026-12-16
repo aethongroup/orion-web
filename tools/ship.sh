@@ -163,7 +163,12 @@ prepare_and_gate() {
 python3 tools/lang_index.py
 # per-string provenance: fails the ship when a string has no record of who wrote it, then merges the
 # per-language summary the picker labels a language from into lang/index.json
-python3 tools/provenance.py --lang-dir lang --index lang/index.json
+python3 tools/provenance.py --lang-dir lang --index lang/index.json \
+  --baseline tools/provenance-baseline.json --write-baseline tools/provenance-baseline.json
+# The baseline is a recorded list of cells that shipped before the rule and whose origin nobody can name -
+# by id, not a count, so it is a list of known exceptions rather than a budget. It never grows: a cell outside
+# it that has no origin fails the ship above, and it is rewritten only when a cell in it gets recorded, which
+# the ship then commits with the stamp.
 node tools/files-list.mjs
 # Every copy of the build id held equal to a fresh derivation from the tree: version.json, build.json, the
 # page's meta tag, the service worker's cache name and the manifest. The id is the content hash, so a

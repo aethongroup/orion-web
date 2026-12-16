@@ -11599,5 +11599,18 @@ html.light .btn,html.light .tbtn,html.light .apg{box-shadow:var(--btn-d),inset 0
 .btn:active,.tbtn:active,.apg:active{box-shadow:var(--ly-press)!important}
 .btn.pri{box-shadow:var(--btn-d),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.28)!important}
 </style>
+<style id="inner1">
+/* Files at phone width: five controls and the location shared one row, so the location shrank to
+   "/home/abde…" between two buttons - a path that cannot be read is not a path. The location takes its
+   own line under the controls, in the small muted type a location line uses, and it keeps its own
+   direction: a Latin path inside an Arabic screen reads left to right without dragging the row with it.
+   Nothing moves at desktop width, where the row has room. */
+@media (max-width:560px){
+  html[data-glass] .fm>.apphdr{gap:6px;row-gap:4px}
+  html[data-glass] .fm>.apphdr .path{order:9;flex:1 0 100%;min-width:0;font-size:.8em;color:var(--tx2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext;text-align:start;
+    padding:0 2px}
+}
+</style>
 </body>
 </html>

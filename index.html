@@ -6179,7 +6179,25 @@ function lname(c){try{const n=new Intl.DisplayNames([c],{type:'language'}).of(c)
 function isRtl(){return RTLS.indexOf(S.lang)>=0}
 Object.keys(I18N).forEach(c=>{L[c]=Object.assign({},L.en,I18N[c])});
 const _applyLang0=applyLang;
-applyLang=function(){_applyLang0();document.documentElement.lang=S.lang;document.documentElement.dir=isRtl()?'rtl':'ltr';if(typeof relangAll==='function'&&document.getElementById('wins'))relangAll()};
+/* A language whose pack has not arrived yet paints the shell's own literal, which carries only the names
+   the shell declares in this file: everything that lives in lang/<code>.json - the Settings rows among
+   them - reads English inside a translated, right-to-left screen. The language picker reloads with
+   ?lang=, so its own path always had the pack. The lock screen's language button and any programmatic
+   change did not: they flipped lang and dir and left the screen half English until the next boot,
+   which is how a dark Settings frame came out in English while a light one of the same build came out
+   in Arabic. applyLang now asks for the pack of the language in effect, once per language, and repaints
+   when it lands - the repaint a reload would give, without closing the windows someone has open. A pack
+   that failed is not asked for again on every repaint, so an offline machine stays quiet. */
+const _langAsked={};
+applyLang=function(){_applyLang0();document.documentElement.lang=S.lang;document.documentElement.dir=isRtl()?'rtl':'ltr';if(typeof relangAll==='function'&&document.getElementById('wins'))relangAll();
+ try{var c=S&&S.lang;
+  if(c&&c!=='en'&&!LANGLOADED[c]&&!_langAsked[c]&&typeof langLoad==='function'){
+   _langAsked[c]=1;
+   langLoad(c).then(function(ok){if(!ok)return;try{relangAll()}catch(e){}
+    /* the lock screen is drawn outside #wins, so it is drawn again here or it keeps the language it
+       was built in until the next lock. login() clears the screen and rebuilds it, so this is safe. */
+    try{var l=document.getElementById('login');if(l&&getComputedStyle(l).display!=='none'&&typeof login==='function')login()}catch(e){}});
+  }}catch(e){}};
 
 /* ===== ORION 0.3.1: status pill with timer, approval card ===== */
 const pill={st:{},tm:null,

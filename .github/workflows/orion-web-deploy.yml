@@ -263,9 +263,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '958e5017e0e74e6858938ea978382ae9' }}
         run: |
           set -euo pipefail
+          # The ship writes this line immediately after the upload returns (tools/ship.sh), so this step
+          # verifies instead of writing: a second writer here is how one deployment gets two lines.
           node tools/ci/record-deployment.mjs --surface orion-2t5 --project orion --from-host \
-            --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --workflow orion-web-deploy.yml
-          bash tools/ci/commit-record.sh orion-2t5
+            --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --workflow orion-web-deploy.yml --verify-only
 
       # The shell moved, so the pin in the image repository is now behind the site, and the
       # update channel is behind the shell. Both live in aethongroup/orion-os, and the only

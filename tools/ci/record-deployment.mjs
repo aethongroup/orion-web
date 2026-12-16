@@ -43,6 +43,7 @@ const HOST_WATCH = BY === 'host-watch';
    is what makes the deployment unattributable, so the line is written and carries what went wrong: the run's
    conclusion and the step it failed at. The check reports that line as red, which is the actionable state. */
 const RUN_CONCLUSION = opt('run-conclusion', '');
+const VERIFY_ONLY = has('verify-only');
 /* A workflow that stamps and pushes a new commit during its own run deploys a commit that is NOT its head_sha, and
    the host records the stamp commit. Measured 2026-12-15: downloads-page run 49534162705 (head 2be9f33bc) deployed
    6ddaed1a on ee0dd7fa, the stamp commit it had just pushed. The commit check refuses that by default - correctly,
@@ -181,6 +182,22 @@ if (FROM_WORKER_DOC) {
   deploymentId = hostBuild;
   deploymentCommit = hostCommit;
   WORKER_BUILD = hostBuild;
+}
+
+/* --verify-only: the workflow no longer writes the line, ship.sh does, immediately after the upload.
+   This mode reads the record and fails if this deployment has no line, writing nothing itself. Two writers
+   for one deployment is how a record stops being one line per deployment. */
+if (VERIFY_ONLY) {
+  const present = fs.existsSync(file) && fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).some((l) => {
+    try { const j = JSON.parse(l); return j.surface === surface && j.deployment_id === deploymentId; }
+    catch (e) { return false; }
+  });
+  if (present) {
+    console.log(`record-deployment: ok - ${surface} deployment ${deploymentId} has its line, written by the ship`);
+    process.exit(0);
+  }
+  console.log(`record-deployment: FAIL - ${surface} deployment ${deploymentId} has no line in ${file}. The ship writes it immediately after the upload returns, so a missing line means the record is not where it should be.`);
+  process.exit(1);
 }
 
 const line = JSON.stringify({

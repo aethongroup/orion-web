@@ -470,6 +470,45 @@ printf '%s\n' "$OUT" | tail -4
 DEPLOY=$(printf '%s\n' "$OUT" | grep -o 'https://[a-z0-9]*\.orion-2t5\.pages\.dev' | tail -1)
 if [ -z "$DEPLOY" ]; then echo "ship: no deployment URL in the deploy output - refusing to claim this landed" >&2; exit 1; fi
 echo "ship: deployment $DEPLOY"
+# --- the deployment record, written here and not after this script returns ---------------------
+# A deployment that is live is attributable whether or not the proof that follows passes. This line used to
+# be written by the workflow after ship.sh returned, so a failure anywhere below left a live deployment with
+# no line: on 2026-12-16T16:38Z run 49847670175 uploaded its own stamp commit, failed later in the same run,
+# and the record step never ran - which is why orion-2t5 then served a deployment no run of this workflow
+# named. It is retried because the host's deployment list can lag the upload by a few seconds, and a recorder
+# that reads the previous deployment writes nothing at all.
+record_line_present() {
+  node -e '
+    const fs = require("fs");
+    const p = "tools/ci/surface-deployments.jsonl";
+    if (!fs.existsSync(p)) process.exit(1);
+    const c = process.argv[1];
+    const hit = fs.readFileSync(p, "utf8").split("\n").filter(Boolean).some((l) => {
+      try { const j = JSON.parse(l); return j.surface === "orion-2t5" && (j.commit === c || j.run_commit === c); }
+      catch (e) { return false; }
+    });
+    process.exit(hit ? 0 : 1);' "$COMMIT"
+}
+RECORD_FAILED=0
+if [ "${SKIP_RECORD:-0}" != "1" ]; then
+  RECORDED=0
+  for _rattempt in 1 2 3 4 5 6 7 8; do
+    node tools/ci/record-deployment.mjs --surface orion-2t5 --project orion --from-host \
+      --commit "$COMMIT" --run-id "${GITHUB_RUN_ID:-0}" --workflow "${RECORD_WORKFLOW:-orion-web-deploy.yml}" || true
+    if record_line_present; then RECORDED=1; break; fi
+    # Say what is happening and how long it can last. Eight attempts eighty seconds apart is the worst case,
+    # and a deploy that must not lose its line is worth that - but a ship that sits silent for eighty seconds
+    # reads as hung, and the next person kills it. This line is the difference between waiting and stuck.
+    echo "ship: waiting for the record to name $COMMIT - attempt $_rattempt of 8, up to $(( 8 * 10 ))s in total, next try in 10s"
+    sleep 10
+  done
+  if [ "$RECORDED" = "1" ]; then
+    bash tools/ci/commit-record.sh orion-2t5 || echo "ship: the line is written and the commit that carries it did not push; the workflow's verify step will say so" >&2
+  else
+    echo "FAIL: these bytes are live and no record line names commit $COMMIT. The deployment happened; the record did not." >&2
+    RECORD_FAILED=1
+  fi
+fi
 beat "uploaded $DEPLOY, verifying"
 # The verifier reads production, and production is served by the edge: right after an upload the old bytes
 # can still be what a request sees for a short while. On 2026-12-11 that turned a good deploy into
@@ -550,6 +589,7 @@ fi
 # A run that deployed without stamping has no new build number to name, so it writes no tag: the tag that
 # names these bytes already exists from the run that stamped them.
 if [ "${SKIP_STAMP:-0}" = "1" ]; then
+  if [ "${RECORD_FAILED:-0}" = "1" ]; then echo "FAIL: deployed, and unrecorded."; exit 1; fi
   echo "ship: no tag - this run deployed unchanged bytes and spent no build number"
   beat "done: deployed without a new build number"
   exit 0
@@ -558,7 +598,11 @@ TAG="v$(node -e 'process.stdout.write(String(require("./version.json").build).re
 if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null 2>&1; then
   echo "ship: tag $TAG already exists"
 else
-  git tag "$TAG" && echo "ship: tagged $TAG"
+  # THE TAG NAMES THE BUILD COMMIT, NOT WHATEVER HEAD IS NOW. The record line is committed above, before the
+  # tag, so HEAD at this point is a commit whose only difference from the build is a record line. A tag is the
+  # identity of the tree: pointing it at the record commit would say these bytes are the build when the build
+  # is one commit behind, and the next person to build from that tag would get something that never shipped.
+  git tag "$TAG" "$COMMIT" && echo "ship: tagged $TAG at the build commit ${COMMIT:0:12}, not at the record commit HEAD now points at"
 fi
 # The push is part of the ship, not a step after it. A tag that records which build shipped and is
 # thrown away with the runner is not a record, and a push left to the caller is a step that can be
@@ -604,4 +648,8 @@ fi
 echo "ship: the remote carries $TAG at $(git rev-parse "$TAG")"
 beat "done: $TAG pushed"
 echo "ship: pushed the build commit and $TAG"
+if [ "${RECORD_FAILED:-0}" = "1" ]; then
+  echo "FAIL: these bytes are live and $TAG names them, and no record line says which run deployed them."
+  exit 1
+fi
 

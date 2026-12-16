@@ -5494,12 +5494,30 @@ const LEGAL_URLS={privacy:'https://datum-legal.pages.dev/orion/privacy',terms:'h
 function renderLegal(w){const u0=w.opts.url||((typeof LEGAL_URLS==='object'&&LEGAL_URLS&&LEGAL_URLS.privacy)||'https://datum-legal.pages.dev/orion/privacy');let u=u0;try{if(typeof isAr==='function'&&isAr()&&!/[?&]lang=/.test(u))u+=((u.indexOf('?')>=0)?'&':'?')+'lang=ar'}catch(e){}/* the shell's theme travels with the address: the embedded document is cross-origin, so a query
    string is the only way it can know which theme it was opened in */
 try{var _th=(document.documentElement.classList.contains('light')||(typeof S==='object'&&S&&S.settings&&S.settings.theme==='light'))?'light':'dark';if(!/[?&]theme=/.test(u))u+=((u.indexOf('?')>=0)?'&':'?')+'theme='+_th;if(!/[?&]embed=/.test(u))u+=((u.indexOf('?')>=0)?'&':'?')+'embed=1'}catch(e){}const ttl=w.opts.title||t('privacy');w.title=function(){return ttl};const tt=w.el.querySelector('.tt');if(tt)tt.textContent=ttl;const b=w.body;b.style.overflow='hidden';
- b.innerHTML='<div class="pbarh"><b>'+esc(ttl)+'</b><span class="sp"></span><button class="btn sm" id="lob">'+esc(t('browser'))+'</button></div><div class="pload" id="lpl">'+esc(tf('loading',{v1:ttl}))+'</div><iframe class="pfr" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation-by-user-activation" src="'+esc(u)+'" style="border:0;background:transparent;color-scheme:dark"></iframe>';
- const fr=b.querySelector('iframe');if(fr){fr.addEventListener('load',()=>{const l=$('#lpl',b);if(l)l.remove();/* second line of defence behind the legal page's own target=_top: if the frame has become our own
-   origin, a link navigated the frame into the shell itself. Put the policy back and open that page
-   in a real tab, so nobody is left looking at ORION inside the policy window. */
-try{const d=fr.contentDocument;if(d&&d.location&&d.location.href){const away=d.location.href;fr.src=u;try{window.open(away,'_blank','noopener')}catch(e){}}}catch(e){}})}
- setTimeout(()=>{const l=$('#lpl',b);if(l)l.innerHTML=esc(tf('loading',{v1:ttl}))+'<div style="margin-top:8px;font-size:.85em;opacity:.75">'+esc(u)+'</div>'},8000);
+ b.innerHTML='<div class="pbarh"><span class="sp"></span><button class="btn sm" id="lob">'+esc(t('browser'))+'</button></div><div class="lgdoc" id="lgd"><div class="pload" id="lpl">'+esc(tf('loading',{v1:ttl}))+'</div></div>';
+ /* The policy lives on another origin that sends frame-ancestors 'self', so the embedded frame never
+    showed the document: the window sat on a blank pane with the loading line already gone, on every
+    device and in both themes. The host does send access-control-allow-origin: *, so the window fetches
+    the document and sets it as text in ORION's own surface. Scripts, styles, frames, images and form
+    controls are stripped before anything is inserted, and a fetch that fails says so with the address
+    still readable rather than leaving the pane empty. */
+ const gd=$('#lgd',b);
+ const lgFail=()=>{if(!gd)return;gd.innerHTML='<div class="lgfail"><b>'+esc(t('m_offline'))+'</b><div class="lgfail-u">'+esc(u)+'</div></div>'};
+ try{
+  fetch(u,{mode:'cors',cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('status '+r.status);return r.text()}).then(html=>{
+   const d=new DOMParser().parseFromString(html,'text/html');
+   const wantAr=(typeof isAr==='function'&&isAr());
+   /* the document carries both languages in two sections and the host's own stylesheet picks one; with
+      the stylesheet gone, take the section for this language and leave the other out entirely */
+   const sec=d.querySelector(wantAr?'section[lang="ar"]':'section[lang="en"]')||d.querySelector('main')||d.body;
+   if(!sec)throw new Error('no document');
+   sec.querySelectorAll('script,style,link,iframe,object,embed,form,input,button,img,noscript,nav').forEach(n=>{n.remove()});
+   Array.prototype.forEach.call(sec.querySelectorAll('a'),a=>{a.replaceWith(document.createTextNode(a.textContent||''))});
+   Array.prototype.forEach.call(sec.querySelectorAll('*'),n=>{Array.prototype.slice.call(n.attributes).forEach(a=>{if(/^on/i.test(a.name)||a.name==='style'||a.name==='class')n.removeAttribute(a.name)})});
+   const dd=wantAr?'rtl':'ltr';
+   if(gd)gd.innerHTML='<div class="lgtext" dir="'+dd+'">'+sec.innerHTML+'</div>';
+  }).catch(lgFail);
+ }catch(e){lgFail()}
  const ob=$('#lob',b);if(ob)ob.onclick=()=>openExternal(u);}
 function openLegal(kind){openApp('legal',{url:LEGAL_URLS[kind]||LEGAL_URLS.privacy,title:t(kind==='terms'?'terms':'privacy')})}
 function renderAbout(w){const row=(k,v)=>'<div class="kv"><span>'+esc(k)+'</span><span>'+v+'</span></div>';
@@ -11690,6 +11708,29 @@ html[dir="rtl"] .term>.out>div:dir(rtl){text-align:right}
   html[data-glass] .app-weather>.days{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly}
   html[data-glass] .app-weather>.days>.dy{flex:0 0 auto}
 }
+</style>
+<style id="inner6">
+/* The privacy and terms window. The document is fetched from the legal host and set as ORION's own
+   text, so it takes the shell's type and colour in both themes instead of a foreign page's. One
+   column, a readable measure at phone width, headings a step above the body and the address the
+   document came from under a failed fetch. */
+.lgdoc{position:absolute;left:0;right:0;top:44px;bottom:0;
+.lgdoc .pload{inset:0;position:absolute;overflow:auto;-webkit-overflow-scrolling:touch;background:transparent}
+.lgtext{max-width:68ch;margin:0 auto;padding:16px 16px 30px;color:var(--tx);font-size:14.5px;line-height:1.72}
+.lgtext h1{font-size:19px;line-height:1.3;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lgtext h1+h1,.lgtext h1[lang="ar"]{margin-top:2px;color:var(--tx2);font-size:16px;font-weight:600}
+.lgtext h2{font-size:15px;margin:20px 0 6px;font-weight:640}
+.lgtext h3{font-size:14px;margin:16px 0 4px;font-weight:640;color:var(--tx2)}
+.lgtext p{margin:0 0 10px}
+.lgtext ul,.lgtext ol{margin:0 0 10px;padding-inline-start:20px}
+.lgtext li{margin:0 0 5px}
+.lgtext a{color:var(--acc);text-decoration:none}
+.lgtext a:hover{text-decoration:underline}
+.lgtext hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.lgtext code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(127,127,127,.14);padding:1px 4px;border-radius:4px}
+.lgfail{position:absolute;inset:44px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 28px;text-align:center;color:var(--tx2)}
+.lgfail b{color:var(--tx);font-size:15px}
+.lgfail-u{font-size:12.5px;opacity:.8;word-break:break-all;max-width:44ch}
 </style>
 </body>
 </html>

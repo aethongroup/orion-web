@@ -142,53 +142,24 @@ trap 'RC=$?; if [ "$RC" != 0 ]; then beat "failed exit $RC"; fi' EXIT
 # takes the number the winner left, which is cheap because at that point nothing is live.
 PUSH_TRIES=${ORION_PUSH_TRIES:-3}
 _attempt=1
-while :; do
-if [ "${SKIP_STAMP:-0}" = "1" ]; then
-  COMMIT=$(git rev-parse HEAD)
-  echo "ship: no new build number is spent - the bytes are unchanged since the last stamp, and this run deploys $COMMIT because production is behind it"
-else
-beat "stamping and gating (push attempt $_attempt of $PUSH_TRIES)"
-# where the tree was before this attempt stamped it, so a lost race can put it back exactly
-PRE_STAMP=$(git rev-parse HEAD)
-# the number must come from what the remote records, so the remote is re-read before every attempt.
-# An offline ship cannot read it, and says so: stamp-build then refuses unless ORION_SHIP_OFFLINE=1,
-# which is the same flag this line honours.
-if [ "${ORION_SHIP_OFFLINE:-0}" = "1" ]; then
-  echo "ship: ORION_SHIP_OFFLINE=1, so the pushed ledger was NOT re-read before this attempt"
-else
-  git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
-fi
-# Exit 3 from the stamp means there was nothing to do: these exact bytes are already deployed, so this run
-# has no work. That is a skip, not a failure - the site is right and only the run is empty (ORION deploy
-# 49162289174 went red after its tree had already shipped, because two pushes landed inside one deploy and
-# the older run shipped both). Exit 0 here, with the sentence already on stderr, so the run is green and the
-# log says why. A stamp that refuses for any other reason still exits 1 and still stops the ship.
-STAMP_RC=0
-node tools/stamp-build-orion.mjs || STAMP_RC=$?
-if [ "$STAMP_RC" = "3" ]; then
-  # The stamp says these bytes carry the id that was last stamped. That is NOT the same claim as
-  # "production is serving them", and on 2026-12-15 the difference cost a route: functions/api/probe.js
-  # landed on main, build-id.mjs leaves functions/ out of the derivation, so the id did not move, the stamp
-  # exited 3, this script exited 0, and the run went green while production still served e1d5545 from
-  # ninety minutes earlier. /api/probe answered 404 from the catch-all and nothing anywhere was red.
-  # The only evidence a skip may rest on is the newest production deployment's own commit.
-  DECIDE_RC=0
-  node tools/ship-decide.mjs --shipped "$(git rev-parse HEAD)" --project orion || DECIDE_RC=$?
-  if [ "$DECIDE_RC" = "0" ]; then
-    echo "ship: SKIP - production already serves this commit, so this run deployed nothing."
-    echo "ship: SKIP - this is a skip, not a deploy; the line above names the deployment that is already serving it."
-    exit 0
-  fi
-  if [ "$DECIDE_RC" = "2" ]; then
-    echo "ship: the newest production deployment could not be read, so this run may NOT skip; it deploys the tree instead" >&2
-  fi
-  # Deploy the tree without spending a number: the bytes are unchanged, only production is behind them.
-  SKIP_STAMP=1
-  continue
-fi
-if [ "$STAMP_RC" != "0" ]; then
-  exit "$STAMP_RC"
-fi
+# The gates, in one function, because there are two ways to reach the upload and both must pass them.
+#
+# Until 2026-12-16 only the stamping branch ran them. The other branch - SKIP_STAMP=1, no build number
+# spent, the bytes unchanged since the last stamp, production merely behind them - went from the stamp's
+# exit 3 straight to the upload. Run 49785762752 is that branch: 513 lines of log and not one provenance
+# line, over a tree that carried 22 provenance violations. A deploy that ships unchanged bytes ran no
+# gates, and said nothing about it, which is the one option that should not have existed.
+#
+# Unchanged bytes are not the same claim as gated bytes. The last stamp proves the tree carries the id it
+# stamped; it does not prove anybody read the tree since, and main moves between ships - functions/ is
+# deployed and left out of the id derivation, which is how the 2026-12-15 skip shipped a route no gate had
+# ever seen. So both branches run this.
+#
+# What stays in the stamping branch, and is not a gap: the stamp itself (this branch has no number to
+# spend), the ledger row recording what the stamp wrote, the build commit and the push. Everything below
+# reads the tree and must write nothing, because the skip branch has no commit to carry a write; the skip
+# branch checks that the tree is still the tree after this returns.
+prepare_and_gate() {
 python3 tools/lang_index.py
 # per-string provenance: fails the ship when a string has no record of who wrote it, then merges the
 # per-language summary the picker labels a language from into lang/index.json
@@ -320,6 +291,70 @@ if [ -n "$STRAY" ]; then
   echo "ship: remove them (python caches are rebuilt on demand) or commit them, then ship again" >&2
   exit 1
 fi
+}
+while :; do
+if [ "${SKIP_STAMP:-0}" = "1" ]; then
+  COMMIT=$(git rev-parse HEAD)
+  echo "ship: no new build number is spent - the bytes are unchanged since the last stamp, and this run deploys $COMMIT because production is behind it"
+  beat "gating (unchanged bytes, no number spent)"
+  prepare_and_gate
+  # Nothing is committed on this branch, so a file the gates wrote would upload as bytes no commit names -
+  # the same anonymity the build commit exists to prevent, one layer down. In a real skip tree every gate
+  # here is idempotent and this prints nothing; when it does print, the tree and the last stamp disagree
+  # and the answer is to ship it without SKIP_STAMP so a commit carries the difference.
+  if [ "${COMMIT_DIRTY:-0}" = "0" ]; then
+    LEFT=$(git status --porcelain || true)
+    if [ -n "$LEFT" ]; then
+      echo "ship: refusing to upload - this run spends no build number, so what ships has to be exactly what $COMMIT carries, and the gates left these files changed:" >&2
+      printf '%s\n' "$LEFT" >&2
+      echo "ship: ship the tree again without SKIP_STAMP so a commit carries them, then re-run this one" >&2
+      exit 1
+    fi
+  fi
+else
+beat "stamping and gating (push attempt $_attempt of $PUSH_TRIES)"
+# where the tree was before this attempt stamped it, so a lost race can put it back exactly
+PRE_STAMP=$(git rev-parse HEAD)
+# the number must come from what the remote records, so the remote is re-read before every attempt.
+# An offline ship cannot read it, and says so: stamp-build then refuses unless ORION_SHIP_OFFLINE=1,
+# which is the same flag this line honours.
+if [ "${ORION_SHIP_OFFLINE:-0}" = "1" ]; then
+  echo "ship: ORION_SHIP_OFFLINE=1, so the pushed ledger was NOT re-read before this attempt"
+else
+  git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
+fi
+# Exit 3 from the stamp means there was nothing to do: these exact bytes are already deployed, so this run
+# has no work. That is a skip, not a failure - the site is right and only the run is empty (ORION deploy
+# 49162289174 went red after its tree had already shipped, because two pushes landed inside one deploy and
+# the older run shipped both). Exit 0 here, with the sentence already on stderr, so the run is green and the
+# log says why. A stamp that refuses for any other reason still exits 1 and still stops the ship.
+STAMP_RC=0
+node tools/stamp-build-orion.mjs || STAMP_RC=$?
+if [ "$STAMP_RC" = "3" ]; then
+  # The stamp says these bytes carry the id that was last stamped. That is NOT the same claim as
+  # "production is serving them", and on 2026-12-15 the difference cost a route: functions/api/probe.js
+  # landed on main, build-id.mjs leaves functions/ out of the derivation, so the id did not move, the stamp
+  # exited 3, this script exited 0, and the run went green while production still served e1d5545 from
+  # ninety minutes earlier. /api/probe answered 404 from the catch-all and nothing anywhere was red.
+  # The only evidence a skip may rest on is the newest production deployment's own commit.
+  DECIDE_RC=0
+  node tools/ship-decide.mjs --shipped "$(git rev-parse HEAD)" --project orion || DECIDE_RC=$?
+  if [ "$DECIDE_RC" = "0" ]; then
+    echo "ship: SKIP - production already serves this commit, so this run deployed nothing."
+    echo "ship: SKIP - this is a skip, not a deploy; the line above names the deployment that is already serving it."
+    exit 0
+  fi
+  if [ "$DECIDE_RC" = "2" ]; then
+    echo "ship: the newest production deployment could not be read, so this run may NOT skip; it deploys the tree instead" >&2
+  fi
+  # Deploy the tree without spending a number: the bytes are unchanged, only production is behind them.
+  SKIP_STAMP=1
+  continue
+fi
+if [ "$STAMP_RC" != "0" ]; then
+  exit "$STAMP_RC"
+fi
+prepare_and_gate
 # The build commit is made HERE, after the stamp and the gates, so the commit the upload names is the
 # commit that contains the stamped tree. It used to be made before the stamp, which meant the uploaded
 # bytes were never the committed bytes: a killed run left a stamped tree behind, the next run's commit

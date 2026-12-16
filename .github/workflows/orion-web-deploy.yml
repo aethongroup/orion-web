@@ -204,6 +204,15 @@ jobs:
           fi
           echo "CF_API_TOKEN is readable (${#CLOUDFLARE_API_TOKEN} characters), not printed"
 
+      - name: The branch that spends no build number runs the same gates
+        # A proof nobody runs is a comment. ship.sh has two ways to reach the upload - the one that spends a
+        # build number and the one that ships unchanged bytes - and on 2026-12-16 the second was found to
+        # reach the upload with every gate skipped, which is how 22 provenance violations shipped green at
+        # 11:27 and were only caught by a later run. This fixture reads the file: every tree-reading gate is
+        # inside prepare_and_gate(), both branches call it, and the skip branch refuses a tree the gates
+        # changed. It reds against the old ship.sh and reds when one gate is moved out.
+        run: bash tools/tests/ship-skip-gates.sh
+
       - name: Ship - gates, upload, live proof, deployment record, tag, push
         if: steps.guard.outputs.skip != 'true'
         shell: bash

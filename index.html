@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="b662df1dbfb3">
+<meta name="build" content="a70e57be9b81">
 <meta name="stamp" content="orion-web-v582">
 <title>ORION by DATUM</title>
 <script>/* A language switch reloads the page. That reload is not a boot, and a person changing a
@@ -8371,6 +8371,32 @@ setTimeout(()=>{
     var mime=/\.mp4$/i.test(cur.p)?'video/mp4':/\.webm$/i.test(cur.p)?'video/webm':/\.mp3$/i.test(cur.p)?'audio/mpeg':/\.m4a$/i.test(cur.p)?'audio/mp4':/\.ogg$/i.test(cur.p)?'audio/ogg':'audio/wav';
     var url=URL.createObjectURL(new Blob([bytes],{type:mime}));
     el.src=url; win.clean.push(function(){try{URL.revokeObjectURL(url)}catch(e){}});
+    /* The window takes the clip's own shape instead of the screen's: a 16:9 picture inside a 3:1 window is a
+       black bar with a picture in it. Once the metadata says how big the picture is, the window is sized to it,
+       capped by the work area, and the picture letterboxes inside that window rather than inside the screen. */
+    var fitWindow=function(){
+      try{
+        var vw=el.videoWidth||0,vh=el.videoHeight||0;
+        if(!vw||!vh)return;
+        if(win.__fitFor===cur.p)return;
+        var B=(typeof bounds==='function')?bounds():{W:innerWidth,H:innerHeight};
+        var chromeH=112;                       /* the title bar, the name line and the stage's own margins */
+        var maxW=Math.min(B.W-72,Math.round(B.W*0.62),980);
+        var maxH=Math.min(B.H-96,Math.round(B.H*0.74));
+        var sc=Math.min(maxW/vw,(maxH-chromeH)/vh);
+        if(!isFinite(sc)||sc<=0)return;
+        var w=Math.round(vw*sc)+24,h=Math.round(vh*sc)+chromeH;
+        win.__fitFor=cur.p;
+        win.el.style.width=w+'px';win.el.style.height=h+'px';
+        win.el.style.left=Math.max(8,Math.round((B.W-w)/2))+'px';
+        win.el.style.top=Math.max(8,Math.round((B.H-h)/2))+'px';
+      }catch(e){}
+    };
+    el.addEventListener('loadedmetadata',fitWindow);
+    if(el.readyState>=1)fitWindow();
+    /* the shell lays the window out after the first render, so the fit is applied again once it has: the
+       metadata can arrive before the window exists at its final size. */
+    setTimeout(fitWindow,80);setTimeout(fitWindow,400);
     [].forEach.call(b.querySelectorAll('.lv button'),function(x){x.onclick=function(){s.sel=x.getAttribute('data-p');win.render()}});
   },css:
    '.app-media .mstage{flex:1;min-height:0;display:flex;flex-direction:column}'+
@@ -10556,7 +10582,16 @@ html.light #launcher .smfoot{background:linear-gradient(180deg,rgba(15,23,42,.03
 #launcher .smrail button.on{background:linear-gradient(180deg,rgba(var(--acRGB),.30),rgba(var(--acRGB),.16));
  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 0 0 1px rgba(var(--acRGB),.42);font-weight:600}
 #launcher .smrail .cnt{margin-inline-start:auto;color:var(--tx2);font-size:11.5px;font-variant-numeric:tabular-nums;font-weight:600}
-#launcher .smwrap{flex:1;min-width:0;overflow:auto;padding:14px 16px 56px;scrollbar-gutter:stable}
+#launcher .smwrap{flex:1;min-width:0;overflow:auto;padding:14px 16px 24px;scrollbar-gutter:stable}
+/* The list stops above the guest bar, and it does not fade into it: a last row dimmed under a bar reads as
+   a broken list even when the list scrolls. The bar is a surface - opaque enough that nothing shows through
+   it - and the scroll area's own edge is where the rows end. */
+#launcher .smwrap.more{-webkit-mask-image:none!important;mask-image:none!important}
+#launcher .smfoot{position:relative;z-index:3;
+ background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05)),var(--glass2);
+ backdrop-filter:blur(46px) saturate(1.75);-webkit-backdrop-filter:blur(46px) saturate(1.75);
+ box-shadow:0 -12px 26px rgba(0,0,0,.22)}
+html.light #launcher .smfoot{background:linear-gradient(180deg,rgba(15,23,42,.045),rgba(15,23,42,.02)),var(--glass2)}
 /* v360: the bottom fade promises more rows below, so it is drawn only when there are. It used to be
    painted unconditionally, which dimmed the last real row (PDF viewer) on a list that already fit. */
 #launcher .smwrap.more{

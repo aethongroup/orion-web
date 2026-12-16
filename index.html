@@ -11192,5 +11192,219 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
   [0,300,1000].forEach(function(ms){setTimeout(zero,ms)});
 }catch(e){}})();
 </script>
+
+<style id="mix-2-6"></style>
+<script>
+/* the magnified dock item: the nearest one to the pointer, and only one at a time.
+   The mix gets this state from :hover on a single item; the bar is a row of neighbours, so the
+   pointer code picks the closest item and the CSS above does the lift. */
+(function(){
+  function wire(){
+    var bar=document.querySelector('.shell-bar'); if(!bar||bar.__magWired) return;
+    bar.__magWired=1;
+    /* the lifted values are written inline, not left to the injected sheet: this shell's skin
+       engine rewrites <style> content under it, and a rule that stops matching leaves the item at
+       the shell's own 1.12 scale with no background. Inline important is the top of the cascade. */
+    var lift=function(e,on){var st=e.style;
+      if(on){st.setProperty('transform','translateY(-13px) scale(1.24)','important');
+        st.setProperty('background','rgba(255,255,255,.11)','important');
+        st.setProperty('box-shadow','0 16px 34px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.22) inset','important');
+        st.setProperty('z-index','1','important');}
+      else{['transform','box-shadow','z-index'].forEach(function(k){st.removeProperty(k)});
+        st.setProperty('background','none','important');}};
+    var clear=function(){[].forEach.call(bar.querySelectorAll('.mdk.mag'),function(e){e.classList.remove('mag');lift(e,false)})};
+    bar.addEventListener('pointermove',function(ev){
+      var items=[].slice.call(bar.querySelectorAll('.mdk'));
+      if(!items.length) return clear();
+      var best=null,bestD=1e9;
+      items.forEach(function(it){
+        var r=it.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+        var d=Math.hypot(ev.clientX-cx,ev.clientY-cy);
+        if(d<bestD){bestD=d;best=it}
+      });
+      clear();
+      if(best&&bestD<46){ best.classList.add('mag'); lift(best,true); }
+    },{passive:true});
+    bar.addEventListener('pointerleave',clear,{passive:true});
+  }
+  if(document.readyState!=='loading') wire(); else document.addEventListener('DOMContentLoaded',wire);
+  setInterval(wire,1500);
+})();
+</script>
+
+<script src="icons-mix.js"></script>
+<script>
+/* The shell injects its own stylesheets at runtime, so a block written into the page is not last.
+   This puts the mix's rules in the head after everything else and keeps them last. */
+(function(){
+  var CSS = `/* ===== the mix, implemented =====
+   Direction 2's dock and direction 6's material on the live dock. The shell keys its bar skins on
+   html[data-bar="N"] #mdock.shell-bar, so these rules carry the same specificity and are injected
+   last; without that the older skin keeps winning and the values look applied but are not.
+
+   .dock -> #mdock.shell-bar   .di -> .tb-pin/.tb-task/.tbtn   .di.mag -> .mag
+   .dock .sep -> .msep2   .dock .now -> .tb-clock
+   .win.back -> .win:not(.focus)   .qs -> #ncp.ppanel */
+
+/* geometry, direction 2: bottom 26, height 80, radius 26, padding 0 14, gap 6 */
+html[data-bar] #mdock#mdock.shell-bar{bottom:26px!important;height:80px!important;border-radius:26px!important;padding:0 14px!important;gap:6px!important;z-index:6!important}
+
+/* surface and material: direction 2's alpha, direction 6's glass */
+html:not(.light)[data-bar] #mdock#mdock.shell-bar{background:rgba(24,19,31,.80)!important;background-image:none!important;border:1px solid rgba(255,255,255,.14)!important;backdrop-filter:blur(28px) saturate(1.4)!important;-webkit-backdrop-filter:blur(28px) saturate(1.4)!important;box-shadow:0 30px 70px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.14) inset!important}
+html.light[data-bar] #mdock#mdock.shell-bar{background:rgba(255,255,255,.86)!important;background-image:none!important;border:1px solid rgba(20,40,60,.15)!important;backdrop-filter:blur(28px) saturate(1.4)!important;-webkit-backdrop-filter:blur(28px) saturate(1.4)!important;box-shadow:0 26px 54px rgba(30,50,70,.22),0 0 0 1px rgba(20,40,60,.05),0 1px 0 #fff inset!important}
+
+/* one dock item: 54x54, radius 17, glyph 25; the label becomes the mix's tooltip */
+html[data-bar] #mdock#mdock.shell-bar .tb-pin,html[data-bar] #mdock#mdock.shell-bar .tb-task,html[data-bar] #mdock#mdock.shell-bar .tbtn{width:54px!important;height:54px!important;min-width:54px!important;border-radius:17px!important;position:relative!important;display:grid!important;place-items:center!important;background:none!important;border:0!important;margin:0!important;color:var(--tx2)}
+html[data-bar] #mdock#mdock.shell-bar .tb-pin img,html[data-bar] #mdock#mdock.shell-bar .tb-task img,html[data-bar] #mdock#mdock.shell-bar .tb-pin .ico,html[data-bar] #mdock#mdock.shell-bar .tb-task .ico,html[data-bar] #mdock#mdock.shell-bar .tbtn svg{width:25px!important;height:25px!important;transform:none!important}
+html[data-bar] #mdock#mdock.shell-bar .tb-lab{position:absolute!important;top:-30px!important;left:50%!important;transform:translateX(-50%) scale(.9)!important;opacity:0!important;pointer-events:none!important;font-size:10.5px!important;padding:3px 9px!important;border-radius:8px!important;background:rgba(255,255,255,.11)!important;border:1px solid rgba(255,255,255,.14)!important;color:var(--tx)!important;white-space:nowrap!important;box-shadow:0 5px 14px rgba(0,0,0,.3)!important;transition:opacity .12s,transform .12s!important}
+html.light[data-bar] #mdock#mdock.shell-bar .tb-lab{background:rgba(255,255,255,.92)!important;border-color:rgba(20,40,60,.12)!important}
+
+/* hover magnification: a transform on the item, nothing reflows */
+html[data-bar] #mdock#mdock.shell-bar .tb-pin:hover,html[data-bar] #mdock#mdock.shell-bar .tb-task:hover,html[data-bar] #mdock#mdock.shell-bar .tbtn:hover{z-index:1!important;background:rgba(255,255,255,.055)!important;color:var(--tx)!important;transform:translateY(-6px) scale(1.08)!important;box-shadow:0 10px 20px rgba(0,0,0,.4)!important}
+html[data-bar] #mdock#mdock.shell-bar .tb-pin.mag,html[data-bar] #mdock#mdock.shell-bar .tb-task.mag,html[data-bar] #mdock#mdock.shell-bar .tbtn.mag{z-index:1!important;transform:translateY(-13px) scale(1.24)!important;background:rgba(255,255,255,.11)!important;color:var(--tx)!important;box-shadow:0 16px 34px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.22) inset!important}
+html[data-bar] #mdock#mdock.shell-bar .tb-pin:hover .tb-lab,html[data-bar] #mdock#mdock.shell-bar .tb-pin.mag .tb-lab,html[data-bar] #mdock#mdock.shell-bar .tb-task:hover .tb-lab,html[data-bar] #mdock#mdock.shell-bar .tbtn:hover .tb-lab{opacity:1!important;transform:translateX(-50%) scale(1)!important}
+
+/* the separator: 1x38, margin 6 */
+html[data-bar] #mdock#mdock.shell-bar .msep2,html[data-bar] #mdock#mdock.shell-bar .tb-sep{width:1px!important;height:38px!important;background:rgba(255,255,255,.10)!important;margin:0 6px!important;flex:none!important}
+html.light[data-bar] #mdock#mdock.shell-bar .msep2,html.light[data-bar] #mdock#mdock.shell-bar .tb-sep{background:rgba(20,40,60,.15)!important}
+
+/* the clock block: 54 high, radius 17, padding 0 16 0 12 */
+html[data-bar] #mdock#mdock.shell-bar .tb-clock{height:54px!important;border-radius:17px!important;padding:0 16px 0 12px!important;display:flex!important;align-items:center!important;background:rgba(255,255,255,.11)!important;border:1px solid rgba(255,255,255,.08)!important}
+html.light[data-bar] #mdock#mdock.shell-bar .tb-clock{background:rgba(255,255,255,.92)!important;border-color:rgba(20,40,60,.09)!important}
+html[data-bar] #mdock#mdock.shell-bar .tb-clock .big{font-family:"JetBrains Mono",monospace!important;font-size:15px!important;font-weight:500!important;line-height:1.1!important}
+html[data-bar] #mdock#mdock.shell-bar .tb-clock .dt{font-size:10.5px!important;color:var(--tx3)!important;margin-top:1px!important}
+
+/* windows: detached cards, radius 22 */
+.win{border-radius:22px!important}
+/* depth: the window that is not focused sits behind, shrunk, dimmed, filtered. The mix's own
+   .win.back also fixes a size and a position because its demo has two known windows; those two
+   lines are the only values not carried over, so a real window keeps the place the user put it. */
+.win:not(.focus){z-index:1!important;opacity:.82!important;transform:scale(.965)!important;filter:saturate(.72) brightness(.92)!important}
+html.light .win:not(.focus){opacity:.9!important;filter:saturate(.9) brightness(.99)!important}
+.win.focus{z-index:3!important}
+
+/* the quick-settings card */
+#ncp.ppanel{border-radius:20px!important;padding:16px 18px!important}`;
+  function put(){
+    var el=document.getElementById('mix-2-6'); if(!el){el=document.createElement('style');el.id='mix-2-6'}
+    el.textContent=CSS;
+    document.head.appendChild(el);   /* re-appending moves it to the end */
+  }
+  put(); setInterval(put,1200);
+
+  /* The bar skins are written as html[data-bar="N"] #mdock.shell-bar with their own important
+     declarations, so a stylesheet alone leaves some of the mix's values on the floor. These land on
+     the element itself, which nothing in the page can out-specify. */
+  function stamp(){
+    var bar=document.getElementById('mdock'); if(!bar) return;
+    var light=document.documentElement.classList.contains('light');
+    var S=bar.style;
+    S.setProperty('bottom','26px','important');
+    S.setProperty('height','80px','important');
+    S.setProperty('border-radius','26px','important');
+    S.setProperty('padding','0 14px','important');
+    S.setProperty('gap','6px','important');
+    S.setProperty('background', light?'rgba(255,255,255,.86)':'rgba(24,19,31,.80)','important');
+    S.setProperty('background-image','none','important');
+    S.setProperty('border','1px solid '+(light?'rgba(20,40,60,.15)':'rgba(255,255,255,.14)'),'important');
+    S.setProperty('backdrop-filter','blur(28px) saturate(1.4)','important');
+    S.setProperty('-webkit-backdrop-filter','blur(28px) saturate(1.4)','important');
+    S.setProperty('box-shadow', light?'0 26px 54px rgba(30,50,70,.22),0 0 0 1px rgba(20,40,60,.05),0 1px 0 #fff inset'
+                                   :'0 30px 70px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.14) inset','important');
+    var items=bar.querySelectorAll('.tb-pin,.tb-task,.tbtn');
+    for(var i=0;i<items.length;i++){
+      var it=items[i].style;
+      it.setProperty('width','54px','important');
+      it.setProperty('height','54px','important');
+      it.setProperty('min-width','54px','important');
+      it.setProperty('border-radius','17px','important');
+      /* the light skin gives every item a white plate and white ink; the mix's dock is one surface
+         with ink on it, so the plate goes and the ink follows the theme */
+      /* the lifted item keeps its plate: this loop runs on a timer and used to wipe the .11 wash
+         the hover had just put there, which read as the magnification losing its background. */
+      it.setProperty('background', items[i].classList.contains('mag')?'rgba(255,255,255,.11)':'none','important');
+      it.setProperty('box-shadow','none','important');
+      it.setProperty('color', light ? '#1b1412' : 'rgba(236,233,242,.92)','important');
+    }
+    var gl=bar.querySelectorAll('svg.ic');
+    var ink=light?'#1b1412':'rgba(236,233,242,.92)';
+    for(var g=0;g<gl.length;g++){
+      gl[g].style.setProperty('stroke', ink,'important');
+      gl[g].style.setProperty('filter','none','important');
+      var kids=gl[g].querySelectorAll('*');
+      for(var k=0;k<kids.length;k++){
+        kids[k].style.setProperty('stroke', ink,'important');
+        kids[k].style.setProperty('stroke-width','1.9','important');
+        kids[k].style.setProperty('stroke-linecap','round','important');
+        kids[k].style.setProperty('stroke-linejoin','round','important');
+        kids[k].style.setProperty('fill','none','important');
+      }
+    }
+    var clk=bar.querySelector('.tb-clock');
+    if(clk){clk.style.setProperty('height','54px','important');clk.style.setProperty('border-radius','17px','important');clk.style.setProperty('padding','0 16px 0 12px','important');
+      clk.style.setProperty('background', light?'rgba(255,255,255,.92)':'rgba(255,255,255,.11)','important');
+      clk.style.setProperty('border','1px solid '+(light?'rgba(20,40,60,.09)':'rgba(255,255,255,.08)'),'important');}
+  }
+  /* The mix draws its dock glyphs from a stroke sprite that inherits the theme's ink. The shell's
+     dock uses white PNG plates, which disappear on the light surface, so the glyph is swapped for
+     the sprite's symbol and the plate image is hidden. Keys that the sprite does not carry keep
+     their own icon. */
+  var KEY={files:'files',term:'terminal',notes:'notes',set:'gear',mon:'monitor',browser:'browser',
+           store:'store',photos:'photos',music:'music',chat:'chat',calc:'grid',about:'mark',edit:'square'};
+  function glyphs(){
+    var bar=document.getElementById('mdock'); if(!bar) return;
+    var items=bar.querySelectorAll('.tb-pin,.tb-task,.tb-start .mdk,.tbtn');
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      if(it.__mixGlyph) continue;
+      var img=it.querySelector('img.ico,img');
+      var id=(img&&(img.getAttribute('data-app')||img.getAttribute('data-pin')))||it.getAttribute('data-pin')||it.getAttribute('data-app')||'';
+      var k=KEY[id]||id;
+      if(!k||!document.getElementById('i-'+k)) continue;
+      var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('class','ic'); svg.setAttribute('viewBox','0 0 24 24');
+      svg.setAttribute('width','25'); svg.setAttribute('height','25');
+      svg.setAttribute('fill','none'); svg.setAttribute('stroke','currentColor');
+      svg.setAttribute('stroke-width','1.7'); svg.setAttribute('stroke-linecap','round'); svg.setAttribute('stroke-linejoin','round');
+      /* the ink goes on the glyph itself: the bar skins set colour on the item's children */
+      var light=document.documentElement.classList.contains('light');
+      svg.style.setProperty('stroke', light?'#1b1412':'rgba(236,233,242,.92)','important');
+      svg.style.setProperty('fill','none','important');
+      /* the symbol's own paths are copied in rather than referenced with <use>: the shell's skin
+         declarations reach the svg element but not the shadow content of a <use>, so a referenced
+         glyph keeps the colour it was born with. Copied paths inherit the stroke set here. */
+      var sym=document.getElementById('i-'+k);
+      svg.innerHTML = sym ? sym.innerHTML : '';
+      svg.setAttribute('fill','none');
+      var lightNow=document.documentElement.classList.contains('light');
+      svg.style.setProperty('stroke', lightNow?'#1b1412':'rgba(236,233,242,.92)','important');
+      svg.style.setProperty('fill','none','important');
+      svg.style.setProperty('color', lightNow?'#1b1412':'rgba(236,233,242,.92)','important');
+      /* the shell whitens every dock glyph with filter:brightness(0) invert(1) on the svg itself
+         (html #mdock.shell-bar .tb-pins>.tb-pin>svg), which repaints any ink I set back to white.
+         filter is not inherited, so cancelling it here is enough. */
+      svg.style.setProperty('filter','none','important');
+      /* the shell inks each app glyph itself, per app, on the path elements - a stroke inherited
+         from the svg never reaches them. The colour is therefore set on every child as well,
+         inline and important, which is the one place those declarations cannot reach. */
+      var ink = lightNow?'#1b1412':'rgba(236,233,242,.92)';
+      svg.querySelectorAll('*').forEach(function(n){
+        n.style.setProperty('stroke', ink, 'important');
+        n.style.setProperty('stroke-width', '1.9', 'important');
+        n.style.setProperty('stroke-linecap', 'round', 'important');
+        n.style.setProperty('stroke-linejoin', 'round', 'important');
+        n.style.setProperty('fill', 'none', 'important');
+      });
+      if(img){ img.style.setProperty('display','none','important'); it.insertBefore(svg,img); }
+      else it.appendChild(svg);
+      it.__mixGlyph=1;
+    }
+  }
+  glyphs(); setInterval(glyphs,1200);
+
+  stamp(); setInterval(stamp,1200);
+  try{var _sm=window.setMode; window.setMode=function(m){_sm&&_sm(m); setTimeout(stamp,60);}}catch(e){}
+})();
+</script>
 </body>
 </html>

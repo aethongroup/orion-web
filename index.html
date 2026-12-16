@@ -10564,7 +10564,13 @@ html #mdock.shell-bar .tb-start .mdk>.ico,html #mdock.shell-bar .tb-start .mdk>.
    plates' drop shadows off at the plate edge: over a busy wallpaper they read as printed-on. The pill has
    no scrolling row, so the row is allowed to paint its shadows. */
 html #mdock.shell-bar .tb-pins{overflow:visible!important}
-html #mdock.shell-bar .tb-pins>.tb-pin{background:linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.20) 13%,rgba(255,255,255,0) 30%),linear-gradient(180deg,color-mix(in srgb,var(--tile) 76%,#fff) 0%,var(--tile) 52%,color-mix(in srgb,var(--tile) 88%,#000) 100%)!important;border:0!important;box-shadow:0 3px 8px rgba(0,0,0,.34),0 1px 2px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.60),inset 0 -1px 0 rgba(0,0,0,.14)!important;border-radius:calc(var(--dsz)*.26)!important;padding:0!important;overflow:hidden}
+/* The plate is gone. Enumerated on the live host (build 2e95a089f71b): the tile's img.ico is display:none
+   and the svg is only the glyph, so the coloured square had no element of its own - it was the second
+   background layer of this rule, a colour gradient built from --tile. Hiding the img, hiding the svg and
+   repainting the glyph group all left the pixels untouched; dropping that one layer removed it, and the
+   capture changed, so the layer is the plate and nothing else is. The top sheen stays: it is the light
+   along the tile's edge, not a colour. */
+html #mdock.shell-bar .tb-pins>.tb-pin{background:linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.20) 13%,rgba(255,255,255,0) 30%)!important;border:0!important;box-shadow:0 3px 8px rgba(0,0,0,.34),0 1px 2px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.60),inset 0 -1px 0 rgba(0,0,0,.14)!important;border-radius:calc(var(--dsz)*.26)!important;padding:0!important;overflow:hidden}
 html #mdock.shell-bar .tb-pins>.tb-pin.more{background:var(--tile-n)!important;color:#fff!important;font-weight:700}
 html #mdock.shell-bar .tb-pins>.tb-pin>svg,html #mdock.shell-bar .tb-pins>.tb-pin>img,html #mdock.shell-bar .tb-pins>.tb-pin>.ico,html #mdock.shell-bar .tb-pins>.tb-pin>.ico>svg,html #mdock.shell-bar .tb-pins>.tb-pin>.ico>img{filter:brightness(0) invert(1);opacity:1}
 html #mdock.shell-bar .tb-pins>.tb-pin>svg{width:calc(var(--dsz)*.56);height:calc(var(--dsz)*.56);margin:auto}

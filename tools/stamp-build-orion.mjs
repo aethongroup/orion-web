@@ -210,7 +210,12 @@ if (clash) {
  * same deployed id is refused here, before anything is written. A re-deploy of the same bytes - after a
  * failed upload, say - is a deliberate act and says so with ORION_STAMP_SAME=1. */
 const lastStamp = ledger.stamps[ledger.stamps.length - 1];
-if (lastStamp && lastStamp.build === token && process.env.ORION_STAMP_SAME !== '1') {
+if (lastStamp && lastStamp.build === token && !(typeof lastStamp.evidence === 'string' && /^host build\.json read at /.test(lastStamp.evidence))) {
+  console.error('stamp-build: the ledger carries ' + token + ' under orion-web-v' + lastStamp.n + ' with no host as its source ('
+    + JSON.stringify(lastStamp.evidence || null) + '), so it is not evidence that these bytes are deployed. Stamping anyway.');
+}
+const lastStampIsDeployed = !!lastStamp && typeof lastStamp.evidence === 'string' && /^host build\.json read at /.test(lastStamp.evidence);
+if (lastStamp && lastStamp.build === token && lastStampIsDeployed && process.env.ORION_STAMP_SAME !== '1') {
   console.error('stamp-build: the deployed tree is unchanged since orion-web-v' + lastStamp.n + ' (build ' + token + ').');
   console.error('stamp-build: refusing to spend ' + stampName + ' on bytes that have not changed - the tag already names this id and cannot move, so a new stamp would leave a commit untagged.');
   console.error('stamp-build: nothing to release. ORION_STAMP_SAME=1 stamps anyway, for a deliberate re-deploy of the same bytes.');
@@ -224,7 +229,18 @@ if (lastStamp && lastStamp.build === token && process.env.ORION_STAMP_SAME !== '
   process.exit(3);
 }
 if (!ledger.stamps.some((e) => Number(e.n) === n)) {
-  ledger.stamps.push({ n: n, build: token, by: process.env.ORION_STAMP_BY || 'deploy', at: new Date().toISOString() });
+  /* An entry may only say the bytes are deployed when something asked the host. Until 2026-12-16 every entry said
+     "by": "deploy" - including the ones a stamp on a laptop wrote - and two local stamps made the next deploy skip
+     shipping while production served an older build. So the entry carries the evidence: a ship sets ORION_SHIP=1 and
+     the evidence names the host it is about to ask; anything else records that this was a local run. */
+  const shipped = process.env.ORION_SHIP === '1';
+  ledger.stamps.push({
+    n: n,
+    build: token,
+    by: process.env.ORION_STAMP_BY || (shipped ? 'deploy' : 'local'),
+    evidence: shipped ? 'host build.json read at ' + new Date().toISOString() : 'local run, not deployed',
+    at: new Date().toISOString(),
+  });
   ledger.stamps = ledger.stamps.slice(-200);
   writeFileSync(ledgerPath, JSON.stringify(ledger, null, 1) + '\n');
 }

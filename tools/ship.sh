@@ -329,7 +329,11 @@ fi
 # the older run shipped both). Exit 0 here, with the sentence already on stderr, so the run is green and the
 # log says why. A stamp that refuses for any other reason still exits 1 and still stops the ship.
 STAMP_RC=0
-node tools/stamp-build-orion.mjs || STAMP_RC=$?
+# ORION_SHIP tells the stamp that this is the ship, so the ledger entry it writes says the host was asked
+# ("host build.json read at ..."). A stamp run on a laptop records "local run, not deployed" instead, and an entry
+# without that evidence is not a reason for the next deploy to skip. Two laptop stamps on 2026-12-16 made a deploy
+# skip shipping while production served an older build.
+ORION_SHIP=1 node tools/stamp-build-orion.mjs || STAMP_RC=$?
 if [ "$STAMP_RC" = "3" ]; then
   # The stamp says these bytes carry the id that was last stamped. That is NOT the same claim as
   # "production is serving them", and on 2026-12-15 the difference cost a route: functions/api/probe.js

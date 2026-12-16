@@ -8348,8 +8348,10 @@ setTimeout(()=>{
   },css:
    '.app-media .mstage{flex:1;min-height:0;display:flex;flex-direction:column}'+
    '.app-media .mname{display:block;padding:10px 14px;font-size:1.02em;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'+
-   '.app-media .mvw{flex:1;min-height:0;display:grid;place-items:center;margin:0 12px 12px;border-radius:10px;overflow:hidden;background:#000}'+
-   '.app-media .mvw video{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000}'+
+   '.app-media .mvw{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:0 12px 12px;border-radius:10px;overflow:hidden;background:#000}'+
+   /* The picture sizes itself to the box instead of the box stretching the picture: an element taller
+      than its stage clips the browser's own controls off the bottom, and the frame loses its transport. */
+   '.app-media .mvw video{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;background:#000}'+
    '.app-media .mcard{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}'+
    '.app-media .mcard .mname{padding:0;text-align:center}'+
    '.app-media .mcard audio{width:min(440px,100%)}'+

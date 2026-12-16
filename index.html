@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="3361fd4287ed">
+<meta name="build" content="0a7d31b15f66">
 <meta name="stamp" content="orion-web-v582">
 <title>ORION by DATUM</title>
 <script>/* A language switch reloads the page. That reload is not a boot, and a person changing a
@@ -8031,6 +8031,20 @@ setTimeout(()=>{
       if(!node(h+'/Documents')) return;
       writeP(h+'/Documents/orion-guide.pdf', binStr(PDF_B64));
       writeP(h+'/Music/orion-tone.wav', binStr(WAV_B64));
+      /* The system ships one clip of its own, so a new profile has something real to play: the four-orb
+         mark settling into its plate and the wordmark coming up under it, rendered from this product's own
+         geometry and palette (4s, 1280x720, VP9, 58 KB) and authored here rather than taken from anywhere.
+         It is a file rather than another base64 constant because a video in the page would cost half a
+         megabyte of index.html; the seed path is the same one the PDF and the WAV take. */
+      var v=h+'/Videos/orion-mark.webm';
+      if(!node(v)&&typeof fetch==='function'){
+        fetch('assets/media/orion-mark.webm',{cache:'force-cache'}).then(function(r){return r.ok?r.arrayBuffer():null}).then(function(buf){
+          if(!buf)return;
+          var a=new Uint8Array(buf),str='';
+          for(var i=0;i<a.length;i+=8192)str+=String.fromCharCode.apply(null,a.subarray(i,i+8192));
+          try{if(!node(v)){writeFile(v,str);save()}}catch(e){}
+        }).catch(function(){});
+      }
     }catch(e){}
   }
   setTimeout(seedAssets,4000);

@@ -45,6 +45,23 @@ if [ "${1:-}" = '--self-test' ]; then
   else
     bad=$((bad+1)); echo "FAIL: the retry did not land the line (exit $rc): $out"
   fi
+  # TWO RUNS APPENDING AT ONCE. Measured 2026-12-16 on run 49844033952: the other side had appended its own line,
+  # the push was rejected, the rebase stopped on a conflict in this file, HEAD was left sitting on the remote tip,
+  # and the next `git push` answered "Everything up-to-date" - which the script read as success. The line was lost
+  # and the run was green, which is the worst pair this record can produce: it is the state the provenance check
+  # then reports as "deployed outside the workflow" while the workflow that deployed it says it succeeded.
+  # The record is append-only, so a conflict here means both sides appended and the answer is both.
+  ( cd "$T/other" && git pull -q --rebase origin main >/dev/null 2>&1; printf '%s\n' '{"surface":"s","deployment_id":"dep-C"}' >> tools/ci/surface-deployments.jsonl && git add -A && git -c user.name=t -c user.email=t@t commit -qm 'other line' && git push -q origin HEAD:main ) || exit 1
+  printf '%s\n' '{"surface":"s","deployment_id":"dep-D"}' >> "$T/work/tools/ci/surface-deployments.jsonl"
+  rc=0; out=$( cd "$T/work" && GITHUB_RUN_ID=2 bash tools/ci/commit-record.sh s dep-D 2>&1 ) || rc=$?
+  if [ "$rc" = 0 ] \
+     && git --git-dir="$T/remote" show main:tools/ci/surface-deployments.jsonl | grep -qF '"deployment_id":"dep-D"' \
+     && git --git-dir="$T/remote" show main:tools/ci/surface-deployments.jsonl | grep -qF '"deployment_id":"dep-C"'; then
+    echo 'PASS: two runs appending at once end with both lines on the remote, not one of them and a green'
+  else
+    bad=$((bad+1)); echo "FAIL: a concurrent append lost a line or reported success without it (exit $rc): $out"
+  fi
+  if [ "$bad" = 0 ]; then echo 'commit-record self-test: 4 passed'; exit 0; fi
   rc=0; out=$( cd "$T/work" && GITHUB_RUN_ID=1 bash tools/ci/commit-record.sh s dep-B 2>&1 ) || rc=$?
   if [ "$rc" = 0 ] && printf '%s' "$out" | grep -q 'already carries'; then
     echo 'PASS: the same line again is done, not a conflict'
@@ -57,7 +74,7 @@ if [ "${1:-}" = '--self-test' ]; then
   else
     bad=$((bad+1)); echo "FAIL: a deployment with no line did not fail (exit $rc): $out"
   fi
-  if [ "$bad" = 0 ]; then echo 'commit-record self-test: 3 passed'; exit 0; fi
+  if [ "$bad" = 0 ]; then echo 'commit-record self-test: 4 passed'; exit 0; fi
   echo "commit-record self-test: FAILED ($bad case(s))"; exit 1
 fi
 
@@ -100,13 +117,36 @@ fi
 
 for i in 1 2 3; do
   if git push origin HEAD:main; then
-    echo "pushed the record line for $SURFACE deployment $DEPLOYMENT"
-    exit 0
+    # "Everything up-to-date" is not proof: after an interrupted rebase HEAD sits on the remote tip, and the push
+    # answers success for a tree that does not carry this line. Measured 2026-12-16 on run 49844033952: that is
+    # exactly how the line for almahdy-store deployment 3daa8f48 was lost with the run green. Ask the remote.
+    if on_remote; then
+      echo "pushed the record line for $SURFACE deployment $DEPLOYMENT"
+      exit 0
+    fi
+    echo "the push reported success but origin/main does not carry $SURFACE deployment $DEPLOYMENT, so nothing was proved - retrying with a rebase"
   fi
   # The tree this deploy left behind is dirty on purpose (stamps, built assets), so the rebase has to carry
   # those changes aside rather than refuse: that refusal is what failed this step on 2026-12-16.
   git -c rebase.autoStash=true pull --rebase origin main \
-    || echo 'the rebase after a rejected push did not run cleanly; asking the remote whether the line landed anyway'
+    || echo 'the rebase after a rejected push did not run cleanly; resolving the record if it is a conflict in that file'
+  # The record is append-only, so a conflict in it means both sides appended a line and the answer is both. A
+  # rebase that stops here leaves HEAD on the remote tip, and without this the loop's next push says
+  # "Everything up-to-date" over a line that was never applied.
+  if [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]; then
+    if git show ":2:$FILE" >/dev/null 2>&1 || git show ":3:$FILE" >/dev/null 2>&1; then
+      { git show ":2:$FILE" 2>/dev/null; git show ":3:$FILE" 2>/dev/null; } \
+        | grep -vE '^(<<<<<<<|=======|>>>>>>>)' | awk 'NF && !seen[$0]++' > "$FILE.union"
+      cp "$FILE.union" "$FILE" && rm -f "$FILE.union"
+      git add -- "$FILE"
+      GIT_EDITOR=true git rebase --continue >/dev/null 2>&1 \
+        || echo 'the rebase did not continue after the record was resolved; the push below is what decides'
+      echo "resolved the record conflict by keeping both sides ($(grep -c . "$FILE") line(s) in this tree)"
+    else
+      git rebase --abort >/dev/null 2>&1 || true
+      echo 'the rebase stopped on something other than the record, and this script only resolves the record'
+    fi
+  fi
   if on_remote; then
     echo "the record on origin/main carries $SURFACE deployment $DEPLOYMENT after a rejected push, so this run is done"
     exit 0

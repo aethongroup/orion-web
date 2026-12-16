@@ -31,7 +31,14 @@ const file = opt('file', path.join('tools', 'ci', 'surface-deployments.jsonl'));
 /* A local deploy is recorded as what it is. It carries no run id, because there is no run, and the check
    reports it as could-not-run with the operator's name rather than passing it - the honest middle between
    refusing a product its only deploy path and letting a hand deploy look like a workflow's. */
+/* A deploy that happens in ANOTHER repository cannot be heard by this repository's workflow_run listener: a
+   listener only ever sees its own repository's workflows. Measured 2026-12-16: datumhq, aethongroup and
+   datum-legal are deployed from aethongroup/site-datum and nur-bpc from aethongroup/nur-web, so none of them
+   could ever be recorded and the provenance check reported four surfaces nobody could trace. This mode records
+   one from the host alone, on a clock, with no run id - the deployment is real and the run that made it lives
+   somewhere this record cannot read, which the line says rather than hides. */
 const BY = opt('by', '');
+const HOST_WATCH = BY === 'host-watch';
 /* A deploy that shipped and then failed leaves a live deployment and no successful run. Staying silent about it
    is what makes the deployment unattributable, so the line is written and carries what went wrong: the run's
    conclusion and the step it failed at. The check reports that line as red, which is the actionable state. */
@@ -50,6 +57,12 @@ const OPERATOR = opt('operator', process.env.USER || process.env.LOGNAME || '');
    failed, or a run that shipped nothing, leaves someone else's deployment at the top of that list, and
    recording it would be a claim about a deployment this run did not make. */
 const FROM_HOST = has('from-host');
+/* A Worker is not a Pages project, and this file could only read Pages deployments - so the one surface this
+   fleet serves from a Worker had no way to be recorded at all. The Worker's own document is the evidence:
+   build.sh derives a content id from the committed tree, writes it into /version/web.json beside the commit
+   it was built from, and the host serves it. Reading that is reading the host, not inferring from a run that
+   finished - which is the difference a green line has to mean. */
+const FROM_WORKER_DOC = opt('from-worker-doc', '');
 /* The Pages project name lives in tools/ci/surfaces.json and nowhere else. It is not the surface: prism-axd is
    served by project `prism`, alhayat-789 by `alhayat`, orion-2t5 by `orion`, nur-bpc by `nur`. A caller that
    passes the surface name asks the API for a project that does not exist and the answer is "Project not found",
@@ -70,12 +83,25 @@ const project = opt('project', '') || ROW.project || surface;
 const account = process.env.CLOUDFLARE_ACCOUNT_ID || '';
 const cfToken = process.env.CF_API_TOKEN || '';
 
+/* A vendored surface is built from another repository's commit and deployed by a commit of this one, so two
+   different commits are in play and a line naming one of them lets a later reader take it for the other.
+   Measured 2026-12-16: run 49813803738 deployed almahdy-store from aethon-desktop 557ecf3, whose payload was
+   aethongroup/almahdy 7eeb6e8, and the host records 557ecf3. The workflow passed the product commit and the
+   check refused it - correctly. So commit is always the commit the deployment was made from (what the host
+   names), and source_commit is always the product commit the surface was built from. A surface that
+   surfaces.json marks vendored must supply both, or nothing is written. */
+const SOURCE_COMMIT = opt('source-commit', '');
+const VENDORED = !!ROW.vendored;
+
 const missing = [];
 if (BY === 'local' && !OPERATOR) missing.push('--operator (a local deploy must name who made it)');
 if (!surface) missing.push('--surface');
-if (!deployment && !FROM_HOST) missing.push('--deployment-id');
-if (!commit) missing.push('--commit (or GITHUB_SHA)');
-if (!runId && BY !== 'local') missing.push('--run-id (or GITHUB_RUN_ID)');
+if (!deployment && !FROM_HOST && !FROM_WORKER_DOC) missing.push('--deployment-id');
+if (!commit && !HOST_WATCH) missing.push('--commit (or GITHUB_SHA)');
+if (!runId && BY !== 'local' && !HOST_WATCH) missing.push('--run-id (or GITHUB_RUN_ID)');
+if (VENDORED && !HOST_WATCH && !SOURCE_COMMIT) missing.push('--source-commit (this surface is vendored: it is built from another repository\'s commit, and a line naming only the deploying commit would read as if that commit were the product)');
+if (!VENDORED && SOURCE_COMMIT) missing.push('--source-commit (tools/ci/surfaces.json does not mark ' + surface + ' as vendored, so a product commit here would be a second name for the same commit)');
+if (HOST_WATCH && !FROM_HOST && !FROM_WORKER_DOC) missing.push('--from-host or --from-worker-doc (a host watch records what the host says, and nothing else)');
 if (missing.length) {
   console.log(`COULD-NOT-RUN: nothing was written, because the line would not be verifiable without ${missing.join(', ')}`);
   process.exit(3);
@@ -102,12 +128,22 @@ if (FROM_HOST) {
     console.log(`COULD-NOT-RUN: the host records no commit for deployment ${d.id} on ${project}, so nothing here proves it is this run's - pass --deployment-id with the id wrangler printed`);
     process.exit(3);
   }
-  const n = Math.min(hostCommit.length, commit.length);
-  if (hostCommit.slice(0, n) !== commit.slice(0, n)) {
+  /* A host watch has no run to compare against: the host's newest production deployment IS the fact it is
+     recording, and the dedupe below keeps it to one line per deployment. Every other caller is a run claiming
+     this deployment, and that claim is what the comparison tests. */
+  const n = HOST_WATCH ? 0 : Math.min(hostCommit.length, commit.length);
+  if (!HOST_WATCH && hostCommit.slice(0, n) !== commit.slice(0, n)) {
     const created = d.created_on || '';
     const inWindow = RUN_STARTED && RUN_FINISHED && created && created >= RUN_STARTED && created <= RUN_FINISHED;
     if (!inWindow) {
-      console.log(`COULD-NOT-RUN: the newest deployment on ${project} is ${d.id} on commit ${hostCommit.slice(0, 12)}, and this run is for ${commit.slice(0, 12)} - nothing was recorded, because recording it would claim a deployment this run did not make (created ${created || 'at an unknown time'}, run window ${RUN_STARTED || '?'}..${RUN_FINISHED || '?'})`);
+      /* Say what the difference means, not only what the two commits are. On 2026-12-16 orion-web's deploy
+         (run 49847670175) and a sibling run on the same commit started in the same second; the sibling deployed
+         and this one found a newer deployment on top. The old line named the id, the commit, the created time and
+         the run window, and still left the reader to work out whether the project had moved under it or its own
+         deploy had failed - which are opposite verdicts. A deployment created after this run started is another
+         run's, and the line now says so and says what to do about it. */
+      const landedUnder = created && RUN_STARTED && created >= RUN_STARTED;
+      console.log(`COULD-NOT-RUN: the newest deployment on ${project} is ${d.id} on commit ${hostCommit.slice(0, 12)}, and this run is for ${commit.slice(0, 12)} - nothing was recorded, because recording it would claim a deployment this run did not make (created ${created || 'at an unknown time'}, run window ${RUN_STARTED || '?'}..${RUN_FINISHED || '?'}). ${landedUnder ? `That deployment was created after this run started, so another run deployed this project on top of this one: nothing here says this run's deploy failed. Re-run it, or read the run that made ${d.id}.` : 'It was created before this run started, so the project had already moved before this run deployed anything.'}`);
       process.exit(3);
     }
     console.log(`note: the host names ${hostCommit.slice(0, 12)}, not this run's ${commit.slice(0, 12)}, and the deployment was created inside this run's window - recording it as this run's stamp commit`);
@@ -117,11 +153,53 @@ if (FROM_HOST) {
   deploymentCommit = hostCommit;
 }
 
+let WORKER_BUILD = '';
+if (FROM_WORKER_DOC) {
+  const docUrl = FROM_WORKER_DOC;
+  const r = await fetch(docUrl, { headers: { 'user-agent': 'record-deployment', 'cache-control': 'no-cache' } })
+    .then(async (x) => ({ ok: x.ok, status: x.status, body: await x.json().catch(() => null) }))
+    .catch((e) => ({ ok: false, status: 0, body: String(e) }));
+  if (!r.ok || !r.body) {
+    console.log(`COULD-NOT-RUN: the Worker's own document at ${docUrl} answered ${r.status} and no JSON, so which deployment the host serves was not read and nothing was recorded`);
+    process.exit(3);
+  }
+  const hostCommit = String(r.body.commit || '');
+  const hostBuild = String(r.body.build || '');
+  if (!hostCommit) {
+    console.log(`COULD-NOT-RUN: the document at ${docUrl} names no commit, so it cannot be tied to a run - a Worker record needs the commit the host was built from, not just its build name`);
+    process.exit(3);
+  }
+  if (!hostBuild) {
+    console.log(`COULD-NOT-RUN: the document at ${docUrl} names no build, so there is no id to record for this deployment`);
+    process.exit(3);
+  }
+  const n = HOST_WATCH ? 0 : Math.min(hostCommit.length, commit.length);
+  if (!HOST_WATCH && hostCommit.slice(0, n) !== commit.slice(0, n)) {
+    console.log(`COULD-NOT-RUN: the Worker serves the document built from ${hostCommit.slice(0, 12)} (${hostBuild}) and this run is for ${commit.slice(0, 12)} - nothing was recorded, because recording it would claim a deployment this run did not make`);
+    process.exit(3);
+  }
+  deploymentId = hostBuild;
+  deploymentCommit = hostCommit;
+  WORKER_BUILD = hostBuild;
+}
+
 const line = JSON.stringify({
   surface,
   deployment_id: deploymentId,
+  ...(WORKER_BUILD ? { kind: 'worker', deployment_id_role: 'the build id the Worker serves in its own version document, not a Pages deployment id' } : {}),
   commit: deploymentCommit,
-  ...(BY === 'local' ? { by: 'local', operator: OPERATOR } : { run_id: Number(runId) }),
+  ...(VENDORED
+    ? {
+        source_commit: SOURCE_COMMIT,
+        commit_role: 'the repository commit the deployment was made from',
+        source_commit_role: 'the product commit the surface was built from',
+      }
+    : {}),
+  ...(BY === 'local'
+    ? { by: 'local', operator: OPERATOR }
+    : HOST_WATCH
+      ? { by: 'host-watch', ...(ROW.repo ? { deployed_from: ROW.repo } : {}) }
+      : { run_id: Number(runId) }),
   ...(STAMPED ? { run_commit: commit, stamped_commit: true } : {}),
   ...(RUN_CONCLUSION && RUN_CONCLUSION !== 'success' ? { run_conclusion: RUN_CONCLUSION, ...(FAILED_STEP ? { failed_step: FAILED_STEP } : {}) } : {}),
   workflow,
@@ -138,5 +216,5 @@ if (fs.existsSync(file)) {
   if (already) { console.log(`already recorded: ${surface} deployment ${deploymentId} is in ${file}, so nothing was added`); process.exit(0); }
 }
 fs.appendFileSync(file, line + '\n');
-console.log(`recorded ${surface} deployment ${deploymentId} on ${deploymentCommit.slice(0, 12)} (${BY === 'local' ? `local deploy by ${OPERATOR}` : `run ${runId}`}) in ${file}`);
+console.log(`recorded ${surface} deployment ${deploymentId} on ${deploymentCommit.slice(0, 12)}${VENDORED ? ` (built from ${SOURCE_COMMIT.slice(0, 12)})` : ''} (${BY === 'local' ? `local deploy by ${OPERATOR}` : HOST_WATCH ? `read from the host; its deploy run lives in ${ROW.repo || 'another repository'}` : `run ${runId}`}) in ${file}`);
 console.log('commit this file with the deploy, so the record and the tree that was deployed travel together');

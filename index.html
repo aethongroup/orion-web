@@ -1293,12 +1293,12 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 @media(max-width:700px){.csg{grid-template-columns:1fr}#spot{top:8vh}}
 /* ===== ORION mix 4: dock; the 0.2 bar parts are retired ===== */
 #bar:not(.open) #surf,#bar:not(.open) .sbtn,#bar:not(.open) .lbtn{display:none!important}
-#mdock{--dsz:48px;--d6tile:56px;position:absolute;left:50%;bottom:calc(10px + var(--sa-b));transform:translateX(-50%);z-index:9000;display:flex;align-items:flex-end;gap:8px;padding:8px 12px;border-radius:calc(var(--dsz)*.5);max-width:calc(100vw - 16px);overflow:visible;transition:transform .25s var(--ease,ease),opacity .25s}
+#mdock{--dsz:48px;--d6tile:56px;position:absolute;left:50%;bottom:calc(10px + var(--sa-b));transform:translateX(-50%);z-index:9000;display:flex;align-items:flex-end;;max-width:calc(100vw - 16px);overflow:visible;transition:transform .25s var(--ease,ease),opacity .25s}
 /* The dock is a pill of app tiles, not a bar. Measured on the reference at 848 wide: the dock is a
    floating pill about 22% of the screen wide, tiles about 22px with ~6px between them, a full radius and
    its own padding, sitting clear of the bottom edge. What ORION had was a 97%-wide strip carrying a
    clock, a network readout and a tray, which is a different object rather than a different finish. */
-#mdock.shell-bar{width:auto;max-width:min(94vw,640px);padding:10px 14px;border-radius:26px;gap:4px;align-items:center}
+#mdock.shell-bar{width:auto;max-width:min(94vw,640px);height:84px;padding:10px 14px;border-radius:26px;gap:4px;align-items:center}
 #mdock.shell-bar .mdk{width:var(--dsz);height:var(--dsz);border-radius:16px;padding:0;display:grid;place-items:center}
 #mdock.shell-bar .mdk svg,#mdock.shell-bar .mdk .ico{width:78%;height:78%}
 #mdock.shell-bar .tb-lab{display:none}
@@ -1312,7 +1312,7 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
 #mdock.shell-bar .tb-pins>.tb-pin:nth-child(6n+4){--tile:var(--tile4)}
 #mdock.shell-bar .tb-pins>.tb-pin:nth-child(6n+5){--tile:var(--tile5)}
 #mdock.shell-bar .tb-pins>.tb-pin:nth-child(6n+6){--tile:var(--tile6)}
-#mdock.shell-bar .tb-pins>.tb-pin{background:var(--tile,var(--tile-n));border-radius:calc(var(--dsz)*.26);box-shadow:0 1px 2px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.4)}
+#mdock.shell-bar .tb-pins>.tb-pin{background:var(--tile,var(--tile-n));box-shadow:0 1px 2px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.4)}
 #mdock.shell-bar .tb-pins>.tb-pin.more{background:var(--tile-n);color:#fff;font-weight:700}
 #mdock.shell-bar .tb-pins>.tb-pin>svg,#mdock.shell-bar .tb-pins>.tb-pin>img,#mdock.shell-bar .tb-pins>.tb-pin>.ico,#mdock.shell-bar .tb-pins>.tb-pin>.ico>svg{filter:brightness(0) invert(1);color:#fff}
 #mdock.shell-bar .tb-pins>.tb-pin>svg{width:calc(var(--dsz)*.56);height:calc(var(--dsz)*.56);margin:auto}
@@ -1323,11 +1323,11 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
    reference shows none, so it stays off in this look rather than becoming a stripe inside the pill. */
 body.dk9 #mdock.shell-bar:before{display:none}
 #mdock.away{transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none}
-#mdock .mdk{position:relative;width:var(--dsz);height:var(--dsz);flex:none;border:0;background:none;padding:0;cursor:pointer;border-radius:calc(var(--dsz)*.26);--mg:1;transform:scale(var(--mg));transform-origin:50% 100%;transition:transform .12s ease-out;outline:none;margin:0 calc((var(--mg) - 1)*var(--dsz)*.5)}
+#mdock .mdk{position:relative;flex:none;border:0;background:none;padding:0;cursor:pointer;--mg:1;transform:scale(var(--mg));transform-origin:50% 100%;transition:transform .12s ease-out;outline:none;margin:0 calc((var(--mg) - 1)*var(--dsz)*.5)}
 #mdock .mdk:hover,#mdock .mdk:focus-visible{--mg:1.3}
 #mdock .mdk:focus-visible{box-shadow:0 0 0 3px rgba(var(--acRGB),.9)}
 #mdock .mdk:active{transform:scale(.92)}
-#mdock .mdk>.ico,#mdock .mdk>img{width:100%;height:100%;border-radius:calc(var(--dsz)*.26);display:block;box-shadow:0 4px 10px rgba(0,0,0,.35);object-fit:contain}
+#mdock .mdk>.ico,#mdock .mdk>img{width:100%;height:100%;border-radius:16px;display:block;box-shadow:0 4px 10px rgba(0,0,0,.35);object-fit:contain}
 #mdock .mdk .dkl{display:grid;place-items:center;background:none;color:var(--tx);box-shadow:none;border:0}
 /* The running mark is a shape with no colour in it: a 5px dot, pure black on the light theme and pure white on
    the dark one, taken from #000/#fff rather than from --tx (which is a navy in the light theme and a slate in the
@@ -1513,57 +1513,57 @@ body.narrowside .mxw #mwsys,body.narrowside .mxw #mxnote{display:none}
 /* dock: shared bits for the ten directions */
 #mdock .msep2{display:none}
 #mdock .mtrash{display:none}
-body.dk1 #mdock{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07));backdrop-filter:blur(28px) saturate(1.4);border:1px solid rgba(255,255,255,.32);box-shadow:0 14px 38px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.55);border-radius:22px;padding:9px 14px}
-body.dk1 #mdock .mdk{border-radius:calc(var(--dsz)*.28)}
+body.dk1 #mdock{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07));backdrop-filter:blur(28px) saturate(1.4);border:1px solid rgba(255,255,255,.32);box-shadow:0 14px 38px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.55)}
+body.dk1 #mdock .mdk{}
 body.dk1 #mdock .mdk.run:after{width:16px;height:3px;border-radius:2px;background:var(--ac);bottom:-7px}
 body.dk1 #mdock .mdk.foc:after{width:24px;background:var(--ac2)}
 body.dk1 #mdock .msep2{display:block;width:2px;height:calc(var(--dsz)*.66);background:rgba(255,255,255,.22);align-self:center;margin:0 4px}
 body.dk1 #mdock .mdk[data-s=launcher]{order:99}
-body.dk2 #mdock{background:#11151f;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 26px rgba(0,0,0,.45);border-radius:14px;backdrop-filter:none;padding:7px 10px}
-body.dk2 #mdock .mdk{border-radius:10px;background:none;padding:4px}
+body.dk2 #mdock{background:#11151f;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 26px rgba(0,0,0,.45);backdrop-filter:none}
+body.dk2 #mdock .mdk{background:none;padding:4px}
 body.dk2 #mdock .mdk:hover{background:rgba(255,255,255,.10)}
 body.dk2 #mdock .mdk img{box-shadow:none;border-radius:8px}
 body.dk2 #mdock .mdk.run:after{width:4px;height:4px;bottom:-4px;background:#8b93a7}
 body.dk2 #mdock .mdk.foc:after{width:4px;background:#fff}
 body.dk2 #mdock .msep{background:rgba(255,255,255,.16)}
 body.dk2 #mdock .msep2{display:block;width:1px;height:calc(var(--dsz)*.6);background:rgba(255,255,255,.24);align-self:center;margin:0 5px}
-body.dk3 #mdock{background:linear-gradient(180deg,#1c2334,#121826);border:1px solid rgba(255,255,255,.08);box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);border-radius:18px;padding:8px 12px}
-body.dk3 #mdock .mdk{border-radius:12px}
+body.dk3 #mdock{background:linear-gradient(180deg,#1c2334,#121826);border:1px solid rgba(255,255,255,.08);box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+body.dk3 #mdock .mdk{}
 body.dk3 #mdock .mdk.run{background:rgba(var(--acRGB),.16);box-shadow:0 0 0 1px rgba(var(--acRGB),.38),0 0 18px rgba(var(--acRGB),.35)}
 body.dk3 #mdock .mdk.run:after{display:block}
 body.dk3 #mdock .mtrash{display:grid;place-items:center;width:calc(var(--dsz)*.78);height:calc(var(--dsz)*.78);border-radius:11px;border:1px dashed rgba(255,255,255,.28);color:var(--tx2);background:none;cursor:pointer;margin-inline-start:8px;align-self:center}
 body.dk3 #mdock .mtrash.hot{border-color:var(--ac);color:var(--ac)}
-body.dk4 #mdock{background:none;backdrop-filter:none;border:0;box-shadow:none;border-radius:0;padding:6px 8px;gap:14px}
-body.dk4 #mdock .mdk{border-radius:14px;background:none;padding:5px}
+body.dk4 #mdock{background:none;backdrop-filter:none;border:0;box-shadow:none}
+body.dk4 #mdock .mdk{background:none;padding:5px}
 body.dk4 #mdock .mdk:hover{background:rgba(255,255,255,.16)}
 body.dk4 #mdock .mdk img{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 body.dk4 #mdock .mdk.run:after{width:5px;height:5px;background:#fff;bottom:-5px;box-shadow:0 0 8px rgba(255,255,255,.75)}
 body.dk4 #mdock .msep{display:none}
-body.dk5 #mdock{background:transparent;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:6px 14px;backdrop-filter:none}
+body.dk5 #mdock{background:transparent;border:1.5px solid rgba(255,255,255,.55);box-shadow:0 6px 24px rgba(0,0,0,.18);backdrop-filter:none}
 body.dk5 #mdock .mdk{box-shadow:none}
-body.dk5 #mdock .mdk{border-radius:50%}
+body.dk5 #mdock .mdk{}
 body.dk5 #mdock .mdk img{border-radius:50%}
 body.dk5 #mdock .mdk.run:after{width:14px;height:2px;bottom:-4px;background:var(--ac2)}
-body.dk6 #mdock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:9px 16px;box-shadow:0 16px 40px rgba(0,0,0,.34);gap:10px}
-body.dk6 #mdock .mdk{width:calc(var(--dsz)*.86);height:calc(var(--dsz)*1.06);border-radius:999px;background:rgba(255,255,255,.07)}
+body.dk6 #mdock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.26);box-shadow:0 16px 40px rgba(0,0,0,.34)}
+body.dk6 #mdock .mdk{background:rgba(255,255,255,.07)}
 body.dk6 #mdock .mdk img{border-radius:999px}
 body.dk6 #mdock .mdk.run:after{left:-4px;top:50%;bottom:auto;transform:translateY(-50%);width:3px;height:42%;border-radius:2px;background:var(--ac)}
 body.dk6 #mdock .mtrash{display:grid;place-items:center;width:calc(var(--dsz)*.8);height:calc(var(--dsz)*.8);border-radius:999px;border:1px dashed rgba(255,255,255,.3);color:var(--tx2);background:none;cursor:pointer;margin-inline-start:6px;align-self:center}
-body.dk7 #mdock{background:linear-gradient(180deg,rgba(var(--acRGB),.42),rgba(var(--acRGB),.12) 60%,rgba(0,0,0,.30)),rgba(14,18,26,.72);border-radius:18px;border:1px solid rgba(var(--acRGB),.45);box-shadow:0 12px 32px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16);padding:8px 12px;backdrop-filter:blur(18px) saturate(1.3)}
-body.dk7 #mdock .mdk{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.14));box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09);border-radius:12px;padding:4px}
+body.dk7 #mdock{background:linear-gradient(180deg,rgba(var(--acRGB),.42),rgba(var(--acRGB),.12) 60%,rgba(0,0,0,.30)),rgba(14,18,26,.72);border:1px solid rgba(var(--acRGB),.45);box-shadow:0 12px 32px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(18px) saturate(1.3)}
+body.dk7 #mdock .mdk{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.14));box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09);padding:4px}
 body.dk7 #mdock .mdk.run:after{width:12px;height:6px;border-radius:50%;background:radial-gradient(circle,rgba(var(--acRGB),.95),transparent 72%);bottom:-8px}
-body.dk8 #mdock{background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.38);box-shadow:none;backdrop-filter:blur(6px);border-radius:16px;padding:8px 14px}
-body.dk8 #mdock .mdk{background:none;border-radius:12px;padding:4px}
+body.dk8 #mdock{background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.38);box-shadow:none;backdrop-filter:blur(6px)}
+body.dk8 #mdock .mdk{background:none}
 body.dk8 #mdock .mdk img{box-shadow:none}
 body.dk8 #mdock .mdk.run:after{width:18px;height:2px;bottom:-6px;background:var(--ac);border-radius:0}
 body.dk9 #mdock:not(.shell-bar){background:#0b0f18;border-radius:12px;border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.5);padding:8px 12px 10px}
 body.dk9 #mdock:before{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
-body.dk9 #mdock .mdk{border-radius:10px}
+body.dk9 #mdock .mdk{}
 body.dk9 #mdock .mdk.run:after{display:block}
 body.dk9 #mdock .mdk.run{box-shadow:inset 0 -3px 0 rgba(var(--acRGB),.85)}
 body.dk9 #mdock .mdk[data-s=launcher]{order:99}
-body.dk10 #mdock{background:rgba(16,20,28,.66);border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(20px) saturate(1.3);padding:4px 5px;gap:0}
-body.dk10 #mdock .mdk{border-radius:9px;margin:0 1px;position:relative}
+body.dk10 #mdock{background:rgba(16,20,28,.66);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(20px) saturate(1.3)}
+body.dk10 #mdock .mdk{margin:0 1px;position:relative}
 body.dk10 #mdock .mdk + .mdk:before{content:"";position:absolute;inset-inline-start:-1px;top:20%;height:60%;width:1px;background:rgba(255,255,255,.14)}
 body.dk10 #mdock .mdk.run:not(.foc){background:rgba(255,255,255,.07)}
 body.dk10 #mdock .mdk.foc{background:rgba(var(--acRGB),.24);box-shadow:inset 0 0 0 1px rgba(var(--acRGB),.55)}
@@ -1607,7 +1607,7 @@ html[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run.foc{filter:drop
 html:not(.light)[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run.foc{filter:drop-shadow(0 5px 10px rgba(0,0,0,.62))}
 html[data-look="2"] body[data-run="1"] #mdock.shell-bar .mdk.run:hover{transform:scale(1.26)}
 /* 2 a frosted glass plate behind the running tile */
-html[data-look="2"] body[data-run="2"] #mdock.shell-bar .mdk.run:before{content:"";position:absolute;inset:-3px;border-radius:calc(var(--dsz)*.3);background:rgba(255,255,255,.34);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 8px rgba(0,0,0,.16);z-index:-1}
+html[data-look="2"] body[data-run="2"] #mdock.shell-bar .mdk.run:before{content:"";position:absolute;inset:-3pxbackground:rgba(255,255,255,.34);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 8px rgba(0,0,0,.16);z-index:-1}
 html:not(.light) html[data-look="2"] body[data-run="2"] #mdock.shell-bar .mdk.run:before{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.4)}
 /* 3 a liquid blob under the tile, the shape moving */
 html[data-look="2"] body[data-run="3"] #mdock.shell-bar .mdk.run:after{content:"";position:absolute;left:50%;bottom:2px;width:26px;height:11px;background:radial-gradient(52% 50% at 46% 54%,rgba(0,0,0,.72),rgba(0,0,0,0) 74%);transform:translateX(-50%);border-radius:62% 38% 46% 54%;animation:rs3 3.2s ease-in-out infinite}
@@ -1732,15 +1732,15 @@ body.wx10 .win:not(.focus) .tt{color:var(--tx2)}
 /* 1 filled colour, rounded square, frosted glass bar */
 body.dk1 #mdock .mdk img{filter:none;border-radius:calc(var(--dsz)*.26)}
 /* 2 circle mask on a solid dark bar */
-body.dk2 #mdock .mdk{overflow:hidden;border-radius:50%}
+body.dk2 #mdock .mdk{overflow:hidden}
 body.dk2 #mdock .mdk img{border-radius:50%;filter:saturate(1.1)}
 /* 3 squared tiles with a ring frame on a dark slab */
-body.dk3 #mdock .mdk{border-radius:6px}
+body.dk3 #mdock .mdk{}
 body.dk3 #mdock .mdk img{border-radius:4px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.4)}
 /* 4 full colour, no tile, lifted */
 body.dk4 #mdock .mdk img{filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))}
 /* 5 duotone: icons blended into the accent on an outline bar */
-body.dk5 #mdock .mdk{background:var(--ac);border-radius:50%}
+body.dk5 #mdock .mdk{background:var(--ac)}
 body.dk5 #mdock .mdk img{mix-blend-mode:luminosity;opacity:.92;border-radius:50%}
 /* 6 glass tiles, icon inset with a highlight edge */
 body.dk6 #mdock .mdk{background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
@@ -1749,13 +1749,13 @@ body.dk6 #mdock .mdk img{transform:scale(.84);filter:saturate(.9) brightness(1.0
 body.dk7 #mdock .mdk{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.26);box-shadow:0 2px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.55)}
 body.dk7 #mdock .mdk img{transform:scale(.88);filter:drop-shadow(0 2px 2px rgba(0,0,0,.6)) saturate(1.15)}
 /* 8 monochrome, squared, no colour at all */
-body.dk8 #mdock .mdk{background:rgba(255,255,255,.14);border-radius:8px}
+body.dk8 #mdock .mdk{background:rgba(255,255,255,.14)}
 body.dk8 #mdock .mdk img{filter:grayscale(1) brightness(1.1) contrast(1.06);border-radius:6px}
 /* 9 sticker: colour art inside a thick white edge */
 body.dk9 #mdock .mdk{background:#fff;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 body.dk9 #mdock .mdk img{transform:scale(.92);border-radius:calc(var(--dsz)*.24);filter:saturate(1.2)}
 /* 10 silhouette-free small glyphs in segmented cells: icon inset, tile tinted by state */
-body.dk10 #mdock .mdk{background:transparent;box-shadow:none;border-radius:9px}
+body.dk10 #mdock .mdk{background:transparent;box-shadow:none}
 body.dk10 #mdock .mdk img{transform:scale(.74);border-radius:calc(var(--dsz)*.22);filter:saturate(1.05)}
 body.dk10 #mdock .mdk.run:not(.foc) img{opacity:.72}
 /* ---- ten whole-window designs: frame, content area, rows, buttons, density ---- */
@@ -2221,7 +2221,7 @@ html[dir="rtl"] .bydatum{letter-spacing:.3em!important}
 </style>
 <style>
 /* Structural defaults only. New skins may override these selectors. */
-#mdock.shell-bar{display:flex;gap:8px;max-width:calc(100vw - 24px);box-sizing:border-box}
+#mdock.shell-bar{display:flex;max-width:calc(100vw - 24px);box-sizing:border-box}
 #mdock.shell-bar>.tb-start,#mdock.shell-bar>.tb-pins,#mdock.shell-bar>.tb-tasks,#mdock.shell-bar>.tb-tray,#mdock.shell-bar>.tb-clock{display:flex;align-items:center;gap:6px;min-width:0}
 #mdock.shell-bar>.tb-pins{overflow-x:auto;overflow-y:hidden;flex:0 0 auto}
 /* The pins are furniture: they never give up width, so every pinned app is always reachable.
@@ -2244,8 +2244,8 @@ html[dir="rtl"] .bydatum{letter-spacing:.3em!important}
    #mdock.shell-bar > .tb-start .tb-pins .tb-tasks .tb-tray .tb-clock
    Picker previews target .apv[data-bar]/.tbar inside Settings.
    ============================================================ */
-#mdock.shell-bar{align-items:center;gap:8px;transition:background .18s ease,border-radius .18s ease,height .18s ease,padding .18s ease,box-shadow .18s ease,color .18s ease}
-#mdock.shell-bar .tb-start .mdk,#mdock.shell-bar .tb-pin{width:var(--dsz);height:var(--dsz);border-radius:calc(var(--dsz)*.3);background:none;border:1px solid transparent;color:inherit}
+#mdock.shell-bar{align-items:center;transition:background .18s ease,border-radius .18s ease,height .18s ease,padding .18s ease,box-shadow .18s ease,color .18s ease}
+#mdock.shell-bar .tb-start .mdk,#mdock.shell-bar .tb-pin{background:none;border:1px solid transparent;color:inherit}
 /* running mark: a short bar under the icon, a dot when every window of that app is minimised,
    and a filled plate for the focused app. Sizes come from --dsz, colour from the accent. */
 #mdock.shell-bar .tb-pin{position:relative}
@@ -2314,9 +2314,9 @@ html[data-bar="7"] #mdock .tb-task.active{background:#fff;color:#000}
 html[data-bar="7"] #mdock .tb-task.active svg{filter:invert(1)}
 html[data-bar="7"] #mdock .tb-clock{font:800 11px/1.15 ui-monospace,monospace;text-transform:uppercase}
 html[data-bar="7"] #mdock .msep{background:#fff;opacity:1;width:2px}
-html[data-bar="8"] #mdock.shell-bar{margin:8px 12px;border-radius:18px}
-html[data-bar="8"] #mdock.shell-bar{background:rgba(255,255,255,.14);border:0;border-radius:18px;color:#fff;backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px rgba(0,0,0,.3);height:calc(var(--dsz) + 16px)}
-html[data-bar="8"] #mdock .tb-start .mdk{background:rgba(255,255,255,.18);border-radius:12px}
+html[data-bar="8"] #mdock.shell-bar{margin:8px 12px}
+html[data-bar="8"] #mdock.shell-bar{background:rgba(255,255,255,.14);border:0;color:#fff;backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px rgba(0,0,0,.3)}
+html[data-bar="8"] #mdock .tb-start .mdk{background:rgba(255,255,255,.18)}
 html[data-bar="8"] #mdock .tb-task{background:rgba(255,255,255,.12);border-radius:10px}
 html[data-bar="8"] #mdock .tb-task.active{background:rgba(255,255,255,.26)}
 html[data-bar="9"] #mdock.shell-bar{background:#fbf7ee;border-top:1px solid rgba(60,46,30,.24);color:#2b241b;height:calc(var(--dsz) + 16px);font-family:ui-serif,Georgia,serif}
@@ -4547,7 +4547,7 @@ function datumCss(){
        so it reads as a control that was put there rather than a dot that drifted in */
     /* the dock's other controls are bare glyphs on the bar, so the account control is one too: the
        same box and radius, no surface of its own, and a surface only when it is pointed at */
-    '#mdock .da-host{width:var(--dsz);height:var(--dsz);justify-content:center;border-radius:calc(var(--dsz)*.3)}'+
+    '#mdock .da-host{width:var(--dsz);height:var(--dsz);justify-content:center}'+
     '#mdock .da-host:hover{background:color-mix(in srgb,currentColor 12%,transparent)}'+
     '#mdock .da-host .datum-account-btn{width:100%;height:100%;max-width:none;padding:0;border:0;background:none;border-radius:inherit;justify-content:center}'+
     '@media (max-width:420px){.da-host .datum-account-btn{padding:0;justify-content:center}'+
@@ -7759,7 +7759,7 @@ function ensureDock(){if($('#mdock'))return;const d=document.createElement('div'
  d.addEventListener('pointerleave',()=>d.querySelectorAll('.mdk').forEach(b=>b.style.removeProperty('--mg')));
  /* auto-hide */
  document.addEventListener('pointermove',e=>{if(!mx('hide'))return;const near=e.clientY>=innerHeight-6||d.matches(':hover');d.classList.toggle('away',!near&&!d.contains(document.activeElement))},true)}
-function dockApply(){const d=$('#mdock');if(!d)return;(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(var(--d6tile)*var(--dscale,1))')})();d.classList.toggle('away',!!mx('hide'));renderDock();if(typeof fitAll==='function')fitAll()
+function dockApply(){const d=$('#mdock');if(!d)return;(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','var(--d6tile)')})();d.classList.toggle('away',!!mx('hide'));renderDock();if(typeof fitAll==='function')fitAll()
 /* the dock's own box is what the launcher grid measures itself against (--bandh, the dock's top from
    the bottom edge), and a skin can MOVE the dock without resizing it, which the ResizeObserver cannot
    see. Re-measure at the end of every dock setting change, so a skin that lifts the bar takes the
@@ -7772,7 +7772,7 @@ function dockStyle(n){document.body.className=document.body.className.replace(/\
 window.dockStyle=dockStyle;
 function renderDock(){const d=$('#mdock');if(!d)return;dockStyle(mx('dstyle')||1);
  const run=[...new Set(WINS.map(w=>w.app))];const P=pins().filter(id=>SPECIAL[id]||APPDEF[id]);const ids=[...P,...run.filter(x=>!P.includes(x)&&APPDEF[x])];
- (function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(var(--d6tile)*var(--dscale,1))')})();
+ (function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','var(--d6tile)')})();
  let h='<button class="mdk sp" data-s="launcher" aria-label="'+esc(t('launcher'))+'" title="'+esc(t('launcher'))+'">'+SPECIAL.launcher.icon()+'</button><span class="msep"></span>';
  let sepDone=false;
  ids.forEach(id=>{const sp=SPECIAL[id];const _runOnly=!P.includes(id)&&WINS.some(w=>w.app===id);if(_runOnly&&!sepDone){sepDone=true;h+='<span class="msep2" aria-hidden="true"></span>'}const ws=WINS.filter(w=>w.app===id);const nm=sp?sp.label():t(APPDEF[id].k);const b=sp?0:badgeFor(id);const pinned=P.includes(id);
@@ -9631,7 +9631,7 @@ renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();dockStyle(SKI
    the same .ico span the pins use gives every tile one structure and lets one rule serve them all. */
 (function(){const st=d.querySelector('.tb-start');const md=st&&st.querySelector('.mdk');if(!md)return;
  const im=md.querySelector('img');if(!im||md.querySelector('.ico'))return;
- const w=document.createElement('span');w.className='ico';md.replaceChild(w,im);w.appendChild(im)})();(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','calc(var(--d6tile)*var(--dscale,1))')})();
+ const w=document.createElement('span');w.className='ico';md.replaceChild(w,im);w.appendChild(im)})();(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','var(--d6tile)')})();
  if(!d.querySelector('.tb-tasks'))d.innerHTML='<div class="tb-start"></div><div class="tb-pins"></div><div class="tb-tasks" role="group"></div><div class="tb-tray"></div><div class="tb-clock"></div>';
  const start=d.querySelector('.tb-start');start.innerHTML='<button class="mdk sp" aria-label="'+esc(t('launcher'))+'" title="'+esc(t('launcher'))+'">'+SPECIAL.launcher.icon()+'</button>';start.firstElementChild.onclick=()=>SPECIAL.launcher.run();
  /* One button per app, Windows 11's shape: a pinned app that is running is the same button with a
@@ -9900,7 +9900,7 @@ window.calmSet=function(n){var d=document.documentElement;if(!n){delete d.datase
 #mdock .mdk.sp .omk-img{border-radius:10px}
 /* phones: the pin strip keeps every app, it does not clip at 96px */
 @media (max-width:640px){
- #mdock{--dsz:40px!important;gap:3px;padding:5px 7px;border-radius:14px}
+ #mdock{--d6tile:44px}
  #mdock .tb-pins{max-width:none!important;flex:0 0 auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  #mdock .tb-pins::-webkit-scrollbar{display:none;width:0;height:0}
  #mdock .tb-clock{flex:0 0 auto;min-width:0}
@@ -9911,7 +9911,7 @@ window.calmSet=function(n){var d=document.documentElement;if(!n){delete d.datase
  #mdock .mdk.sp{flex:0 0 auto}
 }
 @media (max-width:400px){
- #mdock{--dsz:34px!important;gap:2px;padding:4px 6px}
+ #mdock{--d6tile:44px}
  #mdock .tb-clock,#mdock .tb-clock-display{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:56px!important;overflow:hidden}
  #mdock .tb-clock .big,#mdock .tb-clock-display .big{font-size:10px!important;line-height:1;white-space:nowrap}
  #mdock .tb-clock .dt,#mdock .tb-clock-display .dt{display:none!important}
@@ -9921,7 +9921,7 @@ window.calmSet=function(n){var d=document.documentElement;if(!n){delete d.datase
 
 /* narrow phones: the dock must hold every pinned tile and the tray without clipping */
 @media (max-width:600px){
- #mdock{--dsz:38px;gap:4px;padding:6px 8px;border-radius:16px;overflow:visible}
+ #mdock{--d6tile:44px;overflow:visible}
  /* the clock may not eat the pinned apps: it is time-only on phones and never wider than its own text */
  #mdock .tb-clock,#mdock .tb-clock-display{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:64px!important;overflow:hidden}
  #mdock .tb-clock .dt,#mdock .tb-clock-display .dt{display:none!important}
@@ -9929,13 +9929,13 @@ window.calmSet=function(n){var d=document.documentElement;if(!n){delete d.datase
  /* the same room-for-its-own-growth arithmetic as the desktop rule above: this used to be margin:0,
     which is why the magnified tile sat on top of its neighbours on a phone and nowhere else. */
  #mdock .mdk{margin:0 calc((var(--mg) - 1)*var(--dsz)*.5)}
- #mdock .mdk>.ico,#mdock .mdk>img{border-radius:10px}
+ #mdock .mdk>.ico,#mdock .mdk>img{border-radius:16px}
  #mdock .msep{display:none}
  #mdock .tb-tray{gap:5px}
  #mdock .tb-clock-display .big{font-size:12px}
 }
 @media (max-width:420px){
- #mdock{--dsz:34px;gap:3px;padding:5px 7px}
+ #mdock{--d6tile:44px}
  #mdock .tb-tray .tbtn{padding:2px}
 }
 
@@ -10846,7 +10846,7 @@ html[data-bar="2"] #mdock.shell-bar .tb-task.active:after{width:4px;background:#
    !important, and the shorthand alone loses to it, which is why the pill still measured 0.8 alpha over a
    striped wallpaper. Matching its attribute makes this rule win, and the colour is reset explicitly. */
 html[data-glass][data-bar] #mdock.shell-bar{background-color:transparent!important;background-image:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 58%,rgba(255,255,255,.06))!important;backdrop-filter:blur(32px) saturate(1.3);-webkit-backdrop-filter:blur(32px) saturate(1.3);border:1px solid rgba(255,255,255,.36)!important;box-shadow:0 12px 28px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.62)!important}
-html #mdock.shell-bar .tb-start .mdk{background:linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.20) 13%,rgba(255,255,255,0) 30%),linear-gradient(180deg,color-mix(in srgb,var(--tile-start) 76%,#fff) 0%,var(--tile-start) 52%,color-mix(in srgb,var(--tile-start) 88%,#000) 100%)!important;border:0!important;box-shadow:0 3px 8px rgba(0,0,0,.34),0 1px 2px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.60),inset 0 -1px 0 rgba(0,0,0,.14)!important;border-radius:calc(var(--dsz)*.26)!important;padding:0!important;overflow:hidden}
+html #mdock.shell-bar .tb-start .mdk{background:linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.20) 13%,rgba(255,255,255,0) 30%),linear-gradient(180deg,color-mix(in srgb,var(--tile-start) 76%,#fff) 0%,var(--tile-start) 52%,color-mix(in srgb,var(--tile-start) 88%,#000) 100%)!important;border:0!important;box-shadow:0 3px 8px rgba(0,0,0,.34),0 1px 2px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.60),inset 0 -1px 0 rgba(0,0,0,.14)!important;padding:0!important;overflow:hidden}
 html #mdock.shell-bar .tb-start .mdk>.ico,html #mdock.shell-bar .tb-start .mdk>.ico>img,html #mdock.shell-bar .tb-start .mdk>img{filter:brightness(0) invert(1);opacity:1;width:calc(var(--dsz)*.56);height:calc(var(--dsz)*.56);display:block;margin:auto;border-radius:0;box-shadow:none}
 /* The pins row clips vertically (overflow-y:hidden, from the bar layout that scrolled), and that cut the
    plates' drop shadows off at the plate edge: over a busy wallpaper they read as printed-on. The pill has
@@ -10858,7 +10858,7 @@ html #mdock.shell-bar .tb-pins{overflow:visible!important}
    repainting the glyph group all left the pixels untouched; dropping that one layer removed it, and the
    capture changed, so the layer is the plate and nothing else is. The top sheen stays: it is the light
    along the tile's edge, not a colour. */
-html #mdock.shell-bar .tb-pins>.tb-pin{background:linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.20) 13%,rgba(255,255,255,0) 30%)!important;border:0!important;box-shadow:0 3px 8px rgba(0,0,0,.34),0 1px 2px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.60),inset 0 -1px 0 rgba(0,0,0,.14)!important;border-radius:calc(var(--dsz)*.26)!important;padding:0!important;overflow:hidden}
+html #mdock.shell-bar .tb-pins>.tb-pin{background:linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.20) 13%,rgba(255,255,255,0) 30%)!important;border:0!important;box-shadow:0 3px 8px rgba(0,0,0,.34),0 1px 2px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.60),inset 0 -1px 0 rgba(0,0,0,.14)!important;padding:0!important;overflow:hidden}
 html #mdock.shell-bar .tb-pins>.tb-pin.more{background:var(--tile-n)!important;color:#fff!important;font-weight:700}
 html #mdock.shell-bar .tb-pins>.tb-pin>svg,html #mdock.shell-bar .tb-pins>.tb-pin>img,html #mdock.shell-bar .tb-pins>.tb-pin>.ico,html #mdock.shell-bar .tb-pins>.tb-pin>.ico>svg,html #mdock.shell-bar .tb-pins>.tb-pin>.ico>img{filter:brightness(0) invert(1);opacity:1}
 html #mdock.shell-bar .tb-pins>.tb-pin>svg{width:calc(var(--dsz)*.56);height:calc(var(--dsz)*.56);margin:auto}
@@ -10877,8 +10877,8 @@ html[data-bar="6"] #mdock.shell-bar .tb-pin, html[data-bar="6"] #mdock.shell-bar
 html[data-bar="6"] #mdock.shell-bar .tb-pin img, html[data-bar="6"] #mdock.shell-bar .tb-task img, html[data-bar="6"] #mdock.shell-bar .tb-pin .ico, html[data-bar="6"] #mdock.shell-bar .tb-task .ico{border-radius:calc(var(--dsz)*.2);transform:scale(.84);filter:saturate(.9) brightness(1.04)}
 html[data-bar="6"] #mdock.shell-bar .tb-pin.run:after, html[data-bar="6"] #mdock.shell-bar .tb-task:after{left:-4px;top:50%;bottom:auto;transform:translateY(-50%);width:3px;height:42%;border-radius:2px;background:var(--ac)}
 /* --- bar 8 --- */
-html[data-bar="8"] #mdock.shell-bar{background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.38);box-shadow:none;backdrop-filter:blur(6px);border-radius:16px;padding:8px 14px;height:auto;color:#fff}
-html[data-bar="8"] #mdock.shell-bar .tb-pin, html[data-bar="8"] #mdock.shell-bar .tb-task{background:rgba(255,255,255,.14);border-radius:8px;padding:4px}
+html[data-bar="8"] #mdock.shell-bar{background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.38);box-shadow:none;backdrop-filter:blur(6px);;color:#fff}
+html[data-bar="8"] #mdock.shell-bar .tb-pin, html[data-bar="8"] #mdock.shell-bar .tb-task{background:rgba(255,255,255,.14)}
 html[data-bar="8"] #mdock.shell-bar .tb-pin img, html[data-bar="8"] #mdock.shell-bar .tb-task img, html[data-bar="8"] #mdock.shell-bar .tb-pin .ico, html[data-bar="8"] #mdock.shell-bar .tb-task .ico{box-shadow:none;border-radius:6px;filter:grayscale(1) brightness(1.1) contrast(1.06)}
 /* The glyph is fixed ink, not a grey copy of the colour art. Measured on the served frame at 1280x720,
    over the shipped wallpaper: the grey copy read 2.35-2.58:1 against the pill behind it, and a white
@@ -11071,15 +11071,15 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
 </script>
 <style id="dockphone">
 @media (max-width:430px){
- /* every pinned app must be fully inside the dock at any phone width: four pins at 38px with 3px gaps
-    is 161px of row, which fits the 360 dock in both languages */
- #mdock{gap:3px!important}
- #mdock .tb-pins{gap:3px!important;min-width:0}
- #mdock .mdk{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important}
+ /* every pinned app must be fully inside the dock at any phone width: four pins at 44px with 4px gaps
+    is 188px of row, which fits the 360 dock in both languages. The pins keep direction 6's size on a
+    phone; if a future row genuinely cannot fit them, a pin moves into the launcher rather than
+    shrinking the ones that remain. */
+ #mdock .tb-pins{gap:4px;min-width:0}
  /* the art fills the button's content box, never the button's border box: an icon wider than its
     own button is what pushed the last pin 1.5px past the row and made scrollWidth disagree. */
  #mdock .mdk>.ico,#mdock .mdk>img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important}
- #mdock .mdk>.ico{border-radius:8px!important}
+ #mdock .mdk>.ico{border-radius:16px}
  /* dk9 draws a white sticker edge; at a 3px edge the art inside a 38px button is 29px, which reads
     as a mistake next to the mark. 2px keeps the edge and leaves the art 34px. */
  body.dk9 #mdock .mdk{border-width:2px!important}

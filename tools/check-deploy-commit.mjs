@@ -22,6 +22,17 @@
 //       this check cannot otherwise do.
 
 const args = process.argv.slice(2);
+
+/* A FLAG THIS SCRIPT DOES NOT KNOW IS REFUSED, NOT IGNORED. On 2026-12-16 a workflow asked the deploy audit for
+   --selftest; that script implements --self-test, ignored the flag it did not know, and ran the live audit inside the
+   step whose whole job was to prove the instrument's own cases. A silent ignore turns a mistyped gate into the thing
+   it was supposed to check, and it exits 0 while doing it. */
+const KNOWN_FLAGS = new Set(['--account', '--commit', '--project', '--self-test']);
+const unknownFlags = process.argv.slice(2).filter((a) => a.startsWith('--') && !KNOWN_FLAGS.has(a.split('=')[0]));
+if (unknownFlags.length) {
+  console.error(`${process.argv[1].split('/').pop()}: unknown flag(s): ${unknownFlags.join(', ')}. This script knows ${[...KNOWN_FLAGS].join(', ')}.`);
+  process.exit(2);
+}
 function arg(name, dflt) {
   const i = args.indexOf('--' + name);
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : dflt;

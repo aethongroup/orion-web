@@ -38,6 +38,17 @@ if (!chromeRuns(CHROME_BIN)) {
 
 const here = dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
+
+/* A FLAG THIS SCRIPT DOES NOT KNOW IS REFUSED, NOT IGNORED. On 2026-12-16 a workflow asked the deploy audit for
+   --selftest; that script implements --self-test, ignored the flag it did not know, and ran the live audit inside the
+   step whose whole job was to prove the instrument's own cases. A silent ignore turns a mistyped gate into the thing
+   it was supposed to check, and it exits 0 while doing it. */
+const KNOWN_FLAGS = new Set(['--baseline', '--contrast', '--disable-extensions', '--disable-gpu', '--grid-only', '--hide-scrollbars', '--json', '--mute-audio', '--no-default-browser-check', '--no-first-run', '--no-sandbox', '--quick', '--quiet', '--record', '--root', '--sizes', '--version', '--walls']);
+const unknownFlags = process.argv.slice(2).filter((a) => a.startsWith('--') && !KNOWN_FLAGS.has(a.split('=')[0]));
+if (unknownFlags.length) {
+  console.error(`${process.argv[1].split('/').pop()}: unknown flag(s): ${unknownFlags.join(', ')}. This script knows ${[...KNOWN_FLAGS].join(', ')}.`);
+  process.exit(2);
+}
 const arg = (k, d) => {
   const eq = argv.find((a) => a.startsWith(k + '='));
   if (eq) return eq.slice(k.length + 1);

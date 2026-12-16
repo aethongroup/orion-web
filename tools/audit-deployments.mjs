@@ -40,7 +40,7 @@ const arg = (name, dflt) => {
    own cases ran the live audit instead: it went red on a new anonymous deployment and three later steps reported
    failures that said nothing about the instrument. A case step that can quietly become the audit is worse than no
    case step, because the run still looks like it checked something. */
-const KNOWN_FLAGS = new Set(['--project', '--history', '--json', '--self-test']);
+const KNOWN_FLAGS = new Set(['--content-type', '--history', '--json', '--project', '--self-test', '--write-baseline']);
 const unknownFlags = args.filter((a) => a.startsWith('--') && !KNOWN_FLAGS.has(a));
 if (unknownFlags.length) {
   console.error(`audit-deployments: unknown flag(s): ${unknownFlags.join(', ')}. This script knows ${[...KNOWN_FLAGS].join(', ')}.`);

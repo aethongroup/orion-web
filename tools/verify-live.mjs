@@ -17,6 +17,17 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
+
+/* A FLAG THIS SCRIPT DOES NOT KNOW IS REFUSED, NOT IGNORED. On 2026-12-16 a workflow asked the deploy audit for
+   --selftest; that script implements --self-test, ignored the flag it did not know, and ran the live audit inside the
+   step whose whole job was to prove the instrument's own cases. A silent ignore turns a mistyped gate into the thing
+   it was supposed to check, and it exits 0 while doing it. */
+const KNOWN_FLAGS = new Set(['--deploy', '--prod', '--selftest']);
+const unknownFlags = process.argv.slice(2).filter((a) => a.startsWith('--') && !KNOWN_FLAGS.has(a.split('=')[0]));
+if (unknownFlags.length) {
+  console.error(`${process.argv[1].split('/').pop()}: unknown flag(s): ${unknownFlags.join(', ')}. This script knows ${[...KNOWN_FLAGS].join(', ')}.`);
+  process.exit(2);
+}
 const argOf = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const deployUrl = argOf('--deploy');
 const prodUrl = argOf('--prod') || 'https://orion-2t5.pages.dev';

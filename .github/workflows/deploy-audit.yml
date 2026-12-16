@@ -10,6 +10,14 @@ name: The deployment audit, from the committed tree
 # fails with the audit's own exit code, so a red audit still reads as red.
 on:
   workflow_dispatch:
+  # And on a clock, because a series that only moves when somebody remembers to dispatch it is not a
+  # series. On 2026-12-16 the newest line in tools/deploy-audit-series.txt was seventeen hours old: the
+  # workflow was dispatch-only, so every hour nobody dispatched it was a silent gap in the one record
+  # that is supposed to say what the fleet is serving. Hourly at :17 so it does not sit on the hour with
+  # everything else the account runs. GitHub's scheduler can lag under load and only runs this on the
+  # default branch; both are fine here - a late line is still a line, and the audit is idempotent.
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   # Read the account with the Cloudflare secret, and write one line back to the series.

@@ -10639,6 +10639,14 @@ html[data-bar="6"] #mdock.shell-bar .tb-pin.run:after, html[data-bar="6"] #mdock
 html[data-bar="8"] #mdock.shell-bar{background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.38);box-shadow:none;backdrop-filter:blur(6px);border-radius:16px;padding:8px 14px;height:auto;color:#fff}
 html[data-bar="8"] #mdock.shell-bar .tb-pin, html[data-bar="8"] #mdock.shell-bar .tb-task{background:rgba(255,255,255,.14);border-radius:8px;padding:4px}
 html[data-bar="8"] #mdock.shell-bar .tb-pin img, html[data-bar="8"] #mdock.shell-bar .tb-task img, html[data-bar="8"] #mdock.shell-bar .tb-pin .ico, html[data-bar="8"] #mdock.shell-bar .tb-task .ico{box-shadow:none;border-radius:6px;filter:grayscale(1) brightness(1.1) contrast(1.06)}
+/* The glyph is fixed ink, not a grey copy of the colour art. Measured on the served frame at 1280x720,
+   over the shipped wallpaper: the grey copy read 2.35-2.58:1 against the pill behind it, and a white
+   silhouette reads 3.2-3.5:1 - the pill is glass over the wallpaper's pink band, so its luminance is
+   0.20-0.24 and it is a light surface whatever the page theme is. Near-ink on that surface measures
+   5.0-5.9:1 (the one tile that reads lower, Terminal, is a thin stroke whose darkest sampled pixels
+   are partly covered). State stays on the run dot: no state shifts the glyph's colour. */
+html[data-bar="8"] #mdock.shell-bar .tb-pin>img,html[data-bar="8"] #mdock.shell-bar .tb-pin .ico,html[data-bar="8"] #mdock.shell-bar .tb-pin .ico>img,html[data-bar="8"] #mdock.shell-bar .tb-pin>svg,html[data-bar="8"] #mdock.shell-bar .tb-task>img,html[data-bar="8"] #mdock.shell-bar .tb-task .ico,html[data-bar="8"] #mdock.shell-bar .tb-task .ico>img{filter:brightness(0)!important;opacity:1!important;box-shadow:none!important;border-radius:0!important}
+html[data-bar="8"] #mdock.shell-bar .tb-pin:hover img,html[data-bar="8"] #mdock.shell-bar .tb-pin:focus-visible img,html[data-bar="8"] #mdock.shell-bar .tb-pin.run img,html[data-bar="8"] #mdock.shell-bar .tb-pin.foc img{filter:brightness(0)!important;opacity:1!important}
 html[data-bar="8"] #mdock.shell-bar .tb-pin.run:after, html[data-bar="8"] #mdock.shell-bar .tb-task:after{width:18px;height:2px;bottom:-6px;background:var(--ac);border-radius:0}
 html[data-bar="8"] #mdock.shell-bar .tb-task.active{background:rgba(255,255,255,.26)}
 /* --- bar 10 --- */

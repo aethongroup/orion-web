@@ -11664,5 +11664,18 @@ html.light .btn,html.light .tbtn,html.light .apg{box-shadow:var(--btn-d),inset 0
 .term>.out>div{unicode-bidi:plaintext}
 html[dir="rtl"] .term>.out>div:dir(rtl){text-align:right}
 </style>
+<style id="inner5">
+/* Weather at phone width: the window is a phone's full height and the app's content is three short
+   blocks, so it hugged the top and left half the window as bare pane - which reads as a panel that
+   failed to load the rest of itself. The current conditions stay where they are and the five-day list
+   takes the room that is left, its rows spread through it, so the window is full of its own content
+   instead of empty below it. Desktop width is untouched: there the window is 300px tall and already
+   full. */
+@media (max-width:560px){
+  html[data-glass] .app-weather{display:flex;flex-direction:column}
+  html[data-glass] .app-weather>.days{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly}
+  html[data-glass] .app-weather>.days>.dy{flex:0 0 auto}
+}
+</style>
 </body>
 </html>

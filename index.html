@@ -11449,6 +11449,19 @@ html #mdock.shell-bar .tb-start .mdk:hover{background:radial-gradient(circle at 
    never lands on a glyph, and it carries its own edge because the wallpaper shows through the glass. */
 html #mdock.shell-bar .tb-pin.run:after{bottom:calc(var(--dsz)*-.10);width:max(3px,calc(var(--dsz)*.13));height:max(3px,calc(var(--dsz)*.13));border-radius:999px;background:currentColor;opacity:.8;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
 html #mdock.shell-bar .tb-pin.run.foc:after{opacity:1}
+/* One icon in the pack cannot read as a solid mass on a dark glass pill, and it is lifted rather than
+   redrawn: Terminal's body is the darkest in the set (mean luminance 0.055 over its painted pixels at
+   28px, against a pill that measures 0.04 to 0.17 in dark mode depending on the wallpaper), so the two
+   are the same value and the tile sinks into the bar. The next darkest is Camera at 0.219, four times
+   Terminal's, and it reads; everything else is brighter still (Files 0.278, Notes 0.552).
+   The fix is a 2.2x lift of that one icon's own values in dark mode: the body comes up to the range the
+   rest of the set lives in, its play cut stays visible, and it is still one solid mass in its own hue -
+   language 5, the same drawing, at a value the surface can carry. The ink silhouette the bar used to
+   force was tried first and rejected on the picture: brightness(0) invert(1) turns Terminal into a blank
+   white square, because its play cut is a lighter fill and not a hole, so the one shape that names the
+   app disappears. In light mode Terminal is the strongest tile of the six and nothing is applied. */
+html:not(.light) #mdock.shell-bar .tb-pins>.tb-pin[data-pin="term"]>img,
+html:not(.light) #mdock.shell-bar .tb-pins>.tb-pin[data-pin="term"]>.ico{filter:brightness(2.2)!important}
 </style>
 </body>
 </html>

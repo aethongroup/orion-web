@@ -751,7 +751,26 @@
 "wx_loading": "agent",
 "wx_wind": "agent",
 "you_are_offline_so_this_app_cannot_l": "agent",
-"your_files_notes_and_settings_stay_a": "agent"
+"your_files_notes_and_settings_stay_a": "agent",
+"lng_prov_english_copy": "agent",
+"lng_prov_machine": "agent",
+"m_ms": "english-copy",
+"m_ms_max": "agent",
+"pl_cores_one": "agent",
+"pl_cores_other": "agent",
+"pl_cores_zero": "agent",
+"pl_f_items_one": "agent",
+"pl_f_items_other": "agent",
+"pl_f_items_zero": "agent",
+"pl_n_chars_one": "agent",
+"pl_n_chars_other": "agent",
+"pl_n_chars_zero": "agent",
+"pl_ws_windows_one": "agent",
+"pl_ws_windows_other": "agent",
+"pl_ws_windows_zero": "agent",
+"st_count": "english-copy",
+"welcome_back": "agent",
+"ws_n": "agent"
 },
 "reviewed": []
 }

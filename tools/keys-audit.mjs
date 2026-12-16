@@ -89,11 +89,46 @@ for (const h of HELPERS) {
   }
 }
 
+/* 2b. tn('literal', {..}) - the interpolating form. The t() pass above needs a closing paren right
+ *     after the string, so a key that takes substitutions (tn('m_ms_max', {n: ...})) was invisible to
+ *     the audit and therefore never asked for by the packs: seven labels stayed English in 93 languages
+ *     while the drawn list said the shell was complete. */
+for (const m of src.matchAll(/\btn\(\s*(['"])([^'"\\]{1,80})\1/g)) {
+  asked.push({ key: m[2], line: lineAt(m.index), how: 'literal', call: "tn('" + m[2] + "', ...)" });
+}
+
 /* 3. plural families: cph(n,'family') and tn('pl_...') read plf_<family>_<category>. The family is not
  *    a key, so it is reported separately rather than counted as a missing key. */
 const families = new Set();
 for (const m of src.matchAll(/cph\(\s*[^,]+,\s*(['"])([a-z_]+)\1\s*\)/g)) families.add(m[2]);
 for (const m of src.matchAll(/['"]plf_([a-z_]+)_(?:zero|one|two|few|many|other)['"]/g)) families.add(m[1]);
+
+/* 3b. keys the shell builds from a name rather than writing whole. Two shapes exist and both were
+ *     invisible to a literal scan: the plural categories ('pl_' + key + '_' + category, and its _whole
+ *     form), and the provenance marks ('lng_prov_' + mark). A composed key is only drawn when English
+ *     actually defines it, so a category a language does not use is not invented as a defect. */
+{
+  const CATS = ['zero', 'one', 'two', 'few', 'many', 'other'];
+  const families = new Set();
+  for (const m of src.matchAll(/cph\(\s*[^,]+,\s*(['"])([a-z_]+)\1\s*\)/g)) families.add(m[2]);
+  // cnt(n, 'family') is the counter that reads pl_<family>_<category>; its first argument is an
+  // expression, so the family is the trailing literal and the expression is ignored.
+  for (const m of src.matchAll(/\bcnt\((?:[^,()]|\([^()]*\)){1,120},\s*(['"])([a-z_]+)\1\s*\)/g)) families.add(m[2]);
+  for (const m of src.matchAll(/['"]plf_([a-z_]+)_(?:zero|one|two|few|many|other)['"]/g)) families.add(m[1]);
+  for (const fam of families) {
+    for (const cat of CATS) {
+      for (const key of ['pl_' + fam + '_' + cat, 'pl_' + fam + '_' + cat + '_whole']) {
+        if (typeof en[key] === 'string' && en[key].trim()) asked.push({ key, line: 0, how: 'composed', call: "'pl_' + '" + fam + "' + '_' + '" + cat + "'" });
+      }
+    }
+  }
+  const marks = new Set(['reviewed']);
+  for (const m of src.matchAll(/\[\s*'([a-z-]+)'\s*,\s*'([a-z-]+)'\s*\]\.forEach\(function\(mk\)/g)) { marks.add(m[1]); marks.add(m[2]); }
+  for (const mk of marks) {
+    const key = 'lng_prov_' + mk.replace(/-/g, '_');
+    if (typeof en[key] === 'string' && en[key].trim()) asked.push({ key, line: 0, how: 'composed', call: "'lng_prov_' + '" + mk + "'" });
+  }
+}
 
 const enKeys = new Set(Object.keys(en).filter((k) => typeof en[k] === 'string' && en[k].trim()));
 const uniq = new Map();
@@ -107,7 +142,7 @@ const writeIdx = process.argv.indexOf('--write-asked');
 if (writeIdx >= 0) {
   const out = process.argv[writeIdx + 1] || 'tools/asked-for-keys.json';
   const list = [...uniq.keys()].sort();
-  fs.writeFileSync(out, JSON.stringify({ note: 'Every key the shell asks for: t(\'literal\') keys and the keys handed to tg, seg, rng, btn, info, custom and note as data. Written by tools/keys-audit.mjs --write-asked. A lane that fills missing keys should gate on this list rather than on every key en.json defines.', keys: list }, null, 1) + '\n');
+  fs.writeFileSync(out, JSON.stringify({ note: 'Every key the shell asks for: t(\'literal\') and tn(\'literal\', {..}) keys, the keys handed to tg, seg, rng, btn, info, custom and note as data, and the keys the shell composes from a name (pl_<family>_<category>, its _whole form, and lng_prov_<mark>) when English defines them. Written by tools/keys-audit.mjs --write-asked. A lane that fills missing keys should gate on this list rather than on every key en.json defines.', keys: list }, null, 1) + '\n');
   console.log('wrote ' + list.length + ' asked-for keys to ' + out);
 }
 

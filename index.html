@@ -8278,7 +8278,9 @@ setTimeout(()=>{
    '.app-arc .zt th{text-align:start;color:var(--tx2);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}'+
    '.app-arc .zt td{padding:8px 12px;border-bottom:1px solid var(--line);word-break:break-all}'+
    '.app-arc .msg{padding:22px;text-align:center}'+
-   '.app-store .sr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}'+
+   '.app-store .sr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}'+
+   '/* The row itself opens the application, the way the reference rows are the action. The two buttons keep their own clicks: a click that lands on a button belongs to that button, not to the row. */'+
+   '.app-store .sr:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}'+
    '.app-store .sic{width:34px;height:34px;flex:none;display:grid;place-items:center}'+
    '.app-store .sic .ico,.app-store .sic img{width:28px;height:28px}'+
    '.app-store .smd{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}'+
@@ -8762,7 +8764,7 @@ setTimeout(()=>{
            description, so an exact match left the row saying the same words twice. */
         if(desc.trim().toLowerCase()===nm.trim().toLowerCase())desc='';
         var on=pins.indexOf(id)>=0;
-        return '<div class="sr"><div class="sic">'+appIcon(id)+'</div>'+
+        return '<div class="sr" data-row="'+esc(id)+'" role="button" tabindex="0" aria-label="'+esc(nm)+'"><div class="sic">'+appIcon(id)+'</div>'+
           '<div class="smd"><b>'+esc(nm)+'</b><span>'+esc(desc)+'</span></div>'+
           '<button class="btn sm" data-pin="'+id+'">'+esc(t(on?'st_unpin':'st_pin'))+'</button>'+
           '<button class="btn sm go" data-open="'+id+'">'+esc(t('st_open'))+'</button></div>'}).join('');
@@ -8776,6 +8778,13 @@ setTimeout(()=>{
       mxset('pins',p);renderDock();win.render();
     }});
     b.querySelectorAll('[data-open]').forEach(function(x){x.onclick=function(){openApp(x.dataset.open)}});
+    /* The row opens the application too, so the reference's "the row is the action" holds without taking
+       either button away. A click or key press that belongs to a button stays the button's. */
+    b.querySelectorAll('[data-row]').forEach(function(x){
+      var rid=x.dataset.row;
+      x.onclick=function(e){if(e.target.closest('button'))return;openApp(rid)};
+      x.onkeydown=function(e){if(e.target!==x)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openApp(rid)}}
+    });
   },css:''});
 
   /* screenshot studio: wraps the system capture engine */

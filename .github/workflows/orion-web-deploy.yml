@@ -215,14 +215,16 @@ jobs:
           # file in it is an unnamed file on the host. Nothing here needs the caches.
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
-          # A could-not-measure is neither a pass nor a red, and it must not be read as either. By the time
-          # the ship ends that way the page has shipped, the deployment record is written and the tag is
-          # pushed; the one thing missing is a measurement (see the COULD-NOT-RUN lines above). So the step
-          # carries the reason as a warning and does not fail the job for a measurement it could not take.
+          # A could-not-measure is neither a pass nor a red, and it must not be read as either. Since
+          # 2026-12-16 the ship stops before the tag when a measurement could not run: the bytes are live at
+          # the deployment it names, no tag is written, and the build is not named as shipped (see
+          # tools/tests/ship-unmeasured.sh, which fails if the tag moves back above that branch). The step
+          # carries the reason as a warning rather than a red, but the warning says what is true: nothing
+          # was named, and this run is not a completed ship.
           rc=0
           sh tools/ship.sh || rc=$?
           if [ "$rc" = 3 ]; then
-            echo "::warning::ship ended as could-not-measure: the page shipped and tagged, and one measurement was never taken (see the COULD-NOT-RUN lines above)"
+            echo "::warning::ship ended as could-not-measure: the bytes are live at the deployment it named and NO TAG WAS WRITTEN, because one measurement was never taken (see the COULD-NOT-RUN lines above). This run is not a completed ship."
             exit 0
           fi
           exit "$rc"

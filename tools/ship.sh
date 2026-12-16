@@ -487,6 +487,26 @@ node tools/check-deploy-commit.mjs --project orion --account "$CLOUDFLARE_ACCOUN
 # retry, and without this the body runs a second time and re-stamps a tree that is already live
 break
 done
+# A measurement that could not run stops the ship BEFORE the tag. Until 2026-12-16 this block sat after
+# the tag and the push, so a run that had measured nothing about its own bundle still tagged the build,
+# printed "done: $TAG pushed", and then said could-not-measure - a completed ship in the record and in
+# the log, with the missing measurement as a footnote. The bytes are live either way: the upload and
+# verify-live have both passed by here, and that is a real proof of the bytes. What is missing is a
+# measurement of what those bytes do, so this run names the deployment it left live, writes no tag, and
+# claims no completed ship. tools/tests/ship-unmeasured.sh fails if the tag ever moves back above this.
+if [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || [ "${UNMEASURED_API:-0}" = 1 ]; then
+  if [ "${UNMEASURED_PRODUCT:-0}" = 1 ]; then
+    echo "COULD-NOT-RUN: one product was never measured (see check-products exit 3 above)."
+  fi
+  if [ "${UNMEASURED_API:-0}" = 1 ]; then
+    echo "COULD-NOT-RUN: the API assertion never measured whether the Functions bundle is being invoked,"
+    echo "               because the account's Functions are not answering as data (see exit 3 above)."
+  fi
+  echo "ship: the bytes at $DEPLOY are live and verify-live passed, but this run did not measure what they"
+  echo "      do, so it writes no tag and claims no completed ship. This is not a pass and not a red."
+  beat "could-not-measure: live at $DEPLOY, no tag"
+  exit 3
+fi
 # The tag is written only here, after the live page and the deployment record have both been proved.
 # A run that deployed without stamping has no new build number to name, so it writes no tag: the tag that
 # names these bytes already exists from the run that stamped them.
@@ -508,15 +528,4 @@ git push "$SHIP_REMOTE" HEAD:main
 git push "$SHIP_REMOTE" "refs/tags/$TAG"
 beat "done: $TAG pushed"
 echo "ship: pushed the build commit and $TAG"
-if [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || [ "${UNMEASURED_API:-0}" = 1 ]; then
-  if [ "${UNMEASURED_PRODUCT:-0}" = 1 ]; then
-    echo "COULD-NOT-RUN: the page shipped and one product was never measured (see check-products exit 3 above),"
-    echo "               so this run is neither a pass nor a red - it names what it could not see."
-  fi
-  if [ "${UNMEASURED_API:-0}" = 1 ]; then
-    echo "COULD-NOT-RUN: the page shipped and tagged, and the API assertion never measured whether the Functions"
-    echo "               bundle is being invoked, because the account's Functions are not answering as data"
-    echo "               (see exit 3 above). This run is neither a pass nor a red."
-  fi
-  exit 3
-fi
+

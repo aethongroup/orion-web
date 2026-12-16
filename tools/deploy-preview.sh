@@ -28,24 +28,52 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "deploy-preview: CLOUDFLARE_API_TOKEN is not set"; exit 1; }
 export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT"
 
-echo "deploy-preview: exporting $SHA"
-rm -rf "$OUT"; mkdir -p "$OUT"
-git -C "$(dirname "$0")/.." archive "$SHA" | tar -x -C "$OUT"
+# A REAL CHECKOUT, not an export. git archive writes a tree with no .git, and the stamp refuses to run in one:
+# "the pushed ledger could not be read, so the next number cannot be checked against what has already been spent".
+# That made this script fail on every commit the moment the ledger check landed - measured on 9f85846, run
+# 49910452365, where the token was present and the stamp refused two lines later. A worktree at the same commit
+# carries the repository, so the ledger is readable and the preview stamps exactly as the ship does.
+echo "deploy-preview: checking out $SHA into $OUT"
+# A worktree left registered by an earlier run on the same runner is "missing but already registered", and
+# add refuses it; remove then add -f clears that without touching any other worktree.
+git -C "$REPO" worktree remove --force "$OUT" >/dev/null 2>&1 || true
+rm -rf "$OUT"
+git -C "$REPO" worktree add -f --detach "$OUT" "$SHA" >/dev/null
 
 cd "$OUT"
 echo "deploy-preview: stamping"
 # Exit 3 from the stamp means the bytes are already deployed and there was nothing to stamp (see ship.sh);
 # a preview of bytes that are already live has no work either, and says so instead of failing.
 PREVIEW_RC=0
-STAMP=$(node tools/stamp-build-orion.mjs) || PREVIEW_RC=$?
+# stderr is captured with stdout on purpose: the sentence that says WHICH kind of nothing this is goes to
+# stderr, and a caller that keeps only stdout cannot tell "already deployed" from "stamped, never shipped" -
+# measured on the first dry run of this branch, which fell through to the refusal below with an empty STAMP.
+STAMP=$(node tools/stamp-build-orion.mjs 2>&1) || PREVIEW_RC=$?
 if [ "$PREVIEW_RC" = "3" ]; then
-  echo "deploy-preview: these bytes are already deployed, so there is nothing to preview - the sentence above names the build"
-  exit 0
+  # Exit 3 is "there was nothing to stamp", and there are two different nothings. Bytes already DEPLOYED have
+  # been seen by a host and a preview adds nothing. Bytes STAMPED but never shipped have never been on a host at
+  # all - that is precisely what a preview is for, and treating it as "nothing to preview" would make the
+  # preview a no-op on every ordinary commit, since the ship stamps before it uploads.
+  case "$STAMP" in
+    *"already deployed as build"*)
+      echo "deploy-preview: these bytes are already deployed, so there is nothing to preview - the sentence above names the build"
+      exit 0 ;;
+    *"already stamped as build"*)
+      echo "deploy-preview: these bytes are stamped and have never shipped, which is exactly what a preview is for"
+      BUILD=$(node -p "require('./version.json').stamp")
+      WANT=$(node -p "require('./version.json').indexSha256") ;;
+    *)
+      echo "deploy-preview: the stamp exited 3 and its sentence does not say which of the two cases this is:"
+      printf '%s\n' "$STAMP"
+      exit 1 ;;
+  esac
+elif [ "$PREVIEW_RC" != "0" ]; then
+  exit "$PREVIEW_RC"
+else
+  echo "$STAMP"
+  WANT=$(printf '%s' "$STAMP" | sed -n 's/.*index sha256 \([0-9a-f]*\).*/\1/p')
+  BUILD=$(printf '%s' "$STAMP" | grep -o 'orion-web-v[0-9]*' | head -1)
 fi
-[ "$PREVIEW_RC" = "0" ] || exit "$PREVIEW_RC"
-echo "$STAMP"
-WANT=$(printf '%s' "$STAMP" | sed -n 's/.*index sha256 \([0-9a-f]*\).*/\1/p')
-BUILD=$(printf '%s' "$STAMP" | grep -o 'orion-web-v[0-9]*' | head -1)
 [ -n "$WANT" ] || { echo "deploy-preview: could not read the index sha from the stamp"; exit 1; }
 # An empty build string makes the page check below vacuous - every page contains "". Fail instead.
 [ -n "$BUILD" ] || { echo "deploy-preview: could not read the build string from the stamp"; exit 1; }

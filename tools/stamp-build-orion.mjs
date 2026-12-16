@@ -90,7 +90,7 @@ if (process.argv.includes('--selftest')) {
        whose push was already shipped by an earlier run sees (ORION deploy 49162289174). */
     const same = run();
     if (same.status !== 3) { console.log('FAIL  unchanged bytes without ORION_STAMP_SAME exited ' + same.status + ', not 3\n' + (same.stderr || '').slice(0, 500)); bad++; }
-    else if (!/COULD-NOT-RUN: these bytes are already deployed as build v?[0-9a-f]{7,}/.test(same.stderr || '')) { console.log('FAIL  unchanged bytes exited 3 without naming the build they are already deployed as\n' + (same.stderr || '').slice(0, 500)); bad++; }
+    else if (!/COULD-NOT-RUN: these bytes are already (deployed|stamped) as build v?[0-9a-f]{7,}/.test(same.stderr || '')) { console.log('FAIL  unchanged bytes exited 3 without naming the build they are already deployed as\n' + (same.stderr || '').slice(0, 500)); bad++; }
     else console.log('ok    unchanged bytes are a skip: exit 3, and the sentence names the build already deployed');
     fsx.writeFileSync(join(tmp, 'idprobe.txt'), 'a field nobody blanked carries ' + id2 + '\n');
     const c = run();
@@ -210,13 +210,16 @@ if (clash) {
  * same deployed id is refused here, before anything is written. A re-deploy of the same bytes - after a
  * failed upload, say - is a deliberate act and says so with ORION_STAMP_SAME=1. */
 const lastStamp = ledger.stamps[ledger.stamps.length - 1];
-if (lastStamp && lastStamp.build === token && !(typeof lastStamp.evidence === 'string' && /^host build\.json read at /.test(lastStamp.evidence))) {
-  console.error('stamp-build: the ledger carries ' + token + ' under orion-web-v' + lastStamp.n + ' with no host as its source ('
-    + JSON.stringify(lastStamp.evidence || null) + '), so it is not evidence that these bytes are deployed. Stamping anyway.');
-}
 const lastStampIsDeployed = !!lastStamp && typeof lastStamp.evidence === 'string' && /^host build\.json read at /.test(lastStamp.evidence);
-if (lastStamp && lastStamp.build === token && lastStampIsDeployed && process.env.ORION_STAMP_SAME !== '1') {
-  console.error('stamp-build: the deployed tree is unchanged since orion-web-v' + lastStamp.n + ' (build ' + token + ').');
+/* THE CONDITION IS THAT THE BYTES HAVE NOT CHANGED. It also used to require the ledger's newest entry to carry a
+ * host, which made this refusal silent for every stamp that was not a ship: a laptop run and any CI run that is
+ * not ORION_SHIP=1 both record "local run, not deployed", so the tool re-stamped unchanged bytes and spent a
+ * number on bytes nobody had shipped. Its own selftest had been failing on exactly that since the condition went
+ * in - the fixture stamps twice without ORION_SHIP, the entry is local, the refusal could not fire, and the case
+ * exited 0 where the spec says 3. Whether the last run recorded a host is a fact about the ledger, not the tree,
+ * so the sentence says which of the two it knows instead of assuming the stronger one. */
+if (lastStamp && lastStamp.build === token && process.env.ORION_STAMP_SAME !== '1') {
+  console.error('stamp-build: the tree is unchanged since orion-web-v' + lastStamp.n + ' (build ' + token + ').');
   console.error('stamp-build: refusing to spend ' + stampName + ' on bytes that have not changed - the tag already names this id and cannot move, so a new stamp would leave a commit untagged.');
   console.error('stamp-build: nothing to release. ORION_STAMP_SAME=1 stamps anyway, for a deliberate re-deploy of the same bytes.');
   /* Exit 3, not 1: this is "there was nothing to do", and the two are different colours. It happens on every
@@ -225,7 +228,9 @@ if (lastStamp && lastStamp.build === token && lastStampIsDeployed && process.env
    * red that means "nothing to do" teaches people to ignore red, so the caller turns this into a skip with
    * the sentence below. The refusal for bytes that DIFFER and an id that cannot be spent is exit 1 and stays
    * exactly where it is. */
-  console.error('COULD-NOT-RUN: these bytes are already deployed as build ' + token + ' under orion-web-v' + lastStamp.n + ', so this run had nothing to stamp or ship. The site is correct; only this run had no work.');
+  console.error(lastStampIsDeployed
+    ? 'COULD-NOT-RUN: these bytes are already deployed as build ' + token + ' under orion-web-v' + lastStamp.n + ', so this run had nothing to stamp or ship. The site is correct; only this run had no work.'
+    : 'COULD-NOT-RUN: these bytes are already stamped as build ' + token + ' under orion-web-v' + lastStamp.n + ', with no host in the ledger, so nothing has shipped them either - there is nothing to release.');
   process.exit(3);
 }
 if (!ledger.stamps.some((e) => Number(e.n) === n)) {
@@ -319,6 +324,18 @@ writeFileSync(join(root, 'build.json'), JSON.stringify({
     console.error(moved ? moved.split('\n').map((l) => '        ' + l).join('\n') : '        (none reported)');
     process.exit(1);
   }
+}
+
+/* THE MANIFEST IS WRITTEN HERE, LAST, so the order cannot be got wrong. On the 0075-0078 batch the stamp wrote
+ * every copy and left manifest-files.json one id behind, and check-build-id refused on exactly that copy: the
+ * order was "tools/files-list.mjs, then this", a rule somebody had to remember, and it was broken on its first
+ * use. It runs after the copies are written because files-list derives the id from the tree it walks, so before
+ * them it would record the previous build. Both files it writes are excluded from the derivation, so refreshing
+ * them cannot make unchanged bytes look changed - which is what the refusal above measures.
+ * --selftest works in a copy and writes nothing here, so it does not regenerate this tree's manifest.
+ */
+if (!process.argv.includes('--selftest')) {
+  execFileSync(process.execPath, [join(root, 'tools', 'files-list.mjs')], { stdio: 'inherit' });
 }
 
 console.log('stamp-build: ' + stampName + ' (build ' + id + ', index sha256 ' + version.indexSha256.slice(0, 12) + ', ' + version.indexBytes + ' bytes' +

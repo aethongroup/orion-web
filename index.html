@@ -8034,7 +8034,7 @@ setTimeout(()=>{
       wx_wind:'Wind',wx_hum:'Humidity',wx_feels:'Feels like',wx_place:'Cairo',wx_clear:'Clear',wx_partly:'Partly cloudy',wx_fog:'Fog',wx_rain:'Rain',wx_snow:'Snow',wx_showers:'Showers',wx_storm:'Thunderstorm',
       br_title:'Browser',br_go:'Go',br_hint:'Type an address',br_ext:'Open externally',br_ext_h:'Load not confirmed',br_ext_d:'ORION could not confirm that this page loaded. The site may not allow itself to be shown inside another page, or the network may have failed. Open it in a full browser tab to check.',br_ext_btn:'Open externally',
       br_frame_note:'Some sites do not allow themselves to be shown inside another page. If the area stays empty, use Open externally.',
-      md_title:'Media player',md_none:'No audio or video in Files yet.'},
+      md_title:'Media player',md_none:'No audio or video in Files yet.',md_open_hint:'Open a clip from Files and it plays here.'},
     ar:{
       v_title:'عارض الصور',v_none:'لا توجد صور في الملفات بعد.',v_fit:'ملاءمة',v_actual:'الحجم الفعلي',
       pdf_title:'عارض PDF',pdf_none:'لا توجد ملفات PDF في الملفات بعد.',pdf_open:'فتح في علامة تبويب جديدة',
@@ -8043,7 +8043,7 @@ setTimeout(()=>{
       wx_wind:'الرياح',wx_hum:'الرطوبة',wx_feels:'درجة الحرارة المحسوسة',wx_place:'القاهرة',wx_clear:'صافٍ',wx_partly:'غائم جزئياً',wx_fog:'ضباب',wx_rain:'مطر',wx_snow:'ثلج',wx_showers:'زخات مطر',wx_storm:'عاصفة رعدية',
       br_title:'المتصفح',br_go:'انتقال',br_hint:'اكتب عنواناً',br_ext:'فتح خارجياً',br_ext_h:'لم يتم تأكيد التحميل',br_ext_d:'لم يتمكن ORION من تأكيد تحميل هذه الصفحة. قد لا يسمح الموقع بعرضه داخل صفحة أخرى، أو قد يكون هناك فشل في الشبكة. افتحه في علامة تبويب متصفح كاملة للتحقق.',br_ext_btn:'فتح خارجياً',
       br_frame_note:'بعض المواقع لا تسمح بعرضها داخل صفحة أخرى. إذا ظلت المنطقة فارغة، استخدم فتح خارجياً.',
-      md_title:'مشغل الوسائط',md_none:'لا يوجد صوت أو فيديو في الملفات بعد.'}});
+      md_title:'مشغل الوسائط',md_none:'لا يوجد صوت أو فيديو في الملفات بعد.',md_open_hint:'افتح مقطعاً من الملفات وسيُشغَّل هنا.'}});
 
   var CSS='.app-view,.app-pdf,.app-clock,.app-weather,.app-browse,.app-media{display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--bg2);color:var(--tx);box-sizing:border-box}'+
    '.app-view{flex-direction:row}'+
@@ -8324,14 +8324,20 @@ setTimeout(()=>{
   registerApp({id:'media',w:640,h:420,single:false,name:{en:'Media player',ar:'مشغّل الوسائط'},render:function(win){
     var b=win.body,s=win.st;
     if(!s.files)s.files=walkFiles(home(),/\.(wav|mp3|ogg|m4a|mp4|webm)$/i,[]);
-    if(!s.files.length){b.innerHTML='<div class="empty">'+esc(t('md_none'))+'</div>';return}
+    /* No clips is a state, not a blank panel: the app says what it is and where a clip comes from. */
+    if(!s.files.length){b.innerHTML='<div class="empty"><span class="mico">'+appIcon('media')+'</span><b>'+esc(t('md_none'))+'</b><p>'+esc(t('md_open_hint'))+'</p></div>';return}
     /* A caller that names a clip gets that clip: the player opens the file it was handed. */
     if(!s.sel&&win.opts&&win.opts.sel)s.sel=win.opts.sel;
     if(!s.sel)s.sel=s.files[0].p;
     var cur=s.files.filter(function(f){return f.p===s.sel})[0]||s.files[0];
     var isVid=/\.(mp4|webm)$/i.test(cur.p);
+    var nm=cur.p.split('/').pop();
     b.innerHTML='<div class="lv">'+s.files.map(function(f){return '<button data-p="'+esc(f.p)+'"'+(f.p===cur.p?' aria-current="true"':'')+'>'+esc(f.p.split('/').pop())+'</button>'}).join('')+'</div>'+
-      '<div class="stage">'+(isVid?'<video id="mv" controls preload="metadata"></video>':'<audio id="mv" controls preload="metadata"></audio>')+'</div>';
+      '<div class="mstage">'+
+        (isVid
+          ?'<b class="mname">'+esc(nm)+'</b><div class="mvw"><video id="mv" controls preload="metadata"></video></div>'
+          :'<div class="mcard"><span class="mico">'+appIcon('media')+'</span><b class="mname">'+esc(nm)+'</b><audio id="mv" controls preload="metadata"></audio></div>')+
+      '</div>';
     var el=b.querySelector('#mv'),str=cur.n.d||'',bytes=new Uint8Array(str.length);
     for(var i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i)&255;
     /* The blob carries the type its own extension names: a .webm announced as video/mp4, or an .mp3 as audio/wav, is a file the browser may refuse. */
@@ -8339,7 +8345,19 @@ setTimeout(()=>{
     var url=URL.createObjectURL(new Blob([bytes],{type:mime}));
     el.src=url; win.clean.push(function(){try{URL.revokeObjectURL(url)}catch(e){}});
     [].forEach.call(b.querySelectorAll('.lv button'),function(x){x.onclick=function(){s.sel=x.getAttribute('data-p');win.render()}});
-  },css:''});
+  },css:
+   '.app-media .mstage{flex:1;min-height:0;display:flex;flex-direction:column}'+
+   '.app-media .mname{display:block;padding:10px 14px;font-size:1.02em;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'+
+   '.app-media .mvw{flex:1;min-height:0;display:grid;place-items:center;margin:0 12px 12px;border-radius:10px;overflow:hidden;background:#000}'+
+   '.app-media .mvw video{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000}'+
+   '.app-media .mcard{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}'+
+   '.app-media .mcard .mname{padding:0;text-align:center}'+
+   '.app-media .mcard audio{width:min(440px,100%)}'+
+   '.app-media .mico{display:block;width:64px;height:64px;opacity:.92}'+
+   '.app-media .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;padding:24px;text-align:center}'+
+   '.app-media .empty .mico{width:56px;height:56px}'+
+   '.app-media .empty b{font-size:1.02em;color:var(--tx)}'+
+   '.app-media .empty p{margin:0;color:var(--tx2);font-size:.9em}'});
 })();
 
   /* ================= camera, archive, store, screenshot ================= */

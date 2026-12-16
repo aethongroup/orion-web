@@ -300,5 +300,26 @@ writeFileSync(join(root, 'build.json'), JSON.stringify({
   bytes: version.indexBytes,
 }, null, 1) + '\n');
 
+/* THE STAMP HAS TO SURVIVE ITS OWN WRITING. The id is derived before the carriers are written, so a carrier that
+   repeats the id in a place blankForHash does not know about makes the hash depend on itself: on 2026-12-16 the ship
+   stamped a clean tree and the same tree then derived 4d625b2012f4 while all six carriers said b6fec2e94650, and the
+   only symptom was check-build-id disagreeing with itself afterwards. So the derivation runs again on the tree the
+   stamp just wrote, and a different answer is a refusal that names the files that moved. The header of build-id.mjs
+   said this could happen; a rule stated in a comment is not a rule. */
+{
+  const after = treeId(root);
+  if (after !== id) {
+    let moved = '';
+    try {
+      moved = execFileSync('git', ['-C', root, 'status', '--porcelain'], { encoding: 'utf8' }).trim();
+    } catch { moved = '(git status could not be read)'; }
+    console.error('FAIL: the stamp wrote ' + id + ' and the tree it wrote derives ' + after + '.');
+    console.error('      A place that carries the id is not blanked by blankForHash in tools/build-id.mjs, so the id');
+    console.error('      depends on itself. Files this stamp touched:');
+    console.error(moved ? moved.split('\n').map((l) => '        ' + l).join('\n') : '        (none reported)');
+    process.exit(1);
+  }
+}
+
 console.log('stamp-build: ' + stampName + ' (build ' + id + ', index sha256 ' + version.indexSha256.slice(0, 12) + ', ' + version.indexBytes + ' bytes' +
   (pages ? ', ' + pages + ' page(s)' : '') + (workers ? ', ' + workers + ' script(s)' : '') + ')');

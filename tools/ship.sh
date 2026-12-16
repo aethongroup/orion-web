@@ -340,7 +340,10 @@ ORION_SHIP=1 node tools/stamp-build-orion.mjs || STAMP_RC=$?
 if [ "$STAMP_RC" = "0" ]; then
   echo "ship: what the stamp wrote on top of the commit:"
   git --no-pager diff --stat || true
-  git --no-pager diff -U0 -- index.html | head -40 || true
+  # The stamp refuses when its own writing moves the id (tools/stamp-build-orion.mjs derives again after writing).
+  # This is the same rule enforced from the other side, at the place the ship acts: the id the tree now derives has
+  # to be the id the carriers hold, or nothing is uploaded.
+  node tools/check-build-id.mjs
 fi
 if [ "$STAMP_RC" = "3" ]; then
   # The stamp says these bytes carry the id that was last stamped. That is NOT the same claim as

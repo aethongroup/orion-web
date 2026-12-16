@@ -11744,5 +11744,25 @@ html[dir="rtl"] .term>.out>div:dir(rtl){text-align:right}
   html[data-glass] .app-media .mcard{flex:0 0 auto;justify-content:flex-start;padding:26px 20px 24px}
 }
 </style>
+<style id="inner8">
+/* The image viewer at phone width kept its desktop shape: a 38% file column with the picture in what
+   was left. With one file open, the name was a sliver against the window's edge and the picture sat
+   in 60% of the window behind a hard vertical seam. The column becomes the same chip strip the media
+   player uses, and the picture takes the full width under it. */
+@media (max-width:560px){
+  html[data-glass] .app-view{flex-direction:column}
+  html[data-glass] .app-view .lv{width:auto;max-width:none;flex:0 0 auto;display:flex;gap:6px;padding:8px 10px;overflow-x:auto;overflow-y:hidden;border-inline-end:0;border-bottom:1px solid var(--line)}
+  html[data-glass] .app-view .lv .it{width:auto;flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+  html[data-glass] .app-view .vp{flex:1 1 auto;min-height:0}
+}
+/* The screenshot and camera windows set the folder line and the empty line as two identical
+   sentences, so "Screenshots in the Pictures folder" and "No screenshots yet." read as one run-on
+   line of body text. The folder line is a label and takes a label's weight and colour; the empty
+   state gets the room under it instead of sitting flush against it. */
+@media (max-width:560px){
+  html[data-glass] .app-shot .clab, html[data-glass] .app-cam .clab{font-size:.76em;font-weight:600;letter-spacing:.02em;color:var(--tx2);padding:12px 14px 6px;border-top:1px solid var(--line)}
+  html[data-glass] .app-shot .cnone, html[data-glass] .app-cam .cnone{padding:8px 14px 20px;font-size:.9em;color:var(--tx2)}
+}
+</style>
 </body>
 </html>

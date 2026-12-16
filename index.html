@@ -11612,5 +11612,18 @@ html.light .btn,html.light .tbtn,html.light .apg{box-shadow:var(--btn-d),inset 0
     padding:0 2px}
 }
 </style>
+<style id="inner2">
+/* Archive at phone width, with nothing to show: the window said it twice - "no archives in your home
+   folder" on the list surface and "choose an archive to see inside it" on the pane beside it - because
+   the app is a list beside a pane and both halves print their own empty state. With an empty list the
+   second sentence is not an instruction anyone can follow, so it goes, and the one message that is
+   true sits in the middle of the window instead of on a strip at the top. Desktop keeps both halves. */
+@media (max-width:560px){
+  html[data-glass] .app-arc:has(>.lv>.cnone){display:flex;flex-direction:column}
+  html[data-glass] .app-arc:has(>.lv>.cnone)>.lv{flex:1;display:grid;place-items:center;background:none;border:0}
+  html[data-glass] .app-arc:has(>.lv>.cnone)>.lv>.cnone{padding:24px;text-align:center;color:var(--tx2);font-size:1em}
+  html[data-glass] .app-arc:has(>.lv>.cnone)>.ar{display:none}
+}
+</style>
 </body>
 </html>

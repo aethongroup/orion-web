@@ -222,7 +222,9 @@ jobs:
       - name: Stamp the id from this tree, then refuse if any carrier disagrees
         run: |
           set -euo pipefail
-          node tools/stamp-build-orion.mjs
+          # Exit 3 means the stamp found these bytes already deployed, which is a skip, not a failure: the check
+          # below still has to agree. Any other non-zero exit is a real failure.
+          node tools/stamp-build-orion.mjs || [ $? -eq 3 ]
           node tools/files-list.mjs
           node tools/check-build-id.mjs
       - name: Ship - gates, upload, live proof, deployment record, tag, push

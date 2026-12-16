@@ -5555,9 +5555,15 @@ function renderAbout(w){const row=(k,v)=>'<div class="kv"><span>'+esc(k)+'</span
   +row(t('ab_store'), '<span id="abstore">'+esc(t('m_na'))+'</span>')
   +row(t('ab_host'), host?esc(t('ab_host_yes')):esc(t('ab_host_no')))
   +'<h4 class="abh">'+esc(t('ab_req'))+'</h4>'
-  +row(t('ab_req_mem'), (mem?(mem>=4?'<b class="abok">'+esc(t('ab_met'))+'</b>':'<b class="abbad">'+esc(t('ab_short'))+'</b>'):esc(t('ab_unreadable'))))
+  /* Two kinds of line, two places. A requirement this surface can actually check is a verdict and sits in
+     the rows; a requirement it cannot see is a note, and it sits below them in a block that is visibly a
+     note rather than a verdict - the same words, in a place that does not read as "the system failed". */
+  +(mem?row(t('ab_req_mem'), (mem>=4?'<b class="abok">'+esc(t('ab_met'))+'</b>':'<b class="abbad">'+esc(t('ab_short'))+'</b>')):'')
+  +'<div class="abnote">'
+  +(mem?'':row(t('ab_req_mem'), esc(t('ab_unreadable'))))
   +row(t('ab_req_disk'), esc(t('ab_unreadable')))
   +row(t('ab_req_boot'), esc(t('ab_unreadable')))
+  +'</div>'
   +'<p style="color:var(--tx2);font-size:.84em;margin:10px 0 0">'+esc(t('ab_real'))+'</p>'
   +'<div class="lg" style="display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:.84em"><a href="#" data-lg="privacy" style="color:var(--tx2);text-decoration:underline">'+esc(t('privacy'))+'</a><a href="#" data-lg="terms" style="color:var(--tx2);text-decoration:underline">'+esc(t('terms'))+'</a></div></div>';
  /* the one figure that arrives late: the browser's own storage quota */
@@ -7043,7 +7049,7 @@ const MIX3EN={
  cat_files:'Files & Clipboard',cat_cap:'Capture',cat_disp:'Displays & Sound',cat_acct:'Accounts & Privacy',
  cat_acc:'Accessibility',cat_all:'Everything',
  s3_search:'Search settings',s3_empty:'No setting matches that.',
- s3_dev:'Device name',s3_rename:'Rename',s3_dev_d:'The name this computer shows on the network.',
+ s3_dockstyle:'Dock style',s3_runstyle:'Running app marker',s3_dev:'Device name',s3_rename:'Rename',s3_dev_d:'The name this computer shows on the network.',
  s3_cpu:'Processor',s3_mem:'Memory',s3_disk:'Storage',s3_ver:'ORION version',s3_uptime:'Uptime',
  s3_upd:'Updates',s3_upd_d:'Checks the deployed build against this install.',
  s3_chk:'Check now',s3_power:'Power',s3_restart:'Restart',s3_off:'Shut down',
@@ -7094,6 +7100,15 @@ const _assist3=snapAssist;snapAssist=function(w,z){if(!mx('assist'))return;_assi
 const _fly3=showFly;showFly=function(x){if(!mx('fly'))return;_fly3(x)};
 
 const SCAT=['sys','perf','pers','win','dock','srch','notif','keys','files','cap','disp','acct','acc'];
+/* His 2026-12-11 grouping, and only the three he named: System keeps Performance, Personalisation keeps
+   Displays & Sound, Windows & Desktop keeps Dock & Top bar. A member category stops being a rail row; its
+   rows are drawn inside its head section, and a search result for a moved row names the section it lives
+   in now. Nothing else moves, and no row is deleted. */
+const SMERGE={perf:'sys',disp:'pers',dock:'win'};
+const secOf=cat=>SMERGE[cat]||cat;
+/* Computed at call time, not once at load: 'app' (Appearance) is pushed into SCAT later in the boot, and a
+   snapshot taken here silently dropped Appearance from the rail. */
+const secHeads=()=>SCAT.filter(c=>!SMERGE[c]);
 const SCATIC={sys:'mon',perf:'gauge',pers:'set',win:'win',dock:'dock',srch:'srch',notif:'bell',keys:'key',files:'folder',cap:'cam',disp:'sun',acct:'user',acc:'hand',app:'paint'};
 const S3IC={
  gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.4-4.4"/><circle cx="12" cy="17" r="1.5"/>',
@@ -7167,8 +7182,8 @@ rng('minws','win','s3_minws','workspaces count',()=>mx('minws'),v=>{mxset('minws
 
 /* Dock */
 rng('dsize','dock','s3_dsize','dock icon size',()=>mx('dsize'),v=>mxset('dsize',v),36,64,2);
-custom('barstyle','dock','s3_bar','taskbar style','bars');
-custom('runstate','dock','s3_run','running apps','runbars');
+custom('barstyle','dock','s3_dockstyle','taskbar style','bars');
+custom('runstate','dock','s3_runstyle','running apps','runbars');
 tg('hide','dock','s3_hide','auto hide',()=>mx('hide'),v=>mxset('hide',v?1:0));
 tg('badges','dock','s3_badges','badge counts',()=>mx('badges'),v=>mxset('badges',v?1:0));
 tg('mag','dock','s3_mag','magnify hover',()=>mx('mag'),v=>mxset('mag',v?1:0),'s3_mag_d');
@@ -7444,7 +7459,8 @@ SCTL.forEach(c=>{if(c.k)SETREG.push({id:c.id,cat:c.cat,k:c.k,kw:(c.kw||'')+' '+c
 const CATROW=(c,on)=>({id:c,cat:c,k:'cat_'+c,kw:''});
 function rowsFor(cat){
  if(cat==='all')return SCTL.slice();
- return SCTL.filter(c=>c.cat===cat);
+ const mem=Object.keys(SMERGE).filter(k=>SMERGE[k]===cat);
+ return SCTL.filter(c=>c.cat===cat||mem.indexOf(c.cat)>=0);
 }
 /* A section can hold rows from more than one category - Search & Launcher carries the keyboard
    shortcuts - and without a heading the second block reads as a row that lost its control. The
@@ -7467,7 +7483,7 @@ function rowHTML(c,showCat,grp){
  if(c.type==='note')return '<p class="st3n">'+esc(t(c.text))+'</p>';
  const lab=c.k?esc(t(c.k)):'';
  const desc=c.d?'<div class="st3d">'+esc(t(c.d))+'</div>':'';
- const cat=showCat?'<div class="st3c">'+esc(t('cat_'+c.cat))+'</div>':'';
+ const cat=showCat?'<div class="st3c">'+esc(t('cat_'+secOf(c.cat)))+'</div>':'';
  let ctl='';
  switch(c.type){
   case 'tg':{const on=!!c.get();ctl='<button class="sw3'+(on?' on':'')+'" role="switch" aria-checked="'+(on?'true':'false')+'" data-tg="'+c.id+'" aria-label="'+lab+'"><i></i></button>';break}
@@ -7589,7 +7605,7 @@ function st3Shell(v,st,q,list,title,nav,body){
   if(q){
    cards=list.length?'<section class="v1card"><h2><span>'+esc(title)+'</span></h2><div class="v1rows">'+list.map(function(c){return rowHTML(c,st.cat!=='all')}).join('')+'</div></section>':empty;
   }else{
-   cards=SCAT.map(function(cat){
+   cards=secHeads().map(function(cat){
     var rs=rowsFor(cat);if(!rs.length)return '';
     return '<section class="v1card"><h2>'+s3i(SCATIC[cat],18)+'<span>'+esc(t('cat_'+cat))+'</span></h2><div class="v1rows">'+
       rs.map(function(c){return rowHTML(c,false)}).join('')+'</div></section>';
@@ -7617,6 +7633,7 @@ function st3Shell(v,st,q,list,title,nav,body){
   return '<div class="st3 st3v4 v4sect"><aside class="st3s"><div class="st3nav" role="tablist" aria-label="'+esc(t('a_set'))+'">'+rail+'</div></aside>'+
    '<section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3></header><div class="v4c">'+
     '<div class="v3p"><button class="v3b" data-cat="all">'+s3i('grid',16)+'<span>'+esc(t('cat_all'))+'</span></button>'+
+    (st.cat==='sys'&&!q?'<div class="st3hero">'+s3i('mon',26)+'<div class="st3hb"><b>'+esc(S.disk.host)+'</b><span>'+esc(t('s3_dev_d'))+'</span></div></div>':'')+
     '<div class="st3r" id="st3rows">'+(list.length?rowsBody(list,q,st):empty)+'</div></div>'+
    '</div></section></div>';
  }
@@ -7625,7 +7642,7 @@ function st3Shell(v,st,q,list,title,nav,body){
      fresh open lands on the tiles rather than on whichever section the window was last on */
   if(!st.v3in&&!q){st.cat='all';st.v3in=1}
   if(st.cat!=='all')st.v3in=1;
-  var hub=SCAT.map(function(cat){
+  var hub=secHeads().map(function(cat){
    var n=rowsFor(cat).length;
    return '<button class="v3t" data-cat="'+cat+'">'+s3i(SCATIC[cat],26)+'<b>'+esc(t('cat_'+cat))+'</b><i>'+n+'</i></button>';
   }).join('');
@@ -7635,7 +7652,7 @@ function st3Shell(v,st,q,list,title,nav,body){
      '<div class="st3r" id="st3rows">'+(list.length?rowsBody(list,q,st):empty)+'</div></div>';
   return '<div class="st3 st3v3"><header class="v3h"><b>'+esc(t('a_set'))+'</b>'+st3Search(q)+'</header><div class="v3c">'+pane+'</div></div>';
  }
- return '<div class="st3 st3v2"><aside class="st3s">'+st3Search(q)+nav+'</aside><section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3><span class="grow"></span></header><div class="st3r" id="st3rows">'+body+'</div></section></div>';
+ return '<div class="st3 st3v2"><aside class="st3s">'+st3Search(q)+nav+'</aside><section class="st3m"><header class="st3h"><h3>'+esc(title)+'</h3><span class="grow"></span></header>'+(st.cat==='sys'&&!q?'<div class="st3hero">'+s3i('mon',26)+'<div class="st3hb"><b>'+esc(S.disk.host)+'</b><span>'+esc(t('s3_dev_d'))+'</span></div></div>':'')+'<div class="st3r" id="st3rows">'+body+'</div></section></div>';
 }
 function renderSettings3(w){
  STWIN=w;const st=w.st;if(!st.cat)st.cat=st.sec?catOf(st.sec):'sys';
@@ -7645,11 +7662,14 @@ function renderSettings3(w){
   var _g=stgCats(st.cat);
   if(_g.length)list=_g.reduce(function(a,c){return a.concat(rowsFor(c))},[]);
  }
- if(q){const ql=q.toLowerCase();list=SCTL.filter(c=>{if(!c.k)return false;const nm=t(c.k).toLowerCase();const en=(L.en[c.k]||'').toLowerCase();return nm.includes(ql)||en.includes(ql)||(c.kw||'').toLowerCase().includes(ql)})}
+ /* The search answers a word that used to be a section too. When two sections merge, the losing word is gone
+    from the rail but not from the person's head, so a query that matches a row's own category label returns
+    that row - and the row still names the section it lives in now. */
+ if(q){const ql=q.toLowerCase();list=SCTL.filter(c=>{if(!c.k)return false;const nm=t(c.k).toLowerCase();const en=(L.en[c.k]||'').toLowerCase();const cn=t('cat_'+c.cat).toLowerCase();const ce=(L.en['cat_'+c.cat]||'').toLowerCase();return nm.includes(ql)||en.includes(ql)||(c.kw||'').toLowerCase().includes(ql)||cn.includes(ql)||ce.includes(ql)})}
  const title=st.cat==='all'?t('cat_all'):t('cat_'+st.cat);
  const nav='<div class="st3nav" role="tablist" aria-label="'+esc(t('a_set'))+'">'+
    '<button class="st3c2 '+(!q&&st.cat==='all'?'on':'')+'" data-cat="all" role="tab" aria-selected="'+(!q&&st.cat==='all')+'">'+s3i('grid')+'<span>'+esc(t('cat_all'))+'</span></button>'+
-   SCAT.map(c=>'<button class="st3c2 '+(st.cat===c&&!q?'on':'')+'" data-cat="'+c+'" role="tab" aria-selected="'+(st.cat===c&&!q)+'">'+s3i(SCATIC[c])+'<span>'+esc(t('cat_'+c))+'</span></button>').join('')+'</div>';
+   secHeads().map(c=>'<button class="st3c2 '+(st.cat===c&&!q?'on':'')+'" data-cat="'+c+'" role="tab" aria-selected="'+(st.cat===c&&!q)+'">'+s3i(SCATIC[c])+'<span>'+esc(t('cat_'+c))+'</span></button>').join('')+'</div>';
  const body=list.length?rowsBody(list,q,st):'<p class="st3n">'+esc(t('s3_empty'))+'</p>';
  w.body.innerHTML=st3Shell(st3Set(),st,q,list,title,nav,body);
  try{perfFit()}catch(e){}
@@ -8214,7 +8234,8 @@ setTimeout(()=>{
    '.win .wb:has(.app-view),.win .wb:has(.app-pdf),.win .wb:has(.app-clock),.win .wb:has(.app-weather),.win .wb:has(.app-browse),.win .wb:has(.app-media){overflow:hidden;padding:0}'+
    '.app-view,.app-pdf,.app-clock,.app-weather,.app-browse,.app-media{min-height:0;box-sizing:border-box}'+
    '.app-browse .bar,.app-pdf .bar,.app-media .lv,.app-view .lv{flex:0 0 auto}'+
-   '.app-browse .stage{position:relative}'+
+   '.app-browse .stage{position:relative;background:var(--bg)}'+
+   '/* the stage sits on the window base, so the state panel over it is never the desktop showing through */'+
    '.app-browse [hidden],.app-weather [hidden],.app-view [hidden],.app-media [hidden],.app-pdf [hidden],.app-clock [hidden]{display:none!important}'+
    '.app-browse .ext{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;padding:26px;text-align:center;background:var(--bg2);color:var(--tx)}'+
    '.app-browse .ext p{color:var(--tx2);font-size:.84em;max-width:34em;margin:0}'+
@@ -8459,6 +8480,11 @@ setTimeout(()=>{
     var gNew=CH+'<path d="M12 6v12M6 12h12"/></svg>';
     var gX=CH+'<path d="M7 7l10 10M17 7L7 17"/></svg>';
     function title(tb){var u=tb.url||'';if(!u)return t('br_title');try{return u.replace(/^https?:\/\//,'').split('/')[0].replace(/^www\./,'')}catch(e){return u}}
+    /* Two states, two sentences. Before anything is tried the stage says what to do; the failure text
+       belongs only to an attempt that did not confirm, and it is put in place when that happens rather
+       than baked in at render time. */
+    function boxFail(){return '<b>'+esc(t('br_ext_h'))+'</b><p>'+esc(t('br_ext_d'))+'</p><button id="ext2">'+esc(t('br_ext_btn'))+'</button>'}
+    function boxEmpty(){return '<b>'+esc(t('br_hint'))+'</b>'}
     b.innerHTML='<div class="btabs"><div class="btablist">'+
         s.tabs.map(function(tb,i){return '<button class="btab'+(i===s.act?' on':'')+'" data-t="'+i+'"><span class="btl">'+esc(title(tb))+'</span><span class="btx" data-x="'+i+'" role="button" aria-label="'+esc(t('close'))+'">'+gX+'</span></button>'}).join('')+
       '</div><button class="bic bnew" id="bnew" aria-label="'+esc(t('open'))+'">'+gNew+'</button></div>'+
@@ -8466,14 +8492,14 @@ setTimeout(()=>{
       '<input id="addr" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="'+esc(t('br_hint'))+'" value="'+esc(T.url||'')+'">'+
       '<button id="go" class="bgo">'+esc(t('br_go'))+'</button><button id="ext">'+esc(t('br_ext'))+'</button></div>'+
       '<div class="stage"><iframe id="fr" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" allow="camera; microphone; fullscreen" src="'+esc(T.url||'about:blank')+'"></iframe>'+
-      '<div class="ext" id="extbox"><b>'+esc(t('br_ext_h'))+'</b><p>'+esc(t('br_ext_d'))+'</p><button id="ext2">'+esc(t('br_ext_btn'))+'</button></div></div>'
+      '<div class="ext" id="extbox">'+(T.url?boxFail():boxEmpty())+'</div></div>'
     var fr=b.querySelector('#fr'),addr=b.querySelector('#addr'),box=b.querySelector('#extbox');
     function isAddr(v){return /^[a-z]+:\/\//i.test(v)||(/^[^\s]+\.[a-z]{2,}([\/?#]|$)/i.test(v))}
     function searchFor(q){return 'https://duckduckgo.com/?q='+encodeURIComponent(q)}
     function push(u){T.url=u;T.hist=T.hist.slice(0,Math.max(0,T.hi+1));T.hist.push(u);T.hi=T.hist.length-1;load()}
     function load(){box.hidden=true;try{fr.removeAttribute('data-loaded')}catch(e){};fr.src=T.url||'about:blank';
       /* a page that cannot be fetched at all is a failure the frame cannot show: the probe decides */
-      try{fetch(T.url,{mode:'no-cors',cache:'no-store',credentials:'omit'}).catch(function(){box.hidden=false})}catch(e){}
+      try{fetch(T.url,{mode:'no-cors',cache:'no-store',credentials:'omit'}).catch(function(){box.innerHTML=boxFail();box.hidden=false;var e2=box.querySelector('#ext2');if(e2)e2.onclick=function(){if(T.url)window.open(T.url,'_blank','noopener')}})}catch(e){}
       var tl=b.querySelector('.btab.on .btl');if(tl)tl.textContent=title(T);addr.value=T.url||''}
     function go(){var v=(addr.value||'').trim();if(!v)return;push(isAddr(v)?(/^[a-z]+:\/\//i.test(v)?v:'https://'+v):searchFor(v))}
     function pick(i){if(i===s.act)return;s.act=i;win.render()}
@@ -8486,7 +8512,7 @@ setTimeout(()=>{
     b.querySelector('#brel').onclick=function(){load()};
     b.querySelector('#go').onclick=go;
     b.querySelector('#ext').onclick=function(){if(T.url)window.open(T.url,'_blank','noopener')};
-    b.querySelector('#ext2').onclick=function(){if(T.url)window.open(T.url,'_blank','noopener')};
+    if(b.querySelector('#ext2'))b.querySelector('#ext2').onclick=function(){if(T.url)window.open(T.url,'_blank','noopener')};
     addr.onkeydown=function(e){if(e.key==='Enter')go()};
     fr.onload=function(){if(!T.url)return;box.hidden=true;fr.setAttribute('data-loaded','1');var tl=b.querySelector('.btab.on .btl');if(tl)tl.textContent=title(T)};
     if(T.url){addr.value=T.url}
@@ -8580,8 +8606,11 @@ setTimeout(()=>{
        bare 45px circle at the centre, and Start/Stop and Switch are the two small buttons beside it.
        The off and no-camera states keep their message and get the same strip, with the shutter disabled,
        because the strip is the layout and the message is the state. */
+    /* The strip shows the shutter only when there is a picture to take. In the off state the shutter could
+       only ever be a dead grey disc, and a dead control must not be the biggest thing on the screen: what is
+       on offer there is Start camera, so that is what the strip puts in the middle. */
     var ctl='<div class="cctl"><button class="btn sm" id="cst">'+esc(t(s.stream? 'cam_stop':'cam_start'))+'</button>'+
-      '<button class="cshut" id="csh" aria-label="'+esc(t('cam_shot'))+'" title="'+esc(t('cam_shot'))+'"'+(s.stream?'':' disabled')+'></button>'+
+      (s.stream?'<button class="cshut" id="csh" aria-label="'+esc(t('cam_shot'))+'" title="'+esc(t('cam_shot'))+'"></button>':'')+
       '<button class="btn sm" id="csw"'+(s.devices&&s.devices.length>1?'':' disabled')+'>'+esc(t('cam_switch'))+'</button></div>';
     var stage;
     if(s.stream){stage='<div class="cstage"><video id="cv" autoplay playsinline muted></video>'+ctl+'</div>'}
@@ -8614,7 +8643,7 @@ setTimeout(()=>{
           if(location.protocol==='http:'&&location.hostname!=='localhost')s.err=t('cam_insecure');
           win.render()});
     };
-    b.querySelector('#csh').onclick=function(){
+    if(b.querySelector('#csh'))b.querySelector('#csh').onclick=function(){
       if(!s.stream)return;
       var vv=b.querySelector('#cv');if(!vv||!vv.videoWidth){toast(t('cam_wait'));return}
       var cv=document.createElement('canvas');cv.width=vv.videoWidth;cv.height=vv.videoHeight;
@@ -11249,6 +11278,14 @@ html[dir="rtl"] .mxr span{unicode-bidi:plaintext}
    inside a section. flex-direction is the whole difference, so nothing animates sideways by accident */
 .st3v4.v4pick{flex-direction:column}
 .st3v4.v4sect{flex-direction:row}
+/* The System page opens on the machine it is about: the device, its name and the line that explains the
+   name, with the Rename row directly below as the action. No account line and no Sign in link: ORION has
+   no account system, and a hero that offers one would promise something this build cannot do. */
+.st3hero{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);margin:0 0 2px}
+.st3hero svg{color:var(--ac2);flex:none}
+.st3hb{display:flex;flex-direction:column;gap:2px;min-width:0}
+.st3hb b{font-size:1.06em;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st3hb span{font-size:.82em;color:var(--tx2)}
 .st3v4 .v3h{border-bottom:1px solid var(--line)}
 .st3v4 .st3sb{width:100%;box-sizing:border-box;margin-bottom:0}
 .st3v4 .st3q{width:100%;min-width:0}
@@ -11624,6 +11661,10 @@ html #mdock.shell-bar .tb-pins>.tb-pin.foc>.ico>img{filter:none!important;opacit
 /* About: the sections the spec asks for. Two columns, and the value never wider than its column so a long
    engine string wraps inside it instead of pushing the row off the card. */
 .about .abh{font:600 .82em/1.2 inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+/* Requirements this surface cannot read are notes, not verdicts: muted, indented behind a rule, and never
+   in the same column as a reading the machine actually produced. */
+.abnote{margin:6px 0 0;padding:2px 0 2px 10px;border-inline-start:2px solid var(--line);opacity:.78}
+.abnote .kv{font-size:.92em}
 .about .kv{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-size:.88em}
 .about .kv>span:first-child{color:var(--tx2);flex:0 0 auto}
 .about .kv>span:last-child{text-align:end;min-width:0}

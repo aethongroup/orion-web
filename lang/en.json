@@ -1088,5 +1088,7 @@
 "ab_req_mem": "4 GB RAM, 8 GB recommended",
 "ab_req_disk": "40 GB free disk",
 "ab_req_boot": "UEFI or Legacy BIOS with Secure Boot",
-"ab_build": "Build"
+"ab_build": "Build",
+"s3_dockstyle": "Dock style",
+"s3_runstyle": "Running app marker"
 }

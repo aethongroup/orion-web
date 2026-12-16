@@ -1,2142 +1,1172 @@
 {
 "af": {
 "keys": 990,
-"tot": 1090,
+"tot": 1092,
 "done": 967,
-"pending": 100,
-"pending_total": 123,
+"pending": 102,
+"pending_total": 125,
 "cognates": 23,
 "script": "latin",
-"blank": 100,
+"blank": 102,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 27,
-"authored": 9,
-"machine": 936,
-"agent": 18
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 0
 },
 "am": {
 "keys": 984,
-"tot": 1090,
+"tot": 1092,
 "done": 984,
-"pending": 106,
-"pending_total": 106,
+"pending": 108,
+"pending_total": 108,
 "cognates": 0,
 "script": "other",
-"blank": 106,
+"blank": 108,
 "placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 6,
-"authored": 9,
-"machine": 956,
-"agent": 13
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 2
 },
 "ar": {
-"keys": 1090,
-"tot": 1090,
-"done": 1090,
+"keys": 1092,
+"tot": 1092,
+"done": 1092,
 "pending": 0,
 "pending_total": 0,
 "cognates": 0,
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "authored",
-"origin": {
-"english-copy": 4,
-"authored": 1180,
-"machine": 0,
-"agent": 28
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 1
 },
 "az": {
 "keys": 992,
-"tot": 1090,
+"tot": 1092,
 "done": 975,
-"pending": 99,
-"pending_total": 115,
+"pending": 101,
+"pending_total": 117,
 "cognates": 16,
 "script": "latin",
-"blank": 98,
+"blank": 100,
 "placeholder_only": 1,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 21,
-"authored": 9,
-"machine": 944,
-"agent": 18
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 0
 },
 "be": {
 "keys": 991,
-"tot": 1090,
+"tot": 1092,
 "done": 991,
-"pending": 99,
-"pending_total": 99,
+"pending": 101,
+"pending_total": 101,
 "cognates": 0,
 "script": "other",
-"blank": 99,
+"blank": 101,
 "placeholder_only": 0,
-"identical_allowlisted": 3,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 6,
-"authored": 9,
-"machine": 958,
-"agent": 18
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 3
 },
 "bg": {
 "keys": 993,
-"tot": 1090,
+"tot": 1092,
 "done": 991,
-"pending": 99,
-"pending_total": 99,
+"pending": 101,
+"pending_total": 101,
 "cognates": 0,
 "script": "other",
-"blank": 97,
+"blank": 99,
 "placeholder_only": 0,
-"identical_allowlisted": 5,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 11,
-"authored": 9,
-"machine": 954,
-"agent": 19
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 5
 },
 "bn": {
 "keys": 943,
-"tot": 1090,
+"tot": 1092,
 "done": 943,
-"pending": 147,
-"pending_total": 147,
+"pending": 149,
+"pending_total": 149,
 "cognates": 0,
 "script": "other",
-"blank": 147,
+"blank": 149,
 "placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 4,
-"authored": 9,
-"machine": 911,
-"agent": 19
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 2
 },
 "bs": {
 "keys": 990,
-"tot": 1090,
+"tot": 1092,
 "done": 962,
-"pending": 100,
-"pending_total": 128,
+"pending": 102,
+"pending_total": 130,
 "cognates": 28,
 "script": "latin",
-"blank": 100,
+"blank": 102,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 32,
-"authored": 9,
-"machine": 931,
-"agent": 18
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 0
 },
 "ca": {
 "keys": 991,
-"tot": 1090,
+"tot": 1092,
 "done": 975,
-"pending": 99,
-"pending_total": 115,
+"pending": 101,
+"pending_total": 117,
 "cognates": 16,
 "script": "latin",
-"blank": 99,
+"blank": 101,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 20,
-"authored": 7,
-"machine": 946,
-"agent": 18
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 0
 },
 "ceb": {
 "keys": 982,
-"tot": 1090,
+"tot": 1092,
 "done": 827,
-"pending": 108,
-"pending_total": 263,
+"pending": 110,
+"pending_total": 265,
 "cognates": 155,
 "script": "latin",
-"blank": 108,
+"blank": 110,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 161,
-"authored": 8,
-"machine": 799,
-"agent": 14
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 0
 },
 "cs": {
 "keys": 990,
-"tot": 1090,
+"tot": 1092,
 "done": 974,
-"pending": 100,
-"pending_total": 116,
+"pending": 102,
+"pending_total": 118,
 "cognates": 16,
 "script": "latin",
-"blank": 100,
+"blank": 102,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 20,
-"authored": 9,
-"machine": 943,
-"agent": 18
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 0
 },
 "cy": {
 "keys": 986,
-"tot": 1090,
+"tot": 1092,
 "done": 965,
-"pending": 104,
-"pending_total": 125,
-"cognates": 21,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 25,
-"authored": 9,
-"machine": 941,
-"agent": 15
-},
-"reviewed_person": 0
-}
-},
-"da": {
-"keys": 992,
-"tot": 1090,
-"done": 950,
-"pending": 98,
-"pending_total": 140,
-"cognates": 42,
-"script": "latin",
-"blank": 98,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 47,
-"authored": 9,
-"machine": 917,
-"agent": 19
-},
-"reviewed_person": 0
-}
-},
-"de": {
-"keys": 993,
-"tot": 1090,
-"done": 949,
-"pending": 97,
-"pending_total": 141,
-"cognates": 44,
-"script": "latin",
-"blank": 97,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 48,
-"authored": 6,
-"machine": 919,
-"agent": 20
-},
-"reviewed_person": 0
-}
-},
-"el": {
-"keys": 992,
-"tot": 1090,
-"done": 992,
-"pending": 98,
-"pending_total": 98,
-"cognates": 0,
-"script": "other",
-"blank": 98,
-"placeholder_only": 0,
-"identical_allowlisted": 4,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 8,
-"authored": 9,
-"machine": 957,
-"agent": 18
-},
-"reviewed_person": 0
-}
-},
-"eo": {
-"keys": 990,
-"tot": 1090,
-"done": 983,
-"pending": 100,
-"pending_total": 107,
-"cognates": 7,
-"script": "latin",
-"blank": 100,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 11,
-"authored": 9,
-"machine": 951,
-"agent": 19
-},
-"reviewed_person": 0
-}
-},
-"es": {
-"keys": 943,
-"tot": 1090,
-"done": 935,
-"pending": 147,
-"pending_total": 155,
-"cognates": 8,
-"script": "latin",
-"blank": 147,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 11,
-"authored": 9,
-"machine": 904,
-"agent": 19
-},
-"reviewed_person": 0
-}
-},
-"et": {
-"keys": 993,
-"tot": 1090,
-"done": 983,
-"pending": 97,
-"pending_total": 107,
-"cognates": 10,
-"script": "latin",
-"blank": 97,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 14,
-"authored": 9,
-"machine": 951,
-"agent": 19
-},
-"reviewed_person": 0
-}
-},
-"eu": {
-"keys": 991,
-"tot": 1090,
-"done": 984,
-"pending": 99,
-"pending_total": 106,
-"cognates": 7,
-"script": "latin",
-"blank": 99,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 12,
-"authored": 9,
-"machine": 953,
-"agent": 17
-},
-"reviewed_person": 0
-}
-},
-"fa": {
-"keys": 992,
-"tot": 1090,
-"done": 992,
-"pending": 98,
-"pending_total": 98,
-"cognates": 0,
-"script": "other",
-"blank": 98,
-"placeholder_only": 0,
-"identical_allowlisted": 5,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 8,
-"authored": 9,
-"machine": 956,
-"agent": 19
-},
-"reviewed_person": 0
-}
-},
-"fi": {
-"keys": 992,
-"tot": 1090,
-"done": 981,
-"pending": 98,
-"pending_total": 109,
-"cognates": 11,
-"script": "latin",
-"blank": 98,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 16,
-"authored": 9,
-"machine": 949,
-"agent": 18
-},
-"reviewed_person": 0
-}
-},
-"fr": {
-"keys": 939,
-"tot": 1090,
-"done": 906,
-"pending": 151,
-"pending_total": 184,
-"cognates": 33,
-"script": "latin",
-"blank": 151,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 37,
-"authored": 8,
-"machine": 875,
-"agent": 19
-},
-"reviewed_person": 0
-}
-},
-"fy": {
-"keys": 939,
-"tot": 1090,
-"done": 896,
-"pending": 151,
-"pending_total": 194,
-"cognates": 43,
-"script": "latin",
-"blank": 151,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 48,
-"authored": 8,
-"machine": 864,
-"agent": 19
-},
-"reviewed_person": 0
-}
-},
-"ga": {
-"keys": 984,
-"tot": 1090,
-"done": 977,
 "pending": 106,
-"pending_total": 113,
-"cognates": 7,
+"pending_total": 127,
+"cognates": 21,
 "script": "latin",
 "blank": 106,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 10,
-"authored": 9,
-"machine": 951,
-"agent": 14
+"identical_allowlisted": 0
 },
-"reviewed_person": 0
-}
+"da": {
+"keys": 992,
+"tot": 1092,
+"done": 950,
+"pending": 100,
+"pending_total": 142,
+"cognates": 42,
+"script": "latin",
+"blank": 100,
+"placeholder_only": 0,
+"identical_allowlisted": 0
 },
-"gl": {
+"de": {
 "keys": 993,
-"tot": 1090,
-"done": 982,
-"pending": 97,
-"pending_total": 108,
-"cognates": 11,
+"tot": 1092,
+"done": 949,
+"pending": 99,
+"pending_total": 143,
+"cognates": 44,
 "script": "latin",
-"blank": 97,
+"blank": 99,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 15,
-"authored": 9,
-"machine": 950,
-"agent": 19
+"identical_allowlisted": 0
 },
-"reviewed_person": 0
-}
-},
-"gu": {
-"keys": 987,
-"tot": 1090,
-"done": 987,
-"pending": 103,
-"pending_total": 103,
-"cognates": 0,
-"script": "other",
-"blank": 103,
-"placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 4,
-"authored": 9,
-"machine": 960,
-"agent": 14
-},
-"reviewed_person": 0
-}
-},
-"ha": {
-"keys": 982,
-"tot": 1090,
-"done": 956,
-"pending": 108,
-"pending_total": 134,
-"cognates": 26,
-"script": "latin",
-"blank": 108,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 31,
-"authored": 9,
-"machine": 928,
-"agent": 14
-},
-"reviewed_person": 0
-}
-},
-"haw": {
-"keys": 933,
-"tot": 1090,
-"done": 907,
-"pending": 157,
-"pending_total": 183,
-"cognates": 26,
-"script": "latin",
-"blank": 157,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 30,
-"authored": 8,
-"machine": 882,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"he": {
-"keys": 990,
-"tot": 1090,
-"done": 990,
+"el": {
+"keys": 992,
+"tot": 1092,
+"done": 992,
 "pending": 100,
 "pending_total": 100,
 "cognates": 0,
 "script": "other",
 "blank": 100,
 "placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 5,
-"authored": 9,
-"machine": 966,
-"agent": 18
+"identical_allowlisted": 4
 },
-"reviewed_person": 0
-}
+"eo": {
+"keys": 990,
+"tot": 1092,
+"done": 983,
+"pending": 102,
+"pending_total": 109,
+"cognates": 7,
+"script": "latin",
+"blank": 102,
+"placeholder_only": 0,
+"identical_allowlisted": 0
 },
-"hi": {
-"keys": 988,
-"tot": 1090,
-"done": 988,
+"es": {
+"keys": 943,
+"tot": 1092,
+"done": 935,
+"pending": 149,
+"pending_total": 157,
+"cognates": 8,
+"script": "latin",
+"blank": 149,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"et": {
+"keys": 993,
+"tot": 1092,
+"done": 983,
+"pending": 99,
+"pending_total": 109,
+"cognates": 10,
+"script": "latin",
+"blank": 99,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"eu": {
+"keys": 991,
+"tot": 1092,
+"done": 984,
+"pending": 101,
+"pending_total": 108,
+"cognates": 7,
+"script": "latin",
+"blank": 101,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"fa": {
+"keys": 992,
+"tot": 1092,
+"done": 992,
+"pending": 100,
+"pending_total": 100,
+"cognates": 0,
+"script": "other",
+"blank": 100,
+"placeholder_only": 0,
+"identical_allowlisted": 5
+},
+"fi": {
+"keys": 992,
+"tot": 1092,
+"done": 981,
+"pending": 100,
+"pending_total": 111,
+"cognates": 11,
+"script": "latin",
+"blank": 100,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"fr": {
+"keys": 939,
+"tot": 1092,
+"done": 906,
+"pending": 153,
+"pending_total": 186,
+"cognates": 33,
+"script": "latin",
+"blank": 153,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"fy": {
+"keys": 939,
+"tot": 1092,
+"done": 896,
+"pending": 153,
+"pending_total": 196,
+"cognates": 43,
+"script": "latin",
+"blank": 153,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"ga": {
+"keys": 984,
+"tot": 1092,
+"done": 977,
+"pending": 108,
+"pending_total": 115,
+"cognates": 7,
+"script": "latin",
+"blank": 108,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"gl": {
+"keys": 993,
+"tot": 1092,
+"done": 982,
+"pending": 99,
+"pending_total": 110,
+"cognates": 11,
+"script": "latin",
+"blank": 99,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"gu": {
+"keys": 987,
+"tot": 1092,
+"done": 987,
+"pending": 105,
+"pending_total": 105,
+"cognates": 0,
+"script": "other",
+"blank": 105,
+"placeholder_only": 0,
+"identical_allowlisted": 2
+},
+"ha": {
+"keys": 982,
+"tot": 1092,
+"done": 956,
+"pending": 110,
+"pending_total": 136,
+"cognates": 26,
+"script": "latin",
+"blank": 110,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"haw": {
+"keys": 933,
+"tot": 1092,
+"done": 907,
+"pending": 159,
+"pending_total": 185,
+"cognates": 26,
+"script": "latin",
+"blank": 159,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"he": {
+"keys": 990,
+"tot": 1092,
+"done": 990,
 "pending": 102,
 "pending_total": 102,
 "cognates": 0,
 "script": "other",
 "blank": 102,
 "placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 4,
-"authored": 9,
-"machine": 960,
-"agent": 15
+"identical_allowlisted": 2
 },
-"reviewed_person": 0
-}
+"hi": {
+"keys": 988,
+"tot": 1092,
+"done": 988,
+"pending": 104,
+"pending_total": 104,
+"cognates": 0,
+"script": "other",
+"blank": 104,
+"placeholder_only": 0,
+"identical_allowlisted": 2
 },
 "hr": {
 "keys": 987,
-"tot": 1090,
+"tot": 1092,
 "done": 961,
-"pending": 103,
-"pending_total": 129,
+"pending": 105,
+"pending_total": 131,
 "cognates": 26,
 "script": "latin",
-"blank": 103,
+"blank": 105,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 32,
-"authored": 9,
-"machine": 932,
-"agent": 14
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 0
 },
 "ht": {
 "keys": 936,
-"tot": 1090,
+"tot": 1092,
 "done": 918,
-"pending": 154,
-"pending_total": 172,
+"pending": 156,
+"pending_total": 174,
 "cognates": 18,
 "script": "latin",
-"blank": 154,
+"blank": 156,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 22,
-"authored": 9,
-"machine": 891,
-"agent": 14
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 0
 },
 "hu": {
 "keys": 987,
-"tot": 1090,
+"tot": 1092,
 "done": 979,
-"pending": 103,
-"pending_total": 111,
+"pending": 105,
+"pending_total": 113,
 "cognates": 8,
 "script": "latin",
-"blank": 103,
+"blank": 105,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 13,
-"authored": 9,
-"machine": 951,
-"agent": 14
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 0
 },
 "hy": {
 "keys": 983,
-"tot": 1090,
+"tot": 1092,
 "done": 983,
+"pending": 109,
+"pending_total": 109,
+"cognates": 0,
+"script": "other",
+"blank": 109,
+"placeholder_only": 0,
+"identical_allowlisted": 4
+},
+"id": {
+"keys": 987,
+"tot": 1092,
+"done": 958,
+"pending": 105,
+"pending_total": 134,
+"cognates": 29,
+"script": "latin",
+"blank": 105,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"ig": {
+"keys": 935,
+"tot": 1092,
+"done": 914,
+"pending": 157,
+"pending_total": 178,
+"cognates": 21,
+"script": "latin",
+"blank": 157,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"is": {
+"keys": 986,
+"tot": 1092,
+"done": 981,
+"pending": 106,
+"pending_total": 111,
+"cognates": 5,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"it": {
+"keys": 986,
+"tot": 1092,
+"done": 949,
+"pending": 106,
+"pending_total": 143,
+"cognates": 37,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"ja": {
+"keys": 985,
+"tot": 1092,
+"done": 985,
 "pending": 107,
 "pending_total": 107,
 "cognates": 0,
 "script": "other",
 "blank": 107,
 "placeholder_only": 0,
-"identical_allowlisted": 4,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 7,
-"authored": 9,
-"machine": 954,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"id": {
-"keys": 987,
-"tot": 1090,
-"done": 958,
-"pending": 103,
-"pending_total": 132,
-"cognates": 29,
-"script": "latin",
-"blank": 103,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 33,
-"authored": 8,
-"machine": 932,
-"agent": 14
-},
-"reviewed_person": 0
-}
-},
-"ig": {
-"keys": 935,
-"tot": 1090,
-"done": 914,
-"pending": 155,
-"pending_total": 176,
-"cognates": 21,
-"script": "latin",
-"blank": 155,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 25,
-"authored": 9,
-"machine": 888,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"is": {
-"keys": 986,
-"tot": 1090,
-"done": 981,
-"pending": 104,
-"pending_total": 109,
-"cognates": 5,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 9,
-"authored": 9,
-"machine": 955,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"it": {
-"keys": 986,
-"tot": 1090,
-"done": 949,
-"pending": 104,
-"pending_total": 141,
-"cognates": 37,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 41,
-"authored": 9,
-"machine": 923,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ja": {
-"keys": 985,
-"tot": 1090,
-"done": 985,
-"pending": 105,
-"pending_total": 105,
-"cognates": 0,
-"script": "other",
-"blank": 105,
-"placeholder_only": 0,
-"identical_allowlisted": 3,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 7,
-"authored": 9,
-"machine": 955,
-"agent": 14
-},
-"reviewed_person": 0
-}
+"identical_allowlisted": 3
 },
 "ka": {
 "keys": 984,
-"tot": 1090,
+"tot": 1092,
 "done": 982,
-"pending": 108,
-"pending_total": 108,
-"cognates": 0,
-"script": "other",
-"blank": 106,
-"placeholder_only": 0,
-"identical_allowlisted": 4,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 11,
-"authored": 9,
-"machine": 951,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"kk": {
-"keys": 980,
-"tot": 1090,
-"done": 980,
 "pending": 110,
 "pending_total": 110,
 "cognates": 0,
 "script": "other",
-"blank": 110,
+"blank": 108,
 "placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 6,
-"authored": 9,
-"machine": 952,
-"agent": 13
+"identical_allowlisted": 4
 },
-"reviewed_person": 0
-}
+"kk": {
+"keys": 980,
+"tot": 1092,
+"done": 980,
+"pending": 112,
+"pending_total": 112,
+"cognates": 0,
+"script": "other",
+"blank": 112,
+"placeholder_only": 0,
+"identical_allowlisted": 2
 },
 "km": {
 "keys": 981,
-"tot": 1090,
+"tot": 1092,
 "done": 981,
-"pending": 109,
-"pending_total": 109,
-"cognates": 0,
-"script": "other",
-"blank": 109,
-"placeholder_only": 0,
-"identical_allowlisted": 5,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 8,
-"authored": 9,
-"machine": 951,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"kn": {
-"keys": 982,
-"tot": 1090,
-"done": 982,
-"pending": 108,
-"pending_total": 108,
-"cognates": 0,
-"script": "other",
-"blank": 108,
-"placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 5,
-"authored": 9,
-"machine": 955,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ko": {
-"keys": 984,
-"tot": 1090,
-"done": 984,
-"pending": 106,
-"pending_total": 106,
-"cognates": 0,
-"script": "other",
-"blank": 106,
-"placeholder_only": 0,
-"identical_allowlisted": 3,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 6,
-"authored": 9,
-"machine": 956,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ku": {
-"keys": 924,
-"tot": 1090,
-"done": 923,
-"pending": 167,
-"pending_total": 167,
-"cognates": 0,
-"script": "other",
-"blank": 166,
-"placeholder_only": 0,
-"identical_allowlisted": 7,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 13,
-"authored": 4,
-"machine": 894,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ky": {
-"keys": 982,
-"tot": 1090,
-"done": 982,
-"pending": 108,
-"pending_total": 108,
-"cognates": 0,
-"script": "other",
-"blank": 108,
-"placeholder_only": 0,
-"identical_allowlisted": 3,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 7,
-"authored": 9,
-"machine": 953,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"la": {
-"keys": 934,
-"tot": 1090,
-"done": 873,
-"pending": 156,
-"pending_total": 217,
-"cognates": 61,
-"script": "latin",
-"blank": 156,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 67,
-"authored": 9,
-"machine": 845,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"lb": {
-"keys": 935,
-"tot": 1090,
-"done": 884,
-"pending": 155,
-"pending_total": 206,
-"cognates": 51,
-"script": "latin",
-"blank": 155,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 55,
-"authored": 7,
-"machine": 860,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"lo": {
-"keys": 976,
-"tot": 1090,
-"done": 976,
-"pending": 114,
-"pending_total": 114,
-"cognates": 0,
-"script": "other",
-"blank": 114,
-"placeholder_only": 0,
-"identical_allowlisted": 4,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 8,
-"authored": 9,
-"machine": 946,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"lt": {
-"keys": 986,
-"tot": 1090,
-"done": 980,
-"pending": 104,
-"pending_total": 110,
-"cognates": 6,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 10,
-"authored": 9,
-"machine": 954,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"lv": {
-"keys": 986,
-"tot": 1090,
-"done": 980,
-"pending": 104,
-"pending_total": 110,
-"cognates": 6,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 10,
-"authored": 9,
-"machine": 958,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"mg": {
-"keys": 933,
-"tot": 1090,
-"done": 910,
-"pending": 157,
-"pending_total": 180,
-"cognates": 23,
-"script": "latin",
-"blank": 157,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 29,
-"authored": 9,
-"machine": 882,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"mk": {
-"keys": 982,
-"tot": 1090,
-"done": 982,
-"pending": 108,
-"pending_total": 108,
-"cognates": 0,
-"script": "other",
-"blank": 108,
-"placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 5,
-"authored": 9,
-"machine": 955,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ml": {
-"keys": 985,
-"tot": 1090,
-"done": 985,
-"pending": 105,
-"pending_total": 105,
-"cognates": 0,
-"script": "other",
-"blank": 105,
-"placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 4,
-"authored": 9,
-"machine": 959,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"mn": {
-"keys": 980,
-"tot": 1090,
-"done": 979,
-"pending": 111,
-"pending_total": 111,
-"cognates": 0,
-"script": "other",
-"blank": 110,
-"placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 7,
-"authored": 9,
-"machine": 951,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"mr": {
-"keys": 983,
-"tot": 1090,
-"done": 983,
-"pending": 107,
-"pending_total": 107,
-"cognates": 0,
-"script": "other",
-"blank": 107,
-"placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 4,
-"authored": 9,
-"machine": 957,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ms": {
-"keys": 986,
-"tot": 1090,
-"done": 969,
-"pending": 104,
-"pending_total": 121,
-"cognates": 17,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 21,
-"authored": 8,
-"machine": 944,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"mt": {
-"keys": 710,
-"tot": 1090,
-"done": 656,
-"pending": 380,
-"pending_total": 434,
-"cognates": 54,
-"script": "latin",
-"blank": 380,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 57,
-"authored": 8,
-"machine": 632,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"my": {
-"keys": 567,
-"tot": 1090,
-"done": 565,
-"pending": 525,
-"pending_total": 525,
-"cognates": 0,
-"script": "other",
-"blank": 523,
-"placeholder_only": 1,
-"identical_allowlisted": 4,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 8,
-"authored": 9,
-"machine": 541,
-"agent": 9
-},
-"reviewed_person": 0
-}
-},
-"ne": {
-"keys": 981,
-"tot": 1090,
-"done": 981,
-"pending": 109,
-"pending_total": 109,
-"cognates": 0,
-"script": "other",
-"blank": 109,
-"placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 4,
-"authored": 9,
-"machine": 955,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"nl": {
-"keys": 984,
-"tot": 1090,
-"done": 934,
-"pending": 106,
-"pending_total": 156,
-"cognates": 50,
-"script": "latin",
-"blank": 106,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 54,
-"authored": 8,
-"machine": 909,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"no": {
-"keys": 986,
-"tot": 1090,
-"done": 961,
-"pending": 104,
-"pending_total": 129,
-"cognates": 25,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 30,
-"authored": 9,
-"machine": 934,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ny": {
-"keys": 973,
-"tot": 1090,
-"done": 933,
-"pending": 117,
-"pending_total": 157,
-"cognates": 40,
-"script": "latin",
-"blank": 117,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 46,
-"authored": 9,
-"machine": 905,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"pa": {
-"keys": 983,
-"tot": 1090,
-"done": 983,
-"pending": 107,
-"pending_total": 107,
-"cognates": 0,
-"script": "other",
-"blank": 107,
-"placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 3,
-"authored": 9,
-"machine": 958,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"pl": {
-"keys": 986,
-"tot": 1090,
-"done": 966,
-"pending": 104,
-"pending_total": 124,
-"cognates": 20,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 24,
-"authored": 9,
-"machine": 940,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ps": {
-"keys": 984,
-"tot": 1090,
-"done": 984,
-"pending": 106,
-"pending_total": 106,
-"cognates": 0,
-"script": "other",
-"blank": 106,
-"placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 4,
-"authored": 9,
-"machine": 958,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"pt": {
-"keys": 986,
-"tot": 1090,
-"done": 972,
-"pending": 104,
-"pending_total": 118,
-"cognates": 14,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 18,
-"authored": 9,
-"machine": 946,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ro": {
-"keys": 984,
-"tot": 1090,
-"done": 952,
-"pending": 106,
-"pending_total": 138,
-"cognates": 32,
-"script": "latin",
-"blank": 106,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 36,
-"authored": 8,
-"machine": 927,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ru": {
-"keys": 984,
-"tot": 1090,
-"done": 984,
-"pending": 106,
-"pending_total": 106,
-"cognates": 0,
-"script": "other",
-"blank": 106,
-"placeholder_only": 0,
-"identical_allowlisted": 3,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 5,
-"authored": 9,
-"machine": 957,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"rw": {
-"keys": 974,
-"tot": 1090,
-"done": 958,
-"pending": 116,
-"pending_total": 132,
-"cognates": 16,
-"script": "latin",
-"blank": 116,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 19,
-"authored": 9,
-"machine": 933,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"sd": {
-"keys": 979,
-"tot": 1090,
-"done": 979,
 "pending": 111,
 "pending_total": 111,
 "cognates": 0,
 "script": "other",
 "blank": 111,
 "placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 3,
-"authored": 9,
-"machine": 954,
-"agent": 13
+"identical_allowlisted": 5
 },
-"reviewed_person": 0
-}
-},
-"si": {
-"keys": 981,
-"tot": 1090,
-"done": 981,
-"pending": 109,
-"pending_total": 109,
-"cognates": 0,
-"script": "other",
-"blank": 109,
-"placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 5,
-"authored": 9,
-"machine": 954,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"sk": {
-"keys": 985,
-"tot": 1090,
-"done": 967,
-"pending": 105,
-"pending_total": 123,
-"cognates": 18,
-"script": "latin",
-"blank": 105,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 22,
-"authored": 9,
-"machine": 941,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"sl": {
-"keys": 987,
-"tot": 1090,
-"done": 973,
-"pending": 103,
-"pending_total": 117,
-"cognates": 14,
-"script": "latin",
-"blank": 103,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 18,
-"authored": 9,
-"machine": 947,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"sm": {
-"keys": 970,
-"tot": 1090,
-"done": 934,
-"pending": 120,
-"pending_total": 156,
-"cognates": 36,
-"script": "latin",
-"blank": 120,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 43,
-"authored": 9,
-"machine": 905,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"sn": {
-"keys": 970,
-"tot": 1090,
-"done": 730,
-"pending": 120,
-"pending_total": 360,
-"cognates": 240,
-"script": "latin",
-"blank": 120,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 248,
-"authored": 9,
-"machine": 700,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"so": {
-"keys": 969,
-"tot": 1090,
-"done": 939,
-"pending": 121,
-"pending_total": 151,
-"cognates": 30,
-"script": "latin",
-"blank": 121,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 35,
-"authored": 9,
-"machine": 912,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"sq": {
-"keys": 973,
-"tot": 1090,
-"done": 941,
-"pending": 117,
-"pending_total": 149,
-"cognates": 32,
-"script": "latin",
-"blank": 117,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 38,
-"authored": 9,
-"machine": 913,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"sr": {
-"keys": 986,
-"tot": 1090,
-"done": 981,
-"pending": 104,
-"pending_total": 109,
-"cognates": 5,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 7,
-"authored": 9,
-"machine": 956,
-"agent": 14
-},
-"reviewed_person": 0
-}
-},
-"sv": {
-"keys": 986,
-"tot": 1090,
-"done": 956,
-"pending": 104,
-"pending_total": 134,
-"cognates": 30,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 35,
-"authored": 9,
-"machine": 929,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"sw": {
-"keys": 971,
-"tot": 1090,
-"done": 957,
-"pending": 119,
-"pending_total": 133,
-"cognates": 14,
-"script": "latin",
-"blank": 119,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 18,
-"authored": 9,
-"machine": 931,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ta": {
+"kn": {
 "keys": 982,
-"tot": 1090,
+"tot": 1092,
 "done": 982,
-"pending": 108,
-"pending_total": 108,
-"cognates": 0,
-"script": "other",
-"blank": 108,
-"placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 4,
-"authored": 9,
-"machine": 956,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"te": {
-"keys": 984,
-"tot": 1090,
-"done": 984,
-"pending": 106,
-"pending_total": 106,
-"cognates": 0,
-"script": "other",
-"blank": 106,
-"placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 4,
-"authored": 9,
-"machine": 958,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"tg": {
-"keys": 984,
-"tot": 1090,
-"done": 984,
-"pending": 106,
-"pending_total": 106,
-"cognates": 0,
-"script": "other",
-"blank": 106,
-"placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 5,
-"authored": 9,
-"machine": 957,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"th": {
-"keys": 984,
-"tot": 1090,
-"done": 984,
-"pending": 106,
-"pending_total": 106,
-"cognates": 0,
-"script": "other",
-"blank": 106,
-"placeholder_only": 0,
-"identical_allowlisted": 4,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 6,
-"authored": 9,
-"machine": 956,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"tl": {
-"keys": 969,
-"tot": 1090,
-"done": 876,
-"pending": 121,
-"pending_total": 214,
-"cognates": 93,
-"script": "latin",
-"blank": 121,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 99,
-"authored": 8,
-"machine": 849,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"tr": {
-"keys": 987,
-"tot": 1090,
-"done": 979,
-"pending": 103,
-"pending_total": 111,
-"cognates": 8,
-"script": "latin",
-"blank": 103,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 12,
-"authored": 9,
-"machine": 953,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"uk": {
-"keys": 984,
-"tot": 1090,
-"done": 984,
-"pending": 106,
-"pending_total": 106,
-"cognates": 0,
-"script": "other",
-"blank": 106,
-"placeholder_only": 0,
-"identical_allowlisted": 4,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 8,
-"authored": 9,
-"machine": 954,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"ur": {
-"keys": 985,
-"tot": 1090,
-"done": 985,
-"pending": 105,
-"pending_total": 105,
-"cognates": 0,
-"script": "other",
-"blank": 105,
-"placeholder_only": 0,
-"identical_allowlisted": 3,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 5,
-"authored": 9,
-"machine": 958,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"uz": {
-"keys": 972,
-"tot": 1090,
-"done": 948,
-"pending": 118,
-"pending_total": 142,
-"cognates": 24,
-"script": "latin",
-"blank": 118,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 30,
-"authored": 9,
-"machine": 920,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"vi": {
-"keys": 986,
-"tot": 1090,
-"done": 981,
-"pending": 104,
-"pending_total": 109,
-"cognates": 5,
-"script": "latin",
-"blank": 104,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 9,
-"authored": 9,
-"machine": 955,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"xh": {
-"keys": 970,
-"tot": 1090,
-"done": 959,
-"pending": 120,
-"pending_total": 131,
-"cognates": 11,
-"script": "latin",
-"blank": 120,
-"placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 15,
-"authored": 9,
-"machine": 933,
-"agent": 13
-},
-"reviewed_person": 0
-}
-},
-"yi": {
-"keys": 980,
-"tot": 1090,
-"done": 980,
 "pending": 110,
 "pending_total": 110,
 "cognates": 0,
 "script": "other",
 "blank": 110,
 "placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 4,
-"authored": 9,
-"machine": 954,
-"agent": 13
+"identical_allowlisted": 2
 },
-"reviewed_person": 0
-}
-},
-"yo": {
-"keys": 969,
-"tot": 1090,
-"done": 952,
-"pending": 121,
-"pending_total": 138,
-"cognates": 17,
-"script": "latin",
-"blank": 121,
+"ko": {
+"keys": 984,
+"tot": 1092,
+"done": 984,
+"pending": 108,
+"pending_total": 108,
+"cognates": 0,
+"script": "other",
+"blank": 108,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 22,
-"authored": 9,
-"machine": 925,
-"agent": 13
+"identical_allowlisted": 3
 },
-"reviewed_person": 0
-}
+"ku": {
+"keys": 924,
+"tot": 1092,
+"done": 923,
+"pending": 169,
+"pending_total": 169,
+"cognates": 0,
+"script": "other",
+"blank": 168,
+"placeholder_only": 0,
+"identical_allowlisted": 7
 },
-"zh-CN": {
-"keys": 983,
-"tot": 1090,
-"done": 983,
+"ky": {
+"keys": 982,
+"tot": 1092,
+"done": 982,
+"pending": 110,
+"pending_total": 110,
+"cognates": 0,
+"script": "other",
+"blank": 110,
+"placeholder_only": 0,
+"identical_allowlisted": 3
+},
+"la": {
+"keys": 934,
+"tot": 1092,
+"done": 873,
+"pending": 158,
+"pending_total": 219,
+"cognates": 61,
+"script": "latin",
+"blank": 158,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"lb": {
+"keys": 935,
+"tot": 1092,
+"done": 884,
+"pending": 157,
+"pending_total": 208,
+"cognates": 51,
+"script": "latin",
+"blank": 157,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"lo": {
+"keys": 976,
+"tot": 1092,
+"done": 976,
+"pending": 116,
+"pending_total": 116,
+"cognates": 0,
+"script": "other",
+"blank": 116,
+"placeholder_only": 0,
+"identical_allowlisted": 4
+},
+"lt": {
+"keys": 986,
+"tot": 1092,
+"done": 980,
+"pending": 106,
+"pending_total": 112,
+"cognates": 6,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"lv": {
+"keys": 986,
+"tot": 1092,
+"done": 980,
+"pending": 106,
+"pending_total": 112,
+"cognates": 6,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"mg": {
+"keys": 933,
+"tot": 1092,
+"done": 910,
+"pending": 159,
+"pending_total": 182,
+"cognates": 23,
+"script": "latin",
+"blank": 159,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"mk": {
+"keys": 982,
+"tot": 1092,
+"done": 982,
+"pending": 110,
+"pending_total": 110,
+"cognates": 0,
+"script": "other",
+"blank": 110,
+"placeholder_only": 0,
+"identical_allowlisted": 2
+},
+"ml": {
+"keys": 985,
+"tot": 1092,
+"done": 985,
 "pending": 107,
 "pending_total": 107,
 "cognates": 0,
 "script": "other",
 "blank": 107,
 "placeholder_only": 0,
-"identical_allowlisted": 2,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 6,
-"authored": 9,
-"machine": 955,
-"agent": 13
+"identical_allowlisted": 1
 },
-"reviewed_person": 0
-}
-},
-"zh-TW": {
-"keys": 932,
-"tot": 1090,
-"done": 932,
-"pending": 158,
-"pending_total": 158,
+"mn": {
+"keys": 980,
+"tot": 1092,
+"done": 979,
+"pending": 113,
+"pending_total": 113,
 "cognates": 0,
 "script": "other",
-"blank": 158,
+"blank": 112,
 "placeholder_only": 0,
-"identical_allowlisted": 1,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 1,
-"authored": 9,
-"machine": 909,
-"agent": 13
+"identical_allowlisted": 2
 },
-"reviewed_person": 0
-}
+"mr": {
+"keys": 983,
+"tot": 1092,
+"done": 983,
+"pending": 109,
+"pending_total": 109,
+"cognates": 0,
+"script": "other",
+"blank": 109,
+"placeholder_only": 0,
+"identical_allowlisted": 2
 },
-"zu": {
-"keys": 971,
-"tot": 1090,
-"done": 965,
+"ms": {
+"keys": 986,
+"tot": 1092,
+"done": 969,
+"pending": 106,
+"pending_total": 123,
+"cognates": 17,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"mt": {
+"keys": 710,
+"tot": 1092,
+"done": 656,
+"pending": 382,
+"pending_total": 436,
+"cognates": 54,
+"script": "latin",
+"blank": 382,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"my": {
+"keys": 567,
+"tot": 1092,
+"done": 565,
+"pending": 527,
+"pending_total": 527,
+"cognates": 0,
+"script": "other",
+"blank": 525,
+"placeholder_only": 1,
+"identical_allowlisted": 4
+},
+"ne": {
+"keys": 981,
+"tot": 1092,
+"done": 981,
+"pending": 111,
+"pending_total": 111,
+"cognates": 0,
+"script": "other",
+"blank": 111,
+"placeholder_only": 0,
+"identical_allowlisted": 1
+},
+"nl": {
+"keys": 984,
+"tot": 1092,
+"done": 934,
+"pending": 108,
+"pending_total": 158,
+"cognates": 50,
+"script": "latin",
+"blank": 108,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"no": {
+"keys": 986,
+"tot": 1092,
+"done": 961,
+"pending": 106,
+"pending_total": 131,
+"cognates": 25,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"ny": {
+"keys": 973,
+"tot": 1092,
+"done": 933,
 "pending": 119,
-"pending_total": 125,
-"cognates": 6,
+"pending_total": 159,
+"cognates": 40,
 "script": "latin",
 "blank": 119,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 9,
-"authored": 9,
-"machine": 940,
-"agent": 13
+"identical_allowlisted": 0
 },
-"reviewed_person": 0
-}
+"pa": {
+"keys": 983,
+"tot": 1092,
+"done": 983,
+"pending": 109,
+"pending_total": 109,
+"cognates": 0,
+"script": "other",
+"blank": 109,
+"placeholder_only": 0,
+"identical_allowlisted": 1
+},
+"pl": {
+"keys": 986,
+"tot": 1092,
+"done": 966,
+"pending": 106,
+"pending_total": 126,
+"cognates": 20,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"ps": {
+"keys": 984,
+"tot": 1092,
+"done": 984,
+"pending": 108,
+"pending_total": 108,
+"cognates": 0,
+"script": "other",
+"blank": 108,
+"placeholder_only": 0,
+"identical_allowlisted": 1
+},
+"pt": {
+"keys": 986,
+"tot": 1092,
+"done": 972,
+"pending": 106,
+"pending_total": 120,
+"cognates": 14,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"ro": {
+"keys": 984,
+"tot": 1092,
+"done": 952,
+"pending": 108,
+"pending_total": 140,
+"cognates": 32,
+"script": "latin",
+"blank": 108,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"ru": {
+"keys": 984,
+"tot": 1092,
+"done": 984,
+"pending": 108,
+"pending_total": 108,
+"cognates": 0,
+"script": "other",
+"blank": 108,
+"placeholder_only": 0,
+"identical_allowlisted": 3
+},
+"rw": {
+"keys": 974,
+"tot": 1092,
+"done": 958,
+"pending": 118,
+"pending_total": 134,
+"cognates": 16,
+"script": "latin",
+"blank": 118,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"sd": {
+"keys": 979,
+"tot": 1092,
+"done": 979,
+"pending": 113,
+"pending_total": 113,
+"cognates": 0,
+"script": "other",
+"blank": 113,
+"placeholder_only": 0,
+"identical_allowlisted": 1
+},
+"si": {
+"keys": 981,
+"tot": 1092,
+"done": 981,
+"pending": 111,
+"pending_total": 111,
+"cognates": 0,
+"script": "other",
+"blank": 111,
+"placeholder_only": 0,
+"identical_allowlisted": 2
+},
+"sk": {
+"keys": 985,
+"tot": 1092,
+"done": 967,
+"pending": 107,
+"pending_total": 125,
+"cognates": 18,
+"script": "latin",
+"blank": 107,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"sl": {
+"keys": 987,
+"tot": 1092,
+"done": 973,
+"pending": 105,
+"pending_total": 119,
+"cognates": 14,
+"script": "latin",
+"blank": 105,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"sm": {
+"keys": 970,
+"tot": 1092,
+"done": 934,
+"pending": 122,
+"pending_total": 158,
+"cognates": 36,
+"script": "latin",
+"blank": 122,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"sn": {
+"keys": 970,
+"tot": 1092,
+"done": 730,
+"pending": 122,
+"pending_total": 362,
+"cognates": 240,
+"script": "latin",
+"blank": 122,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"so": {
+"keys": 969,
+"tot": 1092,
+"done": 939,
+"pending": 123,
+"pending_total": 153,
+"cognates": 30,
+"script": "latin",
+"blank": 123,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"sq": {
+"keys": 973,
+"tot": 1092,
+"done": 941,
+"pending": 119,
+"pending_total": 151,
+"cognates": 32,
+"script": "latin",
+"blank": 119,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"sr": {
+"keys": 986,
+"tot": 1092,
+"done": 981,
+"pending": 106,
+"pending_total": 111,
+"cognates": 5,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"sv": {
+"keys": 986,
+"tot": 1092,
+"done": 956,
+"pending": 106,
+"pending_total": 136,
+"cognates": 30,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"sw": {
+"keys": 971,
+"tot": 1092,
+"done": 957,
+"pending": 121,
+"pending_total": 135,
+"cognates": 14,
+"script": "latin",
+"blank": 121,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"ta": {
+"keys": 982,
+"tot": 1092,
+"done": 982,
+"pending": 110,
+"pending_total": 110,
+"cognates": 0,
+"script": "other",
+"blank": 110,
+"placeholder_only": 0,
+"identical_allowlisted": 1
+},
+"te": {
+"keys": 984,
+"tot": 1092,
+"done": 984,
+"pending": 108,
+"pending_total": 108,
+"cognates": 0,
+"script": "other",
+"blank": 108,
+"placeholder_only": 0,
+"identical_allowlisted": 1
+},
+"tg": {
+"keys": 984,
+"tot": 1092,
+"done": 984,
+"pending": 108,
+"pending_total": 108,
+"cognates": 0,
+"script": "other",
+"blank": 108,
+"placeholder_only": 0,
+"identical_allowlisted": 1
+},
+"th": {
+"keys": 984,
+"tot": 1092,
+"done": 984,
+"pending": 108,
+"pending_total": 108,
+"cognates": 0,
+"script": "other",
+"blank": 108,
+"placeholder_only": 0,
+"identical_allowlisted": 4
+},
+"tl": {
+"keys": 969,
+"tot": 1092,
+"done": 876,
+"pending": 123,
+"pending_total": 216,
+"cognates": 93,
+"script": "latin",
+"blank": 123,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"tr": {
+"keys": 987,
+"tot": 1092,
+"done": 979,
+"pending": 105,
+"pending_total": 113,
+"cognates": 8,
+"script": "latin",
+"blank": 105,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"uk": {
+"keys": 984,
+"tot": 1092,
+"done": 984,
+"pending": 108,
+"pending_total": 108,
+"cognates": 0,
+"script": "other",
+"blank": 108,
+"placeholder_only": 0,
+"identical_allowlisted": 4
+},
+"ur": {
+"keys": 985,
+"tot": 1092,
+"done": 985,
+"pending": 107,
+"pending_total": 107,
+"cognates": 0,
+"script": "other",
+"blank": 107,
+"placeholder_only": 0,
+"identical_allowlisted": 3
+},
+"uz": {
+"keys": 972,
+"tot": 1092,
+"done": 948,
+"pending": 120,
+"pending_total": 144,
+"cognates": 24,
+"script": "latin",
+"blank": 120,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"vi": {
+"keys": 986,
+"tot": 1092,
+"done": 981,
+"pending": 106,
+"pending_total": 111,
+"cognates": 5,
+"script": "latin",
+"blank": 106,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"xh": {
+"keys": 970,
+"tot": 1092,
+"done": 959,
+"pending": 122,
+"pending_total": 133,
+"cognates": 11,
+"script": "latin",
+"blank": 122,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"yi": {
+"keys": 980,
+"tot": 1092,
+"done": 980,
+"pending": 112,
+"pending_total": 112,
+"cognates": 0,
+"script": "other",
+"blank": 112,
+"placeholder_only": 0,
+"identical_allowlisted": 1
+},
+"yo": {
+"keys": 969,
+"tot": 1092,
+"done": 952,
+"pending": 123,
+"pending_total": 140,
+"cognates": 17,
+"script": "latin",
+"blank": 123,
+"placeholder_only": 0,
+"identical_allowlisted": 0
+},
+"zh-CN": {
+"keys": 983,
+"tot": 1092,
+"done": 983,
+"pending": 109,
+"pending_total": 109,
+"cognates": 0,
+"script": "other",
+"blank": 109,
+"placeholder_only": 0,
+"identical_allowlisted": 2
+},
+"zh-TW": {
+"keys": 932,
+"tot": 1092,
+"done": 932,
+"pending": 160,
+"pending_total": 160,
+"cognates": 0,
+"script": "other",
+"blank": 160,
+"placeholder_only": 0,
+"identical_allowlisted": 1
+},
+"zu": {
+"keys": 971,
+"tot": 1092,
+"done": 965,
+"pending": 121,
+"pending_total": 127,
+"cognates": 6,
+"script": "latin",
+"blank": 121,
+"placeholder_only": 0,
+"identical_allowlisted": 0
 },
 "en": {
-"keys": 1090,
-"tot": 1090,
-"done": 1090,
+"keys": 1092,
+"tot": 1092,
+"done": 1092,
 "pending": 0,
 "pending_total": 0,
 "cognates": 0,

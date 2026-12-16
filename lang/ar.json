@@ -1210,5 +1210,7 @@
 "prog_bad_no_id": "بلا معرّف",
 "prog_bad_builtin": "معرّفه لتطبيق مدمج",
 "prog_bad_no_name": "بلا اسم",
-"prog_bad_not_on_disk": "برنامجه غير موجود على القرص"
+"prog_bad_not_on_disk": "برنامجه غير موجود على القرص",
+"s3_dockstyle": "شكل الشريط",
+"s3_runstyle": "علامة التطبيق العامل"
 }

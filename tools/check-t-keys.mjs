@@ -7,6 +7,10 @@
       each entry to carry both halves.
    2. a t('literal') whose key is in neither the reader's pack nor English. English is the reference, so a key
       that lang/en.json does not carry can only ever be a gap.
+   3. a key handed to a registration helper as data - tg(), seg(), rng(), btn(), info(), custom(), note() - and
+      defined nowhere. A key that arrives as an argument never appears in a t('...') call, so class 2 was blind
+      to it: two Dock rows shipped rendering [[s3_bar]] and [[s3_run]] with every gate green. The helpers put
+      their key in the third argument and their one-line description in a later one; both are checked.
 
    Exit 0 clean, 1 refused, 2 could not run. A check that cannot read its input is not a pass.
 
@@ -51,13 +55,61 @@ for (let at = src.indexOf('seg('); at >= 0; at = src.indexOf('seg(', at + 1)) {
 
 /* 2. t('literal') keys English does not carry. Only literals: a computed key is a different check. */
 const seen = new Set();
+let litKeys = 0;
 for (const m of src.matchAll(/\bt\(\s*(['"])([^'"\\]{1,80})\1\s*\)/g)) {
   const key = m[2];
   if (/^[0-9]+$/.test(key)) continue;                               // a numeric label, e.g. the font-size segment
+  litKeys++;
   if (known.has(key) || seen.has(key)) continue;
   seen.add(key);
   const line = src.slice(0, m.index).split('\n').length;
   problems.push(`${HTML}:${line}: t('${key}') is in no pack and not in en.json - it can only render as a gap`);
+}
+
+/* 3. Keys that arrive as registration data. Each helper builds a Settings row and renders its key with t()
+   later, so a key defined nowhere becomes [[key]] on a shipped row. The key is argument 3 of every helper;
+   the description, where the helper takes one, is the last argument and is also a key. */
+const REG = ['tg', 'seg', 'rng', 'btn', 'info', 'custom', 'note'];
+let regKeys = 0;
+const regSeen = new Set();
+for (const fn of REG) {
+  for (let at = src.indexOf(fn + '('); at >= 0; at = src.indexOf(fn + '(', at + 1)) {
+    if (/[A-Za-z0-9_.$]/.test(src[at - 1] || '')) continue;        // .btn( or xbtn( is not this helper
+    let i = at + fn.length + 1, depth = 1, q = null;
+    while (i < src.length && depth) {
+      const ch = src[i];
+      if (q) { if (ch === '\\') i++; else if (ch === q) q = null; }
+      else if (ch === "'" || ch === '"') q = ch;
+      else if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+      i++;
+    }
+    const call = src.slice(at + fn.length + 1, i - 1);
+    /* split the arguments at top-level commas, respecting quotes and brackets */
+    const args = []; let cur = '', d2 = 0, q2 = null;
+    for (const ch of call) {
+      if (q2) { cur += ch; if (ch === q2) q2 = null; continue; }
+      if (ch === "'" || ch === '"') { q2 = ch; cur += ch; continue; }
+      if ('([{'.includes(ch)) d2++;
+      if (')]}'.includes(ch)) d2--;
+      if (ch === ',' && d2 === 0) { args.push(cur.trim()); cur = ''; continue; }
+      cur += ch;
+    }
+    args.push(cur.trim());
+    const cand = [];
+    if (args.length > 2) cand.push(args[2]);
+    if (args.length > 5) cand.push(args[args.length - 1]);
+    const line = src.slice(0, at).split('\n').length;
+    for (const a of cand) {
+      const m = /^(['"])([A-Za-z0-9_]+)\1$/.exec(a);
+      if (!m) continue;                                            // an expression, not a literal key
+      const key = m[2];
+      regKeys++;
+      if (known.has(key) || regSeen.has(key)) continue;
+      regSeen.add(key);
+      problems.push(`${HTML}:${line}: ${fn}() is handed the key '${key}' and no pack defines it - the row renders [[${key}]]`);
+    }
+  }
 }
 
 if (problems.length) {
@@ -66,4 +118,4 @@ if (problems.length) {
   console.log(`\nFAIL: ${problems.length} label(s) that cannot resolve. A gap in a shipped screen is a defect, not a fallback.`);
   process.exit(1);
 }
-console.log(`ok: every seg() option is a [value, key] pair and every t('literal') key is in en.json (${known.size} keys)`);
+console.log(`ok: every seg() option is a [value, key] pair; every t('literal') key and every registration key is in en.json (${known.size} keys defined, ${litKeys} literal keys and ${regKeys} registration keys resolved)`);

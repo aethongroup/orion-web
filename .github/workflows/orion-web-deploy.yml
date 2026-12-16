@@ -220,6 +220,14 @@ jobs:
       # carriers and the tree disagree, whether or not this run has anything to upload.
       - name: Refuse to ship if the build id carriers disagree with this tree
         run: node tools/check-build-id.mjs
+      # The tree the ship stamps has to be the tree the commit holds. On 2026-12-16 a run derived one id from the
+      # commit and another from what it was about to ship, and nothing printed which files moved. This names them.
+      - name: What is in this tree that is not in the commit
+        run: |
+          set -euo pipefail
+          echo "commit: $(git rev-parse HEAD)"
+          DIRTY=$(git status --porcelain)
+          if [ -z "$DIRTY" ]; then echo "clean: every file here is the commit's"; else echo "not the commit:"; printf '%s\n' "$DIRTY"; fi
       - name: Ship - gates, upload, live proof, deployment record, tag, push
         if: steps.guard.outputs.skip != 'true'
         shell: bash

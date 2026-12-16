@@ -5317,6 +5317,8 @@ function xdgInit(){
 function isImg(n,name){return /\.(svg|png|jpe?g|gif|webp)$/i.test(name)}
 /* A PDF is not text: it opens in the viewer, never in the editor. Same test everywhere a file is opened. */
 function isPdf(name){return /\.pdf$/i.test(String(name||''))}
+/* Video and audio belong to the player, not to the text editor. One test, every path. */
+function isMedia(name){return /\.(wav|mp3|ogg|m4a|mp4|webm)$/i.test(String(name||''))}
 function imgSrc(n,name){if((n.d||'').startsWith('data:'))return n.d;return 'data:image/svg+xml;utf8,'+encodeURIComponent(n.d||'')}
 /* A state can say installed and carry no filesystem - a restore without its fs does exactly that.
    Every app that reads the tree used to walk into it and die with "Cannot read properties of null",
@@ -5339,7 +5341,7 @@ function renderFiles(w){
  $('#fim',b).onclick=()=>$('#fin',b).click();
  $('#fin',b).onchange=e=>{for(const f of e.target.files){if(f.size>1048576){toast(t('f_toobig'));continue}const r=new FileReader();r.onload=()=>{let nm=f.name.replace(/\//g,'-');while(nd.c[nm])nm='copy-'+nm;nd.c[nm]=file(r.result);save();renderFiles(w);toast(t('f_imported')+': '+nm)};if(f.type.startsWith('image/'))r.readAsDataURL(f);else r.readAsText(f)}};
  b.querySelectorAll('.frow').forEach(r=>{const nm=r.dataset.n;const c=nd.c[nm];
-  const act=()=>{if(c.t==='d'){st.path=norm(nm,st.path);renderFiles(w)}else if(isImg(c,nm)){st.preview=norm(nm,st.path);renderFiles(w)}else if(isPdf(nm))openApp('pdf',{sel:norm(nm,st.path)});else openApp('edit',{path:norm(nm,st.path)})};
+  const act=()=>{if(c.t==='d'){st.path=norm(nm,st.path);renderFiles(w)}else if(isImg(c,nm)){st.preview=norm(nm,st.path);renderFiles(w)}else if(isPdf(nm))openApp('pdf',{sel:norm(nm,st.path)});else if(isMedia(nm))openApp('media',{sel:norm(nm,st.path)});else openApp('edit',{path:norm(nm,st.path)})};
   r.onclick=e=>{if(e.target.closest('[data-m]')){const rc=e.target.getBoundingClientRect();menu(isAr()?rc.left:rc.right-170,rc.bottom,[[t('open_menu'),act],[t('rename'),async()=>{if(c.gen)return;const n2=await modal({title:t('rename'),input:true,val:nm,ok:t('ok')});if(!n2||n2===nm)return;const k=n2.trim().replace(/\//g,'-');if(nd.c[k]){toast(t('f_exists'));return}nd.c[k]=c;delete nd.c[nm];save();renderFiles(w)}],[t('delete'),async()=>{if(c.gen)return toast(t('f_cant')+' '+nm);const ok=await modal({title:t('delete'),body:t('f_del_q'),ok:t('delete'),danger:true});if(!ok)return;delete nd.c[nm];save();renderFiles(w)}]])}else act()}})}
 /* ---------- Notes / Editor ---------- */
 function renderNotes(w){
@@ -5411,7 +5413,7 @@ const CMDS={
  kill:a=>{const x=WINS.find(o=>String(o.id)===a[0]);if(!x)throw new Error('kill: no such process');closeWin(x);return 'killed '+a[0]},
  history:(a,i,w)=>w.st.hist.map((h,k)=>String(k+1).padStart(4)+'  '+h).join('\n'),
  apps:()=>Object.keys(APPDEF).join(' '),
- open:(a,i,w)=>{const x=a[0];if(!x)throw new Error('open: usage: open <app|file>');if(APPDEF[x]){openApp(x);return 'opened '+x}const p=norm(x,w.st.cwd);const n=need(node(p),x+': no such file');if(n.t==='d')openApp('files',{path:p});else if(isPdf(p))openApp('pdf',{sel:p});else if(/\.(svg|png|jpe?g|gif|webp)$/i.test(p)){const dp='/'+parts(p).slice(0,-1).join('/');const w=openApp('files',{path:dp});if(w){w.st.path=dp;w.st.preview=p;w.render()}}else openApp('edit',{path:p});return 'opened '+p},
+ open:(a,i,w)=>{const x=a[0];if(!x)throw new Error('open: usage: open <app|file>');if(APPDEF[x]){openApp(x);return 'opened '+x}const p=norm(x,w.st.cwd);const n=need(node(p),x+': no such file');if(n.t==='d')openApp('files',{path:p});else if(isPdf(p))openApp('pdf',{sel:p});else if(isMedia(p))openApp('media',{sel:p});else if(/\.(svg|png|jpe?g|gif|webp)$/i.test(p)){const dp='/'+parts(p).slice(0,-1).join('/');const w=openApp('files',{path:dp});if(w){w.st.path=dp;w.st.preview=p;w.render()}}else openApp('edit',{path:p});return 'opened '+p},
  theme:a=>{if(!['dark','light'].includes(a[0]))throw new Error('usage: theme dark|light');S.settings.theme=a[0];try{__themeSrc='command';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();applyTheme();return 'theme: '+a[0]},
  accent:a=>{if(!/^#[0-9a-f]{6}$/i.test(a[0]||''))throw new Error('usage: accent #rrggbb');S.settings.accent=a[0];try{window.orionAccentSet&&window.orionAccentSet(a[0])}catch(e){}save();applyTheme();return 'accent: '+a[0]},
  lang:a=>{if(!L[a[0]])throw new Error('usage: lang <code>');S.lang=a[0];save();applyLang();setTimeout(relangAll,0);return 'lang: '+a[0]},
@@ -6870,7 +6872,7 @@ function searchAll(raw){const q=raw.trim().toLowerCase();const R=[];const add=(c
  if(mx('s_set'))SETREG.forEach(s=>{const nm=t(s.k);const en=(L.en[s.k]||'');const sc=Math.max(score(q,nm),score(q,en),score(q,s.kw||'')*.8,score(q,t('cat_'+s.cat)||'')*.5);add('sp_set',nm,t('cat_'+s.cat),sv('gear',18),()=>openSettings(s.id),sc,null,6)});
  if(mx('s_act'))ACTIONS.forEach(a=>{add('sp_act',t(a[1]),'',sv(a[2],18),a[3],Math.max(score(q,t(a[1])),score(q,a[0])*.9),null,4)});
  if(q&&mx('s_clip'))clipItems().slice(0,30).forEach(x=>{add('sp_clip',x.t.slice(0,90),'',sv('clip',18),()=>clipUse(x.t,true),score(q,x.t)*.7)});
- if(q&&mx('s_files')&&S.fs){const out=[];walkFiles(S.fs,'/',out,4000);out.forEach(([p,k,c])=>{const sc=score(q,k);if(sc<=0)return;if(/\/Notes\//.test(p)&&c.t==='f'&&mx('s_notes'))add('sp_notes',k.replace(/\.\w+$/,''),p,aic('notes'),()=>openApp('notes',{path:p}),sc+2);else if(mx('s_files'))add('sp_files',k,p,aic('files'),()=>c.t==='d'?openApp('files',{path:p}):(/\.(svg|png|jpe?g|gif|webp)$/i.test(k)?openApp('files',{path:p.replace(/\/[^\/]*$/,'')||'/'}):isPdf(k)?openApp('pdf',{sel:p}):openApp('edit',{path:p})),sc)});
+ if(q&&mx('s_files')&&S.fs){const out=[];walkFiles(S.fs,'/',out,4000);out.forEach(([p,k,c])=>{const sc=score(q,k);if(sc<=0)return;if(/\/Notes\//.test(p)&&c.t==='f'&&mx('s_notes'))add('sp_notes',k.replace(/\.\w+$/,''),p,aic('notes'),()=>openApp('notes',{path:p}),sc+2);else if(mx('s_files'))add('sp_files',k,p,aic('files'),()=>c.t==='d'?openApp('files',{path:p}):(/\.(svg|png|jpe?g|gif|webp)$/i.test(k)?openApp('files',{path:p.replace(/\/[^\/]*$/,'')||'/'}):isPdf(k)?openApp('pdf',{sel:p}):isMedia(k)?openApp('media',{sel:p}):openApp('edit',{path:p})),sc)});
   if(mx('s_notes'))out.forEach(([p,k,c])=>{if(c.t!=='f'||!/\/Notes\//.test(p)||c.gen||typeof c.d!=='string'||c.d.startsWith('data:'))return;if(c.d.toLowerCase().includes(q)&&score(q,k)<=0){const i=c.d.toLowerCase().indexOf(q);add('sp_notes',k.replace(/\.\w+$/,''),c.d.slice(Math.max(0,i-20),i+50).replace(/\n/g,' '),aic('notes'),()=>openApp('notes',{path:p}),20)}})}
  R.sort((a,b)=>b.sc-a.sc);return R}
 const CATORD=['sp_calc','sp_conv','sp_apps','sp_win','sp_set','sp_act','sp_notes','sp_files','sp_clip','sp_cmd'];
@@ -8323,6 +8325,8 @@ setTimeout(()=>{
     var b=win.body,s=win.st;
     if(!s.files)s.files=walkFiles(home(),/\.(wav|mp3|ogg|m4a|mp4|webm)$/i,[]);
     if(!s.files.length){b.innerHTML='<div class="empty">'+esc(t('md_none'))+'</div>';return}
+    /* A caller that names a clip gets that clip: the player opens the file it was handed. */
+    if(!s.sel&&win.opts&&win.opts.sel)s.sel=win.opts.sel;
     if(!s.sel)s.sel=s.files[0].p;
     var cur=s.files.filter(function(f){return f.p===s.sel})[0]||s.files[0];
     var isVid=/\.(mp4|webm)$/i.test(cur.p);
@@ -8330,7 +8334,9 @@ setTimeout(()=>{
       '<div class="stage">'+(isVid?'<video id="mv" controls preload="metadata"></video>':'<audio id="mv" controls preload="metadata"></audio>')+'</div>';
     var el=b.querySelector('#mv'),str=cur.n.d||'',bytes=new Uint8Array(str.length);
     for(var i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i)&255;
-    var url=URL.createObjectURL(new Blob([bytes],{type:isVid?'video/mp4':'audio/wav'}));
+    /* The blob carries the type its own extension names: a .webm announced as video/mp4, or an .mp3 as audio/wav, is a file the browser may refuse. */
+    var mime=/\.mp4$/i.test(cur.p)?'video/mp4':/\.webm$/i.test(cur.p)?'video/webm':/\.mp3$/i.test(cur.p)?'audio/mpeg':/\.m4a$/i.test(cur.p)?'audio/mp4':/\.ogg$/i.test(cur.p)?'audio/ogg':'audio/wav';
+    var url=URL.createObjectURL(new Blob([bytes],{type:mime}));
     el.src=url; win.clean.push(function(){try{URL.revokeObjectURL(url)}catch(e){}});
     [].forEach.call(b.querySelectorAll('.lv button'),function(x){x.onclick=function(){s.sel=x.getAttribute('data-p');win.render()}});
   },css:''});

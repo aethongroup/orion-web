@@ -11,6 +11,8 @@
 //
 // exit 0: every copy agrees with a fresh derivation / 1: at least one disagrees
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { treeDigest } from './build-id.mjs';
@@ -20,6 +22,22 @@ const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const json = (rel) => JSON.parse(read(rel));
 
 const { id, files } = treeDigest(root);
+
+/* Where this ran, and what it read. On 2026-12-16 a stamp wrote only carriers and the check that followed derived a
+   different id from the same paths, with nothing saying which tree it was looking at. These four lines settle it in
+   one run: the directory, the commit, the id, and the raw hash of every carrier. A copy made for an upload sits at a
+   different directory or a different commit and says so here. */
+{
+  let head = '(no git)';
+  try { head = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch {}
+  console.log('check-build-id: pwd ' + process.cwd() + ', root ' + root + ', HEAD ' + head + ', derived ' + id + ' over ' + files + ' files');
+  for (const name of ['version.json', 'build.json', 'manifest-files.json', 'index.html', 'sw.js', 'boot.html', 'motion.html', 'opening.html', 'lang/index.json']) {
+    try {
+      const raw = fs.readFileSync(path.join(root, name));
+      console.log('check-build-id:   ' + name + ' sha256 ' + createHash('sha256').update(raw).digest('hex') + ' (' + raw.length + ' bytes)');
+    } catch { console.log('check-build-id:   ' + name + ' (absent)'); }
+  }
+}
 const fails = [];
 const seen = [];
 

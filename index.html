@@ -8200,13 +8200,12 @@ setTimeout(()=>{
    '.app-browse .bar{display:flex;gap:8px;padding:8px;border-bottom:1px solid var(--line)}'+
    '.app-browse input{flex:1;min-width:0;background:color-mix(in oklab,var(--tx) 8%,transparent);border:1px solid var(--line);border-radius:8px;color:var(--tx);padding:7px 10px;font:inherit;font-size:.86em}'+
    '.app-browse .stage{flex:1;min-height:0}.app-browse iframe{width:100%;height:100%;border:0;background:#fff}'+
-   '.app-browse .note{padding:6px 10px;font-size:.74em;color:var(--tx2);border-top:1px solid var(--line);flex:0 0 auto}'+
    '.win .wb:has(.app-view),.win .wb:has(.app-pdf),.win .wb:has(.app-clock),.win .wb:has(.app-weather),.win .wb:has(.app-browse),.win .wb:has(.app-media){overflow:hidden;padding:0}'+
    '.app-view,.app-pdf,.app-clock,.app-weather,.app-browse,.app-media{min-height:0;box-sizing:border-box}'+
    '.app-browse .bar,.app-pdf .bar,.app-media .lv,.app-view .lv{flex:0 0 auto}'+
    '.app-browse .stage{position:relative}'+
    '.app-browse [hidden],.app-weather [hidden],.app-view [hidden],.app-media [hidden],.app-pdf [hidden],.app-clock [hidden]{display:none!important}'+
-   '.app-browse .ext{position:absolute;inset:0;display:grid;place-content:center;gap:8px;padding:26px;text-align:center;background:var(--bg2);color:var(--tx)}'+
+   '.app-browse .ext{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;padding:26px;text-align:center;background:var(--bg2);color:var(--tx)}'+
    '.app-browse .ext p{color:var(--tx2);font-size:.84em;max-width:34em;margin:0}'+
    '.app-media{flex-direction:column;padding:12px;gap:10px}'+
    '.app-media .lv{display:flex;gap:6px;flex-wrap:wrap}'+
@@ -8454,8 +8453,7 @@ setTimeout(()=>{
       '<input id="addr" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="'+esc(t('br_hint'))+'" value="'+esc(T.url||'')+'">'+
       '<button id="go" class="bgo">'+esc(t('br_go'))+'</button><button id="ext">'+esc(t('br_ext'))+'</button></div>'+
       '<div class="stage"><iframe id="fr" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" allow="camera; microphone; fullscreen" src="'+esc(T.url||'about:blank')+'"></iframe>'+
-      '<div class="ext" id="extbox" hidden><b>'+esc(t('br_ext_h'))+'</b><p>'+esc(t('br_ext_d'))+'</p><button id="ext2">'+esc(t('br_ext_btn'))+'</button></div></div>'+
-      '<div class="note">'+esc(t('br_frame_note'))+'</div>';
+      '<div class="ext" id="extbox"><b>'+esc(t('br_ext_h'))+'</b><p>'+esc(t('br_ext_d'))+'</p><button id="ext2">'+esc(t('br_ext_btn'))+'</button></div></div>'
     var fr=b.querySelector('#fr'),addr=b.querySelector('#addr'),box=b.querySelector('#extbox');
     function isAddr(v){return /^[a-z]+:\/\//i.test(v)||(/^[^\s]+\.[a-z]{2,}([\/?#]|$)/i.test(v))}
     function searchFor(q){return 'https://duckduckgo.com/?q='+encodeURIComponent(q)}
@@ -8477,7 +8475,7 @@ setTimeout(()=>{
     b.querySelector('#ext').onclick=function(){if(T.url)window.open(T.url,'_blank','noopener')};
     b.querySelector('#ext2').onclick=function(){if(T.url)window.open(T.url,'_blank','noopener')};
     addr.onkeydown=function(e){if(e.key==='Enter')go()};
-    fr.onload=function(){box.hidden=true;fr.setAttribute('data-loaded','1');var tl=b.querySelector('.btab.on .btl');if(tl)tl.textContent=title(T)};
+    fr.onload=function(){if(!T.url)return;box.hidden=true;fr.setAttribute('data-loaded','1');var tl=b.querySelector('.btab.on .btl');if(tl)tl.textContent=title(T)};
     if(T.url){addr.value=T.url}
   },css:''});
 

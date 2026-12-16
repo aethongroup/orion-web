@@ -3013,7 +3013,7 @@ html[data-glass] #mdock{-webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--
    With glass on, the dock and the in-app bar wear the launcher's own pane instead of a cream bar that
    reads as a second system under a dark desktop. The ink flips with the pane so the clock stays legible. */
 html[data-glass][data-bar="9"] #mdock.shell-bar,html[data-glass][data-bar="9"] .tbar,html[data-glass] .apv[data-bar="9"] .tbar{
- background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--gr),var(--gdk)!important;
+ background:var(--ly-panel-band),var(--gr),var(--ly-panel-surface)!important;
  background-blend-mode:normal,soft-light,normal;border-top:1px solid rgba(255,255,255,.10)!important}
 /* v473: the ink is not the bar skin's to set. This rule paints the pane, and the pane's ink belongs to
    the theme, so it reads --tx like every other surface instead of carrying a literal. The literal here
@@ -3023,7 +3023,7 @@ html[data-glass][data-bar="9"] #mdock.shell-bar,html[data-glass][data-bar="9"] .
 html:not(.light)[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(20,24,34,.62)}
 html.light[data-glass][data-bar="9"] #mdock.shell-bar{--bsurf:rgba(255,255,255,.72)}
 html[data-glass] #menu,html[data-glass] #launcher,html[data-glass] .glass:not(#mdock){
- background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--gr),var(--gdk)!important;background-blend-mode:normal,soft-light,normal;
+ background:var(--ly-panel-band),var(--gr),var(--ly-panel-surface)!important;background-blend-mode:normal,soft-light,normal;
  -webkit-backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));backdrop-filter:blur(var(--gbl)) saturate(var(--gsa));
  border-color:rgba(255,255,255,.10)!important;
  box-shadow:inset 0 1px 0 var(--grim),inset 0 -1px 0 var(--gin),inset 0 0 18px var(--gglow),var(--wsh,var(--gsh))!important}
@@ -3039,7 +3039,7 @@ html.light[data-glass] #menu,html.light[data-glass] #launcher,html.light[data-gl
  border-color:rgba(255,255,255,.55)!important;color:#0b0d12}
 html.light[data-glass] .win{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 30%),var(--gr),rgba(246,248,252,var(--gwinl,.94))!important;border-color:rgba(255,255,255,.6)!important}
 html.light[data-glass="3"] #menu,html.light[data-glass="3"] .win{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.10),inset 0 0 22px rgba(var(--acRGB,70,100,240),.22),0 22px 50px rgba(20,30,60,.28)!important}
-html.light[data-glass] #launcher{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--gr),var(--gdk)!important;color:#e8ecf4}
+html.light[data-glass] #launcher{background:var(--ly-panel-band),var(--gr),var(--ly-panel-surface)!important;color:#e8ecf4}
 .apx2 .apgl{display:flex;flex-wrap:wrap;gap:8px}
 .apx2 .apg{appearance:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;border-radius:9px;padding:8px 12px;font-weight:500;font-size:12px;line-height:1.2;cursor:pointer;white-space:nowrap}
 .apx2 .apg b{opacity:.6;margin-right:4px}
@@ -11622,6 +11622,17 @@ html #mdock.shell-bar .tb-pins>.tb-pin.foc>.ico>img{filter:none!important;opacit
  --ly-cardline:rgba(255,255,255,.10);
  --ly-contact:0 1px 2px rgba(0,0,0,.24);
  --ly-press:inset 0 1px 2px rgba(0,0,0,.30),inset 0 -1px 0 rgba(255,255,255,.05);
+ /* The panels are a SECOND material, and this block names it rather than implying one. A window's depth
+    is the band above; a launcher or a quick settings panel is the glass the bar is cut from, so its names
+    resolve to the glass family (--gdk, --grim, --gin, --gsh) and not to the window's bands. One place to
+    look, two materials, and the difference is written down instead of discovered in a screenshot.
+    The bar's own band is NOT one of these: it starts at .42 and stops at .1 where the panel band starts
+    at .10 and reaches 0, and its source is still unfound - recorded, not folded. */
+ --ly-panel-surface:var(--gdk);
+ --ly-panel-band:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%);
+ --ly-panel-rim:var(--grim);
+ --ly-panel-inner:var(--gin);
+ --ly-panel-shadow:var(--gsh);
 }
 html.light{
  --ly-rim:rgba(255,255,255,.98);

@@ -7228,7 +7228,7 @@ custom('accent','pers','st_accent','accent colour color theme','accents','s3_acc
 custom('wall','pers','s3_wall','wallpaper background','walls');
 custom('iconfam','pers','icons','icons app art','icons');
 tg('sbnav','pers','s3_sbnav','settings sidebar colour category',()=>S.settings.sbnav!=='off',v=>{S.settings.sbnav=v?'on':'off';save();applyTheme()});
-seg('fs','pers','s3_fs','text size font',()=>S.settings.fs,v=>{S.settings.fs=+v;save();applyTheme()},[[14,'14'],[16,'16'],[18,'18'],[20,'20']]);
+seg('fs','pers','s3_fs','text size font',()=>S.settings.fs,v=>{S.settings.fs=+v;save();applyTheme()},[[14,'#14'],[16,'#16'],[18,'#18'],[20,'#20']]);
 info('langcur','pers','st_lang','language locale',()=>{const p=langProvText(S.lang);return p?langNative(S.lang)+' · '+p:langNative(S.lang)});
 btn('lang','pers','lng_change','change language locale',()=>openLangPicker());
 
@@ -7277,7 +7277,7 @@ info('fused','files','s3_fused','storage used files',()=>fmtB(fsUsed()));
 btn('fopen','files','s3_open','open files',()=>openApp('files'));
 
 /* Capture */
-seg('capfmt','cap','s3_capfmt','screenshot png jpeg',()=>mx('capfmt'),v=>mxset('capfmt',v),[['png','PNG'],['jpeg','JPEG']]);
+seg('capfmt','cap','s3_capfmt','screenshot png jpeg',()=>mx('capfmt'),v=>mxset('capfmt',v),[['png','#PNG'],['jpeg','#JPEG']]);
 info('capsave','cap','s3_capsave','screenshots folder',()=>'/home/'+S.user.name+'/Pictures');
 btn('shot','cap','s3_shot','screenshot capture',()=>captureMenu());
 note('capn','cap','s3_capnote');
@@ -7577,12 +7577,11 @@ function rowHTML(c,showCat,grp){
  }
  return '<div class="st3row'+(c.type==='looks'||c.type==='accents'||c.type==='walls'||c.type==='icons'||c.type==='keys'||c.type==='perm'||c.type==='updbox'||c.type==='mutes'||c.type==='lim'?' wide':'')+(grp?' grp':'')+'" data-row="'+c.id+'" tabindex="-1">'+cat+'<div class="st3l"><div class="st3k">'+lab+'</div>'+desc+'</div><div class="st3ctl">'+ctl+'</div></div>';
 }
-/* A seg option whose key is a number is the number itself: the four text-size buttons carry '14',
-   '16', '18', '20' as keys, and t() prints the raw key for any key en.json does not define, so the
-   row used to read [[14]] [[16]] [[18]] [[20]] in every language. A digit key is not a string to
-   translate; it is the label. Anything else that fails to resolve still prints its key, because a
-   missing translation has to be visible as one. */
-function segLab(k){const s=t(k);return (/^[0-9]+$/.test(String(k))&&/^\[\[/.test(s))?String(k):s}
+/* A seg option key beginning with '#' is a label, not a key: the four text-size buttons carry '#14' to
+   '#20' and the screenshot formats '#PNG' and '#JPEG', because a number and a file format are printed the
+   same in every language and translating them would be wrong. Everything else goes through t(), so a key
+   en.json does not carry still prints itself and a missing translation stays visible as one. */
+function segLab(k){const s=String(k);return s.charAt(0)==='#'?s.slice(1):t(s)}
 function kbKeys(s){const m=(S.settings.mx||{}).kb||{};const over=m[s.id];return s.keys.map(k=>/^Ctrl\+Alt/.test(k)&&over?over:k)}
 function permState(n){return new Promise(r=>{try{navigator.permissions.query({name:n}).then(p=>r(p.state)).catch(()=>r('na'))}catch(e){r('na')}})}
 /* The kinds this shell has a feature behind, and the words each is shown with. */

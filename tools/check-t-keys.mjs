@@ -50,6 +50,19 @@ for (let at = src.indexOf('seg('); at >= 0; at = src.indexOf('seg(', at + 1)) {
       else if (ch === ',') commas++;
     }
     if (commas !== 1) problems.push(`${HTML}:${line}: seg option [${inner}] is not a [value, key] pair - it will render as "undefined" and set a value nobody asked for`);
+    else {
+      /* The shape being right is not the label being readable. The key half is rendered with t(), so a key
+         that en.json does not carry prints itself: the four text-size buttons shipped as [[14]] [[16]] [[18]]
+         [[20]] in every pack while this check passed, because it only asked whether the pair had two halves.
+         A key beginning with '#' is the label itself (segLab strips the marker and prints the rest), which is how a
+         number and a file format stay untranslated on purpose. Anything else must resolve. */
+      const keyHalf = inner.slice(inner.indexOf(',') + 1).trim();
+      const km = /^(['"])([A-Za-z0-9_]+)\1$/.exec(keyHalf);
+      if (km) {
+        const key = km[2];
+        if (key.charAt(0) !== '#' && !known.has(key)) problems.push(`${HTML}:${line}: seg option key '${key}' is in no pack and not in en.json - the button renders [[${key}]] in every language`);
+      }
+    }
   }
 }
 

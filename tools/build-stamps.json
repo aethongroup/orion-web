@@ -846,6 +846,33 @@
     "sw.js": "050b575f97d4b1cbb7253e5d75bbf023a4a4e613",
     "version.json": "62f42a04a01594679cbba6bb4ad8765792c755da"
    }
+  },
+  {
+   "n": 576,
+   "build": "03083a335c41",
+   "by": "deploy",
+   "at": "2026-12-16T02:52:48.439Z",
+   "files": [
+    "boot.html",
+    "build.json",
+    "index.html",
+    "manifest-files.json",
+    "motion.html",
+    "opening.html",
+    "sw.js",
+    "tools/build-stamps.json",
+    "version.json"
+   ],
+   "hashes": {
+    "boot.html": "e2d2341d60931724bb5ee14a83976956debc3f67",
+    "build.json": "fbdf6039ff25556002bd372e93a1acb4ba554b90",
+    "index.html": "cb064544af26508caaf859c21da4a1efd5185149",
+    "manifest-files.json": "305fe43fcabaa62326794859cc8d4bea0891fe08",
+    "motion.html": "439bd1692d0bd0eef8ce1a4e8d8380cb8657b1b9",
+    "opening.html": "be38212d80934e6334f943533a054f68f877f368",
+    "sw.js": "6246dd8c22971167e4b9f2fd57957ec7b8f74d98",
+    "version.json": "4983e88061143b7bfb1967bad1b6888443f40a32"
+   }
   }
  ]
 }

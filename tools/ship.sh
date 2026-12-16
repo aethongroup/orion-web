@@ -334,6 +334,14 @@ STAMP_RC=0
 # without that evidence is not a reason for the next deploy to skip. Two laptop stamps on 2026-12-16 made a deploy
 # skip shipping while production served an older build.
 ORION_SHIP=1 node tools/stamp-build-orion.mjs || STAMP_RC=$?
+# What the stamp changed, named. On 2026-12-16 a clean tree passed check-build-id, the ship's own stamp rewrote
+# index.html to different bytes while keeping the same id, and the check that ran afterwards disagreed with itself -
+# with nothing saying which file moved. This prints it, so the next run names the file instead of the symptom.
+if [ "$STAMP_RC" = "0" ]; then
+  echo "ship: what the stamp wrote on top of the commit:"
+  git --no-pager diff --stat || true
+  git --no-pager diff -U0 -- index.html | head -40 || true
+fi
 if [ "$STAMP_RC" = "3" ]; then
   # The stamp says these bytes carry the id that was last stamped. That is NOT the same claim as
   # "production is serving them", and on 2026-12-15 the difference cost a route: functions/api/probe.js

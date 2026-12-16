@@ -333,7 +333,27 @@ STAMP_RC=0
 # ("host build.json read at ..."). A stamp run on a laptop records "local run, not deployed" instead, and an entry
 # without that evidence is not a reason for the next deploy to skip. Two laptop stamps on 2026-12-16 made a deploy
 # skip shipping while production served an older build.
+# The order is printed on every run, because the file's line numbers are not the order a run takes: a call inside a
+# function can be defined above the stamp and still run after it.
+echo "ship: order: prepare_and_gate has run, the stamp runs now"
+node tools/ci/tree-hashes.mjs > /tmp/ship-pre-stamp.txt
 ORION_SHIP=1 node tools/stamp-build-orion.mjs || STAMP_RC=$?
+node tools/ci/tree-hashes.mjs > /tmp/ship-post-stamp.txt
+if ! diff -q /tmp/ship-pre-stamp.txt /tmp/ship-post-stamp.txt >/dev/null; then
+  echo "ship: the stamp wrote these deployed paths:"
+  diff -u /tmp/ship-pre-stamp.txt /tmp/ship-post-stamp.txt | grep -E '^[+-][0-9a-f]{64} |^[+-]UNREADABLE ' | head -40
+fi
+# Nothing may write a deployed path after the stamp. The id describes the tree at the moment it is written, so a
+# generator that runs afterwards makes every copy of it a description of a tree that no longer exists. On 2026-12-16
+# lang/index.json was regenerated in the ship and the id moved between the stamp and the next read.
+if [ "$STAMP_RC" = "0" ]; then
+  node tools/ci/tree-hashes.mjs > /tmp/ship-after-stamp-1.txt
+  if ! diff -q /tmp/ship-post-stamp.txt /tmp/ship-after-stamp-1.txt >/dev/null; then
+    echo "FAIL: a deployed path changed immediately after the stamp, so the id no longer describes this tree:" >&2
+    diff -u /tmp/ship-post-stamp.txt /tmp/ship-after-stamp-1.txt | grep -E '^[+-][0-9a-f]{64} ' | head -20 >&2
+    exit 1
+  fi
+fi
 # What the stamp changed, named. On 2026-12-16 a clean tree passed check-build-id, the ship's own stamp rewrote
 # index.html to different bytes while keeping the same id, and the check that ran afterwards disagreed with itself -
 # with nothing saying which file moved. This prints it, so the next run names the file instead of the symptom.

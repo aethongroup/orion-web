@@ -4648,8 +4648,14 @@ function battSvg(){
   +'<text x="23.7" y="11.1" text-anchor="middle" font-size="9.2" font-weight="700" fill="currentColor" style="font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--bg);stroke-width:1.7px;stroke-linejoin:round">'
   +(pct===null?'–':pct)+'</text></svg>';
 }
+/* Airplane mode, as the shell can actually mean it: the shell reports itself offline everywhere it
+   reports the network, and it stops its own probes. It cannot cut a browser's real connection, and it
+   does not claim to - it changes what the system says and what the system does, which is the same
+   standard the battery and the host facts are held to. */
+const airOn=()=>!!mx('air');
 function netSvg(){
  const n=DEV.net||{online:null,kind:'unknown'};
+ if(airOn())return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.6c.9 0 1.5 1 1.5 2.2v5.1l7.2 4.1v2l-7.2-2.1v4.4l2.5 1.9v1.5L12 20.9l-4 .8v-1.5l2.5-1.9v-4.4L3.3 16v-2l7.2-4.1V4.8c0-1.2.6-2.2 1.5-2.2z"/></svg>';
  if(n.online===false)return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2.5 9.2a15 15 0 0 1 19 0M5.5 12.6a10 10 0 0 1 13 0M8.7 16a5 5 0 0 1 6.6 0M12 19.4v.01"/><path d="M3.5 3.5 20.5 20.5" stroke="var(--bad)"/></svg>';
  const ic={wifi:'<path d="M2.5 9.2a15 15 0 0 1 19 0M5.5 12.6a10 10 0 0 1 13 0M8.7 16a5 5 0 0 1 6.6 0M12 19.4v.01"/>',
   cellular:'<path d="M4 20v-4M9.3 20v-8M14.6 20v-12M20 20V4"/>',
@@ -4657,7 +4663,7 @@ function netSvg(){
   unknown:'<circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8M12 3.5c2.6 2.6 4 5.6 4 8.5s-1.4 5.9-4 8.5c-2.6-2.6-4-5.6-4-8.5s1.4-5.9 4-8.5z"/>'}[n.kind]||'';
  return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+ic+'</svg>';
 }
-function netWords(){const n=DEV.net||{};if(n.online===null||n.online===undefined)return t('m_na');
+function netWords(){if(airOn())return t('qs_air_on');const n=DEV.net||{};if(n.online===null||n.online===undefined)return t('m_na');
  if(n.online===false)return t('qs_offline');return t('qs_online')}
 function battWords(){const b=DEV.batt||{};if(!b.known)return t('m_na');
  return Math.round(b.level*100)+'%'+(b.charging?' · '+t('m_charging'):'')}
@@ -4665,7 +4671,7 @@ function paintBar(){
  const e=$('#tbat');
  if(e){e.innerHTML=battSvg();const w=t('m_batt')+': '+battWords();e.title=w;e.setAttribute('aria-label',w);e.classList.toggle('unk',!(DEV.batt&&DEV.batt.known))}
  const n=$('#tnet');
- if(n){n.innerHTML=netSvg();const w=t('qs_net')+': '+netWords();n.title=w;n.setAttribute('aria-label',w);n.classList.toggle('off',DEV.net&&DEV.net.online===false)}
+ if(n){n.innerHTML=netSvg();const w=(airOn()?t('qs_airplane'):t('qs_net'))+': '+netWords();n.title=w;n.setAttribute('aria-label',w);n.classList.toggle('off',airOn()||(DEV.net&&DEV.net.online===false))}
  /* the quick settings panel is a window that may be open while the level changes, so the two rows that
     repeat these numbers are updated where they stand instead of being rebuilt under the pointer */
  try{const q=$('#qbat');if(q)q.textContent=t('qs_batt')+': '+(battTxt||(DEV.batt&&DEV.batt.src==='host'?t('m_na'):t('qs_nobatt')));
@@ -4679,7 +4685,7 @@ function netRead(){
  if(online===false)kind='offline';
  return {online:online,kind:kind,eff:(c&&c.effectiveType)||''};
 }
-function netUpdate(){DEV.net=netRead();paintBar()}
+function netUpdate(){if(airOn()){DEV.net={online:false,kind:'airplane',src:'air'};paintBar();return}DEV.net=netRead();paintBar()}
 addEventListener('online',netUpdate);addEventListener('offline',netUpdate);
 try{const _c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;if(_c&&_c.addEventListener)_c.addEventListener('change',netUpdate)}catch(e){}
 /* the browser's battery, watched rather than sampled */
@@ -4695,6 +4701,7 @@ async function battWatch(){
 /* the ORION host, when this shell is the installed system: /sys/class/power_supply and /sys/class/net,
    read by the machine rather than inferred by the page. Absent in a browser, and absent is not a number. */
 async function hostWatch(){
+ if(airOn())return;   /* airplane mode: the shell does not probe a network it says is off */
  let any=false;
  try{
   const r=await fetch('/api/power',{cache:'no-store'});
@@ -6571,7 +6578,7 @@ const MX2EN={
  n_today:'Today',n_yday:'Yesterday',n_ago:'{n} ago',n_now:'Now',
  f_work:'Work',f_sleep:'Sleep',f_personal:'Personal',f_none:'No focus',f_on:'Focus is on',f_off:'Focus is off',
  qs_title:'Quick settings',qs_net:'Network',qs_online:'Online',qs_offline:'Offline',qs_dnd:'Do not disturb',qs_night:'Night light',qs_theme:'Dark mode',qs_power:'Power mode',qs_shot:'Screenshot',qs_motion:'Reduce motion',qs_clip:'Clipboard',
- qs_vol:'Volume',qs_bri:'Brightness',qs_batt:'Battery',qs_charging:'charging',qs_nobatt:'No battery information in this browser',qs_settings:'Settings',qs_lock:'Lock',qs_power:'Power',
+ qs_airplane:'Airplane mode',qs_air_on:'Network off',qs_saver:'Power saver',qs_vol:'Volume',qs_bri:'Brightness',qs_batt:'Battery',qs_charging:'charging',qs_nobatt:'No battery information in this browser',qs_settings:'Settings',qs_lock:'Lock',qs_power:'Power',
  pw_saver:'Saver',pw_balanced:'Balanced',pw_perf:'Performance',
  cb_title:'Clipboard history',cb_none:'Nothing copied yet. Copy text and it appears here.',cb_search:'Search clipboard',cb_pin:'Pin',cb_unpin:'Unpin',cb_clear:'Clear unpinned',cb_copied:'Copied',cb_paste:'Pasted',cb_off:'Clipboard history is off. Turn it on in Settings.',cb_del:'Delete',
  cp_title:'Capture',cp_full:'Full screen',cp_area:'Area',cp_window:'Window',cp_rec:'Record screen',cp_stop:'Stop recording',cp_saved:'Screenshot saved',cp_saved_b:'Saved to {p} and copied to the clipboard.',cp_saved_nc:'Saved to {p}.',cp_open:'Open',cp_drag:'Drag to select an area. Esc cancels.',cp_pick:'Click a window to capture it. Esc cancels.',cp_fail:'Capture failed in this browser.',cp_recsaved:'Recording saved',cp_norec:'This browser does not allow screen recording.',cp_recnote:'Recording asks the browser to share your real screen or a tab.',
@@ -6596,7 +6603,7 @@ const MX2AR={
 Object.assign(L.en,MX2EN);Object.assign(L.ar,MX2AR);
 
 /* ---------- settings store (S.settings.mx) ---------- */
-const MXD={snap:1,assist:1,fly:1,anim:1,power:'balanced',dnd:0,focus:'',night:0,warm:40,bright:100,vol:80,snd:1,clip:1,clipmax:25,
+const MXD={snap:1,assist:1,fly:1,anim:1,power:'balanced',air:0,dnd:0,focus:'',night:0,warm:40,bright:100,vol:80,snd:1,clip:1,clipmax:25,
  s_apps:1,s_set:1,s_files:1,s_notes:1,s_calc:1,s_cmd:1,s_clip:1,s_win:1,s_act:1,autolock:0,hc:0,rm:0,bigcur:0,clk24:1,secs:0,batpct:1,
  dstyle:8,dockpos:'bottom',hide:0,dsize:48,badges:1,mag:1,stage:0,capfmt:'png',minws:2,mute:{},sqhist:[]};
 function mx(k){const m=S.settings.mx||(S.settings.mx={});return m[k]===undefined?MXD[k]:m[k]}
@@ -6614,7 +6621,12 @@ async function applyWake(){
 document.addEventListener('visibilitychange',()=>{applyWake()});
 function mxApply(k){const d=document.documentElement,A=mx;
  const all=k==null;
- if(all||k==='anim'||k==='power'||k==='rm'){d.classList.toggle('noanim',!A('anim')||A('rm')||A('power')==='saver');d.classList.toggle('saver',A('power')==='saver')}
+ if(all||k==='anim'||k==='power'||k==='rm'){d.classList.toggle('noanim',!A('anim')||A('rm')||A('power')==='saver');d.classList.toggle('saver',A('power')==='saver');
+  /* power saver reaches the animated wallpaper: its controller already draws a single still frame in
+     "battery saver", and this is the shell's own saver asking for the same thing rather than a second,
+     quieter claim that nothing changed. */
+  try{const w=$('#wall');if(w&&w.__wm&&w.__wm.setSaver)w.__wm.setSaver(A('power')==='saver')}catch(e){}}
+ if(all||k==='air'){paintBar();if($('#qsp'))drawQS();if($('#netp')){}}
  if(all||k==='hc')d.classList.toggle('hc',!!A('hc'));
  if(all||k==='bigcur')d.classList.toggle('bigcur',!!A('bigcur'));
  if(all||k==='batpct')d.classList.toggle('nobatpct',!A('batpct'));
@@ -6701,7 +6713,7 @@ function wireDockClock(){try{
 }catch(e){}}
 function updBell(){wireDockClock();const e=$('#tbell');if(!e)return;const u=unread();e.innerHTML=sv(dndOn()?'moon':'bell',16)+(u?'<i class="bdg2">'+(u>9?'9+':u)+'</i>':'');e.classList.toggle('dnd',dndOn())}
 /* the bell icons: the shell's sv() set may not hold them, so draw our own */
-const sv=function(n,s,sw){const P={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',clip:'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2"/>',sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.4-4.4"/><circle cx="12" cy="17" r="1.5"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',bri:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',net:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>',pow:'<path d="M12 3v9"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/>',rec:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',pin:'<path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M12 12v8"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',apps:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'};
+const sv=function(n,s,sw){const P={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',clip:'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2"/>',sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.4-4.4"/><circle cx="12" cy="17" r="1.5"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',bri:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',net:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>',pow:'<path d="M12 3v9"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/>',rec:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',pin:'<path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M12 12v8"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',plane:'<path d="M12 2.6c.9 0 1.5 1 1.5 2.2v5.1l7.2 4.1v2l-7.2-2.1v4.4l2.5 1.9v1.5L12 20.9l-4 .8v-1.5l2.5-1.9v-4.4L3.3 16v-2l7.2-4.1V4.8c0-1.2.6-2.2 1.5-2.2z"/>',leaf:'<path d="M20 4C11 4 5 9 5 17c0 1 .2 2 .5 3"/><path d="M20 4c0 9-5 15-13 15"/>',apps:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'};
  if(P[n]){s=s||22;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>'}return svg(n,s,sw)};
 /* real sources */
 addEventListener('offline',()=>{if(deskBuilt)notify({title:t('n_net_off'),body:t('n_net_b')})});
@@ -6747,6 +6759,8 @@ function drawQS(){const p=$('#qsp');if(!p)return;const act=(id)=>{
   if(id==='net')return;if(id==='dnd')mxset('dnd',mx('dnd')?0:1);else if(id==='night')mxset('night',mx('night')?0:1);
   else if(id==='theme'){S.settings.theme=S.settings.theme==='light'?'dark':'light';try{__themeSrc='setting';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();applyTheme()}
   else if(id==='power')mxset('power',PW[(PW.indexOf(mx('power'))+1)%3]);
+  else if(id==='air'){mxset('air',mx('air')?0:1);chime(520,392)}
+  else if(id==='saver'){mxset('power',mx('power')==='saver'?'balanced':'saver');chime(660,880)}
   else if(id==='motion')mxset('rm',mx('rm')?0:1);
   else if(id==='clip'){closePanels();toggleClip();return}
   else if(id==='shot'){closePanels();setTimeout(()=>capture('full'),250);return}
@@ -6754,11 +6768,13 @@ function drawQS(){const p=$('#qsp');if(!p)return;const act=(id)=>{
  const tile=(id,ic,lb,sub,on)=>'<button class="qt'+(on?' on':'')+'" data-q="'+id+'" aria-pressed="'+(on?'true':'false')+'"><span class="qti">'+sv(ic,20)+'</span><span class="qtl"><b>'+esc(lb)+'</b><small>'+esc(sub||'')+'</small></span></button>';
  const pw=mx('power');const on=!(DEV.net&&DEV.net.online===false);
  p.innerHTML='<div class="qgrid">'
-  +tile('net','net',t('qs_net'),netWords(),on)
+  +tile('net','net',t('qs_net'),netWords(),on&&!mx('air'))
+  +tile('air','plane',t('qs_airplane'),mx('air')?t('qs_air_on'):t('off'),!!mx('air'))
   +tile('dnd','moon',t('qs_dnd'),dndOn()?t('on'):t('off'),dndOn())
   +tile('night','sun',t('qs_night'),mx('night')?t('on'):t('off'),!!mx('night'))
   +tile('theme','moon',t('qs_theme'),S.settings.theme==='light'?t('off'):t('on'),S.settings.theme!=='light')
   +tile('power','pow',t('qs_power'),t(pw==='saver'?'pw_saver':pw==='perf'?'pw_perf':'pw_balanced'),pw!=='balanced')
+  +tile('saver','leaf',t('qs_saver'),pw==='saver'?t('on'):t('off'),pw==='saver')
   +tile('motion','sliders',t('qs_motion'),mx('rm')?t('on'):t('off'),!!mx('rm'))
   +tile('clip','clip',t('qs_clip'),mx('clip')?t('on'):t('off'),!!mx('clip'))
   +tile('shot','cam',t('qs_shot'),'',false)+'</div>'

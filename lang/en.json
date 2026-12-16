@@ -1066,5 +1066,8 @@
 "prog_bad_no_id": "no id",
 "prog_bad_builtin": "its id is a built-in app",
 "prog_bad_no_name": "no name",
-"prog_bad_not_on_disk": "its program is not on disk"
+"prog_bad_not_on_disk": "its program is not on disk",
+"qs_airplane": "Airplane mode",
+"qs_air_on": "Network off",
+"qs_saver": "Power saver"
 }

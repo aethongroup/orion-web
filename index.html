@@ -312,8 +312,9 @@ html.light .inp{background:rgba(255,255,255,.7)}
 .edit{display:flex;height:100%}
 .edit .side{width:170px;border-inline-end:1px solid var(--line);overflow:auto;flex:none}
 .edit .main{flex:1;display:flex;flex-direction:column;min-width:0}
-.edit textarea{flex:1;width:100%;border:0;outline:none;resize:none;background:transparent;padding:12px;font:inherit;line-height:1.55}
+.edit textarea{flex:1;width:100%;border:0;outline:none;resize:none;background:var(--bg2);padding:12px;font:inherit;line-height:1.55;border-radius:var(--r) var(--r) 0 0;box-shadow:0 -1px 0 var(--line);transition:box-shadow .18s ease}
 .edit.mono textarea{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.edit textarea:focus{box-shadow:0 -1px 0 var(--line),0 -10px 16px -12px rgba(0,0,0,.55)}
 .edit .st{font-size:.76em;color:var(--tx2);padding:4px 10px;border-top:1px solid var(--line)}
 .edit.compact .side{display:none}
 .edit.compact.showside .side{display:block;position:absolute;z-index:2;inset-block:0;inset-inline-start:0;background:var(--glass2);width:min(220px,80%)}

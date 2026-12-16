@@ -3687,7 +3687,7 @@ const L={en:{
  a_files:'الملفات',a_prod:'المنتج',a_term:'الطرفية',a_notes:'الملاحظات',a_set:'الإعدادات',a_mon:'مراقب النظام',a_calc:'الآلة الحاسبة',a_about:'حول ORION',a_edit:'محرر النصوص',
  f_home:'الرئيسية',f_places:'الأماكن',dir_home:'الرئيسية',dir_documents:'المستندات',dir_downloads:'التنزيلات',dir_pictures:'الصور',dir_music:'الموسيقى',dir_videos:'الفيديوهات',dir_projects:'المشاريع',dir_desktop:'سطح المكتب',dir_notes:'الملاحظات',f_up:'أعلى',f_newf:'مجلد جديد',f_newt:'ملف جديد',f_import:'استيراد',f_empty:'هذا المجلد فارغ.',fs_missing:'نظام الملفات غير موجود، فلا يوجد ما يُعرض هنا.',fs_missing_how:'«الإصلاح» في الإعدادات يعيد بناءه.',f_name:'الاسم',f_items:'عنصر',f_img:'صورة',f_exists:'هذا الاسم موجود بالفعل.',f_cant:'لا يمكن تنفيذ ذلك:',f_del_q:'حذف هذا العنصر؟ لا يمكن التراجع.',f_imported:'تم الاستيراد',f_toobig:'الملف كبير جدًا (الحد ١ ميجابايت).',
  n_new:'ملاحظة جديدة',n_title:'بدون عنوان',n_saved:'تم الحفظ',n_saving:'جارٍ الحفظ…',n_unsaved:'تغييرات غير محفوظة',n_chars:'حرف',n_del_q:'حذف هذه الملاحظة؟',n_list:'الملاحظات',
- t_welcome:'طرفية ORION. اكتب help لعرض الأوامر.',t_nf:'الأمر غير موجود',
+ t_welcome:'هذه طرفية ORION، اكتب help لرؤية الأوامر',t_nf:'الأمر غير موجود',
  st_look:'المظهر',st_theme:'السمة',st_dark:'داكن',st_light:'فاتح',st_accent:'لون التمييز',st_wall:'الخلفية',st_size:'حجم النص',st_lang:'اللغة',st_acct:'الحساب',st_sys:'النظام',
  st_namechg:'الاسم المعروض',st_passchg:'كلمة مرور جديدة (اتركها فارغة لإزالتها)',st_apply:'تطبيق',st_saved:'تم الحفظ',st_reset:'إعادة ضبط ORION',st_reset_q:'سيُمسح التثبيت وملفاتك وملاحظاتك وإعداداتك ويعود النظام إلى المثبّت.',st_reset_s:'مسح كل شيء والبدء من جديد',
  w_nebula:'سديم',w_aurora:'شفق',w_ember:'جمر',w_void:'فراغ',
@@ -11644,6 +11644,25 @@ html.light .btn,html.light .tbtn,html.light .apg{box-shadow:var(--btn-d),inset 0
   html[data-glass] .app-store .sr [data-pin]{order:9;flex:1 0 100%;white-space:nowrap;
     display:inline-flex;align-items:center;justify-content:center;min-height:36px}
 }
+</style>
+<style id="inner4">
+/* Terminal at phone width: the scrollback filled the window and the prompt was pinned to its bottom
+   edge, so a fresh terminal showed one line of welcome at the top and the prompt 900px below it, with a
+   black field in between. A terminal puts the prompt after the last line of output; the blank space
+   belongs under the prompt, not between the prompt and what it is answering. */
+@media (max-width:560px){
+  html[data-glass] .term{display:flex;flex-direction:column}
+  html[data-glass] .term>.out{flex:0 1 auto;max-height:100%;order:1}
+  html[data-glass] .term>.inl{order:2}
+  html[data-glass] .term::after{content:'';flex:1 1 auto;order:3}
+}
+/* The scrollback is a left-to-right surface because commands are: the prompt, the paths and the output
+   all read that way. Prose does not. A line's own direction is decided by its first strong character,
+   so the Arabic welcome line is laid out as Arabic and a line of command output stays as typed - which
+   is what a terminal in a right-to-left locale does, and why the welcome line used to come out with its
+   sentences in the wrong order. */
+.term>.out>div{unicode-bidi:plaintext}
+html[dir="rtl"] .term>.out>div:dir(rtl){text-align:right}
 </style>
 </body>
 </html>

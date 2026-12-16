@@ -1136,6 +1136,12 @@
     "sw.js": "703c9507b5e996cef47ac20e733bb14938d4695a",
     "version.json": "e548812d1473cbf5e1368093ff811a548b1edf13"
    }
+  },
+  {
+   "n": 588,
+   "build": "6bcc6da8c3dd",
+   "by": "deploy",
+   "at": "2026-12-16T09:32:55.472Z"
   }
  ]
 }

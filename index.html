@@ -3656,7 +3656,7 @@ const L={en:{
  st_namechg:'Display name',st_passchg:'New password (empty removes it)',st_apply:'Apply',st_saved:'Saved',st_reset:'Reset ORION',st_reset_q:'This erases the install, your files, notes and settings, and returns to the installer.',st_reset_s:'Erase everything and start over',
  w_nebula:'Nebula',w_aurora:'Aurora',w_ember:'Ember',w_void:'Void',
  m_cpu:'UI load (event loop delay)',m_mem:'Memory',m_disk:'Disk',m_net:'Network',m_proc:'Processes',m_sys:'System',m_cores:'CPU cores',m_ram:'Device memory',m_heap:'JS heap',m_batt:'Battery',m_up:'Uptime',m_boots:'Boots',m_disk_used:'Used by ORION',m_quota:'Browser quota',m_end:'End',m_na:'not available',m_online:'Online',m_offline:'Offline',m_charging:'charging',m_ver:'Version',m_host:'Host',m_pid:'PID',
- ab_sub:'Video & Design Studio · A Product of DATUM Technology Group',ab_ver:'Version',ab_real:'A browser-based preview of the ORION desktop. It runs entirely on your device.',privacy:'Privacy',terms:'Terms',guest:'Guest',first_run_toast:'This is the live demo. Setup is in the power menu when you want a real install.',
+ ab_sub:'Video & Design Studio · A Product of DATUM Technology Group',ab_ver:'Version',ab_this:'This machine',ab_req:'Requirements',ab_cores:'Logical cores',ab_mem:'Memory',ab_mem_none:'not reported by this browser',ab_screen:'Screen',ab_engine:'Engine',ab_uptime:'Uptime',ab_store:'Browser storage quota',ab_host:'Installed system',ab_host_yes:'present',ab_host_no:'running in a browser',ab_met:'met',ab_short:'not met',ab_unreadable:'cannot be read here',ab_req_mem:'4 GB RAM, 8 GB recommended',ab_req_disk:'40 GB free disk',ab_req_boot:'UEFI or Legacy BIOS with Secure Boot',ab_build:'Build',ab_real:'A browser-based preview of the ORION desktop. It runs entirely on your device.',privacy:'Privacy',terms:'Terms',guest:'Guest',first_run_toast:'This is the live demo. Setup is in the power menu when you want a real install.',
  c_clear:'C',
  pw_title:'Power',on:'on',off:'off',
  lang_toast:'Language changed',theme_toast:'Theme changed',saved_toast:'Saved',
@@ -4399,7 +4399,7 @@ const APPDEF={
    worse than a short list. A new app gets a chip by gaining a notify path and this flag, not by existing. */
  files:{k:'a_files',w:560,h:440,r:renderFiles,notif:1},term:{k:'a_term',w:600,h:420,r:renderTerm,notif:1},notes:{k:'a_notes',w:620,h:440,r:renderNotes,notes:true},
  edit:{k:'a_edit',w:560,h:440,r:renderNotes},set:{k:'a_set',w:520,h:520,r:renderSettings,single:true},mon:{k:'a_mon',w:520,h:540,r:renderMon,single:true},
- calc:{k:'a_calc',w:300,h:430,r:renderCalc,single:true},about:{k:'a_about',w:380,h:380,r:renderAbout,single:true},legal:{k:'privacy',w:860,h:660,r:renderLegal}};
+ calc:{k:'a_calc',w:300,h:430,r:renderCalc,single:true},about:{k:'a_about',w:520,h:640,r:renderAbout,single:true},legal:{k:'privacy',w:860,h:660,r:renderLegal}};
 const PIN=['files','term','notes','set','mon'];
 /* what each app is for. The launcher groups by this, so a new app is placed by adding one word here,
    not by editing the grid. Same four categories in every language. */
@@ -5499,8 +5499,45 @@ try{const d=fr.contentDocument;if(d&&d.location&&d.location.href){const away=d.l
  setTimeout(()=>{const l=$('#lpl',b);if(l)l.innerHTML=esc(tf('loading',{v1:ttl}))+'<div style="margin-top:8px;font-size:.85em;opacity:.75">'+esc(u)+'</div>'},8000);
  const ob=$('#lob',b);if(ob)ob.onclick=()=>openExternal(u);}
 function openLegal(kind){openApp('legal',{url:LEGAL_URLS[kind]||LEGAL_URLS.privacy,title:t(kind==='terms'?'terms':'privacy')})}
-function renderAbout(w){w.body.innerHTML='<div class="about"><div style="width:84px;height:84px;margin:0 auto 12px">'+LOGO+'</div><div class="wordmark" style="font-size:24px">ORION</div><div class="bydatum" style="margin:6px 0 14px">'+DMARK+'by DATUM</div><div style="color:var(--tx2);font-size:.9em">'+esc(t('ab_sub'))+'</div><div class="kv" style="margin-top:16px"><span>'+esc(t('ab_ver'))+'</span><span>'+VER+' · '+BUILD+'</span></div><p style="color:var(--tx2);font-size:.84em">'+esc(t('ab_real'))+'</p><div class="lg" style="display:flex;gap:16px;justify-content:center;margin-top:12px;font-size:.84em"><a href="#" data-lg="privacy" style="color:var(--tx2);text-decoration:underline">'+esc(t('privacy'))+'</a><a href="#" data-lg="terms" style="color:var(--tx2);text-decoration:underline">'+esc(t('terms'))+'</a></div></div>';try{w.body.querySelectorAll('[data-lg]').forEach(function(a){a.onclick=function(e){e.preventDefault();openLegal(a.getAttribute('data-lg'))}})}catch(e){}}
-try{w.body.querySelectorAll('[data-lg]').forEach(a=>{a.onclick=e=>{e.preventDefault();openLegal(a.getAttribute('data-lg'))}})}catch(e){}
+function renderAbout(w){const row=(k,v)=>'<div class="kv"><span>'+esc(k)+'</span><span>'+v+'</span></div>';
+ /* Every figure here is read at the moment the window opens, and a figure this build cannot read says so
+    instead of borrowing the spec's number. The requirements block states the spec's minimums as
+    requirements - not as this machine's numbers - with a verdict only where a page can honestly measure
+    one. Firmware and free disk are not readable from a browser: the installed system's host answers for
+    them, and until it does the row says it cannot be read here rather than guessing. */
+ const mem=Number(navigator.deviceMemory||0)||0;
+ const cores=navigator.hardwareConcurrency||0;
+ const eng=(navigator.userAgentData&&navigator.userAgentData.brands||[]).map(function(b){return b.brand+' '+b.version}).join(', ')||navigator.userAgent;
+ const host=typeof HOST!=='undefined'&&HOST;
+ const up=(typeof upSec==='function')?upSec():null;   /* the same boot clock the desktop widget and /proc/uptime read */
+ const upTxt=up===null?esc(t('m_na')):Math.floor(up/60)+':'+String(up%60).padStart(2,'0');
+ w.body.innerHTML='<div class="about">'
+  +'<div style="width:72px;height:72px;margin:0 auto 10px">'+LOGO+'</div>'
+  +'<div class="wordmark" style="font-size:24px">ORION</div>'
+  +'<div class="bydatum" style="margin:6px 0 10px">'+DMARK+'by DATUM</div>'
+  +'<div style="color:var(--tx2);font-size:.9em;text-align:center">'+esc(t('ab_sub'))+'</div>'
+  +'<h4 class="abh">'+esc(t('ab_this'))+'</h4>'
+  +row(t('ab_ver'), esc(VER)+' · '+esc(BUILD))
+  +row(t('ab_build'), esc((document.querySelector('meta[name=build]')||{}).content||t('m_na')))
+  +row(t('ab_cores'), cores?String(cores):esc(t('m_na')))
+  +row(t('ab_mem'), mem?mem+' GB':esc(t('ab_mem_none')))
+  +row(t('ab_screen'), esc(screen.width+'×'+screen.height)+' @'+esc(String(window.devicePixelRatio||1)))
+  +row(t('ab_engine'), '<span style="max-width:60%;overflow-wrap:anywhere">'+esc(eng)+'</span>')
+  +row(t('ab_uptime'), upTxt)
+  +row(t('ab_store'), '<span id="abstore">'+esc(t('m_na'))+'</span>')
+  +row(t('ab_host'), host?esc(t('ab_host_yes')):esc(t('ab_host_no')))
+  +'<h4 class="abh">'+esc(t('ab_req'))+'</h4>'
+  +row(t('ab_req_mem'), (mem?(mem>=4?'<b class="abok">'+esc(t('ab_met'))+'</b>':'<b class="abbad">'+esc(t('ab_short'))+'</b>'):esc(t('ab_unreadable'))))
+  +row(t('ab_req_disk'), esc(t('ab_unreadable')))
+  +row(t('ab_req_boot'), esc(t('ab_unreadable')))
+  +'<p style="color:var(--tx2);font-size:.84em;margin:10px 0 0">'+esc(t('ab_real'))+'</p>'
+  +'<div class="lg" style="display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:.84em"><a href="#" data-lg="privacy" style="color:var(--tx2);text-decoration:underline">'+esc(t('privacy'))+'</a><a href="#" data-lg="terms" style="color:var(--tx2);text-decoration:underline">'+esc(t('terms'))+'</a></div></div>';
+ /* the one figure that arrives late: the browser's own storage quota */
+ try{if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){
+   const el=w.body.querySelector('#abstore');if(!el)return;
+   const gb=(Number(e.quota||0)/1073741824);
+   el.textContent=gb>=0.1?gb.toFixed(gb>=10?0:1)+' GB':Math.round(Number(e.quota||0)/1048576)+' MB';}).catch(function(){})}catch(e){}
+ try{w.body.querySelectorAll('[data-lg]').forEach(a=>{a.onclick=e=>{e.preventDefault();openLegal(a.getAttribute('data-lg'))}})}catch(e){}}
 
 /* =====================  ORION 0.2  =====================
    command surface, entities, LUCID, company products, updates, motion  */
@@ -11462,6 +11499,16 @@ html #mdock.shell-bar .tb-pin.run.foc:after{opacity:1}
    app disappears. In light mode Terminal is the strongest tile of the six and nothing is applied. */
 html:not(.light) #mdock.shell-bar .tb-pins>.tb-pin[data-pin="term"]>img,
 html:not(.light) #mdock.shell-bar .tb-pins>.tb-pin[data-pin="term"]>.ico{filter:brightness(2.2)!important}
+</style>
+<style id="aboutcss">
+/* About: the sections the spec asks for. Two columns, and the value never wider than its column so a long
+   engine string wraps inside it instead of pushing the row off the card. */
+.about .abh{font:600 .82em/1.2 inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.about .kv{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-size:.88em}
+.about .kv>span:first-child{color:var(--tx2);flex:0 0 auto}
+.about .kv>span:last-child{text-align:end;min-width:0}
+.about .abok{color:var(--ok)}
+.about .abbad{color:var(--bad)}
 </style>
 </body>
 </html>

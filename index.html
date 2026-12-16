@@ -11403,5 +11403,36 @@ html.light .win:not(.focus){opacity:.9!important;filter:saturate(.9) brightness(
    paid for once. The icons themselves are the shell's own images and are unaffected. */
 html[data-bar="8"] #mdock#mdock.shell-bar{color:var(--tx)}
 </style>
+<style id="dock-art">
+/* ===== the tiles carry each app's own art, not one plate six times =====
+   He said «غيرهم للميكس» at 04:50 while looking at a row of coloured squares, and what shipped after it
+   was one silhouette six times: a plate on every tile with the glyph forced to white ink, so Files,
+   Terminal, Notes and System Monitor read as the same square with a different hole in it. The art he
+   chose at 05:58 already carries the difference - a folder, a play cut, a page, a dial, a pulse, the
+   ORION orbs - and the bar was throwing it away twice: the plate painted over the tile, and
+   filter:brightness(0) invert(1) erased every hue before the pixels reached the screen.
+   This block removes both, and lets the tile show the icon at the size the tile is. The bar's geometry
+   and material are untouched: same pill, same glass, same tile size, same hover lift. The plate
+   survives only on the overflow tile, which carries a count and has no art of its own. */
+html #mdock.shell-bar .tb-start .mdk,
+html #mdock.shell-bar .tb-pins>.tb-pin{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+html #mdock.shell-bar .tb-pins>.tb-pin.more{background:var(--tile-n)!important;border-radius:calc(var(--dsz)*.26)!important;box-shadow:0 2px 6px rgba(0,0,0,.28)!important;overflow:hidden!important;color:#fff!important}
+/* 94% of the tile: the 24px masters are drawn with their own margin, and the tile has no plate to hide
+   behind now, so the art fills it without touching the pill's edge. */
+html #mdock.shell-bar .tb-start .mdk>.ico,
+html #mdock.shell-bar .tb-start .mdk>.ico>img,
+html #mdock.shell-bar .tb-start .mdk>img,
+html #mdock.shell-bar .tb-pins>.tb-pin>.ico,
+html #mdock.shell-bar .tb-pins>.tb-pin>.ico>img,
+html #mdock.shell-bar .tb-pins>.tb-pin>img,
+html #mdock.shell-bar .tb-pins>.tb-pin>svg{filter:none!important;opacity:1!important;width:calc(var(--dsz)*.94)!important;height:calc(var(--dsz)*.94)!important;border-radius:0!important;box-shadow:none!important;margin:auto;display:block;object-fit:contain}
+/* hover answers without bringing the plate back: a soft pool under the art that is gone at rest */
+html #mdock.shell-bar .tb-pins>.tb-pin:hover,
+html #mdock.shell-bar .tb-start .mdk:hover{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,currentColor 18%,transparent) 0%,color-mix(in srgb,currentColor 8%,transparent) 56%,transparent 74%)!important}
+/* the running mark used to sit on the plate; it sits under the art now, in the pill's own padding, so it
+   never lands on a glyph, and it carries its own edge because the wallpaper shows through the glass. */
+html #mdock.shell-bar .tb-pin.run:after{bottom:calc(var(--dsz)*-.10);width:max(3px,calc(var(--dsz)*.13));height:max(3px,calc(var(--dsz)*.13));border-radius:999px;background:currentColor;opacity:.8;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+html #mdock.shell-bar .tb-pin.run.foc:after{opacity:1}
+</style>
 </body>
 </html>

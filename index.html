@@ -11513,5 +11513,73 @@ html:not(.light) #mdock.shell-bar .tb-pins>.tb-pin[data-pin="term"]>.ico{filter:
 .about .abok{color:var(--ok)}
 .about .abbad{color:var(--bad)}
 </style>
+<style id="layers">
+/* ============================================================================
+   Direction 6 - "الطبقات" (layers). Chosen 2026-12-16.
+   Nothing moves and nothing becomes more transparent: the shell runs with
+   --disable-gpu, so a window's backdrop-filter does not always blur, and the
+   window fill is .88 for a measured reason (index.html, the v544 note). Depth
+   here is therefore built from light and shadow that do not need a blur:
+   an inset top highlight, an inset bottom shade, a 1px rim, a soft contact
+   shadow, and one hairline per layer. The material is the tree's own; no
+   fourth glass level is added.
+   Layers, in the order they stack inside a window:
+     0  the window pane            (the tree's glass material, untouched)
+     1  the title band             .tb
+     2  the content header band    .apphdr, .st3h
+     3  a card / rail             .st3s, .mwc, widget cards
+     4  an interactive row        .frow, .nrow, .st3c2 (on interaction only)
+     5  controls                  .btn, .tbtn, .apg
+   ============================================================================ */
+:root{
+ --ly-rim:rgba(255,255,255,.17);
+ --ly-shade:rgba(0,0,0,.30);
+ --ly-band:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.018) 62%,rgba(255,255,255,0));
+ --ly-card:rgba(255,255,255,.05);
+ --ly-cardline:rgba(255,255,255,.10);
+ --ly-contact:0 1px 2px rgba(0,0,0,.24);
+ --ly-press:inset 0 1px 2px rgba(0,0,0,.30),inset 0 -1px 0 rgba(255,255,255,.05);
+}
+html.light{
+ --ly-rim:rgba(255,255,255,.98);
+ --ly-shade:rgba(10,20,50,.12);
+ --ly-band:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.42) 62%,rgba(255,255,255,.10));
+ --ly-card:rgba(255,255,255,.62);
+ --ly-cardline:rgba(10,20,50,.10);
+ --ly-contact:0 1px 2px rgba(20,30,60,.12);
+ --ly-press:inset 0 1px 2px rgba(20,30,60,.16),inset 0 -1px 0 rgba(255,255,255,.7);
+}
+/* 1. title band: a lid over the pane, not a stripe painted on it */
+.win>.tb{background-image:var(--ly-band)!important;
+ box-shadow:inset 0 1px 0 var(--ly-rim),inset 0 -1px 0 var(--ly-shade),0 1px 0 rgba(0,0,0,.12)!important;
+ border-bottom:1px solid var(--ly-cardline)!important}
+/* 2. content header band: the header of every program */
+.apphdr{background-image:var(--ly-band)!important;
+ box-shadow:inset 0 1px 0 var(--ly-rim),inset 0 -1px 0 var(--ly-shade)!important;
+ border-bottom:1px solid var(--ly-cardline)!important}
+.st3h{box-shadow:inset 0 -1px 0 var(--ly-shade);border-bottom:1px solid var(--ly-cardline)}
+/* 3. cards: the Settings rail stops being the page's own colour */
+html[data-glass] .win .st3s,.win .st3s{background-color:var(--ly-card)!important;
+ background-image:var(--ly-band)!important;
+ box-shadow:inset 0 1px 0 var(--ly-rim),inset 0 -1px 0 var(--ly-shade),inset -1px 0 0 var(--ly-shade)!important;
+ border-inline-end:1px solid var(--ly-cardline)!important;border-radius:12px}
+.mxw .mwc{background-image:var(--ly-band)!important;
+ box-shadow:inset 0 1px 0 var(--ly-rim),inset 0 -1px 0 var(--ly-shade),var(--ly-contact)!important;
+ border:1px solid var(--ly-cardline)!important}
+#desktop>.widget{box-shadow:inset 0 1px 0 var(--ly-rim),inset 0 -1px 0 var(--ly-shade),0 10px 26px rgba(0,0,0,.24)!important;
+ border:1px solid var(--ly-cardline)!important}
+/* 4. rows: the raised state exists only under the pointer, so a resting list stays calm */
+.frow:hover,.nrow:hover,.st3c2:not(.on):hover,.st3r .v1rows>a:hover{
+ background-image:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04))!important;
+ box-shadow:inset 0 1px 0 var(--ly-rim),inset 0 -1px 0 var(--ly-shade),var(--ly-contact)!important}
+html.light .frow:hover,html.light .nrow:hover,html.light .st3c2:not(.on):hover{
+ background-image:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55))!important}
+.frow:active,.nrow:active,.st3c2:active{box-shadow:var(--ly-press)!important;background-image:none!important}
+/* 5. controls: a piece of glass on the pane, not a coloured rectangle */
+.btn,.tbtn,.apg{box-shadow:var(--btn-d),inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 var(--ly-shade)!important}
+html.light .btn,html.light .tbtn,html.light .apg{box-shadow:var(--btn-d),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 var(--ly-shade)!important}
+.btn:active,.tbtn:active,.apg:active{box-shadow:var(--ly-press)!important}
+.btn.pri{box-shadow:var(--btn-d),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.28)!important}
+</style>
 </body>
 </html>

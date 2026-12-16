@@ -180,6 +180,11 @@ node tools/brand-terms-parity-runner.mjs --local tools/brand-terms.json --remote
 # The record also carries the key list it was taken against and a sha256 over it, so a re-cut key space
 # refuses the ship (exit 3, both key sets printed) instead of being compared as if nothing had moved.
 node tools/check-packs.mjs
+# the keys the shell actually asks for, resolved against en.json: every t('literal') and every registration key.
+# check-packs measures coverage of the reference key set; this measures that the keys the page names exist at all,
+# which is the hole that let seg() print raw keys in every language with the ratchet green. It exits 0 printing
+# "none" when nothing is missing, and names the key and the row when something is.
+node tools/keys-audit.mjs
 # check-framing is retired: products are no longer embedded (all frame:false), so it found zero
 # framed products and passed on that. check-products asks the question that still matters.
 #

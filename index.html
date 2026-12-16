@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORION">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="0a7d31b15f66">
+<meta name="build" content="b662df1dbfb3">
 <meta name="stamp" content="orion-web-v582">
 <title>ORION by DATUM</title>
 <script>/* A language switch reloads the page. That reload is not a boot, and a person changing a
@@ -5193,9 +5193,12 @@ function winOrigin(el,id){
 }
 function openApp(id,opts){
  const def=APPDEF[id];if(!def)return;
- /* A product tile opens the product's own surface. It is not a program window that has to explain
-    why it cannot start: the surface behind the tile is the thing the tile is promising. */
- if(def.prod&&def.prod.id&&id!==def.prod.id){try{return openApp('prod',{pid:def.prod.id})}catch(e){}}
+ /* A product tile opens the product's own surface, and this path returns: the row carries no render
+    function because it should never reach one. A product row's id IS the product's id, so there is no
+    recursion to guard against - the surface is opened under the 'prod' app with the product attached.
+    The earlier guard compared the id against the product's own id, which is always equal, so the
+    escape hatch never fired and the click fell through to a window with no render function. */
+ if(def.prod&&def.prod.id)return openApp('prod',{pid:def.prod.id})||null;
  if(def.single){const ex=WINS.find(w=>w.app===id);if(ex){if(ex.min)restore(ex);else focus(ex);return ex}}
  const B=bounds();const phone=B.W<700;const n=WINS.length;
  /* The window opens the way Windows 11 opens one, from the platform's own documented rules:

@@ -8257,6 +8257,11 @@ setTimeout(()=>{
    '.app-weather .dy s{color:var(--tx2);font-weight:400;text-decoration:none}'+
    '.app-cam,.app-arc,.app-store,.app-shot{display:flex;flex-direction:column;min-height:0;height:100%}'+
    '.app-cam .cstage,.app-shot .cstage{flex:1 1 auto;min-height:150px;background:#000;display:grid;place-items:center;overflow:hidden}'+
+   '.app-cam .cstage{position:relative}'+
+   '/* The camera controls sit on the picture, not in a toolbar above it: one round shutter at the centre of a strip along the bottom edge, with the two secondary actions beside it. */'+
+   '.app-cam .cctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;background:linear-gradient(180deg,transparent,var(--gdk))}'+
+   '.app-cam .cshut{width:45px;height:45px;flex:none;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--tx);box-shadow:0 0 0 3px var(--gdk),0 0 0 4px var(--line)}'+
+   '.app-cam .cshut:disabled{opacity:.45;cursor:default}'+
    '.app-cam video{width:100%;height:100%;object-fit:contain;background:#000}'+
    '.app-cam .cstage.msg{background:var(--bg2);padding:22px;text-align:center;display:grid;place-content:center;gap:8px}'+
    '.app-cam .cstage.msg b{font-size:.95em}'+
@@ -8559,17 +8564,21 @@ setTimeout(()=>{
   registerApp({id:'cam',w:660,h:560,multi:true,name:{en:'Camera',ar:'الكاميرا'},render:function(win){
     var b=win.body,s=win.st;
     if(!s.shots)s.shots=picsWalk(picDir(),/\.(png|jpe?g)$/i,[]);
-    var bar='<div class="bar"><button class="btn sm" id="cst">'+esc(t(s.stream? 'cam_stop':'cam_start'))+'</button>'+
-      '<button class="btn sm" id="csh"'+(s.stream?'':' disabled')+'>'+esc(t('cam_shot'))+'</button>'+
+    /* The controls are a strip on the picture's bottom edge, not a toolbar above it: the shutter is a
+       bare 45px circle at the centre, and Start/Stop and Switch are the two small buttons beside it.
+       The off and no-camera states keep their message and get the same strip, with the shutter disabled,
+       because the strip is the layout and the message is the state. */
+    var ctl='<div class="cctl"><button class="btn sm" id="cst">'+esc(t(s.stream? 'cam_stop':'cam_start'))+'</button>'+
+      '<button class="cshut" id="csh" aria-label="'+esc(t('cam_shot'))+'" title="'+esc(t('cam_shot'))+'"'+(s.stream?'':' disabled')+'></button>'+
       '<button class="btn sm" id="csw"'+(s.devices&&s.devices.length>1?'':' disabled')+'>'+esc(t('cam_switch'))+'</button></div>';
     var stage;
-    if(s.stream){stage='<div class="cstage"><video id="cv" autoplay playsinline muted></video></div>'}
-    else if(s.err){stage='<div class="cstage msg"><b>'+esc(t('cam_nocam'))+'</b><p>'+esc(s.err)+'</p><p class="dim">'+esc(t('cam_why'))+'</p></div>'}
-    else{stage='<div class="cstage msg"><b>'+esc(t('cam_off'))+'</b><p class="dim">'+esc(t('cam_off2'))+'</p></div>'}
+    if(s.stream){stage='<div class="cstage"><video id="cv" autoplay playsinline muted></video>'+ctl+'</div>'}
+    else if(s.err){stage='<div class="cstage msg"><b>'+esc(t('cam_nocam'))+'</b><p>'+esc(s.err)+'</p><p class="dim">'+esc(t('cam_why'))+'</p>'+ctl+'</div>'}
+    else{stage='<div class="cstage msg"><b>'+esc(t('cam_off'))+'</b><p class="dim">'+esc(t('cam_off2'))+'</p>'+ctl+'</div>'}
     var gal=s.shots.length?'<div class="cgal">'+s.shots.slice(-12).reverse().map(function(f){
         return '<button class="cth" data-p="'+esc(f.p)+'" title="'+esc(f.p.split('/').pop())+'"><img alt="" src="'+esc(readFile(f.n))+'"></button>'}).join('')+'</div>'
       :'<div class="dim cnone">'+esc(t('cam_none'))+'</div>';
-    b.innerHTML=bar+stage+'<div class="clab">'+esc(t('cam_photos')).replace('{dir}','<bdi>'+esc(dirLabel('Pictures'))+'</bdi>')+'</div>'+gal;
+    b.innerHTML=stage+'<div class="clab">'+esc(t('cam_photos')).replace('{dir}','<bdi>'+esc(dirLabel('Pictures'))+'</bdi>')+'</div>'+gal;
     var v=b.querySelector('#cv');
     if(v&&s.stream){try{v.srcObject=s.stream;v.play().catch(function(){})}catch(e){}}
     b.querySelector('#cst').onclick=function(){

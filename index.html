@@ -3643,7 +3643,7 @@ const L={en:{
  lg_title:'Welcome back',lg_pass:'Password',lg_in:'Sign in',lg_bad:'Wrong password.',lg_hint:'No password is set. Just sign in.',
  launcher:'Apps',search:'Search apps',lock:'Lock',restart:'Restart',shutdown:'Shut down',power_on:'Tap to power on',
  a_files:'Files',a_term:'Terminal',a_notes:'Notes',a_set:'Settings',a_mon:'System Monitor',a_calc:'Calculator',a_about:'About ORION',a_edit:'Text Editor',
- f_home:'Home',f_places:'Places',dir_home:'Home',dir_documents:'Documents',dir_downloads:'Downloads',dir_pictures:'Pictures',dir_music:'Music',dir_videos:'Videos',dir_projects:'Projects',dir_desktop:'Desktop',dir_notes:'Notes',f_up:'Up',f_newf:'New folder',f_newt:'New file',f_import:'Import',f_empty:'This folder is empty.',f_name:'Name',f_items:'items',f_img:'Image',f_exists:'That name already exists.',f_cant:'Cannot do that:',f_del_q:'Delete this item? This cannot be undone.',f_imported:'Imported',f_toobig:'File is too big (limit 1 MB).',
+ f_home:'Home',f_places:'Places',dir_home:'Home',dir_documents:'Documents',dir_downloads:'Downloads',dir_pictures:'Pictures',dir_music:'Music',dir_videos:'Videos',dir_projects:'Projects',dir_desktop:'Desktop',dir_notes:'Notes',f_up:'Up',f_newf:'New folder',f_newt:'New file',f_import:'Import',f_empty:'This folder is empty.',fs_missing:'The filesystem is missing, so there is nothing to show here.',fs_missing_how:'Repair in Settings rebuilds it.',f_name:'Name',f_items:'items',f_img:'Image',f_exists:'That name already exists.',f_cant:'Cannot do that:',f_del_q:'Delete this item? This cannot be undone.',f_imported:'Imported',f_toobig:'File is too big (limit 1 MB).',
  n_new:'New note',n_title:'Untitled',n_saved:'Saved',n_saving:'Saving…',n_unsaved:'Unsaved changes',n_chars:'characters',n_del_q:'Delete this note?',n_list:'Notes',
  t_welcome:'ORION terminal. Type help to see commands.',t_nf:'command not found',
  st_look:'Appearance',st_theme:'Theme',st_dark:'Dark',st_light:'Light',st_accent:'Accent color',st_wall:'Wallpaper',st_size:'Text size',st_lang:'Language',st_acct:'Account',st_sys:'System',
@@ -3679,7 +3679,7 @@ const L={en:{
  lg_title:'أهلًا بعودتك',lg_pass:'كلمة المرور',lg_in:'تسجيل الدخول',lg_bad:'كلمة المرور غير صحيحة.',lg_hint:'لا توجد كلمة مرور. سجّل الدخول مباشرة.',
  launcher:'التطبيقات',search:'ابحث عن تطبيق',lock:'قفل',restart:'إعادة التشغيل',shutdown:'إيقاف التشغيل',power_on:'المس للتشغيل',
  a_files:'الملفات',a_prod:'المنتج',a_term:'الطرفية',a_notes:'الملاحظات',a_set:'الإعدادات',a_mon:'مراقب النظام',a_calc:'الآلة الحاسبة',a_about:'حول ORION',a_edit:'محرر النصوص',
- f_home:'الرئيسية',f_places:'الأماكن',dir_home:'الرئيسية',dir_documents:'المستندات',dir_downloads:'التنزيلات',dir_pictures:'الصور',dir_music:'الموسيقى',dir_videos:'الفيديوهات',dir_projects:'المشاريع',dir_desktop:'سطح المكتب',dir_notes:'الملاحظات',f_up:'أعلى',f_newf:'مجلد جديد',f_newt:'ملف جديد',f_import:'استيراد',f_empty:'هذا المجلد فارغ.',f_name:'الاسم',f_items:'عنصر',f_img:'صورة',f_exists:'هذا الاسم موجود بالفعل.',f_cant:'لا يمكن تنفيذ ذلك:',f_del_q:'حذف هذا العنصر؟ لا يمكن التراجع.',f_imported:'تم الاستيراد',f_toobig:'الملف كبير جدًا (الحد ١ ميجابايت).',
+ f_home:'الرئيسية',f_places:'الأماكن',dir_home:'الرئيسية',dir_documents:'المستندات',dir_downloads:'التنزيلات',dir_pictures:'الصور',dir_music:'الموسيقى',dir_videos:'الفيديوهات',dir_projects:'المشاريع',dir_desktop:'سطح المكتب',dir_notes:'الملاحظات',f_up:'أعلى',f_newf:'مجلد جديد',f_newt:'ملف جديد',f_import:'استيراد',f_empty:'هذا المجلد فارغ.',fs_missing:'نظام الملفات غير موجود، فلا يوجد ما يُعرض هنا.',fs_missing_how:'«الإصلاح» في الإعدادات يعيد بناءه.',f_name:'الاسم',f_items:'عنصر',f_img:'صورة',f_exists:'هذا الاسم موجود بالفعل.',f_cant:'لا يمكن تنفيذ ذلك:',f_del_q:'حذف هذا العنصر؟ لا يمكن التراجع.',f_imported:'تم الاستيراد',f_toobig:'الملف كبير جدًا (الحد ١ ميجابايت).',
  n_new:'ملاحظة جديدة',n_title:'بدون عنوان',n_saved:'تم الحفظ',n_saving:'جارٍ الحفظ…',n_unsaved:'تغييرات غير محفوظة',n_chars:'حرف',n_del_q:'حذف هذه الملاحظة؟',n_list:'الملاحظات',
  t_welcome:'طرفية ORION. اكتب help لعرض الأوامر.',t_nf:'الأمر غير موجود',
  st_look:'المظهر',st_theme:'السمة',st_dark:'داكن',st_light:'فاتح',st_accent:'لون التمييز',st_wall:'الخلفية',st_size:'حجم النص',st_lang:'اللغة',st_acct:'الحساب',st_sys:'النظام',
@@ -5253,8 +5253,15 @@ function xdgInit(){
 }
 function isImg(n,name){return /\.(svg|png|jpe?g|gif|webp)$/i.test(name)}
 function imgSrc(n,name){if((n.d||'').startsWith('data:'))return n.d;return 'data:image/svg+xml;utf8,'+encodeURIComponent(n.d||'')}
+/* A state can say installed and carry no filesystem - a restore without its fs does exactly that.
+   Every app that reads the tree used to walk into it and die with "Cannot read properties of null",
+   which the shell reports as "this app stopped". The truth is simpler and it is the user's to fix, so
+   it gets its own card: the filesystem is missing, and Repair in Settings rebuilds it. */
+function fsReady(){try{return !!(S&&S.fs&&node('/'))}catch(e){return false}}
+function noFsCard(){return '<div class="fm" style="height:100%"><div style="flex:1;display:grid;place-items:center;padding:28px;text-align:center"><div style="max-width:34ch"><b style="display:block;margin-bottom:8px">'+esc(t('fs_missing'))+'</b><small style="color:var(--tx2)">'+esc(t('fs_missing_how'))+'</small></div></div></div>'}
 function renderFiles(w){
  const st=w.st;if(!st.path)st.path=w.opts.path||home();const b=w.body;
+ if(!fsReady()){b.innerHTML=noFsCard();return}
  let nd=node(st.path);if(!nd||nd.t!=='d'){mkdirp(home());st.path=home();nd=node(st.path)}
  if(st.preview){const n=node(st.preview);b.innerHTML='<div class="fm"><div class="apphdr"><button class="btn sm" id="pvb">'+esc(t('back'))+'</button><span class="path">'+esc(st.preview)+'</span></div><div style="flex:1;display:grid;place-items:center;padding:12px;overflow:auto"><img style="max-width:100%;max-height:100%;border-radius:10px" src="'+esc(imgSrc(n,st.preview))+'"></div></div>';$('#pvb',b).onclick=()=>{st.preview=null;renderFiles(w)};return}
  const names=Object.keys(nd.c).filter(nm=>nm[0]!=='.').sort((a,c)=>(nd.c[a].t==='d'?0:1)-(nd.c[c].t==='d'?0:1)||a.localeCompare(c));
@@ -5272,6 +5279,7 @@ function renderFiles(w){
 /* ---------- Notes / Editor ---------- */
 function renderNotes(w){
  const notes=!!APPDEF[w.app].notes;const st=w.st;const b=w.body;
+ if(!fsReady()){b.innerHTML=noFsCard();return}
  const nd0=()=>mkdirp(home()+'/Notes');
  if(!st.path){st.path=w.opts.path||null;if(notes&&!st.path){const nd=nd0();const k=Object.keys(nd.c).filter(k=>nd.c[k].t==='f').sort()[0];st.path=k?home()+'/Notes/'+k:null}}
  if(w.app==='edit'&&!st.path){st.path=home()+'/Documents/untitled.txt';if(!node(st.path)){writeFile(st.path,'');save()}}

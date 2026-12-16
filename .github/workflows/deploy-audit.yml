@@ -83,6 +83,14 @@ jobs:
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           exit 0
 
+      - name: The series writer's own cases
+        # The writer is the step that lost a line on 2026-12-16. It carries its own cases, and they run
+        # before it touches the real series: a merge case (a stale checkout must not drop a line that
+        # landed after it), a regression case (a remote that lost a line must be refused, not carried
+        # forward) and a retry case (a rejected push must land on the second attempt). A guard that has
+        # not been shown to fail is not a guard.
+        run: bash tools/append-series-line.sh --self-test
+
       - name: Record the line in the series
         run: |
           set -euo pipefail
@@ -95,25 +103,12 @@ jobs:
             exit 3
           fi
           line="$(TZ=Africa/Cairo date +%Y-%m-%dT%H:%M:%S%z) $summary"
-          printf '%s\n' "$line" >> tools/deploy-audit-series.txt
-          git config user.name 'ORION audit'
-          git config user.email 'build@datumhq.pages.dev'
-          git add tools/deploy-audit-series.txt
-          git commit -q -m "audit: $(printf '%s' "$line" | cut -c1-19) from run ${GITHUB_RUN_ID}" -m "$(printf '%s' "$line" | cut -d' ' -f2-)"
-          # The push races every other thing that lands on main, and a rejected push used to end the run
-          # with the line already committed on a runner that then died - three hours of silence on
-          # 2026-12-16, which is exactly the shape this loop exists to remove. Bounded, with a fresh
-          # rebase each time, and a loud exit when the attempts run out.
-          pushed=0
-          for attempt in 1 2 3 4; do
-            git fetch -q origin "${GITHUB_REF_NAME}"
-            git rebase --autostash "origin/${GITHUB_REF_NAME}" >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; echo "rebase attempt ${attempt} conflicted"; sleep $((attempt * 3)); continue; }
-            if git push -q origin "HEAD:${GITHUB_REF_NAME}" 2>/tmp/push.err; then pushed=1; break; fi
-            echo "push attempt ${attempt} rejected: $(tail -1 /tmp/push.err)"
-            sleep $((attempt * 3))
-          done
-          [ "$pushed" = 1 ] || { echo 'COULD-NOT-RUN: the series line could not be pushed after 4 attempts'; exit 3; }
-          echo "series line pushed on attempt ${attempt}"
+          # The append lives in tools/append-series-line.sh, not here. On 2026-12-16 this step wrote the
+          # line into the runner's own checkout and pushed after a rebase, so the commit carried "insert
+          # at the end of the file as it was when the run started": the file that landed was that older
+          # file plus one line, and the line that had landed in between was gone. The script appends to
+          # what the remote holds now, refuses a remote that lost a line, and reads the push back.
+          bash tools/append-series-line.sh "$line"
 
       - name: The series was not silent before this run
         if: always()

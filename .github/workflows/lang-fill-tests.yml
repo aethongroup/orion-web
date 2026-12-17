@@ -16,6 +16,9 @@ on:
       - 'workers/**'
       - 'tools/lang-*.mjs'
       - 'tools/lang-*.json'
+      - 'tools/asked-for-keys.json'
+      - 'tools/check-asked-for-keys.mjs'
+      - 'index.html'
       - 'tools/lang-*.py'
       - 'lang/**'
       - '.github/workflows/lang-fill-tests.yml'
@@ -56,3 +59,11 @@ jobs:
           # that says nothing about the tests. Measured here on 2026-12-17: the directory form ran 1 test and
           # failed, the file list ran 27 and passed.
           node --test $FILES
+
+      # The third time in one day that a record outlived the fact it recorded: a cached rejection served as
+      # an answer, a version document named a commit that deployed nothing, and this list went on describing
+      # a shell from nine hours earlier until a red build in another repository asked why. A record that can
+      # drift without anything noticing is not a record, it is a rumour. So the list is regenerated and
+      # compared, rather than trusted, and the check names the keys that moved.
+      - name: The drawn-key list still describes this shell
+        run: node tools/check-asked-for-keys.mjs

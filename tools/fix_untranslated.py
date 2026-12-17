@@ -87,7 +87,7 @@ def main():
             'values are the translations. Do not add, drop or reorder keys. '
             'Keep every placeholder token unchanged ({v1}, {v2}, {name}, %s). '
             'Never translate these product names, keep them in Latin letters exactly as written: '
-            'ORION, CORTEX, PRISM, EON, SENTRIX, LUCID, FORGE, REDLINE, DATUM. '
+            'ORBIT, CORTEX, PRISM, EON, SENTRIX, LUCID, FORGE, REDLINE, DATUM. '
             'Keep file extensions, keyboard shortcuts, code and numbers with units as they are. '
             'Short natural UI wording, no explanations.\n\n'
             + json.dumps(list(src.keys()), ensure_ascii=False)

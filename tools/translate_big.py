@@ -101,7 +101,7 @@ def main():
             'Return one flat JSON object whose keys are the English strings exactly as given and whose '
             'values are the translations. Do not add, drop or reorder keys. '
             'Keep every placeholder token unchanged ({v1}, {v2}, {name}, %s). '
-            'Never translate product names ORION, AETHON, DATUM, LUCID, Forge. '
+            'Never translate product names ORBIT, AETHON, DATUM, LUCID, Forge. '
             'Keep file extensions, keyboard shortcuts, code and numbers with units as they are. '
             'Short natural UI wording, no explanations.' + glossary_hint(code) + '\n\n'
             + json.dumps(list(src.keys()), ensure_ascii=False)

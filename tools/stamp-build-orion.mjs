@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* ORION-WEB'S OWN BUILD STAMPER - deliberately not aethon-desktop's tools/release/stamp-build.mjs.
+/* ORBIT-WEB'S OWN BUILD STAMPER - deliberately not aethon-desktop's tools/release/stamp-build.mjs.
  *
  * NAME COLLISION, resolved 2026-12-15: the org scan read this file and the shared tools/release/stamp-build.mjs
  * as the same file because the basenames matched. They are not the same tool. The shared one takes
@@ -105,7 +105,7 @@ if (process.argv.includes('--selftest')) {
     else console.log('ok    stamping twice gives the same id (' + id1 + ')');
     /* The unchanged-bytes case without the flag: it must be a SKIP, not a failure. Exit 3 with a
        COULD-NOT-RUN sentence naming the build the bytes are already deployed as, because that is what a run
-       whose push was already shipped by an earlier run sees (ORION deploy 49162289174). */
+       whose push was already shipped by an earlier run sees (ORBIT deploy 49162289174). */
     const same = run();
     if (same.status !== 3) { console.log('FAIL  unchanged bytes without ORION_STAMP_SAME exited ' + same.status + ', not 3\n' + (same.stderr || '').slice(0, 500)); bad++; }
     else if (!/COULD-NOT-RUN: these bytes are already (deployed|stamped) as build v?[0-9a-f]{7,}/.test(same.stderr || '')) { console.log('FAIL  unchanged bytes exited 3 without naming the build they are already deployed as\n' + (same.stderr || '').slice(0, 500)); bad++; }
@@ -242,7 +242,7 @@ if (lastStamp && lastStamp.build === token && process.env.ORION_STAMP_SAME !== '
   console.error('stamp-build: nothing to release. ORION_STAMP_SAME=1 stamps anyway, for a deliberate re-deploy of the same bytes.');
   /* Exit 3, not 1: this is "there was nothing to do", and the two are different colours. It happens on every
    * pair of pushes inside one deploy - the run for the older push ships both, and the newer push's own run
-   * then finds its bytes already live (ORION deploy 49162289174, red after the tree had already shipped). A
+   * then finds its bytes already live (ORBIT deploy 49162289174, red after the tree had already shipped). A
    * red that means "nothing to do" teaches people to ignore red, so the caller turns this into a skip with
    * the sentence below. The refusal for bytes that DIFFER and an id that cannot be spent is exit 1 and stays
    * exactly where it is. */
@@ -260,7 +260,7 @@ if (!ledger.stamps.some((e) => Number(e.n) === n)) {
   ledger.stamps.push({
     n: n,
     build: token,
-    by: process.env.ORION_STAMP_BY || (shipped ? 'deploy' : 'local'),
+    by: process.env.ORBIT_STAMP_BY || (shipped ? 'deploy' : 'local'),
     evidence: shipped ? 'host build.json read at ' + new Date().toISOString() : 'local run, not deployed',
     at: new Date().toISOString(),
   });

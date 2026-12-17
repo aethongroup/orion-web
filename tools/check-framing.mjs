@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* RETIRED. Kept as a stub so an old script that still calls it does not fail confusingly.
 
-   What it tested: that every product ORION embeds in a frame allows ORION's origins to frame it. That
+   What it tested: that every product ORBIT embeds in a frame allows ORBIT's origins to frame it. That
    guarantee no longer exists - every product in the launcher list is frame:false and frame:true appears
    nowhere in index.html - so from the day the last product stopped being embedded, this check found an
    empty list, printed "no framed products" and exited 0. It compared nothing for as long as nobody read

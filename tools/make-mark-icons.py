@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the ORION icon set from the frameless orb artwork.
+"""Build the ORBIT icon set from the frameless orb artwork.
 
 His rule: glass surfaces, shape-only icons, no solid plate. The four orbs are the mark; a dark
 rounded tile behind them is a plate, so every icon this project publishes is the orbs alone on a

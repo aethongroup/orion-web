@@ -743,9 +743,9 @@
   },
   {
    "pack": "mt",
-   "key": "you_are_offline_orion_itself_sti",
-   "value": "Int offline. ORION innifsu għadu jaħdem.",
-   "english_source": "You are offline. ORION itself still works.",
+   "key": "you_are_offline_orbit_itself_sti",
+   "value": "Int offline. ORBIT innifsu għadu jaħdem.",
+   "english_source": "You are offline. ORBIT itself still works.",
    "english_word": "offline",
    "kind": "inside",
    "reason": "the pack already writes 'offline' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -879,8 +879,8 @@
   {
    "pack": "ny",
    "key": "lic_2",
-   "value": "1. ORION ndi dongosolo loyendetsera makompyuta loyerekeza lopangidwa ndi DATUM Technology Group. Limagwira mkati mwa browser yanu kapena app ya Windows. Si kernel yeniyeni ndipo silingathe kuyendetsa mapulogalamu a Linux kapena Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. ORBIT ndi dongosolo loyendetsera makompyuta loyerekeza lopangidwa ndi DATUM Technology Group. Limagwira mkati mwa browser yanu kapena app ya Windows. Si kernel yeniyeni ndipo silingathe kuyendetsa mapulogalamu a Linux kapena Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology,app,browser,kernel",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -897,8 +897,8 @@
   {
    "pack": "ny",
    "key": "lic_4",
-   "value": "3. ORION imalumikizana ndi intaneti pokhapokha mutatsegula app ya kampani, mukayang'ana zosintha, kapena mukagwiritsa ntchito ntchito ya mawu ya browser. Simakutsatirani.",
-   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "value": "3. ORBIT imalumikizana ndi intaneti pokhapokha mutatsegula app ya kampani, mukayang'ana zosintha, kapena mukagwiritsa ntchito ntchito ya mawu ya browser. Simakutsatirani.",
+   "english_source": "3. ORBIT contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
    "english_word": "app,browser",
    "kind": "inside",
    "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -978,8 +978,8 @@
   {
    "pack": "rw",
    "key": "lic_1",
-   "value": "Uruhushya rwa simulator ORION, verisiyo 1",
-   "english_source": "ORION simulator license, version 1",
+   "value": "Uruhushya rwa simulator ORBIT, verisiyo 1",
+   "english_source": "ORBIT simulator license, version 1",
    "english_word": "simulator",
    "kind": "inside",
    "reason": "the pack already writes 'simulator' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -987,8 +987,8 @@
   {
    "pack": "rw",
    "key": "lic_2",
-   "value": "1. ORION ni sisitemu y'ubushobozi igereranywa yakozwe na DATUM Technology Group. Ikora mu mushakishamakuru wawe cyangwa muri app ya Windows. Ntabwo ari kernel nyayo kandi ntishobora gukoresha porogaramu za Linux cyangwa Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. ORBIT ni sisitemu y'ubushobozi igereranywa yakozwe na DATUM Technology Group. Ikora mu mushakishamakuru wawe cyangwa muri app ya Windows. Ntabwo ari kernel nyayo kandi ntishobora gukoresha porogaramu za Linux cyangwa Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology,app,kernel",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1005,8 +1005,8 @@
   {
    "pack": "rw",
    "key": "lic_4",
-   "value": "3. ORION ihura na interineti gusa iyo ufunguye app y'ikigo, ugenzuye ivugurura, cyangwa ukoresheje serivisi y'ijwi y'umushakishamakuru. Ntikukurikirana.",
-   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "value": "3. ORBIT ihura na interineti gusa iyo ufunguye app y'ikigo, ugenzuye ivugurura, cyangwa ukoresheje serivisi y'ijwi y'umushakishamakuru. Ntikukurikirana.",
+   "english_source": "3. ORBIT contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
    "english_word": "app",
    "kind": "inside",
    "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1113,8 +1113,8 @@
   {
    "pack": "sm",
    "key": "lic_1",
-   "value": "Laisene o le simulator ORION, lomiga 1",
-   "english_source": "ORION simulator license, version 1",
+   "value": "Laisene o le simulator ORBIT, lomiga 1",
+   "english_source": "ORBIT simulator license, version 1",
    "english_word": "simulator",
    "kind": "inside",
    "reason": "the pack already writes 'simulator' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1122,8 +1122,8 @@
   {
    "pack": "sm",
    "key": "lic_2",
-   "value": "1. O le ORION o se faiga fa'agaioiga fa'ata'ita'i na faia e le DATUM Technology Group. E galue i totonu o lau su'esu'e po'o le Windows app. E le'o se kernel moni ma e le mafai ona fa'agaioia polokalame Linux po'o Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. O le ORBIT o se faiga fa'agaioiga fa'ata'ita'i na faia e le DATUM Technology Group. E galue i totonu o lau su'esu'e po'o le Windows app. E le'o se kernel moni ma e le mafai ona fa'agaioia polokalame Linux po'o Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology,app,kernel",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1140,8 +1140,8 @@
   {
    "pack": "sm",
    "key": "lic_4",
-   "value": "3. E feso'ota'i le ORION i le initaneti pe a e tatalaina se app a le kamupani, siaki fa'afouga, po'o le fa'aogaina o le tautua tautala a le su'esu'e. E le siakiina oe.",
-   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "value": "3. E feso'ota'i le ORBIT i le initaneti pe a e tatalaina se app a le kamupani, siaki fa'afouga, po'o le fa'aogaina o le tautua tautala a le su'esu'e. E le siakiina oe.",
+   "english_source": "3. ORBIT contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
    "english_word": "app",
    "kind": "inside",
    "reason": "the pack already writes 'app' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1266,8 +1266,8 @@
   {
    "pack": "sn",
    "key": "lic_2",
-   "value": "1. ORION isistimu yekushanda yekufananidza yakagadzirwa neDATUM Technology Group. Inoshanda mukati mebrowser rako kana app yeWindows. Haisi kernel chaiyo uye haigone kumhanyisa zvirongwa zveLinux kana Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. ORBIT isistimu yekushanda yekufananidza yakagadzirwa neDATUM Technology Group. Inoshanda mukati mebrowser rako kana app yeWindows. Haisi kernel chaiyo uye haigone kumhanyisa zvirongwa zveLinux kana Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology,app,kernel",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1275,8 +1275,8 @@
   {
    "pack": "sn",
    "key": "lic_4",
-   "value": "3. ORION inobatana neinternet chete paunovhura app yekambani, uchitarisa zvigadziriso, kana kushandisa sevhisi yekutaura yebrowser. Haikuteereri.",
-   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "value": "3. ORBIT inobatana neinternet chete paunovhura app yekambani, uchitarisa zvigadziriso, kana kushandisa sevhisi yekutaura yebrowser. Haikuteereri.",
+   "english_source": "3. ORBIT contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
    "english_word": "app",
    "kind": "inside",
    "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1284,8 +1284,8 @@
   {
    "pack": "sn",
    "key": "lic_6",
-   "value": "5. Unogona kudzima zvese chero nguva kubva paMarongero, Reset ORION.",
-   "english_source": "5. You can erase everything at any time from Settings, Reset ORION.",
+   "value": "5. Unogona kudzima zvese chero nguva kubva paMarongero, Reset ORBIT.",
+   "english_source": "5. You can erase everything at any time from Settings, Reset ORBIT.",
    "english_word": "Reset",
    "kind": "inside",
    "reason": "the pack already writes 'Reset' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1356,8 +1356,8 @@
   {
    "pack": "so",
    "key": "lic_2",
-   "value": "1. ORION waa nidaam shaqeyn siman oo ay samaysay DATUM Technology Group. Wuxuu ku shaqeeyaa browser-kaaga ama app-ka Windows. Ma aha kernel dhab ah mana shaqeyn karo barnaamijyada Linux ama Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. ORBIT waa nidaam shaqeyn siman oo ay samaysay DATUM Technology Group. Wuxuu ku shaqeeyaa browser-kaaga ama app-ka Windows. Ma aha kernel dhab ah mana shaqeyn karo barnaamijyada Linux ama Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology,kernel",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1365,8 +1365,8 @@
   {
    "pack": "so",
    "key": "lic_4",
-   "value": "3. ORION wuxuu internet-ka la xiriiraa oo keliya marka aad furo app shirkadeed, aad hubiso cusboonaysiin, ama aad isticmaasho adeegga hadalka browser-ka. Kuma dabagalo.",
-   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "value": "3. ORBIT wuxuu internet-ka la xiriiraa oo keliya marka aad furo app shirkadeed, aad hubiso cusboonaysiin, ama aad isticmaasho adeegga hadalka browser-ka. Kuma dabagalo.",
+   "english_source": "3. ORBIT contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
    "english_word": "app",
    "kind": "inside",
    "reason": "the pack already writes 'app' itself in 6 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1374,8 +1374,8 @@
   {
    "pack": "sq",
    "key": "lic_2",
-   "value": "1. ORION është një sistem operativ i simuluar i prodhuar nga DATUM Technology Group. Punon brenda shfletuesit tuaj ose aplikacionit Windows. Nuk është kernel i vërtetë dhe nuk mund të ekzekutojë programe Linux ose Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. ORBIT është një sistem operativ i simuluar i prodhuar nga DATUM Technology Group. Punon brenda shfletuesit tuaj ose aplikacionit Windows. Nuk është kernel i vërtetë dhe nuk mund të ekzekutojë programe Linux ose Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology,kernel",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1428,8 +1428,8 @@
   {
    "pack": "sw",
    "key": "lic_2",
-   "value": "1. ORION ni mfumo wa uendeshaji ulioiga unaotengenezwa na DATUM Technology Group. Unafanya kazi ndani ya kivinjari chako au programu ya Windows. Si kerneli halisi na hauwezi kuendesha programu za Linux au Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. ORBIT ni mfumo wa uendeshaji ulioiga unaotengenezwa na DATUM Technology Group. Unafanya kazi ndani ya kivinjari chako au programu ya Windows. Si kerneli halisi na hauwezi kuendesha programu za Linux au Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1545,8 +1545,8 @@
   {
    "pack": "tl",
    "key": "lic_1",
-   "value": "Lisensya ng simulator ng ORION, bersyon 1",
-   "english_source": "ORION simulator license, version 1",
+   "value": "Lisensya ng simulator ng ORBIT, bersyon 1",
+   "english_source": "ORBIT simulator license, version 1",
    "english_word": "simulator",
    "kind": "inside",
    "reason": "the pack already writes 'simulator' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1554,8 +1554,8 @@
   {
    "pack": "tl",
    "key": "lic_2",
-   "value": "1. Ang ORION ay isang simulate na operating system na ginawa ng DATUM Technology Group. Tumatakbo ito sa loob ng iyong browser o ng Windows app. Hindi ito tunay na kernel at hindi makakapagpatakbo ng mga programang Linux o Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. Ang ORBIT ay isang simulate na operating system na ginawa ng DATUM Technology Group. Tumatakbo ito sa loob ng iyong browser o ng Windows app. Hindi ito tunay na kernel at hindi makakapagpatakbo ng mga programang Linux o Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology,app,browser,kernel,operating,simulate,system",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1572,8 +1572,8 @@
   {
    "pack": "tl",
    "key": "lic_4",
-   "value": "3. Kumokonekta lang ang ORION sa internet kapag binuksan mo ang app ng kumpanya, naghahanap ng update, o gumagamit ng speech service ng browser. Hindi ka nito sinusubaybayan.",
-   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "value": "3. Kumokonekta lang ang ORBIT sa internet kapag binuksan mo ang app ng kumpanya, naghahanap ng update, o gumagamit ng speech service ng browser. Hindi ka nito sinusubaybayan.",
+   "english_source": "3. ORBIT contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
    "english_word": "app,browser,internet,service,speech,update",
    "kind": "inside",
    "reason": "the pack already writes 'app' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1590,8 +1590,8 @@
   {
    "pack": "tl",
    "key": "lic_6",
-   "value": "5. Maaari mong burahin ang lahat anumang oras mula sa Settings, I-reset ang ORION.",
-   "english_source": "5. You can erase everything at any time from Settings, Reset ORION.",
+   "value": "5. Maaari mong burahin ang lahat anumang oras mula sa Settings, I-reset ang ORBIT.",
+   "english_source": "5. You can erase everything at any time from Settings, Reset ORBIT.",
    "english_word": "Settings",
    "kind": "inside",
    "reason": "the pack already writes 'Settings' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1635,8 +1635,8 @@
   {
    "pack": "uz",
    "key": "lic_2",
-   "value": "1. ORION — DATUM Technology Group tomonidan yaratilgan taqlidiy operatsion tizim. U brauzeringizda yoki Windows ilovasida ishlaydi. Bu haqiqiy yadro emas va Linux yoki Windows dasturlarini ishga tushira olmaydi.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. ORBIT — DATUM Technology Group tomonidan yaratilgan taqlidiy operatsion tizim. U brauzeringizda yoki Windows ilovasida ishlaydi. Bu haqiqiy yadro emas va Linux yoki Windows dasturlarini ishga tushira olmaydi.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1680,8 +1680,8 @@
   {
    "pack": "xh",
    "key": "lic_2",
-   "value": "1. I-ORION yinkqubo yokusebenza elinganisiweyo eyenziwe yi-DATUM Technology Group. Isebenza ngaphakathi kwesikhangeli sakho okanye kusetyenziso lwe-Windows. Ayingomongo wokwenyani kwaye ayinakusebenzisa iinkqubo ze-Linux okanye ze-Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. I-ORBIT yinkqubo yokusebenza elinganisiweyo eyenziwe yi-DATUM Technology Group. Isebenza ngaphakathi kwesikhangeli sakho okanye kusetyenziso lwe-Windows. Ayingomongo wokwenyani kwaye ayinakusebenzisa iinkqubo ze-Linux okanye ze-Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1761,8 +1761,8 @@
   {
    "pack": "yo",
    "key": "lic_1",
-   "value": "Ìwé àṣẹ ORION simulator, ẹ̀dà 1",
-   "english_source": "ORION simulator license, version 1",
+   "value": "Ìwé àṣẹ ORBIT simulator, ẹ̀dà 1",
+   "english_source": "ORBIT simulator license, version 1",
    "english_word": "simulator",
    "kind": "inside",
    "reason": "the pack already writes 'simulator' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1770,8 +1770,8 @@
   {
    "pack": "yo",
    "key": "lic_2",
-   "value": "1. ORION jẹ́ ẹ̀rọ ìṣàkóso tí a ṣe àfarawé rẹ̀ láti ọwọ́ DATUM Technology Group. Ó ń ṣiṣẹ́ nínú aṣàwákiri rẹ tàbí app Windows. Kì í ṣe kernel gidi, kò sì lè ṣiṣẹ́ àwọn ètò Linux tàbí Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. ORBIT jẹ́ ẹ̀rọ ìṣàkóso tí a ṣe àfarawé rẹ̀ láti ọwọ́ DATUM Technology Group. Ó ń ṣiṣẹ́ nínú aṣàwákiri rẹ tàbí app Windows. Kì í ṣe kernel gidi, kò sì lè ṣiṣẹ́ àwọn ètò Linux tàbí Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology,app,kernel",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1788,8 +1788,8 @@
   {
    "pack": "yo",
    "key": "lic_4",
-   "value": "3. ORION ń bá íńtánẹ́ẹ̀tì sọ̀rọ̀ nígbà tí o bá ṣí app ilé-iṣẹ́ kan, tí o ṣàyẹ̀wò àwọn ìmúdójúìwọ̀n, tàbí tí o bá lo iṣẹ́ ọ̀rọ̀ aṣàwákiri. Kò ń tọpinpin rẹ.",
-   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "value": "3. ORBIT ń bá íńtánẹ́ẹ̀tì sọ̀rọ̀ nígbà tí o bá ṣí app ilé-iṣẹ́ kan, tí o ṣàyẹ̀wò àwọn ìmúdójúìwọ̀n, tàbí tí o bá lo iṣẹ́ ọ̀rọ̀ aṣàwákiri. Kò ń tọpinpin rẹ.",
+   "english_source": "3. ORBIT contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
    "english_word": "app",
    "kind": "inside",
    "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
@@ -1815,8 +1815,8 @@
   {
    "pack": "zu",
    "key": "lic_2",
-   "value": "1. I-ORION iwuhlelo lokusebenza olulingisiwe olwenziwe yi-DATUM Technology Group. Isebenza ngaphakathi kwesiphequluli sakho noma uhlelo lwe-Windows. Akuyona i-kernel yangempela futhi ayikwazi ukusebenzisa izinhlelo ze-Linux noma ze-Windows.",
-   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "value": "1. I-ORBIT iwuhlelo lokusebenza olulingisiwe olwenziwe yi-DATUM Technology Group. Isebenza ngaphakathi kwesiphequluli sakho noma uhlelo lwe-Windows. Akuyona i-kernel yangempela futhi ayikwazi ukusebenzisa izinhlelo ze-Linux noma ze-Windows.",
+   "english_source": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "english_word": "Group,Technology",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"

@@ -1,7 +1,7 @@
 {
- "_what": "Every name here is a Latin word and stays a Latin word in every pack, in every language. A pack that renders ORION as オリオン, DATUM as 日付 or 基準値, or LUCID as LUCIDE has shipped a different product, because the name is the brand and a translated name is a second product. This file is the one list: tools/check-tree.mjs gate 32 reads it, and a lane adds a term here rather than teaching another check its own copy.",
- "_rule": "For a cell whose English carries a term as a whole word, the translation must contain that same term, unchanged and in Latin letters. A case ending attached to the name is allowed (fi ORIONiin, cs ORIONu, am ORIONን) because the name itself is untouched. A cell whose English is the bare name must come back as the bare name: an inflected bare label (it ORIONE, eo ORIONO, fr LUCIDE) is the name rewritten, and fails.",
- "_not_terms": "Compound forms need no entry of their own: DATUM TECHNOLOGY GROUP, DATUM HQ, ORION OS and LUCID AI are each covered by their first word, and the rest of the line localises. APK is a format, not a name, and stays out.",
+ "_what": "Every name here is a Latin word and stays a Latin word in every pack, in every language. A pack that renders ORBIT as オリオン, DATUM as 日付 or 基準値, or LUCID as LUCIDE has shipped a different product, because the name is the brand and a translated name is a second product. This file is the one list: tools/check-tree.mjs gate 32 reads it, and a lane adds a term here rather than teaching another check its own copy.",
+ "_rule": "For a cell whose English carries a term as a whole word, the translation must contain that same term, unchanged and in Latin letters. A case ending attached to the name is allowed (fi ORBITiin, cs ORBITu, am ORBITን) because the name itself is untouched. A cell whose English is the bare name must come back as the bare name: an inflected bare label (it ORBITE, eo ORBITO, fr LUCIDE) is the name rewritten, and fails.",
+ "_not_terms": "Compound forms need no entry of their own: DATUM TECHNOLOGY GROUP, DATUM HQ, ORBIT OS and LUCID AI are each covered by their first word, and the rest of the line localises. APK is a format, not a name, and stays out.",
  "_mirror": "aethon-desktop carries the same names in tools/release/i18n-invariant-tokens.json for the product trees (prism, cortex, forge-site). Adding a name means adding it in both files; they are two repos and cannot read each other at check time.",
  "terms": [
   {
@@ -10,7 +10,7 @@
    "note": "the company and the platform"
   },
   {
-   "name": "ORION",
+   "name": "ORBIT",
    "kind": "product",
    "note": "the OS and its desktop"
   },

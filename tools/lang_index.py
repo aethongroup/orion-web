@@ -108,12 +108,12 @@ def latin_script(d):
                 other += 1
     return latin >= other
 
-# A brand or platform token is not a word to translate: a pack that writes ORION because ORION is the
+# A brand or platform token is not a word to translate: a pack that writes ORBIT because ORBIT is the
 # product's name has translated everything there was to translate. So compare the two values with the
 # tokens stripped out of both, and count the pair as done when the remainder is equal - a value that
 # differs from English only by carrying the same brand tokens is not a gap. This is a rule, not a list
 # of exceptions: it holds for every pack, every token, and it cannot drift out of date.
-TOKENS = ('ORION', 'LUCID', 'DATUM', 'AETHON', 'CORTEX', 'ASTRA', 'IDENT', 'SENTRIX', 'PRISM', 'FORGE', 'EON', 'PID', 'C')
+TOKENS = ('ORBIT', 'LUCID', 'DATUM', 'AETHON', 'CORTEX', 'ASTRA', 'IDENT', 'SENTRIX', 'PRISM', 'FORGE', 'EON', 'PID', 'C')
 def tokenless(v):
     out = v
     hit = False

@@ -36,7 +36,7 @@ def call(prompt, key):
 
 EXEMPT_FILE = os.path.join(ROOT, 'tools', 'latin-exemptions.json')
 BASE_FILE = os.path.join(ROOT, 'tools', 'latin-leak-baseline.json')
-ALWAYS = ['ORION', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE']
+ALWAYS = ['ORBIT', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE']
 SLOT = re.compile(r'<[^<>]{1,40}>')
 PATH = re.compile(r'~?/[^\s]*')
 TOKEN = re.compile(r'[A-Za-z][A-Za-z0-9_.:/-]{1,}')
@@ -106,7 +106,7 @@ def main():
                     'Every word must be in that language: do not leave any English word inside the translation, '
                     'including technical words like shell, wake, lock, help, dock, store, files, notes, terminal, mark. '
                     'If a term has no direct word, describe it in that language instead of keeping the English. '
-                    'The only Latin letters allowed are the product names ORION, DATUM, LUCID, placeholders like {v1}, '
+                    'The only Latin letters allowed are the product names ORBIT, DATUM, LUCID, placeholders like {v1}, '
                     'file paths, file extensions, units and keyboard shortcuts. '
                     'Return JSON only, an object with the single key "' + k + '" and the translated string.\n\n'
                     + json.dumps({k: src}, ensure_ascii=False)

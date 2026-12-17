@@ -3,7 +3,7 @@
  *
  * A Pages site answers /api/<name> with functions/api/<name>.js. When that file is not in the tree the
  * deploy is faithful and the site still answers the path - with the 404 document, text/html, 200-ish
- * looking and wrong, and nothing anywhere reports it. ORION shipped exactly that: index.html posts to
+ * looking and wrong, and nothing anywhere reports it. ORBIT shipped exactly that: index.html posts to
  * /api/apps and functions/api/apps.js has never existed in this repository, so the launch API answered
  * the site's own HTML for as long as the call has been there.
  *

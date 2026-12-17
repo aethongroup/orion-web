@@ -1,4 +1,4 @@
-name: ORION site deploy
+name: ORBIT site deploy
 # Why this workflow lives here now, and why the two headers that say otherwise are wrong.
 #
 # Until 2026-12-11 the ship had to run from aethon-desktop, because orion-web's own Actions could not
@@ -48,7 +48,7 @@ name: ORION site deploy
 # machine.
 #
 # The one push that must not deploy is the ship's own stamp commit. commit-build.sh commits it as
-# ORION <dev@aethongroup.example> after the stamp and the gates, ship.sh pushes it to main, and the
+# ORBIT <dev@aethongroup.example> after the stamp and the gates, ship.sh pushes it to main, and the
 # guard below skips that push by author. Without the guard a ship would trigger a second ship, which
 # would stamp a tree that is already live and push a third commit.
 #
@@ -377,7 +377,7 @@ jobs:
           # nobody knew: on 2026-12-16 the site served v577 while the image pinned v572. The
           # secret below is a token that can reach aethongroup/orion-os (Actions: write there);
           # until it exists this falls back to GITHUB_TOKEN and says so.
-          GH_TOKEN: ${{ secrets.ORION_OS_DISPATCH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.ORBIT_OS_DISPATCH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
           # Not fatal: a dispatch that cannot be sent must not fail a deploy that already
@@ -390,9 +390,9 @@ jobs:
           else
             echo "NOTE: could not dispatch shell-deployed to aethongroup/orion-os; the pin will move at the next re-vendor tick instead - that is a cron of every 20 minutes (orion-os revendor-shell.yml), which GitHub starts 45 to 55 minutes late in practice"
             echo "the API said: ${out}"
-            if [ -z "${ORION_OS_DISPATCH_TOKEN:-}" ]; then
-              echo "and ORION_OS_DISPATCH_TOKEN is not set in this repository, so this used GITHUB_TOKEN, which cannot reach another repository"
-              echo "what that costs is minutes, not correctness: build/build.sh fetches the shell from the live site at build time, and a pin behind the live tip is a refusal (build/build.sh, ORION_ALLOW_STALE_SHELL=1 is the only override)"
+            if [ -z "${ORBIT_OS_DISPATCH_TOKEN:-}" ]; then
+              echo "and ORBIT_OS_DISPATCH_TOKEN is not set in this repository, so this used GITHUB_TOKEN, which cannot reach another repository"
+              echo "what that costs is minutes, not correctness: build/build.sh fetches the shell from the live site at build time, and a pin behind the live tip is a refusal (build/build.sh, ORBIT_ALLOW_STALE_SHELL=1 is the only override)"
             fi
           fi
 

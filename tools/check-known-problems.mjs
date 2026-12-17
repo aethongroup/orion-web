@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* The known-problems register is only worth having if it cannot drift.
  *
- * docs/known-problems.md is the ledger of the recurring problems ORION claims to avoid, mitigate or
+ * docs/known-problems.md is the ledger of the recurring problems ORBIT claims to avoid, mitigate or
  * refuse. This check refuses a row that does not say which of the three it is, or that gives no
  * reason, and it refuses "avoided by design" unless the row names the mechanism that makes it true -
  * a file in this tree, a file and line, or a named check. It also refuses a mechanism that points at

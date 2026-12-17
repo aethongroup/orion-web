@@ -12,7 +12,7 @@
  * arguments it was given, and exits with its status. Every run prints the commit and the sha256 of the
  * script it ran, so a ship log says which revision of the assertion gated it.
  *
- * The path ORION asserts is /probe, not /api/*. functions/probe.js exists for exactly this purpose: it
+ * The path ORBIT asserts is /probe, not /api/*. functions/probe.js exists for exactly this purpose: it
  * answers 200 text/plain "orion-probe-ok", and it can only do that if the Functions bundle is present and
  * being invoked. /api/* is deliberately a JSON 404 on this site (functions/api/[[path]].js explains why),
  * so the shared script - which fails a 404 on purpose - would refuse a correct deployment there. /probe

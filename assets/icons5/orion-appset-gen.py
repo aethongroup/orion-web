@@ -1,12 +1,12 @@
-# The full ORION app set in the number-5 language (chunky body, one solid mass, one cut)
+# The full ORBIT app set in the number-5 language (chunky body, one solid mass, one cut)
 # App list taken from the live build's own registry (launcher app keys a_*).
 APPS=['files','term','notes','set','mon','calc','about','edit','arc','browse','cam','clock','media','net','pdf','prod','shot','store','view','weather']
 NAME={'files':'Files','term':'Terminal','notes':'Notes','set':'Settings','mon':'System Monitor','calc':'Calculator',
- 'about':'About ORION','edit':'Text Editor','arc':'Archive','browse':'Browser','cam':'Camera','clock':'Clock',
+ 'about':'About ORBIT','edit':'Text Editor','arc':'Archive','browse':'Browser','cam':'Camera','clock':'Clock',
  'media':'Media player','net':'Network','pdf':'PDF viewer','prod':'Product','shot':'Screenshot','store':'Store',
  'view':'Image viewer','weather':'Weather'}
 AR={'files':'ملفات','term':'طرفية','notes':'ملاحظات','set':'إعدادات','mon':'مراقب النظام','calc':'آلة حاسبة',
- 'about':'حول ORION','edit':'محرر النصوص','arc':'أرشيف','browse':'متصفح','cam':'كاميرا','clock':'ساعة',
+ 'about':'حول ORBIT','edit':'محرر النصوص','arc':'أرشيف','browse':'متصفح','cam':'كاميرا','clock':'ساعة',
  'media':'مشغّل الوسائط','net':'شبكة','pdf':'عارض PDF','prod':'المنتج','shot':'لقطة الشاشة','store':'متجر',
  'view':'عارض الصور','weather':'الطقس'}
 # one hue per app: light edge, face, shaded side
@@ -65,7 +65,7 @@ CUT={
  'weather':'M15.2 7a2.5 2.5 0 100 5 2.5 2.5 0 000-5z',
 }
 import math
-# --- About ORION: a flat reading of his four-orb mark (union + dark overlap lenses)
+# --- About ORBIT: a flat reading of his four-orb mark (union + dark overlap lenses)
 R=6.3; _C=8.1; _D=15.9; _MID=(_C+_D)/2
 def _circ(cx,cy,r=R):
     return 'M%.2f %.2fa%.2f %.2f 0 1 0 %.2f 0a%.2f %.2f 0 1 0-%.2f 0z'%(cx-r,cy,r,r,2*r,r,r,2*r)

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Every product in the launcher list must resolve to a real page of its own.
-   This replaces check-framing, which tested that embedded products allow ORION to frame them. Products
+   This replaces check-framing, which tested that embedded products allow ORBIT to frame them. Products
    are no longer embedded - all of them are frame:false - so that guarantee is gone, and a check for
    "nothing is framed" would pass on an empty set, which is exactly how the old one rotted: it found
    zero framed products, printed "no framed products" and exited 0 for as long as it took anyone to look.
@@ -62,7 +62,7 @@ for (const p of list) {
   if (res.status !== 200) { fails.push(`${p.id}: ${p.url} answered ${res.status}`); continue; }
   if (text.length < 200) { fails.push(`${p.id}: ${p.url} answered 200 with ${text.length} bytes - too little to be a page`); continue; }
   if (shellBuild && text.includes(shellBuild)) {
-    fails.push(`${p.id}: ${p.url} serves this shell (${shellBuild}), not the product - the tile would open ORION inside ORION`);
+    fails.push(`${p.id}: ${p.url} serves this shell (${shellBuild}), not the product - the tile would open ORBIT inside ORBIT`);
     continue;
   }
   const landed = (() => { try { return new URL(res.url).host; } catch { return '?'; } })();

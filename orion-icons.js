@@ -1,7 +1,7 @@
-/* ORION icon families - drop-in picker.
+/* ORBIT icon families - drop-in picker.
  *
  * Assets: ./assets/<family>/<app>-<l|d>.svg   (512px, scale down to any size)
- * Three hooks in ORION (see INTEGRATION.md):
+ * Three hooks in ORBIT (see INTEGRATION.md):
  *   appIcon(id)        -> if (window.OrionIcons) return OrionIcons.html(id);
  *   renderSettings(w)  -> OrionIcons.mount(w.querySelector('#iconfam'));
  *   after any setting  -> OrionIcons.onChange = rerender;
@@ -12,7 +12,7 @@
        masters, so it stays sharp at every size. It is the default for a browser that has never
        chosen, and its key is a name rather than a number, so it cannot be read as family 5, which
        is a different set in assets/5 that only the appIcon lane ever drew. */
-    { key: 'orion', name: 'ORION set (this desktop)', note: 'The marks this desktop ships with: shape only, no tile.',
+    { key: 'orion', name: 'ORBIT set (this desktop)', note: 'The marks this desktop ships with: shape only, no tile.',
       ids: ['about','arc','browse','calc','cam','clock','edit','files','media','mon','net','notes','pdf','prod','set','shot','store','term','view','weather'],
       src: function (base, id) { return base + 'icons5/svg/' + id + '-idle' + SVGEXT; } },
     { key: '1',  name: 'Solid gradient glyph',      note: 'One gradient across the glyph itself. No tile behind it.' },
@@ -44,8 +44,8 @@
   var api = {
     families: FAMILIES,
     onChange: null,
-    writeSetting: function (k, v) { save(k, v); },      // ORION swaps in mxset
-    theme: function () {                                  // ORION swaps in its theme test
+    writeSetting: function (k, v) { save(k, v); },      // ORBIT swaps in mxset
+    theme: function () {                                  // ORBIT swaps in its theme test
       var t = store('orion.theme') || store('theme') || '';
       if (/light/.test(t)) return 'l';
       if (document.documentElement.dataset.theme === 'light') return 'l';
@@ -54,7 +54,7 @@
     current: function () {
       var k = store(KEY);
       for (var i = 0; i < FAMILIES.length; i++) if (FAMILIES[i].key === k) return k;
-      /* Shipped default: the ORION set, the marks this desktop draws. A browser that has never chosen
+      /* Shipped default: the ORBIT set, the marks this desktop draws. A browser that has never chosen
          keeps exactly the look it shipped with; choosing another family moves every surface with it,
          which is what the picker has always claimed to do and did not. */
       return 'orion';
@@ -79,7 +79,7 @@
     html: function (id, cls) {
       var f = api.get(api.current());
       var known = f && f.ids ? f.ids.indexOf(id) >= 0 : IDS.indexOf(id) >= 0;
-      if (!known) return '';   // unknown app: let ORION draw its own icon
+      if (!known) return '';   // unknown app: let ORBIT draw its own icon
       return '<img class="' + (cls || 'ico oi') + '" data-app="' + id + '" src="' + api.src(id) + '" alt="" draggable="false">';
     },
     mount: function (host) {

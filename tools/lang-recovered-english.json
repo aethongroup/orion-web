@@ -1,17 +1,17 @@
 {
- "product": "ORION",
+ "product": "ORBIT",
  "purpose": "English text for the 11 keys that 85 of 97 packs carry and en.json does not have, recovered from the translations themselves. Reconstructed original, not translation. Not written to en.json: this is for approval.",
  "method": "Read the same key in de, fr, ar, ja and tr. Where all five say the same thing, the English follows them. Where they disagree, the disagreement is recorded in the flags field instead of being settled here.",
  "keys": [
   {
    "key": "lic_1",
-   "recovered": "ORION simulator license, version 1",
-   "evidence": "de 'ORION-Simulatorlizenz, Version 1' | fr 'Licence simulateur ORION, version 1' | ar 'رخصة محاكاة ORION، الإصدار 1' | ja 'ORION シミュレーター ライセンス、バージョン 1' | tr 'ORION simülatör lisansı, sürüm 1'",
+   "recovered": "ORBIT simulator license, version 1",
+   "evidence": "de 'ORBIT-Simulatorlizenz, Version 1' | fr 'Licence simulateur ORBIT, version 1' | ar 'رخصة محاكاة ORBIT، الإصدار 1' | ja 'ORBIT シミュレーター ライセンス、バージョン 1' | tr 'ORBIT simülatör lisansı, sürüm 1'",
    "flags": "none"
   },
   {
    "key": "lic_2",
-   "recovered": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "recovered": "1. ORBIT is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
    "evidence": "all five agree clause by clause; de 'simuliertes Betriebssystem', fr 'système d'exploitation simulé', ar 'نظام تشغيل محاكى', ja 'シミュレートされたオペレーティング システム', tr 'simüle edilmiş bir işletim sistemi'",
    "flags": "none"
   },
@@ -23,7 +23,7 @@
   },
   {
    "key": "lic_4",
-   "recovered": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "recovered": "3. ORBIT contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
    "evidence": "de 'Browser-Sprachdienst' | fr 'service vocal de navigateur' | ar 'خدمة الكلام في المتصفح' | ja 'ブラウザの音声サービス' | tr 'tarayıcı konuşma hizmeti'; all five also agree on 'does not track you'",
    "flags": "none"
   },
@@ -35,8 +35,8 @@
   },
   {
    "key": "lic_6",
-   "recovered": "5. You can erase everything at any time from Settings, Reset ORION.",
-   "evidence": "de 'über „Einstellungen“ und „ORION zurücksetzen“' | fr 'depuis Paramètres, Réinitialiser ORION' | ar 'من الإعدادات، أو إعادة ضبط ORION' | ja '[設定]、[ORION のリセット]' | tr 'Ayarlar, ORION'u Sıfırla'; the two menu labels are the app's own controls, which is why the mk and am packs carry them in English",
+   "recovered": "5. You can erase everything at any time from Settings, Reset ORBIT.",
+   "evidence": "de 'über „Einstellungen“ und „ORBIT zurücksetzen“' | fr 'depuis Paramètres, Réinitialiser ORBIT' | ar 'من الإعدادات، أو إعادة ضبط ORBIT' | ja '[設定]、[ORBIT のリセット]' | tr 'Ayarlar, ORBIT'u Sıfırla'; the two menu labels are the app's own controls, which is why the mk and am packs carry them in English",
    "flags": "none"
   },
   {
@@ -71,6 +71,6 @@
   }
  ],
  "other_finding": {
-  "note": "The same run shows 14 English keys that no pack carries at all, so nothing is translated for them: ap_advanced, ap_all_sixteen, ap_glass, ap_grouping, ap_orion_window, ap_show_fewer, ap_start_from, ap_taskbar_position, ap_taskbar_skin, ap_window_interior, boot_load, boot_merge, boot_ready, perm_https. Not touched, reported only."
+  "note": "The same run shows 14 English keys that no pack carries at all, so nothing is translated for them: ap_advanced, ap_all_sixteen, ap_glass, ap_grouping, ap_orbit_window, ap_show_fewer, ap_start_from, ap_taskbar_position, ap_taskbar_skin, ap_window_interior, boot_load, boot_merge, boot_ready, perm_https. Not touched, reported only."
  }
 }

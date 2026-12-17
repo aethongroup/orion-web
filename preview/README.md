@@ -61,7 +61,7 @@ attachment on a phone with no network and no sibling files. Rebuild it after cha
 - Wiring to the app registry in `apps.d/`; the app list here is a local table.
 - The window contents are a placeholder sentence, not a real app surface.
 - Verified at 1440x900, 1366x768 and 390x844 by rendering with headless Chrome.
-  390 is a safety check only: ORION OS is computer-only.
+  390 is a safety check only: ORBIT OS is computer-only.
 
 ## License note
 

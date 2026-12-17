@@ -63,7 +63,7 @@ for (let i = 0; i < argv.length; i++) {
 }
 if (!opt.packs || !opt.base) { console.error('lang-english-survivors: --packs and --base are required'); process.exit(2); }
 
-const DEFAULT_BRANDS = ['ORION', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE'];
+const DEFAULT_BRANDS = ['ORBIT', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE'];
 const brandSet = new Set([...DEFAULT_BRANDS, ...opt.brands].map((s) => s.toLowerCase()));
 
 const base = JSON.parse(readFileSync(opt.base, 'utf8'));
@@ -106,7 +106,7 @@ if (!keys.length) { console.error('lang-english-survivors: no keys selected (use
      {token, reason}             a literal printed the same in every language - a key name, an abbreviation.
    The list is read out in the output, never silently subtracted: an allowance nobody can see is the same
    failure as a fallback nobody can see. */
-// Tokens compare on letters only, so "ORION." and "orion" are the same token and a trailing period
+// Tokens compare on letters only, so "ORBIT." and "orion" are the same token and a trailing period
 // cannot smuggle a brand past the exemption.
 const normTok = (t) => t.replace(/[^A-Za-z]/g, '').toLowerCase();
 let allow = [];
@@ -121,7 +121,7 @@ const allowAny = new Set(allow.filter((a) => !a.lang || !a.key).map((a) => normT
 
 // A placeholder slot, a path and a code span are not prose: they are the same scrubs the leak scan uses,
 // so a translated sentence whose only Latin is a path is not reported as untranslated.
-const PHRASES = ['DATUM Technology Group', 'ORION', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE', ...opt.brands];
+const PHRASES = ['DATUM Technology Group', 'ORBIT', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE', ...opt.brands];
 // Order matters: a URL is scrubbed before a path, or the path rule eats "//host/path" first and leaves the
 // scheme behind as a token ("http" was 164 false hits before this). A brand phrase is scrubbed whole, so
 // "DATUM Technology Group" does not leave the ordinary word "technology" looking like a missed translation.

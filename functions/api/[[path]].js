@@ -17,7 +17,7 @@ export async function onRequest(context) {
     error: 'not_here',
     path: url.pathname,
     detail:
-      'This site has no API. /api/apps and /api/health are served by the installed ORION host ' +
+      'This site has no API. /api/apps and /api/health are served by the installed ORBIT host ' +
       '(orion_host.py) when the shell runs on a device, not by the web page. /api/chat belongs to LUCID ' +
       'at https://lucid-aethon.pages.dev/api/chat.',
   };

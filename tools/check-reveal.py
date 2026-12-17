@@ -15,7 +15,7 @@ desktop, 3 could not measure (no browser, no page) with the reason printed. A 3 
 
 Usage:
     python3 tools/check-reveal.py
-    ORION_CDP_HEADFUL=1 xvfb-run -a python3 tools/check-reveal.py   # same check, real window
+    ORBIT_CDP_HEADFUL=1 xvfb-run -a python3 tools/check-reveal.py   # same check, real window
 """
 import http.server
 import os

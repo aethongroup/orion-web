@@ -4,7 +4,7 @@
 # The fault this guards, measured on 2026-12-16: tools/ship.sh had two ways to reach the upload. The
 # stamping branch ran every gate. The other one - SKIP_STAMP=1, no build number spent, the bytes unchanged
 # since the last stamp, production merely behind them - went from the stamp's exit 3 straight to the
-# upload. ORION deploy run 49785762752 is that branch: 513 lines of log and not one provenance line, over a
+# upload. ORBIT deploy run 49785762752 is that branch: 513 lines of log and not one provenance line, over a
 # tree that carried 22 provenance violations. A deploy that ships unchanged bytes ran no gates, and said
 # nothing about it.
 #

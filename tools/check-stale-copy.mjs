@@ -5,7 +5,7 @@
  * profile's orion.v1 and reloads into a Guest desktop, so both claims were false, and 97 packs still carry
  * the false sentence in their own language. Nothing in the tree can see that: check-tree measures English
  * left inside a translated string, and a translated sentence that says the wrong thing contains no English
- * at all. The first version of the corrected copy named ORION, which made check-tree demand that token in
+ * at all. The first version of the corrected copy named ORBIT, which made check-tree demand that token in
  * every pack and so held the fill open; the final copy names no product token, so the tree goes green with
  * the old sentence still shipping. That is the shape of defect this file exists to stop: a green gate over
  * a false string.

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Every /api/* path on a deployed Pages site must answer as an API, not as a document.
  *
- * Why this exists: on 2026-12-10 the ORION site answered /api/apps, /api/health and /api/chat with Pages'
+ * Why this exists: on 2026-12-10 the ORBIT site answered /api/apps, /api/health and /api/chat with Pages'
  * own 404 document - text/html, 762 bytes, opening <!doctype html - on five deploys in a row, while the
  * page itself calls /api/apps. A caller cannot tell that from a broken endpoint, and nothing in the
  * deploy path looked. This reads the live deployment back and fails when a path answers HTML, 5xx, or

@@ -27,14 +27,14 @@ const listed = new Set([...m[1].matchAll(/'([^']+)'\s*:\s*1/g)].map((x) => x[1])
 
 let registry = { programs: [] };
 try { registry = JSON.parse(read('apps.d/registry.json')); } catch { /* the gate says so below */ }
-/* Programs ORION draws itself never reach the mark path: the page asks OrionIcons first, and only an id
+/* Programs ORBIT draws itself never reach the mark path: the page asks OrionIcons first, and only an id
    it does not know falls through to assets/progs. So the list to hold equal is the registry minus the ids
-   orion-icons.js carries - otherwise the four ORION products in the registry would read as missing marks
+   orion-icons.js carries - otherwise the four ORBIT products in the registry would read as missing marks
    when they are drawn from a different family entirely. */
 const icons = read('orion-icons.js');
 const idm = /var IDS\s*=\s*\[([^\]]*)\]/.exec(icons);
 if (!idm) {
-  console.error('check-prog-marks: orion-icons.js has no IDS list, so the gate cannot tell which programs ORION draws itself.');
+  console.error('check-prog-marks: orion-icons.js has no IDS list, so the gate cannot tell which programs ORBIT draws itself.');
   process.exit(1);
 }
 const own = new Set([...idm[1].matchAll(/'([^']+)'/g)].map((x) => x[1]));

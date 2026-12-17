@@ -121,7 +121,7 @@ if (v.build !== build) fails.push(`production build ${v.build} != tree ${build} 
 
 // Subject check. Bytes can be right while the thing you are looking at is not the app: a stale
 // deployment behind the alias, a redirect to a holding page, an error page served with 200. Every
-// finding that quotes this run depends on the page being ORION's page, so assert that here and fail
+// finding that quotes this run depends on the page being ORBIT's page, so assert that here and fail
 // rather than describe whatever answered.
 function subjectProblems(label, finalUrl, html) {
   const out = [];
@@ -129,7 +129,7 @@ function subjectProblems(label, finalUrl, html) {
   let gotHost = '';
   try { gotHost = new URL(finalUrl).host; } catch (e) { gotHost = '(unreadable url)'; }
   if (gotHost !== wantHost) out.push(`${label}: answered from ${gotHost}, not ${wantHost} - wrong subject`);
-  if (!/<title>\s*ORION\b/i.test(html)) out.push(`${label}: no ORION <title> - wrong subject`);
+  if (!/<title>\s*ORBIT\b/i.test(html)) out.push(`${label}: no ORBIT <title> - wrong subject`);
   if (!/id="desktop"/.test(html)) out.push(`${label}: no #desktop element - wrong subject`);
   if (!html.includes(build)) out.push(`${label}: page does not carry ${build} - wrong subject`);
   return out;
@@ -137,8 +137,8 @@ function subjectProblems(label, finalUrl, html) {
 
 if (process.argv.includes('--selftest')) {
   const control = subjectProblems('control', prodUrl + '/', '<html><head><title>Launcher</title></head><body><div id="home"></div></body></html>');
-  if (!control.length) { console.error('verify-live FAILED: the subject check did not fire on a page that is not ORION'); process.exit(1); }
-  console.log('verify-live selftest: ok (the subject check rejects a page that is not ORION, ' + control.length + ' reasons)');
+  if (!control.length) { console.error('verify-live FAILED: the subject check did not fire on a page that is not ORBIT'); process.exit(1); }
+  console.log('verify-live selftest: ok (the subject check rejects a page that is not ORBIT, ' + control.length + ' reasons)');
   process.exit(0);
 }
 

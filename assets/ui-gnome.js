@@ -1,5 +1,5 @@
 /* ============================================================================
-   ORION — GNOME interface behaviour.
+   ORBIT — GNOME interface behaviour.
 
    Only ever runs while <html data-ui="linux">. Two things a sheet cannot do:
    the clock GNOME writes ("Oct 29 11:10 AM"), and the workspace strip above

@@ -81,7 +81,7 @@ for (const f of ['orion-mark.png', 'orion-bar-glyph-96.png', 'favicon-32.png', '
 //    thing the first frame can draw, and a passed path would silently override it.
 const openTag = html.match(/<script[^>]*orion-open\.js[^>]*>/);
 if (openTag && /data-mark/.test(openTag[0])) fails.push('the opening-screen script tag passes data-mark - the embedded mark is then dead code');
-if (/ORIONOpen\.play\(\s*\{[^}]*mark\s*:/.test(html)) fails.push('an ORIONOpen.play() call site passes a mark path');
+if (/ORBITOpen\.play\(\s*\{[^}]*mark\s*:/.test(html)) fails.push('an ORBITOpen.play() call site passes a mark path');
 const openJs = readFileSync(join(root, 'orion-open.js'), 'utf8');
 if (!/var THUMB = 'data:image\/webp;base64,/.test(openJs)) fails.push('orion-open.js has no embedded mark constant');
 //    the app must report its own "up" instant, and the opening screen must hide on that report:
@@ -205,9 +205,9 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
 
 // 12. our product names stay Latin in every language, and the old company name stays gone.
 //     The English is what people edit; the translations are what nobody looks at, so a pipeline that
-//     transliterates ORION into another script ships a wrong brand in 97 languages at once.
+//     transliterates ORBIT into another script ships a wrong brand in 97 languages at once.
 {
-  const BRANDS = ['ORION','CORTEX','PRISM','EON','SENTRIX','LUCID','FORGE','REDLINE','DATUM'];
+  const BRANDS = ['ORBIT','CORTEX','PRISM','EON','SENTRIX','LUCID','FORGE','REDLINE','DATUM'];
   const en = JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'));
   for (const fn of readdirSync(join(root, 'lang'))) {
     if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
@@ -294,7 +294,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
 //     byte-identical to its English key is almost certainly untranslated, and the script rules cannot see
 //     it because Latin is always allowed. Known ones live in a baseline that must shrink, not grow.
 {
-  const BRANDS = ['ORION','CORTEX','PRISM','EON','SENTRIX','LUCID','FORGE','REDLINE','DATUM'];
+  const BRANDS = ['ORBIT','CORTEX','PRISM','EON','SENTRIX','LUCID','FORGE','REDLINE','DATUM'];
   // OS names are proper nouns too: the licence sentence names Windows, and a pack that keeps it is not
   // untranslated, it is correct.
   const OSNAMES = ['Windows','Linux','macOS','Android','iOS'];
@@ -818,7 +818,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
 // 16b. a pack that carries the English word itself is claiming a language it is not speaking. A count
 //      per pack, with a ceiling that only falls: 2,055 rows across 96 packs, sn 248 and ceb 159 among
 //      them. Not a failure on its own, because a loanword and an untranslated word look identical to a
-//      machine (ORION, OK, PID, Data in Afrikaans), and an allowlist for those becomes a rubber stamp.
+//      machine (ORBIT, OK, PID, Data in Afrikaans), and an allowlist for those becomes a rubber stamp.
 {
   let cel = null;
   try { cel = JSON.parse(readFileSync(join(root, 'tools', 'english-identical-ceiling.json'), 'utf8')); } catch (e) { cel = null; }
@@ -1010,17 +1010,17 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   ]) if (!html.includes(frag)) fails.push('index.html no longer carries ' + why + ' (' + frag + ')');
 }
 
-// 27. the DATUM account control is drawn by the shared host script and brings its own size. ORION may
+// 27. the DATUM account control is drawn by the shared host script and brings its own size. ORBIT may
 //     set the space around it, but a height on the control itself squeezes it: it shipped at 34 wide
 //     and 30 tall for a while, which is not the square the control asks for.
 {
   const rules = [...html.matchAll(/\.da-host \.datum-account-btn\{([^}]*)\}/g)];
   if (!rules.length) fails.push('index.html no longer styles the shared account control host (.da-host .datum-account-btn)');
   for (const r of rules) {
-    // A fixed length is the defect (34 wide, 30 tall). A relative height inside ORION's own tile is
+    // A fixed length is the defect (34 wide, 30 tall). A relative height inside ORBIT's own tile is
     // the tile sizing the control, which is what the dock wants.
     const fixed = r[1].match(/(^|;)\s*height\s*:\s*[\d.]+(px|rem|em|pt|vh|vw)/);
-    if (fixed) fails.push('ORION sets a fixed height on the shared account control (' + r[1].trim() + ') - the control brings its own, and overriding it makes the box 34x30');
+    if (fixed) fails.push('ORBIT sets a fixed height on the shared account control (' + r[1].trim() + ') - the control brings its own, and overriding it makes the box 34x30');
   }
 }
 
@@ -1078,7 +1078,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
 {
   try {
     const ex = JSON.parse(readFileSync(join(root, 'tools', 'latin-exemptions.json'), 'utf8'));
-    const always = ['ORION', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE'];
+    const always = ['ORBIT', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE'];
     const exempt = new Set(always);
     for (const c of Object.values(ex.classes || {})) for (const tk of (c.tokens || [])) exempt.add(tk);
     const exemptLower = new Set([...exempt].map((tk) => tk.toLowerCase()));
@@ -1513,11 +1513,11 @@ try {
   else console.log('check-tree: placeholder parity - ' + checked + ' cells, every placeholder survives unchanged');
 }
 // 32. Brand terms stay Latin. He named these products himself, so the name is the brand and a translated
-//     name is a different product: ORION is not オリオン, DATUM is not 日付 or 基準値, and LUCID is not
+//     name is a different product: ORBIT is not オリオン, DATUM is not 日付 or 基準値, and LUCID is not
 //     LUCIDE. The list lives in one file, tools/brand-terms.json, so a lane adds a term in one place
 //     instead of teaching another check its own copy. A case ending attached to the name passes (fi
-//     ORIONiin, cs ORIONu, am ORIONን) because the name itself is untouched; a bare label that comes back
-//     inflected (it ORIONE, eo ORIONO) does not, because that is the name rewritten. No baseline: a name
+//     ORBITiin, cs ORBITu, am ORBITን) because the name itself is untouched; a bare label that comes back
+//     inflected (it ORBITE, eo ORBITO) does not, because that is the name rewritten. No baseline: a name
 //     translated into another script is not a debt to pay down later, it is a shipped defect.
 {
   const dir = join(root, 'lang');
@@ -1557,7 +1557,7 @@ if (fails.length) {
 }
 console.log(`check-tree: ok (${blocks.length} inline scripts parse, build ${build}, assets present)`);
 // 27. A gate that has to be dispatched by hand is a gate that stops existing the moment the person who
-//     dispatched it moves on. The ORION origin migration gate (aethon-desktop, android-migration-gate.yml)
+//     dispatched it moves on. The ORBIT origin migration gate (aethon-desktop, android-migration-gate.yml)
 //     went red twice on 2026-12-08, at "Install, migrate, read back", and then nothing ran it for a day
 //     while main kept moving. The question it answers - did the move from file:// to https carry the
 //     user's saved settings across - stayed unanswered not because the answer was hard but because

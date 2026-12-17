@@ -256,7 +256,7 @@
    ]
   },
   "product_and_feature_names": {
-   "reason": "ORION's own feature and surface names, and the OS name Windows in the licence sentence: they read the same in every language.",
+   "reason": "ORBIT's own feature and surface names, and the OS name Windows in the licence sentence: they read the same in every language.",
    "tokens": [
     "Notes",
     "Duotone",
@@ -282,11 +282,11 @@
    ]
   },
   "punctuated_brand_forms": {
-   "reason": "The brand with the punctuation the sentence attaches to it; the whole-token matcher sees ORION- and ORION. as different tokens from ORION.",
+   "reason": "The brand with the punctuation the sentence attaches to it; the whole-token matcher sees ORBIT- and ORBIT. as different tokens from ORBIT.",
    "tokens": [
-    "ORION-",
-    "ORION.",
-    "ORION...",
+    "ORBIT-",
+    "ORBIT.",
+    "ORBIT...",
     "LUCID.",
     "LUCID-",
     "LUCID:"

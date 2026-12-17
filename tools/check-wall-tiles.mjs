@@ -100,14 +100,14 @@ for (const theme of themes) {
   await send('Page.navigate', { url });
   let ready = false;
   for (let i = 0; i < 120; i++) {
-    const v = await ev("(typeof window.ORION==='object'&&typeof openSettings==='function'&&!!document.querySelector('#desktop'))");
+    const v = await ev("(typeof window.ORBIT==='object'&&typeof openSettings==='function'&&!!document.querySelector('#desktop'))");
     if (v === true) { ready = true; break; }
     await sleep(250);
   }
   if (!ready) { failures.push(`${theme}: the shell never reached the desktop`); continue; }
   let opened = false;
   for (let i = 0; i < 60; i++) {
-    const v = await ev("(function(){try{window.ORION.openSettings('wall')}catch(e){}return !!document.querySelector('[data-row=\"wall\"] .wls3')})()");
+    const v = await ev("(function(){try{window.ORBIT.openSettings('wall')}catch(e){}return !!document.querySelector('[data-row=\"wall\"] .wls3')})()");
     if (v === true) { opened = true; break; }
     await sleep(250);
   }

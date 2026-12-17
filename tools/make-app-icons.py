@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate ORION's own app icons from orion-mark.png, shape only on transparency.
+"""Regenerate ORBIT's own app icons from orion-mark.png, shape only on transparency.
 
 The user's rule (7 December): icons are the shape alone on transparency, no
 background square, in every list, dock, taskbar, launcher and PWA icon, with

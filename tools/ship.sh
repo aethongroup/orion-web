@@ -178,7 +178,7 @@ trap 'RC=$?; if [ "$RC" != 0 ]; then beat "failed exit $RC"; fi' EXIT
 # local clash check cannot see the other lane until its push lands, so the ordering is what closes it:
 # stamp, gate, commit, PUSH, and only then deploy. A push that loses the race throws the stamp away and
 # takes the number the winner left, which is cheap because at that point nothing is live.
-PUSH_TRIES=${ORION_PUSH_TRIES:-3}
+PUSH_TRIES=${ORBIT_PUSH_TRIES:-3}
 _attempt=1
 # The gates, in one function, because there are two ways to reach the upload and both must pass them.
 #
@@ -406,7 +406,7 @@ else
   git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
 fi
 # Exit 3 from the stamp means there was nothing to do: these exact bytes are already deployed, so this run
-# has no work. That is a skip, not a failure - the site is right and only the run is empty (ORION deploy
+# has no work. That is a skip, not a failure - the site is right and only the run is empty (ORBIT deploy
 # 49162289174 went red after its tree had already shipped, because two pushes landed inside one deploy and
 # the older run shipped both). Exit 0 here, with the sentence already on stderr, so the run is green and the
 # log says why. A stamp that refuses for any other reason still exits 1 and still stops the ship.
@@ -580,7 +580,7 @@ else
   # and this attempt's values are about to be thrown away anyway; the ledger entries on the other side are
   # re-read by stamp-build from the pushed ref, so nothing is lost by preferring ours in the merge.
   git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
-  if ! git -c user.name=ORION -c user.email=dev@aethongroup.example merge -q -X ours --no-edit refs/remotes/origin/main; then
+  if ! git -c user.name=ORBIT -c user.email=dev@aethongroup.example merge -q -X ours --no-edit refs/remotes/origin/main; then
     echo "ship: the rejected push left a tree that could not be brought onto the remote's tip automatically, so this run stops here." >&2
     echo "ship: nothing was deployed. Resolve it by hand and ship again." >&2
     beat "failed: merge after a rejected push"

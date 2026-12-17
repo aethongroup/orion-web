@@ -43,7 +43,7 @@ def tokens(s):
 # to its English key in a non-Latin pack is not a translation, and a Latin word left inside an otherwise
 # translated sentence is a leak. Without this, a fill pass re-adds exactly the strings the leak ratchet
 # just made us withdraw, and the two run forever.
-ALWAYS = {'ORION', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE'}
+ALWAYS = {'ORBIT', 'DATUM', 'CORTEX', 'LUCID', 'PRISM', 'SENTRIX', 'EON', 'FORGE', 'REDLINE'}
 _SLOT = re.compile(r'<[^<>]{1,40}>')
 _PATH = re.compile(r'~?/[^\s]*')
 _CODE = re.compile(r'`[^`]{1,60}`')
@@ -109,7 +109,7 @@ def main():
             f'Translate the values of this JSON object from English into {name}. '
             'Return only a JSON object with exactly the same keys, values translated. '
             'Rules: keep every placeholder token exactly as it appears, including {v1}, {v2}, {name}, %s; '
-            'never translate or alter product names ORION, AETHON, DATUM, LUCID, PRISM, CORTEX, EON, Forge; '
+            'never translate or alter product names ORBIT, AETHON, DATUM, LUCID, PRISM, CORTEX, EON, Forge; '
             # App names are translated, not carried: Arabic already renders Files as الملفات, so an
             # English word left inside a translated sentence is a leak the Latin ratchet catches and a
             # user reads as a broken language. Name the ones that kept coming back.

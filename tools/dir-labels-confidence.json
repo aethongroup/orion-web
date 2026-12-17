@@ -1,6 +1,6 @@
 {
  "source": "tools/dir-labels-source.csv - 490 values across 98 languages, hand-written by the language agent, one row per language with a confidence column and a note.",
- "rule": "A name here is a best-effort native word unless a native reader has confirmed it. The 23 unconfirmed languages ship, because English is certainly wrong and a best-effort native word is probably right, and they stay listed here so a later native pass can find them: nothing in this file may ever be read as verified. The loans are the languages that keep the loanword itself, and ORION's own word wins where it already has one.",
+ "rule": "A name here is a best-effort native word unless a native reader has confirmed it. The 23 unconfirmed languages ship, because English is certainly wrong and a best-effort native word is probably right, and they stay listed here so a later native pass can find them: nothing in this file may ever be read as verified. The loans are the languages that keep the loanword itself, and ORBIT's own word wins where it already has one.",
  "unconfirmed": [
   "ceb",
   "eo",
@@ -76,7 +76,7 @@
    "key": "dir_videos",
    "pack": "الفيديوهات",
    "csv": "مقاطع الفيديو",
-   "reason": "ORION already names Videos this way in lang/ar.json. Consistency inside the product beats matching an external OS, so the pack's word wins and the CSV value is recorded here rather than landed."
+   "reason": "ORBIT already names Videos this way in lang/ar.json. Consistency inside the product beats matching an external OS, so the pack's word wins and the CSV value is recorded here rather than landed."
   },
   {
    "lang": "ku",

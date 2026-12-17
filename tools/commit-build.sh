@@ -28,7 +28,7 @@ node tools/check-stamp-pair.mjs || {
 }
 git add -A
 if git diff --cached --quiet; then echo "commit-build: nothing new for $BUILD"; exit 0; fi
-git -c user.name="ORION" -c user.email="dev@aethongroup.example" commit -q -m "$BUILD"
+git -c user.name="ORBIT" -c user.email="dev@aethongroup.example" commit -q -m "$BUILD"
 echo "commit-build: $(git log --oneline -1)"
 
 # Every ship gets a tag, so a pin can name something a person can resolve without fetching a live page.

@@ -1,7 +1,7 @@
 /* Subject assertion for every screenshot gate on the web.
 
    A picture of the wrong thing is worse than a failed gate, because the picture gets quoted as
-   evidence. Before reading any pixel, assert that the page in front of the camera is ORION, that it
+   evidence. Before reading any pixel, assert that the page in front of the camera is ORBIT, that it
    is the build under test, and that the element the measurement is about is actually there.
 
    Run this in the SAME browser call as the measurement, immediately before the capture, and do not
@@ -21,7 +21,7 @@ window.__subject = async function (expect) {
   if (location.origin !== wantOrigin) problems.push('origin is ' + location.origin + ', not ' + wantOrigin);
 
   var title = document.title || '';
-  if (!/^\s*ORION\b/i.test(title)) problems.push('document title is "' + title + '", not ORION');
+  if (!/^\s*ORBIT\b/i.test(title)) problems.push('document title is "' + title + '", not ORBIT');
 
   if (e.build) {
     var seen = '';

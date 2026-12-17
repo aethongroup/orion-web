@@ -138,7 +138,7 @@ fi
 line="${1:-}"
 [ -n "$line" ] || { echo "COULD-NOT-RUN: no line was given to append"; exit 3; }
 
-git config user.name 'ORION audit'
+git config user.name 'ORBIT audit'
 git config user.email 'build@datumhq.pages.dev'
 
 git fetch -q origin "$branch" "+refs/heads/*:refs/remotes/origin/*"

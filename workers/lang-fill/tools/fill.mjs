@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fill the wholly-English cells of the ORION language packs, one worker call each, through the prover.
+// Fill the wholly-English cells of the ORBIT language packs, one worker call each, through the prover.
 //
 //   node workers/lang-fill/tools/fill.mjs --path <fill path> [--url <address>] [--keys prog_no_registry]
 //        [--allow <file>] [--out <dir>] [--plan] [--max-cells N] [--record workers/lang-fill/deploy.json]

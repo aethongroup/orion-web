@@ -1754,6 +1754,27 @@
    "by": "local",
    "evidence": "local run, not deployed",
    "at": "2026-12-17T16:36:04.962Z"
+  },
+  {
+   "n": 656,
+   "build": "932c9d8452be",
+   "by": "deploy",
+   "evidence": "host build.json read at 2026-12-17T16:51:35.166Z",
+   "at": "2026-12-17T16:51:35.167Z"
+  },
+  {
+   "n": 657,
+   "build": "f6e5902d7728",
+   "by": "deploy",
+   "evidence": "host build.json read at 2026-12-17T16:51:40.363Z",
+   "at": "2026-12-17T16:51:40.363Z"
+  },
+  {
+   "n": 658,
+   "build": "ccea2642eaa6",
+   "by": "deploy",
+   "evidence": "host build.json read at 2026-12-17T16:56:23.501Z",
+   "at": "2026-12-17T16:56:23.502Z"
   }
  ]
 }

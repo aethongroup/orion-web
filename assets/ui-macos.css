@@ -1,5 +1,5 @@
 /* ============================================================================
-   ORION — macOS interface, faithful chrome.
+   ORBIT — macOS interface, faithful chrome.
 
    Scoped to html[data-ui="macos"], so the other six interfaces are untouched.
    Geometry comes from a real macOS screenshot at 1440x900 (2x): menu bar 24,
@@ -164,7 +164,7 @@ html[data-ui="macos"] #mdock .tb-pins{overflow:visible!important;display:flex!im
 /* ---------------------------------------------------------------- windows */
 /* The window is a light macOS surface: the shell's own tokens are remapped
    inside it, so the programs inside inherit macOS paper, ink and accent
-   instead of the dark ORION palette. */
+   instead of the dark ORBIT palette. */
 html[data-ui="macos"] .win{
   border-radius:var(--mac-radius)!important;border:0!important;
   background:#fff!important;color:#1d1d1f!important;

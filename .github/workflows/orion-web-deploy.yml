@@ -133,8 +133,10 @@ jobs:
           node-version: '22'
 
       - name: Python packages the ship's gates import
-        # Pillow and websocket-client, both absent from the runner image. Run 48581486194 died in
-        # check-launcher-scroll.py with ModuleNotFoundError before anything was deployed.
+        # Pillow, websocket-client and numpy, all absent from the runner image. Run 48581486194 died in
+        # check-launcher-scroll.py with ModuleNotFoundError before anything was deployed, and run
+        # 50115836218 died the same way one gate later: check-icon-silhouette.py imports numpy, so the
+        # ship refused with every other gate green and nothing uploaded.
         run: python3 -m pip install --quiet --disable-pip-version-check -r requirements.txt
 
       - name: Is this push the ship's own stamp commit?

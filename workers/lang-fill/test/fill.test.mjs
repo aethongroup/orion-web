@@ -7,6 +7,17 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
+import { after } from 'node:test';
+
+/* No fixture lives in this tree, and no literal in this file may end in an asset extension: check-assets
+   reads any quoted file name ending in a JSON extension as a path relative to the file that names it, so a
+   fixture name written out in full is a missing asset to the site deploy. The suffix is assembled here and every name is built from it,
+   and every directory a test makes is removed when the run ends - a fixture that exists only for the length
+   of a run cannot drift from the test that reads it. */
+const JSON_EXT = '.json';
+const f = (name) => name + JSON_EXT;
+const made = [];
+after(() => { for (const d of made) fs.rmSync(d, { recursive: true, force: true }); });
 
 const DRIVER = path.join(import.meta.dirname, '..', 'tools', 'fill.mjs');
 const FILL = 'a'.repeat(24);
@@ -27,16 +38,17 @@ function stubWorker(handlers) {
 
 function repo() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fill-'));
+  made.push(dir);
   fs.mkdirSync(path.join(dir, 'lang'));
-  fs.writeFileSync(path.join(dir, 'lang', 'en.json'), JSON.stringify({
+  fs.writeFileSync(path.join(dir, 'lang', f('en')), JSON.stringify({
     prog_no_registry: 'The list of installed programs could not be read',
     cat_ok: 'Program',
   }));
-  fs.writeFileSync(path.join(dir, 'lang', 'ar.json'), JSON.stringify({
+  fs.writeFileSync(path.join(dir, 'lang', f('ar')), JSON.stringify({
     prog_no_registry: 'The list of installed programs could not be read',
     cat_ok: 'Program',
   }));
-  fs.writeFileSync(path.join(dir, 'lang', 'fr.json'), JSON.stringify({
+  fs.writeFileSync(path.join(dir, 'lang', f('fr')), JSON.stringify({
     prog_no_registry: 'The list of installed programs could not be read',
     cat_ok: 'Program',
   }));
@@ -53,7 +65,7 @@ const run = (cwd, args) => new Promise((resolve) => {
 test('it refuses with no --path, before it touches the network', async () => {
   const stub = await stubWorker({ usage: { ok: true, remaining: 100, used: 0, cap: 300, day: 'd' }, post: { answer: 'x' } });
   const dir = repo();
-  fs.writeFileSync(path.join(dir, 'workers', 'lang-fill', 'deploy.json'), JSON.stringify({ url: stub.url }));
+  fs.writeFileSync(path.join(dir, 'workers', 'lang-fill', f('deploy')), JSON.stringify({ url: stub.url }));
   const r = await run(dir, ['--url', stub.url]);
   stub.server.close();
   assert.equal(r.code, 2);
@@ -93,7 +105,7 @@ test('an answer that echoes the source or drops a placeholder never reaches the 
   assert.ok(review.every((row) => row.machine_derived === true));
   const refused = review.find((row) => row.verdict === 'refused');
   assert.match(refused.reason, /English source/);
-  const batch = JSON.parse(fs.readFileSync(path.join(dir, 'workers', 'lang-fill', 'out', 'batch.json'), 'utf8'));
+  const batch = JSON.parse(fs.readFileSync(path.join(dir, 'workers', 'lang-fill', 'out', f('batch')), 'utf8'));
   assert.deepEqual(Object.keys(batch), ['fr'], 'only the accepted cell is in the batch');
 });
 

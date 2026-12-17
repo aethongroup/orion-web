@@ -1190,6 +1190,9 @@
   },
   "so": {
    "sp_ph": "the app names in this line (apps, settings, files, notes, windows) are English in the Somali pack and are not translated yet; recorded as a route gap, not fixed"
+  },
+  "my": {
+   "i_read_the_window_in_front_of_yo": "intentional bilingual gloss: the bracketed examples are the literal commands the user types, and the shell parses them in English in every pack"
   }
  }
 }

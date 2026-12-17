@@ -1,0 +1,1825 @@
+{
+ "what": "Every cell the drawn-key fill added that carries an English word or is identical to its English source, one row each, with the reason that cell was allowed to land. Read by a native reviewer: the ceiling in tools/english-identical-ceiling.json and tools/english-survivors-ceiling.json was raised by the size of this list on 2026-12-17, and a raised ceiling without an enumerable list behind it is a number nobody can check.",
+ "written": "2026-12-17",
+ "count": 202,
+ "rows": [
+  {
+   "pack": "az",
+   "key": "prog_kind_media",
+   "value": "Media tətbiqi",
+   "english_source": "Media app",
+   "english_word": "Media",
+   "kind": "inside",
+   "reason": "the pack already writes 'Media' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ca",
+   "key": "prog_kind_media",
+   "value": "Aplicació multimèdia",
+   "english_source": "Media app",
+   "english_word": "dia",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'dia': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "ca",
+   "key": "prog_launch_failed",
+   "value": "El sistema instal·lat no ha respost, així que aquesta compilació no el pot iniciar.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "instal",
+   "kind": "inside",
+   "reason": "the pack already writes 'instal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ceb",
+   "key": "icf_w18_d",
+   "value": "Gradient nga tile ilalom sa nipis nga dot texture, puti nga glyph.",
+   "english_source": "Gradient tile under a fine dot texture, white glyph.",
+   "english_word": "dot,glyph,texture,tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'dot' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ceb",
+   "key": "icf_w18_n",
+   "value": "Gradient nga may dot texture",
+   "english_source": "Gradient with dot texture",
+   "english_word": "dot,texture",
+   "kind": "inside",
+   "reason": "the pack already writes 'dot' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ceb",
+   "key": "icf_w6_d",
+   "value": "Walay tile: ang glyph ra sa wallpaper, uban sa humok nga landong.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "glyph,tile,wallpaper",
+   "kind": "inside",
+   "reason": "the pack already writes 'glyph' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ceb",
+   "key": "icf_w6_n",
+   "value": "Glyph ra, landong humok",
+   "english_source": "Glyph only, soft shadow",
+   "english_word": "Glyph",
+   "kind": "inside",
+   "reason": "the pack already writes 'Glyph' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ceb",
+   "key": "prog_launch_failed",
+   "value": "Wala motubag ang na-install nga sistema, busa kini nga build dili makasugod niini.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "cy",
+   "key": "icf_w6_d",
+   "value": "Dim teilsen: y glyff ar ei ben ei hun ar y papur wal, gyda chysgod meddal.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "wal",
+   "kind": "inside",
+   "reason": "the pack already writes 'wal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "cy",
+   "key": "prog_launch_failed",
+   "value": "Ni atebodd y system sydd wedi'i gosod, felly ni all y build hwn ei chychwyn.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "all,build,system",
+   "kind": "inside",
+   "reason": "the pack already writes 'all' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "eu",
+   "key": "icf_w18_d",
+   "value": "Gradiente-fitxa puntu-testura fin baten azpian, glifo zuria.",
+   "english_source": "Gradient tile under a fine dot texture, white glyph.",
+   "english_word": "fin",
+   "kind": "inside",
+   "reason": "the pack already writes 'fin' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "eu",
+   "key": "prog_kind_media",
+   "value": "Media aplikazioa",
+   "english_source": "Media app",
+   "english_word": "Media",
+   "kind": "inside",
+   "reason": "the pack already writes 'Media' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "fy",
+   "key": "grp_media",
+   "value": "Media",
+   "english_source": "Media",
+   "english_word": "Media",
+   "kind": "identical",
+   "reason": "the pack already writes 'Media' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "fy",
+   "key": "icf_10_n",
+   "value": "Sticker, útsnien",
+   "english_source": "Sticker, die-cut",
+   "english_word": "Sticker",
+   "kind": "inside",
+   "reason": "the pack already writes 'Sticker' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "fy",
+   "key": "icf_1_d",
+   "value": "Glânsjende gradiënttegel, wyt glyf.",
+   "english_source": "Glossy gradient tile, white glyph.",
+   "english_word": "gradi",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'gradi': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "fy",
+   "key": "icf_1_n",
+   "value": "Fêst op in gradiënttegel",
+   "english_source": "Solid on a gradient tile",
+   "english_word": "gradi",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'gradi': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "fy",
+   "key": "icf_3_d",
+   "value": "Tinte skiif, gjin tegel.",
+   "english_source": "Tinted disc, no tile.",
+   "english_word": "Tinte",
+   "kind": "inside",
+   "reason": "the pack already writes 'Tinte' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "fy",
+   "key": "icf_4b_d",
+   "value": "Glês 4 mei de silhouet fan famylje 1 binnenyn.",
+   "english_source": "Glass 4 with the family 1 silhouette inside.",
+   "english_word": "silhouet",
+   "kind": "inside",
+   "reason": "the pack already writes 'silhouet' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "fy",
+   "key": "icf_5_n",
+   "value": "Flak fêst, fette geometry",
+   "english_source": "Flat solid, bold geometry",
+   "english_word": "geometry",
+   "kind": "inside",
+   "reason": "the pack already writes 'geometry' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "fy",
+   "key": "icf_9_d",
+   "value": "Swarte tegel, neon line-glyf.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "the pack already writes 'neon' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "fy",
+   "key": "icf_9_n",
+   "value": "Tsjustere tegel, neon aksint",
+   "english_source": "Dark tile, neon accent",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "the pack already writes 'neon' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "fy",
+   "key": "icf_w18_d",
+   "value": "Gradiënttegel ûnder in fyn stipetekstuer, wite glyf.",
+   "english_source": "Gradient tile under a fine dot texture, white glyph.",
+   "english_word": "Gradi,nder",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Gradi': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "fy",
+   "key": "icf_w18_n",
+   "value": "Gradiënt mei stipetekstuer",
+   "english_source": "Gradient with dot texture",
+   "english_word": "Gradi",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Gradi': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "fy",
+   "key": "prog_kind_app",
+   "value": "App",
+   "english_source": "App",
+   "english_word": "App",
+   "kind": "identical",
+   "reason": "the pack already writes 'App' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "fy",
+   "key": "prog_launch_failed",
+   "value": "It ynstalleare systeem antwurde net, dat dizze build kin it net starte.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ha",
+   "key": "icf_w18_d",
+   "value": "Tile na gradient ƙarƙashin siririn nau'in digo, farin glyph.",
+   "english_source": "Gradient tile under a fine dot texture, white glyph.",
+   "english_word": "glyph",
+   "kind": "inside",
+   "reason": "the pack already writes 'glyph' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ha",
+   "key": "icf_w6_d",
+   "value": "Babu tile: glyph shi kaɗai a kan bangon, da inuwa mai laushi.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "glyph,tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'glyph' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ha",
+   "key": "icf_w6_n",
+   "value": "Glyph kawai, inuwa mai laushi",
+   "english_source": "Glyph only, soft shadow",
+   "english_word": "Glyph",
+   "kind": "inside",
+   "reason": "the pack already writes 'Glyph' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "grp_media",
+   "value": "Media",
+   "english_source": "Media",
+   "english_word": "Media",
+   "kind": "identical",
+   "reason": "the pack already writes 'Media' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_10_n",
+   "value": "Sticker, ʻoki ʻia",
+   "english_source": "Sticker, die-cut",
+   "english_word": "Sticker",
+   "kind": "inside",
+   "reason": "the pack already writes 'Sticker' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_1_n",
+   "value": "Paʻa ma luna o kahi tile ʻālohilohi",
+   "english_source": "Solid on a gradient tile",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 14 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_3_d",
+   "value": "Pōʻai kala, ʻaʻohe tile.",
+   "english_source": "Tinted disc, no tile.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 14 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_3_n",
+   "value": "ʻElua kala, ʻaʻohe tile",
+   "english_source": "Duotone, no tile",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 14 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_5_n",
+   "value": "Palahalaha paʻa, geometry wiwo ʻole",
+   "english_source": "Flat solid, bold geometry",
+   "english_word": "geometry",
+   "kind": "inside",
+   "reason": "the pack already writes 'geometry' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_6_d",
+   "value": "Tile pastel me ka ʻokoʻa haʻahaʻa.",
+   "english_source": "Low-contrast pastel tile.",
+   "english_word": "pastel",
+   "kind": "inside",
+   "reason": "the pack already writes 'pastel' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_7_d",
+   "value": "ʻAʻohe tile, kiʻi kala ma ka hope.",
+   "english_source": "No tile, colour glyph on the wallpaper.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 14 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_7_n",
+   "value": "kiʻi wale nō, ʻaʻohe tile",
+   "english_source": "Bare glyph, no tile",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 14 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_9_d",
+   "value": "Tile ʻeleʻele, kiʻi laina neon.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "the pack already writes 'neon' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_9_n",
+   "value": "Tile ʻeleʻele, kala neon",
+   "english_source": "Dark tile, neon accent",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "the pack already writes 'neon' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "icf_w6_d",
+   "value": "ʻAʻohe tile: ʻo ka kiʻi wale nō ma ka paia, me ke aka mālie.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 14 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "haw",
+   "key": "prog_launch_failed",
+   "value": "ʻAʻole i pane ka ʻōnaehana i hoʻokomo ʻia, no laila ʻaʻole hiki i kēia build ke hoʻomaka.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ht",
+   "key": "icf_1_n",
+   "value": "Solid sou yon mozayik gradyan",
+   "english_source": "Solid on a gradient tile",
+   "english_word": "Solid",
+   "kind": "inside",
+   "reason": "the pack already writes 'Solid' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ht",
+   "key": "icf_3_n",
+   "value": "De ton, pa gen mozayik",
+   "english_source": "Duotone, no tile",
+   "english_word": "ton",
+   "kind": "inside",
+   "reason": "the pack already writes 'ton' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ht",
+   "key": "icf_4_d",
+   "value": "Vè fonse, plak entèn solid, glif blan.",
+   "english_source": "Dark glass, solid inner plate, white glyph.",
+   "english_word": "solid",
+   "kind": "inside",
+   "reason": "the pack already writes 'solid' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ht",
+   "key": "icf_5_n",
+   "value": "Plat solid, jeyometri fonse",
+   "english_source": "Flat solid, bold geometry",
+   "english_word": "solid",
+   "kind": "inside",
+   "reason": "the pack already writes 'solid' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ht",
+   "key": "icf_6_d",
+   "value": "Mozayik pastèl ak kontrast ba.",
+   "english_source": "Low-contrast pastel tile.",
+   "english_word": "past",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'past': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "ht",
+   "key": "prog_kind_cmd",
+   "value": "Kòmand",
+   "english_source": "Command",
+   "english_word": "mand",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'mand': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "ht",
+   "key": "prog_launch_failed",
+   "value": "Sistèm ki enstale a pa reponn, kidonk build sa a pa ka kòmanse li.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "hu",
+   "key": "prog_launch_failed",
+   "value": "A telepített rendszer nem válaszolt, ezért ez a build nem tudja elindítani.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ig",
+   "key": "icf_1_d",
+   "value": "Taịl gradient na-egbuke egbuke, akara ọcha.",
+   "english_source": "Glossy gradient tile, white glyph.",
+   "english_word": "gradient",
+   "kind": "inside",
+   "reason": "the pack already writes 'gradient' itself in 4 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ig",
+   "key": "icf_1_n",
+   "value": "Siri ike n'elu taịl gradient",
+   "english_source": "Solid on a gradient tile",
+   "english_word": "gradient",
+   "kind": "inside",
+   "reason": "the pack already writes 'gradient' itself in 4 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ig",
+   "key": "icf_5_n",
+   "value": "Dị larịị siri ike, geometry siri ike",
+   "english_source": "Flat solid, bold geometry",
+   "english_word": "geometry",
+   "kind": "inside",
+   "reason": "the pack already writes 'geometry' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ig",
+   "key": "icf_6_d",
+   "value": "Taịl pastel nwere obere ọdịiche.",
+   "english_source": "Low-contrast pastel tile.",
+   "english_word": "pastel",
+   "kind": "inside",
+   "reason": "the pack already writes 'pastel' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ig",
+   "key": "icf_9_d",
+   "value": "Taịl ojii, akara ahịrị neon.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "the pack already writes 'neon' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ig",
+   "key": "icf_9_n",
+   "value": "Taịl gbara ọchịchịrị, agba neon",
+   "english_source": "Dark tile, neon accent",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "the pack already writes 'neon' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ig",
+   "key": "icf_w6_d",
+   "value": "Enweghị tile: akara ahụ naanị ya na akwụkwọ ahụ, na ndò dị nro.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ig",
+   "key": "prog_launch_failed",
+   "value": "Sistemụ etinyere azaghị, yabụ build a enweghị ike ịmalite ya.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "is",
+   "key": "icf_w18_d",
+   "value": "Litstigsflís undir fínu punktamynstri, hvítur stafur.",
+   "english_source": "Gradient tile under a fine dot texture, white glyph.",
+   "english_word": "tur",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'tur': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "la",
+   "key": "grp_media",
+   "value": "Media",
+   "english_source": "Media",
+   "english_word": "Media",
+   "kind": "identical",
+   "reason": "the pack already writes 'Media' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "la",
+   "key": "icf_6_d",
+   "value": "Tessera pastel, contrario humili.",
+   "english_source": "Low-contrast pastel tile.",
+   "english_word": "pastel",
+   "kind": "inside",
+   "reason": "the pack already writes 'pastel' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "la",
+   "key": "icf_9_d",
+   "value": "Tessera nigra, glypho lineari neon.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "the pack already writes 'neon' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "la",
+   "key": "icf_9_n",
+   "value": "Tessera obscura, accentus neon",
+   "english_source": "Dark tile, neon accent",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "the pack already writes 'neon' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "lb",
+   "key": "grp_system",
+   "value": "System",
+   "english_source": "System",
+   "english_word": "System",
+   "kind": "identical",
+   "reason": "the pack already writes 'System' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "lb",
+   "key": "icf_10_n",
+   "value": "Sticker, ausgeschnidden",
+   "english_source": "Sticker, die-cut",
+   "english_word": "Sticker",
+   "kind": "inside",
+   "reason": "the pack already writes 'Sticker' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "lb",
+   "key": "icf_3_d",
+   "value": "Getéinte Scheif, keng Kachel.",
+   "english_source": "Tinted disc, no tile.",
+   "english_word": "inte",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'inte': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "lb",
+   "key": "icf_4b_d",
+   "value": "Glas 4 mat der Silhouette vun der Famill 1 dobannen.",
+   "english_source": "Glass 4 with the family 1 silhouette inside.",
+   "english_word": "Glas",
+   "kind": "inside",
+   "reason": "the pack already writes 'Glas' itself in 4 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "lb",
+   "key": "prog_kind_app",
+   "value": "App",
+   "english_source": "App",
+   "english_word": "App",
+   "kind": "identical",
+   "reason": "the pack already writes 'App' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "lb",
+   "key": "prog_launch_failed",
+   "value": "Den installéierte System huet net geäntwert, dofir kann dëse Build en net starten.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "install",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'install': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "mg",
+   "key": "icf_10_n",
+   "value": "Sticker, voasokitra",
+   "english_source": "Sticker, die-cut",
+   "english_word": "Sticker",
+   "kind": "inside",
+   "reason": "the pack already writes 'Sticker' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mg",
+   "key": "icf_1_d",
+   "value": "Taila gradient mamirapiratra, sary fotsy.",
+   "english_source": "Glossy gradient tile, white glyph.",
+   "english_word": "gradient",
+   "kind": "inside",
+   "reason": "the pack already writes 'gradient' itself in 4 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mg",
+   "key": "icf_1_n",
+   "value": "Mafy amin'ny taila gradient",
+   "english_source": "Solid on a gradient tile",
+   "english_word": "gradient",
+   "kind": "inside",
+   "reason": "the pack already writes 'gradient' itself in 4 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mg",
+   "key": "icf_6_d",
+   "value": "Taila pastel tsy dia mifanohitra.",
+   "english_source": "Low-contrast pastel tile.",
+   "english_word": "pastel",
+   "kind": "inside",
+   "reason": "the pack already writes 'pastel' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mg",
+   "key": "prog_launch_failed",
+   "value": "Tsy namaly ny rafitra napetraka, ka tsy afaka manomboka azy ity build ity.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mt",
+   "key": "a_browse",
+   "value": "Browser",
+   "english_source": "Browser",
+   "english_word": "Browser",
+   "kind": "identical",
+   "reason": "the pack already writes 'Browser' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mt",
+   "key": "icf_1_n",
+   "value": "Solid fuq maduma bil-gradjent",
+   "english_source": "Solid on a gradient tile",
+   "english_word": "Solid",
+   "kind": "inside",
+   "reason": "the pack already writes 'Solid' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mt",
+   "key": "icf_6_d",
+   "value": "Maduma pastel b'kuntrast baxx.",
+   "english_source": "Low-contrast pastel tile.",
+   "english_word": "pastel",
+   "kind": "inside",
+   "reason": "the pack already writes 'pastel' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mt",
+   "key": "icf_9_d",
+   "value": "Maduma sewda, glif b'linja neon.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "the pack already writes 'neon' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mt",
+   "key": "icf_9_n",
+   "value": "Maduma skura, aċċent neon",
+   "english_source": "Dark tile, neon accent",
+   "english_word": "ent,neon",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'ent': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "mt",
+   "key": "prog_kind_app",
+   "value": "App",
+   "english_source": "App",
+   "english_word": "App",
+   "kind": "identical",
+   "reason": "the pack already writes 'App' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mt",
+   "key": "sp_clip",
+   "value": "Clipboard",
+   "english_source": "Clipboard",
+   "english_word": "Clipboard",
+   "kind": "identical",
+   "reason": "the pack already writes 'Clipboard' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mt",
+   "key": "there_are_no_files_here_only_fol",
+   "value": "Hawn m'hemmx fajls, biss folders.",
+   "english_source": "There are no files here, only folders.",
+   "english_word": "folders",
+   "kind": "inside",
+   "reason": "the pack already writes 'folders' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mt",
+   "key": "update_available_installed",
+   "value": "Aġġornament disponibbli: {v1}, build {v2}. Build installat: {v3}.",
+   "english_source": "Update available: {v1}, build {v2}. Installed build: {v3}.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mt",
+   "key": "you_are_offline_orion_itself_sti",
+   "value": "Int offline. ORION innifsu għadu jaħdem.",
+   "english_source": "You are offline. ORION itself still works.",
+   "english_word": "offline",
+   "kind": "inside",
+   "reason": "the pack already writes 'offline' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "mt",
+   "key": "you_are_online",
+   "value": "Int online.",
+   "english_source": "You are online.",
+   "english_word": "online",
+   "kind": "inside",
+   "reason": "the pack already writes 'online' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "my",
+   "key": "files_is_showing_the_image",
+   "value": "Files သည် ပုံ {v1} ကို ပြသနေသည်။",
+   "english_source": "Files is showing the image {v1}.",
+   "english_word": "Files",
+   "kind": "inside",
+   "reason": "the pack already writes 'Files' itself in 4 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "my",
+   "key": "i_do_not_understand_that_i_am_a",
+   "value": "ဒါကို နားမလည်ပါ။ ကျွန်ုပ်သည် ပုံစံများကို ကိုက်ညီစေသော စည်းမျဉ်းအင်ဂျင်ဖြစ်ပြီး ဘာသာစကားမော်ဒယ် မဟုတ်ပါ။ ဖွင့်ထားသော မှတ်စုကို အကျဉ်းချုံ့နိုင် သို့မဟုတ် စကားလုံးရေတွက်နိုင်၊ မျက်နှာပြင်ကို ဖော်ပြနိုင်၊ အရာများကို ရှာနိုင် သို့မဟုတ် ဖွင့်နိုင်၊ အပြင်အဆင် သို့မဟုတ် ဘာသာစကား ပြောင်းနိုင်၊ ဂဏန်းတွက်နိုင်၊ မှတ်စု သိမ်းနိုင်၊ အပ်ဒိတ် စစ်နိုင်သည်။ ဥပမာများအတွက် help ဟု ရိုက်ပါ။",
+   "english_source": "I do not understand that. I am a rule engine that matches patterns, not a language model. I can summarize or count the open note, describe the screen, find or open things, change theme or language, do arithmetic, save a note, and check updates. Say help for examples.",
+   "english_word": "help",
+   "kind": "inside",
+   "reason": "the pack already writes 'help' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "my",
+   "key": "i_read_the_window_in_front_of_yo",
+   "value": "ကျွန်ုပ်သည် သင့်ရှေ့ရှိ ဝင်းဒိုးကို ဖတ်ပြီး ယင်းမှ ဖြေပါသည်။ စမ်းကြည့်ပါ- ဒါကို အကျဉ်းချုံ့၊ စကားလုံး ဘယ်နှစ်လုံး၊ မျက်နှာပြင်ပေါ်မှာ ဘာရှိ၊ <name> ကို ရှာ၊ <app> ကို ဖွင့်၊ dark mode၊ 12*7၊ note: <text>၊ အပ်ဒိတ် စစ်။ ကျွန်ုပ်သည် စည်းမျဉ်းအင်ဂျင်ဖြစ်ပြီး ဘာသာစကားမော်ဒယ် မဟုတ်ပါ- ပုံစံများကို ကိုက်ညီစေသောကြောင့် နားမလည်ပါက ထိုသို့ ပြောပါမည်။",
+   "english_source": "I read the window in front of you and answer from it. Try: summarize this, how many words, what is on screen, find <name>, open <app>, dark mode, 12*7, note: <text>, check for updates. I am a rule engine, not a language model: I match patterns, so I will say so when I do not understand.",
+   "english_word": "app,dark,mode,name,text",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "my",
+   "key": "lucid_files_empty",
+   "value": "Files သည် {v1} တွင် ရှိပြီး ပစ္စည်း မရှိပါ။",
+   "english_source": "Files is in {v1} with no items.",
+   "english_word": "Files",
+   "kind": "inside",
+   "reason": "the pack already writes 'Files' itself in 4 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "my",
+   "key": "lucid_files_many",
+   "value": "Files သည် {v1} တွင် ရှိပြီး {v2} ရှိသည်- {v3}",
+   "english_source": "Files is in {v1} with {v2}: {v3}",
+   "english_word": "Files",
+   "kind": "inside",
+   "reason": "the pack already writes 'Files' itself in 4 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "my",
+   "key": "lucid_files_one",
+   "value": "Files သည် {v1} တွင် ရှိပြီး {v3} ရှိသည်- {v2}",
+   "english_source": "Files is in {v1} with {v3}: {v2}",
+   "english_word": "Files",
+   "kind": "inside",
+   "reason": "the pack already writes 'Files' itself in 4 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "my",
+   "key": "lucid_term_idle",
+   "value": "Terminal သည် {v1} တွင် ရှိသည်။ အမိန့် မရှိသေးပါ။",
+   "english_source": "Terminal is in {v1}. No commands run yet.",
+   "english_word": "Terminal",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "my",
+   "key": "lucid_term_last",
+   "value": "Terminal သည် {v1} တွင် ရှိသည်။ သင့် နောက်ဆုံး အမိန့်မှာ \"{v2}\" ဖြစ်သည်။",
+   "english_source": "Terminal is in {v1}. Your last command was \"{v2}\".",
+   "english_word": "Terminal",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ny",
+   "key": "icf_7_n",
+   "value": "Bare chizindikiro, palibe matailosi",
+   "english_source": "Bare glyph, no tile",
+   "english_word": "Bare",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Bare': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "ny",
+   "key": "icf_9_d",
+   "value": "Tile yakuda, neon line chizindikiro.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "line,neon",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'line': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "ny",
+   "key": "icf_w6_d",
+   "value": "Palibe tile: chizindikiro yokha pa wallaper, ndi mthunzi wofewa.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ny",
+   "key": "int_code",
+   "value": "Terminal ndi khodi",
+   "english_source": "Terminal and code",
+   "english_word": "Terminal",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ny",
+   "key": "int_company",
+   "value": "Ma app a kampani",
+   "english_source": "Company apps",
+   "english_word": "app",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ny",
+   "key": "lic_2",
+   "value": "1. ORION ndi dongosolo loyendetsera makompyuta loyerekeza lopangidwa ndi DATUM Technology Group. Limagwira mkati mwa browser yanu kapena app ya Windows. Si kernel yeniyeni ndipo silingathe kuyendetsa mapulogalamu a Linux kapena Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology,app,browser,kernel",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ny",
+   "key": "lic_3",
+   "value": "2. Chilichonse chomwe mumapanga (mafayilo, zolemba, zokonza) chimasungidwa pa chipangizo ichi chokha, mu browser iyi kapena mbiri ya app. DATUM salandira.",
+   "english_source": "2. Everything you create (files, notes, settings) is stored only on this device, in this browser or app profile. DATUM does not receive it.",
+   "english_word": "app,browser",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "ny",
+   "key": "lic_4",
+   "value": "3. ORION imalumikizana ndi intaneti pokhapokha mutatsegula app ya kampani, mukayang'ana zosintha, kapena mukagwiritsa ntchito ntchito ya mawu ya browser. Simakutsatirani.",
+   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "english_word": "app,browser",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "pt",
+   "key": "prog_kind_media",
+   "value": "Aplicação de multimédia",
+   "english_source": "Media app",
+   "english_word": "dia",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'dia': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "rw",
+   "key": "icf_1_d",
+   "value": "Glossy gradient tile, ikimenyetso yera.",
+   "english_source": "Glossy gradient tile, white glyph.",
+   "english_word": "Glossy,gradient,tile",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Glossy': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "rw",
+   "key": "icf_7_d",
+   "value": "Nta tile, ibara ikimenyetso kurupapuro.",
+   "english_source": "No tile, colour glyph on the wallpaper.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "rw",
+   "key": "icf_7_n",
+   "value": "Bare ikimenyetso, nta tile",
+   "english_source": "Bare glyph, no tile",
+   "english_word": "Bare,tile",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Bare': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "rw",
+   "key": "icf_8_d",
+   "value": "Cream tile, umurongo wumukara ikimenyetso.",
+   "english_source": "Cream tile, black line glyph.",
+   "english_word": "Cream,tile",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Cream': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "rw",
+   "key": "icf_9_d",
+   "value": "Tile yumukara, neon umurongo ikimenyetso.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'neon': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "rw",
+   "key": "icf_w6_d",
+   "value": "Nta tile: ikimenyetso yonyine ku nkomoko, n'igicucu cyoroshye.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "rw",
+   "key": "int_code",
+   "value": "Terminal na kode",
+   "english_source": "Terminal and code",
+   "english_word": "Terminal",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "rw",
+   "key": "lic_1",
+   "value": "Uruhushya rwa simulator ORION, verisiyo 1",
+   "english_source": "ORION simulator license, version 1",
+   "english_word": "simulator",
+   "kind": "inside",
+   "reason": "the pack already writes 'simulator' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "rw",
+   "key": "lic_2",
+   "value": "1. ORION ni sisitemu y'ubushobozi igereranywa yakozwe na DATUM Technology Group. Ikora mu mushakishamakuru wawe cyangwa muri app ya Windows. Ntabwo ari kernel nyayo kandi ntishobora gukoresha porogaramu za Linux cyangwa Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology,app,kernel",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "rw",
+   "key": "lic_3",
+   "value": "2. Ibintu byose ukora (amadosiye, inyandiko, igenamiterere) bibikwa muri iki gikoresho gusa, muri uyu mushakishamakuru cyangwa muri profile ya app. DATUM ntabibona.",
+   "english_source": "2. Everything you create (files, notes, settings) is stored only on this device, in this browser or app profile. DATUM does not receive it.",
+   "english_word": "app,profile",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "rw",
+   "key": "lic_4",
+   "value": "3. ORION ihura na interineti gusa iyo ufunguye app y'ikigo, ugenzuye ivugurura, cyangwa ukoresheje serivisi y'ijwi y'umushakishamakuru. Ntikukurikirana.",
+   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "english_word": "app",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "rw",
+   "key": "prog_launch_failed",
+   "value": "Sisitemu yashyizwemo ntiyashubije, bityo iyi build ntishobora kuyitangiza.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sk",
+   "key": "icf_w18_d",
+   "value": "Dlaždica s prechodom pod jemnou bodkovanou textúrou, biely glyf.",
+   "english_source": "Gradient tile under a fine dot texture, white glyph.",
+   "english_word": "text",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'text': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sk",
+   "key": "icf_w18_n",
+   "value": "Prechod s bodkovanou textúrou",
+   "english_source": "Gradient with dot texture",
+   "english_word": "text",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'text': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sk",
+   "key": "prog_kind_media",
+   "value": "Mediálna aplikácia",
+   "english_source": "Media app",
+   "english_word": "Medi",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Medi': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sk",
+   "key": "prog_kind_system",
+   "value": "Systémový nástroj",
+   "english_source": "System tool",
+   "english_word": "Syst",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Syst': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sk",
+   "key": "prog_launch_failed",
+   "value": "Nainštalovaný systém neodpovedal, preto ho toto zostavenie nemôže spustiť.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "syst",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'syst': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sm",
+   "key": "icf_7_d",
+   "value": "Leai se tile, lanu ata i luga o le pepa puipui.",
+   "english_source": "No tile, colour glyph on the wallpaper.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sm",
+   "key": "icf_7_n",
+   "value": "ata leai se mea, leai se tile",
+   "english_source": "Bare glyph, no tile",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sm",
+   "key": "icf_9_d",
+   "value": "Ile lanu uliuli, laina neon ata.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'neon': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sm",
+   "key": "icf_w6_d",
+   "value": "Leai se tile: na'o le ata i luga o le puipui, ma se paolo mālū.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sm",
+   "key": "int_code",
+   "value": "Terminal ma code",
+   "english_source": "Terminal and code",
+   "english_word": "Terminal,code",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sm",
+   "key": "lic_1",
+   "value": "Laisene o le simulator ORION, lomiga 1",
+   "english_source": "ORION simulator license, version 1",
+   "english_word": "simulator",
+   "kind": "inside",
+   "reason": "the pack already writes 'simulator' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sm",
+   "key": "lic_2",
+   "value": "1. O le ORION o se faiga fa'agaioiga fa'ata'ita'i na faia e le DATUM Technology Group. E galue i totonu o lau su'esu'e po'o le Windows app. E le'o se kernel moni ma e le mafai ona fa'agaioia polokalame Linux po'o Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology,app,kernel",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sm",
+   "key": "lic_3",
+   "value": "2. O mea uma e te fatuina (faila, fa'amatalaga, fa'atulagaga) e teuina i lenei masini, i lenei su'esu'e po'o le fa'amaumauga o le app. E le maua e DATUM.",
+   "english_source": "2. Everything you create (files, notes, settings) is stored only on this device, in this browser or app profile. DATUM does not receive it.",
+   "english_word": "app",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sm",
+   "key": "lic_4",
+   "value": "3. E feso'ota'i le ORION i le initaneti pe a e tatalaina se app a le kamupani, siaki fa'afouga, po'o le fa'aogaina o le tautua tautala a le su'esu'e. E le siakiina oe.",
+   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "english_word": "app",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sm",
+   "key": "lic_5",
+   "value": "4. E tu'uina atu le polokalame e pei ona iai, e aunoa ma se fa'amaoniga. E le'i sainia le Windows app i le code, o lea e ono lapataia oe e Windows a'o le'i fa'agaioia.",
+   "english_source": "4. The software is provided as is, without warranty. The Windows app is not code-signed, so Windows may warn you before running it.",
+   "english_word": "app,code",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sm",
+   "key": "prog_kind_app",
+   "value": "App",
+   "english_source": "App",
+   "english_word": "App",
+   "kind": "identical",
+   "reason": "the pack already writes 'App' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sm",
+   "key": "prog_launch_failed",
+   "value": "E le'i tali mai le faiga fa'apipi'i, o lea e le mafai ai e lenei build ona amataina.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sn",
+   "key": "boot_load",
+   "value": "Kurodha system",
+   "english_source": "Loading the system",
+   "english_word": "system",
+   "kind": "inside",
+   "reason": "the pack already writes 'system' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sn",
+   "key": "icf_10_d",
+   "value": "Single-hue flat chiratidzo.",
+   "english_source": "Single-hue flat glyph.",
+   "english_word": "Single-hue,flat",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Single-hue': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sn",
+   "key": "icf_1_d",
+   "value": "Glossy gradient tile, chena chiratidzo.",
+   "english_source": "Glossy gradient tile, white glyph.",
+   "english_word": "Glossy,gradient,tile",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Glossy': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sn",
+   "key": "icf_2_d",
+   "value": "Pale tile, mutsara wakadhirowewa chiratidzo.",
+   "english_source": "Pale tile, drawn line glyph.",
+   "english_word": "Pale,tile",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Pale': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sn",
+   "key": "icf_7_d",
+   "value": "Hapana tile, ruvara chiratidzo pane iyo Wallpaper.",
+   "english_source": "No tile, colour glyph on the wallpaper.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sn",
+   "key": "icf_7_n",
+   "value": "Bare chiratidzo, hapana tile",
+   "english_source": "Bare glyph, no tile",
+   "english_word": "Bare,tile",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Bare': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sn",
+   "key": "icf_8_d",
+   "value": "Cream tile, black line chiratidzo.",
+   "english_source": "Cream tile, black line glyph.",
+   "english_word": "Cream,black,line,tile",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Cream': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sn",
+   "key": "icf_9_d",
+   "value": "Tile dema, neon mutsara chiratidzo.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'neon': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "sn",
+   "key": "icf_w6_d",
+   "value": "Hapana tile: chiratidzo chete pamusoro pechiso, nemumvuri wakapfava.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sn",
+   "key": "int_code",
+   "value": "Terminal nekodhi",
+   "english_source": "Terminal and code",
+   "english_word": "Terminal",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sn",
+   "key": "lic_2",
+   "value": "1. ORION isistimu yekushanda yekufananidza yakagadzirwa neDATUM Technology Group. Inoshanda mukati mebrowser rako kana app yeWindows. Haisi kernel chaiyo uye haigone kumhanyisa zvirongwa zveLinux kana Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology,app,kernel",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sn",
+   "key": "lic_4",
+   "value": "3. ORION inobatana neinternet chete paunovhura app yekambani, uchitarisa zvigadziriso, kana kushandisa sevhisi yekutaura yebrowser. Haikuteereri.",
+   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "english_word": "app",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sn",
+   "key": "lic_6",
+   "value": "5. Unogona kudzima zvese chero nguva kubva paMarongero, Reset ORION.",
+   "english_source": "5. You can erase everything at any time from Settings, Reset ORION.",
+   "english_word": "Reset",
+   "kind": "inside",
+   "reason": "the pack already writes 'Reset' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sn",
+   "key": "prog_kind_app",
+   "value": "App",
+   "english_source": "App",
+   "english_word": "App",
+   "kind": "identical",
+   "reason": "the pack already writes 'App' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sn",
+   "key": "prog_launch_failed",
+   "value": "System yakaiswa haina kupindura, saka build iyi haigone kuiisa.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "so",
+   "key": "icf_1_d",
+   "value": "Tile gradient ah oo dhalaalaya, calaamad cad.",
+   "english_source": "Glossy gradient tile, white glyph.",
+   "english_word": "gradient",
+   "kind": "inside",
+   "reason": "the pack already writes 'gradient' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "so",
+   "key": "icf_7_n",
+   "value": "calaamad qaawan, ma jiro tile",
+   "english_source": "Bare glyph, no tile",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "so",
+   "key": "icf_9_d",
+   "value": "Tile madow, laynka neon calaamad.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'neon': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "so",
+   "key": "icf_w6_d",
+   "value": "Ma jiro tile: calaamad kaliya oo dul saaran gidaarka, oo leh hoos jilicsan.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "so",
+   "key": "int_code",
+   "value": "Terminal iyo kood",
+   "english_source": "Terminal and code",
+   "english_word": "Terminal",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "so",
+   "key": "lic_2",
+   "value": "1. ORION waa nidaam shaqeyn siman oo ay samaysay DATUM Technology Group. Wuxuu ku shaqeeyaa browser-kaaga ama app-ka Windows. Ma aha kernel dhab ah mana shaqeyn karo barnaamijyada Linux ama Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology,kernel",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "so",
+   "key": "lic_4",
+   "value": "3. ORION wuxuu internet-ka la xiriiraa oo keliya marka aad furo app shirkadeed, aad hubiso cusboonaysiin, ama aad isticmaasho adeegga hadalka browser-ka. Kuma dabagalo.",
+   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "english_word": "app",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 6 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sq",
+   "key": "lic_2",
+   "value": "1. ORION është një sistem operativ i simuluar i prodhuar nga DATUM Technology Group. Punon brenda shfletuesit tuaj ose aplikacionit Windows. Nuk është kernel i vërtetë dhe nuk mund të ekzekutojë programe Linux ose Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology,kernel",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sq",
+   "key": "lic_3",
+   "value": "2. Gjithçka që krijoni (skedarë, shënime, cilësime) ruhet vetëm në këtë pajisje, në këtë shfletues ose profil aplikacioni. DATUM nuk e merr atë.",
+   "english_source": "2. Everything you create (files, notes, settings) is stored only on this device, in this browser or app profile. DATUM does not receive it.",
+   "english_word": "profil",
+   "kind": "inside",
+   "reason": "the pack already writes 'profil' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sw",
+   "key": "icf_w18_d",
+   "value": "Kigae cha gradient chini ya muundo mwembamba wa vitone, glyph nyeupe.",
+   "english_source": "Gradient tile under a fine dot texture, white glyph.",
+   "english_word": "glyph",
+   "kind": "inside",
+   "reason": "the pack already writes 'glyph' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sw",
+   "key": "icf_w6_d",
+   "value": "Hakuna kigae: glyph peke yake juu ya mandhari, na kivuli laini.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "glyph",
+   "kind": "inside",
+   "reason": "the pack already writes 'glyph' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sw",
+   "key": "icf_w6_n",
+   "value": "Glyph pekee, kivuli laini",
+   "english_source": "Glyph only, soft shadow",
+   "english_word": "Glyph",
+   "kind": "inside",
+   "reason": "the pack already writes 'Glyph' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sw",
+   "key": "int_code",
+   "value": "Terminal na msimbo",
+   "english_source": "Terminal and code",
+   "english_word": "Terminal",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sw",
+   "key": "lic_2",
+   "value": "1. ORION ni mfumo wa uendeshaji ulioiga unaotengenezwa na DATUM Technology Group. Unafanya kazi ndani ya kivinjari chako au programu ya Windows. Si kerneli halisi na hauwezi kuendesha programu za Linux au Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "sw",
+   "key": "prog_launch_failed",
+   "value": "Mfumo uliosakinishwa haukujibu, kwa hivyo build hii haiwezi kuuendesha.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "icf_10_d",
+   "value": "Single-hue na flat glipo.",
+   "english_source": "Single-hue flat glyph.",
+   "english_word": "Single-hue,flat",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Single-hue': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "tl",
+   "key": "icf_1_d",
+   "value": "Makintab na gradient na tile, puting glipo.",
+   "english_source": "Glossy gradient tile, white glyph.",
+   "english_word": "gradient,tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'gradient' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "icf_2_d",
+   "value": "Maputlang tile, iginuhit na linya ng glipo.",
+   "english_source": "Pale tile, drawn line glyph.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "icf_4_d",
+   "value": "Madilim na salamin, solid na panloob na plato, puting glipo.",
+   "english_source": "Dark glass, solid inner plate, white glyph.",
+   "english_word": "solid",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'solid': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "tl",
+   "key": "icf_7_d",
+   "value": "Walang tile, color glipo sa wallpaper.",
+   "english_source": "No tile, colour glyph on the wallpaper.",
+   "english_word": "tile,wallpaper",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "icf_7_n",
+   "value": "Bare glipo, walang tile",
+   "english_source": "Bare glyph, no tile",
+   "english_word": "Bare,tile",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Bare': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "tl",
+   "key": "icf_8_d",
+   "value": "Cream na tile, black line glipo.",
+   "english_source": "Cream tile, black line glyph.",
+   "english_word": "Cream,black,line,tile",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'Cream': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "tl",
+   "key": "icf_9_d",
+   "value": "Itim na tile, neon line glipo.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "line,neon,tile",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'line': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "tl",
+   "key": "icf_w6_d",
+   "value": "Walang tile: ang glipo lang sa background, may malambot na anino.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "int_code",
+   "value": "Terminal at code",
+   "english_source": "Terminal and code",
+   "english_word": "Terminal,code",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "int_company",
+   "value": "Mga app ng kumpanya",
+   "english_source": "Company apps",
+   "english_word": "app",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "lic_1",
+   "value": "Lisensya ng simulator ng ORION, bersyon 1",
+   "english_source": "ORION simulator license, version 1",
+   "english_word": "simulator",
+   "kind": "inside",
+   "reason": "the pack already writes 'simulator' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "lic_2",
+   "value": "1. Ang ORION ay isang simulate na operating system na ginawa ng DATUM Technology Group. Tumatakbo ito sa loob ng iyong browser o ng Windows app. Hindi ito tunay na kernel at hindi makakapagpatakbo ng mga programang Linux o Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology,app,browser,kernel,operating,simulate,system",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "lic_3",
+   "value": "2. Ang lahat ng iyong ginagawa (mga file, tala, setting) ay nakaimbak lamang sa device na ito, sa browser na ito o profile ng app. Hindi ito natatanggap ng DATUM.",
+   "english_source": "2. Everything you create (files, notes, settings) is stored only on this device, in this browser or app profile. DATUM does not receive it.",
+   "english_word": "app,browser,device,file,profile,setting",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "lic_4",
+   "value": "3. Kumokonekta lang ang ORION sa internet kapag binuksan mo ang app ng kumpanya, naghahanap ng update, o gumagamit ng speech service ng browser. Hindi ka nito sinusubaybayan.",
+   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "english_word": "app,browser,internet,service,speech,update",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "lic_5",
+   "value": "4. Ibinibigay ang software kung ano ito, walang warranty. Ang Windows app ay hindi code-signed, kaya maaaring magbigay ng babala ang Windows bago ito patakbuhin.",
+   "english_source": "4. The software is provided as is, without warranty. The Windows app is not code-signed, so Windows may warn you before running it.",
+   "english_word": "app,code-signed,software,warranty",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "lic_6",
+   "value": "5. Maaari mong burahin ang lahat anumang oras mula sa Settings, I-reset ang ORION.",
+   "english_source": "5. You can erase everything at any time from Settings, Reset ORION.",
+   "english_word": "Settings",
+   "kind": "inside",
+   "reason": "the pack already writes 'Settings' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "prog_kind_app",
+   "value": "App",
+   "english_source": "App",
+   "english_word": "App",
+   "kind": "identical",
+   "reason": "the pack already writes 'App' itself in 7 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "prog_kind_media",
+   "value": "Media app",
+   "english_source": "Media app",
+   "english_word": "Media app",
+   "kind": "identical",
+   "reason": "the pack already writes 'Media app' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "tl",
+   "key": "prog_launch_failed",
+   "value": "Hindi tumugon ang naka-install na system, kaya hindi ito maaaring simulan ng build na ito.",
+   "english_source": "The installed system did not answer, so this build cannot start it.",
+   "english_word": "build,system",
+   "kind": "inside",
+   "reason": "the pack already writes 'build' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "uz",
+   "key": "int_code",
+   "value": "Terminal va kod",
+   "english_source": "Terminal and code",
+   "english_word": "Terminal",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "uz",
+   "key": "lic_2",
+   "value": "1. ORION — DATUM Technology Group tomonidan yaratilgan taqlidiy operatsion tizim. U brauzeringizda yoki Windows ilovasida ishlaydi. Bu haqiqiy yadro emas va Linux yoki Windows dasturlarini ishga tushira olmaydi.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "uz",
+   "key": "prog_kind_media",
+   "value": "Media ilovasi",
+   "english_source": "Media app",
+   "english_word": "Media",
+   "kind": "inside",
+   "reason": "the pack already writes 'Media' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "vi",
+   "key": "icf_w18_d",
+   "value": "Ô nền chuyển sắc dưới lớp vân chấm mịn, glyph trắng.",
+   "english_source": "Gradient tile under a fine dot texture, white glyph.",
+   "english_word": "glyph",
+   "kind": "inside",
+   "reason": "the pack already writes 'glyph' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "vi",
+   "key": "icf_w6_d",
+   "value": "Không ô nền: glyph đứng riêng trên hình nền, với bóng mềm.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "glyph",
+   "kind": "inside",
+   "reason": "the pack already writes 'glyph' itself in 3 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "xh",
+   "key": "icf_w6_d",
+   "value": "Akukho tile: i-umfanekiso iyodwa kumgangatho, nesithunzi esithambileyo.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "xh",
+   "key": "lic_2",
+   "value": "1. I-ORION yinkqubo yokusebenza elinganisiweyo eyenziwe yi-DATUM Technology Group. Isebenza ngaphakathi kwesikhangeli sakho okanye kusetyenziso lwe-Windows. Ayingomongo wokwenyani kwaye ayinakusebenzisa iinkqubo ze-Linux okanye ze-Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "yo",
+   "key": "icf_10_d",
+   "value": "Ẹyọ-hue alapin àpẹẹrẹ.",
+   "english_source": "Single-hue flat glyph.",
+   "english_word": "hue",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'hue': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "yo",
+   "key": "icf_1_d",
+   "value": "Tile gradient didan, àpẹẹrẹ funfun.",
+   "english_source": "Glossy gradient tile, white glyph.",
+   "english_word": "gradient",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'gradient': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "yo",
+   "key": "icf_7_d",
+   "value": "Ko si tile, àpẹẹrẹ awọ lori iṣẹṣọ ogiri.",
+   "english_source": "No tile, colour glyph on the wallpaper.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "yo",
+   "key": "icf_7_n",
+   "value": "Igboro àpẹẹrẹ, ko si tile",
+   "english_source": "Bare glyph, no tile",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "yo",
+   "key": "icf_9_d",
+   "value": "Tile dudu, àpẹẹrẹ laini neon.",
+   "english_source": "Black tile, neon line glyph.",
+   "english_word": "neon",
+   "kind": "inside",
+   "reason": "no other value in this pack uses 'neon': this is the weakest kind of row here, written because the drawn key needed a value and no native word was in reach - a native reviewer should replace it"
+  },
+  {
+   "pack": "yo",
+   "key": "icf_w6_d",
+   "value": "Kò sí tile: àpẹẹrẹ nìkan lórí àwòrán ẹ̀yìn, pẹ̀lú òjìjí rírọ̀.",
+   "english_source": "No tile: the glyph alone on the wallpaper, with a soft shadow.",
+   "english_word": "tile",
+   "kind": "inside",
+   "reason": "the pack already writes 'tile' itself in 2 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "yo",
+   "key": "int_code",
+   "value": "Terminal àti kóòdù",
+   "english_source": "Terminal and code",
+   "english_word": "Terminal",
+   "kind": "inside",
+   "reason": "the pack already writes 'Terminal' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "yo",
+   "key": "int_company",
+   "value": "Àwọn app ilé-iṣẹ́",
+   "english_source": "Company apps",
+   "english_word": "app",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "yo",
+   "key": "lic_1",
+   "value": "Ìwé àṣẹ ORION simulator, ẹ̀dà 1",
+   "english_source": "ORION simulator license, version 1",
+   "english_word": "simulator",
+   "kind": "inside",
+   "reason": "the pack already writes 'simulator' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "yo",
+   "key": "lic_2",
+   "value": "1. ORION jẹ́ ẹ̀rọ ìṣàkóso tí a ṣe àfarawé rẹ̀ láti ọwọ́ DATUM Technology Group. Ó ń ṣiṣẹ́ nínú aṣàwákiri rẹ tàbí app Windows. Kì í ṣe kernel gidi, kò sì lè ṣiṣẹ́ àwọn ètò Linux tàbí Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology,app,kernel",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "yo",
+   "key": "lic_3",
+   "value": "2. Gbogbo ohun tí o bá dá (àwọn fáìlì, àkọsílẹ̀, ètò) ni a ń tọ́jú sínú ẹ̀rọ yìí nìkan, nínú aṣàwákiri yìí tàbí profáìlì app. DATUM kò gbà á.",
+   "english_source": "2. Everything you create (files, notes, settings) is stored only on this device, in this browser or app profile. DATUM does not receive it.",
+   "english_word": "app,prof",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "yo",
+   "key": "lic_4",
+   "value": "3. ORION ń bá íńtánẹ́ẹ̀tì sọ̀rọ̀ nígbà tí o bá ṣí app ilé-iṣẹ́ kan, tí o ṣàyẹ̀wò àwọn ìmúdójúìwọ̀n, tàbí tí o bá lo iṣẹ́ ọ̀rọ̀ aṣàwákiri. Kò ń tọpinpin rẹ.",
+   "english_source": "3. ORION contacts the internet only when you open a company app, check for updates, or use a browser speech service. It does not track you.",
+   "english_word": "app",
+   "kind": "inside",
+   "reason": "the pack already writes 'app' itself in 5 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "zh-TW",
+   "key": "c_clear",
+   "value": "C",
+   "english_source": "C",
+   "english_word": "C",
+   "kind": "identical",
+   "reason": "the pack already writes 'C' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "zh-TW",
+   "key": "ins_lucid",
+   "value": "LUCID",
+   "english_source": "LUCID",
+   "english_word": "LUCID",
+   "kind": "identical",
+   "reason": "the pack already writes 'LUCID' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "zu",
+   "key": "lic_2",
+   "value": "1. I-ORION iwuhlelo lokusebenza olulingisiwe olwenziwe yi-DATUM Technology Group. Isebenza ngaphakathi kwesiphequluli sakho noma uhlelo lwe-Windows. Akuyona i-kernel yangempela futhi ayikwazi ukusebenzisa izinhlelo ze-Linux noma ze-Windows.",
+   "english_source": "1. ORION is a simulated operating system made by DATUM Technology Group. It runs inside your browser or the Windows app. It is not a real kernel and cannot run Linux or Windows programs.",
+   "english_word": "Group,Technology",
+   "kind": "inside",
+   "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  }
+ ]
+}

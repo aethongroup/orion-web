@@ -366,7 +366,11 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   // count prints on every run, a build that adds a key to the baseline fails, and when strings land
   // the run says how much headroom is left and what to lower the ceiling to. A baseline with no
   // ceiling is how "temporarily English" quietly becomes the shipped state.
-  const packs = Object.keys(allowedBy).filter((c) => seenBy[c]);
+  /* The pack universe is the shipped language files, not the gap ledger. It was derived from allowedBy until
+     2026-12-17, which worked only while the ledger was non-empty: the drawn-key fill emptied it, and four checks
+     below (plural whole lines, English survivors, plural families, pack lag) then looked at zero packs and would
+     have passed by seeing nothing. A record of what is missing cannot be the definition of what exists. */
+  const packs = Object.keys(seenBy);
   const total = packs.reduce((n, c) => n + (allowedBy[c] || []).length, 0);
   // One line that names the lag per pack, so "French is showing English group names" arrives as
   // "fr 118" instead of as a hundred lines of missing keys, or as a bug report from a screenshot.
@@ -572,7 +576,12 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       const missingCols = need.filter((n) => col[n] === undefined);
       if (missingCols.length) { fails.push('tools/' + rec.file + ' has no ' + missingCols.join(', ') + ' column - the record cannot be checked against the packs without it'); continue; }
       const ov = {}; for (const o of (conf[rec.overrideField] || [])) ov[o.lang + '|' + o.key] = o;
-      const rejected = new Set(); for (const rj of (conf.rejected || [])) for (const k of (rj.keys || [])) rejected.add(rj.lang + '|' + k);
+      const rejected = new Set(); const rejectedValues = new Map();
+      for (const rj of (conf.rejected || [])) for (const k of (rj.keys || [])) {
+        rejected.add(rj.lang + '|' + k);
+        const vals = (rj.record_values || []);
+        if (vals.length) rejectedValues.set(rj.lang + '|' + k, vals);
+      }
       let checked = 0, agreed = 0, keptPack = 0, refused = 0;
       for (const r of rows) {
         const lang = (r[col.lang] || '').trim(); if (!lang || lang === 'en') continue;
@@ -586,7 +595,13 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
           const got = typeof d[key] === 'string' ? d[key].trim() : '';
           if (rejected.has(lang + '|' + key)) {
             refused++;
-            if (got) fails.push('lang/' + lang + '.json ' + key + ' carries "' + got + '" and tools/dir-labels-confidence.json records that value as refused - one of the two is wrong');
+            /* The refusal names the values it refused. Comparing the key alone made the record a ban on the folder
+               name in that language rather than on the word that was wrong: on 2026-12-17 the two Kurdish rows were
+               refused as Kurmanji Latin in a Sorani pack, and a Sorani value for the same key was then unlandable. */
+            const refusedValues = (rejectedValues.get(lang + '|' + key) || []).map((v) => String(v).trim()).filter(Boolean);
+            if (got && (refusedValues.length ? refusedValues.includes(got) : true)) {
+              fails.push('lang/' + lang + '.json ' + key + ' carries "' + got + '" and tools/dir-labels-confidence.json records that value as refused - one of the two is wrong');
+            }
             continue;
           }
           if (!got) { fails.push('lang/' + lang + '.json has no ' + key + ' - the folder row would read in English on that desktop'); continue; }

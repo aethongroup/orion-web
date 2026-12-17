@@ -114,7 +114,7 @@
    ]
   },
   "command_names_and_flags": {
-   "reason": "a command or flag is typed verbatim",
+   "reason": "a command or flag is typed verbatim. \"help\", \"dark\" and \"note:\" are added because they are the example commands the LUCID line quotes to the user: the shell parses those words in English in every pack, so translating them would show a command that does not work.",
    "tokens": [
     "adb",
     "adb install",
@@ -126,7 +126,10 @@
     "--help",
     "--version",
     "-v",
-    "-h"
+    "-h",
+    "help",
+    "dark",
+    "note:"
    ]
   },
   "platform_and_vendor_names": {

@@ -131,6 +131,31 @@ for (const m of src.matchAll(/['"]plf_([a-z_]+)_(?:zero|one|two|few|many|other)[
 }
 
 const enKeys = new Set(Object.keys(en).filter((k) => typeof en[k] === 'string' && en[k].trim()));
+
+/* 3c. keys the shell builds by concatenating a family prefix with a name. The literal scan cannot see
+ *     them because the string in the source is only the prefix ('icf_' + f.key + '_n'), so a whole family
+ *     could be absent from every pack while the drawn list called the shell complete: on 2026-12-17 that
+ *     was 97 keys and 777 cells, including the ten ap_ labels across 83 packs. The rule is deliberately
+ *     blunt and errs towards drawing too much: for every '<prefix>_' the source concatenates, draw every
+ *     key English defines under that prefix. A family nobody has written yet draws nothing, so this can
+ *     invent no permanent refusal; and a family English carries that the shell builds is exactly the set
+ *     no pack can be allowed to miss. Under-reporting is the defect here, not over-reporting. */
+{
+  const prefixes = new Set();
+  for (const m of src.matchAll(/(['"])([a-z][a-z0-9_]*_)\1\s*\+/g)) prefixes.add(m[2]);
+  /* Ten of the keys this draws are drawn on purpose even though no single call site builds them from the
+     prefix with a plain name: lic_accept, lic_sub, lic_title, icf_foot and the s3_p_ rows that arrive from a
+     table rather than from the concatenation the scan saw. Do not tidy them out. An under-drawing list is the
+     defect this file exists to stop - a family the shell builds from a name was invisible to the literal scan
+     and 97 keys sat missing from every pack while the drawn list called the shell complete. An over-drawing
+     list costs one translation and can be seen; a list that cannot see a family cannot be seen at all. */
+  for (const pre of [...prefixes].sort()) {
+    for (const key of enKeys) {
+      if (key.startsWith(pre)) asked.push({ key, line: 0, how: 'composed', call: "'" + pre + "' + ..." });
+    }
+  }
+}
+
 const uniq = new Map();
 for (const a of asked) if (!uniq.has(a.key)) uniq.set(a.key, a);
 
@@ -142,7 +167,7 @@ const writeIdx = process.argv.indexOf('--write-asked');
 if (writeIdx >= 0) {
   const out = process.argv[writeIdx + 1] || 'tools/asked-for-keys.json';
   const list = [...uniq.keys()].sort();
-  fs.writeFileSync(out, JSON.stringify({ note: 'Every key the shell asks for: t(\'literal\') and tn(\'literal\', {..}) keys, the keys handed to tg, seg, rng, btn, info, custom and note as data, and the keys the shell composes from a name (pl_<family>_<category>, its _whole form, and lng_prov_<mark>) when English defines them. Written by tools/keys-audit.mjs --write-asked. A lane that fills missing keys should gate on this list rather than on every key en.json defines.', keys: list }, null, 1) + '\n');
+  fs.writeFileSync(out, JSON.stringify({ note: 'Every key the shell asks for: t(\'literal\') and tn(\'literal\', {..}) keys, the keys handed to tg, seg, rng, btn, info, custom and note as data, and the keys the shell composes from a name (pl_<family>_<category>, its _whole form, lng_prov_<mark>, and every key English defines under a family prefix the shell concatenates with a name) when English defines them. Written by tools/keys-audit.mjs --write-asked. A lane that fills missing keys should gate on this list rather than on every key en.json defines.', keys: list }, null, 1) + '\n');
   console.log('wrote ' + list.length + ' asked-for keys to ' + out);
 }
 

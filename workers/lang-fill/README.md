@@ -68,6 +68,30 @@ The file exists because the workflow used to print the address into its own log 
 it, so this README kept a placeholder and the missing worker looked like a missing deploy. A person reads
 the file; `tools/fill.mjs` reads the same file.
 
+## The routes
+
+`--route` names one of two, and nothing else is a route:
+
+- `datum-tr` (the default) - the account's own translation worker, `POST /translate` with m2m100 at about
+  0.33 neurons a call. It needs no credential in a sandbox, it takes `product` from the body so the call is
+  attributable, and it answers a batch: `{source, target, strings:[...], model, product}` in,
+  `{results:[{out, rejected?}], translated}` out. A cell it refuses comes back as `out:null` with a
+  `rejected` reason (`unsupported_language`, `untranslated_fragment`, `wrong_script`), and that reason is
+  kept with the cell rather than replaced by a generic one.
+- `worker` - the ORION lang-fill worker, one prompt per call, llama-3.1-8b at about 2.3 neurons, and it
+  needs `--path` (the fill path) plus an address from `--url` or `deploy.json`. This is the route to
+  switch to when the account's credential can deploy it.
+
+The route label is written into every review row and every spend row, because a route change that is
+invisible is what makes a later number unexplainable.
+
+## An allowance is a cell, not a word
+
+`--allow <file>` takes a JSON array of `{lang, key, token, reason}`, and it is honoured only for the cell it
+names: a witness found for "build" in Danish does not excuse "build" in Malay. A bare list of words is
+refused at startup, because a global word list is exactly how a pack ends up full of English that reads as
+translated. An entry with no `lang`/`key` is an error, not a shorthand.
+
 ## The driver
 
 ```sh
@@ -76,6 +100,12 @@ node workers/lang-fill/tools/fill.mjs --path <fill path> --plan     # what it wo
 node workers/lang-fill/tools/fill.mjs --path <fill path> --url https://... --keys 'prog_*' --allow lang/allow.json
 ```
 
+The driver executes on import - it is a program, not a library - so do not `import()` it to check that it loads:
+that runs a fill. Three cells were called that way once, which is why this line exists.
+
+`--redo-refused` retries the cells whose latest verdict was a refusal, for a cell refused for a reason that
+has since changed (a loanword that now has a witness). The review keeps both rows: the record is a log.
+
 It refuses rather than guesses: exit 2 when `--path` is missing or is not a hex segment, or when there is
 no address in `--url` and none in `deploy.json` (it never builds one from the worker's name, because a
 workers.dev address carries an account subdomain no rule here knows). Exit 3 when today has fewer calls
@@ -83,8 +113,13 @@ left than the run needs - checked with the GET before a single call is spent. Ex
 mid-run, keeping everything written so far.
 
 Accepted cells go to `out/batch.json` for `tools/lang_apply.py`; every cell, accepted or refused with the
-reason, goes to `out/review.jsonl` marked `machine_derived: true`. Nothing is written into a language pack
-by the driver.
+reason, goes to `out/review.jsonl` marked `machine_derived: true`, and the caller-side spend estimate to
+`out/spend.jsonl`. Nothing is written into a language pack by the driver, and `out/` is a run artifact, not
+a fixture - it is gitignored.
+
+`batch.json` is rebuilt from the review file at the end of every run rather than from the cells that run
+holds, because a run that is killed part-way has already written its accepted cells to the review and a
+batch built only from the last process loses them silently.
 
 The prover in `tools/prover.mjs` is the only thing that decides what is acceptable: it refuses an empty
 answer, an answer that repeats the English source, one that changes a `{placeholder}`, one that keeps an

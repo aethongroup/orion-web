@@ -9,7 +9,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 76,
+"authored": 9,
+"machine": 936,
+"agent": 76
+},
+"reviewed_person": 0
+}
 },
 "am": {
 "keys": 1092,
@@ -21,7 +31,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 48
+"identical_allowlisted": 48,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 57,
+"authored": 9,
+"machine": 956,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "ar": {
 "keys": 1139,
@@ -33,7 +53,17 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 1
+"identical_allowlisted": 1,
+"provenance": {
+"default": "authored",
+"origin": {
+"english-copy": 4,
+"authored": 1175,
+"machine": 0,
+"agent": 82
+},
+"reviewed_person": 0
+}
 },
 "az": {
 "keys": 1092,
@@ -45,7 +75,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 1,
-"identical_allowlisted": 1
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 66,
+"authored": 9,
+"machine": 944,
+"agent": 78
+},
+"reviewed_person": 0
+}
 },
 "be": {
 "keys": 1092,
@@ -57,7 +97,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 42
+"identical_allowlisted": 42,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 50,
+"authored": 9,
+"machine": 958,
+"agent": 80
+},
+"reviewed_person": 0
+}
 },
 "bg": {
 "keys": 1092,
@@ -69,7 +119,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 43
+"identical_allowlisted": 43,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 54,
+"authored": 9,
+"machine": 954,
+"agent": 80
+},
+"reviewed_person": 0
+}
 },
 "bn": {
 "keys": 1092,
@@ -81,7 +141,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 43
+"identical_allowlisted": 43,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 50,
+"authored": 9,
+"machine": 911,
+"agent": 127
+},
+"reviewed_person": 0
+}
 },
 "bs": {
 "keys": 1092,
@@ -93,7 +163,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 78,
+"authored": 9,
+"machine": 931,
+"agent": 79
+},
+"reviewed_person": 0
+}
 },
 "ca": {
 "keys": 1092,
@@ -105,7 +185,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 1
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 65,
+"authored": 7,
+"machine": 946,
+"agent": 79
+},
+"reviewed_person": 0
+}
 },
 "ceb": {
 "keys": 1092,
@@ -117,7 +207,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 214,
+"authored": 8,
+"machine": 799,
+"agent": 76
+},
+"reviewed_person": 0
+}
 },
 "cs": {
 "keys": 1092,
@@ -129,7 +229,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 65,
+"authored": 9,
+"machine": 943,
+"agent": 80
+},
+"reviewed_person": 0
+}
 },
 "cy": {
 "keys": 1092,
@@ -141,7 +251,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 75,
+"authored": 9,
+"machine": 941,
+"agent": 76
+},
+"reviewed_person": 0
+}
 },
 "da": {
 "keys": 1092,
@@ -153,7 +273,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 2
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 92,
+"authored": 9,
+"machine": 917,
+"agent": 79
+},
+"reviewed_person": 0
+}
 },
 "de": {
 "keys": 1092,
@@ -165,7 +295,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 3
+"identical_allowlisted": 3,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 55,
+"authored": 6,
+"machine": 919,
+"agent": 117
+},
+"reviewed_person": 0
+}
 },
 "el": {
 "keys": 1092,
@@ -177,7 +317,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 43
+"identical_allowlisted": 43,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 52,
+"authored": 9,
+"machine": 957,
+"agent": 79
+},
+"reviewed_person": 0
+}
 },
 "eo": {
 "keys": 1092,
@@ -189,7 +339,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 56,
+"authored": 9,
+"machine": 951,
+"agent": 81
+},
+"reviewed_person": 0
+}
 },
 "es": {
 "keys": 1092,
@@ -201,7 +361,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 56,
+"authored": 9,
+"machine": 904,
+"agent": 128
+},
+"reviewed_person": 0
+}
 },
 "et": {
 "keys": 1092,
@@ -213,7 +383,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 58,
+"authored": 9,
+"machine": 951,
+"agent": 79
+},
+"reviewed_person": 0
+}
 },
 "eu": {
 "keys": 1092,
@@ -225,7 +405,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 57,
+"authored": 9,
+"machine": 953,
+"agent": 78
+},
+"reviewed_person": 0
+}
 },
 "fa": {
 "keys": 1092,
@@ -237,7 +427,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 44
+"identical_allowlisted": 44,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 52,
+"authored": 9,
+"machine": 956,
+"agent": 80
+},
+"reviewed_person": 0
+}
 },
 "fi": {
 "keys": 1092,
@@ -249,7 +449,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 60,
+"authored": 9,
+"machine": 949,
+"agent": 79
+},
+"reviewed_person": 0
+}
 },
 "fr": {
 "keys": 1092,
@@ -261,7 +471,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 1
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 42,
+"authored": 8,
+"machine": 875,
+"agent": 172
+},
+"reviewed_person": 0
+}
 },
 "fy": {
 "keys": 1092,
@@ -273,7 +493,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 101,
+"authored": 8,
+"machine": 864,
+"agent": 124
+},
+"reviewed_person": 0
+}
 },
 "ga": {
 "keys": 1092,
@@ -285,7 +515,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 61,
+"authored": 9,
+"machine": 951,
+"agent": 76
+},
+"reviewed_person": 0
+}
 },
 "gl": {
 "keys": 1092,
@@ -297,7 +537,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 58,
+"authored": 9,
+"machine": 950,
+"agent": 80
+},
+"reviewed_person": 0
+}
 },
 "gu": {
 "keys": 1092,
@@ -309,7 +559,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 45
+"identical_allowlisted": 45,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 52,
+"authored": 9,
+"machine": 960,
+"agent": 76
+},
+"reviewed_person": 0
+}
 },
 "ha": {
 "keys": 1092,
@@ -321,7 +581,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 84,
+"authored": 9,
+"machine": 928,
+"agent": 76
+},
+"reviewed_person": 0
+}
 },
 "haw": {
 "keys": 1092,
@@ -333,7 +603,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 86,
+"authored": 8,
+"machine": 882,
+"agent": 121
+},
+"reviewed_person": 0
+}
 },
 "he": {
 "keys": 1092,
@@ -345,7 +625,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 42
+"identical_allowlisted": 42,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 50,
+"authored": 9,
+"machine": 966,
+"agent": 80
+},
+"reviewed_person": 0
+}
 },
 "hi": {
 "keys": 1092,
@@ -357,7 +647,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 44
+"identical_allowlisted": 44,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 51,
+"authored": 9,
+"machine": 960,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "hr": {
 "keys": 1092,
@@ -369,7 +669,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 82,
+"authored": 9,
+"machine": 932,
+"agent": 74
+},
+"reviewed_person": 0
+}
 },
 "ht": {
 "keys": 1092,
@@ -381,7 +691,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 73,
+"authored": 9,
+"machine": 891,
+"agent": 124
+},
+"reviewed_person": 0
+}
 },
 "hu": {
 "keys": 1092,
@@ -393,7 +713,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 1
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 62,
+"authored": 9,
+"machine": 951,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "hy": {
 "keys": 1092,
@@ -405,7 +735,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 51
+"identical_allowlisted": 51,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 59,
+"authored": 9,
+"machine": 954,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "id": {
 "keys": 1092,
@@ -417,7 +757,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 1
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 83,
+"authored": 8,
+"machine": 932,
+"agent": 74
+},
+"reviewed_person": 0
+}
 },
 "ig": {
 "keys": 1092,
@@ -429,7 +779,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 84,
+"authored": 9,
+"machine": 888,
+"agent": 116
+},
+"reviewed_person": 0
+}
 },
 "is": {
 "keys": 1092,
@@ -441,7 +801,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 58,
+"authored": 9,
+"machine": 955,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "it": {
 "keys": 1092,
@@ -453,7 +823,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 1
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 91,
+"authored": 9,
+"machine": 923,
+"agent": 74
+},
+"reviewed_person": 0
+}
 },
 "ja": {
 "keys": 1092,
@@ -465,7 +845,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 48
+"identical_allowlisted": 48,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 57,
+"authored": 9,
+"machine": 955,
+"agent": 76
+},
+"reviewed_person": 0
+}
 },
 "ka": {
 "keys": 1092,
@@ -477,7 +867,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 49
+"identical_allowlisted": 49,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 61,
+"authored": 9,
+"machine": 951,
+"agent": 76
+},
+"reviewed_person": 0
+}
 },
 "kk": {
 "keys": 1092,
@@ -489,7 +889,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 50
+"identical_allowlisted": 50,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 59,
+"authored": 9,
+"machine": 952,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "km": {
 "keys": 1092,
@@ -501,7 +911,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 51
+"identical_allowlisted": 51,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 59,
+"authored": 9,
+"machine": 951,
+"agent": 78
+},
+"reviewed_person": 0
+}
 },
 "kn": {
 "keys": 1092,
@@ -513,7 +933,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 48
+"identical_allowlisted": 48,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 56,
+"authored": 9,
+"machine": 955,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "ko": {
 "keys": 1092,
@@ -525,7 +955,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 49
+"identical_allowlisted": 49,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 57,
+"authored": 9,
+"machine": 956,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "ku": {
 "keys": 1092,
@@ -537,7 +977,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 59
+"identical_allowlisted": 59,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 70,
+"authored": 6,
+"machine": 894,
+"agent": 127
+},
+"reviewed_person": 0
+}
 },
 "ky": {
 "keys": 1092,
@@ -549,7 +999,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 50
+"identical_allowlisted": 50,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 59,
+"authored": 9,
+"machine": 953,
+"agent": 76
+},
+"reviewed_person": 0
+}
 },
 "la": {
 "keys": 1092,
@@ -561,7 +1021,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 123,
+"authored": 9,
+"machine": 845,
+"agent": 120
+},
+"reviewed_person": 0
+}
 },
 "lb": {
 "keys": 1092,
@@ -573,7 +1043,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 2
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 110,
+"authored": 7,
+"machine": 860,
+"agent": 120
+},
+"reviewed_person": 0
+}
 },
 "lo": {
 "keys": 1092,
@@ -585,7 +1065,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 53
+"identical_allowlisted": 53,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 62,
+"authored": 9,
+"machine": 946,
+"agent": 80
+},
+"reviewed_person": 0
+}
 },
 "lt": {
 "keys": 1092,
@@ -597,7 +1087,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 60,
+"authored": 9,
+"machine": 954,
+"agent": 74
+},
+"reviewed_person": 0
+}
 },
 "lv": {
 "keys": 1092,
@@ -609,7 +1109,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 59,
+"authored": 9,
+"machine": 958,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "mg": {
 "keys": 1092,
@@ -621,7 +1131,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 84,
+"authored": 9,
+"machine": 882,
+"agent": 122
+},
+"reviewed_person": 0
+}
 },
 "mk": {
 "keys": 1092,
@@ -633,7 +1153,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 48
+"identical_allowlisted": 48,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 56,
+"authored": 9,
+"machine": 955,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "ml": {
 "keys": 1092,
@@ -645,7 +1175,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 46
+"identical_allowlisted": 46,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 54,
+"authored": 9,
+"machine": 959,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "mn": {
 "keys": 1092,
@@ -657,7 +1197,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 49
+"identical_allowlisted": 49,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 59,
+"authored": 9,
+"machine": 951,
+"agent": 78
+},
+"reviewed_person": 0
+}
 },
 "mr": {
 "keys": 1092,
@@ -669,7 +1219,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 48
+"identical_allowlisted": 48,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 55,
+"authored": 9,
+"machine": 957,
+"agent": 76
+},
+"reviewed_person": 0
+}
 },
 "ms": {
 "keys": 1092,
@@ -681,7 +1241,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 72,
+"authored": 8,
+"machine": 944,
+"agent": 73
+},
+"reviewed_person": 0
+}
 },
 "mt": {
 "keys": 1092,
@@ -693,7 +1263,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 2
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 161,
+"authored": 8,
+"machine": 632,
+"agent": 296
+},
+"reviewed_person": 0
+}
 },
 "my": {
 "keys": 1092,
@@ -705,7 +1285,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 1,
-"identical_allowlisted": 145
+"identical_allowlisted": 145,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 160,
+"authored": 9,
+"machine": 541,
+"agent": 387
+},
+"reviewed_person": 0
+}
 },
 "ne": {
 "keys": 1092,
@@ -717,7 +1307,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 48
+"identical_allowlisted": 48,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 56,
+"authored": 9,
+"machine": 955,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "nl": {
 "keys": 1092,
@@ -729,7 +1329,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 2
+"identical_allowlisted": 2,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 108,
+"authored": 8,
+"machine": 909,
+"agent": 72
+},
+"reviewed_person": 0
+}
 },
 "no": {
 "keys": 1092,
@@ -741,7 +1351,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 81,
+"authored": 9,
+"machine": 934,
+"agent": 73
+},
+"reviewed_person": 0
+}
 },
 "ny": {
 "keys": 1092,
@@ -753,7 +1373,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 96,
+"authored": 9,
+"machine": 905,
+"agent": 87
+},
+"reviewed_person": 0
+}
 },
 "pa": {
 "keys": 1092,
@@ -765,7 +1395,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 46
+"identical_allowlisted": 46,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 53,
+"authored": 9,
+"machine": 958,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "pl": {
 "keys": 1092,
@@ -777,7 +1417,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 74,
+"authored": 9,
+"machine": 940,
+"agent": 74
+},
+"reviewed_person": 0
+}
 },
 "ps": {
 "keys": 1092,
@@ -789,7 +1439,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 45
+"identical_allowlisted": 45,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 53,
+"authored": 9,
+"machine": 958,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "pt": {
 "keys": 1092,
@@ -801,7 +1461,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 67,
+"authored": 9,
+"machine": 946,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "ro": {
 "keys": 1092,
@@ -813,7 +1483,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 1
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 88,
+"authored": 8,
+"machine": 927,
+"agent": 74
+},
+"reviewed_person": 0
+}
 },
 "ru": {
 "keys": 1092,
@@ -825,7 +1505,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 49
+"identical_allowlisted": 49,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 56,
+"authored": 9,
+"machine": 957,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "rw": {
 "keys": 1092,
@@ -837,7 +1527,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 68,
+"authored": 9,
+"machine": 933,
+"agent": 87
+},
+"reviewed_person": 0
+}
 },
 "sd": {
 "keys": 1092,
@@ -849,7 +1549,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 50
+"identical_allowlisted": 50,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 57,
+"authored": 9,
+"machine": 954,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "si": {
 "keys": 1092,
@@ -861,7 +1571,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 49
+"identical_allowlisted": 49,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 57,
+"authored": 9,
+"machine": 954,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "sk": {
 "keys": 1092,
@@ -873,7 +1593,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 73,
+"authored": 9,
+"machine": 941,
+"agent": 74
+},
+"reviewed_person": 0
+}
 },
 "sl": {
 "keys": 1092,
@@ -885,7 +1615,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 68,
+"authored": 9,
+"machine": 947,
+"agent": 73
+},
+"reviewed_person": 0
+}
 },
 "sm": {
 "keys": 1092,
@@ -897,7 +1637,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 95,
+"authored": 9,
+"machine": 905,
+"agent": 88
+},
+"reviewed_person": 0
+}
 },
 "sn": {
 "keys": 1092,
@@ -909,7 +1659,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 298,
+"authored": 9,
+"machine": 700,
+"agent": 90
+},
+"reviewed_person": 0
+}
 },
 "so": {
 "keys": 1092,
@@ -921,7 +1681,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 88,
+"authored": 9,
+"machine": 912,
+"agent": 88
+},
+"reviewed_person": 0
+}
 },
 "sq": {
 "keys": 1092,
@@ -933,7 +1703,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 88,
+"authored": 9,
+"machine": 913,
+"agent": 87
+},
+"reviewed_person": 0
+}
 },
 "sr": {
 "keys": 1092,
@@ -945,7 +1725,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 57,
+"authored": 9,
+"machine": 956,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "sv": {
 "keys": 1092,
@@ -957,7 +1747,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 1
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 86,
+"authored": 9,
+"machine": 929,
+"agent": 73
+},
+"reviewed_person": 0
+}
 },
 "sw": {
 "keys": 1092,
@@ -969,7 +1769,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 70,
+"authored": 9,
+"machine": 931,
+"agent": 87
+},
+"reviewed_person": 0
+}
 },
 "ta": {
 "keys": 1092,
@@ -981,7 +1791,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 47
+"identical_allowlisted": 47,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 55,
+"authored": 9,
+"machine": 956,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "te": {
 "keys": 1092,
@@ -993,7 +1813,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 45
+"identical_allowlisted": 45,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 53,
+"authored": 9,
+"machine": 958,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "tg": {
 "keys": 1092,
@@ -1005,7 +1835,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 45
+"identical_allowlisted": 45,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 54,
+"authored": 9,
+"machine": 957,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "th": {
 "keys": 1092,
@@ -1017,7 +1857,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 50
+"identical_allowlisted": 50,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 57,
+"authored": 9,
+"machine": 956,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "tl": {
 "keys": 1092,
@@ -1029,7 +1879,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 1
+"identical_allowlisted": 1,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 154,
+"authored": 8,
+"machine": 849,
+"agent": 86
+},
+"reviewed_person": 0
+}
 },
 "tr": {
 "keys": 1092,
@@ -1041,7 +1901,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 61,
+"authored": 9,
+"machine": 953,
+"agent": 74
+},
+"reviewed_person": 0
+}
 },
 "uk": {
 "keys": 1092,
@@ -1053,7 +1923,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 50
+"identical_allowlisted": 50,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 59,
+"authored": 9,
+"machine": 954,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "ur": {
 "keys": 1092,
@@ -1065,7 +1945,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 48
+"identical_allowlisted": 48,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 55,
+"authored": 9,
+"machine": 958,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "uz": {
 "keys": 1092,
@@ -1077,7 +1967,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 81,
+"authored": 9,
+"machine": 920,
+"agent": 87
+},
+"reviewed_person": 0
+}
 },
 "vi": {
 "keys": 1092,
@@ -1089,7 +1989,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 59,
+"authored": 9,
+"machine": 955,
+"agent": 74
+},
+"reviewed_person": 0
+}
 },
 "xh": {
 "keys": 1092,
@@ -1101,7 +2011,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 67,
+"authored": 9,
+"machine": 933,
+"agent": 88
+},
+"reviewed_person": 0
+}
 },
 "yi": {
 "keys": 1092,
@@ -1113,7 +2033,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 49
+"identical_allowlisted": 49,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 57,
+"authored": 9,
+"machine": 954,
+"agent": 77
+},
+"reviewed_person": 0
+}
 },
 "yo": {
 "keys": 1092,
@@ -1125,7 +2055,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 75,
+"authored": 9,
+"machine": 925,
+"agent": 88
+},
+"reviewed_person": 0
+}
 },
 "zh-CN": {
 "keys": 1092,
@@ -1137,7 +2077,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 49
+"identical_allowlisted": 49,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 58,
+"authored": 9,
+"machine": 955,
+"agent": 75
+},
+"reviewed_person": 0
+}
 },
 "zh-TW": {
 "keys": 1092,
@@ -1149,7 +2099,17 @@
 "script": "other",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 49
+"identical_allowlisted": 49,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 58,
+"authored": 9,
+"machine": 909,
+"agent": 121
+},
+"reviewed_person": 0
+}
 },
 "zu": {
 "keys": 1092,
@@ -1161,7 +2121,17 @@
 "script": "latin",
 "blank": 47,
 "placeholder_only": 0,
-"identical_allowlisted": 0
+"identical_allowlisted": 0,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 61,
+"authored": 9,
+"machine": 940,
+"agent": 87
+},
+"reviewed_person": 0
+}
 },
 "en": {
 "keys": 1139,

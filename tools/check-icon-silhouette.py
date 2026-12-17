@@ -75,6 +75,11 @@ except ImportError:
 import numpy as np
 
 
+# Importing the generator writes assets/icons5/__pycache__/*.pyc into a deployed directory, which used to move
+# the derived build id mid-run (run 50147467312). A check must not change the tree it is checking.
+sys.dont_write_bytecode = True
+
+
 def load_generator():
     if not os.path.exists(GEN):
         print('check-icon-silhouette: no generator at %s' % GEN, file=sys.stderr)

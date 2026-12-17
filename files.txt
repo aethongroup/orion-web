@@ -634,7 +634,6 @@
 /assets/fonts/selawksb.woff2
 /assets/fonts/selawksl.woff2
 /assets/icons5/README.txt
-/assets/icons5/__pycache__/orion-appset-gen.cpython-310.pyc
 /assets/icons5/orion-appset-gen.py
 /assets/icons5/png/MANIFEST.json
 /assets/icons5/png/about-16.png

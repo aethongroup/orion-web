@@ -27,7 +27,11 @@ import crypto from 'node:crypto';
    kept serving a tree without the route. The id names the bytes that are deployed, so a Function is
    part of it. The cost is real and accepted: every edit under functions/ spends a build number and a
    tag, because the bytes changed and the id must say so. */
-const SKIP = new Set(['tools', '.git', 'node_modules']);
+/* __pycache__ is here because of run 50147467312: the icon gate imports the app-set generator, python writes
+ * assets/icons5/__pycache__/*.pyc into a DEPLOYED directory, and the derived id moved from 8c1b93f89638 to
+ * 27c40d1b9fc7 mid-run - so the six carriers disagreed with a tree that had not changed. A bytecode cache is
+ * not payload and must never name a build. */
+const SKIP = new Set(['tools', '.git', 'node_modules', '__pycache__']);
 const EXCLUDE = new Set(['files.txt', 'manifest-files.json']);
 const TEXT = new Set(['.html', '.js', '.mjs', '.json', '.css', '.txt', '.md', '.webmanifest', '.svg', '.xml']);
 
@@ -73,7 +77,7 @@ export function deployedFiles(root) {
       const p = path.join(dir, name);
       const st = fs.statSync(p);
       if (st.isDirectory()) walk(p);
-      else if (!EXCLUDE.has(name)) out.push('/' + path.relative(root, p).split(path.sep).join('/'));
+      else if (!EXCLUDE.has(name) && !name.endsWith('.pyc')) out.push('/' + path.relative(root, p).split(path.sep).join('/'));
     }
   })(root);
   return out.sort();

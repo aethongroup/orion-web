@@ -235,8 +235,6 @@
    "s3_p_unread"
   ],
   "vi": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -435,8 +433,6 @@
    "s3_p_unread"
   ],
   "pt": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",

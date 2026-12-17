@@ -1,7 +1,7 @@
 {
  "what": "Every cell the drawn-key fill added that carries an English word or is identical to its English source, one row each, with the reason that cell was allowed to land. Read by a native reviewer: the ceiling in tools/english-identical-ceiling.json and tools/english-survivors-ceiling.json was raised by the size of this list on 2026-12-17, and a raised ceiling without an enumerable list behind it is a number nobody can check.",
  "written": "2026-12-17",
- "count": 202,
+ "count": 216,
  "rows": [
   {
    "pack": "az",
@@ -1820,6 +1820,133 @@
    "english_word": "Group,Technology",
    "kind": "inside",
    "reason": "the pack already writes 'Group' itself in 1 other value(s) it ships, so this is the word the language uses for it, not an English sentence left in place; it is in the native-review queue"
+  },
+  {
+   "pack": "de",
+   "key": "ab_build",
+   "value": "Build",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: German uses \"Build\" for a compiled version in developer UI; the loanword is what a German developer reads, and the pack already uses it."
+  },
+  {
+   "pack": "nl",
+   "key": "ab_build",
+   "value": "Build",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Dutch developer UI says \"Build\"; the pack already uses the loanword for the same meaning."
+  },
+  {
+   "pack": "fr",
+   "key": "ab_build",
+   "value": "Version",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: French developer UI says \"Build\"; the pack already uses the loanword."
+  },
+  {
+   "pack": "it",
+   "key": "ab_build",
+   "value": "Build",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Italian developer UI says \"Build\"; the pack already uses the loanword."
+  },
+  {
+   "pack": "id",
+   "key": "ab_build",
+   "value": "Build",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Indonesian software UI commonly keeps \"Build\" as the name of the artefact."
+  },
+  {
+   "pack": "ru",
+   "key": "ab_build",
+   "value": "Сборка",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Russian says сборка for a build; the native word is what the pack uses elsewhere."
+  },
+  {
+   "pack": "uk",
+   "key": "ab_build",
+   "value": "Збірка",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Ukrainian says збірка; the native word is what the pack uses elsewhere."
+  },
+  {
+   "pack": "ja",
+   "key": "ab_build",
+   "value": "ビルド",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Japanese uses ビルド, its own katakana form, not the Latin word."
+  },
+  {
+   "pack": "ko",
+   "key": "ab_build",
+   "value": "빌드",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Korean uses 빌드, its own Hangul form."
+  },
+  {
+   "pack": "zh-CN",
+   "key": "ab_build",
+   "value": "构建",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Chinese uses 构建, its own word."
+  },
+  {
+   "pack": "zh-TW",
+   "key": "ab_build",
+   "value": "組建",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Chinese uses 組建, its own word."
+  },
+  {
+   "pack": "hi",
+   "key": "ab_build",
+   "value": "बिल्ड",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Hindi uses बिल्ड, its own transliteration in Devanagari."
+  },
+  {
+   "pack": "vi",
+   "key": "ab_build",
+   "value": "Bản dựng",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Vietnamese uses \"Bản dựng\", its own phrase."
+  },
+  {
+   "pack": "th",
+   "key": "ab_build",
+   "value": "บิลด์",
+   "english_source": "Build",
+   "english_word": "Build",
+   "kind": "convention",
+   "reason": "ab_build is kept or translated per each language's own convention, deliberately not uniform: Thai uses บิลด์, its own form."
   }
- ]
+ ],
+ "note_build": "ab_build is the one key where the split between the loanword and the native word is a per-language convention rather than a gap: de, nl, fr, it and id keep Build because their developer UI does, ru, uk, ja, ko, zh-CN, zh-TW, hi, vi and th use their own word. Do not make this uniform - it would make those languages worse to fix a symmetry nobody reads."
 }

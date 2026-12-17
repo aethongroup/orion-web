@@ -230,7 +230,7 @@
    ]
   },
   "hardware_and_web_acronyms": {
-   "reason": "Technical acronyms and markup that stay Latin in every language: CPU, UI, JS, CSS, PDF, Wi-Fi, http, manifest, the Esc key, and the &quot; entity the source string itself carries.",
+   "reason": "Technical acronyms and markup that stay Latin in every language: CPU, UI, JS, CSS, PDF, Wi-Fi, http, manifest, the Esc key, and the &quot; entity the source string itself carries RAM is added because the About requirements line states a memory figure in the acronym every locale uses for it, beside the GB unit that is already exempt; the native word for memory sits on the ab_mem row next to it.",
    "tokens": [
     "CPU",
     "CPU-",
@@ -243,7 +243,8 @@
     "http-",
     "manifest",
     "Esc.",
-    "quot"
+    "quot",
+    "RAM"
    ]
   },
   "placeholder_and_field_names": {
@@ -311,10 +312,11 @@
    ]
   },
   "firmware_and_boot_names": {
-   "reason": "firmware interface and boot-mode names: they are printed in Latin on the machine's own setup screen, so an Arabic sentence about them keeps the two names and translates the rest",
+   "reason": "firmware interface and boot-mode names: they are printed in Latin on the machine's own setup screen, so an Arabic sentence about them keeps the two names and translates the rest \"Secure Boot\" is added because it is the name of a firmware feature that UEFI itself spells in Latin in every locale; the About requirements line quotes it beside UEFI and Legacy BIOS, and a translated form would name a feature that no firmware menu shows.",
    "tokens": [
     "UEFI",
-    "BIOS"
+    "BIOS",
+    "Secure Boot"
    ]
   },
   "shell_app_names_and_scheme": {

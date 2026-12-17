@@ -167,3 +167,14 @@ not a crash.
 
 The commit that lands a batch names which families were read and by whom. If a family was written and nobody
 read it, it goes in with the gap recorded and the count unchanged, never silently.
+
+A reader's name is not the whole record: the scope of the reading is. `--read latin="<who>"` records who
+looked, and the commit says what kind of reading it was - a native speaker, or a reading for script and sense
+by someone who can tell that a sentence means what its English says but cannot tell a native ear from a correct
+one. On 2026-12-17 the reading of this key was recorded as "Instinct, script and sense, not native" so that
+nobody later reads it as a native review.
+
+That batch is also the measurement of what the prover is worth: of 29 answers it accepted 4 and was wrong
+about all 4 (a Latin fragment inside a Cyrillic word, a German word inside Greek, Latin letters inside Pashto,
+and Kurdish that is not Kurdish), and it refused 25 of which 7 were good. It is not a filter. It is a first
+pass, and the reading is the check.

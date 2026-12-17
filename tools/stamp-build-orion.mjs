@@ -9,6 +9,13 @@
  * build.json. Adopting the shared bytes here would replace the orion-web-vNNN stamp contract every consumer
  * compares - a behaviour change, not a copy fix - so this file keeps its behaviour and its own name.
  * The shared one, if you want it, is aethongroup/aethon-desktop tools/release/stamp-build.mjs.
+ *
+ * A STAMP THAT ARRIVES INSIDE A PATCH IS PROVISIONAL. Three times on 2026-12-17 a tree was stamped and the
+ * stamp was wrong by the time it landed: a clone stamped before a later commit, a macOS pass committed over an
+ * index.html that had already been stamped, and a patch that carried v652 while the lane that committed it
+ * derived v653 from the bytes it actually pushed. The number is a property of the committed tree, so it is
+ * derived last, by whoever commits, and never trusted from a handover. The build id follows the shipped bytes
+ * for the same reason: a build id in a patch is a claim about bytes that may have moved since.
  */
 // Two identifiers, each with one job.
 //

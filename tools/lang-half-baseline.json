@@ -240,7 +240,6 @@
    "s3_p_unread"
   ],
   "da": [
-   "gfx_fallback_note",
    "prog_no_registry",
    "s3_p_badhost",
    "s3_p_ceilline_d",
@@ -408,7 +407,6 @@
   ],
   "pt": [
    "fs_missing",
-   "gfx_fallback_note",
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
@@ -450,7 +448,6 @@
   ],
   "it": [
    "fs_missing",
-   "gfx_fallback_note",
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
@@ -533,7 +530,6 @@
   ],
   "ro": [
    "fs_missing",
-   "gfx_fallback_note",
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
@@ -692,7 +688,6 @@
   ],
   "sv": [
    "fs_missing",
-   "gfx_fallback_note",
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
@@ -712,7 +707,6 @@
    "s3_p_unread"
   ],
   "fr": [
-   "gfx_fallback_note",
    "prog_no_registry"
   ],
   "ceb": [
@@ -821,7 +815,6 @@
   ],
   "lb": [
    "fs_missing",
-   "gfx_fallback_note",
    "md_open_hint",
    "prog_no_registry",
    "s3_accent_d",

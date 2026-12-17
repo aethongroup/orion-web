@@ -17,9 +17,7 @@ export function englishTokens(value) {
   return [...new Set(
     String(value)
       .replace(PLACEHOLDER, ' ')
-      // Letters, not ASCII letters: splitting on [^A-Za-z] cuts Azerbaijani "listəsi" into "list" and "si"
-      // and then refuses a correct translation for keeping a word that was never there.
-      .split(/[^\p{L}\p{N}]+/u)
+      .split(/[^A-Za-z]+/)
       .map((s) => s.toLowerCase())
       .filter((s) => s.length >= 3),
   )];
@@ -29,7 +27,7 @@ const LEAD_IN = /^\s*(here\s+is|here's|sure[,:]|the\s+translation|translation\s*
 
 export function verdict(source, answer, opts = {}) {
   const allow = new Set((opts.allow || []).map((t) => String(t).toLowerCase()));
-  if (typeof answer !== 'string') return { ok: false, reason: 'the route returned no answer string' };
+  if (typeof answer !== 'string') return { ok: false, reason: 'the worker returned no answer string' };
   const a = answer.trim();
   if (!a) return { ok: false, reason: 'the answer is empty' };
   if (a.toLowerCase() === String(source).trim().toLowerCase()) {

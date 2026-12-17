@@ -66,7 +66,7 @@ test('it refuses with no --path, before it touches the network', async () => {
   const stub = await stubWorker({ usage: { ok: true, remaining: 100, used: 0, cap: 300, day: 'd' }, post: { answer: 'x' } });
   const dir = repo();
   fs.writeFileSync(path.join(dir, 'workers', 'lang-fill', f('deploy')), JSON.stringify({ url: stub.url }));
-  const r = await run(dir, ['--route', 'worker', '--url', stub.url]);
+  const r = await run(dir, ['--url', stub.url]);
   stub.server.close();
   assert.equal(r.code, 2);
   assert.match(r.stderr, /no --path/);
@@ -75,7 +75,7 @@ test('it refuses with no --path, before it touches the network', async () => {
 
 test('it refuses with no address rather than building one from the worker name', async () => {
   const dir = repo();
-  const r = await run(dir, ['--route', 'worker', '--path', FILL]);
+  const r = await run(dir, ['--path', FILL]);
   assert.equal(r.code, 2);
   assert.match(r.stderr, /deploy\.json/);
 });
@@ -83,7 +83,7 @@ test('it refuses with no address rather than building one from the worker name',
 test('--plan reads the usage and sends nothing', async () => {
   const stub = await stubWorker({ usage: { ok: true, remaining: 100, used: 0, cap: 300, day: 'd' }, post: { answer: 'x' } });
   const dir = repo();
-  const r = await run(dir, ['--route', 'worker', '--path', FILL, '--url', stub.url, '--plan']);
+  const r = await run(dir, ['--path', FILL, '--url', stub.url, '--plan']);
   stub.server.close();
   assert.equal(r.code, 0);
   assert.match(r.stdout, /2 wholly-English cell/);
@@ -97,7 +97,7 @@ test('an answer that echoes the source or drops a placeholder never reaches the 
     post: (n) => (n === 1 ? { answer: 'The list of installed programs could not be read' } : { answer: 'La liste des programmes installés n\'a pas pu être lue' }),
   });
   const dir = repo();
-  const r = await run(dir, ['--route', 'worker', '--path', FILL, '--url', stub.url, '--keys', 'prog_no_registry']);
+  const r = await run(dir, ['--path', FILL, '--url', stub.url, '--keys', 'prog_no_registry']);
   stub.server.close();
   assert.equal(r.code, 0, r.stderr);
   const review = fs.readFileSync(path.join(dir, 'workers', 'lang-fill', 'out', 'review.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
@@ -112,7 +112,7 @@ test('an answer that echoes the source or drops a placeholder never reaches the 
 test('it refuses to start when today has fewer calls left than the run needs', async () => {
   const stub = await stubWorker({ usage: { ok: true, remaining: 1, used: 299, cap: 300, day: 'd' }, post: { answer: 'x' } });
   const dir = repo();
-  const r = await run(dir, ['--route', 'worker', '--path', FILL, '--url', stub.url]);
+  const r = await run(dir, ['--path', FILL, '--url', stub.url]);
   stub.server.close();
   assert.equal(r.code, 3);
   assert.match(r.stderr, /1 left today/);
@@ -122,38 +122,8 @@ test('it refuses to start when today has fewer calls left than the run needs', a
 test('a wrong path answers 404 and the run stops before spending', async () => {
   const stub = await stubWorker({ usage: undefined, post: { answer: 'x' } });
   const dir = repo();
-  const r = await run(dir, ['--route', 'worker', '--path', FILL, '--url', stub.url]);
+  const r = await run(dir, ['--path', FILL, '--url', stub.url]);
   stub.server.close();
   assert.equal(r.code, 2);
   assert.match(r.stderr, /404/);
-});
-
-test('the datum-tr route sends the body its other callers send, and takes the answer from results', async () => {
-  const seenBodies = [];
-  const stub = await stubWorker({
-    usage: { ok: true },
-    post: () => ({ results: [{ in: 'x', out: 'برنامج' }], translated: 1 }),
-  });
-  const dir = repo();
-  const r = await run(dir, ['--route', 'datum-tr', '--url', stub.url, '--keys', 'cat_ok']);
-  stub.server.close();
-  assert.equal(r.code, 0, r.stderr);
-  const row = JSON.parse(fs.readFileSync(path.join(dir, 'workers', 'lang-fill', 'out', 'review.jsonl'), 'utf8').trim().split('\n').pop());
-  assert.equal(row.verdict, 'accepted');
-  assert.equal(row.answer, 'برنامج');
-  assert.match(row.route, /datum-tr/);
-});
-
-test('a cell the route itself refused keeps the reason the route gave, not a generic one', async () => {
-  const stub = await stubWorker({
-    usage: { ok: true },
-    post: () => ({ results: [{ in: 'x', out: null, rejected: 'unsupported_language' }], translated: 0 }),
-  });
-  const dir = repo();
-  const r = await run(dir, ['--route', 'datum-tr', '--url', stub.url, '--keys', 'cat_ok']);
-  stub.server.close();
-  assert.equal(r.code, 0, r.stderr);
-  const row = JSON.parse(fs.readFileSync(path.join(dir, 'workers', 'lang-fill', 'out', 'review.jsonl'), 'utf8').trim().split('\n').pop());
-  assert.equal(row.verdict, 'refused');
-  assert.match(row.reason, /unsupported_language/);
 });

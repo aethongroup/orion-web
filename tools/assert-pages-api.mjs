@@ -44,6 +44,14 @@ import { spawnSync } from 'node:child_process';
  * 49973367109 here: /api/probe answered 404 text/html 13 seconds after the upload, with the bundle named in
  * the upload log, and 200 JSON a minute later. The grade afterwards is unchanged. */
 const SHARED_REF = '46f0a3e27305ce07e1c16b13ce818f0353308eab';
+/* THE CONTROL ROUTE, NAMED HERE BECAUSE THE SHARED SCRIPT CANNOT SEE THIS REPOSITORY'S FILES. The script reads
+ * tools/ci/surfaces.json beside itself for control.route, and this wrapper copies only the script and
+ * require-binaries.sh into a temp directory - so the file is not there and the script refuses with
+ * COULD-NOT-RUN rather than grading a 404 it cannot tell apart from an account-wide outage. Measured
+ * 2026-12-17 on run 49977033141: the ship ended could-not-measure for exactly that reason, on a deployment
+ * that was fine. The route below is the same independent route tools/check-api-json.mjs already uses by
+ * default, and ASSERT_PAGES_API_CONTROL still overrides it. */
+const CONTROL = process.env.ASSERT_PAGES_API_CONTROL || 'https://cortex-datum.pages.dev/api/health';
 const SCRIPT = 'tools/release/assert-pages-api.sh';
 const SUPPORT = 'tools/ci/require-binaries.sh';
 const TAKEN = 15000;
@@ -76,7 +84,11 @@ try {
   fs.mkdirSync(path.join(dir, 'tools', 'ci'), { recursive: true });
   fs.writeFileSync(path.join(dir, SCRIPT), script);
   fs.writeFileSync(path.join(dir, SUPPORT), support);
-  const run = spawnSync('bash', [path.join(dir, SCRIPT), ...argv], { stdio: 'inherit' });
+  const args = argv.includes('--control') || argv.includes('--no-control') ? argv : ['--control', CONTROL, ...argv];
+  if (!argv.includes('--control') && !argv.includes('--no-control')) {
+    console.log(`assert-pages-api: the control route is ${CONTROL} (an independent route on the same account, so a 404 here can be told apart from an account-wide outage)`);
+  }
+  const run = spawnSync('bash', [path.join(dir, SCRIPT), ...args], { stdio: 'inherit' });
   if (run.error) { console.log(`COULD NOT RUN: ${run.error.message}`); process.exit(3); }
   process.exit(run.status === null ? 3 : run.status);
 } catch (e) {

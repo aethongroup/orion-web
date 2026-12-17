@@ -1262,5 +1262,7 @@
  "you_are_offline_so_this_app_cannot_l": "أنت غير متصل، لذلك لا يمكن تحميل هذا التطبيق داخل ORION. اتصل ثم افتحه من جديد.",
  "you_are_online": "أنت متصل بالإنترنت.",
  "your_files_notes_and_settings_stay_a": "ستبقى ملفاتك وملاحظاتك وإعداداتك كما هي.",
- "your_installed_system_is_erased": "تم مسح نظامك المثبت."
+ "your_installed_system_is_erased": "تم مسح نظامك المثبت.",
+ "icf_orion_n": "طقم ORION (سطح المكتب هذا)",
+ "icf_orion_d": "العلامات التي يأتي بها سطح المكتب: شكل فقط بلا خلفية."
 }

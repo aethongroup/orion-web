@@ -4192,9 +4192,23 @@ const appIconBase=id=>{if(!(typeof ICONURI!=='undefined'&&ICONURI[id])&&typeof w
    sharp at the size its own CSS gives it. Unknown ids and installed programs keep their own marks. */
 const ICON5='about arc browse calc cam clock edit files media mon net notes pdf prod set shot store term view weather'.split(' ');
 const ICON5SIZE=[16,24,32,40,48,58,64,96];
+/* The picker's selection governs every surface that draws an app mark, not only the appIcon lane.
+   The orion family is the icon lane's own number-5 set - assets/icons5, the exact-size PNG on the
+   tile and the grid, the vector master on the dock - and it is the default, so a browser that has
+   never chosen draws exactly what it drew before. Any other family is drawn from
+   assets/<family>/<app>-<l|d>.svg; a family that does not carry an app returns null and the caller
+   falls back to appIcon(id), which draws the same family, so a tile can never come up empty. */
+const ICON5FAM='orion';
+const iconFamKey=()=>{try{var k=window.OrionIcons&&OrionIcons.current();return (k&&OrionIcons.get(k))?k:ICON5FAM}catch(e){return ICON5FAM}};
+const iconFamHas=id=>{try{var f=window.OrionIcons&&OrionIcons.get(iconFamKey());if(!f)return false;return f.ids?f.ids.indexOf(id)>=0:true}catch(e){return false}};
 const icon5=(id,size)=>{if(ICON5.indexOf(id)<0)return null;var s=ICON5SIZE.indexOf(size)>=0?size:64;
+ var fam=iconFamKey();
+ if(fam!==ICON5FAM){if(!iconFamHas(id))return null;
+  return '<img class="ico o5" data-app="'+id+'" data-size="'+size+'" alt="" draggable="false" src="assets/'+fam+'/'+id+'-'+iconFamTheme()+'.svg">'}
  return '<img class="ico o5" data-app="'+id+'" data-size="'+s+'" alt="" draggable="false" src="assets/icons5/png/'+id+'-'+s+'.png">'};
-const icon5v=(id,state)=>{if(ICON5.indexOf(id)<0)return null;
+const icon5v=(id,state)=>{if(ICON5.indexOf(id)<0)return null;var fam=iconFamKey();
+ if(fam!==ICON5FAM){if(!iconFamHas(id))return null;
+  return '<img class="ico o5" data-app="'+id+'" alt="" draggable="false" src="assets/'+fam+'/'+id+'-'+iconFamTheme()+'.svg">'}
  return '<img class="ico o5" data-app="'+id+'" alt="" draggable="false" src="assets/icons5/svg/'+id+'-'+(state||'idle')+'.svg">'};
 const appIcon=id=>{try{/* an installed program draws its own mark (PNG or SVG from its entry) on every surface that asks by id, not only the launcher tile */const _d=typeof APPDEF!=='undefined'&&APPDEF[id];if(_d&&_d.prog&&typeof progGlyph==='function')return progGlyph(_d.prog)}catch(e){}try{const _oi=window.OrionIcons&&window.OrionIcons.html(id);if(_oi)return _oi}catch(e){}return appIconBase(id)};
 /* An icon family file that cannot be fetched - a bundle without assets/, a local origin that blocks
@@ -6347,6 +6361,7 @@ function iconFamLocalize(host){
 }
 function repaintIcons(){
  try{if($('#launcher')){closeLauncher();openLauncher()}}catch(e){}
+ try{if(document.getElementById('homegrid')&&typeof buildHomeGrid==='function')buildHomeGrid()}catch(e){}
  try{if(typeof renderDock==='function')renderDock()}catch(e){}
  try{WINS.forEach(function(w){try{if(w.render)w.render()}catch(e){}})}catch(e){}
  try{if(typeof buildBar==='function')buildBar()}catch(e){}
@@ -10013,7 +10028,7 @@ install_it:'Install it',
 restart_2:'Restart',
 update_failed:'Update failed: ',
 looks_and_theme:'Looks and theme',
-updates:'Updates',icons:'Icons',icf_foot:'Applies to the dock, app grid, taskbar and store rows. Icons are 512px drawings, so they stay sharp at any size.',icf_1_n:'Solid on a gradient tile',icf_1_d:'Glossy gradient tile, white glyph.',icf_2_n:'Monoline outline',icf_2_d:'Pale tile, drawn line glyph.',icf_3_n:'Duotone, no tile',icf_3_d:'Tinted disc, no tile.',icf_4_n:'Frosted glass, dark plate',icf_4_d:'Dark glass, solid inner plate, white glyph.',icf_4b_n:'Frosted glass, light plate',icf_4b_d:'Glass 4 with the family 1 silhouette inside.',icf_5_n:'Flat solid, bold geometry',icf_5_d:'Flat colour tile, no shading.',icf_6_n:'Soft clay',icf_6_d:'Low-contrast pastel tile.',icf_7_n:'Bare glyph, no tile',icf_7_d:'No tile, colour glyph on the wallpaper.',icf_8_n:'Line-art on card',icf_8_d:'Cream tile, black line glyph.',icf_9_n:'Dark tile, neon accent',icf_9_d:'Black tile, neon line glyph.',icf_10_n:'Sticker, die-cut',icf_10_d:'Single-hue flat glyph.',icf_w6_n:'Glyph only, soft shadow',icf_w6_d:'No tile: the glyph alone on the wallpaper, with a soft shadow.',icf_w18_n:'Gradient with dot texture',icf_w18_d:'Gradient tile under a fine dot texture, white glyph.',
+updates:'Updates',icons:'Icons',icf_foot:'Applies to the dock, app grid, taskbar and store rows. Icons are 512px drawings, so they stay sharp at any size.',icf_orion_n:'ORION set (this desktop)',icf_orion_d:'The marks this desktop ships with: shape only, no tile.',icf_1_n:'Solid on a gradient tile',icf_1_d:'Glossy gradient tile, white glyph.',icf_2_n:'Monoline outline',icf_2_d:'Pale tile, drawn line glyph.',icf_3_n:'Duotone, no tile',icf_3_d:'Tinted disc, no tile.',icf_4_n:'Frosted glass, dark plate',icf_4_d:'Dark glass, solid inner plate, white glyph.',icf_4b_n:'Frosted glass, light plate',icf_4b_d:'Glass 4 with the family 1 silhouette inside.',icf_5_n:'Flat solid, bold geometry',icf_5_d:'Flat colour tile, no shading.',icf_6_n:'Soft clay',icf_6_d:'Low-contrast pastel tile.',icf_7_n:'Bare glyph, no tile',icf_7_d:'No tile, colour glyph on the wallpaper.',icf_8_n:'Line-art on card',icf_8_d:'Cream tile, black line glyph.',icf_9_n:'Dark tile, neon accent',icf_9_d:'Black tile, neon line glyph.',icf_10_n:'Sticker, die-cut',icf_10_d:'Single-hue flat glyph.',icf_w6_n:'Glyph only, soft shadow',icf_w6_d:'No tile: the glyph alone on the wallpaper, with a soft shadow.',icf_w18_n:'Gradient with dot texture',icf_w18_d:'Gradient tile under a fine dot texture, white glyph.',
 your_installed_system_is_erased:'Your installed system is erased.',
 every_file_and_note_in_orion_is_dele:'Every file and note in ORION is deleted.',
 settings_return_to_defaults_and_you:'Settings return to defaults and you go back to the installer.',
@@ -10193,7 +10208,7 @@ install_it:'تثبيتها',
 restart_2:'إعادة التشغيل',
 update_failed:'فشل التحديث: ',
 looks_and_theme:'المظهر والسمة',
-updates:'التحديثات',icons:'الأيقونات',icf_foot:'يطبَّق على الشريط وشبكة التطبيقات وشريط المهام وصفوف المتجر. الأيقونات رسوم 512 بكسل، فتبقى حادة بأي حجم.',icf_1_n:'بلاطة متدرّجة بلمعة',icf_1_d:'بلاطة متدرّجة لامعة ورمز أبيض.',icf_2_n:'خط أحادي رقيق',icf_2_d:'بلاطة باهتة ورمز مرسوم بخط واحد.',icf_3_n:'لونان بلا بلاطة',icf_3_d:'قرص ملوّن بلا بلاطة.',icf_4_n:'زجاج مصنفر بلوحة داكنة',icf_4_d:'زجاج داكن ولوحة داخلية صلبة ورمز أبيض.',icf_4b_n:'زجاج مصنفر بلوحة فاتحة',icf_4b_d:'زجاج العائلة ٤ مع ظل العائلة الأولى في وسطه.',icf_5_n:'مسطّح صلب بهندسة جسورة',icf_5_d:'بلاطة بلون واحد بلا تظليل.',icf_6_n:'طيني ناعم',icf_6_d:'بلاطة باستيل منخفضة التباين.',icf_7_n:'رمز عارٍ بلا بلاطة',icf_7_d:'بلا بلاطة، رمز ملوّن على الخلفية.',icf_8_n:'رسم خطي على بطاقة',icf_8_d:'بطاقة كريمية ورمز خطي أسود.',icf_9_n:'بلاطة داكنة بلمسة نيون',icf_9_d:'بلاطة سوداء ورمز خطي نيون.',icf_10_n:'ملصق مقصوص',icf_10_d:'رمز مسطّح بلون واحد.',icf_w6_n:'رمز وحده بظل ناعم',icf_w6_d:'بلا بلاطة: الرمز وحده على الخلفية بظل ناعم.',icf_w18_n:'تدرّج بنقشة نقطية',icf_w18_d:'بلاطة متدرّجة فوق نقشة نقطية دقيقة، ورمز أبيض.',
+updates:'التحديثات',icons:'الأيقونات',icf_foot:'يطبَّق على الشريط وشبكة التطبيقات وشريط المهام وصفوف المتجر. الأيقونات رسوم 512 بكسل، فتبقى حادة بأي حجم.',icf_orion_n:'طقم ORION (سطح المكتب هذا)',icf_orion_d:'العلامات التي يأتي بها سطح المكتب: شكل فقط بلا خلفية.',icf_1_n:'بلاطة متدرّجة بلمعة',icf_1_d:'بلاطة متدرّجة لامعة ورمز أبيض.',icf_2_n:'خط أحادي رقيق',icf_2_d:'بلاطة باهتة ورمز مرسوم بخط واحد.',icf_3_n:'لونان بلا بلاطة',icf_3_d:'قرص ملوّن بلا بلاطة.',icf_4_n:'زجاج مصنفر بلوحة داكنة',icf_4_d:'زجاج داكن ولوحة داخلية صلبة ورمز أبيض.',icf_4b_n:'زجاج مصنفر بلوحة فاتحة',icf_4b_d:'زجاج العائلة ٤ مع ظل العائلة الأولى في وسطه.',icf_5_n:'مسطّح صلب بهندسة جسورة',icf_5_d:'بلاطة بلون واحد بلا تظليل.',icf_6_n:'طيني ناعم',icf_6_d:'بلاطة باستيل منخفضة التباين.',icf_7_n:'رمز عارٍ بلا بلاطة',icf_7_d:'بلا بلاطة، رمز ملوّن على الخلفية.',icf_8_n:'رسم خطي على بطاقة',icf_8_d:'بطاقة كريمية ورمز خطي أسود.',icf_9_n:'بلاطة داكنة بلمسة نيون',icf_9_d:'بلاطة سوداء ورمز خطي نيون.',icf_10_n:'ملصق مقصوص',icf_10_d:'رمز مسطّح بلون واحد.',icf_w6_n:'رمز وحده بظل ناعم',icf_w6_d:'بلا بلاطة: الرمز وحده على الخلفية بظل ناعم.',icf_w18_n:'تدرّج بنقشة نقطية',icf_w18_d:'بلاطة متدرّجة فوق نقشة نقطية دقيقة، ورمز أبيض.',
 your_installed_system_is_erased:'يُمسح النظام المثبّت.',
 every_file_and_note_in_orion_is_dele:'تُحذف كل الملفات والملاحظات في ORION.',
 settings_return_to_defaults_and_you:'تعود الإعدادات إلى الافتراضي وترجع إلى المثبّت.',

@@ -1,6 +1,6 @@
 {
  "why": "The ratchet check-packs measures against: the English key count each shipped pack carried when this file was written, and the reference size those counts were measured against. A pack below its number lost a translation; a reference size that differs means a new English string appeared and this file has to be refreshed in a commit that says which one. Rewritten on 2026-12-09 for the provenance label swap: lng_prov_seeded left the reference and lng_prov_reviewed took its place, so the reference stayed 1,052 keys and no pack's count moved. Regenerate with: node tools/check-packs.mjs --write-baseline Refreshed on 2026-12-10 for one new English string, prog_launch_elsewhere: the program tile says the program starts on the installed system instead of offering a launch the web cannot perform. No pack gained or lost a key, so every count here is unchanged and only the reference moved, 1,052 to 1,053. Refreshed on 2026-12-11 for eight new English strings, the prog_bad_* labels the launcher shows beside a program it could not load (prog_bad_title, prog_bad_not_file, prog_bad_not_json, prog_bad_not_object, prog_bad_no_id, prog_bad_builtin, prog_bad_no_name, prog_bad_not_on_disk): the reference moves 1,053 to 1,061 and every one of the 96 packs that were short of them was filled in the same commit, so each pack count rises by eight rather than falling behind. Since 2026-12-11 the file also carries the sorted English key list it was taken against (keys) and a sha256 over it (keys_sha256): a count alone cannot tell a re-cut key space from an unchanged one, and one key swapped for another moves packs' numbers by one while leaving the total identical. node tools/check-packs.mjs --record-keys writes those two fields and leaves every count alone; the check refuses with exit 3, printing both key sets, rather than comparing counts taken against different key spaces. Refreshed on 2026-12-15 for one new English string, s3_accent_d: the Accent colour row in Personalisation was describing itself with the Look row's text ('Shape and depth of the whole system.'), which is true of a look and false of a colour. Arabic carries the new string, so its count rises 1,064 to 1,065; the other 96 shipped packs do not carry it yet, so they sit one short of the reference until the translation pass reaches them.",
- "ref": 1142,
+ "ref": 1144,
  "keys": [
   "a_about",
   "a_arc",
@@ -364,6 +364,8 @@
   "icf_9_d",
   "icf_9_n",
   "icf_foot",
+  "icf_orion_d",
+  "icf_orion_n",
   "icf_w18_d",
   "icf_w18_n",
   "icf_w6_d",
@@ -1145,7 +1147,7 @@
   "your_files_notes_and_settings_stay_a",
   "your_installed_system_is_erased"
  ],
- "keys_sha256": "e1edbbb50efa027c01dff2672a8acb7a630276fc3a4dd64256fbe1a2142451ce",
+ "keys_sha256": "b68da2142a8f1bd0044b15adeaf6c3046337b655da9d4a74e4c8a4882477ab5f",
  "written": "2026-12-17",
  "counts": {
   "af": 1092,

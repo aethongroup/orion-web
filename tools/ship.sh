@@ -295,6 +295,16 @@ node tools/check-icon-plates.mjs
 # the pre-fix notes-40.png exits 1 with silhouette IoU 0.901, and a changed SIL row exits 1 on all
 # three notes masters. On the tree as it stands it exits 0 with 60 masters and 320 rasters.
 PYTHONDONTWRITEBYTECODE=1 python3 tools/check-icon-silhouette.py
+# Icon families: every card the picker offers resolves to real art, and the shell's pack agrees with it.
+# The picker now governs the desktop, the grid and the dock, and its default family builds its paths at
+# runtime (assets/icons5/svg/<app>-idle.svg), which check-assets cannot see because it reads quoted
+# paths and a concatenated one never appears whole. A deleted master or an app added to one list and
+# not the other would leave the default desktop on a fallback mark with every gate green. Proven able
+# to fail before it was wired in: an id the pack does not draw exits 1 naming the missing file and the
+# ICON5 disagreement, a removed idle master exits 1 naming both paths, and a default naming a family
+# the picker does not offer exits 1 on the default and on the list mismatch. On this tree it exits 0
+# with 14 families and 748 resolved files.
+node tools/check-icon-families.mjs
 # THE PAGE'S OWN INLINE SCRIPTS HAVE TO PARSE BEFORE THIS TREE IS PUSHED. On 2026-12-14 a CSS rule was
 # inserted inside a JavaScript string in this page's inline script; the script stopped parsing, the shell never
 # built, and what served was a wallpaper and a clock. It sat at a preview URL for over an hour and was found by

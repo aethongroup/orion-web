@@ -1,0 +1,299 @@
+/* ============================================================================
+   ORION — macOS interface, faithful chrome.
+
+   Scoped to html[data-ui="macos"], so the other six interfaces are untouched.
+   Geometry comes from a real macOS screenshot at 1440x900 (2x): menu bar 24,
+   traffic lights 12 at 20/8, window radius 10, dock 48px icons on a 22px
+   capsule, 13px system type.
+
+   Type: SF Pro is not redistributable, so the stack asks for the real thing
+   first (-apple-system on Apple hardware) and falls back to Inter, the
+   closest open face, then Noto Sans Arabic for Arabic.
+
+   This sheet is re-appended after the shell's runtime styles by ui-macos.js,
+   and it still carries !important on the geometry the shell also sets from
+   its own skins: one interface's exact bar must not depend on load order.
+   ========================================================================= */
+
+@font-face{font-family:'InterVar';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url('fonts/inter-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'InterVar';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url('fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'NotoAr';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url('fonts/notoar-arabic.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
+html[data-ui="macos"]{
+  --mac-font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','InterVar','NotoAr','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mac-radius:10px;
+  --mac-accent:#0a7cff;
+  --mac-ctrl:#ff5f57;
+  --mac-ctrl2:#febc2e;
+  --mac-ctrl3:#28c840;
+  --topbar:24px;
+  --sa-t:0px;
+}
+
+/* ---------------------------------------------------------------- menu bar */
+html[data-ui="macos"] .topbar{
+  position:absolute!important;inset-inline:0!important;top:0!important;
+  height:24px!important;min-height:24px!important;max-height:24px!important;
+  padding:0 10px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;
+  background:rgba(255,255,255,.34)!important;
+  -webkit-backdrop-filter:blur(60px) saturate(190%)!important;backdrop-filter:blur(60px) saturate(190%)!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  color:#fff!important;
+  font:400 13px/24px var(--mac-font)!important;letter-spacing:-.06px!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.22);
+  z-index:9600!important;
+}
+html.light[data-ui="macos"] .topbar{background:rgba(255,255,255,.46)!important}
+html[data-ui="macos"] .topbar .l{display:flex!important;align-items:center!important;gap:0!important;flex:1 1 auto!important;min-width:0!important;height:24px!important;overflow:hidden;order:1}
+html[data-ui="macos"] .topbar #tl{
+  width:22px!important;height:22px!important;min-width:22px!important;padding:0!important;margin:0 2px 0 0!important;border-radius:4px!important;
+  display:grid!important;place-items:center!important;background:none!important;box-shadow:none!important;border:0!important;color:#fff!important;
+}
+html[data-ui="macos"] .topbar #tl>span{width:16px!important;height:16px!important;display:block!important}
+html[data-ui="macos"] .topbar #tl:hover{background:rgba(255,255,255,.22)!important}
+html[data-ui="macos"] .topbar .ttl{
+  font:700 13px/24px var(--mac-font)!important;letter-spacing:-.1px!important;
+  padding:0 10px 0 4px!important;margin:0!important;color:#fff!important;
+  max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+html[data-ui="macos"] .topbar .bname{display:none!important}
+html[data-ui="macos"] .topbar #tbarmenu{display:none!important}
+
+html[data-ui="macos"] #macmenu{display:flex!important;align-items:center!important;height:24px!important;gap:0!important;min-width:0!important;overflow:hidden}
+html[data-ui="macos"] #macmenu .mm{
+  height:20px!important;margin:0 1px!important;padding:0 9px!important;border:0!important;border-radius:4px!important;
+  background:none!important;box-shadow:none!important;cursor:default!important;
+  font:400 13px/20px var(--mac-font)!important;letter-spacing:-.06px!important;
+  color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.22)!important;white-space:nowrap!important;
+}
+html[data-ui="macos"] #macmenu .mm:hover,
+html[data-ui="macos"] #macmenu .mm.open{background:rgba(255,255,255,.28)!important;text-shadow:none!important}
+html.light[data-ui="macos"] #macmenu .mm:hover,
+html.light[data-ui="macos"] #macmenu .mm.open{background:rgba(0,0,0,.10)!important}
+
+html[data-ui="macos"] .topbar .l{order:1}
+html[data-ui="macos"] .topbar .tbq{order:2;
+  width:24px!important;height:24px!important;min-width:24px!important;padding:0!important;margin:0 2px!important;
+  border:0!important;border-radius:4px!important;background:none!important;box-shadow:none!important;
+  display:grid!important;place-items:center!important;color:#fff!important;
+}
+html[data-ui="macos"] .topbar .tbq span{display:none!important}
+html[data-ui="macos"] .topbar .tbq svg{width:15px!important;height:15px!important}
+html[data-ui="macos"] .topbar .tbq:hover{background:rgba(255,255,255,.22)!important}
+
+html[data-ui="macos"] .topbar .r{display:flex!important;align-items:center!important;gap:0!important;height:24px!important;flex:0 0 auto!important;order:3}
+html[data-ui="macos"] .topbar .tbtn{
+  width:auto!important;min-width:26px!important;height:24px!important;padding:0 7px!important;
+  border:0!important;border-radius:4px!important;background:none!important;box-shadow:none!important;
+  color:#fff!important;display:grid!important;place-items:center!important;
+}
+html[data-ui="macos"] .topbar .tbtn:hover{background:rgba(255,255,255,.22)!important}
+html[data-ui="macos"] .topbar .tbtn svg{width:16px!important;height:16px!important;opacity:.96}
+html[data-ui="macos"] .topbar .tbtn .lbl,
+html[data-ui="macos"] .topbar .tbtn .shl,
+html[data-ui="macos"] .topbar .tbtn .ini,
+html[data-ui="macos"] .topbar .tbtn i{display:none!important}
+html[data-ui="macos"] .topbar .datum-account-btn{
+  width:26px!important;height:24px!important;min-width:26px!important;padding:0!important;
+  border:0!important;background:none!important;box-shadow:none!important;color:#fff!important;display:grid!important;place-items:center!important;
+}
+html[data-ui="macos"] .topbar .datum-account-btn .dot{display:none!important}
+html[data-ui="macos"] .topbar .datum-account-btn svg{width:16px!important;height:16px!important}
+html[data-ui="macos"] .topbar .clock{
+  font:400 13px/24px var(--mac-font)!important;letter-spacing:-.06px!important;
+  padding:0 2px 0 12px!important;margin:0!important;color:#fff!important;
+  background:none!important;box-shadow:none!important;border:0!important;white-space:nowrap!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.22);
+}
+html[data-ui="macos"] .topbar #tbat svg text{display:none}
+html[data-ui="macos"] .topbar #tupd{font-size:0!important;display:grid!important;place-items:center!important}
+html[data-ui="macos"] .topbar #tupd::before{content:'\2193';font:400 15px/1 var(--mac-font)!important;color:#fff}
+html[data-ui="macos"] .topbar .wsi,
+html[data-ui="macos"] .topbar #tpow{display:none!important}
+
+/* ------------------------------------------------------------------- dock */
+html[data-ui="macos"] #mdock,
+html[data-ui="macos"] #mdock.shell-bar{
+  inset-inline:auto!important;left:50%!important;right:auto!important;
+  bottom:8px!important;top:auto!important;margin:0!important;
+  transform:translateX(-50%)!important;
+  width:auto!important;max-width:none!important;height:auto!important;
+  padding:6px 7px!important;gap:8px!important;
+  border-radius:24px!important;
+  background:rgba(255,255,255,.20)!important;
+  -webkit-backdrop-filter:blur(34px) saturate(170%)!important;backdrop-filter:blur(34px) saturate(170%)!important;
+  border:.5px solid rgba(255,255,255,.38)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.20),inset 0 .5px 0 rgba(255,255,255,.55)!important;
+  display:flex!important;flex-direction:row!important;align-items:flex-end!important;overflow:visible!important;
+}
+html.light[data-ui="macos"] #mdock{background:rgba(255,255,255,.42)!important}
+html[data-ui="macos"] #mdock .mdk,
+html[data-ui="macos"] #mdock .mdk.tb-pin{
+  --dsz:48px;width:48px!important;height:48px!important;min-width:48px!important;border-radius:11px!important;
+  padding:0!important;margin:0!important;display:grid!important;place-items:center!important;
+  background:none!important;box-shadow:none!important;border:0!important;overflow:visible!important;
+  transform-origin:50% 100%;transition:transform .12s ease-out;
+}
+html[data-ui="macos"] #mdock .mdk img,
+html[data-ui="macos"] #mdock .mdk .ico,
+html[data-ui="macos"] #mdock .mdk .ico>img,
+html[data-ui="macos"] #mdock .mdk .omk-img{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important;object-fit:contain!important;filter:none!important}
+html[data-ui="macos"] #mdock .mdk .tb-lab{display:none!important}
+html[data-ui="macos"] #mdock .mdk:hover{background:none!important}
+html[data-ui="macos"] #mdock .mdk.run::after,
+html[data-ui="macos"] #mdock .mdk.foc::after,
+html[data-ui="macos"] #mdock .mdk.tb-pin.run::after{
+  content:''!important;position:absolute!important;left:50%!important;top:auto!important;bottom:-5px!important;
+  width:4px!important;height:4px!important;border-radius:50%!important;background:rgba(0,0,0,.6)!important;
+  transform:translateX(-50%)!important;box-shadow:none!important;
+}
+html[data-ui="macos"] #mdock .tb-clock,
+html[data-ui="macos"] #mdock .tb-tray{display:none!important}
+html[data-ui="macos"] #mdock .msep,
+html[data-ui="macos"] #mdock .msep2{width:.5px!important;height:36px!important;background:rgba(255,255,255,.38)!important;margin:0 4px!important;align-self:center!important}
+html[data-ui="macos"] #mdock .tb-pins{overflow:visible!important;display:flex!important;gap:6px!important;align-items:flex-end!important;max-width:none!important}
+
+/* ---------------------------------------------------------------- windows */
+/* The window is a light macOS surface: the shell's own tokens are remapped
+   inside it, so the programs inside inherit macOS paper, ink and accent
+   instead of the dark ORION palette. */
+html[data-ui="macos"] .win{
+  border-radius:var(--mac-radius)!important;border:0!important;
+  background:#fff!important;color:#1d1d1f!important;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.22),0 6px 18px rgba(0,0,0,.14),0 22px 60px rgba(0,0,0,.32)!important;
+  overflow:hidden!important;
+  --bg:#fff;--bg2:#fff;--glass:rgba(255,255,255,.88);--glass2:rgba(246,246,246,.96);
+  --line:rgba(0,0,0,.12);--rule:rgba(0,0,0,.12);
+  --tx:#1d1d1f;--tx2:#6e6e73;--ac:#0a7cff;--ac2:#0a7cff;--ac3:#0a7cff;--acRGB:10,124,255;
+}
+html[data-ui="macos"] .win:not(.focus){box-shadow:0 0 0 .5px rgba(0,0,0,.16),0 4px 14px rgba(0,0,0,.10),0 16px 40px rgba(0,0,0,.20)!important}
+html[data-ui="macos"] .win.maxd{border-radius:0!important;box-shadow:none!important}
+
+html[data-ui="macos"] .win .tb{
+  position:relative!important;height:38px!important;min-height:38px!important;padding:0 12px!important;
+  background:linear-gradient(180deg,#f7f7f7,#ebebeb)!important;
+  border-bottom:.5px solid rgba(0,0,0,.16)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  color:#3c3c3c!important;
+}
+html[data-ui="macos"] .win:not(.focus) .tb{background:linear-gradient(180deg,#fbfbfb,#f2f2f2)!important}
+html[data-ui="macos"] .win .tb .tt{
+  font:600 13px/1 var(--mac-font)!important;letter-spacing:-.1px!important;color:#3c3c3c!important;
+  text-align:center!important;max-width:60%!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+html[data-ui="macos"] .win:not(.focus) .tb .tt{color:#a0a0a0!important}
+html[data-ui="macos"] .win .dots{
+  position:absolute!important;inset-inline-start:20px!important;top:50%!important;transform:translateY(-50%)!important;
+  display:flex!important;align-items:center!important;gap:8px!important;opacity:1!important;
+  order:0!important;margin:0!important;align-self:auto!important;
+}
+html[data-ui="macos"] .win .dot{
+  position:relative!important;width:12px!important;height:12px!important;min-width:12px!important;
+  border-radius:50%!important;padding:0!important;border:0!important;order:0!important;
+  box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14)!important;
+}
+html[data-ui="macos"] .win .dot.c{background:var(--mac-ctrl)!important}
+html[data-ui="macos"] .win .dot.m{background:var(--mac-ctrl2)!important}
+html[data-ui="macos"] .win .dot.x{background:var(--mac-ctrl3)!important}
+html[data-ui="macos"] .win:not(.focus) .dot{background:#d6d6d6!important}
+html[data-ui="macos"] .win .dot::after{content:none!important;display:none!important;position:absolute!important;inset:0!important;background:none!important;box-shadow:none!important}
+html[data-ui="macos"] .win .dots:hover .dot::after{display:grid!important;place-items:center!important;font:700 8px/1 var(--mac-font)!important;color:rgba(0,0,0,.55)!important}
+html[data-ui="macos"] .win .dots:hover .dot.c::after{content:'\2715'!important}
+html[data-ui="macos"] .win .dots:hover .dot.m::after{content:'\2013'!important}
+html[data-ui="macos"] .win .dots:hover .dot.x::after{content:'\2921'!important;font-size:7px!important}
+html[data-ui="macos"] .win:not(.focus) .dots:hover .dot::after{display:none!important}
+html[data-ui="macos"] .win .wtabbar{background:#f2f2f2!important;border-bottom:.5px solid rgba(0,0,0,.10)!important}
+
+/* ------------------------------------------------ app surfaces inside a window */
+html[data-ui="macos"] .win .wb{background:#fff!important;color:#1d1d1f!important}
+html[data-ui="macos"] .win .apphdr,
+html[data-ui="macos"] .win .wtools{background:#f6f6f6!important;border-bottom:.5px solid rgba(0,0,0,.10)!important;color:#1d1d1f!important}
+html[data-ui="macos"] .win .btn{
+  background:#fff!important;border:.5px solid rgba(0,0,0,.18)!important;border-radius:6px!important;
+  box-shadow:0 .5px 1px rgba(0,0,0,.06)!important;color:#000!important;
+  font:400 13px/1 var(--mac-font)!important;
+}
+html[data-ui="macos"] .win .btn:hover{background:#f4f4f4!important}
+html[data-ui="macos"] .win .btn.pri,
+html[data-ui="macos"] .win .btn.primary{background:var(--mac-accent)!important;border-color:transparent!important;color:#fff!important}
+html[data-ui="macos"] .win input,
+html[data-ui="macos"] .win select,
+html[data-ui="macos"] .win textarea{
+  background:#fff!important;border:.5px solid rgba(0,0,0,.2)!important;border-radius:5px!important;
+  color:#1d1d1f!important;font:400 13px/1.3 var(--mac-font)!important;box-shadow:0 0 0 0 transparent;
+}
+html[data-ui="macos"] .win input:focus,
+html[data-ui="macos"] .win textarea:focus{border-color:var(--mac-accent)!important;box-shadow:0 0 0 3px rgba(10,124,255,.28)!important;outline:0!important}
+html[data-ui="macos"] .win .frow{border-radius:6px!important}
+html[data-ui="macos"] .win .frow:hover{background:rgba(0,0,0,.05)!important}
+html[data-ui="macos"] .win .frow.sel,
+html[data-ui="macos"] .win .frow.on{background:var(--mac-accent)!important;color:#fff!important}
+
+/* -------------------------------------------------------------- menu popovers */
+html[data-ui="macos"] #menu,
+html[data-ui="macos"] #macpop{
+  position:fixed!important;z-index:9800!important;min-width:184px!important;padding:4px!important;border-radius:6px!important;
+  background:rgba(246,246,246,.94)!important;
+  -webkit-backdrop-filter:blur(40px) saturate(180%)!important;backdrop-filter:blur(40px) saturate(180%)!important;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.16),0 10px 34px rgba(0,0,0,.28)!important;
+  font:400 13px/1 var(--mac-font)!important;letter-spacing:-.06px!important;color:#000!important;
+  border:0!important;
+}
+html[data-ui="macos"] #menu button,
+html[data-ui="macos"] #macpop .mi{
+  display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;height:22px!important;
+  padding:0 8px!important;margin:0!important;border:0!important;border-radius:4px!important;background:none!important;
+  cursor:default!important;text-align:start!important;font:inherit!important;color:inherit!important;white-space:nowrap!important;
+  box-shadow:none!important;
+}
+html[data-ui="macos"] #menu button:hover,
+html[data-ui="macos"] #macpop .mi:hover,
+html[data-ui="macos"] #macpop .mi.on{background:var(--mac-accent)!important;color:#fff!important}
+html[data-ui="macos"] #macpop .mi .sc{margin-inline-start:auto!important;padding-inline-start:24px!important;opacity:.55!important;font-size:12.5px!important}
+html[data-ui="macos"] #macpop .mi:hover .sc{opacity:.9!important}
+html[data-ui="macos"] #macpop .sp{height:1px!important;margin:4px 8px!important;background:rgba(0,0,0,.12)!important}
+html[data-ui="macos"] #macpop .mi.dis{color:rgba(0,0,0,.35)!important}
+html[data-ui="macos"] #macpop .mi.dis:hover{background:none!important;color:rgba(0,0,0,.35)!important}
+
+/* ------------------------------------------------------------- desktop icons */
+html[data-ui="macos"] .homegrid{
+  inset-inline-start:auto!important;inset-inline-end:16px!important;left:auto!important;right:16px!important;
+  top:32px!important;bottom:auto!important;
+  display:grid!important;grid-auto-flow:row!important;grid-template-columns:92px!important;grid-auto-rows:92px!important;
+  gap:0!important;justify-items:center!important;align-content:start!important;
+  max-width:none!important;width:auto!important;padding:0!important;overflow:visible!important;
+  background:none!important;
+}
+html[data-ui="macos"] .homegrid>*{
+  width:92px!important;height:92px!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-start!important;gap:4px!important;padding:4px!important;
+  border-radius:6px!important;background:none!important;box-shadow:none!important;border:0!important;
+}
+html[data-ui="macos"] .homegrid>* img,
+html[data-ui="macos"] .homegrid>* .ico,
+html[data-ui="macos"] .homegrid>* .ico>img{width:64px!important;height:64px!important;max-width:64px!important;max-height:64px!important;object-fit:contain!important}
+html[data-ui="macos"] .homegrid>* .lb,
+html[data-ui="macos"] .homegrid>* .nm,
+html[data-ui="macos"] .homegrid>* span{
+  font:400 12px/1.25 var(--mac-font)!important;color:#fff!important;text-align:center!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.65)!important;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  display:block!important;
+}
+
+/* ------------------------------------------------------------------ motion */
+html[data-ui="macos"] .win.opening,
+html[data-ui="macos"] .win.anim{animation:macopen .19s cubic-bezier(.22,.61,.36,1) both!important}
+@keyframes macopen{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+html[data-ui="macos"] .win.mini{animation:macmin .22s cubic-bezier(.4,0,.6,1) both!important}
+@keyframes macmin{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.72) translateY(40px)}}
+
+/* scrollbars: macOS overlays, no arrows, 8px */
+html[data-ui="macos"] .win ::-webkit-scrollbar{width:8px;height:8px}
+html[data-ui="macos"] .win ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.26);border-radius:4px;border:2px solid transparent;background-clip:content-box}
+html[data-ui="macos"] .win ::-webkit-scrollbar-track{background:transparent}

@@ -1,6 +1,25 @@
 #!/bin/sh
 # The only way this tree is deployed: gate, deploy, then prove the deploy landed.
 set -e
+
+# A RUN MUST NOT GO RED AFTER IT HAS PUBLISHED. On 2026-12-17 run 49951770001 pushed its tag, printed
+# [new tag], and then died on a print statement - a bash substring in a #!/bin/sh script - so a
+# deployment that had landed, been proved and been recorded reported "failure". Anything that reads a
+# run's status to decide whether a build is published was then wrong about it. Once the name is on the
+# remote the ship stands: a non-zero after that point is a warning against a shipped run, it names the
+# stage it happened at, and the run ends green. Before that point everything still fails the run, because
+# there the status and the fact agree.
+PUBLISHED=0
+SHIP_STAGE="start"
+on_ship_exit() {
+  rc=$?
+  if [ "$rc" -ne 0 ] && [ "${PUBLISHED:-0}" = "1" ]; then
+    echo "ship: WARNING: this ship exited $rc at stage '$SHIP_STAGE' AFTER the bytes were published, proved and named. The ship stands - do not re-ship for this. Fix the step that failed." >&2
+    exit 0
+  fi
+  exit "$rc"
+}
+trap on_ship_exit EXIT
 cd "$(dirname "$0")/.."
 # The bare repository this lane ships from exists only on an agent's machine. In CI the tree's own
 # .git IS the repository, and pointing GIT_DIR at a path that is not there makes the first git command
@@ -514,6 +533,7 @@ else
   continue
 fi
 fi
+SHIP_STAGE="upload"
 beat "pushed $COMMIT, uploading"
 echo "ship: uploading commit $COMMIT"
 # The token comes from the environment when the ship runs in CI, and from the local vault when it
@@ -562,6 +582,7 @@ record_line_present() {
     process.exit(hit ? 0 : 1);' "$COMMIT"
 }
 RECORD_FAILED=0
+SHIP_STAGE="record"
 if [ "${SKIP_RECORD:-0}" != "1" ]; then
   RECORDED=0
   for _rattempt in 1 2 3 4 5 6 7 8; do
@@ -588,6 +609,7 @@ beat "uploaded $DEPLOY, verifying"
 # ignore one. So the live check is retried over a bounded window instead of once, and if it still fails the
 # message names what was expected and what was seen at the last attempt (verify-live already prints both
 # digests per file). Bounded, never endless: eight attempts, fifteen seconds apart, about two minutes.
+SHIP_STAGE="proof"
 VERIFY_TRIES=8
 # Rule 3, the cheap half: nothing may move the tree after the last upload. The record push above can be
 # rejected, and commit-record.sh answers a rejection with a rebase of this very working tree, so the tree
@@ -686,6 +708,8 @@ if [ "${SKIP_STAMP:-0}" = "1" ]; then
   # is the same act the stamping branch performs and equally proved by the upload and verify-live above.
   TAG_SKIP="v$(node -e 'process.stdout.write(String(require("./version.json").build).replace(/^.*-v/,""))')"
   if git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG_SKIP" 2>/dev/null | grep -q "refs/tags/$TAG_SKIP$"; then
+    PUBLISHED=1
+    SHIP_STAGE="after the tag"
     echo "ship: no new build number is spent, and $TAG_SKIP already names these bytes on the remote"
     beat "done: deployed without a new build number"
     exit 0
@@ -696,6 +720,8 @@ if [ "${SKIP_STAMP:-0}" = "1" ]; then
   # exact thing the stamping branch's tag comment forbids. $COMMIT was read at the top of this branch, before
   # the record, and is the commit whose tree these bytes came from.
   if git tag "$TAG_SKIP" "$COMMIT" 2>/dev/null && git push "$SHIP_REMOTE" "refs/tags/$TAG_SKIP"; then
+    PUBLISHED=1
+    SHIP_STAGE="after the tag"
     # ${COMMIT:0:12} is a bash substring and this script is #!/bin/sh: on 2026-12-17 run 49951770001 wrote the
     # tag, then died here with "Bad substitution" and reported a red over a deploy that had landed, been proved
     # and been recorded. printf is the portable way to say the same thing.
@@ -706,6 +732,7 @@ if [ "${SKIP_STAMP:-0}" = "1" ]; then
   echo "FAIL: deployed, and the tag $TAG_SKIP could not be written, so these bytes are live and unnamed" >&2
   exit 1
 fi
+SHIP_STAGE="tag"
 TAG="v$(node -e 'process.stdout.write(String(require("./version.json").build).replace(/^.*-v/,""))')"
 if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null 2>&1; then
   echo "ship: tag $TAG already exists"
@@ -757,11 +784,13 @@ if ! git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG" | grep -q "refs/tags/$
   git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG" | grep -q "refs/tags/$TAG$" \
     || { echo "FAIL: these bytes are live and nothing on the remote names them. $TAG could not be pushed, so the build is deployed and unrecorded - repair the tag by hand and treat this run as a failure."; exit 1; }
 fi
-echo "ship: the remote carries $TAG at $(git rev-parse "$TAG")"
-beat "done: $TAG pushed"
-echo "ship: pushed the build commit and $TAG"
 if [ "${RECORD_FAILED:-0}" = "1" ]; then
   echo "FAIL: these bytes are live and $TAG names them, and no record line says which run deployed them."
   exit 1
 fi
+PUBLISHED=1
+SHIP_STAGE="after the tag"
+echo "ship: the remote carries $TAG at $(git rev-parse "$TAG")"
+beat "done: $TAG pushed"
+echo "ship: pushed the build commit and $TAG"
 

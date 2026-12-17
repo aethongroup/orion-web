@@ -1602,16 +1602,18 @@
   {
    "n": 636,
    "build": "4536e988fa45",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-17T02:51:18.319Z"
+   "by": "deploy",
+   "evidence": "deployment e60749d6-21b9-48be-af27-82d3d3571c98 from run 49962762071 at commit 9805c015c71a, read from the host",
+   "at": "2026-12-17T02:51:18.319Z",
+   "proved_at": "2026-12-17T04:08:53.351Z"
   },
   {
    "n": 637,
    "build": "083fa6c97e81",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-17T03:28:48.339Z"
+   "by": "deploy",
+   "evidence": "deployment 03c88dc6-4bb7-4bc9-ad5b-d8e668114934 from run 49968539319 at commit 164d90e5558d, read from the host",
+   "at": "2026-12-17T03:28:48.339Z",
+   "proved_at": "2026-12-17T04:08:53.380Z"
   },
   {
    "n": 638,

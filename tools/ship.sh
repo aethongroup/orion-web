@@ -641,6 +641,19 @@ if [ "${SKIP_RECORD:-0}" != "1" ]; then
     sleep 10
   done
   if [ "$RECORDED" = "1" ]; then
+    # THE LEDGER ROW FOR THIS BUILD MUST NAME THE DEPLOYMENT IT JUST MADE. A row written by a local stamp says
+    # "local run, not deployed", which is true when it is written and stops being true the moment those bytes
+    # ship: on 2026-12-17 rows 635, 636 and 637 still read that way while 636 and 637 were deployed and tagged.
+    # The proof is the record line written above, for this surface at this commit - the same line this commit
+    # carries - and with no such line the row is left exactly as it was, because a ledger that guesses is worse
+    # than one that understates.
+    node tools/ci/ledger-mark-deployed.mjs --build "$BUILD_ID" --commit "$COMMIT" --run-id "${GITHUB_RUN_ID:-0}" \
+      || echo "ship: the ledger row for $BUILD_ID was not marked deployed (the line above says why); the deployment line still names this run" >&2
+    # commit-record.sh stages only the record file, so the row has to be staged before it commits - that is what
+    # makes the row and the deployment line travel together instead of needing a second push after the tag.
+    if [ -n "$(git status --porcelain -- tools/build-stamps.json)" ]; then
+      git add -- tools/build-stamps.json
+    fi
     bash tools/ci/commit-record.sh orion-2t5 || echo "ship: the line is written and the commit that carries it did not push; the workflow's verify step will say so" >&2
   else
     echo "FAIL: these bytes are live and no record line names commit $COMMIT. The deployment happened; the record did not." >&2

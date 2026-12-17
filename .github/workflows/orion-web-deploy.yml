@@ -372,10 +372,11 @@ jobs:
                -f "client_payload[sha]=$(git rev-parse HEAD)" 2>&1); then
             echo "dispatched shell-deployed to aethongroup/orion-os"
           else
-            echo "NOTE: could not dispatch shell-deployed to aethongroup/orion-os; the pin will move at the next three-hourly tick instead"
+            echo "NOTE: could not dispatch shell-deployed to aethongroup/orion-os; the pin will move at the next re-vendor tick instead - that is a cron of every 20 minutes (orion-os revendor-shell.yml), which GitHub starts 45 to 55 minutes late in practice"
             echo "the API said: ${out}"
             if [ -z "${ORION_OS_DISPATCH_TOKEN:-}" ]; then
               echo "and ORION_OS_DISPATCH_TOKEN is not set in this repository, so this used GITHUB_TOKEN, which cannot reach another repository"
+              echo "what that costs is minutes, not correctness: build/build.sh fetches the shell from the live site at build time, and a pin behind the live tip is a refusal (build/build.sh, ORION_ALLOW_STALE_SHELL=1 is the only override)"
             fi
           fi
 

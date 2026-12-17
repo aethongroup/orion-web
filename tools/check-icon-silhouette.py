@@ -91,9 +91,23 @@ def alpha(src, size):
     try:
         with open(tmp, 'w') as f:
             f.write(markup)
-        subprocess.run(['convert', '-background', 'none', '-density', DENSITY, tmp,
-                        '-resize', '%dx%d' % (size, size), 'PNG32:' + out],
-                       check=True, capture_output=True)
+        # Name the file this convert is working on, before it runs. A traceback that names a temp path
+        # tells nobody which of the masters a renderer could not parse: runs 50119508164 and 50121141904
+        # both died here and the log could not say which icon, which is why this took two attempts to
+        # locate and is still not located on the runner.
+        # The source is either a path or the markup itself, so name whichever it is: a path is the
+        # master, and markup is identified by its first tag.
+        label = src if isinstance(src, str) and len(src) < 200 and not src.lstrip().startswith('<') \
+            else (src.strip().splitlines()[0][:120] if isinstance(src, str) else 'icon')
+        try:
+            subprocess.run(['convert', '-background', 'none', '-density', DENSITY, tmp,
+                            '-resize', '%dx%d' % (size, size), 'PNG32:' + out],
+                           check=True, capture_output=True)
+        except subprocess.CalledProcessError as exc:
+            print('convert FAILED on %s (exit %s, stderr: %s)'
+                  % (label, exc.returncode, (exc.stderr or b'').decode('utf-8', 'replace').strip()[:300]),
+                  file=sys.stderr)
+            raise
         return np.array(Image.open(out).convert('RGBA'))[:, :, 3] > 128
     finally:
         for f in (tmp, out):

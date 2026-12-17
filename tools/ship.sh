@@ -599,6 +599,13 @@ fi
 printf '%s\n' "$OUT" | tail -4
 DEPLOY=$(printf '%s\n' "$OUT" | grep -o 'https://[a-z0-9]*\.orion-2t5\.pages\.dev' | tail -1)
 if [ -z "$DEPLOY" ]; then echo "ship: no deployment URL in the deploy output - refusing to claim this landed" >&2; exit 1; fi
+# THE TWO FACTS A READER OF THIS RUN NEEDS, written where the workflow can read them: the deployment this ship
+# created, and the commit the upload was built from. A run's own SHA is what the run was created FOR; a rebase
+# between the push and the upload means the tree it published is a later commit. On 2026-12-17 that difference
+# made the record step refuse to record a deployment that had shipped, been proved and been tagged - run
+# 49960382373: "the newest deployment on orion is ... on commit 289462d3d481, and this run is for 1224c21ae1c4 -
+# nothing was recorded", exit 3. Neither number is wrong. Comparing them without saying which is which is.
+printf 'deployment %s\ncommit %s\n' "$DEPLOY" "$COMMIT" > "${SHIP_OUTCOME_FILE:-${TMPDIR:-/tmp}/ship-outcome}" 2>/dev/null || true
 echo "ship: deployment $DEPLOY"
 # --- the deployment record, written here and not after this script returns ---------------------
 # A deployment that is live is attributable whether or not the proof that follows passes. This line used to

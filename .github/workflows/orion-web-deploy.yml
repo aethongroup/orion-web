@@ -324,8 +324,25 @@ jobs:
           set -euo pipefail
           # The ship writes this line immediately after the upload returns (tools/ship.sh), so this step
           # verifies instead of writing: a second writer here is how one deployment gets two lines.
+          #
+          # WHICH COMMIT. $GITHUB_SHA is the commit this run was created for. The commit the ship actually
+          # deployed can be a later one, because the ship pushes, and a push that loses a race merges the remote
+          # tip in before the upload - so the tree it published is the merged commit, and the deployment records
+          # that one. Comparing the host against $GITHUB_SHA therefore refuses to record a deployment that really
+          # did ship: run 49960382373 uploaded, proved (1401 of 1401 against the upload manifest) and tagged
+          # 8c0268de7097, and this step still exited 3 because the host named 289462d3d481 while the run was for
+          # 1224c21ae1c4. So the ship writes the deployment and the commit it uploaded to the outcome file, and
+          # this step reads them. A run's SHA is what the run was created for; the outcome file is what it did.
+          outcome="${RUNNER_TEMP:-/tmp}/ship-outcome"
+          commit="$GITHUB_SHA"
+          if [ -s "$outcome" ] && grep -q '^commit ' "$outcome"; then
+            commit=$(awk '/^commit /{print $2; exit}' "$outcome")
+            echo "recording the commit the ship uploaded ($commit); this run was created for $GITHUB_SHA"
+          else
+            echo "the ship wrote no outcome file, so this step falls back to the run's own commit $GITHUB_SHA and says so"
+          fi
           node tools/ci/record-deployment.mjs --surface orion-2t5 --project orion --from-host \
-            --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --workflow orion-web-deploy.yml --verify-only
+            --commit "$commit" --run-id "$GITHUB_RUN_ID" --workflow orion-web-deploy.yml --verify-only
 
       # The shell moved, so the pin in the image repository is now behind the site, and the
       # update channel is behind the shell. Both live in aethongroup/orion-os, and the only

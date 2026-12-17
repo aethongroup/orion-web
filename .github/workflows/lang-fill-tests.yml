@@ -1,0 +1,58 @@
+name: The language worker's own tests, run from the repository
+
+# WHY THIS EXISTS (2026-12-17). The prover's eight tests were written, run by hand, and reported green - while
+# the file that held them was untracked, so no clone of this repository had them. "8 tests pass" was true of a
+# working directory and false of the product, and nothing would ever have caught it, because no workflow ran
+# these tests at all. A test that only ever runs by hand only ever runs in the tree that wrote it.
+#
+# So the tests run here, on every push that touches them, and the runner finds them by looking rather than by
+# naming them: a new test file is run the moment it is committed, without anybody remembering to add it to a
+# list. When the search finds nothing, this job fails - a runner that discovers no tests and reports success is
+# the same defect in a different costume.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/**'
+      - 'tools/lang-*.mjs'
+      - 'tools/lang-*.json'
+      - 'tools/lang-*.py'
+      - 'lang/**'
+      - '.github/workflows/lang-fill-tests.yml'
+  pull_request:
+    paths:
+      - 'workers/**'
+      - '.github/workflows/lang-fill-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Find every test file, and refuse to report on a search that found none
+        id: find
+        run: |
+          set -euo pipefail
+          FOUND=$(find . -path ./node_modules -prune -o -name '*.test.mjs' -print | sort)
+          echo "$FOUND"
+          COUNT=$(printf '%s\n' "$FOUND" | grep -c '\.test\.mjs$' || true)
+          [ "$COUNT" -gt 0 ] || { echo "COULD-NOT-RUN: no *.test.mjs anywhere in this repository, so this job has nothing to run and will not report success"; exit 3; }
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$FOUND" | tr '\n' ' ' > /tmp/test-files.txt
+      - name: Run them
+        run: |
+          set -euo pipefail
+          FILES=$(cat /tmp/test-files.txt)
+          echo "running ${{ steps.find.outputs.count }} test file(s): $FILES"
+          # The glob, not the directory: node --test on a directory picks up one entry and reports a failure
+          # that says nothing about the tests. Measured here on 2026-12-17: the directory form ran 1 test and
+          # failed, the file list ran 27 and passed.
+          node --test $FILES

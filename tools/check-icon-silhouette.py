@@ -54,7 +54,6 @@ SET = os.path.join(ROOT, 'assets', 'icons5')
 GEN = os.path.join(SET, 'orion-appset-gen.py')
 SVGD = os.path.join(SET, 'svg')
 PNGD = os.path.join(SET, 'png')
-DENSITY = '1200'
 TILE = 40
 
 try:
@@ -91,7 +90,7 @@ def alpha(src, size):
     try:
         with open(tmp, 'w') as f:
             f.write(markup)
-        # Name the file this convert is working on, before it runs. A traceback that names a temp path
+        # Name the file this renderer is working on, before it runs. A traceback that names a temp path
         # tells nobody which of the masters a renderer could not parse: runs 50119508164 and 50121141904
         # both died here and the log could not say which icon, which is why this took two attempts to
         # locate and is still not located on the runner.
@@ -100,11 +99,15 @@ def alpha(src, size):
         label = src if isinstance(src, str) and len(src) < 200 and not src.lstrip().startswith('<') \
             else (src.strip().splitlines()[0][:120] if isinstance(src, str) else 'icon')
         try:
-            subprocess.run(['convert', '-background', 'none', '-density', DENSITY, tmp,
-                            '-resize', '%dx%d' % (size, size), 'PNG32:' + out],
+            # rsvg-convert, not convert. ImageMagick 7's SVG coder parses local .svg files with its own
+            # parser and never consults the delegate map, so `convert` refused a valid master
+            # (arc-idle.svg, "non-conforming drawing primitive definition `h13.6a1.6'") on runs
+            # 50139966831 and 50142156837 even with librsvg2-bin installed and svg => rsvg-convert
+            # listed. rsvg is the renderer the rest of the system uses, so this measures what ships.
+            subprocess.run(['rsvg-convert', '--width', str(size), '-o', out, tmp],
                            check=True, capture_output=True)
         except subprocess.CalledProcessError as exc:
-            print('convert FAILED on %s (exit %s, stderr: %s)'
+            print('rsvg-convert FAILED on %s (exit %s, stderr: %s)'
                   % (label, exc.returncode, (exc.stderr or b'').decode('utf-8', 'replace').strip()[:300]),
                   file=sys.stderr)
             raise

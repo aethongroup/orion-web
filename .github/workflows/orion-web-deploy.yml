@@ -145,59 +145,36 @@ jobs:
           fi
           convert --version | head -2
 
-          # The SVG delegate, written rather than assumed. Measured on run 50139966831 (2026-12-17): the
-          # runner has ImageMagick 7.1.2-18 and librsvg2-bin 2.61.3 installed, and convert still refused a
-          # valid master - assets/icons5/svg/arc-idle.svg, "non-conforming drawing primitive definition
-          # `h13.6a1.6' @ error/draw.c/TracePath" - because installing the rsvg binary does not give
-          # ImageMagick an svg delegate. With no delegate it falls through to its own internal SVG parser,
-          # and that parser is what cannot read compact path data that is legal SVG. The same 60 masters
-          # render on a box where `svg => rsvg-convert` is in the delegate list.
+          # The renderer, and why it is rsvg-convert rather than convert. Measured on runs 50139966831 and
+          # 50142156837 (2026-12-17): with ImageMagick 7.1.2-18 and librsvg2-bin 2.61.3 both installed, and
+          # with `svg => rsvg-convert` present in the delegate map, `convert` still refused a valid master -
+          # assets/icons5/svg/arc-idle.svg, "non-conforming drawing primitive definition `h13.6a1.6' @
+          # error/draw.c/TracePath". ImageMagick 7's SVG coder parses local .svg files itself and never
+          # consults the delegate map: the same file renders on a box with that map emptied, so the delegate
+          # was never the renderer doing the work. rsvg-convert is what the rest of the system renders SVG
+          # with, so the gate measures what ships. tools/check-icon-silhouette.py now calls rsvg-convert
+          # directly, and no delegate mechanism is left in the tree to read as a fix that already happened.
           #
-          # So the delegate is installed here, as an addition to the system map rather than a replacement
-          # of it: the system delegates.xml is copied, one svg line is inserted if it is missing, and
-          # MAGICK_CONFIGURE_PATH points at the copy for the rest of the job. Nothing in the gates changes;
-          # check-icon-silhouette.py still calls `convert`, which is what its own comment already says
-          # happens underneath.
-          DELEGATES_SRC=$(ls /etc/ImageMagick-*/delegates.xml 2>/dev/null | head -1 || true)
-          mkdir -p "$RUNNER_TEMP/imcfg"
-          if [ -n "$DELEGATES_SRC" ]; then
-            cp "$DELEGATES_SRC" "$RUNNER_TEMP/imcfg/delegates.xml"
-          else
-            printf '<delegatemap>\n</delegatemap>\n' > "$RUNNER_TEMP/imcfg/delegates.xml"
-            echo "NOTE: no system delegates.xml was found; the map starts empty and carries only the svg line."
-          fi
-          if ! grep -q 'decode="svg"' "$RUNNER_TEMP/imcfg/delegates.xml"; then
-            SVG_DELEGATE='  <delegate decode="svg" command="&quot;rsvg-convert&quot; --dpi-x %x --dpi-y %y -o %o %i"/>'
-            python3 -c "import sys; p=sys.argv[1]; s=open(p).read(); open(p,'w').write(s.replace('</delegatemap>', sys.argv[2]+chr(10)+'</delegatemap>'))" "$RUNNER_TEMP/imcfg/delegates.xml" "$SVG_DELEGATE"
-          fi
-          echo "MAGICK_CONFIGURE_PATH=$RUNNER_TEMP/imcfg" >> "$GITHUB_ENV"
-          export MAGICK_CONFIGURE_PATH="$RUNNER_TEMP/imcfg"
-          convert -list delegate | grep -E '^[[:space:]]*svg =>' || true
-          if ! convert -list delegate | grep -E '^[[:space:]]*svg =>.*rsvg-convert' >/dev/null; then
-            echo "FAIL: ImageMagick is not delegating SVG to rsvg-convert, so every gate that rasterises an icon"
-            echo "      would measure whatever its internal parser happens to accept. The delegate map in use:"
-            convert -list delegate | head -20
-            exit 1
-          fi
-
-          # The proof, and why it is this file: the previous proof rendered a 515-byte trivial SVG that both
-          # parsers handle, so it passed while proving nothing and this gate went on to die four minutes
-          # later on a real master. A proof that uses a file chosen to be easy is not a proof of the thing.
-          # This renders arc-idle.svg - the master that failed - through the gate's own command, and fails
-          # if nothing came out.
+          # The proof stays on arc-idle.svg - the master that failed - because a file chosen to be easy is
+          # not a proof of the thing: the earlier proof rendered a 515-byte trivial SVG that both parsers
+          # handle, passed, and let the gate die four minutes later on a real one.
           PROBE="$GITHUB_WORKSPACE/assets/icons5/svg/arc-idle.svg"
           if [ ! -f "$PROBE" ]; then
             echo "FAIL: the proof needs $PROBE and it is not in this checkout, so the renderer is unproven."
             exit 1
           fi
-          if ! convert -background none -density 1200 "$PROBE" -resize 16x16 PNG32:/tmp/svg-proof.png 2>/tmp/svg-proof.err; then
-            echo "FAIL: convert cannot render $PROBE, so check-icon-silhouette.py cannot run:"
+          if ! command -v rsvg-convert >/dev/null 2>&1; then
+            echo "FAIL: rsvg-convert is not installed, and it is the renderer this gate measures with."
+            exit 1
+          fi
+          if ! rsvg-convert --width 16 -o /tmp/svg-proof.png "$PROBE" 2>/tmp/svg-proof.err; then
+            echo "FAIL: rsvg-convert cannot render $PROBE, so check-icon-silhouette.py cannot run:"
             head -5 /tmp/svg-proof.err
             exit 1
           fi
           PROOF_BYTES=$(stat -c%s /tmp/svg-proof.png)
           PROOF_ALPHA=$(convert /tmp/svg-proof.png -format '%[fx:mean.a]' info:)
-          echo "convert renders arc-idle.svg: ${PROOF_BYTES} bytes at 16x16, mean alpha ${PROOF_ALPHA}"
+          echo "rsvg-convert renders arc-idle.svg: ${PROOF_BYTES} bytes, mean alpha ${PROOF_ALPHA}"
           case "$PROOF_ALPHA" in
             ''|0|0.0*) echo "FAIL: the render came out blank, which is not a render of that icon."; exit 1;;
           esac

@@ -142,3 +142,28 @@ boundary from `>=` to `>` turns tests 1 and 2 red, and adding a `.trim()` to the
 The driver's own refusals are proven the same way: dropping the remaining-calls check makes the
 insufficient-quota test pass a run it should have refused, and replacing the prover's verdict with `ok`
 lets an English echo into the batch.
+
+## A batch does not land because it passed
+
+The prover proves shape, not meaning. On 2026-12-17 it passed 36 machine answers for one key, and a person
+reading three of them found Arabic rendered as "layout", Japanese as "back-back graphics" and Belarusian as a
+sentence about Call of Duty 4. The instruct route then passed 71 more and four of those were wrong in ways no
+shape check can see: Greek with a German word inside it, Kurdish in Latin letters in a pack recorded as
+non-Latin, Pashto with "sesion", Belarusian with a Latin fragment inside Cyrillic. The only reason the wrong
+ones did not ship is that a person read them.
+
+So writing a batch into the packs is `tools/apply.mjs`, and it enforces the reading rather than trusting it:
+
+```sh
+node workers/lang-fill/tools/apply.mjs --batch out/batch.json --review out/review.jsonl \
+     --read latin="<who read it>" --read arabic="<who read it>" [--dry-run]
+```
+
+It classifies each answer's script family (Latin, Cyrillic, Greek, Arabic, Hebrew, Devanagari, Thai, Han, Kana,
+Hangul, other) and writes a cell only when a person has been named for that family. A family with no `--read`
+is written as a gap: the cell keeps its English, the count does not move, and the held-back cells are listed in
+`out/gaps.json` for the commit message. Exit 1 means some cells were held back, which is a state of the tree,
+not a crash.
+
+The commit that lands a batch names which families were read and by whom. If a family was written and nobody
+read it, it goes in with the gap recorded and the count unchanged, never silently.

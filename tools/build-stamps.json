@@ -1717,6 +1717,20 @@
    "evidence": "deployment ab3571cd-1e39-4995-9971-b14be65cb017 from run 50057818927 at commit 43e25f38d0a0, read from the host",
    "at": "2026-12-17T12:54:57.006Z",
    "proved_at": "2026-12-17T13:05:01.932Z"
+  },
+  {
+   "n": 651,
+   "build": "32c4810c2837",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-17T13:28:49.794Z"
+  },
+  {
+   "n": 652,
+   "build": "909fb269030e",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-17T13:32:36.650Z"
   }
  ]
 }

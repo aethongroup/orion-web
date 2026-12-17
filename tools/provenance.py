@@ -370,10 +370,25 @@ def main():
         c = counts_by_locale[locale]
         print('%-*s  %6d %8d %9d %8d %7d %9d %6d' % (width, locale, c['strings'], c['authored'], c['machine'],
                                                  c['agent'], c['english-copy'], c['reviewed_person'], c['unrecorded']))
-    for bucket, detail in [(v[1], v[2]) for v in report['violations']][:40]:
-        print('FAIL %-26s %s' % (bucket, detail))
-    if len(report['violations']) > 40:
-        print('... and %d more violations' % (len(report['violations']) - 40))
+    # ONE VOICE. A cell that ships with no origin and is already in the baseline is a known exception, not a
+    # failure, and printing it with the word FAIL gave this output two verdicts with the loud one wrong:
+    # measured 2026-12-17, run 49951770001 printed eighty lines beginning "FAIL missing_entry" and then
+    # "0 violations", and the log was read as a gate that had failed when it had passed. FAIL is now reserved
+    # for the cells that are outside the baseline - the ones that decide the run - and everything else says
+    # "baseline", which is what it is.
+    def _cell(row):
+        bucket, detail = row[1], row[2]
+        if bucket != 'missing_entry':
+            return 'FAIL', bucket, detail
+        cell = '%s::%s' % (row[0], detail.split(': ships with no origin')[0])
+        return ('baseline' if cell in baseline_ids else 'FAIL'), bucket, detail
+    shown = [_cell(v) for v in report['violations']]
+    for word, bucket, detail in shown[:40]:
+        print('%-8s %-26s %s' % (word, bucket, detail))
+    if len(shown) > 40:
+        rest = shown[40:]
+        rest_fail = sum(1 for w, _, _ in rest if w == 'FAIL')
+        print('... and %d more cell(s): %d outside the baseline, %d known' % (len(rest), rest_fail, len(rest) - rest_fail))
     for bucket, detail in [(w[1], w[2]) for w in report['warnings']][:20]:
         print('WARN %-26s %s' % (bucket, detail))
     if len(report['warnings']) > 20:

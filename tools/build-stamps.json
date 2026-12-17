@@ -1612,6 +1612,17 @@
    "by": "local",
    "evidence": "local run, not deployed",
    "at": "2026-12-17T03:28:48.339Z"
+  },
+  {
+   "n": 638,
+   "build": "a440dddcc42c",
+   "by": "deploy",
+   "evidence": "host build.json read at 2026-12-17T03:47:57.278Z",
+   "at": "2026-12-17T03:47:57.278Z",
+   "files": [
+    "tools/build-stamps.json"
+   ],
+   "hashes": {}
   }
  ]
 }

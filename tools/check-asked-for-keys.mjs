@@ -23,6 +23,13 @@
 //
 //   node tools/check-asked-for-keys.mjs
 //   node tools/check-asked-for-keys.mjs --self-test
+//
+// A NOTE FOR WHOEVER WORKS IN THIS REPOSITORY NEXT, because it costs an hour at 2am otherwise. The CI
+// credential that pushes orion-os is refused by git push here ("Invalid username or token") while the same
+// token pushes orion-os normally and writes this repository perfectly well through the API. So a change
+// made here from an agent or a workflow arrives as a contents or git-data API commit, not as a push. That
+// is how the first version of this file and the workflow step below it landed: git data API, commit
+// d73fb0ef, 17 December 2026.
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';

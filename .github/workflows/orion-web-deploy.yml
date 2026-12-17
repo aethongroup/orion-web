@@ -167,13 +167,8 @@ jobs:
             echo "NOTE: no system delegates.xml was found; the map starts empty and carries only the svg line."
           fi
           if ! grep -q 'decode="svg"' "$RUNNER_TEMP/imcfg/delegates.xml"; then
-            python3 - "$RUNNER_TEMP/imcfg/delegates.xml" <<'PYEOF'
-import sys
-p = sys.argv[1]
-s = open(p).read()
-line = '  <delegate decode="svg" command="&quot;rsvg-convert&quot; --dpi-x %x --dpi-y %y -o %o %i"/>\n'
-open(p, 'w').write(s.replace('</delegatemap>', line + '</delegatemap>'))
-PYEOF
+            SVG_DELEGATE='  <delegate decode="svg" command="&quot;rsvg-convert&quot; --dpi-x %x --dpi-y %y -o %o %i"/>'
+            python3 -c "import sys; p=sys.argv[1]; s=open(p).read(); open(p,'w').write(s.replace('</delegatemap>', sys.argv[2]+chr(10)+'</delegatemap>'))" "$RUNNER_TEMP/imcfg/delegates.xml" "$SVG_DELEGATE"
           fi
           echo "MAGICK_CONFIGURE_PATH=$RUNNER_TEMP/imcfg" >> "$GITHUB_ENV"
           export MAGICK_CONFIGURE_PATH="$RUNNER_TEMP/imcfg"

@@ -132,6 +132,19 @@ jobs:
         with:
           node-version: '22'
 
+      - name: The binaries the ship's gates shell out to
+        # ImageMagick: check-icon-silhouette.py runs `convert`, and the ubuntu-latest image no longer
+        # carries it - run 50117311959 got through check-build-id and died with
+        # FileNotFoundError: [Errno 2] No such file or directory: 'convert'. A missing binary and a failing
+        # gate look identical in a log that only prints the traceback, so it is installed by name here.
+        run: |
+          set -euo pipefail
+          if ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq imagemagick
+          fi
+          convert --version | head -2
+
       - name: Python packages the ship's gates import
         # Pillow, websocket-client and numpy, all absent from the runner image. Run 48581486194 died in
         # check-launcher-scroll.py with ModuleNotFoundError before anything was deployed, and run

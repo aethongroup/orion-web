@@ -45,8 +45,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 
-/* aethon-desktop, the commit that last touched the shared check (2026-12-11T01:27:01Z). */
-const SHARED_REF = 'd1b19dca429971d07e479842f83765f72d6e7f92';
+/* aethon-desktop, the commit that last touched the shared check (2026-12-17, the ORBIT rename).
+ * The bump carries the two forms this repository's list deliberately does not carry: ORION, kept on the
+ * desktop side until the orion-os tree lands its visible-name pass, and ORBIT OS, a compound of ORBIT. */
+const SHARED_REF = '1cb96a3d5d8dc1665208f6f45f8a40ce0bd0d458';
 const SHARED_PATH = 'tools/release/brand-terms-parity.mjs';
 const TAKEN = 15000;
 

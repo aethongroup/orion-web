@@ -1685,6 +1685,13 @@
    "by": "local",
    "evidence": "local run, not deployed",
    "at": "2026-12-17T11:51:54.783Z"
+  },
+  {
+   "n": 647,
+   "build": "a4a08bb71288",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-17T12:03:41.947Z"
   }
  ]
 }

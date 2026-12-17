@@ -43,35 +43,40 @@ if (!rows.length) {
 
 const counts = Object.fromEntries(BUCKETS.map((b) => [b, 0]));
 
-/* a mechanism is real when it names a file in the tree (optionally with a line) or a check we run */
+/* A mechanism is real when it names a symbol the tree actually carries.
+ *
+ * It used to accept a line number, and the register then drifted into three citations that pointed at
+ * lines doing something else entirely - a wallpaper comment standing in for a caught exception - while the
+ * check passed, because it only proved the line existed. A line number drifts the moment anyone edits above
+ * it; a symbol can be checked for existing and for being the thing the row claims. So a citation is
+ * <file>:<symbol>, the symbol must appear in that file as a whole word (a function, a variable, or a string
+ * key), and anything this check cannot resolve is refused rather than passed - an unrecognised mechanism is
+ * the shape a brochure takes.
+ */
 function mechanismProblem(mech) {
   if (!mech) return 'no mechanism';
   if (/^none$/i.test(mech)) return 'says "none"';
-  const withLine = mech.match(/^([\w./-]+\.(?:html|js|mjs|py|json|md|css)):(\d+)$/);
-  if (withLine) {
-    const [, file, lineNo] = withLine;
+  if (/^aethongroup\/[\w-]+/.test(mech)) return null;   // a mechanism that lives in another repository
+  const numbered = mech.match(/^([\w./-]+\.(?:html|js|mjs|py|json|md|css)):(\d+)$/);
+  if (numbered) {
+    return `cites ${numbered[1]}:${numbered[2]}, a line number - name the symbol the row depends on instead, because a line drifts and a symbol can be checked`;
+  }
+  const sym = mech.match(/^([\w./-]+\.(?:html|js|mjs|py|json|md|css))(?::|\s+)([A-Za-z_$][\w$]*)$/);
+  if (sym) {
+    const [, file, name] = sym;
     if (!existsSync(join(ROOT, file))) return `cites ${file}, which is not in the tree`;
-    const lines = readFileSync(join(ROOT, file), 'utf8').split('\n').length;
-    if (Number(lineNo) > lines) return `cites ${file}:${lineNo}, but ${file} has ${lines} lines`;
+    const text = readFileSync(join(ROOT, file), 'utf8');
+    const whole = new RegExp('(^|[^A-Za-z0-9_$])' + name.replace(/\$/g, '\\$') + '([^A-Za-z0-9_$]|$)');
+    if (!whole.test(text)) return `cites ${name} in ${file}, which does not appear there`;
     return null;
   }
   const file = mech.match(/^([\w./-]+\.(?:html|js|mjs|py|json|md|css))$/);
   if (file) {
-    if (!existsSync(join(ROOT, file[1]))) return `cites ${file[1]}, which is not in the tree`;
+    if (!existsSync(join(ROOT, file))) return `cites ${file[1]}, which is not in the tree`;
     return null;
   }
-  /* "index.html some_key" claims a key inside the shell: check the key is really there */
-  const keyRef = mech.match(/^index\.html\s+(\S+)$/);
-  if (keyRef) {
-    const shell = readFileSync(join(ROOT, 'index.html'), 'utf8');
-    if (!shell.includes(keyRef[1])) return `claims ${keyRef[1]} in index.html, which is not there`;
-    return null;
-  }
-  const token = mech.split(/\s+/)[0];
-  if (/^index\.html$|^tools\/[\w.-]+$|^docs\/[\w.-]+$/.test(token)) return null;
-  if (/^[\w-]+\.(mjs|js|py|md|json)$/.test(token) && existsSync(join(ROOT, 'tools', token))) return null;
-  if (/^aethongroup\/[\w-]+/.test(mech)) return null;   // a mechanism that lives in another repository
-  return null;                                          // a named key inside a shipped file
+  if (/^tools\/[\w.-]+$/.test(mech)) return existsSync(join(ROOT, mech)) ? null : `cites ${mech}, which is not in the tree`;
+  return `cites "${mech}", which this check cannot resolve - name a file and a symbol in it`;
 }
 
 const seen = new Set();

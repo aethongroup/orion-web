@@ -1743,9 +1743,10 @@
   {
    "n": 654,
    "build": "03e4cbd2d11a",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-17T14:23:17.657Z"
+   "by": "deploy",
+   "evidence": "deployment 959a9cc5-9393-489e-aa5b-8df05eba5c52 from run 50074929316 at commit 9eae0fdaed22, read from the host",
+   "at": "2026-12-17T14:23:17.657Z",
+   "proved_at": "2026-12-17T14:32:21.063Z"
   }
  ]
 }

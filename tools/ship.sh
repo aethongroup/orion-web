@@ -651,9 +651,26 @@ fi
 # names these bytes already exists from the run that stamped them.
 if [ "${SKIP_STAMP:-0}" = "1" ]; then
   if [ "${RECORD_FAILED:-0}" = "1" ]; then echo "FAIL: deployed, and unrecorded."; exit 1; fi
-  echo "ship: no tag - this run deployed unchanged bytes and spent no build number"
-  beat "done: deployed without a new build number"
-  exit 0
+  # THE SKIP BRANCH USED TO ASSUME THE TAG EXISTED, and it said so: "the tag that names these bytes already
+  # exists from the run that stamped them". That is only true when a CI ship wrote the stamp. A stamp made on
+  # a lane's own machine and pushed leaves a tree that is stamped, live and named by nothing - on 2026-12-17
+  # that is v624 and v625, both serving on orion-2t5 with no tag, while this branch reported "done". So the
+  # assumption is a check now: if the tag is there, say so; if it is not, write it at the build commit, which
+  # is the same act the stamping branch performs and equally proved by the upload and verify-live above.
+  TAG_SKIP="v$(node -e 'process.stdout.write(String(require("./version.json").build).replace(/^.*-v/,""))')"
+  if git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG_SKIP" 2>/dev/null | grep -q "refs/tags/$TAG_SKIP$"; then
+    echo "ship: no new build number is spent, and $TAG_SKIP already names these bytes on the remote"
+    beat "done: deployed without a new build number"
+    exit 0
+  fi
+  echo "ship: no new build number is spent, and these bytes were live and unnamed - $TAG_SKIP does not exist on the remote, so this run writes it"
+  if git tag "$TAG_SKIP" HEAD 2>/dev/null && git push "$SHIP_REMOTE" "refs/tags/$TAG_SKIP"; then
+    echo "ship: tagged $TAG_SKIP at $(git rev-parse --short HEAD), the commit these bytes were deployed from"
+    beat "done: deployed unchanged bytes, and named them"
+    exit 0
+  fi
+  echo "FAIL: deployed, and the tag $TAG_SKIP could not be written, so these bytes are live and unnamed" >&2
+  exit 1
 fi
 TAG="v$(node -e 'process.stdout.write(String(require("./version.json").build).replace(/^.*-v/,""))')"
 if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null 2>&1; then

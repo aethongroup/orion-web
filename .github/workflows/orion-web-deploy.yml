@@ -141,9 +141,19 @@ jobs:
           set -euo pipefail
           if ! command -v convert >/dev/null 2>&1; then
             sudo apt-get update -qq
-            sudo apt-get install -y -qq imagemagick
+            sudo apt-get install -y -qq imagemagick librsvg2-bin
           fi
           convert --version | head -2
+          # Prove the delegate this gate actually needs, at the top of the run rather than four minutes in:
+          # ImageMagick 6 renders SVG through librsvg, and without it convert answers exit 1 with an empty
+          # stderr, which is what run 50119508164 hit after the binary itself was installed.
+          printf '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#000"/><circle cx="32" cy="32" r="16" fill="#fff"/></svg>' > /tmp/svg-selftest.svg
+          if ! convert -background none -density 1200 /tmp/svg-selftest.svg -resize 16x16 PNG32:/tmp/svg-selftest.png 2>/tmp/svg-selftest.err; then
+            echo "FAIL: convert cannot render SVG in this image, so check-icon-silhouette.py cannot run:"
+            head -3 /tmp/svg-selftest.err
+            exit 1
+          fi
+          echo "convert renders SVG: $(stat -c%s /tmp/svg-selftest.png) bytes at 16x16"
 
       - name: Python packages the ship's gates import
         # Pillow, websocket-client and numpy, all absent from the runner image. Run 48581486194 died in

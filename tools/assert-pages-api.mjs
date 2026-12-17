@@ -35,11 +35,15 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 
-/* aethon-desktop, the commit that last touched tools/release/assert-pages-api.sh (2026-12-13T15:25:44Z):
- * the control route. It reads an independent route on the same account when the target does not answer
- * as data, and ends as could-not-measure (3) instead of redding a deploy for an account-wide Functions
- * outage - which is what happened to run 53 on this repository, whose bundle had been uploaded. */
-const SHARED_REF = 'b1f1ce96812868c0b71a6b09113b74de5f63b66f';
+/* aethon-desktop, the commit that last touched tools/release/assert-pages-api.sh (2026-12-17T04:35Z):
+ * the control route, and the retry. It reads an independent route on the same account when the target does
+ * not answer as data, and ends as could-not-measure (3) instead of redding a deploy for an account-wide
+ * Functions outage - which is what happened to run 53 on this repository, whose bundle had been uploaded.
+ * The retry is new: a reading that is not data is taken again over a bounded window, because a Functions
+ * bundle attaches a few seconds after the deployment document appears. Measured 2026-12-17 on run
+ * 49973367109 here: /api/probe answered 404 text/html 13 seconds after the upload, with the bundle named in
+ * the upload log, and 200 JSON a minute later. The grade afterwards is unchanged. */
+const SHARED_REF = '46f0a3e27305ce07e1c16b13ce818f0353308eab';
 const SCRIPT = 'tools/release/assert-pages-api.sh';
 const SUPPORT = 'tools/ci/require-binaries.sh';
 const TAKEN = 15000;

@@ -46,8 +46,8 @@ jobs:
       - name: The KV namespace, created once and reused
         id: kv
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '958e5017e0e74e6858938ea978382ae9' }}
         working-directory: workers/lang-fill
         run: |
           set -e
@@ -62,8 +62,8 @@ jobs:
           echo "namespace id written into wrangler.toml for this run only"
       - name: Deploy, and prove it answers without spending a call
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '958e5017e0e74e6858938ea978382ae9' }}
           FILL_PATH: ${{ steps.path.outputs.path }}
         working-directory: workers/lang-fill
         run: |

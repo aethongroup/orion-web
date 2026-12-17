@@ -11,10 +11,29 @@ set -e
 # there the status and the fact agree.
 PUBLISHED=0
 SHIP_STAGE="start"
+# A WHITELIST, NOT "ANYTHING AFTER THE TAG". A green run that hides a real failure is the same bug in
+# reverse: if something that matters ever runs after the tag, its stage is not in this list and it still
+# fails the run. Only the stages whose failure cannot change what shipped belong here.
+POST_PUBLISH_STAGES=" announce "
 on_ship_exit() {
   rc=$?
-  if [ "$rc" -ne 0 ] && [ "${PUBLISHED:-0}" = "1" ]; then
+  if [ "$rc" -ne 0 ] && [ "${PUBLISHED:-0}" = "1" ] && [ -n "${SHIP_STAGE:-}" ]; then
+    case "$POST_PUBLISH_STAGES" in
+      *" $SHIP_STAGE "*) ;;
+      *) exit "$rc" ;;
+    esac
     echo "ship: WARNING: this ship exited $rc at stage '$SHIP_STAGE' AFTER the bytes were published, proved and named. The ship stands - do not re-ship for this. Fix the step that failed." >&2
+    if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+      {
+        echo "### Ship: published, with a broken tail"
+        echo
+        echo "The bytes were uploaded, proved and named on the remote before this failure, so this build is published. The run is green for that reason and this line is the reason it is not silent."
+        echo
+        echo "- stage: \`$SHIP_STAGE\`"
+        echo "- exit code: $rc"
+        echo "- what to do: fix the step that failed; do not re-ship for this."
+      } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+    fi
     exit 0
   fi
   exit "$rc"
@@ -709,7 +728,7 @@ if [ "${SKIP_STAMP:-0}" = "1" ]; then
   TAG_SKIP="v$(node -e 'process.stdout.write(String(require("./version.json").build).replace(/^.*-v/,""))')"
   if git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG_SKIP" 2>/dev/null | grep -q "refs/tags/$TAG_SKIP$"; then
     PUBLISHED=1
-    SHIP_STAGE="after the tag"
+    SHIP_STAGE="announce"
     echo "ship: no new build number is spent, and $TAG_SKIP already names these bytes on the remote"
     beat "done: deployed without a new build number"
     exit 0
@@ -720,8 +739,11 @@ if [ "${SKIP_STAMP:-0}" = "1" ]; then
   # exact thing the stamping branch's tag comment forbids. $COMMIT was read at the top of this branch, before
   # the record, and is the commit whose tree these bytes came from.
   if git tag "$TAG_SKIP" "$COMMIT" 2>/dev/null && git push "$SHIP_REMOTE" "refs/tags/$TAG_SKIP"; then
-    PUBLISHED=1
-    SHIP_STAGE="after the tag"
+    # The publish is a fact about the remote, so it is read there rather than assumed from the push above.
+    if git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG_SKIP" 2>/dev/null | grep -q "refs/tags/$TAG_SKIP$"; then
+      PUBLISHED=1
+    fi
+    SHIP_STAGE="announce"
     # ${COMMIT:0:12} is a bash substring and this script is #!/bin/sh: on 2026-12-17 run 49951770001 wrote the
     # tag, then died here with "Bad substitution" and reported a red over a deploy that had landed, been proved
     # and been recorded. printf is the portable way to say the same thing.
@@ -789,7 +811,7 @@ if [ "${RECORD_FAILED:-0}" = "1" ]; then
   exit 1
 fi
 PUBLISHED=1
-SHIP_STAGE="after the tag"
+SHIP_STAGE="announce"
 echo "ship: the remote carries $TAG at $(git rev-parse "$TAG")"
 beat "done: $TAG pushed"
 echo "ship: pushed the build commit and $TAG"

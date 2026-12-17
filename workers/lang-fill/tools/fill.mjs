@@ -18,8 +18,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { verdict } from './prover.mjs';
+import { resolveRoute, bodyFor, answerFrom, rejectionFrom, spendRow } from './routes.mjs';
 
-const KNOWN = new Set(['--path', '--url', '--keys', '--allow', '--out', '--plan', '--max-cells', '--record', '--help']);
+const KNOWN = new Set(['--path', '--url', '--keys', '--allow', '--out', '--plan', '--max-cells', '--record', '--help', '--route', '--product', '--budget']);
 const argv = process.argv.slice(2);
 const unknown = argv.filter((a) => a.startsWith('--') && !KNOWN.has(a.split('=')[0]));
 if (unknown.length) {
@@ -35,27 +36,36 @@ if (has('help')) {
 
 const refuse = (why) => { console.error('fill: ' + why); process.exit(2); };
 
-const FILL_PATH = opt('path');
-if (!FILL_PATH) refuse('no --path. The fill path is a 12-byte hex segment held as the LANG_FILL_PATH secret; it is never read from a file here and there is no default.');
-if (!/^[0-9a-f]{16,64}$/i.test(FILL_PATH)) refuse(`--path is not a hex fill path (${FILL_PATH.length} characters). Pass the segment alone, not the whole address.`);
-
+const ROUTE = resolveRoute(opt('route'));
+const PRODUCT = opt('product', 'orion-lang-fill');
+const BUDGET = Number(opt('budget', '5000')) || 5000;
 const RECORD = opt('record', path.join('workers', 'lang-fill', 'deploy.json'));
-let ADDRESS = opt('url');
-let addressFrom = '--url';
-if (!ADDRESS) {
-  let rec = null;
-  try { rec = JSON.parse(fs.readFileSync(RECORD, 'utf8')); } catch { rec = null; }
-  if (!rec || !rec.url) {
-    refuse(`no address: pass --url, or record one first. ${RECORD} does not exist or carries no "url". It is written by .github/workflows/lang-fill-worker.yml on a successful deploy; the workflow's log is not a place to read it from.`);
+
+/* The worker route carries a capability in its path; the datum-tr route carries none. Neither address is
+   invented: the worker's comes from --url or from the record the deploy workflow commits, and datum-tr's
+   from the route table, which is the address its other callers already use. */
+let ADDRESS = opt('url') || ROUTE.base || '';
+let addressFrom = opt('url') ? '--url' : 'the route table';
+let FILL_PATH = '';
+if (ROUTE.kind === 'worker') {
+  FILL_PATH = opt('path');
+  if (!FILL_PATH) refuse('no --path. The worker route needs the fill path: a 12-byte hex segment held as the LANG_FILL_PATH secret. It is never read from a file here and there is no default.');
+  if (!/^[0-9a-f]{16,64}$/i.test(FILL_PATH)) refuse(`--path is not a hex fill path (${FILL_PATH.length} characters). Pass the segment alone, not the whole address.`);
+  if (!opt('url')) {
+    let rec = null;
+    try { rec = JSON.parse(fs.readFileSync(RECORD, 'utf8')); } catch { rec = null; }
+    if (!rec || !rec.url) {
+      refuse(`no address: pass --url, or record one first. ${RECORD} does not exist or carries no "url". It is written by .github/workflows/lang-fill-worker.yml on a successful deploy; the workflow's log is not a place to read it from.`);
+    }
+    ADDRESS = String(rec.url);
+    addressFrom = RECORD;
   }
-  ADDRESS = String(rec.url);
-  addressFrom = RECORD;
 }
-// https, or http on this machine only: the tests drive a stub worker on 127.0.0.1, and a rule that had to be
+// https, or http on this machine only: the tests drive a stub route on 127.0.0.1, and a rule that had to be
 // loosened to test the real path is a rule nobody would test.
 const LOOPBACK = /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/.test(ADDRESS);
 if (!LOOPBACK && !/^https:\/\/[A-Za-z0-9.-]+(:\d+)?(\/|$)/.test(ADDRESS)) refuse(`the address is not an https address: ${ADDRESS}`);
-const ENDPOINT = ADDRESS.replace(/\/+$/, '') + '/' + FILL_PATH;
+const ENDPOINT = ADDRESS.replace(/\/+$/, '') + ROUTE.endpoint + (ROUTE.kind === 'worker' ? '/' + FILL_PATH : '');
 
 const ROOT = process.cwd();
 const OUT = opt('out', path.join('workers', 'lang-fill', 'out'));
@@ -88,8 +98,6 @@ for (const file of fs.readdirSync(path.join(ROOT, 'lang')).sort()) {
 }
 if (!cells.length) refuse(`no wholly-English cell matches ${KEYS.join(', ')} - nothing to fill, and a run that fills nothing is not a pass`);
 
-/* ---- what it costs, from the pricing page read on 2026-12-17; re-read it before trusting the estimate ---- */
-const RATE = { in: 4119, out: 34868 };
 const nameOf = (code) => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code) || code; } catch { return code; } };
 const promptFor = (cell) => [
   `Translate one interface string of a desktop system from English into ${nameOf(cell.lang)} (language code ${cell.lang}).`,
@@ -98,11 +106,9 @@ const promptFor = (cell) => [
   'The string:',
   cell.source,
 ].join('\n');
-const estimate = cells.reduce((n, c) => {
-  const inTok = Math.round(promptFor(c).length / 3.6);
-  const outTok = Math.round(c.source.length / 3.6 * 2);
-  return n + inTok / 1e6 * RATE.in + outTok / 1e6 * RATE.out;
-}, 0);
+/* The route's own published rate is the estimate, because it is the number the booking uses: a second
+   arithmetic that disagreed with the spend row would make the two unexplainable against each other. */
+const estimate = cells.length * ROUTE.neuronsPerCall;
 
 fs.mkdirSync(OUT, { recursive: true });
 const reviewPath = path.join(OUT, 'review.jsonl');
@@ -119,25 +125,34 @@ if (MAX_CELLS > 0) todo = todo.slice(0, MAX_CELLS);
 /* ---- what is left today, read before a single call is spent ---- */
 let usage = null;
 try {
-  const res = await fetch(ENDPOINT, { method: 'GET' });
+  const res = await fetch(ROUTE.kind === 'worker' ? ENDPOINT : ADDRESS.replace(/\/+$/, '') + ROUTE.health, { method: 'GET' });
   const body = await res.text();
-  if (res.status !== 200) refuse(`the worker answered ${res.status} to a usage read: ${body.slice(0, 200)}. A 404 means the address or the fill path is wrong; nothing was spent.`);
+  if (res.status !== 200) {
+    refuse(`the route answered ${res.status} to a health read: ${body.slice(0, 200)}. ${ROUTE.kind === 'worker' ? 'A 404 means the address or the fill path is wrong' : 'The translation worker answers GET /health'}; nothing was spent.`);
+  }
   usage = JSON.parse(body);
-  if (!usage || typeof usage.remaining !== 'number') refuse(`the usage read returned no remaining count: ${body.slice(0, 200)}`);
 } catch (e) {
-  if (e && e.code === 'ERR_UNCATCHABLE') throw e;
-  refuse(`the worker could not be reached at ${ADDRESS}: ${e.message}`);
+  refuse(`the route could not be reached at ${ADDRESS}: ${e.message}`);
 }
+if (ROUTE.kind === 'worker' && (!usage || typeof usage.remaining !== 'number')) refuse(`the usage read returned no remaining count: ${JSON.stringify(usage).slice(0, 200)}`);
 
 console.log(`fill: ${cells.length} wholly-English cell(s) for ${KEYS.join(', ')}, ${todo.length} still to do`);
-console.log(`fill: address from ${addressFrom}; today ${usage.used}/${usage.cap} used, ${usage.remaining} left`);
-console.log(`fill: estimated ${Math.round(estimate)} neurons for ${cells.length} call(s)`);
+console.log(`fill: route ${ROUTE.label}; address from ${addressFrom}`);
+if (ROUTE.kind === 'worker') console.log(`fill: today ${usage.used}/${usage.cap} used, ${usage.remaining} left`);
+console.log(`fill: estimated ${Math.round(estimate)} neurons for ${cells.length} call(s), ${ROUTE.neuronsPerCall} per call at the route's published rate`);
 if (has('plan')) {
   console.log('fill: --plan, so nothing was sent');
   process.exit(0);
 }
-if (usage.remaining < todo.length) {
+if (ROUTE.kind === 'worker' && usage.remaining < todo.length) {
   console.error(`fill: ${todo.length} call(s) needed and ${usage.remaining} left today. Nothing was sent; run again after 00:00 UTC or raise the cap.`);
+  process.exit(3);
+}
+/* The worker route has its own cap; this route has none, so the day's allocation is protected here. The
+   free allocation is 10,000 neurons and it resets at 00:00 UTC, which is why a run started just after
+   midnight spends the fresh day rather than the tail of this one. */
+if (estimate > BUDGET) {
+  console.error(`fill: this run is estimated at ${Math.round(estimate)} neurons and the budget is ${BUDGET}. Nothing was sent; raise it with --budget if that is what you mean to spend.`);
   process.exit(3);
 }
 
@@ -145,38 +160,67 @@ if (usage.remaining < todo.length) {
 const batch = {};
 let accepted = 0, refusedCount = 0;
 for (const cell of todo) {
-  let answer = null, why = '';
+  let answer = null, routeRejection = '';
   try {
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ prompt: promptFor(cell) }),
-    });
-    const body = await res.text();
-    if (res.status !== 200) {
-      console.error(`fill: the worker answered ${res.status} at ${cell.lang}/${cell.key}: ${body.slice(0, 200)}`);
+    const payload = bodyFor(ROUTE, cell, { product: PRODUCT, prompt: promptFor(cell) });
+    let res = null, body = '';
+    // A rate limit is waited out, twice, and then reported as a refusal for that cell rather than as a
+    // broken run: the route is shared with other lanes and a 429 is it saying so.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      res = await fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      body = await res.text();
+      if (res.status !== 429) break;
+      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    }
+    if (res.status === 429) {
+      answer = null;
+    } else if (res.status !== 200) {
+      console.error(`fill: the route answered ${res.status} at ${cell.lang}/${cell.key}: ${body.slice(0, 200)}`);
       console.error(`fill: stopping with ${accepted} accepted and ${refusedCount} refused; the review file keeps every cell so far.`);
       process.exit(1);
+    } else {
+      const j = JSON.parse(body);
+      answer = answerFrom(ROUTE, j);
+      routeRejection = rejectionFrom(ROUTE, j);
     }
-    answer = JSON.parse(body).answer;
   } catch (e) {
     console.error(`fill: ${cell.lang}/${cell.key} could not be called: ${e.message}`);
     process.exit(1);
   }
-  const v = verdict(cell.source, answer, { allow });
+  const v = routeRejection
+    ? { ok: false, reason: `the route rejected it: ${routeRejection}` }
+    : verdict(cell.source, answer, { allow });
   const row = {
     lang: cell.lang, key: cell.key, source: cell.source,
     answer: answer === null ? null : answer,
     verdict: v.ok ? 'accepted' : 'refused', reason: v.reason,
-    machine_derived: true, model: '@cf/meta/llama-3.1-8b-instruct-fp8-fast', at: new Date().toISOString(),
+    machine_derived: true, model: ROUTE.model, route: ROUTE.label, at: new Date().toISOString(),
   };
   fs.appendFileSync(reviewPath, JSON.stringify(row) + '\n');
   if (v.ok) { accepted++; (batch[cell.lang] ||= {})[cell.key] = answer; }
   else { refusedCount++; console.log(`fill: refused ${cell.lang}/${cell.key}: ${v.reason}`); }
 }
-fs.writeFileSync(path.join(OUT, 'batch.json'), JSON.stringify(batch, null, 1) + '\n');
+/* The batch is rebuilt from the review file, not from this run's accepted cells. A run that is killed
+   part-way has already written its accepted cells to the review, and a batch built only from what the last
+   process held loses them silently - which is exactly what happened on the first run of this family: 34
+   accepted cells in the review, 17 in the batch. The review is the record; the batch is a view of it. */
+const batchFromReview = {};
+if (fs.existsSync(reviewPath)) {
+  for (const line of fs.readFileSync(reviewPath, 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    let row; try { row = JSON.parse(line); } catch { continue; }
+    if (row.verdict !== 'accepted') continue;
+    if (!KEYS.some((k) => (k.endsWith('*') ? row.key.startsWith(k.slice(0, -1)) : row.key === k))) continue;
+    (batchFromReview[row.lang] ||= {})[row.key] = row.answer;
+  }
+}
+fs.writeFileSync(path.join(OUT, 'batch.json'), JSON.stringify(batchFromReview, null, 1) + '\n');
+// The spend is booked at the call site, as a caller-side estimate, in the same file the review lives in.
+fs.appendFileSync(path.join(OUT, 'spend.jsonl'), JSON.stringify(spendRow(ROUTE, todo.length, { product: PRODUCT })) + '\n');
 fs.writeFileSync(path.join(OUT, 'run.json'), JSON.stringify({
-  keys: KEYS, cells: cells.length, attempted: todo.length, accepted, refused: refusedCount,
+  keys: KEYS, route: ROUTE.label, product: PRODUCT,
+  batch_cells: Object.values(batchFromReview).reduce((n, o) => n + Object.keys(o).length, 0),
+  cells: cells.length, attempted: todo.length, accepted, refused: refusedCount,
   address_from: addressFrom, used_before: usage.used, cap: usage.cap,
   review: reviewPath, batch: path.join(OUT, 'batch.json'), at: new Date().toISOString(),
 }, null, 1) + '\n');

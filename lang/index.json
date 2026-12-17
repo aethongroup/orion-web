@@ -955,13 +955,13 @@
 "script": "other",
 "blank": 49,
 "placeholder_only": 0,
-"identical_allowlisted": 50,
+"identical_allowlisted": 49,
 "provenance": {
 "default": "machine",
 "origin": {
-"english-copy": 58,
+"english-copy": 57,
 "authored": 9,
-"machine": 956,
+"machine": 957,
 "agent": 75
 },
 "reviewed_person": 0
@@ -2077,13 +2077,13 @@
 "script": "other",
 "blank": 49,
 "placeholder_only": 0,
-"identical_allowlisted": 50,
+"identical_allowlisted": 49,
 "provenance": {
 "default": "machine",
 "origin": {
-"english-copy": 59,
+"english-copy": 58,
 "authored": 9,
-"machine": 955,
+"machine": 956,
 "agent": 75
 },
 "reviewed_person": 0

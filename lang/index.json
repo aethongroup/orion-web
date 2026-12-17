@@ -58,9 +58,9 @@
 "default": "authored",
 "origin": {
 "english-copy": 4,
-"authored": 1175,
+"authored": 1160,
 "machine": 0,
-"agent": 87
+"agent": 102
 },
 "reviewed_person": 0
 }
@@ -200,10 +200,10 @@
 "ceb": {
 "keys": 1093,
 "tot": 1144,
-"done": 887,
+"done": 889,
 "pending": 51,
-"pending_total": 257,
-"cognates": 206,
+"pending_total": 255,
+"cognates": 204,
 "script": "latin",
 "blank": 51,
 "placeholder_only": 0,
@@ -1872,10 +1872,10 @@
 "tl": {
 "keys": 1093,
 "tot": 1144,
-"done": 947,
+"done": 949,
 "pending": 51,
-"pending_total": 197,
-"cognates": 146,
+"pending_total": 195,
+"cognates": 144,
 "script": "latin",
 "blank": 51,
 "placeholder_only": 0,

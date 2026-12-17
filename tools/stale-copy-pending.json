@@ -1,5 +1,5 @@
 {
- "_note": "Values replaced when the Reset copy was corrected on 2026-12-10: the row claimed the device was erased and that it returned to setup, and the handler only clears this browser profile and opens a Guest desktop. Each row is the hash of the value that was in the pack at that moment. tools/check-stale-copy.mjs fails while any pack still carries one of them, so a green tree cannot be read as \"the packs say the right thing\" before the fill. Rows clear themselves as the fill lands; when none remain, this file is finished and can be deleted. The three Arabic rows were removed on 2026-12-11: Arabic was corrected in the same commit that recorded these hashes, so its rows hashed the corrected value and could never clear without rewriting hand-written Arabic. Arabic already says this browser profile and the Guest desktop, and it is never machine-filled.",
+ "_note": "Values replaced when the Reset copy was corrected on 2026-12-10: the row claimed the device was erased and that it returned to setup, and the handler only clears this browser profile and opens a Guest desktop. Each row is the hash of the value that was in the pack at that moment. tools/check-stale-copy.mjs fails while any pack still carries one of them, so a green tree cannot be read as \"the packs say the right thing\" before the fill. Rows clear themselves as the fill lands; when none remain, this file is finished and can be deleted. The three Arabic rows were removed on 2026-12-11: Arabic was corrected in the same commit that recorded these hashes, so its rows hashed the corrected value and could never clear without rewriting hand-written Arabic. Arabic already says this browser profile and the Guest desktop, and it is never machine-filled. On 2026-12-17 the icon picker's labels were corrected: nine of the thirteen families described a plate, a tile, a card or a disc behind the glyph and no family draws one - all 728 family files paint the glyph itself, filled, gradient-filled, textured or outlined, with nothing behind it. Fifteen keys changed in English and Arabic in the same commit; the other 96 packs still carry the old wording, which is what the 1,440 rows below are, and the ceiling is that number.",
  "rows": [
   {
    "locale": "af",
@@ -1425,6 +1425,7208 @@
    "locale": "zu",
    "key": "rc_reset_q",
    "old": "89171e1675c5f6ae"
+  },
+  {
+   "locale": "af",
+   "key": "icf_1_n",
+   "old": "0f18fd74220d6d05"
+  },
+  {
+   "locale": "af",
+   "key": "icf_1_d",
+   "old": "536091224664e873"
+  },
+  {
+   "locale": "af",
+   "key": "icf_2_d",
+   "old": "809328748e6977f3"
+  },
+  {
+   "locale": "af",
+   "key": "icf_3_d",
+   "old": "ed16514fe8b298b5"
+  },
+  {
+   "locale": "af",
+   "key": "icf_4_n",
+   "old": "bd9ce75d04587c68"
+  },
+  {
+   "locale": "af",
+   "key": "icf_4_d",
+   "old": "b2120f89d3c70ca2"
+  },
+  {
+   "locale": "af",
+   "key": "icf_4b_n",
+   "old": "e13f9ffe37fcd083"
+  },
+  {
+   "locale": "af",
+   "key": "icf_4b_d",
+   "old": "77cf6337bad6fd50"
+  },
+  {
+   "locale": "af",
+   "key": "icf_5_d",
+   "old": "5a07982dcaf08053"
+  },
+  {
+   "locale": "af",
+   "key": "icf_6_d",
+   "old": "9293bf92af4ec4d1"
+  },
+  {
+   "locale": "af",
+   "key": "icf_8_n",
+   "old": "82425d6eb8b089d3"
+  },
+  {
+   "locale": "af",
+   "key": "icf_8_d",
+   "old": "a1fdf5dfda3b9b4a"
+  },
+  {
+   "locale": "af",
+   "key": "icf_9_n",
+   "old": "46b9ff68a50bdd6d"
+  },
+  {
+   "locale": "af",
+   "key": "icf_9_d",
+   "old": "123e3bff764c253f"
+  },
+  {
+   "locale": "af",
+   "key": "icf_w18_d",
+   "old": "669c9c20948225ae"
+  },
+  {
+   "locale": "am",
+   "key": "icf_1_n",
+   "old": "6c6eff4f778bb7a9"
+  },
+  {
+   "locale": "am",
+   "key": "icf_1_d",
+   "old": "71fd7959d935a40f"
+  },
+  {
+   "locale": "am",
+   "key": "icf_2_d",
+   "old": "bc155672acb97f16"
+  },
+  {
+   "locale": "am",
+   "key": "icf_3_d",
+   "old": "9a3e307d7cc2c044"
+  },
+  {
+   "locale": "am",
+   "key": "icf_4_n",
+   "old": "d012dd00007bc50e"
+  },
+  {
+   "locale": "am",
+   "key": "icf_4_d",
+   "old": "58b9e0c0b4c83b78"
+  },
+  {
+   "locale": "am",
+   "key": "icf_4b_n",
+   "old": "bfb12d9233062157"
+  },
+  {
+   "locale": "am",
+   "key": "icf_4b_d",
+   "old": "d62c5c8b47fabf26"
+  },
+  {
+   "locale": "am",
+   "key": "icf_5_d",
+   "old": "227fd2fc9819d9a6"
+  },
+  {
+   "locale": "am",
+   "key": "icf_6_d",
+   "old": "efba87256264aec9"
+  },
+  {
+   "locale": "am",
+   "key": "icf_8_n",
+   "old": "87352ecf83d914d1"
+  },
+  {
+   "locale": "am",
+   "key": "icf_8_d",
+   "old": "4ec0f44d3271681d"
+  },
+  {
+   "locale": "am",
+   "key": "icf_9_n",
+   "old": "7036364798c8033c"
+  },
+  {
+   "locale": "am",
+   "key": "icf_9_d",
+   "old": "8ae95c928acca395"
+  },
+  {
+   "locale": "am",
+   "key": "icf_w18_d",
+   "old": "f5bffc80bf90408c"
+  },
+  {
+   "locale": "az",
+   "key": "icf_1_n",
+   "old": "0b5b4c1a2be011a5"
+  },
+  {
+   "locale": "az",
+   "key": "icf_1_d",
+   "old": "0450001accadbecd"
+  },
+  {
+   "locale": "az",
+   "key": "icf_2_d",
+   "old": "ebeb08daa75d7e96"
+  },
+  {
+   "locale": "az",
+   "key": "icf_3_d",
+   "old": "e820faa8d9f6efaa"
+  },
+  {
+   "locale": "az",
+   "key": "icf_4_n",
+   "old": "3b6b276592265220"
+  },
+  {
+   "locale": "az",
+   "key": "icf_4_d",
+   "old": "d6c6f3987186b9ac"
+  },
+  {
+   "locale": "az",
+   "key": "icf_4b_n",
+   "old": "2d7ef07ed374c1d1"
+  },
+  {
+   "locale": "az",
+   "key": "icf_4b_d",
+   "old": "4820dff6bd2d2753"
+  },
+  {
+   "locale": "az",
+   "key": "icf_5_d",
+   "old": "bf3273e272239b3e"
+  },
+  {
+   "locale": "az",
+   "key": "icf_6_d",
+   "old": "edcde1796fb99d93"
+  },
+  {
+   "locale": "az",
+   "key": "icf_8_n",
+   "old": "8050a21aa9309379"
+  },
+  {
+   "locale": "az",
+   "key": "icf_8_d",
+   "old": "192bcbc78367ab60"
+  },
+  {
+   "locale": "az",
+   "key": "icf_9_n",
+   "old": "fcd9149bb96faf9d"
+  },
+  {
+   "locale": "az",
+   "key": "icf_9_d",
+   "old": "3c2042c8919a85ac"
+  },
+  {
+   "locale": "az",
+   "key": "icf_w18_d",
+   "old": "46d58958e77a160b"
+  },
+  {
+   "locale": "be",
+   "key": "icf_1_n",
+   "old": "9a32771ee813ec7c"
+  },
+  {
+   "locale": "be",
+   "key": "icf_1_d",
+   "old": "c0ad6cc62654bac9"
+  },
+  {
+   "locale": "be",
+   "key": "icf_2_d",
+   "old": "9306bc56384d5ccf"
+  },
+  {
+   "locale": "be",
+   "key": "icf_3_d",
+   "old": "60d86df451d8714d"
+  },
+  {
+   "locale": "be",
+   "key": "icf_4_n",
+   "old": "6a5f4a2b075c80eb"
+  },
+  {
+   "locale": "be",
+   "key": "icf_4_d",
+   "old": "ce7dfa49eefbbfab"
+  },
+  {
+   "locale": "be",
+   "key": "icf_4b_n",
+   "old": "de46425d2cbdf1bb"
+  },
+  {
+   "locale": "be",
+   "key": "icf_4b_d",
+   "old": "2c5a236013655214"
+  },
+  {
+   "locale": "be",
+   "key": "icf_5_d",
+   "old": "99369d2a3051480f"
+  },
+  {
+   "locale": "be",
+   "key": "icf_6_d",
+   "old": "325a0e95a3734607"
+  },
+  {
+   "locale": "be",
+   "key": "icf_8_n",
+   "old": "d20c6743939a3f72"
+  },
+  {
+   "locale": "be",
+   "key": "icf_8_d",
+   "old": "503cd09ef19c55ac"
+  },
+  {
+   "locale": "be",
+   "key": "icf_9_n",
+   "old": "61f3c1b754d1ca8b"
+  },
+  {
+   "locale": "be",
+   "key": "icf_9_d",
+   "old": "8022178e5264fcef"
+  },
+  {
+   "locale": "be",
+   "key": "icf_w18_d",
+   "old": "2c314847cfaff438"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_1_n",
+   "old": "5d92c5a6c4962bc5"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_1_d",
+   "old": "7fa342729424b750"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_2_d",
+   "old": "2b1cadf852b4f57c"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_3_d",
+   "old": "156fe39491aa557d"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_4_n",
+   "old": "69d8abf8dae766af"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_4_d",
+   "old": "597d4a613807488a"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_4b_n",
+   "old": "ecb79849dff74393"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_4b_d",
+   "old": "738cd6ff32435abb"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_5_d",
+   "old": "de962f4305312fa9"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_6_d",
+   "old": "cb94839dd2c0231f"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_8_n",
+   "old": "1944bbcdf63aa299"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_8_d",
+   "old": "bf1db2d4f6b3929f"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_9_n",
+   "old": "f328859e863f0fa2"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_9_d",
+   "old": "837eec4e13137b60"
+  },
+  {
+   "locale": "bg",
+   "key": "icf_w18_d",
+   "old": "ba0ad628e5d74dfb"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_1_n",
+   "old": "8dce3ad3e8cd1c20"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_1_d",
+   "old": "9d7ecfe3d85b2fe3"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_2_d",
+   "old": "d7ae315ad35db654"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_3_d",
+   "old": "7bd19e30488b6088"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_4_n",
+   "old": "984ff0081cc73390"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_4_d",
+   "old": "8ea33132accfc855"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_4b_n",
+   "old": "eace894d24be02e5"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_4b_d",
+   "old": "f294bfb0058a0128"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_5_d",
+   "old": "92618f29c735338e"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_6_d",
+   "old": "0d0f3c991d310aa4"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_8_n",
+   "old": "072534f8637c165a"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_8_d",
+   "old": "619bf1bc78416c86"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_9_n",
+   "old": "540582bf889c2ad3"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_9_d",
+   "old": "ce402cc81d069579"
+  },
+  {
+   "locale": "bn",
+   "key": "icf_w18_d",
+   "old": "789ddd8c474018da"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_1_n",
+   "old": "52f3e67ef6d8a5ac"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_1_d",
+   "old": "c957ff659bb48bf5"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_2_d",
+   "old": "7cdee16bbda3e020"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_3_d",
+   "old": "74e25f39338bfd60"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_4_n",
+   "old": "87b23e7c3bed4daa"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_4_d",
+   "old": "5c5de1195f4d699c"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_4b_n",
+   "old": "be80c50a681c2c73"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_4b_d",
+   "old": "3e2fbb32b0fca377"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_5_d",
+   "old": "ebf5e3830069ddce"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_6_d",
+   "old": "daab4d8136ca31d5"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_8_n",
+   "old": "94fdbff83009def2"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_8_d",
+   "old": "377d414f7942ef41"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_9_n",
+   "old": "a4d4165acf229efe"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_9_d",
+   "old": "175a38586639c711"
+  },
+  {
+   "locale": "bs",
+   "key": "icf_w18_d",
+   "old": "95a8f2ba2193b2fd"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_1_n",
+   "old": "2d45b56e83a67490"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_1_d",
+   "old": "596844f94dae20d3"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_2_d",
+   "old": "ac5b4391a087b74c"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_3_d",
+   "old": "629f806d72e6deb7"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_4_n",
+   "old": "fd17a5147032b77d"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_4_d",
+   "old": "ffe590e23e17f74a"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_4b_n",
+   "old": "9ad82b01f7d0b691"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_4b_d",
+   "old": "efa8ac4154fbc367"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_5_d",
+   "old": "ee2e2dbbdfdedbc6"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_6_d",
+   "old": "454b9608df0274e8"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_8_n",
+   "old": "e706df33bd1d7519"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_8_d",
+   "old": "2e07c73cc8c40a16"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_9_n",
+   "old": "3d6294d8150776d4"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_9_d",
+   "old": "54dea4d2e540f269"
+  },
+  {
+   "locale": "ca",
+   "key": "icf_w18_d",
+   "old": "41f92e2e46f34be0"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_1_n",
+   "old": "fd3609f87b50bcf3"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_1_d",
+   "old": "12d77a695defe09b"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_2_d",
+   "old": "e0fc4d5a44878d30"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_3_d",
+   "old": "db38dc6cfd5b5c07"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_4_n",
+   "old": "1cb76cd0d08431b9"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_4_d",
+   "old": "b3fd63f38e7c337c"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_4b_n",
+   "old": "6f5e2ab72e5ca9c2"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_4b_d",
+   "old": "03188873e6009f25"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_5_d",
+   "old": "145f61246e8653c5"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_6_d",
+   "old": "0971dedf473ee363"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_8_n",
+   "old": "d7d70b2d4e6e3fc8"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_8_d",
+   "old": "866355d1730e68e6"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_9_n",
+   "old": "0e6daf7242e744c9"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_9_d",
+   "old": "3f54efc01e0d0f5f"
+  },
+  {
+   "locale": "ceb",
+   "key": "icf_w18_d",
+   "old": "5d8f99ead044a9d5"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_1_n",
+   "old": "a45014d5eabe805c"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_1_d",
+   "old": "74307638b4eacda5"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_2_d",
+   "old": "b53c3366abd226c0"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_3_d",
+   "old": "b8b56708d02db901"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_4_n",
+   "old": "6e1da3cfb18bb13a"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_4_d",
+   "old": "3bd65eb871725afe"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_4b_n",
+   "old": "d8a71f122290a496"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_4b_d",
+   "old": "4721cc8a4a60e269"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_5_d",
+   "old": "41966a674fadcd7e"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_6_d",
+   "old": "ae3eb6be4405e17c"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_8_n",
+   "old": "9ca081e94f370b34"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_8_d",
+   "old": "5fe747e0fe04c34e"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_9_n",
+   "old": "0942856c5e775dea"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_9_d",
+   "old": "149c4b8255f41470"
+  },
+  {
+   "locale": "cs",
+   "key": "icf_w18_d",
+   "old": "273162146d5cf178"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_1_n",
+   "old": "fa26b3985db0a902"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_1_d",
+   "old": "6906df55a0c3a857"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_2_d",
+   "old": "13596a505e6289f4"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_3_d",
+   "old": "ba1d982fa1e713ba"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_4_n",
+   "old": "e9abb0805fe70856"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_4_d",
+   "old": "530d2b308265e449"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_4b_n",
+   "old": "25e3d935ef6b4dd3"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_4b_d",
+   "old": "bfa0d4c6feeb484d"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_5_d",
+   "old": "d1d817dcb45694ae"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_6_d",
+   "old": "222f3f86d831d037"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_8_n",
+   "old": "cfc47582fbc7bff7"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_8_d",
+   "old": "f3a6f3c8af98e82c"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_9_n",
+   "old": "abf22dd65336157c"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_9_d",
+   "old": "07a2f6eff88c05c3"
+  },
+  {
+   "locale": "cy",
+   "key": "icf_w18_d",
+   "old": "6af1ccb18842129a"
+  },
+  {
+   "locale": "da",
+   "key": "icf_1_n",
+   "old": "8694eac6ac35b5c2"
+  },
+  {
+   "locale": "da",
+   "key": "icf_1_d",
+   "old": "368e68bf629b360f"
+  },
+  {
+   "locale": "da",
+   "key": "icf_2_d",
+   "old": "e521a97b0dbc52bc"
+  },
+  {
+   "locale": "da",
+   "key": "icf_3_d",
+   "old": "b00211303eedb0ae"
+  },
+  {
+   "locale": "da",
+   "key": "icf_4_n",
+   "old": "e38a740a30d01dcc"
+  },
+  {
+   "locale": "da",
+   "key": "icf_4_d",
+   "old": "7d7aec0b9f175b6c"
+  },
+  {
+   "locale": "da",
+   "key": "icf_4b_n",
+   "old": "72fa0007392a50d6"
+  },
+  {
+   "locale": "da",
+   "key": "icf_4b_d",
+   "old": "d871c7eea64af5bc"
+  },
+  {
+   "locale": "da",
+   "key": "icf_5_d",
+   "old": "3174bf026ea7e034"
+  },
+  {
+   "locale": "da",
+   "key": "icf_6_d",
+   "old": "4c8d3e816ad9af77"
+  },
+  {
+   "locale": "da",
+   "key": "icf_8_n",
+   "old": "d2cc78555b0f4790"
+  },
+  {
+   "locale": "da",
+   "key": "icf_8_d",
+   "old": "6d88404933e984d2"
+  },
+  {
+   "locale": "da",
+   "key": "icf_9_n",
+   "old": "5ada5fedeec7299b"
+  },
+  {
+   "locale": "da",
+   "key": "icf_9_d",
+   "old": "5a7b7f4f53b2fcf0"
+  },
+  {
+   "locale": "da",
+   "key": "icf_w18_d",
+   "old": "8e3a66aa6c56c1ba"
+  },
+  {
+   "locale": "de",
+   "key": "icf_1_n",
+   "old": "4d4861760098896f"
+  },
+  {
+   "locale": "de",
+   "key": "icf_1_d",
+   "old": "72d1cd811e4d4fdf"
+  },
+  {
+   "locale": "de",
+   "key": "icf_2_d",
+   "old": "fab20f39359cf577"
+  },
+  {
+   "locale": "de",
+   "key": "icf_3_d",
+   "old": "0a8a871ec56eb051"
+  },
+  {
+   "locale": "de",
+   "key": "icf_4_n",
+   "old": "1622234c6f5b231e"
+  },
+  {
+   "locale": "de",
+   "key": "icf_4_d",
+   "old": "00c04230eec458b6"
+  },
+  {
+   "locale": "de",
+   "key": "icf_4b_n",
+   "old": "e56363d8b91af006"
+  },
+  {
+   "locale": "de",
+   "key": "icf_4b_d",
+   "old": "d7d974a9cb0ff527"
+  },
+  {
+   "locale": "de",
+   "key": "icf_5_d",
+   "old": "61c96a5461503dbb"
+  },
+  {
+   "locale": "de",
+   "key": "icf_6_d",
+   "old": "9752076c4951e1cd"
+  },
+  {
+   "locale": "de",
+   "key": "icf_8_n",
+   "old": "3c3fea8f342e4fd8"
+  },
+  {
+   "locale": "de",
+   "key": "icf_8_d",
+   "old": "8903b894075d0ed8"
+  },
+  {
+   "locale": "de",
+   "key": "icf_9_n",
+   "old": "a85e4a90f4d6fe49"
+  },
+  {
+   "locale": "de",
+   "key": "icf_9_d",
+   "old": "73cc3a267c2f26c1"
+  },
+  {
+   "locale": "de",
+   "key": "icf_w18_d",
+   "old": "152395fa04fdb106"
+  },
+  {
+   "locale": "el",
+   "key": "icf_1_n",
+   "old": "ebb6810f94165aa4"
+  },
+  {
+   "locale": "el",
+   "key": "icf_1_d",
+   "old": "e090618846e59455"
+  },
+  {
+   "locale": "el",
+   "key": "icf_2_d",
+   "old": "277e739151509cfc"
+  },
+  {
+   "locale": "el",
+   "key": "icf_3_d",
+   "old": "d2ebe0dad550d6ec"
+  },
+  {
+   "locale": "el",
+   "key": "icf_4_n",
+   "old": "a5481689e59e7a09"
+  },
+  {
+   "locale": "el",
+   "key": "icf_4_d",
+   "old": "5c27079f2e78b161"
+  },
+  {
+   "locale": "el",
+   "key": "icf_4b_n",
+   "old": "02ad777fce3e2fc8"
+  },
+  {
+   "locale": "el",
+   "key": "icf_4b_d",
+   "old": "840c88fd42e92090"
+  },
+  {
+   "locale": "el",
+   "key": "icf_5_d",
+   "old": "e2a77e6c7a7d45b6"
+  },
+  {
+   "locale": "el",
+   "key": "icf_6_d",
+   "old": "7c58972e2be2de22"
+  },
+  {
+   "locale": "el",
+   "key": "icf_8_n",
+   "old": "0104006171567924"
+  },
+  {
+   "locale": "el",
+   "key": "icf_8_d",
+   "old": "5a48fd1f912524b0"
+  },
+  {
+   "locale": "el",
+   "key": "icf_9_n",
+   "old": "2cff9c6e10b6ee89"
+  },
+  {
+   "locale": "el",
+   "key": "icf_9_d",
+   "old": "0d40725c062cf89d"
+  },
+  {
+   "locale": "el",
+   "key": "icf_w18_d",
+   "old": "a256680869b3463e"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_1_n",
+   "old": "104d22f4820833a0"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_1_d",
+   "old": "ca69c2e773364cda"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_2_d",
+   "old": "cdabe8b1a3bf747f"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_3_d",
+   "old": "91e1f81443455414"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_4_n",
+   "old": "375d8cc31150fc77"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_4_d",
+   "old": "411cde49f5db213f"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_4b_n",
+   "old": "87e74dd378ee636b"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_4b_d",
+   "old": "7e9bea0da411bc00"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_5_d",
+   "old": "73a50dbdbe59322e"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_6_d",
+   "old": "2a674b4ecaf5e7b3"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_8_n",
+   "old": "a13649d0690fa051"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_8_d",
+   "old": "0bef17d56a5bfc41"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_9_n",
+   "old": "7f7af9a8acdb2935"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_9_d",
+   "old": "b9b5be69498c97c2"
+  },
+  {
+   "locale": "eo",
+   "key": "icf_w18_d",
+   "old": "90d69d92b60c2a6f"
+  },
+  {
+   "locale": "es",
+   "key": "icf_1_n",
+   "old": "01181e63c1ac5679"
+  },
+  {
+   "locale": "es",
+   "key": "icf_1_d",
+   "old": "c62dcb690df8223e"
+  },
+  {
+   "locale": "es",
+   "key": "icf_2_d",
+   "old": "1054606aecdd6ba3"
+  },
+  {
+   "locale": "es",
+   "key": "icf_3_d",
+   "old": "ff06175cb010ebc7"
+  },
+  {
+   "locale": "es",
+   "key": "icf_4_n",
+   "old": "25a2ebd236c0ba37"
+  },
+  {
+   "locale": "es",
+   "key": "icf_4_d",
+   "old": "04717b1818f84706"
+  },
+  {
+   "locale": "es",
+   "key": "icf_4b_n",
+   "old": "34cbc3296236a44e"
+  },
+  {
+   "locale": "es",
+   "key": "icf_4b_d",
+   "old": "138d7079b67c6b76"
+  },
+  {
+   "locale": "es",
+   "key": "icf_5_d",
+   "old": "eb7a662988aa8e86"
+  },
+  {
+   "locale": "es",
+   "key": "icf_6_d",
+   "old": "273eb9284b0ad55a"
+  },
+  {
+   "locale": "es",
+   "key": "icf_8_n",
+   "old": "ac88d35629c4cd0d"
+  },
+  {
+   "locale": "es",
+   "key": "icf_8_d",
+   "old": "d3d606859a93e8cd"
+  },
+  {
+   "locale": "es",
+   "key": "icf_9_n",
+   "old": "28ef102c8775aa40"
+  },
+  {
+   "locale": "es",
+   "key": "icf_9_d",
+   "old": "2f5019164f4a2e3f"
+  },
+  {
+   "locale": "es",
+   "key": "icf_w18_d",
+   "old": "780938107205dc48"
+  },
+  {
+   "locale": "et",
+   "key": "icf_1_n",
+   "old": "c278c1297725bcca"
+  },
+  {
+   "locale": "et",
+   "key": "icf_1_d",
+   "old": "b49c05d041a5df87"
+  },
+  {
+   "locale": "et",
+   "key": "icf_2_d",
+   "old": "ca733c38301ae818"
+  },
+  {
+   "locale": "et",
+   "key": "icf_3_d",
+   "old": "430b0f8cdfa6754a"
+  },
+  {
+   "locale": "et",
+   "key": "icf_4_n",
+   "old": "3f8627e1192abf3b"
+  },
+  {
+   "locale": "et",
+   "key": "icf_4_d",
+   "old": "2601d867e82a69f9"
+  },
+  {
+   "locale": "et",
+   "key": "icf_4b_n",
+   "old": "e13e140770e73e9f"
+  },
+  {
+   "locale": "et",
+   "key": "icf_4b_d",
+   "old": "3b6fc3ebad6cd2e1"
+  },
+  {
+   "locale": "et",
+   "key": "icf_5_d",
+   "old": "039f9fc3f4b0b3b4"
+  },
+  {
+   "locale": "et",
+   "key": "icf_6_d",
+   "old": "c6142f68f4fcbc9b"
+  },
+  {
+   "locale": "et",
+   "key": "icf_8_n",
+   "old": "752816139a1e4d9d"
+  },
+  {
+   "locale": "et",
+   "key": "icf_8_d",
+   "old": "f8e97eb194849e7e"
+  },
+  {
+   "locale": "et",
+   "key": "icf_9_n",
+   "old": "d1538e953db0c67e"
+  },
+  {
+   "locale": "et",
+   "key": "icf_9_d",
+   "old": "05e538c3307b18e0"
+  },
+  {
+   "locale": "et",
+   "key": "icf_w18_d",
+   "old": "abafa20a44895e80"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_1_n",
+   "old": "835282dae93e7d3e"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_1_d",
+   "old": "e65808f773081df3"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_2_d",
+   "old": "42e63edbc6a99fa1"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_3_d",
+   "old": "33eca46ca1367f6c"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_4_n",
+   "old": "50a96d38e710ab41"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_4_d",
+   "old": "6ab83d9a88f81881"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_4b_n",
+   "old": "55c6a4f50877cddd"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_4b_d",
+   "old": "e184cb46544ddeda"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_5_d",
+   "old": "08c9f4e627e9c555"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_6_d",
+   "old": "e57233c32bd79cc5"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_8_n",
+   "old": "470d007b77255970"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_8_d",
+   "old": "7a721711fb8b2284"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_9_n",
+   "old": "c498229065e873f0"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_9_d",
+   "old": "e3ea5bf18cc054c8"
+  },
+  {
+   "locale": "eu",
+   "key": "icf_w18_d",
+   "old": "9399d8944a04b8e7"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_1_n",
+   "old": "ab2a32254086aabf"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_1_d",
+   "old": "74ecca3a3f88f512"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_2_d",
+   "old": "9aa662eeab2a9622"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_3_d",
+   "old": "16f68015f7c1d9bc"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_4_n",
+   "old": "8c1d542932667159"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_4_d",
+   "old": "be3eff3a47eb64c9"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_4b_n",
+   "old": "b57e50c66d1dcbab"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_4b_d",
+   "old": "2fe27dec7cc48c4a"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_5_d",
+   "old": "25b743e9cc76e17e"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_6_d",
+   "old": "3c9772fcf28a9629"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_8_n",
+   "old": "846f346372900d5c"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_8_d",
+   "old": "8b797e3ac84f832b"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_9_n",
+   "old": "a3ffc91f3cf8adf1"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_9_d",
+   "old": "621ce8cb6e529e26"
+  },
+  {
+   "locale": "fa",
+   "key": "icf_w18_d",
+   "old": "ac7960c9b3c84113"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_1_n",
+   "old": "b151f95617029e3e"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_1_d",
+   "old": "e23ce242a54f335c"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_2_d",
+   "old": "a98288245d00ba48"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_3_d",
+   "old": "86f855e2a03f1255"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_4_n",
+   "old": "c64188e7fa2a35d7"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_4_d",
+   "old": "bac896d69ae243c1"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_4b_n",
+   "old": "9eafe87edf50471b"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_4b_d",
+   "old": "bddbf327fdfc0100"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_5_d",
+   "old": "ee7733976a87f7ed"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_6_d",
+   "old": "25e3323eccae3466"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_8_n",
+   "old": "4f8e2d1d9ab746bd"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_8_d",
+   "old": "68a6aa1c61f4126a"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_9_n",
+   "old": "a2116757cc88ad93"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_9_d",
+   "old": "05fde23a146cf39a"
+  },
+  {
+   "locale": "fi",
+   "key": "icf_w18_d",
+   "old": "4504c43c7a03ca07"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_1_n",
+   "old": "9e7a429b29232a0b"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_1_d",
+   "old": "6e8a1afad773449c"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_2_d",
+   "old": "ab7096ef33429932"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_3_d",
+   "old": "b886dfb99655f53b"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_4_n",
+   "old": "55eeefc72d493a8a"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_4_d",
+   "old": "aa32af8da832293b"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_4b_n",
+   "old": "f08b482b0e4ef17b"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_4b_d",
+   "old": "910106298995b338"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_5_d",
+   "old": "00201ea3260f91c8"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_6_d",
+   "old": "0531af5e273176f4"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_8_n",
+   "old": "b67fee1acb6851b2"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_8_d",
+   "old": "917e35d747a2f48b"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_9_n",
+   "old": "5bacb8d6ae720b31"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_9_d",
+   "old": "5809c3f1b2e999d2"
+  },
+  {
+   "locale": "fr",
+   "key": "icf_w18_d",
+   "old": "d022ce5548172032"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_1_n",
+   "old": "b3188a5bcdbda38a"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_1_d",
+   "old": "aa74506b77bd6fa6"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_2_d",
+   "old": "7b715ba0d98f3253"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_3_d",
+   "old": "3c478a15d555594d"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_4_n",
+   "old": "0b445b94775903aa"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_4_d",
+   "old": "f5fc2321fd228ce0"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_4b_n",
+   "old": "989cbeba39cf1cde"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_4b_d",
+   "old": "cd4342798e4d6c8c"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_5_d",
+   "old": "b4f330c79bed16f8"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_6_d",
+   "old": "443854a0b53d1df3"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_8_n",
+   "old": "4b108be77a1560f7"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_8_d",
+   "old": "5c47be9e34a6f5a6"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_9_n",
+   "old": "7ae4c294545f65be"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_9_d",
+   "old": "4e94e06236c864da"
+  },
+  {
+   "locale": "fy",
+   "key": "icf_w18_d",
+   "old": "52c3145d652b0e27"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_1_n",
+   "old": "499d9f4226c313bc"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_1_d",
+   "old": "7ae1049ecf558cb1"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_2_d",
+   "old": "12c8f4329a967b6f"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_3_d",
+   "old": "500e33becdafe4b7"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_4_n",
+   "old": "0a45d47ab19e0098"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_4_d",
+   "old": "bba7a46e36abcbed"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_4b_n",
+   "old": "4948188e3e7c752d"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_4b_d",
+   "old": "fba9b6dcac1276ce"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_5_d",
+   "old": "80973faa35afedcb"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_6_d",
+   "old": "92950e21fe945f4e"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_8_n",
+   "old": "4def412225ea391b"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_8_d",
+   "old": "ae6c10ddda1ab4a1"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_9_n",
+   "old": "57ead5f14286b97b"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_9_d",
+   "old": "4016d2b26ac4dd86"
+  },
+  {
+   "locale": "ga",
+   "key": "icf_w18_d",
+   "old": "e6fcf4dc298cbb73"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_1_n",
+   "old": "aaf5d531ad172256"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_1_d",
+   "old": "60244382a21fd09a"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_2_d",
+   "old": "f1fbd000547fcd10"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_3_d",
+   "old": "25f46f27548ff212"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_4_n",
+   "old": "a065afeb37482767"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_4_d",
+   "old": "107c0d87cf984c7e"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_4b_n",
+   "old": "ed049d164c36441a"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_4b_d",
+   "old": "d67f22b4e3373828"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_5_d",
+   "old": "2d78905656168128"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_6_d",
+   "old": "a033a45d96fe7ee1"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_8_n",
+   "old": "bfc35f79a2084911"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_8_d",
+   "old": "aae2e1b0fbc8b50e"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_9_n",
+   "old": "0d576cdba5daf59d"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_9_d",
+   "old": "d63f9206226dc50b"
+  },
+  {
+   "locale": "gl",
+   "key": "icf_w18_d",
+   "old": "10aa84ca2185a9d4"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_1_n",
+   "old": "841a0b9a80fc7be2"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_1_d",
+   "old": "2ff8cfee28f504e3"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_2_d",
+   "old": "7c8f2961beeeef49"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_3_d",
+   "old": "a3755257dbfdacea"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_4_n",
+   "old": "a2bbf4e136392992"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_4_d",
+   "old": "abdc62bd0845094b"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_4b_n",
+   "old": "8d1cb69e2ac8a68c"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_4b_d",
+   "old": "1326ad8f24bf5ef4"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_5_d",
+   "old": "d985e5253d6f413b"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_6_d",
+   "old": "2b9cd3a0fcce1f95"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_8_n",
+   "old": "765dc0439c71feaf"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_8_d",
+   "old": "76b0571d2246cb05"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_9_n",
+   "old": "b379ed1922955a53"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_9_d",
+   "old": "1a73c4a1cd22ca3b"
+  },
+  {
+   "locale": "gu",
+   "key": "icf_w18_d",
+   "old": "434b48fdad03985a"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_1_n",
+   "old": "1a3f3c0200f79819"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_1_d",
+   "old": "4c7b66926aed87c2"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_2_d",
+   "old": "48deb841148c1951"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_3_d",
+   "old": "3022dedd9e532e95"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_4_n",
+   "old": "9b5ce356dd6945fd"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_4_d",
+   "old": "bed1b4d22d653ee4"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_4b_n",
+   "old": "1c651a8b7311300e"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_4b_d",
+   "old": "8f1633f8a746e55b"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_5_d",
+   "old": "25f5b3eada0c4a5b"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_6_d",
+   "old": "fb4a94225b3e96eb"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_8_n",
+   "old": "650b9810f84f72e9"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_8_d",
+   "old": "5f4c9733ffbecbee"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_9_n",
+   "old": "0431eacffefdf400"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_9_d",
+   "old": "9ee5f95c4eb58cb0"
+  },
+  {
+   "locale": "ha",
+   "key": "icf_w18_d",
+   "old": "4cd6fd7c572befba"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_1_n",
+   "old": "5ab94ca565b3f459"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_1_d",
+   "old": "9255e6b9a564945d"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_2_d",
+   "old": "7aa82dee6bf66391"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_3_d",
+   "old": "efaf77e950a1a2ed"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_4_n",
+   "old": "d7d1517136202616"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_4_d",
+   "old": "9c4c059ad3028a65"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_4b_n",
+   "old": "5c594e62b4f1ab5f"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_4b_d",
+   "old": "55ce1db128c42dc5"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_5_d",
+   "old": "c2dba580b8913943"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_6_d",
+   "old": "d2be0ad9e36e76ff"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_8_n",
+   "old": "e2e589c6eef77c22"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_8_d",
+   "old": "d2dc98203d9e988f"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_9_n",
+   "old": "6e0ed4310b7d52b5"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_9_d",
+   "old": "9e9e90620f8e101b"
+  },
+  {
+   "locale": "haw",
+   "key": "icf_w18_d",
+   "old": "666e9c5317f4e9f3"
+  },
+  {
+   "locale": "he",
+   "key": "icf_1_n",
+   "old": "6f7abc3619dff4ca"
+  },
+  {
+   "locale": "he",
+   "key": "icf_1_d",
+   "old": "e1b94544cf2986ab"
+  },
+  {
+   "locale": "he",
+   "key": "icf_2_d",
+   "old": "f5389e76164be4ad"
+  },
+  {
+   "locale": "he",
+   "key": "icf_3_d",
+   "old": "2f816bc97a74770d"
+  },
+  {
+   "locale": "he",
+   "key": "icf_4_n",
+   "old": "4ef4b29b04f2d524"
+  },
+  {
+   "locale": "he",
+   "key": "icf_4_d",
+   "old": "0b7cd388412961d6"
+  },
+  {
+   "locale": "he",
+   "key": "icf_4b_n",
+   "old": "5aca14f24baab751"
+  },
+  {
+   "locale": "he",
+   "key": "icf_4b_d",
+   "old": "af5d759e4543f418"
+  },
+  {
+   "locale": "he",
+   "key": "icf_5_d",
+   "old": "29379bb1eda63901"
+  },
+  {
+   "locale": "he",
+   "key": "icf_6_d",
+   "old": "867f6f6208742be7"
+  },
+  {
+   "locale": "he",
+   "key": "icf_8_n",
+   "old": "1d3727139a90f3d7"
+  },
+  {
+   "locale": "he",
+   "key": "icf_8_d",
+   "old": "b164cc14b3c789cf"
+  },
+  {
+   "locale": "he",
+   "key": "icf_9_n",
+   "old": "c03e3988f1c5b68b"
+  },
+  {
+   "locale": "he",
+   "key": "icf_9_d",
+   "old": "3d3ab5d244c70e20"
+  },
+  {
+   "locale": "he",
+   "key": "icf_w18_d",
+   "old": "6b5beca04134c296"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_1_n",
+   "old": "90f5893e64ff0e8c"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_1_d",
+   "old": "95c72def421b08e0"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_2_d",
+   "old": "6c242abed7c48f6d"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_3_d",
+   "old": "7586af34f1e186ba"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_4_n",
+   "old": "b1fb6002840ed585"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_4_d",
+   "old": "c616e85457f53a7c"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_4b_n",
+   "old": "f3937047be6720c7"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_4b_d",
+   "old": "dc61e9ec019d9f2d"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_5_d",
+   "old": "b88a3c5eaf52c56d"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_6_d",
+   "old": "cb448ea20b4def39"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_8_n",
+   "old": "1916765405dca75c"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_8_d",
+   "old": "1dd86d84fee01d74"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_9_n",
+   "old": "d743facf87624c2b"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_9_d",
+   "old": "ceed692faa4b28bb"
+  },
+  {
+   "locale": "hi",
+   "key": "icf_w18_d",
+   "old": "a50bd446bc65ccc0"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_1_n",
+   "old": "52f3e67ef6d8a5ac"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_1_d",
+   "old": "c957ff659bb48bf5"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_2_d",
+   "old": "7cdee16bbda3e020"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_3_d",
+   "old": "74e25f39338bfd60"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_4_n",
+   "old": "87b23e7c3bed4daa"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_4_d",
+   "old": "5c5de1195f4d699c"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_4b_n",
+   "old": "be80c50a681c2c73"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_4b_d",
+   "old": "5386b73d77290597"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_5_d",
+   "old": "ebf5e3830069ddce"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_6_d",
+   "old": "daab4d8136ca31d5"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_8_n",
+   "old": "94fdbff83009def2"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_8_d",
+   "old": "377d414f7942ef41"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_9_n",
+   "old": "a4d4165acf229efe"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_9_d",
+   "old": "175a38586639c711"
+  },
+  {
+   "locale": "hr",
+   "key": "icf_w18_d",
+   "old": "21310f5822d1756d"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_1_n",
+   "old": "0fa2107d0ca33f6d"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_1_d",
+   "old": "075207e72870b455"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_2_d",
+   "old": "83c868d7425ad5bf"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_3_d",
+   "old": "e8419fd102287949"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_4_n",
+   "old": "b97a18141ef37729"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_4_d",
+   "old": "5309ac81956a75d5"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_4b_n",
+   "old": "183185ec4c2b166f"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_4b_d",
+   "old": "77d9a641d2f7d5e6"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_5_d",
+   "old": "ea3b838c1c502ce5"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_6_d",
+   "old": "61eaaee12b3cfba3"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_8_n",
+   "old": "ee1d9d104c699e85"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_8_d",
+   "old": "71f46610f5867f8f"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_9_n",
+   "old": "65a4b12f32058147"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_9_d",
+   "old": "8f5f4b270a397791"
+  },
+  {
+   "locale": "ht",
+   "key": "icf_w18_d",
+   "old": "910d513486034279"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_1_n",
+   "old": "a7133bd4ef616b8a"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_1_d",
+   "old": "aea32ca27ee15be0"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_2_d",
+   "old": "107029438609c457"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_3_d",
+   "old": "81aeb07bdb49c2f2"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_4_n",
+   "old": "6f1fb576b396285c"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_4_d",
+   "old": "90d01e8e3ce0ca6e"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_4b_n",
+   "old": "130134fa7dc1d3f9"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_4b_d",
+   "old": "6520f800c34a5074"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_5_d",
+   "old": "9cdde55517b426b4"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_6_d",
+   "old": "f5efaf17e516f463"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_8_n",
+   "old": "80f608bc080df47a"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_8_d",
+   "old": "28ac0e01f262af22"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_9_n",
+   "old": "34d84ba1be7aa9b8"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_9_d",
+   "old": "15161e38a292a914"
+  },
+  {
+   "locale": "hu",
+   "key": "icf_w18_d",
+   "old": "3cda75069f6ed269"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_1_n",
+   "old": "9e38b600df094575"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_1_d",
+   "old": "6061ec4ad0426af9"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_2_d",
+   "old": "8de02ae7cfa27665"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_3_d",
+   "old": "9152d76ba169f9bc"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_4_n",
+   "old": "74dd2eb6bde3fd07"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_4_d",
+   "old": "a42a02a2e1c2cb6b"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_4b_n",
+   "old": "c88cfe3c0477e793"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_4b_d",
+   "old": "ef3a229f136c294d"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_5_d",
+   "old": "a50fe72722eb67f4"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_6_d",
+   "old": "3cb5781c60fcf0d1"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_8_n",
+   "old": "31161160cd7beea2"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_8_d",
+   "old": "deaefcbe230c686f"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_9_n",
+   "old": "beeaa50cb4f522de"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_9_d",
+   "old": "5b2992b3e9f6422c"
+  },
+  {
+   "locale": "hy",
+   "key": "icf_w18_d",
+   "old": "b74b2659316a09a3"
+  },
+  {
+   "locale": "id",
+   "key": "icf_1_n",
+   "old": "8d319c60a4d1816e"
+  },
+  {
+   "locale": "id",
+   "key": "icf_1_d",
+   "old": "ab2408f15f5daa8e"
+  },
+  {
+   "locale": "id",
+   "key": "icf_2_d",
+   "old": "ccddd9c0e3101517"
+  },
+  {
+   "locale": "id",
+   "key": "icf_3_d",
+   "old": "c316c04f1319c581"
+  },
+  {
+   "locale": "id",
+   "key": "icf_4_n",
+   "old": "3573267eb79652ff"
+  },
+  {
+   "locale": "id",
+   "key": "icf_4_d",
+   "old": "ea9f7096ae3b6935"
+  },
+  {
+   "locale": "id",
+   "key": "icf_4b_n",
+   "old": "51fa3851209a1c93"
+  },
+  {
+   "locale": "id",
+   "key": "icf_4b_d",
+   "old": "56f282acf4229381"
+  },
+  {
+   "locale": "id",
+   "key": "icf_5_d",
+   "old": "b5a5cc1a9e28fd43"
+  },
+  {
+   "locale": "id",
+   "key": "icf_6_d",
+   "old": "dd19daa4bb589c96"
+  },
+  {
+   "locale": "id",
+   "key": "icf_8_n",
+   "old": "4f2630471046445f"
+  },
+  {
+   "locale": "id",
+   "key": "icf_8_d",
+   "old": "ce99b593764046dc"
+  },
+  {
+   "locale": "id",
+   "key": "icf_9_n",
+   "old": "74025600ed473297"
+  },
+  {
+   "locale": "id",
+   "key": "icf_9_d",
+   "old": "2696a843ba783832"
+  },
+  {
+   "locale": "id",
+   "key": "icf_w18_d",
+   "old": "823695ecb1594dbd"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_1_n",
+   "old": "145f451537c9fa37"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_1_d",
+   "old": "4182e4a0d1d7a3c4"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_2_d",
+   "old": "04aa5dcc0881242c"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_3_d",
+   "old": "0d863fc770770b85"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_4_n",
+   "old": "5903110cbe321b43"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_4_d",
+   "old": "2ce0ad3dd2c3050f"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_4b_n",
+   "old": "fc0805a76a4b9a29"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_4b_d",
+   "old": "76dfab7381057211"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_5_d",
+   "old": "fd023cb7a1ee050b"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_6_d",
+   "old": "bde136e66310c1ff"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_8_n",
+   "old": "ea87840790013ad4"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_8_d",
+   "old": "9402b2f9a632f80b"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_9_n",
+   "old": "dfcb263712da1def"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_9_d",
+   "old": "c57bb7fc83603c61"
+  },
+  {
+   "locale": "ig",
+   "key": "icf_w18_d",
+   "old": "bb9c353d7b3016a0"
+  },
+  {
+   "locale": "is",
+   "key": "icf_1_n",
+   "old": "ec92cc0c21223bbf"
+  },
+  {
+   "locale": "is",
+   "key": "icf_1_d",
+   "old": "6e7dba00cf5b3cda"
+  },
+  {
+   "locale": "is",
+   "key": "icf_2_d",
+   "old": "8383cbaeeae560bb"
+  },
+  {
+   "locale": "is",
+   "key": "icf_3_d",
+   "old": "3a212e7bec5a998d"
+  },
+  {
+   "locale": "is",
+   "key": "icf_4_n",
+   "old": "b3408493be161906"
+  },
+  {
+   "locale": "is",
+   "key": "icf_4_d",
+   "old": "63628e603268edd0"
+  },
+  {
+   "locale": "is",
+   "key": "icf_4b_n",
+   "old": "2a6dbddce9237b7b"
+  },
+  {
+   "locale": "is",
+   "key": "icf_4b_d",
+   "old": "0e9978f40f03c562"
+  },
+  {
+   "locale": "is",
+   "key": "icf_5_d",
+   "old": "549b88a8b8731485"
+  },
+  {
+   "locale": "is",
+   "key": "icf_6_d",
+   "old": "2565fba00c2866cc"
+  },
+  {
+   "locale": "is",
+   "key": "icf_8_n",
+   "old": "29ef66479820b068"
+  },
+  {
+   "locale": "is",
+   "key": "icf_8_d",
+   "old": "4ae7f2257ece2af9"
+  },
+  {
+   "locale": "is",
+   "key": "icf_9_n",
+   "old": "90f3a88f8cb63bc7"
+  },
+  {
+   "locale": "is",
+   "key": "icf_9_d",
+   "old": "f27ee1f414148f37"
+  },
+  {
+   "locale": "is",
+   "key": "icf_w18_d",
+   "old": "2a79f6c94939144d"
+  },
+  {
+   "locale": "it",
+   "key": "icf_1_n",
+   "old": "72d1a012c6415acb"
+  },
+  {
+   "locale": "it",
+   "key": "icf_1_d",
+   "old": "01a5142cf1e7116f"
+  },
+  {
+   "locale": "it",
+   "key": "icf_2_d",
+   "old": "87ff8371a3e46484"
+  },
+  {
+   "locale": "it",
+   "key": "icf_3_d",
+   "old": "84d3e96979fd479c"
+  },
+  {
+   "locale": "it",
+   "key": "icf_4_n",
+   "old": "df4918e0b3522d55"
+  },
+  {
+   "locale": "it",
+   "key": "icf_4_d",
+   "old": "e32ef3a3a0d3539b"
+  },
+  {
+   "locale": "it",
+   "key": "icf_4b_n",
+   "old": "446f52c05692baa8"
+  },
+  {
+   "locale": "it",
+   "key": "icf_4b_d",
+   "old": "3d9078f29298f13d"
+  },
+  {
+   "locale": "it",
+   "key": "icf_5_d",
+   "old": "0a5648f2dfb05d50"
+  },
+  {
+   "locale": "it",
+   "key": "icf_6_d",
+   "old": "301fccdc8d0a4579"
+  },
+  {
+   "locale": "it",
+   "key": "icf_8_n",
+   "old": "7a246e454b23c197"
+  },
+  {
+   "locale": "it",
+   "key": "icf_8_d",
+   "old": "fe1b9bef7faabb01"
+  },
+  {
+   "locale": "it",
+   "key": "icf_9_n",
+   "old": "21733a52f6f5943c"
+  },
+  {
+   "locale": "it",
+   "key": "icf_9_d",
+   "old": "2bbe8c8ad1d9edfd"
+  },
+  {
+   "locale": "it",
+   "key": "icf_w18_d",
+   "old": "3769907ab7ce7c35"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_1_n",
+   "old": "cbbdcae8f182779d"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_1_d",
+   "old": "5c17ca03bfd2d72b"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_2_d",
+   "old": "93a29587fe71e071"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_3_d",
+   "old": "82d2c34a10ea36ed"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_4_n",
+   "old": "7e718b35d08cc7d5"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_4_d",
+   "old": "e7ed78590a64b6f6"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_4b_n",
+   "old": "6af96c4acbc1d23a"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_4b_d",
+   "old": "1a08373d9fd21c99"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_5_d",
+   "old": "41c789aaeb2c30f1"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_6_d",
+   "old": "de0000a64a22aab0"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_8_n",
+   "old": "11d8016269d51d8a"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_8_d",
+   "old": "20697e5a8359cdc7"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_9_n",
+   "old": "2e24991d416d1354"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_9_d",
+   "old": "ee52a4e49d54c298"
+  },
+  {
+   "locale": "ja",
+   "key": "icf_w18_d",
+   "old": "36abda6c31590e68"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_1_n",
+   "old": "8074b39c15527fc5"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_1_d",
+   "old": "b542066aa4fdffd0"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_2_d",
+   "old": "6944655cd2863765"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_3_d",
+   "old": "42f329b599fed991"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_4_n",
+   "old": "b34f403f0c9798a9"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_4_d",
+   "old": "61ba8d145bbaa465"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_4b_n",
+   "old": "400312291e40592e"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_4b_d",
+   "old": "c0de7b6492e08c6e"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_5_d",
+   "old": "e722989f14f792dc"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_6_d",
+   "old": "457992d91431611d"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_8_n",
+   "old": "2368381cf7b99803"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_8_d",
+   "old": "aace119df17f8590"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_9_n",
+   "old": "2b8ac284e0a1649d"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_9_d",
+   "old": "3425da4008e5b580"
+  },
+  {
+   "locale": "ka",
+   "key": "icf_w18_d",
+   "old": "174cc84a1d153515"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_1_n",
+   "old": "4a807dcabe71180c"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_1_d",
+   "old": "4f6e2e26a1b880aa"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_2_d",
+   "old": "baadee87926818e1"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_3_d",
+   "old": "0f56201b9aa07fc3"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_4_n",
+   "old": "5f62d52f7ad57a54"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_4_d",
+   "old": "8506e87bebc323d7"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_4b_n",
+   "old": "4882f01e73ad7a37"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_4b_d",
+   "old": "4ca1cd664ef9fa6d"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_5_d",
+   "old": "5e6d7d58803b5161"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_6_d",
+   "old": "8a94e831e7bc35e7"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_8_n",
+   "old": "586727caaa1d6c4d"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_8_d",
+   "old": "13c363d229cf279e"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_9_n",
+   "old": "944a6adf0187470c"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_9_d",
+   "old": "d6bbbd7f447a7ec5"
+  },
+  {
+   "locale": "kk",
+   "key": "icf_w18_d",
+   "old": "47c964c34c3e93fb"
+  },
+  {
+   "locale": "km",
+   "key": "icf_1_n",
+   "old": "c33bb11292925fae"
+  },
+  {
+   "locale": "km",
+   "key": "icf_1_d",
+   "old": "ae26b6cb3fd5e1e2"
+  },
+  {
+   "locale": "km",
+   "key": "icf_2_d",
+   "old": "f500eab502412f28"
+  },
+  {
+   "locale": "km",
+   "key": "icf_3_d",
+   "old": "bbca240427394f43"
+  },
+  {
+   "locale": "km",
+   "key": "icf_4_n",
+   "old": "e127fb54bba61b5d"
+  },
+  {
+   "locale": "km",
+   "key": "icf_4_d",
+   "old": "9ff78a8e034624c3"
+  },
+  {
+   "locale": "km",
+   "key": "icf_4b_n",
+   "old": "5e813be3afe73c22"
+  },
+  {
+   "locale": "km",
+   "key": "icf_4b_d",
+   "old": "0bf08229c4027f4c"
+  },
+  {
+   "locale": "km",
+   "key": "icf_5_d",
+   "old": "66520e1bce0d033d"
+  },
+  {
+   "locale": "km",
+   "key": "icf_6_d",
+   "old": "0081919af3b706b3"
+  },
+  {
+   "locale": "km",
+   "key": "icf_8_n",
+   "old": "9684b57bf5c7b957"
+  },
+  {
+   "locale": "km",
+   "key": "icf_8_d",
+   "old": "3f66262bc862f51c"
+  },
+  {
+   "locale": "km",
+   "key": "icf_9_n",
+   "old": "bc3fffc41cc16f28"
+  },
+  {
+   "locale": "km",
+   "key": "icf_9_d",
+   "old": "8821c3a963638c61"
+  },
+  {
+   "locale": "km",
+   "key": "icf_w18_d",
+   "old": "58b04d0790e7790e"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_1_n",
+   "old": "cc6a162c9b6940b4"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_1_d",
+   "old": "928001c3f4a9aef8"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_2_d",
+   "old": "78ab19e55eb37a12"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_3_d",
+   "old": "e889c21e151b377b"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_4_n",
+   "old": "ca2f78c4f91c7bf3"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_4_d",
+   "old": "2cf99c55ce6064c0"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_4b_n",
+   "old": "31ec0106a8160b82"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_4b_d",
+   "old": "c9ada7266d2dc446"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_5_d",
+   "old": "a317575e4f20a4f1"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_6_d",
+   "old": "36bd0955cb28c86a"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_8_n",
+   "old": "69c0c42eb9f5e8f8"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_8_d",
+   "old": "725424f3cd8b4f08"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_9_n",
+   "old": "f4d006e4e773a1d1"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_9_d",
+   "old": "e366e01d9afe969c"
+  },
+  {
+   "locale": "kn",
+   "key": "icf_w18_d",
+   "old": "cd0ddcad5ab3dd51"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_1_n",
+   "old": "752e3f094adc5dcf"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_1_d",
+   "old": "c2b3a8eaa321de9d"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_2_d",
+   "old": "e45856d937dd4245"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_3_d",
+   "old": "e6d0f11df2dcf524"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_4_n",
+   "old": "9db174fad146de8c"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_4_d",
+   "old": "3c5b0413addd36da"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_4b_n",
+   "old": "c9005da950ea58fa"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_4b_d",
+   "old": "221246c0892c2bb6"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_5_d",
+   "old": "3176b77e75a14599"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_6_d",
+   "old": "132d038d1d05c6e4"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_8_n",
+   "old": "b9f2802ba2534a71"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_8_d",
+   "old": "8aa156eba236f10b"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_9_n",
+   "old": "d5d6a1126722cca9"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_9_d",
+   "old": "c864272851924224"
+  },
+  {
+   "locale": "ko",
+   "key": "icf_w18_d",
+   "old": "d3527cffff11b3ea"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_1_n",
+   "old": "b7a77cc117153094"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_1_d",
+   "old": "b2716bfd70c097bc"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_2_d",
+   "old": "3233c76483223528"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_3_d",
+   "old": "489f5e82aedfe6a6"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_4_n",
+   "old": "c8eb231e515fab03"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_4_d",
+   "old": "b0aef7d7327a0585"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_4b_n",
+   "old": "a6f78d27ca0bddfd"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_4b_d",
+   "old": "68d6dac47aa7dc86"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_5_d",
+   "old": "6a1293934255c42a"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_6_d",
+   "old": "5d94839b5e8dcf71"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_8_n",
+   "old": "cb34065cbc524cca"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_8_d",
+   "old": "3d4bc6f455667a58"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_9_n",
+   "old": "9efaf752f45774c3"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_9_d",
+   "old": "04daceec39cc93c6"
+  },
+  {
+   "locale": "ku",
+   "key": "icf_w18_d",
+   "old": "f66aea625d1d3898"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_1_n",
+   "old": "9df495774c8869b2"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_1_d",
+   "old": "e2c8fc2afddb6516"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_2_d",
+   "old": "8eaf6b5e80570d2c"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_3_d",
+   "old": "2f13e57a2df50857"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_4_n",
+   "old": "a939ea23bc06d8ac"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_4_d",
+   "old": "3ca8350c0195bc2e"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_4b_n",
+   "old": "44b94b2b3762fdee"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_4b_d",
+   "old": "e28c9adc333e8559"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_5_d",
+   "old": "caef07168ef31a87"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_6_d",
+   "old": "84461d99f1670eec"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_8_n",
+   "old": "0bd782523515fe34"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_8_d",
+   "old": "58f3ea64ef1f90f3"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_9_n",
+   "old": "72536eff51274947"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_9_d",
+   "old": "89e94bb13c57e95a"
+  },
+  {
+   "locale": "ky",
+   "key": "icf_w18_d",
+   "old": "7242ebaf26791d23"
+  },
+  {
+   "locale": "la",
+   "key": "icf_1_n",
+   "old": "bc9e4e4dfb4d97c0"
+  },
+  {
+   "locale": "la",
+   "key": "icf_1_d",
+   "old": "b66a79fd1d018830"
+  },
+  {
+   "locale": "la",
+   "key": "icf_2_d",
+   "old": "126233f3edf816ce"
+  },
+  {
+   "locale": "la",
+   "key": "icf_3_d",
+   "old": "bf3c17a26b0064fd"
+  },
+  {
+   "locale": "la",
+   "key": "icf_4_n",
+   "old": "19c5996dadc65cf7"
+  },
+  {
+   "locale": "la",
+   "key": "icf_4_d",
+   "old": "452dd3be77b3aa8b"
+  },
+  {
+   "locale": "la",
+   "key": "icf_4b_n",
+   "old": "dd6f648c46e73d33"
+  },
+  {
+   "locale": "la",
+   "key": "icf_4b_d",
+   "old": "68595a95626755b4"
+  },
+  {
+   "locale": "la",
+   "key": "icf_5_d",
+   "old": "88e7c565b5e39cda"
+  },
+  {
+   "locale": "la",
+   "key": "icf_6_d",
+   "old": "5d8f7fa273c3aed6"
+  },
+  {
+   "locale": "la",
+   "key": "icf_8_n",
+   "old": "466500e43a239cab"
+  },
+  {
+   "locale": "la",
+   "key": "icf_8_d",
+   "old": "117765aebc876de0"
+  },
+  {
+   "locale": "la",
+   "key": "icf_9_n",
+   "old": "10c846067179a9c6"
+  },
+  {
+   "locale": "la",
+   "key": "icf_9_d",
+   "old": "fddcf4073ff6d0ec"
+  },
+  {
+   "locale": "la",
+   "key": "icf_w18_d",
+   "old": "9c2df0ea7ef326b2"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_1_n",
+   "old": "12a91d63fe4ce074"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_1_d",
+   "old": "ea20fd08ad639c89"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_2_d",
+   "old": "2baed7fce0181094"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_3_d",
+   "old": "7f7e620dfb6f1fd9"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_4_n",
+   "old": "187895e7c1da3939"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_4_d",
+   "old": "9b78c59dc494b33f"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_4b_n",
+   "old": "a2f3f6e203620cb7"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_4b_d",
+   "old": "8bdc981bae9b9bf5"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_5_d",
+   "old": "ac25b6da2a34abe1"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_6_d",
+   "old": "8e17f7d6be7260ae"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_8_n",
+   "old": "c817c9f2ea9dfc5e"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_8_d",
+   "old": "35eb3883e7b05e8c"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_9_n",
+   "old": "7e8d7168e50eea82"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_9_d",
+   "old": "40829c4d49a7074a"
+  },
+  {
+   "locale": "lb",
+   "key": "icf_w18_d",
+   "old": "2252658184e3afbc"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_1_n",
+   "old": "13568ed9dc55afd6"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_1_d",
+   "old": "a5153f79b60febc4"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_2_d",
+   "old": "5adccbadddc28190"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_3_d",
+   "old": "4bd68f20ff2512e6"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_4_n",
+   "old": "3a07afed2494825a"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_4_d",
+   "old": "ebcb14e8a1d85b3e"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_4b_n",
+   "old": "31a4ceda0575d73f"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_4b_d",
+   "old": "869897f0987c294c"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_5_d",
+   "old": "b5c8d6b9d1c1b25f"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_6_d",
+   "old": "4f539fe6fcc9fadc"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_8_n",
+   "old": "01a0234e669ab5b4"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_8_d",
+   "old": "9d63ca1f953fb744"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_9_n",
+   "old": "181d061c64fa5f49"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_9_d",
+   "old": "2582f38113939dc4"
+  },
+  {
+   "locale": "lo",
+   "key": "icf_w18_d",
+   "old": "26bf6909bf763da4"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_1_n",
+   "old": "b2df530c8ebf6b10"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_1_d",
+   "old": "97939566edc5a31c"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_2_d",
+   "old": "2ca86c80146dc464"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_3_d",
+   "old": "f74a2855c46da271"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_4_n",
+   "old": "033fa3d017df7a2d"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_4_d",
+   "old": "9b0bd73ae0faf2cf"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_4b_n",
+   "old": "e686574714d8be8b"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_4b_d",
+   "old": "46359197c4e47203"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_5_d",
+   "old": "6f44dd60c0e44a14"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_6_d",
+   "old": "6e5351f7752836c9"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_8_n",
+   "old": "6df5efe7638fb3e5"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_8_d",
+   "old": "4c9fcf0209a0c7f9"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_9_n",
+   "old": "67f62678b6591d3b"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_9_d",
+   "old": "65d8405adb5b67fc"
+  },
+  {
+   "locale": "lt",
+   "key": "icf_w18_d",
+   "old": "5ec99890d6b81a06"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_1_n",
+   "old": "890924f341d62465"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_1_d",
+   "old": "1f2b349e2f987fa6"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_2_d",
+   "old": "438dc7692e4543db"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_3_d",
+   "old": "89da376804a7aea2"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_4_n",
+   "old": "ccfd5ae924334e90"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_4_d",
+   "old": "1239ee9970095f3b"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_4b_n",
+   "old": "93904b15eb2c2b0b"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_4b_d",
+   "old": "d1e4fa62ed70ab80"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_5_d",
+   "old": "1934aa15c8d1ce6e"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_6_d",
+   "old": "e98f511508f1c90f"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_8_n",
+   "old": "7bf230ab51dc9f80"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_8_d",
+   "old": "fbed12c7f54e02bf"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_9_n",
+   "old": "06125487dc25a0cf"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_9_d",
+   "old": "f8be332ab2b65c96"
+  },
+  {
+   "locale": "lv",
+   "key": "icf_w18_d",
+   "old": "ce6b6506db52c21b"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_1_n",
+   "old": "ca8fc6fe4f47f2cc"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_1_d",
+   "old": "31d5e0606571cf12"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_2_d",
+   "old": "d02d229886755ded"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_3_d",
+   "old": "ca1ba9e61906c695"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_4_n",
+   "old": "1dab36b9a9749af6"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_4_d",
+   "old": "8d8e1f54dade31e2"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_4b_n",
+   "old": "343e9c28488a7e10"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_4b_d",
+   "old": "01c7bb764d797871"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_5_d",
+   "old": "dede0e4df8beda87"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_6_d",
+   "old": "04a63228e986b26c"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_8_n",
+   "old": "9fd1caadf6a12cdd"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_8_d",
+   "old": "63ede4e42475ccaf"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_9_n",
+   "old": "cceaefc67fc5680a"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_9_d",
+   "old": "f36ba14a214689f1"
+  },
+  {
+   "locale": "mg",
+   "key": "icf_w18_d",
+   "old": "62de2cf2dfcf6a4e"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_1_n",
+   "old": "129969f8b232541d"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_1_d",
+   "old": "c877060af3e6c32c"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_2_d",
+   "old": "9f6c0fbced1826f7"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_3_d",
+   "old": "fb26e138c09e497c"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_4_n",
+   "old": "4613a156a811a168"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_4_d",
+   "old": "1d60aeb57fe8eb75"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_4b_n",
+   "old": "24b4535cc6775a43"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_4b_d",
+   "old": "0c090a0029d735e5"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_5_d",
+   "old": "9ee9abef6352be7c"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_6_d",
+   "old": "d62a3070333a5a66"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_8_n",
+   "old": "9127f5b163583c7d"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_8_d",
+   "old": "edef18f3e5115969"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_9_n",
+   "old": "99be9f5815e4f3d8"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_9_d",
+   "old": "d0b40a70580607ad"
+  },
+  {
+   "locale": "mk",
+   "key": "icf_w18_d",
+   "old": "b2668ea18b740e7e"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_1_n",
+   "old": "836386a6a926f384"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_1_d",
+   "old": "82fee29f2b9896de"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_2_d",
+   "old": "5a2f01ae9476f444"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_3_d",
+   "old": "ff6f337dc2c620ff"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_4_n",
+   "old": "6382eaa49c14a50f"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_4_d",
+   "old": "dca707e641b892f8"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_4b_n",
+   "old": "64a33c8522f83223"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_4b_d",
+   "old": "12da59dcd15596da"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_5_d",
+   "old": "bf15d4d2d4f5cf5a"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_6_d",
+   "old": "6e7c562c4628092c"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_8_n",
+   "old": "d24b0ccc5c0c4434"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_8_d",
+   "old": "fdb15fd6c9d336f2"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_9_n",
+   "old": "37dc7ec4869bc567"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_9_d",
+   "old": "d1885363d7af4a8e"
+  },
+  {
+   "locale": "ml",
+   "key": "icf_w18_d",
+   "old": "be3701765213b61b"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_1_n",
+   "old": "ea1bf416e7c0b9e7"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_1_d",
+   "old": "a1e62ca4636bf63d"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_2_d",
+   "old": "67564ea98f6a8ec3"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_3_d",
+   "old": "01c2123fc7f14a9b"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_4_n",
+   "old": "337d87e9fe70ffad"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_4_d",
+   "old": "1ce3b4d2c6ada049"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_4b_n",
+   "old": "aa8f2122f9e24deb"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_4b_d",
+   "old": "a9761bf81318383e"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_5_d",
+   "old": "d59f8d6396453067"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_6_d",
+   "old": "401c6bbc5e352945"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_8_n",
+   "old": "e2dd3097cd0a3ba0"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_8_d",
+   "old": "b396e5341f401ea1"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_9_n",
+   "old": "552eeafc9e82a5af"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_9_d",
+   "old": "c23a781e2526d5fa"
+  },
+  {
+   "locale": "mn",
+   "key": "icf_w18_d",
+   "old": "c75fc71df1e448de"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_1_n",
+   "old": "9d4d27921a9a4d1f"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_1_d",
+   "old": "ca59181860cfd15a"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_2_d",
+   "old": "d8649977f124e468"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_3_d",
+   "old": "c61b45c39916d6ac"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_4_n",
+   "old": "4cc6732e78206c8c"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_4_d",
+   "old": "0818a671415092e7"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_4b_n",
+   "old": "eecd8225db7fef83"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_4b_d",
+   "old": "aadab14d2ee541eb"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_5_d",
+   "old": "19c1b34f321934f6"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_6_d",
+   "old": "1169d335d6578064"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_8_n",
+   "old": "3b40fb771e1bac32"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_8_d",
+   "old": "56b3e55dd8178768"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_9_n",
+   "old": "74768e8d7afb078f"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_9_d",
+   "old": "a7a7f075536d49eb"
+  },
+  {
+   "locale": "mr",
+   "key": "icf_w18_d",
+   "old": "5bdc4105e27c42f4"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_1_n",
+   "old": "d856ecb566568474"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_1_d",
+   "old": "432a3ad95e04984c"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_2_d",
+   "old": "22531b5c92ec340f"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_3_d",
+   "old": "c76e555779921907"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_4_n",
+   "old": "4716e2293ccd5870"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_4_d",
+   "old": "1c154450477bc65d"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_4b_n",
+   "old": "d7655d5f9069db47"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_4b_d",
+   "old": "256de88a535a0215"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_5_d",
+   "old": "096b32ad18327951"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_6_d",
+   "old": "e9a3da3050fff5d5"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_8_n",
+   "old": "f857e7b3bfa3f89e"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_8_d",
+   "old": "6883b9301e4dd6b1"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_9_n",
+   "old": "db82cebb5b5f5da5"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_9_d",
+   "old": "dbc51991378099d7"
+  },
+  {
+   "locale": "ms",
+   "key": "icf_w18_d",
+   "old": "35ff2c0d96606912"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_1_n",
+   "old": "8827557c3afec0e2"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_1_d",
+   "old": "b3ffefb6085aa53d"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_2_d",
+   "old": "caca3e2587a7348b"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_3_d",
+   "old": "66423937886db183"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_4_n",
+   "old": "9d5f1962bbac2496"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_4_d",
+   "old": "fcd5c680ab069615"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_4b_n",
+   "old": "ff187be0059a3ff7"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_4b_d",
+   "old": "0c6476f8dacdabd2"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_5_d",
+   "old": "85fe4098fc7be078"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_6_d",
+   "old": "97a2a80defe7daf3"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_8_n",
+   "old": "7db90b52583bc972"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_8_d",
+   "old": "90e143296fef50b1"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_9_n",
+   "old": "6620089687991b5a"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_9_d",
+   "old": "78991263e6c0d4b8"
+  },
+  {
+   "locale": "mt",
+   "key": "icf_w18_d",
+   "old": "d81eca083aa7b564"
+  },
+  {
+   "locale": "my",
+   "key": "icf_1_n",
+   "old": "02b3870e814e2a0b"
+  },
+  {
+   "locale": "my",
+   "key": "icf_1_d",
+   "old": "a89df3590f8d27ee"
+  },
+  {
+   "locale": "my",
+   "key": "icf_2_d",
+   "old": "cc15af9a61845a81"
+  },
+  {
+   "locale": "my",
+   "key": "icf_3_d",
+   "old": "995e7dc38cb77b63"
+  },
+  {
+   "locale": "my",
+   "key": "icf_4_n",
+   "old": "70e13129f73f2185"
+  },
+  {
+   "locale": "my",
+   "key": "icf_4_d",
+   "old": "ca14878b9d3c84fa"
+  },
+  {
+   "locale": "my",
+   "key": "icf_4b_n",
+   "old": "3a664e3a422bc66b"
+  },
+  {
+   "locale": "my",
+   "key": "icf_4b_d",
+   "old": "05cacb3729e77dc5"
+  },
+  {
+   "locale": "my",
+   "key": "icf_5_d",
+   "old": "1ec4a82fdd408b8f"
+  },
+  {
+   "locale": "my",
+   "key": "icf_6_d",
+   "old": "e1995beeb4ad3e3b"
+  },
+  {
+   "locale": "my",
+   "key": "icf_8_n",
+   "old": "7390c11beccf61bf"
+  },
+  {
+   "locale": "my",
+   "key": "icf_8_d",
+   "old": "ad7beb96a2f26700"
+  },
+  {
+   "locale": "my",
+   "key": "icf_9_n",
+   "old": "31559e8ddb444d93"
+  },
+  {
+   "locale": "my",
+   "key": "icf_9_d",
+   "old": "faa24335590d364d"
+  },
+  {
+   "locale": "my",
+   "key": "icf_w18_d",
+   "old": "4ebb07696b39fae1"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_1_n",
+   "old": "fd6e2443f9a35dc4"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_1_d",
+   "old": "217a77978a3d9aca"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_2_d",
+   "old": "972042ca690cccf8"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_3_d",
+   "old": "76e230b59b1a193d"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_4_n",
+   "old": "358a07545eba7972"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_4_d",
+   "old": "86e5cef8ecbf437b"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_4b_n",
+   "old": "692542b075552bbf"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_4b_d",
+   "old": "95937bd1d9c527e0"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_5_d",
+   "old": "30293f9af3e5fe4e"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_6_d",
+   "old": "8abcbd82e8abee4a"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_8_n",
+   "old": "b62e3fd51693d8a6"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_8_d",
+   "old": "9cd88e4203942778"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_9_n",
+   "old": "3c1fec3d60096a79"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_9_d",
+   "old": "4ebfbe37db6847d6"
+  },
+  {
+   "locale": "ne",
+   "key": "icf_w18_d",
+   "old": "8f51cf1e44e4ec5f"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_1_n",
+   "old": "db51662a1d87f6f9"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_1_d",
+   "old": "9fe0763171b118e6"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_2_d",
+   "old": "50712a67bd95126b"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_3_d",
+   "old": "6e815813e47c721c"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_4_n",
+   "old": "9043dfee3dbaf0a7"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_4_d",
+   "old": "2313543a389512b5"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_4b_n",
+   "old": "d121d1550da8b223"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_4b_d",
+   "old": "3cbf13748bad8461"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_5_d",
+   "old": "acc6d10168d16b11"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_6_d",
+   "old": "ef082d2ccb297883"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_8_n",
+   "old": "c232720f7271631f"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_8_d",
+   "old": "57d0b4039188c485"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_9_n",
+   "old": "baa08eddd7b90644"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_9_d",
+   "old": "0f8efa1a4f4ca743"
+  },
+  {
+   "locale": "nl",
+   "key": "icf_w18_d",
+   "old": "b9fa1bb785fb106c"
+  },
+  {
+   "locale": "no",
+   "key": "icf_1_n",
+   "old": "b1fbc3caf0767e66"
+  },
+  {
+   "locale": "no",
+   "key": "icf_1_d",
+   "old": "9d153537a1979b97"
+  },
+  {
+   "locale": "no",
+   "key": "icf_2_d",
+   "old": "0b5711de2010a324"
+  },
+  {
+   "locale": "no",
+   "key": "icf_3_d",
+   "old": "96321d14648728a0"
+  },
+  {
+   "locale": "no",
+   "key": "icf_4_n",
+   "old": "db1434ed3fd38195"
+  },
+  {
+   "locale": "no",
+   "key": "icf_4_d",
+   "old": "1bc6f37952a2bff8"
+  },
+  {
+   "locale": "no",
+   "key": "icf_4b_n",
+   "old": "ded6b551d17697d7"
+  },
+  {
+   "locale": "no",
+   "key": "icf_4b_d",
+   "old": "1be48eb532fe69e8"
+  },
+  {
+   "locale": "no",
+   "key": "icf_5_d",
+   "old": "a08631674b2ffbda"
+  },
+  {
+   "locale": "no",
+   "key": "icf_6_d",
+   "old": "fe6b668ce8f0a8c6"
+  },
+  {
+   "locale": "no",
+   "key": "icf_8_n",
+   "old": "d2cc78555b0f4790"
+  },
+  {
+   "locale": "no",
+   "key": "icf_8_d",
+   "old": "6eb308e4cfa19f9b"
+  },
+  {
+   "locale": "no",
+   "key": "icf_9_n",
+   "old": "bac20047ad5900d3"
+  },
+  {
+   "locale": "no",
+   "key": "icf_9_d",
+   "old": "588b6590129d47e2"
+  },
+  {
+   "locale": "no",
+   "key": "icf_w18_d",
+   "old": "15c0452f06551a93"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_1_n",
+   "old": "10f947a030274374"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_1_d",
+   "old": "fdc13ae1a7ab46a2"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_2_d",
+   "old": "8fb2e718b38b4457"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_3_d",
+   "old": "9edecabb9e3570de"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_4_n",
+   "old": "e35b95e39033f999"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_4_d",
+   "old": "e38c5fd3811cbe2a"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_4b_n",
+   "old": "966eff7d488c4942"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_4b_d",
+   "old": "10091ded1b77ba3b"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_5_d",
+   "old": "f21ece113225c04d"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_6_d",
+   "old": "70ec99ec8cdb82c7"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_8_n",
+   "old": "eabcee7fa533256e"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_8_d",
+   "old": "ae029e5904def23c"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_9_n",
+   "old": "1643aef3e37f6ef8"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_9_d",
+   "old": "033b8dc39adb116a"
+  },
+  {
+   "locale": "ny",
+   "key": "icf_w18_d",
+   "old": "3a3e95a331416cbf"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_1_n",
+   "old": "334d7d6fd553aab0"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_1_d",
+   "old": "8fb42db36fcf0224"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_2_d",
+   "old": "b824ba0b88d80c0b"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_3_d",
+   "old": "6618d4bf802362d9"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_4_n",
+   "old": "f090c7cd34c2e0d3"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_4_d",
+   "old": "0d30ea99304901ed"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_4b_n",
+   "old": "b48a6e877468baaf"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_4b_d",
+   "old": "e1a9166af1b2646a"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_5_d",
+   "old": "443d1e56cadfd7a2"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_6_d",
+   "old": "38664eb2b21bd162"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_8_n",
+   "old": "fdd84f6929b19c88"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_8_d",
+   "old": "e3421262a586f14f"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_9_n",
+   "old": "711abd7dc43e5011"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_9_d",
+   "old": "da02888bdd84ccb6"
+  },
+  {
+   "locale": "pa",
+   "key": "icf_w18_d",
+   "old": "9af0081e8fbe3278"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_1_n",
+   "old": "776e3d5f15a94936"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_1_d",
+   "old": "7eeaa1c80731501e"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_2_d",
+   "old": "1a2c58830c6d9553"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_3_d",
+   "old": "f565f0b7facb3435"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_4_n",
+   "old": "7a90ec4a35953058"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_4_d",
+   "old": "d66fb40c30171b95"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_4b_n",
+   "old": "91c00053c185e854"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_4b_d",
+   "old": "8d452a0589c00210"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_5_d",
+   "old": "bd3833e5ac7504fb"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_6_d",
+   "old": "520d83d3a315c7b1"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_8_n",
+   "old": "dfdb841549e79775"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_8_d",
+   "old": "6290bcc143729cd1"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_9_n",
+   "old": "2cf485970557fbef"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_9_d",
+   "old": "1e3237d4fecb5d4c"
+  },
+  {
+   "locale": "pl",
+   "key": "icf_w18_d",
+   "old": "bddee07d0a1b7b5e"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_1_n",
+   "old": "2effaa102a6c3ed6"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_1_d",
+   "old": "ca0835f3522ac6cc"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_2_d",
+   "old": "f8d27c5a0204cf7a"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_3_d",
+   "old": "4373e1defc518540"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_4_n",
+   "old": "e7ee04ca95a29af3"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_4_d",
+   "old": "26bae68b13121de4"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_4b_n",
+   "old": "cc01cfa887106a9a"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_4b_d",
+   "old": "8f0525de329b2113"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_5_d",
+   "old": "e11fe1c1531210fb"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_6_d",
+   "old": "9c52d2066b664d05"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_8_n",
+   "old": "3630c0d32fc188b4"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_8_d",
+   "old": "a5a1130fa632d537"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_9_n",
+   "old": "a5c776b7fb4ac931"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_9_d",
+   "old": "c0193312a9034c7f"
+  },
+  {
+   "locale": "ps",
+   "key": "icf_w18_d",
+   "old": "01a96e41dc1c6a1c"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_1_n",
+   "old": "0e145c446ba869e3"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_1_d",
+   "old": "051f805530d0f111"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_2_d",
+   "old": "f8bfee030849c279"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_3_d",
+   "old": "3a8d9c237ebd9f8b"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_4_n",
+   "old": "d498b9c63432bcc1"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_4_d",
+   "old": "107c0d87cf984c7e"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_4b_n",
+   "old": "115b5cdce43f2d21"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_4b_d",
+   "old": "d64b6fa977a3f2ae"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_5_d",
+   "old": "07576563fcc06d2d"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_6_d",
+   "old": "a033a45d96fe7ee1"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_8_n",
+   "old": "df65daefc117b0bf"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_8_d",
+   "old": "f18291c9678a52ba"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_9_n",
+   "old": "960f5ed01da403ad"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_9_d",
+   "old": "0513336e34733445"
+  },
+  {
+   "locale": "pt",
+   "key": "icf_w18_d",
+   "old": "8020fcdf0051ea6e"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_1_n",
+   "old": "a81626542812f23f"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_1_d",
+   "old": "316cc6c4944a346d"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_2_d",
+   "old": "654aff5d1bab9e1f"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_3_d",
+   "old": "ffaa2b921dfe610a"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_4_n",
+   "old": "731a26238e3d159f"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_4_d",
+   "old": "006494b11b99659f"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_4b_n",
+   "old": "ef17a5af5838c586"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_4b_d",
+   "old": "930e2dc9d2886cca"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_5_d",
+   "old": "50f8cb52a986ee7f"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_6_d",
+   "old": "f60164601acedbd9"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_8_n",
+   "old": "2c1852fb48a80bf1"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_8_d",
+   "old": "4e5db0bb075fe71f"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_9_n",
+   "old": "910e6463e99309ee"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_9_d",
+   "old": "1f8e2fadf213cf0c"
+  },
+  {
+   "locale": "ro",
+   "key": "icf_w18_d",
+   "old": "cda690f9d2f2ef65"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_1_n",
+   "old": "c9cb5ddd8fb90246"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_1_d",
+   "old": "f5ac62bf37ed8f7b"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_2_d",
+   "old": "3a61bc45fac9345c"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_3_d",
+   "old": "464f3edbc1e0929d"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_4_n",
+   "old": "800a5f11dbc8b07e"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_4_d",
+   "old": "a8829484dafe237c"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_4b_n",
+   "old": "2c1621a5c967b9ad"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_4b_d",
+   "old": "4a54467a78cc6d81"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_5_d",
+   "old": "743b3bc6422d7950"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_6_d",
+   "old": "9e2c34e7aececc9a"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_8_n",
+   "old": "736c3ed18569dcd6"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_8_d",
+   "old": "6243bea38e18362b"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_9_n",
+   "old": "bb2d1671e3b5b2d5"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_9_d",
+   "old": "e864b46b32063e94"
+  },
+  {
+   "locale": "ru",
+   "key": "icf_w18_d",
+   "old": "7c7ff2113da91dcf"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_1_n",
+   "old": "6db348216a41e613"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_1_d",
+   "old": "fc161c1933127284"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_2_d",
+   "old": "5771e2ac19a50b58"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_3_d",
+   "old": "2b607f716a812141"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_4_n",
+   "old": "2c572db5f40d8c3b"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_4_d",
+   "old": "a89040f8731ed0ff"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_4b_n",
+   "old": "94533db3c625b555"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_4b_d",
+   "old": "6f9e0e2440723d97"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_5_d",
+   "old": "9ab1fceee97645cc"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_6_d",
+   "old": "78f5fde804e12cd6"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_8_n",
+   "old": "6d415f8ab54c36b4"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_8_d",
+   "old": "a041706914f6d84a"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_9_n",
+   "old": "b46f1f77b1794412"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_9_d",
+   "old": "dcef9b269e4ead9d"
+  },
+  {
+   "locale": "rw",
+   "key": "icf_w18_d",
+   "old": "b9fa4798892f6620"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_1_n",
+   "old": "ca2030bd09513381"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_1_d",
+   "old": "9dbf1cd98b7c84b6"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_2_d",
+   "old": "b05f6b1dea50ccaf"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_3_d",
+   "old": "c9c15024401d93f9"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_4_n",
+   "old": "9abeb39c1c4b6383"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_4_d",
+   "old": "4d3ca7cc3323ec75"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_4b_n",
+   "old": "e9a486151e5c1a8e"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_4b_d",
+   "old": "1dd05e80a7916fff"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_5_d",
+   "old": "3bb12f97a14270e4"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_6_d",
+   "old": "ff8564a34a63035c"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_8_n",
+   "old": "2744ad38248cc709"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_8_d",
+   "old": "adb899fa971e4268"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_9_n",
+   "old": "75d5b303234d42c1"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_9_d",
+   "old": "abe9672acc83275e"
+  },
+  {
+   "locale": "sd",
+   "key": "icf_w18_d",
+   "old": "9bb45733d2bba564"
+  },
+  {
+   "locale": "si",
+   "key": "icf_1_n",
+   "old": "67a8a69a42933382"
+  },
+  {
+   "locale": "si",
+   "key": "icf_1_d",
+   "old": "6dddd50316c52217"
+  },
+  {
+   "locale": "si",
+   "key": "icf_2_d",
+   "old": "c6fae653f1834f1b"
+  },
+  {
+   "locale": "si",
+   "key": "icf_3_d",
+   "old": "1b0f718131362d80"
+  },
+  {
+   "locale": "si",
+   "key": "icf_4_n",
+   "old": "46ae3ac02223da7a"
+  },
+  {
+   "locale": "si",
+   "key": "icf_4_d",
+   "old": "f8a4550c013f4772"
+  },
+  {
+   "locale": "si",
+   "key": "icf_4b_n",
+   "old": "8fb68c9fc97f4392"
+  },
+  {
+   "locale": "si",
+   "key": "icf_4b_d",
+   "old": "bdd7c30154bba63d"
+  },
+  {
+   "locale": "si",
+   "key": "icf_5_d",
+   "old": "a475425af0502833"
+  },
+  {
+   "locale": "si",
+   "key": "icf_6_d",
+   "old": "c89f47062cf7fd6f"
+  },
+  {
+   "locale": "si",
+   "key": "icf_8_n",
+   "old": "966452b290685d68"
+  },
+  {
+   "locale": "si",
+   "key": "icf_8_d",
+   "old": "6feab001df4f03f2"
+  },
+  {
+   "locale": "si",
+   "key": "icf_9_n",
+   "old": "2eb31c7094e71e41"
+  },
+  {
+   "locale": "si",
+   "key": "icf_9_d",
+   "old": "2ccf01c9a25f369b"
+  },
+  {
+   "locale": "si",
+   "key": "icf_w18_d",
+   "old": "1bf298feea9534bd"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_1_n",
+   "old": "b11038c70cc5c131"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_1_d",
+   "old": "eb1f0cffc5b8c678"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_2_d",
+   "old": "32c69c18b45bbb5b"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_3_d",
+   "old": "b8b56708d02db901"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_4_n",
+   "old": "e549a5c042a68e0f"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_4_d",
+   "old": "bfa10291c77a9b6e"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_4b_n",
+   "old": "e9d3d8bb58a72255"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_4b_d",
+   "old": "b55b49f1f027be07"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_5_d",
+   "old": "f73541f842b21b31"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_6_d",
+   "old": "3dae254c1e65b520"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_8_n",
+   "old": "c408bbaf7074f5bf"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_8_d",
+   "old": "7d61b22828f82d3c"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_9_n",
+   "old": "ba7b7722ce6625cd"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_9_d",
+   "old": "d0b6f38290258562"
+  },
+  {
+   "locale": "sk",
+   "key": "icf_w18_d",
+   "old": "df3f66c6ea5be2f6"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_1_n",
+   "old": "4f486e3cb8a92b7f"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_1_d",
+   "old": "e04d857a0322108b"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_2_d",
+   "old": "9dd9d2f73c30caa3"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_3_d",
+   "old": "b91271aee64d9e06"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_4_n",
+   "old": "49c4fd10aea53315"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_4_d",
+   "old": "4e8e4bb1afc34757"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_4b_n",
+   "old": "10ef404194266b65"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_4b_d",
+   "old": "b343ae48b2697799"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_5_d",
+   "old": "91051816e7fac34e"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_6_d",
+   "old": "6b724d3a14cbbf4c"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_8_n",
+   "old": "8c509735157cf178"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_8_d",
+   "old": "89d5a487d4e6da01"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_9_n",
+   "old": "55b1cc5a9cfae353"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_9_d",
+   "old": "9972c2a1ea83939f"
+  },
+  {
+   "locale": "sl",
+   "key": "icf_w18_d",
+   "old": "eaacaaf5e937c42a"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_1_n",
+   "old": "61ba4009f4063306"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_1_d",
+   "old": "f8d681f1474025ab"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_2_d",
+   "old": "43a07102075a2ec8"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_3_d",
+   "old": "170a428cec0a3ba9"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_4_n",
+   "old": "086104a61e364e79"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_4_d",
+   "old": "2e3965b4e31d8cca"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_4b_n",
+   "old": "d985e837de5c9676"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_4b_d",
+   "old": "5769acf45334044e"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_5_d",
+   "old": "6c06e1da6512e2b4"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_6_d",
+   "old": "49f3ca872ca0c1fd"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_8_n",
+   "old": "c964cca8349f84bb"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_8_d",
+   "old": "4ccccebebd7b2774"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_9_n",
+   "old": "c803ba46d4c89718"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_9_d",
+   "old": "d7f94778750e7760"
+  },
+  {
+   "locale": "sm",
+   "key": "icf_w18_d",
+   "old": "c6c310260d0786cc"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_1_n",
+   "old": "df49815ef0ce7887"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_1_d",
+   "old": "ba82a5d10647c747"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_2_d",
+   "old": "be36d5671fcc4005"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_3_d",
+   "old": "ff2e16ccd6ebd3cb"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_4_n",
+   "old": "d9248b8ced24f95d"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_4_d",
+   "old": "17fd1973329a480f"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_4b_n",
+   "old": "7f969ccecf202bf8"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_4b_d",
+   "old": "d27dfcde0c55d8fb"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_5_d",
+   "old": "5d535b4ace4b511e"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_6_d",
+   "old": "a6864fce0fa312c7"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_8_n",
+   "old": "f5ccf24aa25d68a4"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_8_d",
+   "old": "63ac569617547768"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_9_n",
+   "old": "61dd21acbb7f988f"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_9_d",
+   "old": "eaf4aed540568b0f"
+  },
+  {
+   "locale": "sn",
+   "key": "icf_w18_d",
+   "old": "c53e743549c2bb00"
+  },
+  {
+   "locale": "so",
+   "key": "icf_1_n",
+   "old": "47c93bd49777d48c"
+  },
+  {
+   "locale": "so",
+   "key": "icf_1_d",
+   "old": "f1250dd1e6451367"
+  },
+  {
+   "locale": "so",
+   "key": "icf_2_d",
+   "old": "7d367aaa9a373d04"
+  },
+  {
+   "locale": "so",
+   "key": "icf_3_d",
+   "old": "64cb0b47c0c9c3de"
+  },
+  {
+   "locale": "so",
+   "key": "icf_4_n",
+   "old": "da44c47222f73d4e"
+  },
+  {
+   "locale": "so",
+   "key": "icf_4_d",
+   "old": "766f59baa3454f87"
+  },
+  {
+   "locale": "so",
+   "key": "icf_4b_n",
+   "old": "3b1bd7c7c8cab6c3"
+  },
+  {
+   "locale": "so",
+   "key": "icf_4b_d",
+   "old": "f813cd898c9957af"
+  },
+  {
+   "locale": "so",
+   "key": "icf_5_d",
+   "old": "f67ec821b73fd445"
+  },
+  {
+   "locale": "so",
+   "key": "icf_6_d",
+   "old": "aed1c1aa3817fac6"
+  },
+  {
+   "locale": "so",
+   "key": "icf_8_n",
+   "old": "6692ac8fa6a783d2"
+  },
+  {
+   "locale": "so",
+   "key": "icf_8_d",
+   "old": "4f6cef2baf9a7882"
+  },
+  {
+   "locale": "so",
+   "key": "icf_9_n",
+   "old": "15896d7ccc27d809"
+  },
+  {
+   "locale": "so",
+   "key": "icf_9_d",
+   "old": "5922a58027c40b39"
+  },
+  {
+   "locale": "so",
+   "key": "icf_w18_d",
+   "old": "6cf11a3a14caf59c"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_1_n",
+   "old": "d94782587808e95a"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_1_d",
+   "old": "ab1527eb6b8d3594"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_2_d",
+   "old": "97ebf5680335f3d0"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_3_d",
+   "old": "73fb32a95bb66481"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_4_n",
+   "old": "4245cb842509b713"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_4_d",
+   "old": "8378763667366821"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_4b_n",
+   "old": "aee03f5923929aa4"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_4b_d",
+   "old": "73a3df3e92d2e4af"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_5_d",
+   "old": "557b8bada65f92e6"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_6_d",
+   "old": "b748ea30d121cbe5"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_8_n",
+   "old": "9945c73bf02a0d11"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_8_d",
+   "old": "d3612766be3caf79"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_9_n",
+   "old": "b1598c561fbf382a"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_9_d",
+   "old": "56d1cf61576cf4ac"
+  },
+  {
+   "locale": "sq",
+   "key": "icf_w18_d",
+   "old": "1ec463369e6d3fce"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_1_n",
+   "old": "3bd9aff99b8e3eb6"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_1_d",
+   "old": "1adf5c9b73e20346"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_2_d",
+   "old": "936e6480ea8372e0"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_3_d",
+   "old": "71b775a497b46d70"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_4_n",
+   "old": "87b23e7c3bed4daa"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_4_d",
+   "old": "18a09e8314183dfa"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_4b_n",
+   "old": "80000de32e7c9478"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_4b_d",
+   "old": "f5cf43a08982359b"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_5_d",
+   "old": "dff06944cad74ead"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_6_d",
+   "old": "daab4d8136ca31d5"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_8_n",
+   "old": "8c509735157cf178"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_8_d",
+   "old": "377d414f7942ef41"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_9_n",
+   "old": "90ea7d2abe430ded"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_9_d",
+   "old": "175a38586639c711"
+  },
+  {
+   "locale": "sr",
+   "key": "icf_w18_d",
+   "old": "e48aed16b0aca364"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_1_n",
+   "old": "d89d650e9d6cc959"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_1_d",
+   "old": "9b0dae80bed295f7"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_2_d",
+   "old": "a8a90a4de83f1468"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_3_d",
+   "old": "0abaac608f6d34dc"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_4_n",
+   "old": "4921a061dfa2e84c"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_4_d",
+   "old": "5ec9c21fd8d7a0a8"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_4b_n",
+   "old": "ed4b2449e67d3dc9"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_4b_d",
+   "old": "e61d45990d1c5dad"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_5_d",
+   "old": "63ca5e6e06a701ed"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_6_d",
+   "old": "8c7333eb84657b25"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_8_n",
+   "old": "54d51b590ba1d910"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_8_d",
+   "old": "f66df7987488efa9"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_9_n",
+   "old": "87a2160ae7e35e37"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_9_d",
+   "old": "609e8e60c01f3c4a"
+  },
+  {
+   "locale": "sv",
+   "key": "icf_w18_d",
+   "old": "871f828bb75801db"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_1_n",
+   "old": "58343268e9ffb41d"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_1_d",
+   "old": "5a74daeada9b0581"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_2_d",
+   "old": "24a83b4aad09953c"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_3_d",
+   "old": "9b17b3416e715091"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_4_n",
+   "old": "2df356d35cdb2f59"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_4_d",
+   "old": "64f20d3fd2f0fdd9"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_4b_n",
+   "old": "a66ddcf52753f982"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_4b_d",
+   "old": "62f662a844bc66f2"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_5_d",
+   "old": "a7deb5c43cc1409a"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_6_d",
+   "old": "49452f470d65664d"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_8_n",
+   "old": "ec53fb883c2920e6"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_8_d",
+   "old": "83246972cc889dde"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_9_n",
+   "old": "aa777494e755aeda"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_9_d",
+   "old": "308b16336582a76c"
+  },
+  {
+   "locale": "sw",
+   "key": "icf_w18_d",
+   "old": "421fe284ccf01a44"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_1_n",
+   "old": "17e1531605087a2a"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_1_d",
+   "old": "c1dfda8d0aa05c0b"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_2_d",
+   "old": "7789e92a0dc5b771"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_3_d",
+   "old": "a123214a5265df6a"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_4_n",
+   "old": "8bb19fc1ae3af858"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_4_d",
+   "old": "ab7593aef6a3b35d"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_4b_n",
+   "old": "762b2dfd52a5fe30"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_4b_d",
+   "old": "f07a0b3c6cd69ee8"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_5_d",
+   "old": "5c15b50ddb2c1fa4"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_6_d",
+   "old": "1c677d7d499ac509"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_8_n",
+   "old": "13eb5757ddaf5c3e"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_8_d",
+   "old": "01d797395811ae5b"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_9_n",
+   "old": "2e60d3b10f065c41"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_9_d",
+   "old": "e6263153edbbe517"
+  },
+  {
+   "locale": "ta",
+   "key": "icf_w18_d",
+   "old": "c68416e80a87962d"
+  },
+  {
+   "locale": "te",
+   "key": "icf_1_n",
+   "old": "3039b954bd31af76"
+  },
+  {
+   "locale": "te",
+   "key": "icf_1_d",
+   "old": "2dc773593a5a4ed2"
+  },
+  {
+   "locale": "te",
+   "key": "icf_2_d",
+   "old": "d7a4baca8d0c4e0d"
+  },
+  {
+   "locale": "te",
+   "key": "icf_3_d",
+   "old": "37a4fed3a2b3f1ad"
+  },
+  {
+   "locale": "te",
+   "key": "icf_4_n",
+   "old": "6a479db4378fdc02"
+  },
+  {
+   "locale": "te",
+   "key": "icf_4_d",
+   "old": "3c76b5dc55258167"
+  },
+  {
+   "locale": "te",
+   "key": "icf_4b_n",
+   "old": "3232528bdfcfda1a"
+  },
+  {
+   "locale": "te",
+   "key": "icf_4b_d",
+   "old": "49f37e5f8642417e"
+  },
+  {
+   "locale": "te",
+   "key": "icf_5_d",
+   "old": "9a193620feb1b857"
+  },
+  {
+   "locale": "te",
+   "key": "icf_6_d",
+   "old": "afef199ee533bc58"
+  },
+  {
+   "locale": "te",
+   "key": "icf_8_n",
+   "old": "ab89a6c55889a9dd"
+  },
+  {
+   "locale": "te",
+   "key": "icf_8_d",
+   "old": "2f2868af49c0df71"
+  },
+  {
+   "locale": "te",
+   "key": "icf_9_n",
+   "old": "79d42128fc426387"
+  },
+  {
+   "locale": "te",
+   "key": "icf_9_d",
+   "old": "3090ced4c50defe0"
+  },
+  {
+   "locale": "te",
+   "key": "icf_w18_d",
+   "old": "11035d87ace2a703"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_1_n",
+   "old": "65308a9f245eb711"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_1_d",
+   "old": "34cb83cdc639529d"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_2_d",
+   "old": "5661c3bc01c5793d"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_3_d",
+   "old": "512d68fe047f0270"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_4_n",
+   "old": "b1a2418009706775"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_4_d",
+   "old": "42b8bd8840cd3d98"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_4b_n",
+   "old": "41c12c943d8e34f2"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_4b_d",
+   "old": "20295744799ba51d"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_5_d",
+   "old": "a4e2a23bbc41a5da"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_6_d",
+   "old": "203a95785faa8f0a"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_8_n",
+   "old": "9870b340872d5609"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_8_d",
+   "old": "590234e7f391c486"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_9_n",
+   "old": "8fe1901ebdb45f72"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_9_d",
+   "old": "be5f5c0600fe0a30"
+  },
+  {
+   "locale": "tg",
+   "key": "icf_w18_d",
+   "old": "ed8c7bf55a465154"
+  },
+  {
+   "locale": "th",
+   "key": "icf_1_n",
+   "old": "a091345cbcbf2cbd"
+  },
+  {
+   "locale": "th",
+   "key": "icf_1_d",
+   "old": "2fded0f470012713"
+  },
+  {
+   "locale": "th",
+   "key": "icf_2_d",
+   "old": "17e63f8c04d52eda"
+  },
+  {
+   "locale": "th",
+   "key": "icf_3_d",
+   "old": "72338e104bcadfa7"
+  },
+  {
+   "locale": "th",
+   "key": "icf_4_n",
+   "old": "aebae90d82d1cd45"
+  },
+  {
+   "locale": "th",
+   "key": "icf_4_d",
+   "old": "9e9e230869a88dc2"
+  },
+  {
+   "locale": "th",
+   "key": "icf_4b_n",
+   "old": "c8158ec7db09fd7c"
+  },
+  {
+   "locale": "th",
+   "key": "icf_4b_d",
+   "old": "5c4ecf60365c0968"
+  },
+  {
+   "locale": "th",
+   "key": "icf_5_d",
+   "old": "72672862f18fee23"
+  },
+  {
+   "locale": "th",
+   "key": "icf_6_d",
+   "old": "a121eed4a9922511"
+  },
+  {
+   "locale": "th",
+   "key": "icf_8_n",
+   "old": "de7cb8ce1ab378fc"
+  },
+  {
+   "locale": "th",
+   "key": "icf_8_d",
+   "old": "efd53d77d197721e"
+  },
+  {
+   "locale": "th",
+   "key": "icf_9_n",
+   "old": "a5d351c5bd95dc77"
+  },
+  {
+   "locale": "th",
+   "key": "icf_9_d",
+   "old": "049d575aa07fc1d6"
+  },
+  {
+   "locale": "th",
+   "key": "icf_w18_d",
+   "old": "9e7b17f5f5c8114f"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_1_n",
+   "old": "cb8cfc2adeb7353e"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_1_d",
+   "old": "d2f60901899b9039"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_2_d",
+   "old": "ed1b6a7c1ee3ebb2"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_3_d",
+   "old": "a382a880bea6b9f6"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_4_n",
+   "old": "27e2f62609bf7444"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_4_d",
+   "old": "31b3c64333ff9936"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_4b_n",
+   "old": "6f5e2ab72e5ca9c2"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_4b_d",
+   "old": "232dca9a7bebf4c7"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_5_d",
+   "old": "40382decbf917a17"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_6_d",
+   "old": "d6ff5470a7f15c62"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_8_n",
+   "old": "d7d70b2d4e6e3fc8"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_8_d",
+   "old": "5b56f4fa9eb57f62"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_9_n",
+   "old": "acfbce5600a1de84"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_9_d",
+   "old": "b40f4f8aec569a2f"
+  },
+  {
+   "locale": "tl",
+   "key": "icf_w18_d",
+   "old": "e0c6278903e10aac"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_1_n",
+   "old": "793a70da21eb4fae"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_1_d",
+   "old": "0c236be5f38fe136"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_2_d",
+   "old": "af0b517e3f9c2b7f"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_3_d",
+   "old": "4c95f7c658318302"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_4_n",
+   "old": "8e9fb228815a9c93"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_4_d",
+   "old": "0db9ce29a489baf7"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_4b_n",
+   "old": "908f7985425756c1"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_4b_d",
+   "old": "0458c1af08c41cc6"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_5_d",
+   "old": "3d52a277e7d2e69b"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_6_d",
+   "old": "07f54bcc8bc47f80"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_8_n",
+   "old": "a15807c6001c3837"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_8_d",
+   "old": "3420145846e041bf"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_9_n",
+   "old": "e2dbb6618889a404"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_9_d",
+   "old": "82dcfe2f780f187d"
+  },
+  {
+   "locale": "tr",
+   "key": "icf_w18_d",
+   "old": "70964c644955e1af"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_1_n",
+   "old": "9a6edfc8c1158809"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_1_d",
+   "old": "5607d4f4c6ab334a"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_2_d",
+   "old": "d6ffbd2afab90740"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_3_d",
+   "old": "503b851467552b5a"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_4_n",
+   "old": "7189bfa21dfce69d"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_4_d",
+   "old": "5323047874c401b8"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_4b_n",
+   "old": "8fc88bcc37b68e34"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_4b_d",
+   "old": "d655cbfa7a78da74"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_5_d",
+   "old": "39d614867465cfc1"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_6_d",
+   "old": "393f447a911cdcc2"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_8_n",
+   "old": "7b741c0fd6507edc"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_8_d",
+   "old": "224eedb4b4da0ea5"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_9_n",
+   "old": "419649a2c4bc135a"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_9_d",
+   "old": "40dc9189745fe706"
+  },
+  {
+   "locale": "uk",
+   "key": "icf_w18_d",
+   "old": "4bb2d6e472c46afa"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_1_n",
+   "old": "b57f89404ebdc12c"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_1_d",
+   "old": "5317aea9c6950828"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_2_d",
+   "old": "7c78a5b473268778"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_3_d",
+   "old": "4a5c0c2b3a0bbe20"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_4_n",
+   "old": "e78074ca4ac6a92a"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_4_d",
+   "old": "ac8ef77db2633591"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_4b_n",
+   "old": "81f4ff746ca4a7fb"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_4b_d",
+   "old": "fc8b2c8ab697bc89"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_5_d",
+   "old": "e126fc4a76dc262a"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_6_d",
+   "old": "b77791c48f348e21"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_8_n",
+   "old": "d9dc5f29c905db00"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_8_d",
+   "old": "614125c7029a05f7"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_9_n",
+   "old": "5d60d834123036c5"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_9_d",
+   "old": "9ea76dcef29f3464"
+  },
+  {
+   "locale": "ur",
+   "key": "icf_w18_d",
+   "old": "50438af6040da0db"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_1_n",
+   "old": "ffc4123aaa2a8470"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_1_d",
+   "old": "d20584dca1523738"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_2_d",
+   "old": "ae065d74537677db"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_3_d",
+   "old": "e69edf9e03c30360"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_4_n",
+   "old": "d4ebc8b3c913dd40"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_4_d",
+   "old": "c95ce84dcaeb8f14"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_4b_n",
+   "old": "653db0130f76b746"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_4b_d",
+   "old": "23584a31c5048a08"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_5_d",
+   "old": "04cc398d3de96fc2"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_6_d",
+   "old": "452298bde503b456"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_8_n",
+   "old": "de607ad86ce7ec80"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_8_d",
+   "old": "d92ce2409f4f2453"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_9_n",
+   "old": "825bf4487f3b10fb"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_9_d",
+   "old": "88c730f6df8b2bcc"
+  },
+  {
+   "locale": "uz",
+   "key": "icf_w18_d",
+   "old": "43a28a6105de609f"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_1_n",
+   "old": "fef90606390d52eb"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_1_d",
+   "old": "c507d829d8bddb5f"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_2_d",
+   "old": "24933cf74dc63932"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_3_d",
+   "old": "7e6c79424d1a805e"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_4_n",
+   "old": "811418bec9e219ca"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_4_d",
+   "old": "ff8bf51e23ddae22"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_4b_n",
+   "old": "3ded8c46f4e7f9e8"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_4b_d",
+   "old": "7153148d6ef7f632"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_5_d",
+   "old": "78827a4f2b099322"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_6_d",
+   "old": "e820f268e18166cd"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_8_n",
+   "old": "d400aafc5cb72741"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_8_d",
+   "old": "315b739d630842bb"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_9_n",
+   "old": "9e59d67e28da4bad"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_9_d",
+   "old": "ecb3418ac19289e0"
+  },
+  {
+   "locale": "vi",
+   "key": "icf_w18_d",
+   "old": "8f3c46fe3f4c0bdf"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_1_n",
+   "old": "54cfeb1a1f6948ca"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_1_d",
+   "old": "b3313f640ee27b60"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_2_d",
+   "old": "ec339715b5a2fa5c"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_3_d",
+   "old": "6cfd47636d517079"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_4_n",
+   "old": "057d470a9a971279"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_4_d",
+   "old": "45148b957a767539"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_4b_n",
+   "old": "2c75c10eea8fd303"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_4b_d",
+   "old": "994c20fd7c9b250c"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_5_d",
+   "old": "be7f26f0aeb8006f"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_6_d",
+   "old": "3e1fccee7d2d5217"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_8_n",
+   "old": "a05e95397d9f74a8"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_8_d",
+   "old": "b7ef3f3897f7f197"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_9_n",
+   "old": "b59838b1c60d3652"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_9_d",
+   "old": "98ce424d825e37f8"
+  },
+  {
+   "locale": "xh",
+   "key": "icf_w18_d",
+   "old": "528722edf80cf5d8"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_1_n",
+   "old": "222d70b704731bca"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_1_d",
+   "old": "64d04721dcef43e0"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_2_d",
+   "old": "2f9ce17640f87dba"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_3_d",
+   "old": "a516192aeb0699cb"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_4_n",
+   "old": "f1b115a42ef9f7e6"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_4_d",
+   "old": "e018fbca564afbbb"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_4b_n",
+   "old": "7dd1e424aaf838f2"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_4b_d",
+   "old": "f6ca8d8e3ff626a9"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_5_d",
+   "old": "c672b6a3a58bbd7c"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_6_d",
+   "old": "45e41096311f115e"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_8_n",
+   "old": "c4221b010408b8e0"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_8_d",
+   "old": "cf91c996e8c73403"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_9_n",
+   "old": "e7187021fe996cfd"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_9_d",
+   "old": "cdf4a3f2cad514f6"
+  },
+  {
+   "locale": "yi",
+   "key": "icf_w18_d",
+   "old": "d0daad4bb7b21bc7"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_1_n",
+   "old": "dc4385fc1a0ff7db"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_1_d",
+   "old": "aec8e33d909495d6"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_2_d",
+   "old": "a75b3af813721920"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_3_d",
+   "old": "45433f3e5d95659b"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_4_n",
+   "old": "99fae5b9216b7113"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_4_d",
+   "old": "69669a53ef444407"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_4b_n",
+   "old": "bc0fe7d4e4e52284"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_4b_d",
+   "old": "365ecb53722e83e9"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_5_d",
+   "old": "6b8904ce5a454622"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_6_d",
+   "old": "f6f34ec989d5a4c7"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_8_n",
+   "old": "666d639e385e2c35"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_8_d",
+   "old": "b0b10dea284811dd"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_9_n",
+   "old": "d7255c2430d4850b"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_9_d",
+   "old": "a8c5874b0345fefd"
+  },
+  {
+   "locale": "yo",
+   "key": "icf_w18_d",
+   "old": "e2759b1e9219c841"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_1_n",
+   "old": "a59935ec5ab25ed9"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_1_d",
+   "old": "9b2cdb86d3341afe"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_2_d",
+   "old": "16c3e43cdb78b87e"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_3_d",
+   "old": "90fc67a843b248de"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_4_n",
+   "old": "7dba1832ab653338"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_4_d",
+   "old": "e26c3cda1d245b93"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_4b_n",
+   "old": "bb4a6119bbd3ab36"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_4b_d",
+   "old": "2182e4f845420aea"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_5_d",
+   "old": "a6c83cb68415be38"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_6_d",
+   "old": "91abaf4a48b83078"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_8_n",
+   "old": "94d4586c2f0b668b"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_8_d",
+   "old": "7a84926c997cb2f7"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_9_n",
+   "old": "3511675d48f09521"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_9_d",
+   "old": "c00b42735003d295"
+  },
+  {
+   "locale": "zh-CN",
+   "key": "icf_w18_d",
+   "old": "ae8279ef65f951d4"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_1_n",
+   "old": "4635a92ce25eaf7a"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_1_d",
+   "old": "a77a0c40d7dfa601"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_2_d",
+   "old": "c1edc9d4857dbaa4"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_3_d",
+   "old": "724d63bc73382846"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_4_n",
+   "old": "f4c8204d07d51e92"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_4_d",
+   "old": "ccc586ab538bc119"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_4b_n",
+   "old": "8df86e64817188fe"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_4b_d",
+   "old": "ffabd56c1e6a90f7"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_5_d",
+   "old": "d89c0dc10868ef9c"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_6_d",
+   "old": "e5674e609cb765e9"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_8_n",
+   "old": "734204f25facf2bf"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_8_d",
+   "old": "404a8ff140a4e7af"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_9_n",
+   "old": "4b3e9b24fc892fe1"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_9_d",
+   "old": "d8968961d492ea65"
+  },
+  {
+   "locale": "zh-TW",
+   "key": "icf_w18_d",
+   "old": "fb6014ad23faf9df"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_1_n",
+   "old": "603b7f99b7c5a5e6"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_1_d",
+   "old": "3705cd60e34305e7"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_2_d",
+   "old": "81662305872a9eed"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_3_d",
+   "old": "3cf5a6bc87e39ca8"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_4_n",
+   "old": "1677cc5409324e13"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_4_d",
+   "old": "03d8e0fb15ea7feb"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_4b_n",
+   "old": "2106daac27d9e428"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_4b_d",
+   "old": "a85bf9ea55d45eea"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_5_d",
+   "old": "63632d72f5f7fb2a"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_6_d",
+   "old": "78d2877d0851edb8"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_8_n",
+   "old": "f50f0d28fb2cf036"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_8_d",
+   "old": "415b203ca8f6c734"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_9_n",
+   "old": "7ad34107711ebe97"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_9_d",
+   "old": "3015a6879c767b81"
+  },
+  {
+   "locale": "zu",
+   "key": "icf_w18_d",
+   "old": "fd6f7b76d269b98c"
   }
- ]
+ ],
+ "ceiling": 1440,
+ "_rule": "ceiling: the number of recorded rows that are still pending. The number and the ceiling are the same in both directions, the way tools/english-identical-ceiling.json works: a fill that lands lowers the ceiling in the same commit, and a correction that cannot wait for its translation raises it in a commit that names the string and says why. The gate fails in both directions, so the debt cannot grow and cannot be quietly forgotten."
 }

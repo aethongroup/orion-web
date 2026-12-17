@@ -15,19 +15,19 @@
     { key: 'orion', name: 'ORION set (this desktop)', note: 'The marks this desktop ships with: shape only, no tile.',
       ids: ['about','arc','browse','calc','cam','clock','edit','files','media','mon','net','notes','pdf','prod','set','shot','store','term','view','weather'],
       src: function (base, id) { return base + 'icons5/svg/' + id + '-idle' + SVGEXT; } },
-    { key: '1',  name: 'Solid on a gradient tile',      note: 'Glossy gradient tile, white glyph.' },
-    { key: '2',  name: 'Monoline outline',             note: 'Pale tile, drawn line glyph.' },
-    { key: '3',  name: 'Duotone, no tile',             note: 'Tinted disc, no tile.' },
-    { key: '4',  name: 'Frosted glass, dark plate',               note: 'Dark glass, solid inner plate, white glyph.' },
-    { key: '4b', name: 'Frosted glass, light plate', note: '4 glass, family 1 silhouette inside.' },
-    { key: '5',  name: 'Flat solid, bold geometry',                note: 'Flat colour tile, no shading.' },
-    { key: '6',  name: 'Soft 3D / clay',                note: 'Low-contrast pastel tile.' },
+    { key: '1',  name: 'Solid gradient glyph',      note: 'One gradient across the glyph itself. No tile behind it.' },
+    { key: '2',  name: 'Monoline outline',             note: 'A thick one-colour outline of the glyph, hollow inside. No tile.' },
+    { key: '3',  name: 'Duotone, no tile',             note: 'Tinted glyph, no tile behind it.' },
+    { key: '4',  name: 'Frosted glass, dark',               note: 'A dark glass gradient inside the glyph. At row size it reads as one solid colour.' },
+    { key: '4b', name: 'Frosted glass, light', note: 'A light glass gradient inside the glyph. At row size it reads as one solid colour.' },
+    { key: '5',  name: 'Flat solid, bold geometry',                note: 'One flat colour filling the glyph. No tile, no shading.' },
+    { key: '6',  name: 'Soft 3D / clay',                note: 'Soft pastel shading inside the glyph. No tile.' },
     { key: '7',  name: 'Bare glyph, no tile',          note: 'No tile, colour glyph on the wallpaper.' },
-    { key: '8',  name: 'Line-art on card',               note: 'Cream tile, black line glyph.' },
-    { key: '9',  name: 'Dark tile, neon accent',                note: 'Black tile, neon line glyph.' },
+    { key: '8',  name: 'Line-art outline',               note: 'A cream outline of the glyph, hollow inside. No card.' },
+    { key: '9',  name: 'Neon outline',                note: 'A neon outline of the glyph, hollow inside. No tile.' },
     { key: '10', name: 'Sticker, die-cut',               note: 'Single-hue flat glyph.' },
     { key: 'w6', name: 'Glyph only (window sheet 6)',   note: 'No tile: the glyph alone on the wallpaper, soft shadow.' },
-    { key: 'w18', name: 'Dot texture (window sheet 18)', note: 'Gradient tile under a fine dot texture, white glyph.' }
+    { key: 'w18', name: 'Dot texture (window sheet 18)', note: 'A gradient and a fine dot texture inside the glyph. No tile.' }
   ];
   var IDS = ['files','term','notes','edit','set','mon','calc','about','legal','prod','view','pdf','clock','weather','browse','media','cam','arc','store','shot','net','lucid','prism','cortex','eon','forge','sentrix','redline'];
   var PREVIEW = ['files', 'term', 'notes', 'set', 'view', 'weather'];

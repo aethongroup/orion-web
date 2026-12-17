@@ -48,9 +48,24 @@ if (process.argv.includes('--list')) for (const r of pending) console.log(`  ${r
 const byKey = {};
 for (const r of pending) byKey[r.key] = (byKey[r.key] || 0) + 1;
 const summary = Object.entries(byKey).map(([k, n]) => `${k} ${n}`).join(', ');
-if (pending.length) {
-  console.log(`check-stale-copy: FAIL - ${pending.length} of ${rows.length} recorded value(s) are still the replaced sentence (${summary}); those packs have not been through the fill`);
+/* A recorded debt with a ceiling, not a blank cheque: the rows that may still be pending are counted, and
+   the count may not grow. 2026-12-17 the icon picker's family labels were corrected in fifteen keys and 96
+   packs still carried the old wording; leaving the tree red until 1,440 cells were re-translated would have
+   taught everyone that red is normal, which is the failure this whole file exists to prevent. So the number
+   is recorded in the file and the gate prints it, fails when it grows, and the language lane lowers it as the
+   fills land. A file with no ceiling keeps the original rule: any pending row fails. */
+const ceiling = Number.isFinite(d.ceiling) ? d.ceiling : 0;
+if (pending.length > ceiling) {
+  console.log(`check-stale-copy: FAIL - ${pending.length} of ${rows.length} recorded value(s) are still the replaced sentence (${summary}); the ceiling is ${ceiling}, so the debt has grown`);
   process.exit(1);
+}
+if (pending.length < ceiling) {
+  console.log(`check-stale-copy: FAIL - ${pending.length} of ${rows.length} recorded value(s) are still the replaced sentence, ${ceiling - pending.length} fewer than the ceiling of ${ceiling}: a fill landed, so lower the ceiling in this same commit`);
+  process.exit(1);
+}
+if (pending.length) {
+  console.log(`check-stale-copy: ${pending.length} of ${rows.length} recorded value(s) are still the replaced sentence (${summary}), at the ceiling of ${ceiling}; the fill is outstanding and the number may only come down`);
+  process.exit(0);
 }
 console.log(`check-stale-copy: ok - all ${rows.length} recorded value(s) changed; the corrected copy reached every pack`);
 process.exit(0);

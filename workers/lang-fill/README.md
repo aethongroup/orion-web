@@ -54,9 +54,42 @@ npx wrangler kv namespace create LANG_FILL_CAP     # paste the id into wrangler.
 npx wrangler deploy --var FILL_PATH:$(node -e "console.log(require('crypto').randomBytes(12).toString('hex'))")
 ```
 
-The deployed URL is `https://orion-lang-fill.<account>.workers.dev/<FILL_PATH>`. The path segment is
-the only thing keeping the worker private; rotating it is changing the var and redeploying. It is not
-a money credential: the cap bounds spend whether or not the path leaks.
+The path segment is the only thing keeping the worker private; rotating it is changing the var and
+redeploying. It is not a money credential: the cap bounds spend whether or not the path leaks.
+
+## Where the address lives
+
+`workers/lang-fill/deploy.json` - written by `.github/workflows/lang-fill-worker.yml` on a successful
+deploy and committed through `tools/ci/commit-record.sh`, the same retrying record path the Pages deploys
+use. It carries the worker's address, the version id, the run, and whether the fill path came from the
+secret or was minted for that run. It does **not** carry the fill path.
+
+The file exists because the workflow used to print the address into its own log and nothing durable kept
+it, so this README kept a placeholder and the missing worker looked like a missing deploy. A person reads
+the file; `tools/fill.mjs` reads the same file.
+
+## The driver
+
+```sh
+node workers/lang-fill/tools/fill.mjs --path <fill path>            # address read from deploy.json
+node workers/lang-fill/tools/fill.mjs --path <fill path> --plan     # what it would send, sends nothing
+node workers/lang-fill/tools/fill.mjs --path <fill path> --url https://... --keys 'prog_*' --allow lang/allow.json
+```
+
+It refuses rather than guesses: exit 2 when `--path` is missing or is not a hex segment, or when there is
+no address in `--url` and none in `deploy.json` (it never builds one from the worker's name, because a
+workers.dev address carries an account subdomain no rule here knows). Exit 3 when today has fewer calls
+left than the run needs - checked with the GET before a single call is spent. Exit 1 when a call fails
+mid-run, keeping everything written so far.
+
+Accepted cells go to `out/batch.json` for `tools/lang_apply.py`; every cell, accepted or refused with the
+reason, goes to `out/review.jsonl` marked `machine_derived: true`. Nothing is written into a language pack
+by the driver.
+
+The prover in `tools/prover.mjs` is the only thing that decides what is acceptable: it refuses an empty
+answer, an answer that repeats the English source, one that changes a `{placeholder}`, one that keeps an
+English word, one over 4x the source's length, and one that opens with an English lead-in such as
+"Here is the translation". It cannot say a translation is good; it can only say this is not one.
 
 ## Test
 
@@ -64,6 +97,13 @@ a money credential: the cap bounds spend whether or not the path leaks.
 node --test test/guard.test.mjs
 ```
 
-Nine tests against the real handler with a fake AI binding and a fake KV. Both conditions above are
-proven able to fail: moving the cap boundary from `>=` to `>` turns tests 1 and 2 red, and adding a
-`.trim()` to the answer turns test 4 red.
+```sh
+node --test workers/lang-fill/test/guard.test.mjs workers/lang-fill/test/fill.test.mjs
+```
+
+Nine tests against the real handler with a fake AI binding and a fake KV, and six against the driver with
+a stub worker on loopback. Both conditions the worker exists for are proven able to fail: moving the cap
+boundary from `>=` to `>` turns tests 1 and 2 red, and adding a `.trim()` to the answer turns test 4 red.
+The driver's own refusals are proven the same way: dropping the remaining-calls check makes the
+insufficient-quota test pass a run it should have refused, and replacing the prover's verdict with `ok`
+lets an English echo into the batch.

@@ -13,8 +13,11 @@ on:
         default: ''
         type: string
 
+# Write, and only for the record: the run commits workers/lang-fill/deploy.json with the address it just
+# deployed, because a URL printed into a workflow log is not a place a person or a program can read it from
+# later. The tree the job checks out is otherwise untouched.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   deploy:
@@ -69,6 +72,7 @@ jobs:
           sed -i "s/REPLACE_WITH_KV_NAMESPACE_ID/$ID/" wrangler.toml
           echo "namespace id written into wrangler.toml for this run only"
       - name: Deploy, and prove it answers without spending a call
+        id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '958e5017e0e74e6858938ea978382ae9' }}
@@ -87,3 +91,42 @@ jobs:
           CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$HOST/deadbeefdeadbeefdeadbeef")
           [ "$CODE" = "404" ] || { echo "FAIL: a wrong path answered $CODE, so the path is not the only thing keeping it private." >&2; exit 1; }
           echo "a wrong path answers 404, as it must"
+          VER=$(printf '%s' "$OUT" | sed -n 's/.*Current Version ID: *\([0-9a-f-]*\).*/\1/p' | head -1)
+          echo "host=$HOST" >> "$GITHUB_OUTPUT"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "address recorded for the next step: $HOST (version ${VER:-none printed})"
+
+      # The address is the one thing this deploy produces that the driver needs and cannot derive: a
+      # workers.dev address carries an account subdomain no rule in this repository knows. It was being
+      # printed into a log and lost, so the README kept a placeholder and the gap looked like a missing
+      # deploy. It is written here, committed through the same retrying record path the Pages deploys use,
+      # and the driver reads it. The fill path is NOT written: it is the LANG_FILL_PATH secret and the only
+      # thing keeping the worker private.
+      - name: The address goes where a person and a program both read it
+        env:
+          HOST: ${{ steps.deploy.outputs.host }}
+          VERSION: ${{ steps.deploy.outputs.version }}
+          PATH_OUTPUT: ${{ steps.path.outputs.path }}
+        run: |
+          set -e
+          [ -n "$HOST" ] || { echo "FAIL: the deploy step reported no address, so there is nothing to record." >&2; exit 1; }
+          VER="${VERSION:-run-$GITHUB_RUN_ID}"
+          python3 - "$HOST" "$VER" "$PATH_OUTPUT" <<'PY'
+          import datetime, json, os, sys
+          host, ver, path_output = sys.argv[1:4]
+          rec = {
+              "surface": "orion-lang-fill",
+              "deployment_id": ver,
+              "worker": "orion-lang-fill",
+              "url": host,
+              "run_id": int(os.environ.get("GITHUB_RUN_ID") or 0),
+              "workflow": "lang-fill-worker.yml",
+              "path_source": "secret" if path_output == "from-secret" else "minted",
+              "at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+              "note": "The fill path is deliberately not in this file: it is the LANG_FILL_PATH secret, it is the only thing keeping the worker private, and the driver takes it as --path.",
+          }
+          with open(os.path.join("workers", "lang-fill", "deploy.json"), "w") as fh:
+              fh.write(json.dumps(rec, separators=(",", ":")) + "\n")
+          print("wrote workers/lang-fill/deploy.json for " + host)
+          PY
+          bash tools/ci/commit-record.sh orion-lang-fill "$VER" workers/lang-fill/deploy.json

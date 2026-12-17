@@ -1,3 +1,22 @@
 {
- "note": "English-identical values a person decided to keep. Key is \"locale::key\", value is the written reason. tools/lang_index.py refuses an entry with no reason, and prints how many it exempted on every run."
+ "az::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "ca::ab_host_yes": "Present is the Catalan adjective; the spelling matches English and the cell is translated.",
+ "da::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "da::ab_ver": "Version is the Danish word; the spelling matches English and the cell is translated, not copied.",
+ "de::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "de::ab_engine": "German software names this component Engine; Motor would name a physical motor, which this is not.",
+ "de::ab_ver": "Version is the German word; the spelling matches English and the cell is translated, not copied.",
+ "fr::ab_ver": "Version is the French word; the spelling matches English and the cell is translated, not copied.",
+ "hu::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "id::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "it::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "lb::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "lb::ab_host_yes": "present is a Luxembourgish adjective as well as an English one - the cell is translated.",
+ "mt::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "nl::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "nl::ab_engine": "Dutch software names this component engine; motor would name a physical motor, which this is not.",
+ "note": "English-identical values a person decided to keep. Key is \"locale::key\", value is the written reason. tools/lang_index.py refuses an entry with no reason, and prints how many it exempted on every run.",
+ "ro::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "sv::ab_ver": "Version is the Swedish word; the spelling matches English and the cell is translated, not copied.",
+ "tl::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun."
 }

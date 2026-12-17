@@ -2,8 +2,6 @@
  "note": "Recorded routes for strings that are not fully in their own language. 'untranslated' holds whole-English values in Latin-script packs, which the identical-value rule in check-tree does not reach; the same fact for a non-Latin pack is recorded in tools/lang-untranslated-baseline.json and nowhere else. 'allowHalf' is a value that keeps a run of English inside a translation, with the reason it must: the two Chinese glosses name each command in both languages on purpose, and ceb, lb, mt and so keep their list because the chip they would compose from is itself untranslated.",
  "untranslated": {
   "ms": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -24,8 +22,6 @@
    "s3_p_unread"
   ],
   "sl": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -46,8 +42,6 @@
    "s3_p_unread"
   ],
   "sm": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -89,8 +83,6 @@
    "s3_p_unread"
   ],
   "ga": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -128,8 +120,6 @@
    "s3_p_unread"
   ],
   "ny": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -151,8 +141,6 @@
    "s3_p_unread"
   ],
   "fy": [
-   "ab_req_boot",
-   "ab_req_mem",
    "md_open_hint",
    "prog_no_registry",
    "s3_awake_d",
@@ -171,8 +159,6 @@
    "s3_p_unread"
   ],
   "lt": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -193,8 +179,6 @@
    "s3_p_unread"
   ],
   "bs": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_p_badhost",
    "s3_p_ceilline_d",
@@ -210,8 +194,6 @@
    "s3_p_unread"
   ],
   "haw": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -270,8 +252,6 @@
    "s3_p_unread"
   ],
   "mt": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -305,8 +285,6 @@
    "s3_upd_d"
   ],
   "az": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_p_badhost",
    "s3_p_ceilline_d",
@@ -322,8 +300,6 @@
    "s3_p_unread"
   ],
   "so": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -345,8 +321,6 @@
    "s3_p_unread"
   ],
   "xh": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -368,8 +342,6 @@
    "s3_p_unread"
   ],
   "hr": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
@@ -389,8 +361,6 @@
    "s3_p_unread"
   ],
   "lv": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -411,8 +381,6 @@
    "s3_p_unread"
   ],
   "is": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -453,8 +421,6 @@
    "s3_p_unread"
   ],
   "ht": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_accent_d",
    "s3_awake_d",
@@ -496,8 +462,6 @@
    "s3_p_unread"
   ],
   "hu": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
@@ -517,8 +481,6 @@
    "s3_p_unread"
   ],
   "yo": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -539,8 +501,6 @@
    "s3_p_unread"
   ],
   "la": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -583,8 +543,6 @@
    "s3_p_unread"
   ],
   "sn": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -605,8 +563,6 @@
    "s3_p_unread"
   ],
   "sk": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -627,8 +583,6 @@
    "s3_p_unread"
   ],
   "tl": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -649,8 +603,6 @@
    "s3_p_unread"
   ],
   "ca": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_p_badhost",
    "s3_p_ceilline_d",
@@ -666,8 +618,6 @@
    "s3_p_unread"
   ],
   "af": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_p_badhost",
    "s3_p_ceilline_d",
@@ -684,8 +634,6 @@
    "s3_p_unread"
   ],
   "fi": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_p_badhost",
    "s3_p_ceilline_d",
@@ -716,8 +664,6 @@
    "s3_p_unread"
   ],
   "gl": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_p_badhost",
    "s3_p_ceilline_d",
@@ -756,8 +702,6 @@
    "prog_no_registry"
   ],
   "ceb": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_p_ask_d",
@@ -777,8 +721,6 @@
    "s3_p_unread"
   ],
   "mg": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -821,8 +763,6 @@
    "s3_p_unread"
   ],
   "sq": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -843,8 +783,6 @@
    "s3_p_unread"
   ],
   "sw": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -866,8 +804,6 @@
    "s3_p_unread"
   ],
   "lb": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -891,8 +827,6 @@
    "s3_p_unread"
   ],
   "sr": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -914,8 +848,6 @@
    "s3_p_unread"
   ],
   "eu": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_p_badhost",
    "s3_p_ceilline_d",
@@ -933,8 +865,6 @@
   ],
   "de": [],
   "ha": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
@@ -954,8 +884,6 @@
    "s3_p_unread"
   ],
   "et": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_p_badhost",
    "s3_p_ceilline_d",
@@ -971,8 +899,6 @@
    "s3_p_unread"
   ],
   "cy": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_p_badhost",
@@ -1012,8 +938,6 @@
    "s3_p_unread"
   ],
   "zu": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -1074,8 +998,6 @@
    "s3_p_unread"
   ],
   "eo": [
-   "ab_req_boot",
-   "ab_req_mem",
    "prog_no_registry",
    "s3_p_badhost",
    "s3_p_ceilline_d",
@@ -1091,8 +1013,6 @@
    "s3_p_unread"
   ],
   "ig": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "md_open_hint",
    "prog_no_registry",
@@ -1116,8 +1036,6 @@
    "s3_p_unread"
   ],
   "rw": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
@@ -1138,8 +1056,6 @@
    "s3_p_unread"
   ],
   "uz": [
-   "ab_req_boot",
-   "ab_req_mem",
    "fs_missing",
    "lim_r5d",
    "lim_r6d",

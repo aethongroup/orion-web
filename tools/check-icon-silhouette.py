@@ -194,6 +194,18 @@ def iou(a, b):
 
 
 def main():
+    # A renderer that cannot draw a file is COULD-NOT-RUN, never a red: the first runner run of this shape
+    # (50148269387) died in the declared-shape loop with a traceback, which reads as a gate failure and is
+    # really the instrument refusing the file. Everything below runs inside this so that answer is the one
+    # that gets printed, wherever in the file it happens.
+    try:
+        return _main()
+    except CouldNotRun as exc:
+        print('COULD-NOT-RUN: %s' % exc, file=sys.stderr)
+        return 3
+
+
+def _main():
     global RENDERER
     pack = load_manifest()
     RENDERER = pack['renderer']

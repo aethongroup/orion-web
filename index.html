@@ -71,6 +71,10 @@ html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,7
  if(fresh&&!m){try{j=(j&&j.v===1)?j:{v:1};j.pal=p;j.settings=Object.assign({},j.settings,{pal:p});localStorage.setItem('orion.v1',JSON.stringify(j))}catch(e){}}
  if(st.theme==='light')d.classList.add('light');
  var _lk=String((st&&st.look)||'');d.setAttribute('data-look',/^(10|[1-9])$/.test(_lk)?_lk:'2');
+ /* The interface is its own dimension, not a look number: seven picks (four platform shells, look 6
+    الطبقات, look 2 العائم, and the 6+2 mix). It is applied before the first frame so a restart opens in
+    the interface that was chosen, and the default is the layers material this shell already runs. */
+ var _ui=String((st&&st.ui)||'');d.setAttribute('data-ui',/^(windows|macos|linux|android|float|mix)$/.test(_ui)?_ui:'layers');
  d.classList.add('nofirst');
  var f=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('nofirst')})})};
  if(document.readyState==='complete')f();else addEventListener('load',f);
@@ -1409,9 +1413,9 @@ body.smopen #nbanner{top:auto;bottom:var(--nbbot,calc(var(--dockh,84px) + 14px))
    goes on. So the body fades over its last 28px, and over its first 28px once it is scrolled away from the
    top. This is content-independent: it holds for every language, every row height, every window size and
    whether the device answered or not, which a window height tuned to a row boundary cannot do. */
-.st3r.fade-b,.st3nav.fade-b,#fl.fade-b{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 28px),transparent 100%)}
-.st3r.fade-t,.st3nav.fade-t,#fl.fade-t{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px);mask-image:linear-gradient(to bottom,transparent 0,#000 28px)}
-.st3r.fade-t.fade-b,.st3nav.fade-t.fade-b,#fl.fade-t.fade-b{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+.st3r.fade-b,.st3nav.fade-b,#fl.fade-b,#st3rows.fade-b{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 28px),transparent 100%)}
+.st3r.fade-t,.st3nav.fade-t,#fl.fade-t,#st3rows.fade-t{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px);mask-image:linear-gradient(to bottom,transparent 0,#000 28px)}
+.st3r.fade-t.fade-b,.st3nav.fade-t.fade-b,#fl.fade-t.fade-b,#st3rows.fade-t.fade-b{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
 .st3row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .st3row.wide{display:block}
 /* A row whose control is a segmented list can carry a paragraph for a label. With flex:1 the label
@@ -3143,7 +3147,8 @@ function apBarHTML(){
 function apWinHTML(){
  const dots='<div class="dots"><button class="dot c" tabindex="-1" aria-hidden="true"></button><button class="dot m" tabindex="-1" aria-hidden="true"></button><button class="dot x" tabindex="-1" aria-hidden="true"></button></div>';
  const tabs='<div class="i-tabs"><span class="i-tab on">Meeting notes</span><span class="i-tab">Roadmap</span><span class="i-tab">+</span></div>';
- const menu='<div class="i-menu"><span>File</span><span>Edit</span><span>View</span></div>';
+ /* The decorative File/Edit/View row is gone: three words with nothing behind them are the drawing the
+    real menu model replaces. */ const menu='';
  const crumb='<div class="i-crumb"><b>Home</b> / Notes</div>';
  const tools='<div class="i-tools"><span class="i-chip on">New</span><span class="i-chip">Sort</span><span class="i-chip">Filter</span></div>';
  const nav='<div class="i-nav"><div class="i-rail">'+['files','notes','edit','set'].map(a=>appIcon(a)).join('')+'</div><div class="i-side"><div class="i-sg">'+t('f_places')+'</div><div class="i-si on">'+t('dir_home')+'</div><div class="i-si">'+t('dir_documents')+'</div><div class="i-si">'+t('dir_pictures')+'</div><div class="i-si">'+t('dir_downloads')+'</div></div></div>';
@@ -3268,6 +3273,13 @@ function apDraw(){
   var cur=[S.settings.pos||1,S.settings.grp||1,apCurBar(),apCurWin()].join(',');
   var curStyle=SYSTEM_STYLES.filter(function(x){return x[3]===(S.settings.pos||1)&&x[4]===(S.settings.grp||1)&&x[5]===apCurBar()&&x[6]===apCurWin()})[0];
   host.innerHTML='<div class="apx2">'
+   +'<div class="apsec"><div class="aph">'+esc(apTr('Interface','الواجهة'))+'</div><div class="appre appresty apprui">'
+     /* His seven lead, under their own heading, so this page is one answer in two parts: the interface and
+        the system style. The seven carry names because the twelve below carry numbers and the same number
+        would otherwise mean two things on one screen. */
+     +UIS.map(function(id){var on=(S.settings.ui||'layers')===id;var nm=uiName(id);
+       return '<button class="app uiapp'+(on?' on':'')+'" data-uip="'+id+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(nm[2])+'"><span class="ui3p uip-'+id+'"><i></i><i></i><i></i></span><span class="uinm">'+esc(nm[1])+'</span></button>'}).join('')
+   +'</div></div>'
    +'<div class="apsec"><div class="aph">'+esc(apTr('System style','ستايل النظام'))+'</div><div class="appre appresty">'
      +SYSTEM_STYLES.map(function(x){return '<button class="app'+(curStyle&&curStyle[0]===x[0]?' on':'')+'" data-style="'+x[0]+'"><b>'+x[0]+'</b> '+esc(apTr(x[1],x[2]))+'</button>'}).join('')
    +'</div></div>'
@@ -3293,6 +3305,7 @@ function apDraw(){
    +'</details>'
    +'</div>';
   host.querySelectorAll('[data-style]').forEach(function(b){b.onclick=function(){styleApply(+b.dataset.style)}});
+  host.querySelectorAll('[data-uip]').forEach(function(b){b.onclick=function(){setUI(b.dataset.uip);try{renderDock()}catch(e){}try{skinAttrs&&skinAttrs()}catch(e){}apApply();apDraw();toast(t('theme_toast'))}});
   host.querySelectorAll('[data-pre]').forEach(function(b){b.onclick=function(){var a=b.dataset.pre.split(',').map(Number);
     S.settings.pos=a[0];S.settings.grp=a[1];save();mxset('dstyle',a[2]);mxset('wstyle',a[3]);
     try{renderDock()}catch(e){}try{skinAttrs&&skinAttrs()}catch(e){}apApply();apDraw()}});
@@ -3305,7 +3318,11 @@ function apDraw(){
   host.querySelectorAll('[data-frame]').forEach(function(b){b.onclick=function(){try{window.frameSet(+b.dataset.frame===1)}catch(e){};apDraw()}});
   host.querySelectorAll('[data-glass]').forEach(function(b){b.onclick=function(){try{window.glassSet(+b.dataset.glass)}catch(e){};apDraw()}});
   var d=host.querySelector('details.apadv');if(d)d.addEventListener('toggle',function(){window.__apAdv=d.open});
-  }
+
+  /* The pane is rebuilt whenever a pick changes, and the fade that says "there is more below" was only
+     being set when the window first opened: after a pick the class was gone and the last row of tiles was
+     sliced by the window edge. Measured after every draw instead. */
+  try{document.querySelectorAll('#st3rows,.st3nav').forEach(st3Fade)}catch(e){}}
   window.apDraw=apDraw;
 
 /* mount as its own Settings category */
@@ -4108,8 +4125,12 @@ function modal({title,body,input,val,ok,cancel,danger}){return new Promise(res=>
 function menu(x,y,items){closeMenu();const m=document.createElement('div');m.id='menu';m.className='glass';
  for(const [lab,fn] of items){const b=document.createElement('button');b.textContent=lab;b.onclick=()=>{closeMenu();fn()};m.appendChild(b)}
  $('#os').appendChild(m);const r=m.getBoundingClientRect();m.style.left=Math.max(6,Math.min(x,innerWidth-r.width-6))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-r.height-6))+'px';
- setTimeout(()=>document.addEventListener('pointerdown',closeMenu,{once:true,capture:true}),0)}
-function closeMenu(){const m=$('#menu');if(m)m.remove()}
+ setTimeout(()=>document.addEventListener('pointerdown',closeMenu,{once:true,capture:true}),0);document.addEventListener('keydown',_menuEsc)}
+/* Escape closes it too. The outside-click path was there and worked (a pointerdown anywhere closes it), but
+   a menu that ignores Escape is a menu you have to click your way out of, and every system this shell is
+   imitating closes on Escape. The handler is named so closeMenu can take it off again. */
+function _menuEsc(e){if(e.key==='Escape'){e.preventDefault();closeMenu()}}
+function closeMenu(){const m=$('#menu');if(m)m.remove();document.removeEventListener('keydown',_menuEsc)}
 function dropUpdBanner(){try{const u=document.getElementById('updb');if(u)u.remove()}catch(e){}}
 /* The one way a screen is shown. When it is the desktop, everything that can cover it is removed
    in the same call: the opening layer, its static first-paint twin, and the boot screen. A reveal
@@ -4126,6 +4147,7 @@ function clearSplash(){try{const sp=$('#sp');if(sp)sp.classList.remove('on');con
 try{window.addEventListener('unhandledrejection',function(){try{const b=$('#boot');if(b&&!b.classList.contains('hidden')){clearSplash();try{if(S.installed){if(lockNeeded())login();else desktop()}else installer(true)}catch(e2){}}}catch(e){}})}catch(e){}
 /* ---------- icons ---------- */
 const IC={
+ disk:'<rect x="3" y="5" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="18" height="6" rx="1.5"/><path d="M6.5 8h.01M6.5 16h.01"/>',
  files:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
  term:'<path d="M4 6l6 6-6 6M12 18h8"/>',
  notes:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',
@@ -4697,10 +4719,23 @@ function netWords(){if(airOn())return t('qs_air_on');const n=DEV.net||{};if(n.on
 function battWords(){const b=DEV.batt||{};if(!b.known)return t('m_na');
  return Math.round(b.level*100)+'%'+(b.charging?' · '+t('m_charging'):'')}
 function paintBar(){
+ /* The same reading, wherever an interface puts it: Windows and Android carry the cluster in the bar at the
+    bottom, macOS and Linux in the top bar. One painter, so the numbers can never disagree between them. */
+ try{
+  const bs=document.querySelectorAll('[data-stat=bat]'),ns=document.querySelectorAll('[data-stat=net]');
+  const wb=t('m_batt')+': '+battWords(), wn=(airOn()?t('qs_airplane'):t('qs_net'))+': '+netWords();
+  /* Every write here is conditional. paintBar runs inside the shell's render, the shell's MutationObserver
+     watches the DOM, and an unconditional innerHTML on a node that did not change is a childList mutation -
+     which came back round as another render. That is what stopped the page answering after a pick was
+     switched live, and it looked exactly like a hung browser. */
+  var bh=battSvg(),nh=netSvg();
+  bs.forEach(function(x){if(x.innerHTML!==bh)x.innerHTML=bh;if(x.title!==wb)x.title=wb;if(x.getAttribute('aria-label')!==wb)x.setAttribute('aria-label',wb);var u=!(DEV.batt&&DEV.batt.known);if(x.classList.contains('unk')!==u)x.classList.toggle('unk',u)});
+  ns.forEach(function(x){if(x.innerHTML!==nh)x.innerHTML=nh;if(x.title!==wn)x.title=wn;if(x.getAttribute('aria-label')!==wn)x.setAttribute('aria-label',wn);var o=!!(airOn()||(DEV.net&&DEV.net.online===false));if(x.classList.contains('off')!==o)x.classList.toggle('off',o)});
+ }catch(e0){}
  const e=$('#tbat');
- if(e){e.innerHTML=battSvg();const w=t('m_batt')+': '+battWords();e.title=w;e.setAttribute('aria-label',w);e.classList.toggle('unk',!(DEV.batt&&DEV.batt.known))}
+ if(e){const bh2=battSvg();if(e.innerHTML!==bh2)e.innerHTML=bh2;const w=t('m_batt')+': '+battWords();if(e.title!==w)e.title=w;if(e.getAttribute('aria-label')!==w)e.setAttribute('aria-label',w);const u2=!(DEV.batt&&DEV.batt.known);if(e.classList.contains('unk')!==u2)e.classList.toggle('unk',u2)}
  const n=$('#tnet');
- if(n){n.innerHTML=netSvg();const w=(airOn()?t('qs_airplane'):t('qs_net'))+': '+netWords();n.title=w;n.setAttribute('aria-label',w);n.classList.toggle('off',airOn()||(DEV.net&&DEV.net.online===false))}
+ if(n){const nh2=netSvg();if(n.innerHTML!==nh2)n.innerHTML=nh2;const w=(airOn()?t('qs_airplane'):t('qs_net'))+': '+netWords();if(n.title!==w)n.title=w;if(n.getAttribute('aria-label')!==w)n.setAttribute('aria-label',w);const o2=!!(airOn()||(DEV.net&&DEV.net.online===false));if(n.classList.contains('off')!==o2)n.classList.toggle('off',o2)}
  /* the quick settings panel is a window that may be open while the level changes, so the two rows that
     repeat these numbers are updated where they stand instead of being rebuilt under the pointer */
  try{const q=$('#qbat');if(q)q.textContent=t('qs_batt')+': '+(battTxt||(DEV.batt&&DEV.batt.src==='host'?t('m_na'):t('qs_nobatt')));
@@ -4757,7 +4792,9 @@ function buildDock(){
  d.innerHTML='<button class="dk" id="dkl" aria-label="'+esc(t('launcher'))+'" style="background:rgba(124,140,255,.25)"><span style="width:26px;height:26px;color:var(--tx)">'+orionMark(26)+'</span></button><span class="dk sep"></span>'+ids.map(id=>{const ws=WINS.filter(w=>w.app===id);return '<button class="dk '+(ws.length?'run':'')+(ws.length&&ws.every(w=>w.min)?' min':'')+'" data-a="'+id+'" aria-label="'+esc(t(APPDEF[id].k))+'">'+appIcon(id)+'</button>'}).join('');
  $('#dkl').onclick=toggleLauncher;
  d.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const id=b.dataset.a;const ws=WINS.filter(w=>w.app===id);closeLauncher();if(!ws.length)return openApp(id);const w=ws[ws.length-1];if(w.min)restore(w);else if(w===focused&&ws.length===1)minimize(w);else focus(w)})}
-function updTitle(){const e=$('#tt');if(e)e.textContent=focused&&!focused.min?focused.title():''}
+function updTitle(){const e=$('#tt');if(e)e.textContent=focused&&!focused.min?focused.title():'';
+ /* The strip's menus follow the focused program, so they are rebuilt wherever the title is. */
+ try{if(typeof uiMenuLift==='function')uiMenuLift()}catch(e2){}}
 function relangAll(){
  buildChrome();for(const w of WINS){w.el.querySelector('.tt').textContent=w.title();w.render()}
 }
@@ -5439,17 +5476,35 @@ function renderFiles(w){
  const st=w.st;if(!st.path)st.path=w.opts.path||home();const b=w.body;
  if(!fsReady()){b.innerHTML=noFsCard();return}
  let nd=node(st.path);if(!nd||nd.t!=='d'){mkdirp(home());st.path=home();nd=node(st.path)}
+ /* Windows names its storage, and both rows are real: C: is this same tree measured in bytes, and Program
+    Files is the programs the shell actually has, opened from the same registry the launcher uses. The paths
+    behind them do not change with the pick - only the name the system gives them. */
+ const isWin=document.documentElement.getAttribute('data-ui')==='windows';
+ const winPath=p=>isWin?('C:\\Users\\'+String((S.user&&S.user.name)||'guest')+String(p).slice(home().length)).replace(/\//g,'\\'):p;
+ if(st.apps){b.innerHTML='<div class="fm"><div class="apphdr"><button class="btn sm" id="pkb">'+esc(t('back'))+'</button><span class="path">'+esc(isWin?'C:\\Program Files':'/usr/share/orion/apps.d')+'</span></div><div style="flex:1;overflow:auto" id="fl">'+APPS.map(id=>'<button class="frow" data-app="'+id+'"><span class="fico" style="color:var(--ac2)">'+appIcon(id)+'</span><span class="nm">'+esc(t((APPDEF[id]&&APPDEF[id].k)||id))+'</span></button>').join('')+'</div></div>';
+  $('#pkb',b).onclick=()=>{st.apps=false;renderFiles(w)};
+  b.querySelectorAll('[data-app]').forEach(r=>r.onclick=()=>{st.apps=false;openApp(r.dataset.app)});
+  return}
  if(st.preview){const n=node(st.preview);b.innerHTML='<div class="fm"><div class="apphdr"><button class="btn sm" id="pvb">'+esc(t('back'))+'</button><span class="path">'+esc(st.preview)+'</span></div><div style="flex:1;display:grid;place-items:center;padding:12px;overflow:auto"><img style="max-width:100%;max-height:100%;border-radius:10px" src="'+esc(imgSrc(n,st.preview))+'"></div></div>';$('#pvb',b).onclick=()=>{st.preview=null;renderFiles(w)};return}
  const names=Object.keys(nd.c).filter(nm=>nm[0]!=='.').sort((a,c)=>(nd.c[a].t==='d'?0:1)-(nd.c[c].t==='d'?0:1)||a.localeCompare(c));
- b.innerHTML='<div class="fm"><div class="apphdr"><button class="btn sm" id="fu" aria-label="'+esc(t('f_up'))+'">'+svg('up',16)+'</button><button class="btn sm" id="fh" aria-label="'+esc(t('f_home'))+'">'+svg('home',16)+'</button><span class="path">'+esc(st.path)+'</span><button class="btn sm" id="fnf">'+svg('folder',16)+'+</button><button class="btn sm" id="fnt">'+svg('doc',16)+'+</button><button class="btn sm" id="fim">'+esc(t('f_import'))+'</button><input type="file" id="fin" class="hidden" multiple></div><div style="flex:1;overflow:auto" id="fl">'+(names.length?names.map(nm=>{const c=nd.c[nm];const im=c.t==='f'&&isImg(c,nm);return '<button class="frow" data-n="'+esc(nm)+'"><span class="fico" style="color:'+(c.t==='d'?'var(--ac2)':im?'var(--ok)':'var(--tx2)')+'">'+svg(c.t==='d'?'folder':im?'img':'doc',30,1.5)+'</span><span class="nm">'+esc(c.t==='d'?dirLabel(nm):nm)+'<small>'+(c.t==='d'?esc(cnt(Object.keys(c.c).length,'f_items')):fmtB(fsize(c)))+'</small></span><span class="more" data-m="1">⋯</span></button>'}).join(''):'<div style="padding:30px;text-align:center;color:var(--tx2)">'+esc(t('f_empty'))+'</div>')+'</div></div>';
+ b.innerHTML='<div class="fm"><div class="apphdr"><button class="btn sm" id="fu" aria-label="'+esc(t('f_up'))+'">'+svg('up',16)+'</button><button class="btn sm" id="fh" aria-label="'+esc(t('f_home'))+'">'+svg('home',16)+'</button><span class="path">'+esc(winPath(st.path))+'</span><button class="btn sm" id="fnf">'+svg('folder',16)+'+</button><button class="btn sm" id="fnt">'+svg('doc',16)+'+</button><button class="btn sm" id="fim">'+esc(t('f_import'))+'</button><input type="file" id="fin" class="hidden" multiple></div><div style="flex:1;overflow:auto" id="fl">'+((isWin&&st.path===home())?'<button class="frow drv" id="drvc"><span class="fico" style="color:var(--ac2)">'+svg('disk',30,1.5)+'</span><span class="nm"><b>C:</b></span></button><button class="frow drv" id="drvp"><span class="fico" style="color:var(--tx2)">'+svg('launch',30,1.5)+'</span><span class="nm"><b>Program Files</b><small>'+esc(cnt(APPS.length,'f_items'))+'</small></span></button>':'')+(names.length?names.map(nm=>{const c=nd.c[nm];const im=c.t==='f'&&isImg(c,nm);return '<button class="frow" data-n="'+esc(nm)+'"><span class="fico" style="color:'+(c.t==='d'?'var(--ac2)':im?'var(--ok)':'var(--tx2)')+'">'+svg(c.t==='d'?'folder':im?'img':'doc',30,1.5)+'</span><span class="nm">'+esc(c.t==='d'?dirLabel(nm):nm)+'<small>'+(c.t==='d'?esc(cnt(Object.keys(c.c).length,'f_items')):fmtB(fsize(c)))+'</small></span><span class="more" data-m="1">⋯</span></button>'}).join(''):'<div style="padding:30px;text-align:center;color:var(--tx2)">'+esc(t('f_empty'))+'</div>')+'</div></div>';
  /* the list ends on a half-row at most window heights; the fade makes that read as "more below" */
  try{const fl=$('#fl',b);if(fl){st3Fade(fl);fl.addEventListener('scroll',()=>st3Fade(fl),{passive:true})}}catch(e){}
  $('#fu',b).onclick=()=>{st.path='/'+parts(st.path).slice(0,-1).join('/');renderFiles(w)};$('#fh',b).onclick=()=>{st.path=home();renderFiles(w)};
+ {const dc=$('#drvc',b);if(dc)dc.onclick=()=>{st.path=home();renderFiles(w)};const dp=$('#drvp',b);if(dp)dp.onclick=()=>{st.apps=true;renderFiles(w)}}
  const mk=async(isDir)=>{const nm=await modal({title:t(isDir?'f_newf':'f_newt'),input:true,ok:t('create')});if(!nm||!nm.trim())return;const n=nm.trim().replace(/\//g,'-');if(nd.c[n]){toast(t('f_exists'));return}nd.c[n]=isDir?dir():file('');save();renderFiles(w)};
  $('#fnf',b).onclick=()=>mk(true);$('#fnt',b).onclick=()=>mk(false);
  $('#fim',b).onclick=()=>$('#fin',b).click();
+ /* The menu bar's model, registered by the program that owns the actions. Every item calls the same
+    function its toolbar control calls, so a menu item cannot claim something the program cannot do. */
+ /* The first menu is the program's own name, the way a Mac names the app rather than a generic "File" -
+    and it is the key the program already carries, so no pack learns a new word for it. */
+ w.menuModel=[{k:'a_files',items:[{k:'f_newf',run:()=>mk(true)},{k:'f_newt',run:()=>mk(false)},{k:'f_import',run:()=>$('#fin',b).click()}]}];
+ try{if(typeof uiMenuLift==='function')uiMenuLift()}catch(e){}
  $('#fin',b).onchange=e=>{for(const f of e.target.files){if(f.size>1048576){toast(t('f_toobig'));continue}const r=new FileReader();r.onload=()=>{let nm=f.name.replace(/\//g,'-');while(nd.c[nm])nm='copy-'+nm;nd.c[nm]=file(r.result);save();renderFiles(w);toast(t('f_imported')+': '+nm)};if(f.type.startsWith('image/'))r.readAsDataURL(f);else r.readAsText(f)}};
- b.querySelectorAll('.frow').forEach(r=>{const nm=r.dataset.n;const c=nd.c[nm];
+ /* The drive rows are locations, not entries: the entry handler would read a name they do not have and take
+    their own click away from them. */
+ b.querySelectorAll('.frow:not(.drv)').forEach(r=>{const nm=r.dataset.n;const c=nd.c[nm];
   const act=()=>{if(c.t==='d'){st.path=norm(nm,st.path);renderFiles(w)}else if(isImg(c,nm)){st.preview=norm(nm,st.path);renderFiles(w)}else if(isPdf(nm))openApp('pdf',{sel:norm(nm,st.path)});else if(isMedia(nm))openApp('media',{sel:norm(nm,st.path)});else openApp('edit',{path:norm(nm,st.path)})};
   r.onclick=e=>{if(e.target.closest('[data-m]')){const rc=e.target.getBoundingClientRect();menu(isAr()?rc.left:rc.right-170,rc.bottom,[[t('open_menu'),act],[t('rename'),async()=>{if(c.gen)return;const n2=await modal({title:t('rename'),input:true,val:nm,ok:t('ok')});if(!n2||n2===nm)return;const k=n2.trim().replace(/\//g,'-');if(nd.c[k]){toast(t('f_exists'));return}nd.c[k]=c;delete nd.c[nm];save();renderFiles(w)}],[t('delete'),async()=>{if(c.gen)return toast(t('f_cant')+' '+nm);const ok=await modal({title:t('delete'),body:t('f_del_q'),ok:t('delete'),danger:true});if(!ok)return;delete nd.c[nm];save();renderFiles(w)}]])}else act()}})}
 /* ---------- Notes / Editor ---------- */
@@ -5475,6 +5530,9 @@ function renderNotes(w){
  if(notes){
   $('#ntg',b).onclick=()=>ed.classList.toggle('showside');
   b.querySelectorAll('.nrow').forEach(r=>r.onclick=()=>{doSave();st.path=home()+'/Notes/'+r.dataset.k;st.text=undefined;w.render()});
+ /* Notes publishes the one action it really has, calling the same handler the plus button calls. */
+ w.menuModel=[{k:'a_notes',items:[{k:'n_new',run:()=>{const x=$('#nn',b);if(x)x.click()}}]}];
+ try{if(typeof uiMenuLift==='function')uiMenuLift()}catch(e){}
   $('#nn',b).onclick=()=>{doSave();const d=new Date();let nm='Note '+d.toISOString().slice(0,10)+' '+d.toTimeString().slice(0,5).replace(':','.');let k=nm+'.txt',i=2;const nd=nd0();while(nd.c[k])k=nm+' ('+i++ +').txt';writeFile(home()+'/Notes/'+k,'');save();st.path=home()+'/Notes/'+k;st.text='';w.render();setTimeout(()=>{const x=$('#ta',w.body);x&&x.focus()},50)};
   $('#nd',b).onclick=async()=>{if(!st.path)return;const ok=await modal({title:t('delete'),body:t('n_del_q'),ok:t('delete'),danger:true});if(!ok)return;const p=node(st.path);const nd=nd0();delete nd.c[st.path.split('/').pop()];save();st.path=null;st.text=undefined;w.render()}}
  $('#nt',b).onclick=async()=>{if(!st.path||ro)return;const old=st.path.split('/').pop();const n2=await modal({title:t('rename'),input:true,val:old,ok:t('ok')});if(!n2||n2===old)return;const k=n2.trim().replace(/\//g,'-');const dp='/'+parts(st.path).slice(0,-1).join('/');const d=node(dp);if(d.c[k]){toast(t('f_exists'));return}doSave();d.c[k]=d.c[old];delete d.c[old];st.path=dp+'/'+k;save();w.el.querySelector('.tt').textContent=w.title();w.render()}}
@@ -5651,7 +5709,10 @@ function renderAbout(w){/* the fade is decided after the panel has laid out and 
   +row(t('ab_build'), esc((document.querySelector('meta[name=build]')||{}).content||t('m_na')))
   +row(t('ab_cores'), cores?String(cores):esc(t('m_na')))
   +row(t('ab_mem'), mem?mem+' GB':esc(t('ab_mem_none')))
-  +row(t('ab_screen'), esc(screen.width+'×'+screen.height)+' @'+esc(String(window.devicePixelRatio||1)))
+  /* The desktop's own surface, not the browser's screen. window.screen reported 800x600 under the
+     headless driver while the desktop was drawn at 1440x900, and a person reading About saw a
+     resolution that was not the one in front of them. #screen is the element the desktop is drawn in. */
+  +row(t('ab_screen'), esc((function(){var e=document.getElementById('screen');var w=Math.round(e?e.clientWidth:window.innerWidth),h=Math.round(e?e.clientHeight:window.innerHeight);return w+'×'+h})())+' @'+esc(String(window.devicePixelRatio||1)))
   +row(t('ab_engine'), '<span style="max-width:100%;overflow-wrap:anywhere">'+esc(eng)+'</span>')
   +row(t('ab_uptime'), upTxt)
   +row(t('ab_store'), '<span id="abstore">'+esc(t('m_na'))+'</span>')
@@ -5711,6 +5772,129 @@ const markImg=id=>'<img src="'+MARKS[id]+'" alt="" style="width:100%;height:100%
 Object.assign(APPDEF,{prod:{k:'a_prod',w:640,h:480,r:renderProduct}});
 L.en.a_prod='Product';L.ar.a_prod='منتج';
 const LOOKS=[{id:'orion',en:'Orion',ar:'أوريون',acc:'#7c8cff',wall:0},{id:'aurora',en:'Aurora',ar:'شفق',acc:'#3ddc97',wall:1},{id:'ember',en:'Ember',ar:'جمر',acc:'#ff8a5b',wall:2},{id:'void',en:'Void',ar:'فراغ',acc:'#dfe6ff',wall:3}];
+/* The seven interfaces. The four platforms are shells - chrome, controls, menu behaviour and layout
+   habits - and the three looks are geometry and material, so the two live in one dimension because he
+   picks them from one list. Names are his: 6 is الطبقات and 2 is العائم, from the 2026-12-15 round. */
+const UIS=['windows','macos','linux','android','layers','float','mix'];
+const UI_NAME={windows:'Windows',macos:'macOS',linux:'Linux',android:'Android'};
+/* His names for the three looks, as he says them: 6 الطبقات, 2 العائم, and the mix of the two. They are
+   names, so they travel with the shell the way the taskbar style names do rather than becoming keys that
+   ninety-seven packs would have to invent a word for. */
+const UI_LOOK_NAME={layers:['','Layers','الطبقات'],float:['','Floating','العائم'],mix:['','Mix','الميكس']};
+function uiName(id){
+ /* A platform tile is its name and nothing else - printing the id beside the name put "windows Windows"
+    on one tile. A look tile is his number and his name: 6 الطبقات. */
+ var p=UI_LOOK_NAME[id];if(!p)return ['',UI_NAME[id]||id,UI_NAME[id]||id];
+ /* Names, not numbers: he picks by number, and the twelve below still carry 1..12, so a "2 Floating" over a
+    "2 Shelf" would be the same number meaning two things three lines apart. His own words are the names. */
+ var ar=isAr();var nm=ar?p[2]:p[1];return ['',nm,(ar?'':'Look: ')+nm]}
+function setUI(id){if(UIS.indexOf(id)<0)return;S.settings.ui=id;save();themeFx();applyUI()}
+function applyUI(){var v=S.settings.ui||'layers';document.documentElement.setAttribute('data-ui',UIS.indexOf(v)<0?'layers':v);try{uiBars()}catch(e){}try{uiMenuLift.dirty=1;uiMenuLift()}catch(e){}}
+/* Where each system puts the clock. macOS and Windows keep it at the trailing edge; a GNOME top bar keeps it
+   in the middle with the status cluster to its right, and moving it in the DOM is the only way to centre it
+   because the strip is a flex row of two groups. */
+/* The menu bar. A program publishes a model of the menus it can really do; the strip draws them in the place
+   its system puts them - the macOS strip, the Windows window under the title bar, a GNOME hamburger - and the
+   popover is the shell's own menu(), so a menu closes on Escape and on an outside click like every other one. */
+/* The strip's menus are drawn on a microtask, never inside the render that asked for them. A synchronous
+   write from inside the shell's own render put the mutation back through the observer that called the render,
+   and the page stopped answering when Files was opened under macOS - the loop was mine. Deferring it means the
+   worst case is one extra paint, not a hang. */
+function uiMenuLift(){
+ /* Only when the inputs changed. Scheduling on every call meant a 0ms timeout that re-entered whenever
+    anything in the shell re-rendered, and under macOS that measured 1,635 mutations in 1.5s against 118 with
+    the lift stubbed out - the loop was this scheduler. The key is the whole input: the interface, the focused
+    window and the menus it publishes. */
+ var m=(focused&&focused.menuModel)||[];
+ var key=document.documentElement.getAttribute('data-ui')+'|'+(focused?focused.id:'-')+'|'+m.map(function(g){return g.k}).join(',');
+ if(key===uiMenuLift.k&&!uiMenuLift.dirty)return;
+ uiMenuLift.k=key;uiMenuLift.dirty=0;
+ if(uiMenuLift.t)return;uiMenuLift.t=setTimeout(function(){uiMenuLift.t=0;uiMenuLiftNow()},0)}
+function uiMenuLiftNow(){
+ /* No write when nothing changed. Writing the strip's innerHTML from inside the title
+    update fired the shell's MutationObserver, which came back through updTitle into here and looped until the
+    page stopped answering - the hang I spent two runs blaming on the driver. A no-op write is the fix, and the
+    flag stops the first pass from re-entering before the write lands. */
+ if(uiMenuLift.busy)return;uiMenuLift.busy=1;
+ try{
+ var host=document.getElementById('tbarmenu');
+ if(!host){
+  /* The strip is rebuilt from a template whenever the interface changes, and that takes the host with it, so
+     every pick after the first had no menu at all until the page reloaded. Re-creating it here keeps one path. */
+  host=document.createElement('span');host.className='menubar';host.id='tbarmenu';host.hidden=true;
+  var ll=document.querySelector('#tbar .l');
+  if(ll){var bb=ll.querySelector('.bname');ll.insertBefore(host,bb||null)}else{document.body.appendChild(host)}
+  uiMenuLift.k='';uiMenuLift.dirty=1;
+ }
+ var ui=document.documentElement.getAttribute('data-ui');
+ /* Floating has no fixed strip: the pill sits over the focused window and moves with it. It is positioned
+    here because this is the one place the shell already runs when the focused window changes. */
+ if(ui==='float'){try{var fe=focused&&focused.el;var cx=fe?(fe.offsetLeft+fe.offsetWidth/2):(window.innerWidth/2);document.documentElement.style.setProperty('--pill-l',Math.round(cx)+'px')}catch(e0){}}
+ var m=(focused&&focused.menuModel)||[];
+ /* Writing innerHTML on every pass was itself the loop: setting it to '' still replaces the children, the
+    shell's MutationObserver sees a childList change, and it calls back into the title update. Every write in
+    here is conditional now - the loop was mine, not the driver's. */
+ /* The four ORION looks and Android keep no menus: the three systems that have a menu bar are macOS, Windows
+    and GNOME, and each puts it somewhere different. */
+ if(!(ui==='macos'||ui==='windows'||ui==='linux')||!m.length){if(host.firstChild)host.innerHTML='';if(!host.hidden)host.hidden=true;if(document.documentElement.classList.contains('ui-menuon'))document.documentElement.classList.remove('ui-menuon');return}
+ /* One control, not two: on a Mac the bold app name IS the menu. Showing the window's title beside a menu
+    button of the same name printed "Files  Files" at the leading edge. */
+ if(ui==='macos'&&!document.documentElement.classList.contains('ui-menuon'))document.documentElement.classList.add('ui-menuon');
+ host.hidden=false;
+ /* The signature is checked BEFORE the write. Checking it after was a bug that cost me two runs: the write
+    replaced the buttons, the check then returned early, and the new buttons had no handlers - so the menu
+    appeared and did nothing when clicked. */
+ var sig=m.map(function(g){return g.k}).join(',')+'|'+(focused&&focused.id);
+ if(host.dataset.sig===sig&&host.childElementCount)return;
+ host.innerHTML=m.map(function(g,i){return '<button class="mbm" data-mbm="'+i+'">'+esc(t(g.k))+'</button>'}).join('');
+ host.dataset.sig=sig;
+ host.querySelectorAll('[data-mbm]').forEach(function(b){b.onclick=function(){
+  var g=m[+b.dataset.mbm];if(!g)return;
+  openMenuAt(b,g.items.map(function(it){return [t(it.k),it.run]}))}})
+ /* The same host moves to where each system keeps its menus: macOS in the top strip, Windows in the window
+    under the title bar, GNOME behind a hamburger in the window's own header. One model, one host, three
+    places - so the menu cannot differ between them. */
+ try{
+  var place=null;
+  if(ui==='macos')place=document.querySelector('.topbar .l');
+  else if(focused&&focused.el)place=ui==='windows'?focused.el.querySelector('.wb'):focused.el.querySelector('.tb');
+  if(place&&host.parentNode!==place)place.insertBefore(host,ui==='windows'?place.firstChild:null);
+ }catch(e3){}
+ }finally{uiMenuLift.busy=0}
+}
+/* A menu opens inside the window that owns it. The shell's own menu() clamps to the viewport, which put this
+   one's items outside the window's left edge - the panel was drawn, positioned, and unusable. This opens it
+   under the control, flips it above when there is no room below, and clamps both edges to the window's padding
+   box, so the same code serves the macOS strip, the Windows window and the GNOME hamburger. */
+function openMenuAt(btn,items){
+ var r=btn.getBoundingClientRect();
+ menu(isAr()?r.left:r.right-160,r.bottom,items);
+ var m=document.getElementById('menu');if(!m)return;
+ /* The window that owns the control, found from the control itself. Using `focused` here was wrong: with the
+    host living in the window header the menu could open while `focused` was null, the clamp fell back to the
+    page, and the panel hung 32px past the window's right edge under GNOME. */
+ var own=btn.closest&&btn.closest('.win');
+ var box=(own||(focused&&focused.el)||document.body).getBoundingClientRect();
+ var mr=m.getBoundingClientRect(),pad=6;
+ var left=mr.left,top=mr.top;
+ if(left<box.left+pad)left=box.left+pad;
+ if(left+mr.width>box.right-pad)left=box.right-pad-mr.width;
+ if(top+mr.height>box.bottom-pad)top=Math.max(box.top+pad,r.top-pad-mr.height);
+ if(top<box.top+pad)top=box.top+pad;
+ m.style.left=Math.round(left)+'px';m.style.top=Math.round(top)+'px';
+}
+function uiBars(){
+ var tb=document.querySelector('.topbar');if(!tb)return;
+ var ck=document.getElementById('tclk'),r=tb.querySelector('.r');if(!ck||!r)return;
+ var ui=document.documentElement.getAttribute('data-ui');
+ if(ui==='linux'){if(ck.parentNode!==tb)tb.insertBefore(ck,r)}
+ else if(ck.parentNode!==r){r.insertBefore(ck,r.querySelector('#tpow')||null)}
+ /* The no-window name is drawn by the stylesheet, not written here. Writing #tt from this function fought
+    updTitle(), which blanks it whenever nothing is focused: the two writers took turns, every write was a
+    characterData mutation, and the observer came straight back. The sweep measured 1,238 idle mutations under
+    macOS in 1.5s against 0-2 everywhere else - the loop was two of my own writers arguing. The fallback is a
+    static element the stylesheet reveals, so nothing writes during an idle frame. */
+}
 function setLook(id){const l=LOOKS.find(x=>x.id===id);if(!l)return;S.settings.look=id;S.settings.accent=l.acc;try{window.orionAccentSet&&window.orionAccentSet(l.acc)}catch(e){}save();themeFx();applyTheme();setWall(l.wall)}
 function themeFx(){const h=document.documentElement;h.classList.add('tt');setTimeout(()=>h.classList.remove('tt'),450)}
 function setMode(m){S.settings.theme=m;try{__themeSrc='setting';try{window.__themeSrc=__themeSrc}catch(e){}}catch(e){};save();themeFx();applyTheme();wallMarkRefresh()}
@@ -6174,7 +6358,9 @@ try{
 /* ---------- chrome (no dock) ---------- */
 function buildChrome(){
  const tb=$('#tbar');
- tb.innerHTML='<div class="l"><button class="tbtn" id="tl" aria-label="'+esc(t('launcher'))+'"><span style="width:28px;height:28px;display:block">'+LOGO+'</span></button><span class="ttl" id="tt"></span><span class="bname" aria-hidden="true">ORION</span></div><button class="tbq" id="tbq" aria-label="'+esc(t('tb_search'))+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>'+esc(t('tb_search'))+'</span></button><div class="r"><button class="tbtn updb" id="tupd" style="display:none" aria-label="'+esc(t('update'))+'">'+esc(t('update'))+'</button><span class="tbtn" style="padding:4px" id="tnet" role="button" tabindex="0"></span><span class="tbtn" id="tbat" style="padding:2px 4px" role="button" tabindex="0"></span><button class="tbtn" id="tlang" aria-label="'+esc(t('ins_lang'))+'" title="'+esc(t('ins_lang'))+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg></button><span class="clock tbtn" id="tclk"></span><button class="tbtn" id="tpow" aria-label="'+esc(t('pw_title'))+'">'+svg('power',16)+'</button></div>';
+ tb.innerHTML='<div class="l"><button class="tbtn" id="tl" aria-label="'+esc(t('launcher'))+'"><span style="width:28px;height:28px;display:block">'+LOGO+'</span></button><span class="ttl" id="tt"></span><span class="menubar" id="tbarmenu" hidden></span><span class="bname" aria-hidden="true">ORION</span></div><button class="tbq" id="tbq" aria-label="'+esc(t('tb_search'))+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>'+esc(t('tb_search'))+'</span></button><div class="r"><button class="tbtn updb" id="tupd" style="display:none" aria-label="'+esc(t('update'))+'">'+esc(t('update'))+'</button><span class="tbtn" style="padding:4px" id="tnet" role="button" tabindex="0"></span><span class="tbtn" id="tbat" style="padding:2px 4px" role="button" tabindex="0"></span><button class="tbtn" id="tlang" aria-label="'+esc(t('ins_lang'))+'" title="'+esc(t('ins_lang'))+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg></button><span class="clock tbtn" id="tclk"></span><button class="tbtn" id="tpow" aria-label="'+esc(t('pw_title'))+'">'+svg('power',16)+'</button></div>';
+if(typeof uiMenuLift==='function'){uiMenuLift.k='';uiMenuLift.dirty=1;uiMenuLift()}
+ try{if(typeof uiBars==='function')uiBars()}catch(e){}
  $('#tl').onclick=toggleLauncher;$('#tbq').onclick=()=>{$('#launcher')?closeLauncher():openLauncher(1)};$('#tupd').onclick=()=>{openApp('set');setTimeout(()=>{const w=WINS.find(x=>x.app==='set');const u=w&&w.body.querySelector('[data-sec=upd]');if(u)u.scrollIntoView()},80)};
  $('#tlang').onclick=()=>{if(typeof openLangPicker==='function')openLangPicker();else{S.lang=isAr()?'en':'ar';save();applyLang();relangAll();buildBar();toast(t('lang_toast'))}};
  $('#tpow').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();menu(isAr()?r.left:r.right-170,r.bottom+6,[[t('lock'),()=>login()],[t('restart'),reboot],[t('shutdown'),powerOff]].concat(isGuest()?[[t('install'),()=>{stopDesktop();bootToken++;installer(true)}]]:[]))};
@@ -6856,7 +7042,9 @@ function nightLayer(){let n=$('#nlay'),b=$('#blay');
  b.style.opacity=String(Math.max(0,(100-mx('bright'))/100*.75))}
 /* clock honours 24h and seconds */
 const _tick0=tickClock;
-tickClock=function(){_tick0();const e=$('#tclk');if(e){const loc=dtLoc();e.innerHTML=clockHTML(new Date(),mx('secs'))}};
+tickClock=function(){_tick0();const e=$('#tclk');if(e){const loc=dtLoc();e.innerHTML=clockHTML(new Date(),mx('secs'))}
+ /* The taskbar clock is the same clock, painted by the same tick, so the two cannot disagree. */
+ const t2=$('#tclk2');if(t2)t2.innerHTML=clockHTML(new Date(),false)};
 setInterval(()=>{if(deskBuilt&&mx('secs'))tickClock()},1000);
 /* idle auto-lock */
 let idleT=0,idleTm=null;
@@ -7834,6 +8022,7 @@ function renderSettings3(w){
     paintPerms(root);return}
    if(c&&c.run)c.run()});
  root.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{setLook(b.dataset.lk);w.render();toast(t('theme_toast'))});
+ root.querySelectorAll('[data-uip]').forEach(b=>b.onclick=()=>{setUI(b.dataset.uip);w.render();toast(t('theme_toast'))});
  root.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{setWall(+b.dataset.wl);w.render()});
    try{wmThumbs(root)}catch(e){}
  root.querySelectorAll('[data-rsk]').forEach(b=>b.onclick=()=>{mxset('rstyle',+b.dataset.rsk);try{applyRunStyle()}catch(e){}w.render()});
@@ -7963,7 +8152,20 @@ function renderDock(){const d=$('#mdock');if(!d)return;dockStyle(mx('dstyle')||1
  ids.forEach(id=>{const sp=SPECIAL[id];const _runOnly=!P.includes(id)&&WINS.some(w=>w.app===id);if(_runOnly&&!sepDone){sepDone=true;h+='<span class="msep2" aria-hidden="true"></span>'}const ws=WINS.filter(w=>w.app===id);const nm=sp?sp.label():t(APPDEF[id].k);const b=sp?0:badgeFor(id);const pinned=P.includes(id);
   h+='<button class="mdk'+(ws.length?' run':'')+(ws.length&&ws.every(w=>w.min)?' min':'')+(ws.some(w=>w===focused)?' foc':'')+'" draggable="'+(pinned?'true':'false')+'" data-a="'+id+'" aria-label="'+esc(nm)+'" title="'+esc(nm)+'">'+(sp?sp.icon():aic(id))+(b?'<i class="mbd">'+(b>9?'9+':b)+'</i>':'')+'</button>'});
  h+='<button class="mtrash" aria-label="'+esc(t('jl_unpin'))+'" title="'+esc(t('jl_unpin'))+'">'+sv('x',16)+'</button>';
+
  d.innerHTML=h;setTimeout(()=>{if(typeof layoutBand==='function')layoutBand()},0);
+ /* The status cluster is appended to the bar after it is built, because the bar is rebuilt into its
+    shell-bar parts after the string above is composed and a span inside that string does not survive.
+    It carries the reading once per screen: CSS hides it under the picks whose system keeps these
+    numbers elsewhere, so macOS and Linux show them in the top bar and nothing is printed twice. */
+ try{
+  if(!d.querySelector('.tbstat')){
+   var st=document.createElement('span');st.className='tbstat';
+   st.innerHTML='<span class="stt" data-stat="net"></span><span class="stt" data-stat="bat"></span><span class="tclk2" id="tclk2"></span>';
+   d.appendChild(st);
+  }
+  if(typeof paintBar==='function')paintBar();
+ }catch(e){}
  d.querySelector('[data-s=launcher]').onclick=()=>SPECIAL.launcher.run();
  const tr=d.querySelector('.mtrash');
  if(tr){tr.ondragover=e=>{e.preventDefault();tr.classList.add('hot')};tr.ondragleave=()=>tr.classList.remove('hot');
@@ -9863,6 +10065,16 @@ renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();dockStyle(SKI
  const im=md.querySelector('img');if(!im||md.querySelector('.ico'))return;
  const w=document.createElement('span');w.className='ico';md.replaceChild(w,im);w.appendChild(im)})();(function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','var(--d6tile)')})();
  if(!d.querySelector('.tb-tasks'))d.innerHTML='<div class="tb-start"></div><div class="tb-pins"></div><div class="tb-tasks" role="group"></div><div class="tb-tray"></div><div class="tb-clock"></div>';
+ /* The status cluster: battery, the connection kind and its state, at the trailing edge of the bar. It is
+    appended here, where the bar's parts are built, because the dock is rebuilt through this function and a
+    node added anywhere else is thrown away on the next render. CSS hides it under the picks whose system
+    keeps these numbers elsewhere, so the reading appears once per screen and never twice. */
+ if(!d.querySelector('.tbstat')){
+  const st=document.createElement('span');st.className='tbstat';
+  st.innerHTML='<span class="stt" data-stat="net"></span><span class="stt" data-stat="bat"></span><span class="tclk2" id="tclk2"></span>';
+  const ck=d.querySelector('.tb-clock');if(ck&&ck.parentNode===d)d.insertBefore(st,ck);else d.appendChild(st);
+ }
+ try{if(typeof paintBar==='function')paintBar()}catch(e){}
  const start=d.querySelector('.tb-start');start.innerHTML='<button class="mdk sp" aria-label="'+esc(t('launcher'))+'" title="'+esc(t('launcher'))+'">'+SPECIAL.launcher.icon()+'</button>';start.firstElementChild.onclick=()=>SPECIAL.launcher.run();
  /* One button per app, Windows 11's shape: a pinned app that is running is the same button with a
     running mark, not a second icon beside it. Unpinned running apps join the same row after the pins. */
@@ -9928,7 +10140,11 @@ function orionTrayExtras(){try{
 window.orionTrayExtras=orionTrayExtras;
 /* no boot retry: the mount runs inside the chrome build itself, so a cold boot gets both controls from
 the build that creates the bar. */
-function shellMeasureBar(){const d=$('#mdock');if(!d)return;const r=d.getBoundingClientRect();if(!r.height||!r.width)return;const root=document.documentElement;root.style.setProperty('--bar-height',r.height+'px');root.style.setProperty('--dockh',r.height+'px');const band=Math.max(0,innerHeight-r.top);root.style.setProperty('--bandh',band+'px');root.style.setProperty('--bar-reserve-bottom',band+'px')/* the lane is absolutely positioned inside #desktop, so its top must be the bar's bottom measured in that
+function shellMeasureBar(){const d=$('#mdock');if(!d)return;const r=d.getBoundingClientRect();if(!r.height||!r.width)return;const root=document.documentElement;root.style.setProperty('--bar-height',r.height+'px');root.style.setProperty('--dockh',r.height+'px');let band=Math.max(0,innerHeight-r.top);/* Mix moves the dock off the bottom edge to a trailing rail, and --bandh means "how much of the bottom
+     edge the dock occupies". Measuring it from a rail that starts at the top reports almost the whole
+     screen (844px on a 900px frame), so everything that keeps clear of the band - the widget stack, the
+     toasts, the update offer - was pushed up behind the strip. The rail is not at the bottom, so the
+     band it reserves there is a clearance, not its own height. */if(document.documentElement.getAttribute('data-ui')==='mix')band=14;root.style.setProperty('--bandh',band+'px');root.style.setProperty('--bar-reserve-bottom',band+'px')/* the lane is absolutely positioned inside #desktop, so its top must be the bar's bottom measured in that
      same box, not in the viewport: --topbar is the look's nominal height and the real bar is taller. */
  try{const tb=$('.topbar'),host=$('#desktop');if(tb&&host){const b=tb.getBoundingClientRect(),h=host.getBoundingClientRect();root.style.setProperty('--tbar-b',Math.round(b.bottom-h.top)+'px')}}catch(e){}
  /* The launcher grid's box height is written by the launcher's own measurement (orionGridHint), snapped
@@ -11947,6 +12163,362 @@ html.light .frow:hover,html.light .nrow:hover,html.light .st3c2:not(.on):hover{
 html.light .btn,html.light .tbtn,html.light .apg{box-shadow:var(--btn-d),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 var(--ly-shade)!important}
 .btn:active,.tbtn:active,.apg:active{box-shadow:var(--ly-press)!important}
 .btn.pri{box-shadow:var(--btn-d),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.28)!important}
+</style>
+<style id="ui7">
+/* ============================================================================
+   Seven interfaces, one picker (2026-12-17). His words: «واجهة الويندوز والماك
+   واللينكس والاندرويد و رقم 6 اللي هو الطبقات ورقم 2 والميكس اللي هو رقم 6 و 2»,
+   «واختار السبعة دول من الاعدادات».
+
+   The four platforms are shells, not skins: each one moves the controls to where
+   that system puts them and changes how a window behaves at its edges, because a
+   skin over our own chrome is the thing that fails the first time he drags a
+   window. Look 6 is the layers material the shell already runs, look 2 is the
+   floating direction from the 2026-12-15 round (dock off the bottom edge, large
+   window corners), and the mix is both.
+
+   Nothing here introduces a colour: every value is the tree's own token, so a
+   palette or theme change carries through all seven.
+   ============================================================================ */
+/* Three across, not four: at four the names ran into each other (WindowsmacOSLinuxAnd), which is a
+   label nobody can read. The tile is wider than the word at this width, and the name still wraps rather
+   than clips if a translation is longer. */
+.appre.apprui{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:699px){.appre.apprui{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.uiapp{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:center;padding:7px 4px}
+.uiapp .ui3p{height:22px}
+.uiapp b{font-size:11px}
+.uiapp .uinm{font-size:11px;line-height:1.15;min-width:0;overflow-wrap:anywhere;hyphens:none}
+.uiapp .brn{font-size:10px}
+.uis3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:699px){.uis3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ui3{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 6px;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:var(--tx);cursor:pointer;font:inherit;min-width:0}
+.ui3.on{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.ui3 b{font-size:12px;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ui3s{font-size:10px;color:var(--tx2);line-height:1}
+.ui3p{position:relative;display:block;width:100%;height:32px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.ui3p i{position:absolute;display:block;background:var(--ac);opacity:.5;border-radius:2px}
+.ui3p i:nth-child(1){left:4px;right:4px;top:4px;height:5px}
+.ui3p i:nth-child(2){left:4px;top:12px;width:40%;height:14px}
+.ui3p i:nth-child(3){right:4px;top:12px;width:36%;height:14px}
+.uip-windows i{border-radius:0}
+.uip-windows i:nth-child(2){left:4px;top:4px;width:26%;height:22px}
+.uip-windows i:nth-child(3){right:4px;top:4px;width:56%;height:5px}
+.uip-macos i:nth-child(1){left:14px;right:14px;top:6px;height:4px}
+.uip-macos i:nth-child(2){left:5px;top:14px;width:52%;height:12px;border-radius:4px}
+.uip-macos i:nth-child(3){right:5px;top:14px;width:30%;height:12px;border-radius:4px}
+.uip-linux i:nth-child(1){left:4px;right:4px;top:4px;height:8px;border-radius:6px}
+.uip-linux i:nth-child(2){left:4px;top:15px;width:60%;height:11px}
+.uip-linux i:nth-child(3){right:4px;top:15px;width:24%;height:11px}
+.uip-android i:nth-child(1){left:0;right:0;top:0;height:7px;border-radius:0}
+.uip-android i:nth-child(2){left:4px;right:4px;top:10px;height:16px;border-radius:0}
+.uip-android i:nth-child(3){left:34%;right:34%;bottom:2px;top:auto;height:3px;border-radius:2px}
+.uip-layers i:nth-child(1){left:6px;right:6px;top:4px;height:6px}
+.uip-layers i:nth-child(2){left:9px;right:9px;top:12px;height:6px;opacity:.34}
+.uip-layers i:nth-child(3){left:12px;right:12px;top:20px;height:6px;opacity:.2}
+.uip-float i:nth-child(1){left:10px;right:10px;top:4px;height:4px;border-radius:3px}
+.uip-float i:nth-child(2){left:8px;right:8px;top:11px;height:9px;border-radius:5px}
+.uip-float i:nth-child(3){left:22%;right:22%;bottom:3px;top:auto;height:4px;border-radius:3px}
+.uip-mix i:nth-child(1){left:8px;right:8px;top:3px;height:4px}
+.uip-mix i:nth-child(2){left:11px;right:11px;top:10px;height:5px;opacity:.36}
+.uip-mix i:nth-child(3){left:24%;right:24%;bottom:3px;top:auto;height:4px;border-radius:3px}
+
+/* ---- look 2 العائم and the 6+2 mix: the dock leaves the bottom edge, windows take large corners ---- */
+html[data-ui="float"] .win,html[data-ui="mix"] .win{border-radius:22px}
+html[data-ui="float"] #mdock,html[data-ui="mix"] #mdock{margin-bottom:14px;border-radius:20px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.42)}
+html[data-ui="float"] #mdock{background:var(--glass2)}
+/* Look 2 is the floating direction on its own: the dock leaves the bottom edge and the window corners
+   open up, and the layer banding that look 6 is made of is not there. Look 6 keeps the banding and no
+   float; the mix is the two together. Without this, 2 and the mix measured as the same screen - three
+   colours apart - which is a pick that promises a difference it does not make. */
+html[data-ui="float"]{--ly-rim:transparent;--ly-shade:transparent;--ly-band:none;--ly-card:transparent;--ly-cardline:transparent;--ly-contact:none;--ly-press:none}
+html[data-ui="mix"] #mdock{background:var(--ly-band,linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.018) 62%,rgba(255,255,255,0))),var(--glass2)}
+
+/* ---- Windows: square frames, caption controls at the trailing edge, title at the leading edge ---- */
+html[data-ui="windows"] .win{border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.42)}
+html[data-ui="windows"] .tb,html[data-ui="windows"] .sh{height:32px;min-height:32px;padding-inline:10px 0;gap:8px}
+html[data-ui="windows"] .dots{order:99;margin-inline-start:auto;gap:0;align-self:stretch}
+html[data-ui="windows"] .dot{width:46px;height:32px;border-radius:0;background:none!important;box-shadow:none;order:0;color:var(--tx)}
+html[data-ui="windows"] .dot.m{order:1}html[data-ui="windows"] .dot.x{order:2}html[data-ui="windows"] .dot.c{order:3}
+html[data-ui="windows"] .dot::after{content:'';position:absolute;inset:0;background:none;border-radius:0;box-shadow:none}
+html[data-ui="windows"] .dot::before{content:'';position:absolute;inset:0}
+html[data-ui="windows"] .dot.m::after{content:'\2013'!important;display:grid!important;place-items:center;font:500 15px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
+html[data-ui="windows"] .dot.x::after{content:'\25A1'!important;display:grid!important;place-items:center;font:500 13px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
+html[data-ui="windows"] .dot.c::after{content:'\2715'!important;display:grid!important;place-items:center;font:500 14px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
+html[data-ui="windows"] .dot:hover{background:var(--chip-bg)!important}
+html[data-ui="windows"] .dot.c:hover{background:var(--bad)!important;color:#fff}
+/* A Windows desktop is a full-width taskbar on the bottom edge with the start control inside it -
+   not a floating pill in the middle, and not our search bar pinned to the top. The dock is his, and it
+   stays for the ORION looks; under Windows it goes, because the pick is meant to change everything. */
+html[data-ui="windows"] .topbar{display:none}
+html[data-ui="windows"] .widget,html[data-ui="windows"] #mxw,html[data-ui="windows"] .mxw{display:none}
+/* The bar was 48px tall and its tiles are 56: the tiles stood 4px proud of the bar at both ends and the
+   screen edge cut the bottom 4px off every icon. The bar is measured against its own contents now. */
+html[data-ui="windows"] #mdock{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;bottom:0!important;margin:0!important;transform:none!important;border-radius:0!important;border:0;border-top:1px solid var(--line);background:var(--bg2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-start;gap:2px;padding:4px 6px;height:64px;min-height:64px;align-items:center}
+html[data-ui="windows"] #mdock .mdk{border-radius:4px;padding:4px}
+html[data-ui="windows"] #mdock .mdk[data-s=launcher]{order:-1}
+html[data-ui="windows"] #mdock .msep2,html[data-ui="windows"] #mdock .msep{background:var(--line)}
+
+/* ---- macOS: traffic lights at the leading edge, title centred, taller band ---- */
+html[data-ui="macos"] .win{border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+html[data-ui="macos"] .tb,html[data-ui="macos"] .sh{position:relative;height:40px;min-height:40px;justify-content:center}
+html[data-ui="macos"] .dots{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%)}
+html[data-ui="macos"] .dot{width:12px;height:12px}
+html[data-ui="macos"] .dot::after{display:none}
+html[data-ui="macos"] .tb:hover .dot::after{display:grid;place-items:center;inset:0;background:none;font:700 8px/1 system-ui,sans-serif;color:rgba(0,0,0,.55)}
+html[data-ui="macos"] .tb:hover .dot.c::after{content:'\2715'}
+html[data-ui="macos"] .tb:hover .dot.m::after{content:'\2013'}
+html[data-ui="macos"] .tb:hover .dot.x::after{content:'\25A1'}
+html[data-ui="macos"] .tb .tt{text-align:center}
+
+/* ---- Linux: a headerbar with the controls as chips at the trailing edge, centred title ---- */
+html[data-ui="linux"] .win{border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+html[data-ui="linux"] .tb,html[data-ui="linux"] .sh{position:relative;height:42px;min-height:42px;justify-content:center}
+html[data-ui="linux"] .dots{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);gap:4px}
+/* KDE and GNOME both put close last, at the trailing edge. Our DOM order is close, min, max, so the
+   controls have to be re-ordered or the headerbar reads backwards to anyone who uses Linux. */
+html[data-ui="linux"] .dot.m{order:1}html[data-ui="linux"] .dot.x{order:2}html[data-ui="linux"] .dot.c{order:3}
+html[data-ui="linux"] .dot{width:22px;height:22px;background:var(--chip-bg)!important;box-shadow:inset 0 0 0 1px var(--chip-line);color:var(--tx)}
+html[data-ui="linux"] .dot::after{content:'';display:grid;place-items:center;inset:0;background:none;font:400 11px/1 system-ui,sans-serif}
+html[data-ui="linux"] .dot.m::after{content:'\2013'!important;display:grid!important;place-items:center;color:var(--tx)}
+html[data-ui="linux"] .dot.x::after{content:'\25A1'!important;display:grid!important;place-items:center;color:var(--tx)}
+html[data-ui="linux"] .dot.c::after{content:'\2715'!important;display:grid!important;place-items:center;color:var(--tx)}
+html[data-ui="linux"] .tb .tt{text-align:center;font-weight:600}
+
+/* ---- Android: no desktop chrome. A window is the screen, the back control is the only control,
+        and the dock becomes the system's bottom bar ---- */
+html[data-ui="android"] .win{inset:0!important;width:100%!important;height:100%!important;max-width:none;max-height:none;border-radius:0;border:0;box-shadow:none}
+html[data-ui="android"] .tb,html[data-ui="android"] .sh{height:36px;min-height:36px;padding-inline:2px 0}
+html[data-ui="android"] .dots .dot.m,html[data-ui="android"] .dots .dot.x{display:none}
+html[data-ui="android"] .dot{width:36px;height:36px;border-radius:50%;background:none!important;box-shadow:none;color:var(--tx)}
+html[data-ui="android"] .dot.c::after{content:'\2039'!important;display:grid!important;place-items:center;inset:0;background:none;font:400 22px/1 system-ui,sans-serif;color:var(--tx)}
+html[data-ui="android"] .topbar{display:none}
+html[data-ui="android"] #mdock{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;bottom:0!important;margin:0!important;transform:none!important;border-radius:0!important;border:0;border-top:1px solid var(--line);background:var(--bg2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:space-around;height:64px;min-height:64px;padding:4px;align-items:center}
+html[data-ui="android"] #mdock .mdk{border-radius:999px;padding:4px}
+html[data-ui="android"] #mdock .mdk[data-s=launcher]{order:-1}
+
+/* ---- the pick changes the whole system, not the desktop -------------------------------------------
+   He asked for it in his own words: «واللي هختاره يعمل تغيير واختلاف كامل في النظام الواجهة والتاسك بار
+   والويندو والسيتنج والفيلس وكل البرامج». So each interface carries the density, the corner language
+   and the control shape of the system it is named after, through Settings and Files and into every
+   program's own controls. Only tokens and geometry: no colour is introduced, so the palette and the
+   theme he picked survive all seven. */
+
+/* Windows: dense, square, hairline separators, uppercase section labels, 32px controls */
+html[data-ui="windows"]{--r:4px}
+html[data-ui="windows"] .st3s{border-radius:6px;box-shadow:none}
+html[data-ui="windows"] .st3r{min-height:42px;padding:7px 12px;border-radius:0;border-bottom:1px solid var(--line)}
+html[data-ui="windows"] .st3h{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+html[data-ui="windows"] .aph{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+html[data-ui="windows"] .apphdr{min-height:40px;border-bottom:1px solid var(--line)}
+html[data-ui="windows"] .btn,html[data-ui="windows"] .tbtn{border-radius:4px;min-height:32px}
+html[data-ui="windows"] .inp{border-radius:4px;min-height:32px}
+html[data-ui="windows"] .ch3,html[data-ui="windows"] .br3,html[data-ui="windows"] .app{border-radius:4px}
+html[data-ui="windows"] .frow{min-height:34px;padding:4px 10px;gap:9px}
+/* A drive is a location, not a folder: it sits above the folder list with its own weight, and the hairline
+   under it separates what the machine has from what is inside it. */
+html[data-ui="windows"] .frow.drv{min-height:48px;border-bottom:1px solid var(--line)}
+html[data-ui="windows"] .frow.drv .nm b{font-weight:600;letter-spacing:.01em}
+/* ---- the three ORION looks: three answers to how a desktop holds its surfaces ---------------------
+   Measured before this block existed: all three set data-look=2 and differed only in window and dock
+   radius, so two of them were the same screen. Each rule below changes where something lives or what it
+   is made of, so no two of them can collapse into each other by changing a number. */
+
+/* Layers: surfaces are piled. A window is a stack - a second plane shows behind it, the title bar is the
+   shelf the planes sit under, and the dock is a shelf whose active tile is lifted out of the stack. */
+html[data-ui="layers"] .win{box-shadow:0 2px 0 -1px var(--line),0 12px 0 -6px var(--glass2),0 26px 60px rgba(0,0,0,.5)}
+html[data-ui="layers"] .win .tb{box-shadow:0 5px 0 -4px var(--line)}
+/* The tab hangs OUT of the window, above its top edge: a chip with the same 9px radius and 8% white
+   that the frame could not show while it sat inside the title bar at the same place as every other row. */
+html[data-ui="layers"] .win{overflow:visible}
+html[data-ui="layers"] .win .tb{overflow:visible}
+html[data-ui="layers"] .win .dots{position:absolute;top:-21px;inset-inline-end:14px;order:0;margin:0;background:var(--glass2);border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;padding:5px 9px;z-index:3}
+html[data-ui="layers"] #mdock{border-radius:20px 20px 0 0;box-shadow:0 -1px 0 var(--line),0 -14px 40px rgba(0,0,0,.35)}
+html[data-ui="layers"] #mdock .mdk.on{transform:translateY(-7px)}
+
+/* Floating: nothing is docked to an edge. The strip is a pill that sits over the focused window, the
+   controls float inside the window's own top corner, the window has a glow instead of an edge, and the
+   dock is a pill with no bar behind it. */
+html[data-ui="float"] .topbar{left:var(--pill-l,50%)!important;right:auto!important;width:auto!important;min-width:360px;max-width:72%;transform:translateX(-50%);margin-top:8px;border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-ui="float"] .win{border-radius:22px;box-shadow:0 0 0 1px var(--line),0 34px 80px rgba(0,0,0,.45)}
+html[data-ui="float"] .win .tb{background:none;border:0}
+/* Floating puts them at the leading edge, floating inside the window's own corner with a pill of their
+   own - the opposite corner and the opposite shape from the Layers tab, which is the point. */
+html[data-ui="float"] .win .dots{position:absolute;top:11px;inset-inline-start:14px;order:0;margin:0;background:var(--glass2);border:1px solid var(--line);border-radius:999px;padding:5px 9px;z-index:3}
+html[data-ui="float"] #mdock{border-radius:999px;border:1px solid var(--line);background:var(--glass2);box-shadow:0 14px 40px rgba(0,0,0,.4);margin-bottom:14px}
+
+/* Mix: Layers' fixed full-width strip with Floating's free windows, and the launcher moves off the bottom
+   edge to a vertical rail at the trailing edge - the one thing neither of the other two does. */
+html[data-ui="mix"] .win{border-radius:22px;box-shadow:0 0 0 1px var(--line),0 30px 70px rgba(0,0,0,.45)}
+/* The rail hangs below the strip, not through it: at top:50% it covered the strip's own trailing cluster,
+   and the dock's expand control was left floating on its own under the strip. */
+html[data-ui="mix"] #mdock{left:auto!important;right:10px!important;inset-inline-start:auto!important;inset-inline-end:10px!important;top:calc(var(--topbar,34px) + 14px)!important;bottom:auto!important;transform:none!important;flex-direction:column;align-items:center;width:66px!important;min-width:66px!important;max-width:66px!important;height:auto;max-height:calc(100vh - var(--topbar,34px) - 28px);border-radius:18px;padding:8px 6px}
+html[data-ui="mix"] #mdock .mdk.on{box-shadow:inset 2px 0 0 var(--ac)}
+/* Two things the frames showed that are not about the seven picks.
+
+   The Files list ended in a row cut through its middle. It already carries the "more below" mask, but with
+   the 28px ramp written for the settings rows, and a file row here is 66px: the row straddling the edge was
+   still half drawn, which reads as a broken window instead of a list that continues. The ramp is a full row
+   deep, which is what the mask was for in the first place.
+
+   The corner resize marks were painted at rest, so a still frame carried a grey chip over the last row.
+   A resize affordance belongs to the moment you are resizing: the drawn corner waits for hover or focus,
+   the 30px hit area stays where it was. */
+/* A settings tile is 52px tall, so the 28px ramp meant for a text row left the straddling tile half drawn. */
+#st3rows.fade-b{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 56px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 56px),transparent 100%)}
+#st3rows.fade-t{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px);mask-image:linear-gradient(to bottom,transparent 0,#000 28px)}
+#st3rows.fade-t.fade-b{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 56px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 56px),transparent 100%)}
+#fl.fade-b{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 66px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 66px),transparent 100%)}
+#fl.fade-t.fade-b{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 66px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 66px),transparent 100%)}
+/* opacity:0 on the ::after was not enough: the corner kept computing 0.7 at rest, which is the value the
+   base rule gives it, so the drawn mark was still in every still frame. The mark is drawn by its content
+   now - none at rest, restored on hover, on focus, or while the corner is being dragged - which does not
+   depend on a transition or on the cascade agreeing about a number. */
+.rz.br:after,.rz.bl:after{content:none}
+.win:hover .rz.br:after,.win:hover .rz.bl:after,.rz:active:after{content:""}
+/* The rail is 66px wide but the bar's groups keep their bottom-bar widths: the pins group stayed a 304px
+   row inside a 66px column and painted its app tiles out across the desktop to the left of the rail, which
+   is what read as desktop icons shoved to the trailing edge. Every group takes the rail's width, and the
+   pins stack instead of running sideways. Nothing is clipped - the rail is tall enough to hold them. */
+html[data-ui="mix"] #mdock.shell-bar>*{flex:0 0 auto;width:100%!important;min-width:0!important;max-width:100%!important;justify-content:center}
+html[data-ui="mix"] #mdock.shell-bar>.tb-start,html[data-ui="mix"] #mdock.shell-bar>.tb-pins,html[data-ui="mix"] #mdock.shell-bar>.tb-tasks{flex-direction:column;gap:6px}
+html[data-ui="mix"] #mdock.shell-bar>.tb-pins{overflow:visible;max-height:none}
+html[data-ui="mix"] #mdock.shell-bar>.tb-pins>.tb-pin{width:100%;justify-content:center;border-radius:12px}
+/* The rail shows every pinned app at once, so the bar's expand control has nothing left to expand. */
+html[data-ui="mix"] #mdock.shell-bar>.tb-pins>.tb-pin.more{display:none}
+
+html[data-ui="windows"] .frow .more{width:30px;height:30px;border-radius:4px}
+html[data-ui="windows"] .i-chip,html[data-ui="windows"] .i-tab{border-radius:4px}
+
+/* macOS: inset grouped cards, small-caps labels, 28px controls, very dense lists */
+html[data-ui="macos"]{--r:12px}
+html[data-ui="macos"] .st3s{border-radius:10px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+html[data-ui="macos"] .st3r{min-height:38px;padding:6px 14px;border-radius:0;border-bottom:1px solid var(--line)}
+html[data-ui="macos"] .st3r:last-child{border-bottom:0}
+html[data-ui="macos"] .st3h{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;color:var(--tx2);padding-inline-start:4px}
+html[data-ui="macos"] .aph{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:none}
+html[data-ui="macos"] .apphdr{min-height:44px}
+html[data-ui="macos"] .btn,html[data-ui="macos"] .tbtn{border-radius:6px;min-height:28px}
+html[data-ui="macos"] .inp{border-radius:6px;min-height:28px}
+html[data-ui="macos"] .ch3,html[data-ui="macos"] .br3,html[data-ui="macos"] .app{border-radius:8px}
+html[data-ui="macos"] .frow{min-height:28px;padding:2px 10px;gap:8px;border-bottom:0}
+html[data-ui="macos"] .frow .more{width:26px;height:26px;border-radius:6px}
+html[data-ui="macos"] .i-chip,html[data-ui="macos"] .i-tab{border-radius:999px}
+
+/* Linux: a flat headerband, hairline rows, an accent pill on the selected rail entry, 32px controls */
+html[data-ui="linux"]{--r:8px}
+html[data-ui="linux"] .st3s{border-radius:8px;background:var(--glass);box-shadow:none}
+html[data-ui="linux"] .st3r{min-height:44px;padding:8px 12px;border-radius:0;border-bottom:1px solid var(--line)}
+html[data-ui="linux"] .st3h{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:0;color:var(--tx2)}
+html[data-ui="linux"] .st3nav .on,html[data-ui="linux"] .st3nav [aria-current]{border-radius:999px}
+html[data-ui="linux"] .aph{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:0}
+html[data-ui="linux"] .apphdr{min-height:44px;border-bottom:1px solid var(--line)}
+html[data-ui="linux"] .btn,html[data-ui="linux"] .tbtn{border-radius:6px;min-height:32px}
+html[data-ui="linux"] .inp{border-radius:6px;min-height:32px}
+html[data-ui="linux"] .ch3,html[data-ui="linux"] .br3,html[data-ui="linux"] .app{border-radius:6px}
+html[data-ui="linux"] .frow{min-height:36px;padding:5px 11px;gap:10px}
+html[data-ui="linux"] .frow .more{width:32px;height:32px;border-radius:6px}
+html[data-ui="linux"] .i-chip,html[data-ui="linux"] .i-tab{border-radius:999px}
+
+/* Android: full-bleed, touch-sized rows, filled pills, no hairline between rows */
+html[data-ui="android"]{--r:16px}
+html[data-ui="android"] .st3s{border-radius:16px;background:var(--glass);box-shadow:none}
+html[data-ui="android"] .st3r{min-height:56px;padding:12px 16px;border-radius:0;border-bottom:0}
+html[data-ui="android"] .st3h{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.02em;color:var(--tx2)}
+html[data-ui="android"] .aph{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.02em}
+html[data-ui="android"] .apphdr{min-height:56px}
+html[data-ui="android"] .btn,html[data-ui="android"] .tbtn{border-radius:999px;min-height:40px;padding-inline:18px}
+html[data-ui="android"] .inp{border-radius:12px;min-height:44px}
+html[data-ui="android"] .ch3,html[data-ui="android"] .br3,html[data-ui="android"] .app{border-radius:999px}
+html[data-ui="android"] .frow{min-height:64px;padding:10px 16px;gap:14px;border-bottom:0}
+html[data-ui="android"] .frow .more{width:40px;height:40px;border-radius:999px}
+html[data-ui="android"] .i-chip,html[data-ui="android"] .i-tab{border-radius:999px}
+/* Hiding the nav left its 236px column standing with nothing in it but the search box, which reads as a
+   screen that failed to load. The categories are listed on this interface like the other six; the pane
+   beside them is what Android keeps full-bleed. */
+html[data-ui="android"] .st3nav{display:flex}
+
+/* The status cluster: battery, the connection kind and its state, at the trailing edge of whichever bar the
+   interface uses. Hidden where the system keeps those readings somewhere else, so nothing is shown twice. */
+.tbstat{display:flex;align-items:center;gap:10px;margin-inline-start:auto;padding-inline:10px 6px;color:var(--tx);flex:none}
+.tbstat .stt{display:flex;align-items:center;line-height:1}
+.tbstat .stt.off{opacity:.6}
+.tbstat .stt.unk{opacity:.6}
+html[data-ui="macos"] .tbstat,html[data-ui="linux"] .tbstat,html[data-ui="layers"] .tbstat,html[data-ui="float"] .tbstat,html[data-ui="mix"] .tbstat{display:none}
+html[data-ui="windows"] #mdock .tbstat{margin-inline-start:auto;border-inline-start:1px solid var(--line);padding-inline-start:10px;height:32px}
+html[data-ui="android"] #mdock .tbstat{margin-inline-start:auto;padding-inline-start:8px}
+
+/* The style grid clipped at 132px, which was two rows of the small chips. The seven tiles are taller than a
+   chip, so at that height the second row - the three looks he named - was cut in half and read as missing.
+   250px holds the two rows the seven need and leaves the twelve scrolling below them. */
+.apx2 .appresty{max-height:250px}
+@media(max-width:560px){.apx2 .appresty{max-height:none}}
+.tbstat .tclk2{display:none;font:400 12px/1 system-ui,sans-serif;color:var(--tx);white-space:nowrap;padding-inline-end:8px}
+html[data-ui="windows"] .tbstat .tclk2,html[data-ui="android"] .tbstat .tclk2{display:block}
+.appre.apprui{max-height:none}
+
+/* macOS and Linux keep ORION's widget cards and search field in the first pass, which made them read as our
+   desktop with their window frame - the thing a pick is supposed to stop being. Neither system puts floating
+   cards on the desktop, and neither puts a search field in its top strip: macOS has a menu bar (the focused
+   app's name leading, the status cluster and clock trailing) and GNOME has a top bar with the clock centred. */
+html[data-ui="macos"] #mxw,html[data-ui="macos"] .mxw,html[data-ui="macos"] .widget,
+html[data-ui="linux"] #mxw,html[data-ui="linux"] .mxw,html[data-ui="linux"] .widget{display:none}
+html[data-ui="macos"]{--topbar:28px}
+html[data-ui="macos"] .topbar #tbq{display:none}
+html[data-ui="macos"] .topbar{background:var(--glass2);border-bottom:1px solid var(--line);padding-inline:12px}
+html[data-ui="macos"] .topbar .ttl{font:600 12px/1 system-ui,sans-serif;color:var(--tx)}
+html[data-ui="linux"]{--topbar:30px}
+html[data-ui="linux"] .topbar #tbq{display:none}
+html[data-ui="linux"] .topbar{background:var(--bg2);border-bottom:1px solid var(--line);padding-inline:12px}
+/* the top strip's clock exists but is switched off globally; both of these systems put a clock up there */
+html[data-ui="macos"] #tclk,html[data-ui="linux"] #tclk{display:block!important;font:400 12px/1 system-ui,sans-serif;color:var(--tx)}
+
+/* The strips have to differ in shape, not in tone. macOS: the focused application's name leads, because on a
+   Mac the mark lives in the Dock and the leftmost thing on the menu bar is the app you are in. GNOME: the
+   clock is centred, with the workspace label leading and the status cluster trailing. */
+html[data-ui="macos"] .topbar #tl{display:none}
+html[data-ui="macos"] .topbar .l{gap:2px}
+/* The title element in the top strip is display:none by default - it is the launcher's label, not the strip's.
+   On a Mac the strip's leading item IS the app's name, so it has to be shown, and shown in bold. */
+/* The shell injects '#tbar #tt{display:none!important}' at runtime; two ids beat one id plus a class even
+   when both are important, so this selector carries the id of the strip as well. */
+html[data-ui="macos"] #tbar #tt{display:block!important;font:700 12px/1 system-ui,sans-serif;color:var(--tx)}
+html[data-ui="linux"] .topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+html[data-ui="linux"] .topbar .l{grid-column:1;justify-self:start}
+html[data-ui="linux"] .topbar #tclk{grid-column:2;justify-self:center}
+html[data-ui="linux"] .topbar .r{grid-column:3;justify-self:end}
+html[data-ui="linux"] .topbar #tl{display:none}
+html[data-ui="linux"] .topbar .bname{display:block;font:600 12px/1 system-ui,sans-serif;letter-spacing:.02em;margin-inline-start:0;color:var(--tx)}
+html[data-ui="macos"] .menubar{display:flex;align-items:center;gap:2px;margin-inline-start:10px}
+.mbm{background:none;border:0;color:var(--tx);font:400 12px/1 system-ui,sans-serif;padding:3px 8px;border-radius:5px;cursor:pointer}
+.mbm:hover{background:var(--chip-bg)}
+html[data-ui="macos"].ui-menuon #tbar #tt{display:none!important}
+html[data-ui="macos"] .menubar .mbm:first-child{font-weight:700}
+/* In-window placements: Windows puts the menus in a strip under the title bar, GNOME puts one hamburger at
+   the trailing edge of the window header. Same buttons, same popover. */
+/* It measured 560x23 at y=218 - present, visible, and read as a stray word below the toolbar. order:-1 puts it
+   directly under the title bar where a Windows program keeps its menus, and the label gets an affordance so it
+   reads as something to click rather than as a caption. */
+html[data-ui="windows"] .win .wb>.menubar{display:flex;align-items:center;gap:2px;padding:3px 8px;border-bottom:1px solid var(--line);background:var(--bg2);flex:none;order:-1;grid-row:1}
+html[data-ui="windows"] .win .wb>.menubar .mbm:after{content:'\25BE';font-size:8px;opacity:.7;margin-inline-start:6px}
+html[data-ui="windows"] .win .wb>.menubar .mbm:hover{background:var(--chip-bg)}
+html[data-ui="windows"] .win .wb>.menubar .mbm{border-radius:3px;padding:3px 9px}
+html[data-ui="linux"] .win .tb>.menubar{display:flex;align-items:center;margin-inline-start:8px}
+html[data-ui="linux"] .win .tb>.menubar .mbm{width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:6px;background:var(--chip-bg);box-shadow:inset 0 0 0 1px var(--chip-line);font-size:0}
+html[data-ui="linux"] .win .tb>.menubar .mbm:before{content:'\2630';font-size:13px}
+/* With no program focused and no menus up, the macOS strip still names the system, the way a Mac names the
+   Finder. It is a static label shown by CSS, so an idle frame writes nothing. */
+html[data-ui="macos"] #tbar .bname{display:none}
+/* The focused app's name is the one leading word, and it comes from the window's own title (.ttl), not from a
+   fixed ORION label: with About focused the strip read "About ORION  ORION" because the generic label came back
+   whenever the app published no menus. The name is never duplicated - when the menu control carries it, the
+   plain title steps aside. */
+html[data-ui="macos"] #tbar .ttl{font:700 12px/1 system-ui,sans-serif;letter-spacing:0;margin-inline-start:6px;color:var(--tx)}
+html[data-ui="macos"] #tbar .l:has(#tbarmenu:not([hidden])) .ttl{display:none!important}
+/* The name is hidden while the menu control is up, decided by the DOM itself rather than by a class a script
+   has to remember to toggle: :has() reads whether the host is visible. The class-based version left "Files ORION"
+   on the strip when the two disagreed. */
+html[data-ui="macos"] #tbar .l:has(#tbarmenu:not([hidden])) .bname{display:none!important}
 </style>
 <style id="inner1">
 /* Files at phone width: five controls and the location shared one row, so the location shrank to

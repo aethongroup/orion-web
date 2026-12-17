@@ -1739,6 +1739,13 @@
    "evidence": "deployment 26b236f0-8e3a-496d-9f50-4b4d05d5c712 from run 50069164408 at commit 5130c8c9e91f, read from the host",
    "at": "2026-12-17T13:55:02.544Z",
    "proved_at": "2026-12-17T14:04:51.318Z"
+  },
+  {
+   "n": 654,
+   "build": "03e4cbd2d11a",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-17T14:23:17.657Z"
   }
  ]
 }

@@ -198,6 +198,13 @@ _attempt=1
 # reads the tree and must write nothing, because the skip branch has no commit to carry a write; the skip
 # branch checks that the tree is still the tree after this returns.
 prepare_and_gate() {
+# THE WRITE MODE, AND ONLY IN PREPARE. These three generators write deployed paths, so they run on the call
+# before the stamp and never on the call after it: that call sets GATES_ONLY=1 and verifies without writing.
+# On 2026-12-17 the second call re-ran lang_index.py and provenance --index after the stamp, changed
+# lang/index.json, and check-build-id then graded a tree that had moved under it - run 49957866356 derived
+# 6f34f1b757c5 against a 29a2a055032d stamp, with the workflow's own tree-hash step naming lang/index.json
+# as the file that moved. A gate that writes to the tree it grades can never be right about it.
+if [ "${GATES_ONLY:-0}" != "1" ]; then
 python3 tools/lang_index.py
 # per-string provenance: fails the ship when a string has no record of who wrote it, then merges the
 # per-language summary the picker labels a language from into lang/index.json
@@ -208,6 +215,7 @@ python3 tools/provenance.py --lang-dir lang --index lang/index.json \
 # it that has no origin fails the ship above, and it is rewritten only when a cell in it gets recorded, which
 # the ship then commits with the stamp.
 node tools/files-list.mjs
+fi
 # Every copy of the build id held equal to a fresh derivation from the tree: version.json, build.json, the
 # page's meta tag, the service worker's cache name and the manifest. The id is the content hash, so a
 # stale copy is a report quoting the wrong tree. It runs here, after the manifest, because the manifest
@@ -453,7 +461,18 @@ fi
 if [ "$STAMP_RC" != "0" ]; then
   exit "$STAMP_RC"
 fi
-prepare_and_gate
+GATES_ONLY=1 prepare_and_gate
+# Nothing wrote a deployed path while the gates ran. That is a measurement, not a promise: the same hash of
+# every deployed path as the moment the stamp finished, taken again after the gates, so a generator that
+# creeps back in here is named by file instead of being found later as a build id that disagrees with itself.
+if [ "$STAMP_RC" = "0" ]; then
+  node tools/ci/tree-hashes.mjs > /tmp/ship-after-gates.txt
+  if ! diff -q /tmp/ship-post-stamp.txt /tmp/ship-after-gates.txt >/dev/null; then
+    echo "FAIL: a deployed path changed while the gates ran, after the stamp, so the id no longer describes this tree:" >&2
+    diff -u /tmp/ship-post-stamp.txt /tmp/ship-after-gates.txt | grep -E '^[+-][0-9a-f]{64} ' | head -20 >&2
+    exit 1
+  fi
+fi
 # The build commit is made HERE, after the stamp and the gates, so the commit the upload names is the
 # commit that contains the stamped tree. It used to be made before the stamp, which meant the uploaded
 # bytes were never the committed bytes: a killed run left a stamped tree behind, the next run's commit

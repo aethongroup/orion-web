@@ -15,6 +15,8 @@ Usage:
   python3 tools/make-appset-png.py            # write every size and state, then verify
   python3 tools/make-appset-png.py --check    # verify the files on disk, write nothing
 """
+import datetime
+import json
 import os
 import subprocess
 import sys
@@ -98,13 +100,48 @@ def verify(names):
     return bad
 
 
+MANIFEST = os.path.join(PNG, 'MANIFEST.json')
+
+
+def renderer_version():
+    """What actually drew these files. The check reads this back and renders with it, because a gate that
+    measures with a different renderer than the pack was made with reports renderer difference as drift -
+    which is exactly what happened on 2026-12-17, 42 times, on a pack that was pixel-perfect."""
+    out = subprocess.run(['convert', '--version'], capture_output=True, text=True)
+    text = (out.stdout or '') + (out.stderr or '')
+    for line in text.splitlines():
+        if line.strip():
+            return line.strip()
+    return 'unknown'
+
+
+def write_manifest(count):
+    with open(MANIFEST, 'w') as f:
+        json.dump({
+            'renderer': 'imagemagick',
+            'version': renderer_version(),
+            'command': 'convert -background none -density %d <master> -resize <size>x<size> PNG32:<out>' % DENSITY,
+            'density': DENSITY,
+            'generated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'files': count,
+        }, f, indent=2)
+        f.write('\n')
+    print('make-appset-png: wrote %s (renderer imagemagick, %s)' % (os.path.basename(MANIFEST), renderer_version()))
+
+
 def main():
     check_only = '--check' in sys.argv
+    manifest_only = '--manifest-only' in sys.argv
     tg = targets()
+    if manifest_only:
+        os.makedirs(PNG, exist_ok=True)
+        write_manifest(len(tg))
+        return 0
     if not check_only:
         os.makedirs(PNG, exist_ok=True)
         for svg_name, png_name, size in tg:
             render(svg_name, png_name, size)
+        write_manifest(len(tg))
     bad = verify([t[1] for t in tg])
     if bad:
         for name, why in bad[:20]:

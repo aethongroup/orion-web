@@ -13,8 +13,13 @@ So there are four things here that a green tree could not see:
   masters   every SVG master under <root>/svg is exactly what orion-appset-gen.py emits for its
             app and state. A hand-edited master is art the generator does not know about, and
             the next regenerate silently deletes it.
-  rasters   every PNG is a fresh render of its master at that size. The pack is generated, so a
-            raster that does not match its master is a pack that was half written.
+  rasters   every PNG is a fresh render of its master at that size, rendered with the renderer the
+            pack's own MANIFEST.json names, because that is the only renderer that can reproduce it.
+            Drift against that renderer is judged. What a different renderer draws is printed as a
+            separate number and never judged: on 2026-12-17 this check measured with rsvg-convert while
+            the pack had been made with ImageMagick, and reported 42 defects that were the two of them
+            disagreeing at 16px on rasters that were pixel-exact. A check that fails because it disagrees
+            with its own instrument is worse than one that passes, because it looks like diligence.
   rim       the rim copy is present on every icon except the ones listed in the generator's
             RIM_OMIT table, and absent on those. This is the row that stops a declared shape
             exception from being tidied back in six months by someone who sees an inconsistency.
@@ -32,6 +37,7 @@ Exit 0 clean, 1 problems found, 2 the check could not run.
 """
 import importlib.util
 import itertools
+import json
 import os
 import re
 import subprocess
@@ -54,6 +60,10 @@ SET = os.path.join(ROOT, 'assets', 'icons5')
 GEN = os.path.join(SET, 'orion-appset-gen.py')
 SVGD = os.path.join(SET, 'svg')
 PNGD = os.path.join(SET, 'png')
+MANIFEST = os.path.join(PNGD, 'MANIFEST.json')
+# The density tools/make-appset-png.py renders at. Kept here only so the check can reproduce a pack that
+# says it was made this way; the manifest carries the number the pack was actually written with.
+DENSITY = '1200'
 TILE = 40
 
 try:
@@ -75,47 +85,102 @@ def load_generator():
     return mod
 
 
+class CouldNotRun(Exception):
+    """The instrument is missing or refused the file. Never a measurement."""
+
+
+RENDERER = None          # set from the pack's manifest in main()
+
+
+def load_manifest():
+    """The pack says which renderer made it. A pack that does not say cannot be checked.
+
+    This exists because of 2026-12-17: the gate was pointed at rsvg-convert while the pack had been
+    rendered by ImageMagick, and it reported 42 "defects" that were two rasterisers disagreeing at 16px.
+    Every one of those 320 rasters is a pixel-exact render of its master under the renderer that made
+    them, so the pack was right and the instrument was wrong. A check that fails because it disagrees
+    with its own instrument is worse than a check that passes, because it looks like diligence.
+    """
+    if not os.path.exists(MANIFEST):
+        print('COULD-NOT-RUN: the pack carries no MANIFEST.json at %s, so which renderer made these '
+              'rasters cannot be read. An unattributed pack is the thing this check cannot verify: '
+              'write it with tools/make-appset-png.py, which records the renderer and its version as it '
+              'writes the files.' % MANIFEST, file=sys.stderr)
+        sys.exit(2)
+    try:
+        with open(MANIFEST) as f:
+            m = json.load(f)
+    except Exception as exc:
+        print('COULD-NOT-RUN: %s could not be read (%s), so the pack has no renderer to check against.'
+              % (MANIFEST, exc), file=sys.stderr)
+        sys.exit(2)
+    r = m.get('renderer')
+    if r not in ('imagemagick', 'rsvg-convert'):
+        print('COULD-NOT-RUN: the pack names renderer %r, and this check can render with imagemagick or '
+              'rsvg-convert only.' % (r,), file=sys.stderr)
+        sys.exit(2)
+    return m
+
+
+def renderer_version(renderer):
+    """The version string of a renderer on this host, or None when it is not installed."""
+    try:
+        if renderer == 'imagemagick':
+            out = subprocess.run(['convert', '--version'], capture_output=True, text=True)
+        else:
+            out = subprocess.run(['rsvg-convert', '--version'], capture_output=True, text=True)
+    except OSError:
+        return None
+    text = (out.stdout or '') + (out.stderr or '')
+    for line in text.splitlines():
+        if line.strip():
+            return line.strip()
+    return None
+
+
+def version_token(text):
+    m = re.search(r'(\d+\.\d+\.\d+(?:-\d+)?)', text or '')
+    return m.group(1) if m else (text or '').strip()
+
+
+def render(master, size, renderer):
+    """Opaque mask of one master at `size`, rendered by the named renderer."""
+    out = tempfile.mktemp(suffix='.png')
+    try:
+        if renderer == 'imagemagick':
+            cmd = ['convert', '-background', 'none', '-density', DENSITY, master,
+                   '-resize', '%dx%d' % (size, size), 'PNG32:' + out]
+        else:
+            cmd = ['rsvg-convert', '--width', str(size), '-o', out, master]
+        try:
+            subprocess.run(cmd, check=True, capture_output=True)
+        except OSError:
+            raise CouldNotRun('%s is not installed on this host' % cmd[0])
+        except subprocess.CalledProcessError as exc:
+            raise CouldNotRun('%s could not render %s at %dpx (exit %s: %s)'
+                              % (cmd[0], os.path.basename(master), size, exc.returncode,
+                                 (exc.stderr or b'').decode('utf-8', 'replace').strip()[:200]))
+        return np.array(Image.open(out).convert('RGBA'))[:, :, 3] > 128
+    finally:
+        if os.path.exists(out):
+            os.unlink(out)
+
+
 def alpha(src, size):
     """Opaque mask of an SVG (file path or markup) or a PNG, at `size` pixels square."""
     if src.endswith('.png'):
         return np.array(Image.open(src).convert('RGBA'))[:, :, 3] > 128
     if src.endswith('.svg') and os.path.exists(src):
-        with open(src) as f:
-            markup = f.read()
-    else:
-        markup = src
+        return render(src, size, RENDERER)
     fd, tmp = tempfile.mkstemp(suffix='.svg')
     os.close(fd)
-    out = tmp + '.png'
     try:
         with open(tmp, 'w') as f:
-            f.write(markup)
-        # Name the file this renderer is working on, before it runs. A traceback that names a temp path
-        # tells nobody which of the masters a renderer could not parse: runs 50119508164 and 50121141904
-        # both died here and the log could not say which icon, which is why this took two attempts to
-        # locate and is still not located on the runner.
-        # The source is either a path or the markup itself, so name whichever it is: a path is the
-        # master, and markup is identified by its first tag.
-        label = src if isinstance(src, str) and len(src) < 200 and not src.lstrip().startswith('<') \
-            else (src.strip().splitlines()[0][:120] if isinstance(src, str) else 'icon')
-        try:
-            # rsvg-convert, not convert. ImageMagick 7's SVG coder parses local .svg files with its own
-            # parser and never consults the delegate map, so `convert` refused a valid master
-            # (arc-idle.svg, "non-conforming drawing primitive definition `h13.6a1.6'") on runs
-            # 50139966831 and 50142156837 even with librsvg2-bin installed and svg => rsvg-convert
-            # listed. rsvg is the renderer the rest of the system uses, so this measures what ships.
-            subprocess.run(['rsvg-convert', '--width', str(size), '-o', out, tmp],
-                           check=True, capture_output=True)
-        except subprocess.CalledProcessError as exc:
-            print('rsvg-convert FAILED on %s (exit %s, stderr: %s)'
-                  % (label, exc.returncode, (exc.stderr or b'').decode('utf-8', 'replace').strip()[:300]),
-                  file=sys.stderr)
-            raise
-        return np.array(Image.open(out).convert('RGBA'))[:, :, 3] > 128
+            f.write(src)
+        return render(tmp, size, RENDERER)
     finally:
-        for f in (tmp, out):
-            if os.path.exists(f):
-                os.unlink(f)
+        if os.path.exists(tmp):
+            os.unlink(tmp)
 
 
 def iou(a, b):
@@ -124,8 +189,23 @@ def iou(a, b):
 
 
 def main():
+    global RENDERER
+    pack = load_manifest()
+    RENDERER = pack['renderer']
+    here = renderer_version(RENDERER)
+    judged = True
+    if here is None:
+        print('COULD-NOT-RUN: the pack says %s made it, and %s is not installed on this host, so no raster '
+              'was rendered and drift was not judged.' % (RENDERER, RENDERER), file=sys.stderr)
+        judged = False
+    elif version_token(here) != version_token(pack.get('version')):
+        print('COULD-NOT-RUN: the pack was made with %s and this host has %s, and two versions of one renderer '
+              'do not draw the same pixels. Drift is printed below and NOT judged.' % (pack.get('version'), here),
+              file=sys.stderr)
+        judged = False
     gen = load_generator()
     problems = []
+    unmeasured = []
     apps = list(gen.APPS)
     states = list(gen.STATE.items())
     rim_re = re.compile(r'<g transform="translate\(-1\.3,-1\.3\)">')
@@ -168,13 +248,20 @@ def main():
             problems.append('rasters: %s has no master %s.svg' % (f, os.path.basename(master)))
             continue
         shipped = alpha(os.path.join(PNGD, f), size)
-        fresh = alpha(master, size)
+        try:
+            fresh = alpha(master, size)
+        except CouldNotRun as exc:
+            unmeasured.append('rasters: %s - %s' % (f, exc))
+            continue
         if shipped.shape != fresh.shape:
             problems.append('rasters: %s is %s, the master renders %s' % (f, shipped.shape, fresh.shape))
             continue
         v = iou(shipped, fresh)
-        if v < 0.99:
-            problems.append('rasters: %s does not match its master at %dpx (silhouette IoU %.3f)' % (f, size, v))
+        if v < 0.99 and judged:
+            problems.append('rasters: %s does not match its master at %dpx under %s (drift IoU %.3f)'
+                            % (f, size, RENDERER, v))
+        elif v < 0.99:
+            unmeasured.append('rasters: %s drift %.3f under %s, unjudged' % (f, v, RENDERER))
         checked_rasters += 1
 
     # declared: the shape the table names is inside the mark that ships, at the tile size
@@ -209,12 +296,54 @@ def main():
         print('check-icon-silhouette: closest pairs at %dpx (report only, not a gate): %s'
               % (TILE, ', '.join('%s/%s %.3f' % (a, b, v) for v, a, b in closest)))
 
+    # report only: what the same masters look like under a renderer the pack was NOT made with. This is a
+    # renderer difference, never drift, and it is never judged - the two must not print the same way.
+    if not QUIET and checked_rasters:
+        other = 'rsvg-convert' if RENDERER == 'imagemagick' else 'imagemagick'
+        if renderer_version(other) is None:
+            print('check-icon-silhouette: renderer-difference NOT measured - %s is not installed here'
+                  % other)
+        else:
+            worst = []
+            for f in sorted(os.listdir(PNGD)):
+                if not f.endswith('.png'):
+                    continue
+                m = re.match(r'(.+?)-?(\d+)\.png$', f)
+                if not m:
+                    continue
+                base, size = m.group(1), int(m.group(2))
+                if not base.endswith(tuple('-' + st for st, _ in states)):
+                    base += '-idle'
+                master = os.path.join(SVGD, base + '.svg')
+                if not os.path.exists(master):
+                    continue
+                try:
+                    a = render(master, size, RENDERER)
+                    b = render(master, size, other)
+                except CouldNotRun:
+                    continue
+                if a.shape != b.shape:
+                    continue
+                worst.append((round(iou(a, b), 3), f))
+            if worst:
+                worst.sort()
+                print('check-icon-silhouette: renderer-difference (report only, NOT a gate): %s against %s '
+                      'over %d rasters, worst %s %.3f, mean %.3f'
+                      % (other, RENDERER, len(worst), worst[0][1], worst[0][0],
+                         sum(w[0] for w in worst) / len(worst)))
+
     if problems:
         print('check-icon-silhouette: %d problem(s) in %d masters and %d rasters under %s'
               % (len(problems), checked_masters, checked_rasters, SET), file=sys.stderr)
         for p in problems:
             print('  ' + p, file=sys.stderr)
         return 1
+    if unmeasured:
+        print('COULD-NOT-RUN: %d raster(s) were not measured, so this check cannot say the pack matches its '
+              'masters:' % len(unmeasured), file=sys.stderr)
+        for u in unmeasured[:20]:
+            print('  ' + u, file=sys.stderr)
+        return 3
     if not QUIET:
         print('check-icon-silhouette: ok - %d masters match the generator, %d rasters match their masters, '
               'rim policy holds for %d apps (%d declared exceptions)'

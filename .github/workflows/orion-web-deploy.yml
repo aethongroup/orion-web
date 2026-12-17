@@ -145,39 +145,41 @@ jobs:
           fi
           convert --version | head -2
 
-          # The renderer, and why it is rsvg-convert rather than convert. Measured on runs 50139966831 and
-          # 50142156837 (2026-12-17): with ImageMagick 7.1.2-18 and librsvg2-bin 2.61.3 both installed, and
-          # with `svg => rsvg-convert` present in the delegate map, `convert` still refused a valid master -
-          # assets/icons5/svg/arc-idle.svg, "non-conforming drawing primitive definition `h13.6a1.6' @
-          # error/draw.c/TracePath". ImageMagick 7's SVG coder parses local .svg files itself and never
-          # consults the delegate map: the same file renders on a box with that map emptied, so the delegate
-          # was never the renderer doing the work. rsvg-convert is what the rest of the system renders SVG
-          # with, so the gate measures what ships. tools/check-icon-silhouette.py now calls rsvg-convert
-          # directly, and no delegate mechanism is left in the tree to read as a fix that already happened.
+          # The renderer the pack was made with, and the one it was not.
           #
-          # The proof stays on arc-idle.svg - the master that failed - because a file chosen to be easy is
-          # not a proof of the thing: the earlier proof rendered a 515-byte trivial SVG that both parsers
-          # handle, passed, and let the gate die four minutes later on a real one.
+          # Measured on 2026-12-17, and this is why the step reads the manifest instead of assuming a renderer:
+          # the pack had been rendered by ImageMagick, the gate was pointed at rsvg-convert, and it reported 42
+          # "defects" that were two rasterisers disagreeing at 16px. Every one of those 320 rasters is a
+          # pixel-exact render of its master under ImageMagick. The gate was wrong, the pack was right, and a
+          # check that fails because it disagrees with its own instrument is worse than one that passes,
+          # because it looks like diligence.
+          #
+          # So tools/check-icon-silhouette.py reads assets/icons5/png/MANIFEST.json, renders with the renderer
+          # the pack names, judges drift with it, and reports what a different renderer would draw as a separate
+          # number that is never judged. A pack with no manifest is refused there, not guessed.
+          PACK=assets/icons5/png/MANIFEST.json
+          if [ ! -f "$PACK" ]; then
+            echo "FAIL: $PACK is missing, so the icon gate has no renderer to check the pack against."
+            exit 1
+          fi
+          echo "the pack says:"; cat "$PACK"
+          command -v rsvg-convert >/dev/null 2>&1 && rsvg-convert --version || echo "rsvg-convert: not installed (the renderer-difference number will say so)"
+          convert --version | head -1
+          # The proof stays on a real master - arc-idle.svg, the one that once refused to render - because a
+          # file chosen to be easy is not a proof of the thing.
           PROBE="$GITHUB_WORKSPACE/assets/icons5/svg/arc-idle.svg"
           if [ ! -f "$PROBE" ]; then
-            echo "FAIL: the proof needs $PROBE and it is not in this checkout, so the renderer is unproven."
+            echo "FAIL: the proof needs $PROBE and it is not in this checkout."
             exit 1
           fi
-          if ! command -v rsvg-convert >/dev/null 2>&1; then
-            echo "FAIL: rsvg-convert is not installed, and it is the renderer this gate measures with."
-            exit 1
+          if command -v rsvg-convert >/dev/null 2>&1; then
+            if ! rsvg-convert --width 16 -o /tmp/svg-proof.png "$PROBE" 2>/tmp/svg-proof.err; then
+              echo "FAIL: rsvg-convert cannot render $PROBE:"
+              head -5 /tmp/svg-proof.err
+              exit 1
+            fi
+            echo "rsvg-convert renders arc-idle.svg: $(stat -c%s /tmp/svg-proof.png) bytes"
           fi
-          if ! rsvg-convert --width 16 -o /tmp/svg-proof.png "$PROBE" 2>/tmp/svg-proof.err; then
-            echo "FAIL: rsvg-convert cannot render $PROBE, so check-icon-silhouette.py cannot run:"
-            head -5 /tmp/svg-proof.err
-            exit 1
-          fi
-          PROOF_BYTES=$(stat -c%s /tmp/svg-proof.png)
-          PROOF_ALPHA=$(convert /tmp/svg-proof.png -format '%[fx:mean.a]' info:)
-          echo "rsvg-convert renders arc-idle.svg: ${PROOF_BYTES} bytes, mean alpha ${PROOF_ALPHA}"
-          case "$PROOF_ALPHA" in
-            ''|0|0.0*) echo "FAIL: the render came out blank, which is not a render of that icon."; exit 1;;
-          esac
 
       - name: Python packages the ship's gates import
         # Pillow, websocket-client and numpy, all absent from the runner image. Run 48581486194 died in

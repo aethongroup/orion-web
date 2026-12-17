@@ -1,0 +1,8 @@
+{
+  "renderer": "imagemagick",
+  "version": "Version: ImageMagick 7.1.2-36 Q16-HDRI x86_64 983df25e4:20261116 https://imagemagick.org",
+  "command": "convert -background none -density 1200 <master> -resize <size>x<size> PNG32:<out>",
+  "density": 1200,
+  "generated": "2026-12-17T20:07:35Z",
+  "files": 320
+}

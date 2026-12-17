@@ -522,6 +522,17 @@ if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
   export CLOUDFLARE_API_TOKEN="$(cat /home/sandbox/.vault/cloudflare-pages-token-aethon-pages-deploy-b80b35/password)"
 fi
 export CLOUDFLARE_ACCOUNT_ID=958e5017e0e74e6858938ea978382ae9
+# What is about to be uploaded, hashed before the upload. The proof that follows compares the host
+# against THIS, not against the tree as it is two minutes later: on 2026-12-17 the record push was
+# rejected, its rebase pulled another lane's README into the working tree after the upload, and
+# verify-live then hashed a file the deployment never carried.
+UPLOAD_COMMIT=$(git rev-parse HEAD)
+# Not /tmp: a manifest that vanishes between the upload and the proof turns the proof back into a tree
+# walk without saying so. RUNNER_TEMP lives as long as the job, is outside the tree (so it is never
+# uploaded), and if it is gone verify-live refuses rather than falls back.
+UPLOAD_MANIFEST="${RUNNER_TEMP:-/tmp}/orion-upload-manifest.txt"
+node tools/verify-live.mjs --write-manifest "$UPLOAD_MANIFEST"
+test -s "$UPLOAD_MANIFEST" || { echo "ship: the upload manifest was not written to $UPLOAD_MANIFEST, so the proof that follows would have nothing to compare against - refusing to upload" >&2; exit 1; }
 if [ "$COMMIT_DIRTY" = "1" ]; then
   OUT=$(npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" --commit-dirty=true 2>&1)
 else
@@ -578,9 +589,25 @@ beat "uploaded $DEPLOY, verifying"
 # message names what was expected and what was seen at the last attempt (verify-live already prints both
 # digests per file). Bounded, never endless: eight attempts, fifteen seconds apart, about two minutes.
 VERIFY_TRIES=8
+# Rule 3, the cheap half: nothing may move the tree after the last upload. The record push above can be
+# rejected, and commit-record.sh answers a rejection with a rebase of this very working tree, so the tree
+# that gets proved can be a tree nobody uploaded. Measured here rather than argued: re-hash the tree and
+# compare with the manifest written before the upload. The record line lives under tools/, which this
+# walk skips, so the record commit itself does not trip this - only a file that would have been published
+# differently does.
+PRE_VERIFY_MANIFEST="${RUNNER_TEMP:-/tmp}/orion-pre-verify-manifest.txt"
+node tools/verify-live.mjs --write-manifest "$PRE_VERIFY_MANIFEST"
+if ! diff -q "$UPLOAD_MANIFEST" "$PRE_VERIFY_MANIFEST" >/dev/null 2>&1; then
+  echo "FAIL: the tree moved between the upload and the proof. Uploaded from commit $UPLOAD_COMMIT; HEAD is $(git rev-parse HEAD) now." >&2
+  echo "FAIL: the bytes that are live are the uploaded ones, so a proof against this tree would be a statement about bytes nobody published. The files that changed after the upload:" >&2
+  diff "$UPLOAD_MANIFEST" "$PRE_VERIFY_MANIFEST" | grep -E '^[<>]' | head -10 >&2 || true
+  echo "FAIL: nothing is retried here - the eight attempts below could not have succeeded, and a retry that cannot succeed is a minute of noise over a fact already measured." >&2
+  beat "failed: the tree moved after the upload"
+  exit 1
+fi
 _vattempt=1
 while :; do
-  if node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev; then
+  if node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev --manifest "$UPLOAD_MANIFEST"; then
     [ "$_vattempt" -gt 1 ] && echo "verify-live: passed on attempt $_vattempt of $VERIFY_TRIES"
     break
   fi
@@ -669,7 +696,10 @@ if [ "${SKIP_STAMP:-0}" = "1" ]; then
   # exact thing the stamping branch's tag comment forbids. $COMMIT was read at the top of this branch, before
   # the record, and is the commit whose tree these bytes came from.
   if git tag "$TAG_SKIP" "$COMMIT" 2>/dev/null && git push "$SHIP_REMOTE" "refs/tags/$TAG_SKIP"; then
-    echo "ship: tagged $TAG_SKIP at ${COMMIT:0:12}, the commit these bytes were deployed from, not at the record commit HEAD now points at"
+    # ${COMMIT:0:12} is a bash substring and this script is #!/bin/sh: on 2026-12-17 run 49951770001 wrote the
+    # tag, then died here with "Bad substitution" and reported a red over a deploy that had landed, been proved
+    # and been recorded. printf is the portable way to say the same thing.
+    echo "ship: tagged $TAG_SKIP at $(printf '%.12s' "$COMMIT"), the commit these bytes were deployed from, not at the record commit HEAD now points at"
     beat "done: deployed unchanged bytes, and named them"
     exit 0
   fi
@@ -684,7 +714,7 @@ else
   # tag, so HEAD at this point is a commit whose only difference from the build is a record line. A tag is the
   # identity of the tree: pointing it at the record commit would say these bytes are the build when the build
   # is one commit behind, and the next person to build from that tag would get something that never shipped.
-  git tag "$TAG" "$COMMIT" && echo "ship: tagged $TAG at the build commit ${COMMIT:0:12}, not at the record commit HEAD now points at"
+  git tag "$TAG" "$COMMIT" && echo "ship: tagged $TAG at the build commit $(printf '%.12s' "$COMMIT"), not at the record commit HEAD now points at"
 fi
 # The push is part of the ship, not a step after it. A tag that records which build shipped and is
 # thrown away with the runner is not a record, and a push left to the caller is a step that can be

@@ -10,7 +10,7 @@
 //     happens to have the same index.html, the check passed against the old bytes.
 // So: hash every published file against the deployment URL this run created, then against the
 // alias, and fail loudly on any difference.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,7 +22,7 @@ const args = process.argv.slice(2);
    --selftest; that script implements --self-test, ignored the flag it did not know, and ran the live audit inside the
    step whose whole job was to prove the instrument's own cases. A silent ignore turns a mistyped gate into the thing
    it was supposed to check, and it exits 0 while doing it. */
-const KNOWN_FLAGS = new Set(['--deploy', '--prod', '--selftest']);
+const KNOWN_FLAGS = new Set(['--deploy', '--prod', '--selftest', '--manifest', '--write-manifest']);
 const unknownFlags = process.argv.slice(2).filter((a) => a.startsWith('--') && !KNOWN_FLAGS.has(a.split('=')[0]));
 if (unknownFlags.length) {
   console.error(`${process.argv[1].split('/').pop()}: unknown flag(s): ${unknownFlags.join(', ')}. This script knows ${[...KNOWN_FLAGS].join(', ')}.`);
@@ -37,7 +37,7 @@ const build = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8')).build
 
 // functions/ becomes a Worker at the edge: there is no static file at its path to hash.
 const skip = new Set(['tools', '.git', 'functions']);
-const files = [];
+let files = [];
 (function walk(dir) {
   for (const name of readdirSync(dir)) {
     if (skip.has(name) || name.startsWith('.')) continue;
@@ -49,6 +49,46 @@ const files = [];
   }
 })(root);
 
+// THE PROOF HAS TO BE ABOUT THE BYTES THAT WERE UPLOADED, NOT ABOUT THE TREE AS IT IS NOW. On 2026-12-17
+// run 49948851779 uploaded one tree and then proved a different one: the record push was rejected, its
+// rebase pulled another lane's README into the working tree, and this script - which read the tree at
+// proof time - hashed a file the deployment never carried. The deployment held the old README, the tree
+// held the new one, and the run spent eight attempts proving something that could not be true, against
+// bytes that were not the ones published.
+//
+// So the ship writes a manifest at the upload (--write-manifest, hashes of the tree it is about to
+// upload) and the proof compares the host against that manifest (--manifest). A file the manifest does
+// not list is not proved, which is correct: it was not uploaded.
+const manifestPath = argOf('--manifest');
+const writeManifest = argOf('--write-manifest');
+if (writeManifest) {
+  const lines = files.slice().sort().map((f) => sha(readFileSync(join(root, f))) + ' ' + f);
+  writeFileSync(writeManifest, lines.join('\n') + '\n');
+  console.log('verify-live: wrote the upload manifest for ' + files.length + ' file(s) to ' + writeManifest);
+  process.exit(0);
+}
+let wanted = null;
+if (manifestPath) {
+  // An unreadable manifest is a FAILED PROOF, never a quiet fall back to the tree walk: a proof that
+  // degrades to the weaker method still prints "ok", and the log then says verified about bytes that
+  // were never compared with what was uploaded.
+  if (!existsSync(manifestPath)) {
+    console.error('verify-live: the manifest ' + manifestPath + ' is not there. It was written at the upload, so this proof cannot say what was uploaded - refusing to fall back to a tree walk that would prove a different tree.');
+    process.exit(2);
+  }
+  const entries = readFileSync(manifestPath, 'utf8').split('\n').filter(Boolean).map((l) => {
+    const i = l.indexOf(' ');
+    return [l.slice(i + 1), l.slice(0, i)];
+  });
+  if (!entries.length) {
+    console.error('verify-live: the manifest ' + manifestPath + ' lists no files, so it cannot say what was uploaded');
+    process.exit(2);
+  }
+  wanted = new Map(entries);
+  files = [...wanted.keys()].sort();
+}
+const wantOf = (f) => (wanted ? wanted.get(f) : sha(readFileSync(join(root, f))));
+
 const fails = [];
 async function checkBase(label, base) {
   let checked = 0;
@@ -56,7 +96,7 @@ async function checkBase(label, base) {
   for (let i = 0; i < files.length; i += 8) {
     const batch = files.slice(i, i + 8);
     const res = await Promise.all(batch.map(async (f) => {
-      const want = sha(readFileSync(join(root, f)));
+      const want = wantOf(f);
       try {
         const r = await fetch(base + '/' + f + '?x=' + Date.now(), { cache: 'no-store' });
         if (!r.ok) return { f, why: 'HTTP ' + r.status };
@@ -132,4 +172,4 @@ if (fails.length) {
   const fp = createHash('sha256').update(readFileSync(join(root, 'index.html'))).digest('hex').slice(0, 16);
   console.log('verify-live: build id ' + build + '  |  content fingerprint ' + fp + ' (sha256 of index.html, first 16 hex)');
 }
-console.log(`verify-live: ok (${build}; ${deployChecked || 'no'} files on the new deployment, ${prodChecked} on production, all byte-identical to the tree)`);
+console.log(`verify-live: ok (${build}; ${deployChecked || 'no'} files on the new deployment, ${prodChecked} on production, all byte-identical to ${wanted ? 'the upload manifest ' + manifestPath : 'the tree'})`);

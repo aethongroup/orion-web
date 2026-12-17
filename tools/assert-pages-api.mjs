@@ -84,7 +84,11 @@ try {
   fs.mkdirSync(path.join(dir, 'tools', 'ci'), { recursive: true });
   fs.writeFileSync(path.join(dir, SCRIPT), script);
   fs.writeFileSync(path.join(dir, SUPPORT), support);
-  const args = argv.includes('--control') || argv.includes('--no-control') ? argv : ['--control', CONTROL, ...argv];
+  /* THE FLAGS GO AFTER THE POSITIONALS. The script reads <base-url> <api-path> from $1 and $2 before it parses
+   * its flags, so a --control in front of them lands where the base URL belongs and the script answers with its
+   * usage line and exits 3 - measured 2026-12-17 on run 49978379062, the first run that passed a control at
+   * all. */
+  const args = argv.includes('--control') || argv.includes('--no-control') ? argv : [...argv, '--control', CONTROL];
   if (!argv.includes('--control') && !argv.includes('--no-control')) {
     console.log(`assert-pages-api: the control route is ${CONTROL} (an independent route on the same account, so a 404 here can be told apart from an account-wide outage)`);
   }

@@ -51,9 +51,17 @@ jobs:
         working-directory: workers/lang-fill
         run: |
           set -e
-          OUT=$(npx --yes wrangler@3 kv namespace create LANG_FILL_CAP 2>&1 || true)
+          # The id comes from a create that succeeded, or from the namespace list - never from a scrape
+          # of the output. The first version of this step scraped any 32-hex string out of the log, and
+          # on a refused create it found one in wrangler's error text and wrote it into wrangler.toml,
+          # so a permission failure would have deployed the worker against a namespace that is not this
+          # account's. A refusal is a refusal.
+          set +e
+          OUT=$(npx --yes wrangler@3 kv namespace create LANG_FILL_CAP 2>&1); RC=$?
+          set -e
           printf '%s\n' "$OUT"
-          ID=$(printf '%s' "$OUT" | grep -oE '[0-9a-f]{32}' | head -1)
+          ID=""
+          if [ "$RC" = "0" ]; then ID=$(printf '%s' "$OUT" | grep -oE '"?id"?\s*[:=]\s*"?[0-9a-f]{32}' | grep -oE '[0-9a-f]{32}' | head -1); fi
           if [ -z "$ID" ]; then
             ID=$(npx --yes wrangler@3 kv namespace list 2>/dev/null | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((n['id'] for n in d if n.get('title','').endswith('LANG_FILL_CAP')),''))" || true)
           fi

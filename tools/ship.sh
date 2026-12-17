@@ -647,8 +647,17 @@ if [ "${SKIP_RECORD:-0}" != "1" ]; then
     # The proof is the record line written above, for this surface at this commit - the same line this commit
     # carries - and with no such line the row is left exactly as it was, because a ledger that guesses is worse
     # than one that understates.
-    node tools/ci/ledger-mark-deployed.mjs --build "$BUILD_ID" --commit "$COMMIT" --run-id "${GITHUB_RUN_ID:-0}" \
-      || echo "ship: the ledger row for $BUILD_ID was not marked deployed (the line above says why); the deployment line still names this run" >&2
+    # WHICH BUILD, IN BOTH PATHS. BUILD_ID is set in the branch that stamps; the branch that spends no number
+    # exits before that assignment, and on 2026-12-17 run 49973367109 the call below arrived with an empty
+    # --build and refused with its usage line while the run went on to fail for another reason. build.json is
+    # the same id either way, and it is the tree's own answer.
+    MARK_BUILD=${BUILD_ID:-$(node -e 'process.stdout.write(String(require("./build.json").build))' 2>/dev/null || true)}
+    if [ -z "$MARK_BUILD" ]; then
+      echo "ship: build.json carries no build id, so the ledger row cannot be marked; the deployment line still names this run" >&2
+    else
+      node tools/ci/ledger-mark-deployed.mjs --build "$MARK_BUILD" --commit "$COMMIT" --run-id "${GITHUB_RUN_ID:-0}" \
+        || echo "ship: the ledger row for $MARK_BUILD was not marked deployed (the line above says why); the deployment line still names this run" >&2
+    fi
     # commit-record.sh stages only the record file, so the row has to be staged before it commits - that is what
     # makes the row and the deployment line travel together instead of needing a second push after the tag.
     if [ -n "$(git status --porcelain -- tools/build-stamps.json)" ]; then

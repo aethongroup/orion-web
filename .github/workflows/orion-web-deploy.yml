@@ -139,20 +139,44 @@ jobs:
         # gate look identical in a log that only prints the traceback, so it is installed by name here.
         run: |
           set -euo pipefail
-          if ! command -v convert >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq imagemagick librsvg2-bin
-          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin
+
+          # ImageMagick, pinned to the version the icon pack was rendered with.
+          #
+          # The gate must judge drift with the renderer that made the pack, and the runner's apt build is
+          # 7.1.2-18 while the pack's MANIFEST.json names 7.1.2-36 (983df25e4). Two versions of one renderer
+          # do not draw the same pixels: 7.1.2-18 cannot even parse `h3v3.2h-3z` or `h13.6a1.6`, both legal
+          # path data, so on the runner the gate correctly reported COULD-NOT-RUN and the ship refused.
+          # This is the official portable build for this exact release, verified by checksum before use,
+          # and `convert` is shimmed to it so the gate's own invocation is unchanged.
+          IM_VERSION=7.1.2-36
+          IM_URL="https://github.com/ImageMagick/ImageMagick/releases/download/${IM_VERSION}/ImageMagick-${IM_VERSION}-portable-Q16-HDRI-linux-x64.tar.xz"
+          IM_SHA=72c8dd0268f824f621e1628737b79d8e80bc63a5d46a69950dabb13c5de80c91
+          curl -fsSL "$IM_URL" -o /tmp/im.tar.xz
+          echo "${IM_SHA}  /tmp/im.tar.xz" | sha256sum -c -
+          mkdir -p /tmp/im && tar xJf /tmp/im.tar.xz -C /tmp/im --strip-components=1
+          mkdir -p /tmp/imshim
+          for tool in convert identify mogrify compare composite; do
+            printf '#!/bin/sh\nexec /tmp/im/bin/magick %s "$@"\n' "$tool" > "/tmp/imshim/$tool"
+            chmod +x "/tmp/imshim/$tool"
+          done
+          echo "PATH=/tmp/imshim:/tmp/im/bin:$PATH" >> "$GITHUB_ENV"
+          export PATH="/tmp/imshim:/tmp/im/bin:$PATH"
           convert --version | head -2
+          if ! convert --version | head -1 | grep -q "ImageMagick ${IM_VERSION}"; then
+            echo "FAIL: the pinned ImageMagick did not report ${IM_VERSION}, so the icon gate would judge drift"
+            echo "      with a renderer the pack was not made with."
+            exit 1
+          fi
 
           # The renderer the pack was made with, and the one it was not.
           #
-          # Measured on 2026-12-17, and this is why the step reads the manifest instead of assuming a renderer:
-          # the pack had been rendered by ImageMagick, the gate was pointed at rsvg-convert, and it reported 42
-          # "defects" that were two rasterisers disagreeing at 16px. Every one of those 320 rasters is a
-          # pixel-exact render of its master under ImageMagick. The gate was wrong, the pack was right, and a
-          # check that fails because it disagrees with its own instrument is worse than one that passes,
-          # because it looks like diligence.
+          # Measured on 2026-12-17: the pack had been rendered by ImageMagick, the gate was pointed at
+          # rsvg-convert, and it reported 42 "defects" that were two rasterisers disagreeing at 16px. Every one
+          # of those 320 rasters is a pixel-exact render of its master under ImageMagick. The gate was wrong and
+          # the pack was right, and a check that fails because it disagrees with its own instrument is worse
+          # than one that passes, because it looks like diligence.
           #
           # So tools/check-icon-silhouette.py reads assets/icons5/png/MANIFEST.json, renders with the renderer
           # the pack names, judges drift with it, and reports what a different renderer would draw as a separate
@@ -164,7 +188,6 @@ jobs:
           fi
           echo "the pack says:"; cat "$PACK"
           command -v rsvg-convert >/dev/null 2>&1 && rsvg-convert --version || echo "rsvg-convert: not installed (the renderer-difference number will say so)"
-          convert --version | head -1
           # The proof stays on a real master - arc-idle.svg, the one that once refused to render - because a
           # file chosen to be easy is not a proof of the thing.
           PROBE="$GITHUB_WORKSPACE/assets/icons5/svg/arc-idle.svg"
@@ -172,14 +195,12 @@ jobs:
             echo "FAIL: the proof needs $PROBE and it is not in this checkout."
             exit 1
           fi
-          if command -v rsvg-convert >/dev/null 2>&1; then
-            if ! rsvg-convert --width 16 -o /tmp/svg-proof.png "$PROBE" 2>/tmp/svg-proof.err; then
-              echo "FAIL: rsvg-convert cannot render $PROBE:"
-              head -5 /tmp/svg-proof.err
-              exit 1
-            fi
-            echo "rsvg-convert renders arc-idle.svg: $(stat -c%s /tmp/svg-proof.png) bytes"
+          if ! convert -background none -density 1200 "$PROBE" -resize 16x16 PNG32:/tmp/svg-proof.png 2>/tmp/svg-proof.err; then
+            echo "FAIL: the pinned ImageMagick cannot render $PROBE, which is the master it was pinned for:"
+            head -5 /tmp/svg-proof.err
+            exit 1
           fi
+          echo "convert renders arc-idle.svg: $(stat -c%s /tmp/svg-proof.png) bytes at 16x16, with $(convert --version | head -1)"
 
       - name: Python packages the ship's gates import
         # Pillow, websocket-client and numpy, all absent from the runner image. Run 48581486194 died in

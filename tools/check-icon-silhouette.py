@@ -220,6 +220,9 @@ def _main():
               'do not draw the same pixels. Drift is printed below and NOT judged.' % (pack.get('version'), here),
               file=sys.stderr)
         judged = False
+    if not QUIET:
+        print('check-icon-silhouette: renderer %s %s (the pack says %s)'
+              % (RENDERER, here or 'NOT INSTALLED', pack.get('version')))
     gen = load_generator()
     problems = []
     unmeasured = []

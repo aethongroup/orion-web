@@ -1630,9 +1630,10 @@
   {
    "n": 639,
    "build": "b1e981236474",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-17T10:32:06.401Z"
+   "by": "deploy",
+   "evidence": "deployment 00942fef-84fe-4a19-a87e-6d233cecae52 from run 50032359254 at commit 90e4c464cefb, read from the host",
+   "at": "2026-12-17T10:32:06.401Z",
+   "proved_at": "2026-12-17T10:40:26.260Z"
   }
  ]
 }

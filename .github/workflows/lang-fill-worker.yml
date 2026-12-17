@@ -1,0 +1,81 @@
+name: lang-fill worker
+
+# Deploys workers/lang-fill with the Cloudflare credential this repository already holds for its Pages
+# deploys - no new token reaches a sandbox, and the fill path is a repository secret so it is neither in
+# a commit nor in this file nor in a run's inputs. The KV namespace is created on the first run and its
+# id is written into wrangler.toml inside the runner only; the repository keeps the placeholder.
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 'what this deploy is for, recorded in the log'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: The worker's own guard tests
+        working-directory: workers/lang-fill
+        run: node test/guard.test.mjs
+      - name: The path comes from the secret, or this run mints one and says so
+        id: path
+        env:
+          SECRET_PATH: ${{ secrets.LANG_FILL_PATH }}
+        run: |
+          if [ -n "$SECRET_PATH" ]; then
+            printf '%s' "$SECRET_PATH" | grep -Eq '^[0-9a-f]{24}$' || { echo "FAIL: LANG_FILL_PATH is not a 12-byte hex segment." >&2; exit 1; }
+            echo "path=from-secret" >> "$GITHUB_OUTPUT"
+            echo "the fill path is the repository secret; it is not printed"
+          else
+            MINTED=$(python3 -c "import secrets;print(secrets.token_hex(12))")
+            echo "path=$MINTED" >> "$GITHUB_OUTPUT"
+            echo "::warning::LANG_FILL_PATH is not set as a repository secret, so this run minted a path and prints it below. It is therefore in this run's log, which is public. Set the secret and re-run to move it out of the log."
+            echo "MINTED PATH (rotate it by setting the secret and re-running): $MINTED"
+          fi
+      - name: The KV namespace, created once and reused
+        id: kv
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: workers/lang-fill
+        run: |
+          set -e
+          OUT=$(npx --yes wrangler@3 kv namespace create LANG_FILL_CAP 2>&1 || true)
+          printf '%s\n' "$OUT"
+          ID=$(printf '%s' "$OUT" | grep -oE '[0-9a-f]{32}' | head -1)
+          if [ -z "$ID" ]; then
+            ID=$(npx --yes wrangler@3 kv namespace list 2>/dev/null | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((n['id'] for n in d if n.get('title','').endswith('LANG_FILL_CAP')),''))" || true)
+          fi
+          [ -n "$ID" ] || { echo "FAIL: no LANG_FILL_CAP namespace id and none could be created." >&2; exit 1; }
+          sed -i "s/REPLACE_WITH_KV_NAMESPACE_ID/$ID/" wrangler.toml
+          echo "namespace id written into wrangler.toml for this run only"
+      - name: Deploy, and prove it answers without spending a call
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          FILL_PATH: ${{ steps.path.outputs.path }}
+        working-directory: workers/lang-fill
+        run: |
+          set -e
+          OUT=$(npx --yes wrangler@3 deploy --var FILL_PATH:"$FILL_PATH" 2>&1)
+          printf '%s\n' "$OUT"
+          HOST=$(printf '%s' "$OUT" | grep -oE 'https://[a-z0-9.-]+\.workers\.dev' | head -1)
+          [ -n "$HOST" ] || { echo "FAIL: wrangler printed no workers.dev address." >&2; exit 1; }
+          echo "deployed at $HOST"
+          BODY=$(curl -sS --max-time 20 "$HOST/$FILL_PATH")
+          echo "GET the path answers: $BODY"
+          printf '%s' "$BODY" | python3 -c "import json,sys;d=json.load(sys.stdin);assert d.get('ok') and 'used' in d and 'cap' in d, d;print('usage read ok: used %s of %s on %s' % (d['used'],d['cap'],d['day']))"
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$HOST/deadbeefdeadbeefdeadbeef")
+          [ "$CODE" = "404" ] || { echo "FAIL: a wrong path answered $CODE, so the path is not the only thing keeping it private." >&2; exit 1; }
+          echo "a wrong path answers 404, as it must"

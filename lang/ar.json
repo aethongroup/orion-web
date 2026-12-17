@@ -118,6 +118,8 @@
  "br_dl_http": "رد الخادم بـ {v1}",
  "br_dl_page": "تنزيل هذه الصفحة",
  "br_downloads": "التنزيلات",
+ "br_engine_refused": "محرك ORION لم يفتحه: {v1}",
+ "br_engine_silent": "دون ذكر سبب",
  "br_failed": "فشل",
  "br_filter": "تصفية",
  "br_fwd": "تقدّم",

@@ -119,6 +119,8 @@
   "br_dl_http": "agent",
   "br_dl_page": "agent",
   "br_downloads": "agent",
+  "br_engine_refused": "agent",
+  "br_engine_silent": "agent",
   "br_failed": "agent",
   "br_filter": "agent",
   "br_fwd": "agent",

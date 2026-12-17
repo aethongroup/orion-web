@@ -118,6 +118,8 @@
  "br_dl_http": "The server answered {v1}",
  "br_dl_page": "Download this page",
  "br_downloads": "Downloads",
+ "br_engine_refused": "ORION's engine did not open it: {v1}",
+ "br_engine_silent": "no reason was given",
  "br_failed": "Failed",
  "br_filter": "Filter",
  "br_fwd": "Forward",

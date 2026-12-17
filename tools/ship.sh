@@ -285,6 +285,16 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/check-clipping.py
 # as a tint. On 2026-12-10 all thirteen looks shipped one and no gate could see it, because a plate is
 # valid SVG and renders perfectly. Wired in while it was still red, so the artwork cannot land around it.
 node tools/check-icon-plates.mjs
+# Icon silhouette: the mark a surface draws is the mark the shape table declares, at every size.
+# On 2026-12-17 the Notes tile read as a second Files icon while every gate in this file was green:
+# the art was not stale and the exporter was not wrong, the light rim every icon carries stepped out
+# above a plain page silhouette as a folder tab. This one compares every master against the generator,
+# every raster against its master, and the rim against the generator's declared RIM_OMIT table, so a
+# shape exception cannot be tidied back and a hand-edited master cannot hide. Proven able to fail
+# before it was wired in: the rim put back on notes exits 1 naming both the master and the rim row,
+# the pre-fix notes-40.png exits 1 with silhouette IoU 0.901, and a changed SIL row exits 1 on all
+# three notes masters. On the tree as it stands it exits 0 with 60 masters and 320 rasters.
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-icon-silhouette.py
 # THE PAGE'S OWN INLINE SCRIPTS HAVE TO PARSE BEFORE THIS TREE IS PUSHED. On 2026-12-14 a CSS rule was
 # inserted inside a JavaScript string in this page's inline script; the script stopped parsing, the shell never
 # built, and what served was a wallpaper and a clock. It sat at a preview URL for over an hour and was found by

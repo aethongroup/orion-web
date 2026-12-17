@@ -94,6 +94,8 @@ node tools/check-walls.mjs --quick --quiet >/tmp/gate.log 2>&1 && echo ok || { e
 # contrast-only launcher cells, is the ship's run (ship.sh: node tools/check-walls.mjs --quiet).
 printf 'deploy-preview: %-20s ' check-launcher-scroll
 PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py >/tmp/gate.log 2>&1 && echo ok || { echo FAIL; tail -20 /tmp/gate.log; exit 1; }
+printf 'deploy-preview: %-20s ' check-icon-silhouette
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-icon-silhouette.py --quiet >/tmp/gate.log 2>&1 && echo ok || { echo FAIL; tail -20 /tmp/gate.log; exit 1; }
 # Skipped, and named here so the two paths cannot look the same again: lang_index.py and provenance.py
 # generate lang/index.json (the commit already carries their output); check-api-json and
 # check-deploy-commit read the deployed URL, which does not exist until after the upload.

@@ -101,25 +101,43 @@ BOT={'files':21.2,'notes':22.0,'term':19.4,'set':22.8,'mon':21.8,'calc':22.0,'ab
  'view':17.8,'weather':20.0}
 BASE=19.6
 def lift(a): return BASE-BOT[a]
+
+# --- per-icon shape exceptions ---------------------------------------------------------------
+# The rim is the light copy at -1.3,-1.3 that gives every mark its lit top-left edge. It is
+# dropped only where the silhouette it is copied from turns into a different object once the
+# copy steps outside it. Each row says which shape, what the rim does to it, and at what size
+# the read broke - so the next person can judge whether their case belongs here instead of
+# finding a bare special case in the drawing code.
+#
+#   notes  silhouette M5.4 2h9.2l4 4v16H5.4z, a plain page with a square top-left corner. The
+#          rim steps out above and to the left of that corner as a lighter band, and a lighter
+#          band over a plain rectangle is a folder tab - Files' tab sits in the same place, so
+#          at 40px (the desktop tile) the note read as a second folder. Without the rim the
+#          mark is a page with a folded corner and a rule. The dark +2.2,+2.2 copy stays, so
+#          the mark still sits on the same shelf as its neighbours. 2026-12-17.
+RIM_OMIT={'notes':'plain page silhouette; the rim steps out of the square top-left corner as a folder tab at 40px'}
+def rim(a,sil,L):
+    if a in RIM_OMIT: return ''
+    return '<g transform="translate(-1.3,-1.3)"><path d="%s" fill="%s"/></g>'%(sil,L)
 def idle(a,size):
     L,M,D=COL[a]; face,sil,extra=paths(a)
     return svg('<g transform="translate(2.2,2.2)"><path d="%s" fill="%s"/></g>'
-               '<g transform="translate(-1.3,-1.3)"><path d="%s" fill="%s"/></g>'
-               '<path fill-rule="evenodd" d="%s" fill="%s"/>%s'%(sil,D,sil,L,face,M,_extra(a)),size)
+               '%s'
+               '<path fill-rule="evenodd" d="%s" fill="%s"/>%s'%(sil,D,rim(a,sil,L),face,M,_extra(a)),size)
 def hover(a,size):
     L,M,D=COL[a]; face,sil,extra=paths(a); F=blend(M,L,.30)
     return svg('<g transform="translate(12,12) scale(1.09) translate(-12,-12)">'
                '<g transform="translate(2.2,2.2)"><path d="%s" fill="%s"/></g>'
-               '<g transform="translate(-1.3,-1.3)"><path d="%s" fill="%s"/></g>'
-               '<path fill-rule="evenodd" d="%s" fill="%s"/>%s</g>'%(sil,D,sil,L,face,F,_extra(a)),size)
+               '%s'
+               '<path fill-rule="evenodd" d="%s" fill="%s"/>%s</g>'%(sil,D,rim(a,sil,L),face,F,_extra(a)),size)
 def running(a,size):
     L,M,D=COL[a]; face,sil,extra=paths(a); y=lift(a)
     return svg('<g transform="translate(0,%.2f)">'
                '<g transform="translate(2.2,2.2)"><path d="%s" fill="%s"/></g>'
-               '<g transform="translate(-1.3,-1.3)"><path d="%s" fill="%s"/></g>'
+               '%s'
                '<path fill-rule="evenodd" d="%s" fill="%s"/>%s</g>'
                '<rect x="5.8" y="21.3" width="12.4" height="2.5" rx="1.25" fill="%s"/>'
-               %(y,sil,D,sil,L,face,M,_extra(a),L),size)
+               %(y,sil,D,rim(a,sil,L),face,M,_extra(a),L),size)
 STATE={'idle':idle,'hover':hover,'running':running}
 
 

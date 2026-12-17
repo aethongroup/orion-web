@@ -664,8 +664,12 @@ if [ "${SKIP_STAMP:-0}" = "1" ]; then
     exit 0
   fi
   echo "ship: no new build number is spent, and these bytes were live and unnamed - $TAG_SKIP does not exist on the remote, so this run writes it"
-  if git tag "$TAG_SKIP" HEAD 2>/dev/null && git push "$SHIP_REMOTE" "refs/tags/$TAG_SKIP"; then
-    echo "ship: tagged $TAG_SKIP at $(git rev-parse --short HEAD), the commit these bytes were deployed from"
+  # $COMMIT, not HEAD: the deployment record is committed before this point, so HEAD is a record commit by
+  # now and a tag on it would say "these bytes are the build" about a commit the build is one behind - the
+  # exact thing the stamping branch's tag comment forbids. $COMMIT was read at the top of this branch, before
+  # the record, and is the commit whose tree these bytes came from.
+  if git tag "$TAG_SKIP" "$COMMIT" 2>/dev/null && git push "$SHIP_REMOTE" "refs/tags/$TAG_SKIP"; then
+    echo "ship: tagged $TAG_SKIP at ${COMMIT:0:12}, the commit these bytes were deployed from, not at the record commit HEAD now points at"
     beat "done: deployed unchanged bytes, and named them"
     exit 0
   fi

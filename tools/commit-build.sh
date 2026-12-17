@@ -18,6 +18,14 @@ if [ -d "$ORION_GIT_DIR" ]; then
   export GIT_WORK_TREE="$(pwd)"
 fi
 BUILD=$(node -e 'process.stdout.write(require("./version.json").build)')
+# The page and its record carry the same stamp, or this commit does not happen. A commit that carries one
+# without the other is a tree that fails its own check-tree, and on 2026-12-17 exactly that landed: a hand
+# commit replaced index.html with a copy cut before the macOS pass, main carried v647 in the page and v648 in
+# version.json for two deploys, and two lines the live site was serving were missing from the repository.
+node tools/check-stamp-pair.mjs || {
+  echo "commit-build: refusing to commit - index.html and version.json disagree, so this tree would fail check-tree the moment anyone ran it" >&2
+  exit 1
+}
 git add -A
 if git diff --cached --quiet; then echo "commit-build: nothing new for $BUILD"; exit 0; fi
 git -c user.name="ORION" -c user.email="dev@aethongroup.example" commit -q -m "$BUILD"

@@ -228,6 +228,12 @@ jobs:
       # carriers and the tree disagree, whether or not this run has anything to upload.
       - name: Refuse to ship if the build id carriers disagree with this tree
         run: node tools/check-build-id.mjs
+      # The build id is one identifier; the stamp is the other, and nothing but check-tree compared them -
+      # which a lane that commits by hand never runs. On 2026-12-17 that cost two deploys with a page
+      # stamped v647 against a version.json saying v648, and the vendoring step of another lane failed on
+      # it. This is the cheap comparison, in the place that ships, named after both files.
+      - name: Refuse to ship if the page and its record carry different stamps
+        run: node tools/check-stamp-pair.mjs
       # The tree the ship stamps has to be the tree the commit holds. On 2026-12-16 a run derived one id from the
       # commit and another from what it was about to ship, and nothing printed which files moved. This names them.
       - name: Point 1 - every deployed path and its hash, before the ship
@@ -289,6 +295,16 @@ jobs:
       # A failure here does not undo a deployment that is already live and verified, and it must not be
       # silent either: the line is what makes the deployment attributable, so the step fails and the record
       # commit is retried by commit-record.sh, which treats its own line already on the remote as done.
+      # What the host serves, against what this commit holds. Every other step here proves something
+      # adjacent: the tree did not move during the ship, the build-id copies agree with the tree, the page
+      # and version.json carry one stamp. None of them asks the host. On 2026-12-17 a page committed from a
+      # stale working copy sat in main while a different page was live, and only a byte-for-byte fetch of /
+      # caught it - so it runs here, after the upload, with retries because an edge can serve the previous
+      # deployment for a few seconds.
+      - name: The page the host serves is the page in this commit
+        if: steps.ship.outcome == 'success'
+        run: node tools/check-served-page.mjs --url https://orion-2t5.pages.dev --retries 8 --delay 6
+
       - name: Point 2 and 3 - hash the tree again after the ship and name what moved
         if: always()
         run: |

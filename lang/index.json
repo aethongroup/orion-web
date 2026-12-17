@@ -9,7 +9,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 62,
+"identical_allowlisted": 60,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -31,7 +31,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 69,
+"identical_allowlisted": 67,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -75,7 +75,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 1,
-"identical_allowlisted": 62,
+"identical_allowlisted": 60,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -97,7 +97,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 63,
+"identical_allowlisted": 61,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -119,7 +119,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 64,
+"identical_allowlisted": 62,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -141,7 +141,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 64,
+"identical_allowlisted": 62,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -163,7 +163,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 62,
+"identical_allowlisted": 60,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -185,7 +185,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 62,
+"identical_allowlisted": 60,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -207,7 +207,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -251,7 +251,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 65,
+"identical_allowlisted": 63,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -317,7 +317,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 64,
+"identical_allowlisted": 62,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -339,7 +339,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 61,
+"identical_allowlisted": 59,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -383,7 +383,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 61,
+"identical_allowlisted": 59,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -405,7 +405,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 63,
+"identical_allowlisted": 61,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -427,7 +427,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 65,
+"identical_allowlisted": 63,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -449,7 +449,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 62,
+"identical_allowlisted": 60,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -493,7 +493,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 61,
+"identical_allowlisted": 59,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -515,7 +515,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -537,7 +537,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 61,
+"identical_allowlisted": 59,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -559,7 +559,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -581,7 +581,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -603,7 +603,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -625,7 +625,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 63,
+"identical_allowlisted": 61,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -669,7 +669,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -691,7 +691,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -713,7 +713,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -735,7 +735,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 72,
+"identical_allowlisted": 70,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -779,7 +779,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -801,7 +801,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -867,7 +867,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 70,
+"identical_allowlisted": 68,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -889,7 +889,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 71,
+"identical_allowlisted": 69,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -911,7 +911,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 72,
+"identical_allowlisted": 70,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -933,7 +933,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 69,
+"identical_allowlisted": 67,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -977,7 +977,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 80,
+"identical_allowlisted": 78,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -999,7 +999,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 71,
+"identical_allowlisted": 69,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1021,7 +1021,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1043,7 +1043,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1065,7 +1065,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 74,
+"identical_allowlisted": 72,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1087,7 +1087,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1109,7 +1109,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1131,7 +1131,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1153,7 +1153,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 69,
+"identical_allowlisted": 67,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1175,7 +1175,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1197,7 +1197,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 70,
+"identical_allowlisted": 68,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1219,7 +1219,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 69,
+"identical_allowlisted": 67,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1241,7 +1241,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1263,7 +1263,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1285,7 +1285,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 1,
-"identical_allowlisted": 165,
+"identical_allowlisted": 163,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1307,7 +1307,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 69,
+"identical_allowlisted": 67,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1373,7 +1373,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1395,7 +1395,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1439,7 +1439,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1527,7 +1527,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1549,7 +1549,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 71,
+"identical_allowlisted": 69,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1571,7 +1571,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 70,
+"identical_allowlisted": 68,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1593,7 +1593,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1615,7 +1615,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1637,7 +1637,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1659,7 +1659,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1681,7 +1681,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1703,7 +1703,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1725,7 +1725,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1769,7 +1769,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1791,7 +1791,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 68,
+"identical_allowlisted": 66,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1813,7 +1813,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1835,7 +1835,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 66,
+"identical_allowlisted": 64,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1879,7 +1879,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1945,7 +1945,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 69,
+"identical_allowlisted": 67,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1967,7 +1967,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -2011,7 +2011,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -2033,7 +2033,7 @@
 "script": "other",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 70,
+"identical_allowlisted": 68,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -2055,7 +2055,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -2121,7 +2121,7 @@
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 67,
+"identical_allowlisted": 65,
 "provenance": {
 "default": "machine",
 "origin": {

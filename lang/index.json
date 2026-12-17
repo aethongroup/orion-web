@@ -1652,10 +1652,10 @@
 "sn": {
 "keys": 1097,
 "tot": 1097,
-"done": 857,
+"done": 859,
 "pending": 0,
-"pending_total": 240,
-"cognates": 240,
+"pending_total": 238,
+"cognates": 238,
 "script": "latin",
 "blank": 0,
 "placeholder_only": 0,

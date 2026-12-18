@@ -143,6 +143,28 @@ def renderer_version(renderer):
     return None
 
 
+def svg_delegate(renderer):
+    """The SVG delegate this host's renderer resolves for SVG, or None when it cannot be asked.
+
+    A version is not the whole instrument. On 2026-12-18 the deploy refused four weather-running rasters
+    at IoU 0.52 - half overlap at every size - on a tree where they reproduce at 1.000 under RSVG, and
+    every other raster in the pack was green. One master that differs by a nested 0.4px translate is
+    exactly what two SVG delegates draw differently; the version string cannot see that, because both
+    hosts can run the same ImageMagick build with a different delegate underneath it.
+    """
+    if renderer != 'imagemagick':
+        return None
+    try:
+        out = subprocess.run(['convert', '-list', 'format'], capture_output=True, text=True)
+    except OSError:
+        return None
+    for line in (out.stdout or '').splitlines():
+        if re.match(r'^\s*SVG\s', line):
+            m = re.search(r'\(([^)]*)\)', line)
+            return (m.group(1).strip() if m else line.strip())
+    return None
+
+
 def version_token(text):
     m = re.search(r'(\d+\.\d+\.\d+(?:-\d+)?)', text or '')
     return m.group(1) if m else (text or '').strip()
@@ -220,6 +242,23 @@ def _main():
               'do not draw the same pixels. Drift is printed below and NOT judged.' % (pack.get('version'), here),
               file=sys.stderr)
         judged = False
+    # the delegate underneath the renderer: same rule as the version, and it has to be named on its own
+    # line for the same reason - a refusal has to be readable without inferring an instrument from a number
+    host_delegate = svg_delegate(RENDERER)
+    pack_delegate = pack.get('svg_delegate')
+    # A delegate mismatch is REPORTED, not refused. A version can be pinned exactly and a tree can carry
+    # it; the delegate is a property of how ImageMagick was built on the host, which no file in this
+    # repository can pin - so a mismatch cannot be the tree's fault, and refusing on it would block a
+    # deploy for something the deploy cannot fix. It is printed above the numbers it affects.
+    delegate_note = None
+    if pack_delegate and host_delegate and version_token(pack_delegate) != version_token(host_delegate):
+        delegate_note = ('delegate: the pack was made with the %s SVG delegate and this host resolves SVG '
+                         'through %s - two delegates draw arcs, even-odd fills and nested translates '
+                         'differently, so a raster that disagrees here may be the instrument and not the '
+                         'pack' % (pack_delegate, host_delegate))
+    if not QUIET:
+        print('check-icon-silhouette: svg delegate %s (the pack says %s)'
+              % (host_delegate or 'unknown', pack_delegate or 'not recorded'))
     if not QUIET:
         print('check-icon-silhouette: renderer %s %s (the pack says %s)'
               % (RENDERER, here or 'NOT INSTALLED', pack.get('version')))
@@ -227,6 +266,8 @@ def _main():
     problems = []
     unmeasured = []
     notes = []   # information, never judged: an instrument that cannot be held constant across hosts
+    if delegate_note:
+        notes.append(delegate_note)
     apps = list(gen.APPS)
     states = list(gen.STATE.items())
     rim_re = re.compile(r'<g transform="translate\(-1\.3,-1\.3\)">')

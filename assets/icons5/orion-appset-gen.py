@@ -91,8 +91,8 @@ def _extra(a):
     return out
 def body_paths(a):
     return ' '.join([p for p in SIL[a]]+[CUT[a]]), ' '.join(SIL[a])
-def svg(body,size):
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 24 24">%s</svg>'%(size,size,body)
+def svg(body,size,vb='0 0 24 24'):
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%s">%s</svg>'%(size,size,vb,body)
 def blend(c1,c2,t):
     a=[int(c1[i:i+2],16) for i in (1,3,5)]; b=[int(c2[i:i+2],16) for i in (1,3,5)]
     return '#%02X%02X%02X'%tuple(int(round(x+(y-x)*t)) for x,y in zip(a,b))
@@ -132,12 +132,23 @@ def hover(a,size):
                '<path fill-rule="evenodd" d="%s" fill="%s"/>%s</g>'%(sil,D,rim(a,sil,L),face,F,_extra(a)),size)
 def running(a,size):
     L,M,D=COL[a]; face,sil,extra=paths(a); y=lift(a)
-    return svg('<g transform="translate(0,%.2f)">'
-               '<g transform="translate(2.2,2.2)"><path d="%s" fill="%s"/></g>'
+    # The glyph sits y units up on the running state. That used to be a wrapper transform around the
+    # whole glyph group, and a nested transform is the one construct two SVG renderers can disagree
+    # about: on 2026-12-18 the deploy's renderer drew this mark 12.5% narrower than every other
+    # renderer on a tree where the shipped files were byte-identical to a render here. The shift is
+    # the canvas now - the viewBox starts y higher and the shelf is offset by the same amount so it
+    # stays exactly where it was - which is the same picture with no transform to trip on.
+    if not y:
+        return svg('<g transform="translate(2.2,2.2)"><path d="%s" fill="%s"/></g>'
+                   '%s'
+                   '<path fill-rule="evenodd" d="%s" fill="%s"/>%s'
+                   '<rect x="5.8" y="21.3" width="12.4" height="2.5" rx="1.25" fill="%s"/>'
+                   %(sil,D,rim(a,sil,L),face,M,_extra(a),L),size)
+    return svg('<g transform="translate(2.2,2.2)"><path d="%s" fill="%s"/></g>'
                '%s'
-               '<path fill-rule="evenodd" d="%s" fill="%s"/>%s</g>'
-               '<rect x="5.8" y="21.3" width="12.4" height="2.5" rx="1.25" fill="%s"/>'
-               %(y,sil,D,rim(a,sil,L),face,M,_extra(a),L),size)
+               '<path fill-rule="evenodd" d="%s" fill="%s"/>%s'
+               '<rect x="5.8" y="%.2f" width="12.4" height="2.5" rx="1.25" fill="%s"/>'
+               %(sil,D,rim(a,sil,L),face,M,_extra(a),21.3-y,L),size,'0 %.2f 24 24'%(-y))
 STATE={'idle':idle,'hover':hover,'running':running}
 
 

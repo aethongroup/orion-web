@@ -322,6 +322,15 @@ jobs:
         # changed. It reds against the old ship.sh and reds when one gate is moved out.
         run: bash tools/tests/ship-skip-gates.sh
 
+      - name: The silhouette gate names its renderer, refuses without it, and judges shape
+        # On 2026-12-18 the gate printed one program's version while the check read another, and 192 rasters
+        # came back red for a delegate twelve minor versions older than the pack's. The fix is only worth
+        # having if it is exercised: this fixture proves the refusal, the manifest rule and the shape
+        # comparison, and it reds when the gate is given a silent fallback, when the comparison goes back to
+        # file origins, or when an exception file reappears. The raster comparison itself needs rsvg-convert
+        # and is measured by the gate's own run, not here.
+        run: bash tools/tests/icon-silhouette-renderer.sh
+
       # The id is derived from 1,405 deployed files and written into six carriers. A person had to stamp before
       # pushing, and on 2026-12-16 a run shipped a tree whose carriers said 34fc4226cea4 while the tree derived
       # 04d52b2aa9a7 - three runs on a step nobody could see. The ship stamps the tree itself before it uploads (it

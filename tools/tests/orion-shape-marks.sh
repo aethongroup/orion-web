@@ -13,8 +13,9 @@ python3 - "$root" <<'PY'
 import os, re, sys
 root = sys.argv[1]
 d = os.path.join(root, 'assets', 'orion')
-apps = ['about','arc','browse','calc','cam','clock','edit','files','media','mon','net',
-        'notes','pdf','prod','set','shot','store','term','view','weather']
+apps = ['about','arc','browse','calc','cam','clock','cortex','edit','eon','files','forge','legal',
+        'lucid','media','mon','net','notes','pdf','prism','prod','redline','sentrix','set','shot',
+        'store','term','view','weather']
 fail = []
 for a in apps:
     for suf in ('-l', '-d'):
@@ -36,5 +37,39 @@ for a in apps:
             fail.append('%s: the light and dark marks differ in more than their ink' % a)
 for f in fail: print('FAIL: ' + f)
 if fail: sys.exit(1)
-print('PASS: 40 shape-only marks, 20 apps, light and dark pairs differing only in ink')
+print('PASS: %d shape-only marks, %d apps, light and dark pairs differing only in ink' % (len(apps)*2, len(apps)))
 PY
+
+# The files existing is half the row: a set nothing asks for is a picker row that lies. This asserts the
+# routing in both directions - the shape key asks for assets/orion, the default still asks for icons5,
+# another family asks for its own path - so a builder that repoints the default reds here.
+python3 - "$root" <<'PY2'
+import re, sys
+root = sys.argv[1]
+s = open(root + '/index.html', encoding='utf-8').read()
+fam = re.search(r"const SHAPE_FAM='([a-z0-9]+)'", s)
+assert fam, 'no SHAPE_FAM - the shape set has no key of its own'
+shape = fam.group(1)
+png = re.search(r"const icon5=\(id,size\)=>\{(.*?)\};", s, re.S).group(1)
+svg = re.search(r"const icon5v=\(id,state\)=>\{(.*?)\};", s, re.S).group(1)
+fails = []
+if "fam===SHAPE_FAM&&orionShapeHas(id)" not in png: fails.append('icon5 does not route the shape set by SHAPE_FAM')
+if "fam===SHAPE_FAM&&orionShapeHas(id)" not in svg: fails.append('icon5v does not route the shape set by SHAPE_FAM')
+if "assets/orion/'+id+'-'+iconFamTheme()" not in png: fails.append('icon5 does not ask for assets/orion/<id>-<l|d>.svg')
+if "assets/icons5/png/'+id+'-'+s+'.png" not in png: fails.append('icon5 no longer falls back to the icons5 PNG pack')
+if "assets/'+fam+'/'+id+'-'+iconFamTheme()" not in png: fails.append('icon5 no longer routes other families to their own path')
+if "assets/icons5/svg/'+id+'-'+(state||'idle')" not in svg: fails.append('icon5v no longer falls back to the icons5 SVG pack')
+if "fam===ICON5FAM&&orionShapeHas" in s: fails.append('the shape set is still keyed to the DEFAULT family, which redraws every existing desktop')
+# AND THE KEY MUST NOT BE THE DEFAULT'S. Planting SHAPE_FAM='orion' passed every assertion above, because
+# "fam===SHAPE_FAM" is true either way - so the one thing that separates a new row from a redraw is the
+# value, and it has to be asserted as a value.
+_d = re.search(r"const ICON5FAM='([a-z0-9]+)'", s)
+if not _d: fails.append('no ICON5FAM - the default family has no name to compare against')
+elif shape == _d.group(1): fails.append("SHAPE_FAM is %r, the same key as the default family: choosing it would redraw every existing desktop instead of adding a row" % shape)
+ic = open(root + '/orion-icons.js', encoding='utf-8').read()
+if ("key: '%s'" % shape) not in ic: fails.append('no picker row for the shape family key %r' % shape)
+if 'icons5/svg/' not in ic: fails.append('the orion row no longer points at icons5')
+for f in fails: print('FAIL: ' + f)
+if fails: sys.exit(1)
+print('PASS: routing - the shape set is keyed %r and asks for assets/orion/<id>-<l|d>.svg, orion still asks for icons5, another family asks for its own path, an id outside the set falls back to the PNG pack' % shape)
+PY2

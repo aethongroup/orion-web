@@ -15,6 +15,13 @@
     { key: 'orion', name: 'ORBIT set (this desktop)', note: 'The marks this desktop ships with: shape only, no tile.',
       ids: ['about','arc','browse','calc','cam','clock','edit','files','media','mon','net','notes','pdf','prod','set','shot','store','term','view','weather'],
       src: function (base, id) { return base + 'icons5/svg/' + id + '-idle' + SVGEXT; } },
+    /* THE SHAPE SET, keyed so the choice is real. assets/orion carries the shape-only marks and the
+       picker's first row describes them - "shape only, no tile" - but that row is keyed 'orion' and draws
+       icons5, so the files were requested by nothing: measured 2026-12-18, zero requests under assets/orion/
+       before and after selecting it. This row points at them, and the default does not move. Only the apps
+       the set carries are listed: one outside it falls through to the PNG pack, never to a blank tile. */
+    { key: 'ink', name: 'Single ink', note: 'One flat shape per app, no colour, no tile.',
+      ids: ['about','arc','browse','calc','cam','clock','cortex','edit','eon','files','forge','legal','lucid','media','mon','net','notes','pdf','prism','prod','redline','sentrix','set','shot','store','term','view','weather'] },
     { key: '1',  name: 'Solid gradient glyph',      note: 'One gradient across the glyph itself. No tile behind it.' },
     { key: '2',  name: 'Monoline outline',             note: 'A thick one-colour outline of the glyph, hollow inside. No tile.' },
     { key: '3',  name: 'Duotone, no tile',             note: 'Tinted glyph, no tile behind it.' },

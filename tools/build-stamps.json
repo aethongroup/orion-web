@@ -1909,9 +1909,10 @@
   {
    "n": 700,
    "build": "3ca08e239cfe",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-18T16:48:56.955Z"
+   "by": "deploy",
+   "evidence": "deployment 12062e30-ac08-4af5-84a2-c37d721cdfec from run 50342297123 at commit 9514b4a9af43, read from the host",
+   "at": "2026-12-18T16:48:56.955Z",
+   "proved_at": "2026-12-18T17:02:52.754Z"
   }
  ]
 }

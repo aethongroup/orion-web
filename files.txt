@@ -1282,6 +1282,12 @@
 /orion-bar-glyph-192.png
 /orion-bar-glyph-48.png
 /orion-bar-glyph-96.png
+/orion-bar-mark-16.png
+/orion-bar-mark-192.png
+/orion-bar-mark-24.png
+/orion-bar-mark-32.png
+/orion-bar-mark-48.png
+/orion-bar-mark-96.png
 /orion-icons.js
 /orion-mark-1024.png
 /orion-mark-128.png

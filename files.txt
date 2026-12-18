@@ -624,6 +624,8 @@
 /assets/9/view-l.svg
 /assets/9/weather-d.svg
 /assets/9/weather-l.svg
+/assets/fonts/cantarell-bold-latin.woff2
+/assets/fonts/cantarell-latin.woff2
 /assets/fonts/inter-latin-ext.woff2
 /assets/fonts/inter-latin.woff2
 /assets/fonts/notoar-arabic.woff2

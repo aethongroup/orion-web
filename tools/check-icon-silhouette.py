@@ -243,7 +243,10 @@ def _main():
             want = fn(app, 24)
             got = open(path).read()
             if got != want:
-                problems.append('masters: %s is not what the generator emits for %s/%s' % (name, app, state))
+                problems.append('masters: %s is not what the generator emits for %s/%s - the artwork and '
+                                'the table have parted, so the mark on screen is not the shape the table '
+                                'declares (this is not a byte-compare quibble: the raster is drawn from '
+                                'the master)' % (name, app, state))
             checked_masters += 1
             has_rim = bool(rim_re.search(got))
             excused = app in gen.RIM_OMIT
@@ -304,6 +307,18 @@ def _main():
     #
     # It keeps one hard failure - a table row that declares no shape at all, which is a typo rather
     # than a rendering difference - and prints the coverage so a person can see the number move.
+    # The instrument, named on its own line: the next person reading a coverage number has to be able to
+    # see at once whether the renderer that produced it is the one the pack names. A delegate difference
+    # is not a defect and must not have to be inferred from a percentage.
+    here_tok = version_token(renderer_version(RENDERER) or '')
+    pack_tok = version_token(pack.get('version') or '')
+    if here_tok == pack_tok:
+        notes.append('declared: rendered with %s %s, which is the version the pack names'
+                     % (RENDERER, renderer_version(RENDERER) or '?'))
+    else:
+        notes.append('declared: rendered with %s %s and the pack names %s - a different renderer draws the '
+                     'declared mask somewhere else, so the coverage below is this host\'s, not the pack\'s'
+                     % (RENDERER, renderer_version(RENDERER) or 'not installed', pack.get('version') or '?'))
     for app in apps:
         face = ' '.join([p for p in gen.SIL[app]] + [gen.CUT[app]])
         decl = ('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">'

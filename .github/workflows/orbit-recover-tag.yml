@@ -1,0 +1,44 @@
+name: ORBIT recover a missing build tag (no deploy)
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Exact served build id (12 hex characters, no v prefix)
+        required: true
+        type: string
+      source_commit:
+        description: Full source commit in the deployment record
+        required: true
+        type: string
+      deploy_run_id:
+        description: Original deploy run id in the record
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: orion-site-deploy
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'aethongroup/orion-web' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tools/tests/recover-orbit-tag.test.mjs
+      - name: Prove the existing deployment and push only its missing tag
+        env:
+          BUILD: ${{ inputs.build }}
+          SOURCE_COMMIT: ${{ inputs.source_commit }}
+          DEPLOY_RUN_ID: ${{ inputs.deploy_run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: node tools/ci/recover-orbit-tag.mjs "$BUILD" "$SOURCE_COMMIT" "$DEPLOY_RUN_ID"

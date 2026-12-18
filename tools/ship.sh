@@ -806,7 +806,7 @@ if [ "${SKIP_STAMP:-0}" = "1" ]; then
   # now and a tag on it would say "these bytes are the build" about a commit the build is one behind - the
   # exact thing the stamping branch's tag comment forbids. $COMMIT was read at the top of this branch, before
   # the record, and is the commit whose tree these bytes came from.
-  if git tag "$TAG_SKIP" "$COMMIT" 2>/dev/null && git push "$SHIP_REMOTE" "refs/tags/$TAG_SKIP"; then
+  if git tag "$TAG_SKIP" "$COMMIT" 2>/dev/null && sh tools/ci/push-build-tag.sh "$SHIP_REMOTE" "refs/tags/$TAG_SKIP"; then
     # The publish is a fact about the remote, so it is read there rather than assumed from the push above.
     if git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG_SKIP" 2>/dev/null | grep -q "refs/tags/$TAG_SKIP$"; then
       PUBLISHED=1
@@ -842,14 +842,9 @@ fi
 # 66f82d1f3ec1 while refs/tags/v66f82d1f3ec1 answered 404 - a live build that nothing named. A tag push is
 # not rejected by a branch race, so the name lands first and the tree follows; the retry is the shape
 # tools/ci/commit-record.sh already uses, with the rebase carrying the deploy's dirty tree aside.
-tag_pushed=0
-for i in 1 2 3; do
-  if git push "$SHIP_REMOTE" "refs/tags/$TAG"; then tag_pushed=1; break; fi
-  echo "ship: the tag push did not land (attempt $i of 3); fetching and retrying"
-  git fetch -q "$SHIP_REMOTE" 2>/dev/null || true
-  sleep $((i * 2))
-done
-[ "$tag_pushed" = "1" ] || echo "ship: the tag push did not land in three attempts; the tree push below carries the name with it and the check at the end of this step is what decides"
+if ! sh tools/ci/push-build-tag.sh "$SHIP_REMOTE" "refs/tags/$TAG"; then
+  echo "ship: tag push did not land; the final remote check decides after the tree push"
+fi
 TAGGED=$(git rev-parse "$TAG")
 landed=0
 for i in 1 2 3; do

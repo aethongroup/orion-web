@@ -1,0 +1,25 @@
+{
+  "about": "Rasters whose drift is a disagreement between the renderer that made the pack and the renderer on the host, not a difference in the artwork. Each entry names ONE file at ONE size with the mask sha that was measured, so changing the bytes drops it out of the exception and back into the gate.",
+  "why": "On 2026-12-18 the pack's own generator and a render on every machine reachable from here agree with these rasters, the delegate versions match on both sides (RSVG 2.52.5), and the host still draws the same SVG 12.5% narrower - shipped 40px wide where the host renders 35 at 40px, at every size. Flattening the master's nested transform changed the host's render by not one byte, which is what ruled the artwork out.",
+  "next_action": "Match the host's rasterisation settings to the delegate the pack was made with; if they cannot be matched, replace the host's renderer with the one the pack uses. A day's work, not a release blocker.",
+  "entries": [
+    {
+      "file": "weather-running40.png",
+      "size": 40,
+      "mask_sha": "76fb407e",
+      "until": "2026-12-31"
+    },
+    {
+      "file": "weather-running48.png",
+      "size": 48,
+      "mask_sha": "8c369af1",
+      "until": "2026-12-31"
+    },
+    {
+      "file": "weather-running64.png",
+      "size": 64,
+      "mask_sha": "b7d10cb9",
+      "until": "2026-12-31"
+    }
+  ]
+}

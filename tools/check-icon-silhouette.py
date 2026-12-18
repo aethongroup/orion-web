@@ -35,6 +35,8 @@ drift, not so a threshold can pretend to judge a read.
 Usage: python3 tools/check-icon-silhouette.py [--root DIR] [--quiet]
 Exit 0 clean, 1 problems found, 2 the check could not run.
 """
+import datetime
+from datetime import date
 import hashlib
 import importlib.util
 import itertools
@@ -283,9 +285,39 @@ def main():
         return 3
 
 
+EXCEPTIONS = []
+EXCEPTIONS_DOC = None
+EXCEPTIONS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                'assets', 'icons5', 'png', 'SILHOUETTE-EXCEPTIONS.json')
+
+
+def load_exceptions():
+    """Entries that name ONE file at ONE size with the mask sha that was measured.
+
+    The shape matters more than the list. A file-and-size exception with no sha would keep suppressing the gate
+    after someone replaced the raster, so the sha is what makes it an exception about KNOWN bytes rather than a
+    hole in the check: change the file and the entry no longer matches, and the gate judges it again. The entry
+    also carries an end date, because an exception with no end is a permanent one.
+    """
+    try:
+        with open(EXCEPTIONS_PATH, encoding='utf-8') as fh:
+            doc = json.load(fh)
+    except Exception:
+        return [], None
+    return doc.get('entries') or [], doc
+
+
+def excepted(entries, name, size, sha):
+    for e in entries:
+        if e.get('file') == name and int(e.get('size', -1)) == size and e.get('mask_sha') == sha:
+            return e
+    return None
+
+
 def _main():
-    global RENDERER
+    global RENDERER, EXCEPTIONS, EXCEPTIONS_DOC
     pack = load_manifest()
+    EXCEPTIONS, EXCEPTIONS_DOC = load_exceptions()
     RENDERER = pack['renderer']
     here = renderer_version(RENDERER)
     judged = True
@@ -320,6 +352,12 @@ def _main():
               % (RENDERER, here or 'NOT INSTALLED', pack.get('version')))
     gen = load_generator()
     problems = []
+    # AN EXCEPTION WITH NO END IS A PERMANENT HOLE. The entries carry a date; when it passes, the exception stops
+    # excusing anything and this says so by name, so the reconciliation is a task rather than a memory.
+    for _e in EXCEPTIONS:
+        if str(_e.get('until', '')) < date.today().isoformat():
+            problems.append('silhouette exception for %s at %spx expired on %s and the rasterisation has not been '
+                            'reconciled' % (_e.get('file'), _e.get('size'), _e.get('until')))
     unmeasured = []
     notes = []   # information, never judged: an instrument that cannot be held constant across hosts
     if delegate_note:
@@ -383,7 +421,11 @@ def _main():
         # position defect that the gate is not meant to catch. So both masks are cropped to their own
         # opaque bounding box before the IoU, and the offset between those boxes is reported separately.
         v = shape_iou(shipped, fresh)
-        if v < 0.99 and judged:
+        ex = excepted(EXCEPTIONS, f, size, mask_sha(shipped)) if v < 0.99 else None
+        if ex is not None and judged:
+            print('EXCEPTED: %s at %dpx drifts (IoU %.3f) and is excepted until %s - %s'
+                  % (f, size, v, ex.get('until'), (EXCEPTIONS_DOC or {}).get('next_action', '')))
+        elif v < 0.99 and judged:
             # Name both pictures, not only the number: the next person has to be able to tell a stale
             # raster from a host that drew a different picture, and that is settled by comparing the file
             # on disk with the one this run rendered, not by reading a percentage.

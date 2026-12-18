@@ -166,6 +166,18 @@ def svg_delegate(renderer):
     return None
 
 
+def mask_sha(mask):
+    """First eight hex of the opaque-pixel map that is actually compared.
+
+    Not the file's sha. The first version of this line printed the MASTER svg's sha, which is the same for
+    every size, so six different rasters appeared to share one fingerprint - and that read, reasonably, as
+    a render loop reusing one image. A number that looks like a measurement has to be one. Hashing the mask
+    fingerprints the picture the comparison uses; hashing the files would compare a PNG container against a
+    temp render.
+    """
+    return hashlib.sha256(mask.tobytes()).hexdigest()[:8]
+
+
 def file_sha(path):
     """First eight hex of a file's sha256, or 'missing'."""
     try:
@@ -345,10 +357,10 @@ def _main():
             # raster from a host that drew a different picture, and that is settled by comparing the file
             # on disk with the one this run rendered, not by reading a percentage.
             problems.append('rasters: %s does not match its master at %dpx under %s (drift IoU %.3f) - '
-                            'shipped sha %s bbox %s, fresh render sha %s bbox %s'
+                            'shipped mask %s bbox %s, fresh mask %s bbox %s'
                             % (f, size, RENDERER, v,
-                               file_sha(os.path.join(PNGD, f)), mask_bbox(shipped),
-                               file_sha(master), mask_bbox(fresh)))
+                               mask_sha(shipped), mask_bbox(shipped),
+                               mask_sha(fresh), mask_bbox(fresh)))
         elif v < 0.99:
             unmeasured.append('rasters: %s drift %.3f under %s, unjudged' % (f, v, RENDERER))
         checked_rasters += 1

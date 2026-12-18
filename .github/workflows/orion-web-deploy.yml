@@ -226,33 +226,12 @@ jobs:
           fi
           echo "convert renders arc-idle.svg: $(stat -c%s /tmp/svg-proof.png) bytes at 16x16, with $(convert --version | head -1)"
 
-      - name: The SVG delegate is the one the icon pack was made with
-        # A DELEGATE MISMATCH IS NOT A VERDICT. The pack records the delegate it was reproduced under, and the
-        # icon gate's rasters comparison is only meaningful under that delegate: on 2026-12-18 the same ImageMagick
-        # 7.1.2-36 drew the weather mark through RSVG 2.40.20 where the pack used 2.52.5, and reported 0.52 overlap
-        # on a mark that measures 1.000 under its own. So the run checks the delegate it actually has and STOPS
-        # when it is not the pack's, rather than letting the comparison produce a number that means nothing.
-        # NOT MEASURED, named - not a pass, and not a red a person would try to fix in the marks.
-        run: |
-          set -euo pipefail
-          # The manifest records it as one string, "RSVG 2.52.5", so both sides are compared in that shape.
-          want=$(python3 -c "import json;print(json.load(open('assets/icons5/png/MANIFEST.json')).get('svg_delegate') or '')" 2>/dev/null || echo "")
-          # rsvg-convert prints "rsvg-convert version 2.52.5", so the number is the first dotted run in that line -
-          # not field 2, which is the word "version". My first cut read field 2 and this check failed a host that
-          # had exactly the right delegate, reporting "RSVG version" against "RSVG 2.52.5".
-          have="RSVG $(rsvg-convert --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | head -1)"
-          [ "$have" = "RSVG " ] && have="" 
-          echo "delegate: pack=$want host=$have"
-          if [ -z "$want" ]; then
-            echo "COULD-NOT-MEASURE: the pack does not record its delegate, so the rasters comparison cannot be judged against it"
-            exit 3
-          fi
-          if [ "$want" != "$have" ]; then
-            echo "COULD-NOT-MEASURE: this host renders SVG through RSVG $have and the pack was made with RSVG $want, so the rasters comparison would measure the delegate rather than the marks"
-            exit 3
-          fi
-          echo "the host's delegate is the pack's, so the rasters comparison is valid"
-
+      # The delegate step that used to sit here is gone, and it is not a loss: it read svg_delegate from
+      # MANIFEST.json, and the gate now names its own renderer and command there instead. More to the point, the
+      # GATE already refuses when the renderer is missing or is not the one the pack names - it prints
+      # "renderer rsvg-convert 2.52.5 (the pack says rsvg-convert 2.52.5)" and exits 3 otherwise. A second check
+      # of the same fact, reading a different field, is how the two came to disagree: on 2026-12-18 this step said
+      # "delegate: pack= host=RSVG 2.52.5" and stopped a run whose gate would have judged it correctly.
       - name: Python packages the ship's gates import
         # Pillow, websocket-client and numpy, all absent from the runner image. Run 48581486194 died in
         # check-launcher-scroll.py with ModuleNotFoundError before anything was deployed, and run

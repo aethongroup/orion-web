@@ -1,18 +1,6 @@
 {
  "stamps": [
   {
-   "n": 486,
-   "build": "926b6860118b",
-   "by": "deploy",
-   "at": "2026-12-11T11:58:37.416Z"
-  },
-  {
-   "n": 487,
-   "build": "5c722d15a884",
-   "by": "deploy",
-   "at": "2026-12-11T11:59:02.938Z"
-  },
-  {
    "n": 488,
    "build": "e84c3817ce48",
    "by": "deploy",
@@ -1899,6 +1887,20 @@
    "by": "local",
    "evidence": "local run, not deployed",
    "at": "2026-12-18T16:00:34.686Z"
+  },
+  {
+   "n": 689,
+   "build": "b083bc9d37f3",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-18T16:05:06.070Z"
+  },
+  {
+   "n": 690,
+   "build": "8711f5795c60",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-18T16:06:04.435Z"
   }
  ]
 }

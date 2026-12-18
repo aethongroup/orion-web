@@ -94,6 +94,13 @@ except FileNotFoundError:
     pass
 
 LATIN = re.compile(r'[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]')
+# THE CODE AND THE SCRIPT ARE NOT THE SAME QUESTION. `ku` is Kurmanji, written in Latin letters; Sorani is a
+# different code (ckb) and would be Arabic script if it ever arrives. The pack is a mixture today - Kurmanji
+# text with English cells still waiting to be translated - so counting letters makes ku look like a non-Latin
+# pack, and then its own words (ku "that", ev "this") read as English leaks. Measured 2026-12-18: that
+# accounted for 153 of the 250 tokens the leak ratchet counted. The code decides here, once, with the reason.
+SCRIPT_BY_CODE = {'ku': 'latin'}
+
 def latin_script(d):
     latin = other = 0
     for v in d.values():
@@ -185,7 +192,7 @@ for code, d in files.items():
     pending_total = tot - done
     index[code] = {'keys': len(present), 'tot': tot, 'done': done, 'pending': pending,
                    'pending_total': pending_total,
-                   'cognates': cognates, 'script': 'latin' if latin else 'other',
+                   'cognates': cognates, 'script': SCRIPT_BY_CODE.get(code) or ('latin' if latin else 'other'),
                    'blank': missing, 'placeholder_only': len(tokonly),
                    'identical_allowlisted': len(exempt)}
     was = old.get(code)

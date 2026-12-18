@@ -1114,8 +1114,18 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     const latinScript = new Set(Object.entries(idx).filter(([, v]) => v && v.script === 'latin').map(([k]) => k));
     for (const f of readdirSync(join(root, 'lang'))) {
       if (!f.endsWith('.json') || f === 'index.json' || f === 'en.json') continue;
-      if (latinScript.has(f.replace('.json', ''))) continue;
       let pack; try { pack = JSON.parse(readFileSync(join(root, 'lang', f), 'utf8')); } catch (e) { fails.push('lang/' + f + ' does not parse, so the Latin-leak scan skipped it: ' + e.message); continue; }
+      /* A PACK WRITTEN IN LATIN LETTERS IS NOT LEAKING ENGLISH WHEN IT USES LATIN LETTERS. The index's own
+         script field answers this for most packs, but not for ku: Kurmanji is written in Latin letters and
+         Sorani in Arabic, they share the code, and the index records the pair as "other" - so every Kurdish
+         word in the pack (ku "that", ev "this", kod "code") read as an English leak. Measured 2026-12-18:
+         that alone accounted for 154 of the 255 tokens the ratchet counted. The pack is the evidence, so the
+         pack is asked: if most of its letters are Latin, Latin letters are its own alphabet. */
+      const packText = Object.values(pack || {}).filter((x) => typeof x === 'string').join(' ');
+      const packLatin = (packText.match(/[A-Za-z]/g) || []).length;
+      const packLetters = (packText.match(/\p{L}/gu) || []).length || 1;
+      if (latinScript.has(f.replace('.json', '')) || packLatin / packLetters > 0.5) continue;
+
       for (const [k, v] of Object.entries(pack)) {
         if (typeof v !== 'string' || !v.trim()) continue;
         const latin = (v.match(/[A-Za-z]/g) || []).length, all = (v.match(/\p{L}/gu) || []).length || 1;
@@ -1128,7 +1138,20 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
         // instead of translating. Paths are scrubbed the same way placeholder slots are.
         // A command in a code span is not prose either: `help` typed into a terminal is the command's
         // name, and translating it would break the instruction.
-        for (const m of (v.replace(/<[^<>]{1,40}>/g, ' ').replace(/\{[^{}]{1,40}\}/g, ' ').replace(/[~]?\/[^\s]*/g, ' ').replace(/`[^`]{1,60}`/g, ' ').match(/[A-Za-z][A-Za-z0-9_.:\/-]{1,}/g) || [])) {
+        const scrubbed = v.replace(/<[^<>]{1,40}>/g, ' ').replace(/\{[^{}]{1,40}\}/g, ' ').replace(/[~]?\/[^\s]*/g, ' ').replace(/`[^`]{1,60}`/g, ' ');
+        /* A RUN THAT STOPS BEFORE "-letter" IS HALF A COMPOUND, NOT A WORD. Measured 2026-12-18: in Korean
+           "실제 장치 Wi-Fi는 변경되지 않습니다" the pattern could not take "Wi-Fi" because the particle 는 is a
+           letter and the lookahead refused it, so it backtracked and matched "Wi" - an English-looking
+           fragment of a compound that is itself on the exemption list. A token that is followed by a dash and
+           a letter belongs to a longer run, so it is not reported. */
+        const tokenRe = /(?<![\p{L}])[A-Za-z][A-Za-z0-9_.:\/\u2010\u2011\u2012\u2013\u2014\u2015\u2212-]+(?![\p{L}])/gu;
+        const words = [];
+        for (const mm of scrubbed.matchAll(tokenRe)) {
+          const after = scrubbed.slice(mm.index + mm[0].length);
+          if (/^[\u2010\u2011\u2012\u2013\u2014\u2015\u2212-]\p{L}/u.test(after)) continue;
+          words.push(mm[0]);
+        }
+        for (const m of words) {
           if (exempt.has(m) || exemptLower.has(m.toLowerCase())) continue;
           flagged.push(f.replace('.json', '') + '|' + k + '|' + m);
         }

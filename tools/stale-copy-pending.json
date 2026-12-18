@@ -8627,6 +8627,6 @@
    "old": "fd6f7b76d269b98c"
   }
  ],
- "ceiling": 1440,
+ "ceiling": 1436,
  "_rule": "ceiling: the number of recorded rows that are still pending. The number and the ceiling are the same in both directions, the way tools/english-identical-ceiling.json works: a fill that lands lowers the ceiling in the same commit, and a correction that cannot wait for its translation raises it in a commit that names the string and says why. The gate fails in both directions, so the debt cannot grow and cannot be quietly forgotten."
 }

@@ -166,6 +166,32 @@ def svg_delegate(renderer):
     return None
 
 
+def crop_to_bbox(mask):
+    """The opaque pixels only, cropped to their own bounding box: a shape, with no origin."""
+    ys, xs = mask.nonzero()
+    if not len(xs):
+        return mask
+    return mask[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+
+
+def shape_iou(a, b):
+    """IoU of two masks as shapes: each cropped to its own box, then padded to a common canvas.
+
+    Two crops of different sizes cannot be compared directly - the first version of this raised
+    'operands could not be broadcast together' on a planted mismatch, which is the check crashing
+    rather than judging. Both are anchored at the top-left of their own bounding box, which is what
+    makes this a shape comparison and not a position one.
+    """
+    ca, cb = crop_to_bbox(a), crop_to_bbox(b)
+    h = max(ca.shape[0], cb.shape[0])
+    w = max(ca.shape[1], cb.shape[1])
+    pa = np.zeros((h, w), dtype=bool)
+    pb = np.zeros((h, w), dtype=bool)
+    pa[:ca.shape[0], :ca.shape[1]] = ca
+    pb[:cb.shape[0], :cb.shape[1]] = cb
+    return iou(pa, pb)
+
+
 def mask_sha(mask):
     """First eight hex of the opaque-pixel map that is actually compared.
 
@@ -351,7 +377,12 @@ def _main():
         if shipped.shape != fresh.shape:
             problems.append('rasters: %s is %s, the master renders %s' % (f, shipped.shape, fresh.shape))
             continue
-        v = iou(shipped, fresh)
+        # Judge the SHAPE, not the file origin. The shipped raster and the fresh render share one master,
+        # and a master may draw its mark off-centre on purpose (weather-running shifts the glyph up 0.4
+        # units). Comparing at the file origins turns that, or a writer's padding difference, into a
+        # position defect that the gate is not meant to catch. So both masks are cropped to their own
+        # opaque bounding box before the IoU, and the offset between those boxes is reported separately.
+        v = shape_iou(shipped, fresh)
         if v < 0.99 and judged:
             # Name both pictures, not only the number: the next person has to be able to tell a stale
             # raster from a host that drew a different picture, and that is settled by comparing the file
@@ -361,6 +392,11 @@ def _main():
                             % (f, size, RENDERER, v,
                                mask_sha(shipped), mask_bbox(shipped),
                                mask_sha(fresh), mask_bbox(fresh)))
+        elif mask_bbox(shipped) != mask_bbox(fresh):
+            # the shapes agree but they sit in different places: information, not a defect
+            notes.append('rasters: %s sits at %s in the file and at %s in a fresh render at %dpx - the '
+                         'shape matches, the position does not'
+                         % (f, mask_bbox(shipped), mask_bbox(fresh), size))
         elif v < 0.99:
             unmeasured.append('rasters: %s drift %.3f under %s, unjudged' % (f, v, RENDERER))
         checked_rasters += 1

@@ -1919,9 +1919,10 @@
   {
    "n": 705,
    "build": "fd379dc2e0e8",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-18T18:40:39.224Z"
+   "by": "deploy",
+   "evidence": "deployment d634d254-1517-4679-a714-2c568e164150 from run 50363088226 at commit 92044654d373, read from the host",
+   "at": "2026-12-18T18:40:39.224Z",
+   "proved_at": "2026-12-18T18:51:50.052Z"
   }
  ]
 }

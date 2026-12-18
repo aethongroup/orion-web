@@ -49,7 +49,7 @@ prints pass/fail on the page. All fourteen pass in both builds.
 
 ## Single-file review build
 
-`python3 preview/build-standalone.py` writes `preview/orion-shell-review.html`: one file,
+`python3 preview/build-standalone.py` writes `preview/orbit-shell-review.html`: one file,
 about 0.26 MB, with the two wallpapers downscaled to 1600 px JPEG data URIs, every app
 icon inlined as an SVG data URI, and the registry inlined as JSON. It opens from a chat
 attachment on a phone with no network and no sibling files. Rebuild it after changing

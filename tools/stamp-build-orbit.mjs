@@ -81,24 +81,24 @@ if (process.argv.includes('--selftest')) {
      derivation, not about which number is free, and it says so with the same flag an offline machine uses */
   /* THIS FILE'S OWN NAME, not a remembered one. The selftest re-runs the stamper inside the scratch copy, and it
      used to spawn tools/stamp-build.mjs - the name this file had before the 2026-12-15 name-collision
-     resolution renamed it to stamp-build-orion.mjs. After the rename the selftest died on "Cannot find module"
+     resolution renamed it to stamp-build-orbit.mjs. After the rename the selftest died on "Cannot find module"
      and reported SELFTEST FAIL, so the one guard that proves "the same tree stamps twice to the same id, and an
      unblanked id moves it" had not been running. Resolved from import.meta.url so a rename cannot break it again. */
   const SELF = fileURLToPath(import.meta.url);
   const run = (env) => spawnSync(process.execPath, [join(tmp, 'tools', basename(SELF))],
-    { encoding: 'utf8', env: { ...process.env, ORION_SHIP_OFFLINE: '1', ...(env || {}) } });
+    { encoding: 'utf8', env: { ...process.env, ORBIT_SHIP_OFFLINE: '1', ...(env || {}) } });
   const idOf = () => JSON.parse(fsx.readFileSync(join(tmp, 'version.json'), 'utf8')).build;
   let bad = 0;
   try {
     fsx.cpSync(root, tmp, { recursive: true, filter: (src) => !/[\\/]\.git([\\/]|$)/.test(src) && !/[\\/]node_modules([\\/]|$)/.test(src) });
     /* the copy is this tree's bytes, so its ledger already carries this id: both stamps here are a
        deliberate re-deploy of unchanged bytes and say so, which is what the refusal asks for */
-    const a = run({ ORION_STAMP_SAME: '1' });
+    const a = run({ ORBIT_STAMP_SAME: '1' });
     if (a.status !== 0) { console.log('FAIL  the first stamp in the copy exited ' + a.status + '\n' + (a.stderr || a.stdout || '').slice(0, 800)); bad++; }
     const id1 = idOf();
     /* the second stamp is a deliberate re-deploy of bytes that have not changed, which is the one case the
        refusal allows: without the flag the stamp would (correctly) refuse to spend a number on them */
-    const b = run({ ORION_STAMP_SAME: '1' });
+    const b = run({ ORBIT_STAMP_SAME: '1' });
     if (b.status !== 0) { console.log('FAIL  the second stamp in the copy exited ' + b.status + '\n' + (b.stderr || b.stdout || '').slice(0, 800)); bad++; }
     const id2 = idOf();
     if (id1 !== id2) { console.log('FAIL  stamping twice gave two ids (' + id1 + ' then ' + id2 + '): something that carries the id is not blanked in tools/build-id.mjs'); bad++; }
@@ -107,7 +107,7 @@ if (process.argv.includes('--selftest')) {
        COULD-NOT-RUN sentence naming the build the bytes are already deployed as, because that is what a run
        whose push was already shipped by an earlier run sees (ORBIT deploy 49162289174). */
     const same = run();
-    if (same.status !== 3) { console.log('FAIL  unchanged bytes without ORION_STAMP_SAME exited ' + same.status + ', not 3\n' + (same.stderr || '').slice(0, 500)); bad++; }
+    if (same.status !== 3) { console.log('FAIL  unchanged bytes without ORBIT_STAMP_SAME exited ' + same.status + ', not 3\n' + (same.stderr || '').slice(0, 500)); bad++; }
     else if (!/COULD-NOT-RUN: these bytes are already (deployed|stamped) as build v?[0-9a-f]{7,}/.test(same.stderr || '')) { console.log('FAIL  unchanged bytes exited 3 without naming the build they are already deployed as\n' + (same.stderr || '').slice(0, 500)); bad++; }
     else console.log('ok    unchanged bytes are a skip: exit 3, and the sentence names the build already deployed');
     fsx.writeFileSync(join(tmp, 'idprobe.txt'), 'a field nobody blanked carries ' + id2 + '\n');
@@ -154,7 +154,7 @@ if (!Array.isArray(ledger.stamps)) ledger.stamps = [];
  * by then the loser has already spent the number and deployed under it. A build number is a name; two
  * builds sharing one is worse than a ship that did not happen, because the failure is visible immediately
  * and the collision is not. So the number comes from what the remote records, and a run that cannot read
- * the remote refuses to stamp at all rather than guessing - ORION_SHIP_OFFLINE=1 is the one way past it,
+ * the remote refuses to stamp at all rather than guessing - ORBIT_SHIP_OFFLINE=1 is the one way past it,
  * for a machine with no network, and it says out loud that the number was not checked. */
 function pushedLedger() {
   for (const ref of ['refs/remotes/origin/main', 'refs/remotes/up/main', 'origin/main', 'up/main', 'main']) {
@@ -169,8 +169,8 @@ function pushedLedger() {
 }
 const pushed = pushedLedger();
 if (!pushed) {
-  if (process.env.ORION_SHIP_OFFLINE === '1') {
-    console.error('stamp-build: the pushed ledger could not be read (ORION_SHIP_OFFLINE=1), so the next number was NOT checked against the remote.');
+  if ((process.env.ORBIT_SHIP_OFFLINE || process.env.ORION_SHIP_OFFLINE) === '1') {
+    console.error('stamp-build: the pushed ledger could not be read (ORBIT_SHIP_OFFLINE=1), so the next number was NOT checked against the remote.');
   } else {
     console.error('stamp-build: the pushed ledger could not be read, so the next number cannot be checked against what has already been spent.');
     console.error('stamp-build: refusing to stamp. Fetch the remote (the ship does this first) and run again.');
@@ -226,20 +226,20 @@ if (clash) {
  * move either, and the new commit ends up untagged while production serves bytes that were already live.
  * That happened on 2026-12-11 (v522 spent on a tools-only tree, whose deployed bytes were v521's). So the
  * same deployed id is refused here, before anything is written. A re-deploy of the same bytes - after a
- * failed upload, say - is a deliberate act and says so with ORION_STAMP_SAME=1. */
+ * failed upload, say - is a deliberate act and says so with ORBIT_STAMP_SAME=1. */
 const lastStamp = ledger.stamps[ledger.stamps.length - 1];
 const lastStampIsDeployed = !!lastStamp && typeof lastStamp.evidence === 'string' && /^host build\.json read at /.test(lastStamp.evidence);
 /* THE CONDITION IS THAT THE BYTES HAVE NOT CHANGED. It also used to require the ledger's newest entry to carry a
  * host, which made this refusal silent for every stamp that was not a ship: a laptop run and any CI run that is
- * not ORION_SHIP=1 both record "local run, not deployed", so the tool re-stamped unchanged bytes and spent a
+ * not ORBIT_SHIP=1 both record "local run, not deployed", so the tool re-stamped unchanged bytes and spent a
  * number on bytes nobody had shipped. Its own selftest had been failing on exactly that since the condition went
- * in - the fixture stamps twice without ORION_SHIP, the entry is local, the refusal could not fire, and the case
+ * in - the fixture stamps twice without ORBIT_SHIP, the entry is local, the refusal could not fire, and the case
  * exited 0 where the spec says 3. Whether the last run recorded a host is a fact about the ledger, not the tree,
  * so the sentence says which of the two it knows instead of assuming the stronger one. */
-if (lastStamp && lastStamp.build === token && process.env.ORION_STAMP_SAME !== '1') {
+if (lastStamp && lastStamp.build === token && (process.env.ORBIT_STAMP_SAME || process.env.ORION_STAMP_SAME) !== '1') {
   console.error('stamp-build: the tree is unchanged since orion-web-v' + lastStamp.n + ' (build ' + token + ').');
   console.error('stamp-build: refusing to spend ' + stampName + ' on bytes that have not changed - the tag already names this id and cannot move, so a new stamp would leave a commit untagged.');
-  console.error('stamp-build: nothing to release. ORION_STAMP_SAME=1 stamps anyway, for a deliberate re-deploy of the same bytes.');
+  console.error('stamp-build: nothing to release. ORBIT_STAMP_SAME=1 stamps anyway, for a deliberate re-deploy of the same bytes.');
   /* Exit 3, not 1: this is "there was nothing to do", and the two are different colours. It happens on every
    * pair of pushes inside one deploy - the run for the older push ships both, and the newer push's own run
    * then finds its bytes already live (ORBIT deploy 49162289174, red after the tree had already shipped). A
@@ -254,13 +254,13 @@ if (lastStamp && lastStamp.build === token && process.env.ORION_STAMP_SAME !== '
 if (!ledger.stamps.some((e) => Number(e.n) === n)) {
   /* An entry may only say the bytes are deployed when something asked the host. Until 2026-12-16 every entry said
      "by": "deploy" - including the ones a stamp on a laptop wrote - and two local stamps made the next deploy skip
-     shipping while production served an older build. So the entry carries the evidence: a ship sets ORION_SHIP=1 and
+     shipping while production served an older build. So the entry carries the evidence: a ship sets ORBIT_SHIP=1 and
      the evidence names the host it is about to ask; anything else records that this was a local run. */
-  const shipped = process.env.ORION_SHIP === '1';
+  const shipped = (process.env.ORBIT_SHIP || process.env.ORION_SHIP) === '1';
   ledger.stamps.push({
     n: n,
     build: token,
-    by: process.env.ORBIT_STAMP_BY || (shipped ? 'deploy' : 'local'),
+    by: (process.env.ORBIT_STAMP_BY || process.env.ORION_STAMP_BY) || (shipped ? 'deploy' : 'local'),
     evidence: shipped ? 'host build.json read at ' + new Date().toISOString() : 'local run, not deployed',
     at: new Date().toISOString(),
   });

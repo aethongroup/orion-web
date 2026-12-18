@@ -9,7 +9,7 @@
 // Exit 0 when the ship is running or finished, 1 when it died or when there is no heartbeat at all.
 import { readFileSync, existsSync } from 'node:fs';
 
-const path = process.env.ORION_SHIP_HEARTBEAT || '/tmp/orion-ship-heartbeat.json';
+const path = (process.env.ORBIT_SHIP_HEARTBEAT || process.env.ORION_SHIP_HEARTBEAT) || '/tmp/orion-ship-heartbeat.json';
 if (!existsSync(path)) {
   console.error('ship-status: no heartbeat at ' + path + ' - no ship has run since this file was last cleared');
   process.exit(1);

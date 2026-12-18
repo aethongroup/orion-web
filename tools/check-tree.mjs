@@ -837,7 +837,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       }
       if (n) perPack[code] = n;
     }
-    if (process.env.ORION_EMIT_CEILINGS) writeFileSync(join(process.env.ORION_EMIT_CEILINGS, 'english.json'), JSON.stringify(perPack, null, 1));
+    if ((process.env.ORBIT_EMIT_CEILINGS || process.env.ORION_EMIT_CEILINGS)) writeFileSync(join((process.env.ORBIT_EMIT_CEILINGS || process.env.ORION_EMIT_CEILINGS), 'english.json'), JSON.stringify(perPack, null, 1));
     for (const c of [...new Set([...Object.keys(perPack), ...Object.keys(cel.packs)])]) {
       const now = perPack[c] || 0, was = cel.packs[c] || 0;
       if (now > was) fails.push('lang/' + c + '.json carries ' + now + ' values identical to the English source, above its recorded ' + was + ' - translate it, or raise its entry in tools/english-identical-ceiling.json with the reason written in the file');
@@ -934,14 +934,14 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   }
 }
 
-// 20. the build stamp in the page must be the build the artifact carries. tools/stamp-build-orion.mjs writes
+// 20. the build stamp in the page must be the build the artifact carries. tools/stamp-build-orbit.mjs writes
 //     it from version.json during the ship; this gate catches a page that was edited by hand afterwards,
 //     which is the only way the two can disagree.
 {
   const v = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
   const m = html.match(/<meta name="build" content="([^"]*)">/);
   if (!m) fails.push('index.html carries no <meta name="build"> - the page cannot say which build a browser is holding');
-  else if (m[1] !== v.build) fails.push('the page is stamped ' + m[1] + ' but version.json says ' + v.build + ' - run tools/stamp-build-orion.mjs');
+  else if (m[1] !== v.build) fails.push('the page is stamped ' + m[1] + ' but version.json says ' + v.build + ' - run tools/stamp-build-orbit.mjs');
 }
 
 // 21. the share card is referenced by the page, so the file must exist and be the size the page
@@ -1142,7 +1142,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     {
       const perPack = {};
       for (const x of uniq) { const c = x.split('|')[0]; perPack[c] = (perPack[c] || 0) + 1; }
-      if (process.env.ORION_EMIT_CEILINGS) writeFileSync(join(process.env.ORION_EMIT_CEILINGS, 'latin.json'), JSON.stringify(perPack, null, 1));
+      if ((process.env.ORBIT_EMIT_CEILINGS || process.env.ORION_EMIT_CEILINGS)) writeFileSync(join((process.env.ORBIT_EMIT_CEILINGS || process.env.ORION_EMIT_CEILINGS), 'latin.json'), JSON.stringify(perPack, null, 1));
       let cel = null;
       try { cel = JSON.parse(readFileSync(join(root, 'tools', 'latin-leak-ceiling.json'), 'utf8')); } catch (e) { cel = null; }
       if (!cel || !cel.packs) {

@@ -25,7 +25,7 @@ name: ORBIT site deploy
 # orion-web-v475 -> orion-web-v476, index.html's digest moved 2b4aeb4f... -> da24fc97..., and production
 # began serving a page that differs from the one before it - for a commit that changed no page. The
 # build id, which is the content digest of index.html with its own stamp normalised
-# (tools/stamp-build-orion.mjs), stayed 74fe3de2ac5a, so the id did not move while the page did. "Which commit
+# (tools/stamp-build-orbit.mjs), stayed 74fe3de2ac5a, so the id did not move while the page did. "Which commit
 # is live" is a fact worth being able to trust; a deploy that moves it for a reason nothing serves makes
 # that fact noisier without making it truer.
 #
@@ -71,7 +71,7 @@ name: ORBIT site deploy
 #        That is the only link between the push and the bytes, and it is the link this repository has
 #        never had: every deployment in the orion project records trigger "ad_hoc", so before this file
 #        a push never deployed anything by itself.
-#   And it runs the ship in the foreground (ORION_SHIP_DETACHED=1). By design ship.sh forks itself and
+#   And it runs the ship in the foreground (ORBIT_SHIP_DETACHED=1). By design ship.sh forks itself and
 #   exits 0 so that a human's command window cannot kill a four-minute ship. In a job that same fork
 #   would report success the moment the ship started, and the step would be green while the ship was
 #   still running - the exact shape of a check that passes by not running.
@@ -360,7 +360,7 @@ jobs:
           # and it wrote no tag: on 2026-12-17 that left v622, v623 and v624 live on the host and named by
           # nothing, while the run's own log said "verify-live: ok". One name, one line.
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          ORION_SHIP_DETACHED: '1'
+          ORBIT_SHIP_DETACHED: '1'
           # The gates run python that would otherwise write __pycache__ beside itself, and ship.sh
           # refuses a tree holding files no commit names - it uploads the directory, so an unnamed
           # file in it is an unnamed file on the host. Nothing here needs the caches.

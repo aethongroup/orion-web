@@ -10,7 +10,7 @@ import base64, io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "ref-shell.html")
-OUT = os.path.join(HERE, "orion-shell-review.html")
+OUT = os.path.join(HERE, "orbit-shell-review.html")
 
 WALL_MAX_W, WALL_Q = 1600, 78
 ICON_DIRS = {"1": os.path.join(ROOT, "assets", "1"), "progs": os.path.join(ROOT, "assets", "progs")}
@@ -52,7 +52,7 @@ def main():
             if os.path.exists(path):
                 icons["%s/%s-%s" % (d, pid, theme)] = svg_uri(path)
 
-    inject = ("<script>window.__ORION_REG__=%s;window.__ICON_DATA__=%s;</script>"
+    inject = ("<script>window.__ORBIT_REG__=%s;window.__ICON_DATA__=%s;</script>"
               % (json.dumps({"programs": progs}, ensure_ascii=False), json.dumps(icons)))
     html = html.replace("<script>\n\"use strict\";", inject + "\n<script>\n\"use strict\";", 1)
 

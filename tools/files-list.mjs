@@ -45,7 +45,7 @@ try {
   bj.files = out.length;
   writeFileSync(join(root, 'build.json'), JSON.stringify(bj, null, 1) + '\n');
 } catch (e) {
-  console.error('files-list FAILED: build.json could not be updated (' + e.message + '). The file count in it would be the previous build\'s, so the manifest and the tree would disagree and check-tree would fail on it - fix build.json (run tools/stamp-build-orion.mjs) rather than shipping a count nothing measured');
+  console.error('files-list FAILED: build.json could not be updated (' + e.message + '). The file count in it would be the previous build\'s, so the manifest and the tree would disagree and check-tree would fail on it - fix build.json (run tools/stamp-build-orbit.mjs) rather than shipping a count nothing measured');
   process.exit(1);
 }
 

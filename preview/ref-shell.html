@@ -672,7 +672,7 @@ function setRegistry(progs){
   }
 }
 function loadRegistry(){
-  if (window.__ORION_REG__){ setRegistry(window.__ORION_REG__.programs || []); return; }
+  if (window.__ORBIT_REG__){ setRegistry(window.__ORBIT_REG__.programs || []); return; }
   fetch(REG_URL).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function(j){ setRegistry(j.programs || []); })
     .catch(function(err){

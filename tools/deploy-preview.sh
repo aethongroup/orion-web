@@ -48,7 +48,7 @@ PREVIEW_RC=0
 # stderr is captured with stdout on purpose: the sentence that says WHICH kind of nothing this is goes to
 # stderr, and a caller that keeps only stdout cannot tell "already deployed" from "stamped, never shipped" -
 # measured on the first dry run of this branch, which fell through to the refusal below with an empty STAMP.
-STAMP=$(node tools/stamp-build-orion.mjs 2>&1) || PREVIEW_RC=$?
+STAMP=$(node tools/stamp-build-orbit.mjs 2>&1) || PREVIEW_RC=$?
 if [ "$PREVIEW_RC" = "3" ]; then
   # Exit 3 is "there was nothing to stamp", and there are two different nothings. Bytes already DEPLOYED have
   # been seen by a host and a preview adds nothing. Bytes STAMPED but never shipped have never been on a host at

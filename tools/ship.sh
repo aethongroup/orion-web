@@ -46,15 +46,15 @@ cd "$(dirname "$0")/.."
 # line in. So the script resolves which of the two it has instead of assuming.
 # The mirror path is a variable so the ship can be rehearsed against a scratch repository; the default is
 # the production mirror and a real ship never sets it.
-ORION_GIT_DIR="${ORION_GIT_DIR:-/downloads/orion-web.git}"
-if [ -d "$ORION_GIT_DIR" ]; then
-  export GIT_DIR="$ORION_GIT_DIR"
+ORBIT_GIT_DIR="${ORBIT_GIT_DIR:-${ORION_GIT_DIR:-/downloads/orion-web.git}}"
+if [ -d "$ORBIT_GIT_DIR" ]; then
+  export GIT_DIR="$ORBIT_GIT_DIR"
   export GIT_WORK_TREE="$(pwd)"
 fi
 # The one remote this ship reads from and writes to, resolved once: the tree's own where it has one
 # (CI checks the tree out over HTTPS with the token in the remote), and the SSH address where it does
 # not (this lane's bare mirror has no remote configured).
-SHIP_REMOTE="${ORION_SHIP_REMOTE:-$(git remote get-url origin 2>/dev/null || echo git@github.com:aethongroup/orion-web.git)}"
+SHIP_REMOTE="${ORBIT_SHIP_REMOTE:-${ORION_SHIP_REMOTE:-$(git remote get-url origin 2>/dev/null || echo git@github.com:aethongroup/orion-web.git)}}"
 
 # Before anything is stamped: is this tree the newest one on the branch?
 #
@@ -63,10 +63,10 @@ SHIP_REMOTE="${ORION_SHIP_REMOTE:-$(git remote get-url origin 2>/dev/null || ech
 # ship never asked, the push was rejected afterwards, and the only reason it was caught is that a human
 # read the rejection. Given enough lanes pushing to one branch, a route that does not ask will
 # eventually ship a tree that deletes somebody's work. So it asks, and refuses.
-# ORION_SHIP_OFFLINE=1 skips the fetch for a machine with no network; it prints that it skipped, so a
+# ORBIT_SHIP_OFFLINE=1 skips the fetch for a machine with no network; it prints that it skipped, so a
 # ship that could not look never reads as a ship that looked and found nothing.
-if [ "${ORION_SHIP_OFFLINE:-0}" = "1" ]; then
-  echo "ship: ORION_SHIP_OFFLINE=1, so whether origin/main has moved was NOT checked - this ship cannot claim to be up to date"
+if [ "${ORBIT_SHIP_OFFLINE:-0}" = "1" ]; then
+  echo "ship: ORBIT_SHIP_OFFLINE=1, so whether origin/main has moved was NOT checked - this ship cannot claim to be up to date"
 else
   # the remote is the tree's own where it has one (CI checks the tree out over HTTPS with a token),
   # and the SSH address where it does not (this lane's bare repository has no remote configured)
@@ -115,27 +115,27 @@ fi
 # written only after the live page and the deployment's own record have both been checked.
 # The mirror path is a variable so the ship can be rehearsed against a scratch repository; the default is
 # the production mirror and a real ship never sets it.
-ORION_GIT_DIR="${ORION_GIT_DIR:-/downloads/orion-web.git}"
-if [ -d "$ORION_GIT_DIR" ]; then
-  export GIT_DIR="$ORION_GIT_DIR"
+ORBIT_GIT_DIR="${ORBIT_GIT_DIR:-${ORION_GIT_DIR:-/downloads/orion-web.git}}"
+if [ -d "$ORBIT_GIT_DIR" ]; then
+  export GIT_DIR="$ORBIT_GIT_DIR"
   export GIT_WORK_TREE="$(pwd)"
 fi
 # A dirty tree is refused, and the only way past it is to say so out loud. The commit the upload carries
 # is derived from git above; a tree with uncommitted edits means the bytes uploaded are not that commit,
-# which is the same anonymity one step smaller. ORION_SHIP_ALLOW_DIRTY=1 ships anyway, prints the files
+# which is the same anonymity one step smaller. ORBIT_SHIP_ALLOW_DIRTY=1 ships anyway, prints the files
 # it is shipping uncommitted, and passes --commit-dirty so the deployment's own record says dirty rather
 # than pretending to be clean. Nothing about it is silent.
 DIRTY=$(git status --porcelain | grep -v '^??' || true)
 COMMIT_DIRTY=0
 if [ -n "$DIRTY" ]; then
-  if [ "${ORION_SHIP_ALLOW_DIRTY:-0}" = "1" ]; then
+  if [ "${ORBIT_SHIP_ALLOW_DIRTY:-${ORION_SHIP_ALLOW_DIRTY:-0}}" = "1" ]; then
     COMMIT_DIRTY=1
-    echo "ship: ORION_SHIP_ALLOW_DIRTY=1 - uploading with uncommitted changes, and the record will say dirty. The files:"
+    echo "ship: ORBIT_SHIP_ALLOW_DIRTY=1 - uploading with uncommitted changes, and the record will say dirty. The files:"
     printf '%s\n' "$DIRTY" | sed 's/^/  /'
   else
     echo "ship: the tree has uncommitted changes before anything is stamped, so what would upload is not a commit:" >&2
     printf '%s\n' "$DIRTY" >&2
-    echo "ship: commit it, or declare it with ORION_SHIP_ALLOW_DIRTY=1 so the deployment is recorded as dirty with these files named" >&2
+    echo "ship: commit it, or declare it with ORBIT_SHIP_ALLOW_DIRTY=1 so the deployment is recorded as dirty with these files named" >&2
     exit 1
   fi
 fi
@@ -151,17 +151,17 @@ SHIP_HEAD=$(git rev-parse HEAD)
 # window most callers have, so started in the foreground it gets killed mid-gate - and a killed ship
 # looks exactly like a slow one, which is how a release path silently stops releasing. So the ship
 # starts itself in its own session, writes a heartbeat a caller can read, and tells the caller how to
-# tell whether it is still alive, finished, or died. ORION_SHIP_DETACHED=1 marks the child; the
+# tell whether it is still alive, finished, or died. ORBIT_SHIP_DETACHED=1 marks the child; the
 # preflight above runs in the foreground so a dirty tree or a stale branch still fails in your face.
-HEARTBEAT=${ORION_SHIP_HEARTBEAT:-/tmp/orion-ship-heartbeat.json}
-SHIPLOG=${ORION_SHIP_LOG:-/tmp/orion-ship-$(date -u +%Y%m%dT%H%M%SZ).log}
+HEARTBEAT=${ORBIT_SHIP_HEARTBEAT:-/tmp/orion-ship-heartbeat.json}
+SHIPLOG=${ORBIT_SHIP_LOG:-${ORION_SHIP_LOG:-/tmp/orion-ship-$(date -u +%Y%m%dT%H%M%SZ).log}}
 beat() {
   printf '{"pid":%s,"step":"%s","at":"%s","log":"%s","head":"%s"}\n' \
     "$$" "$1" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$SHIPLOG" "$SHIP_HEAD" > "$HEARTBEAT" 2>/dev/null || true
 }
-if [ "${ORION_SHIP_DETACHED:-0}" != "1" ]; then
+if [ "${ORBIT_SHIP_DETACHED:-0}" != "1" ]; then
   : > "$SHIPLOG"
-  ORION_SHIP_DETACHED=1 ORION_SHIP_LOG="$SHIPLOG" ORION_SHIP_HEARTBEAT="$HEARTBEAT" \
+  ORBIT_SHIP_DETACHED=1 ORBIT_SHIP_LOG="$SHIPLOG" ORBIT_SHIP_HEARTBEAT="$HEARTBEAT" \
     setsid nohup sh "$0" "$@" >>"$SHIPLOG" 2>&1 </dev/null &
   CHILD=$!
   echo "ship: started detached, pid $CHILD"
@@ -398,10 +398,10 @@ beat "stamping and gating (push attempt $_attempt of $PUSH_TRIES)"
 # where the tree was before this attempt stamped it, so a lost race can put it back exactly
 PRE_STAMP=$(git rev-parse HEAD)
 # the number must come from what the remote records, so the remote is re-read before every attempt.
-# An offline ship cannot read it, and says so: stamp-build then refuses unless ORION_SHIP_OFFLINE=1,
+# An offline ship cannot read it, and says so: stamp-build then refuses unless ORBIT_SHIP_OFFLINE=1,
 # which is the same flag this line honours.
-if [ "${ORION_SHIP_OFFLINE:-0}" = "1" ]; then
-  echo "ship: ORION_SHIP_OFFLINE=1, so the pushed ledger was NOT re-read before this attempt"
+if [ "${ORBIT_SHIP_OFFLINE:-0}" = "1" ]; then
+  echo "ship: ORBIT_SHIP_OFFLINE=1, so the pushed ledger was NOT re-read before this attempt"
 else
   git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
 fi
@@ -411,7 +411,7 @@ fi
 # the older run shipped both). Exit 0 here, with the sentence already on stderr, so the run is green and the
 # log says why. A stamp that refuses for any other reason still exits 1 and still stops the ship.
 STAMP_RC=0
-# ORION_SHIP tells the stamp that this is the ship, so the ledger entry it writes says the host was asked
+# ORBIT_SHIP tells the stamp that this is the ship, so the ledger entry it writes says the host was asked
 # ("host build.json read at ..."). A stamp run on a laptop records "local run, not deployed" instead, and an entry
 # without that evidence is not a reason for the next deploy to skip. Two laptop stamps on 2026-12-16 made a deploy
 # skip shipping while production served an older build.
@@ -429,7 +429,7 @@ STAMP_RC=0
 prepare_and_gate
 echo "ship: order: the gates and generators have run, the stamp runs now"
 node tools/ci/tree-hashes.mjs > /tmp/ship-pre-stamp.txt
-ORION_SHIP=1 node tools/stamp-build-orion.mjs || STAMP_RC=$?
+ORBIT_SHIP=1 node tools/stamp-build-orbit.mjs || STAMP_RC=$?
 node tools/ci/tree-hashes.mjs > /tmp/ship-post-stamp.txt
 if ! diff -q /tmp/ship-pre-stamp.txt /tmp/ship-post-stamp.txt >/dev/null; then
   echo "ship: the stamp wrote these deployed paths:"
@@ -452,7 +452,7 @@ fi
 if [ "$STAMP_RC" = "0" ]; then
   echo "ship: what the stamp wrote on top of the commit:"
   git --no-pager diff --stat || true
-  # The re-derivation lives in the stamp itself (tools/stamp-build-orion.mjs derives again on the tree it just
+  # The re-derivation lives in the stamp itself (tools/stamp-build-orbit.mjs derives again on the tree it just
   # wrote and refuses when the answer moved), not here: a gate added at this point runs outside prepare_and_gate(),
   # so the branch that spends no build number would skip it - tools/tests/ship-skip-gates.sh refuses exactly that,
   # and it refused this line.

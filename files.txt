@@ -1321,7 +1321,7 @@
 /orion/index.html
 /preview/README.md
 /preview/build-standalone.py
-/preview/orion-shell-review.html
+/preview/orbit-shell-review.html
 /preview/ref-shell.html
 /requirements.txt
 /sw.js

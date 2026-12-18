@@ -12,9 +12,9 @@ cd "$(dirname "$0")/.."
 # cannot be exercised is a branch that is wrong the first time it matters, and the rehearsal cannot point
 # the production mirror at a scratch one without leaving that pointing behind for the next real ship.
 # Default unchanged: the production mirror.
-ORION_GIT_DIR="${ORION_GIT_DIR:-/downloads/orion-web.git}"
-if [ -d "$ORION_GIT_DIR" ]; then
-  export GIT_DIR="$ORION_GIT_DIR"
+ORBIT_GIT_DIR="${ORBIT_GIT_DIR:-${ORION_GIT_DIR:-/downloads/orion-web.git}}"
+if [ -d "$ORBIT_GIT_DIR" ]; then
+  export GIT_DIR="$ORBIT_GIT_DIR"
   export GIT_WORK_TREE="$(pwd)"
 fi
 BUILD=$(node -e 'process.stdout.write(require("./version.json").build)')

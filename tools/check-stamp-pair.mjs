@@ -72,7 +72,7 @@ const bad = compare(s);
 if (bad.length) {
   console.error('check-stamp-pair: the page and its record disagree, so this commit would be a tree that fails its own check-tree:');
   for (const b of bad) console.error(' - ' + b);
-  console.error('The fix is not to edit one of them by hand: run tools/stamp-build-orion.mjs, which writes every id-bearing place together, and commit index.html with version.json.');
+  console.error('The fix is not to edit one of them by hand: run tools/stamp-build-orbit.mjs, which writes every id-bearing place together, and commit index.html with version.json.');
   process.exit(1);
 }
 if (!quiet) console.log(`check-stamp-pair: ok (index.html and version.json both ${s.version})`);

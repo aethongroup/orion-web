@@ -35,6 +35,7 @@ drift, not so a threshold can pretend to judge a read.
 Usage: python3 tools/check-icon-silhouette.py [--root DIR] [--quiet]
 Exit 0 clean, 1 problems found, 2 the check could not run.
 """
+import hashlib
 import importlib.util
 import itertools
 import json
@@ -163,6 +164,23 @@ def svg_delegate(renderer):
             m = re.search(r'\(([^)]*)\)', line)
             return (m.group(1).strip() if m else line.strip())
     return None
+
+
+def file_sha(path):
+    """First eight hex of a file's sha256, or 'missing'."""
+    try:
+        with open(path, 'rb') as fh:
+            return hashlib.sha256(fh.read()).hexdigest()[:8]
+    except OSError:
+        return 'missing'
+
+
+def mask_bbox(mask):
+    """(x0,y0,x1,y1) of the opaque pixels, which is what a shifted or rescaled mark moves."""
+    ys, xs = mask.nonzero()
+    if not len(xs):
+        return '(empty)'
+    return '(%d,%d,%d,%d)' % (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
 
 
 def version_token(text):
@@ -323,8 +341,14 @@ def _main():
             continue
         v = iou(shipped, fresh)
         if v < 0.99 and judged:
-            problems.append('rasters: %s does not match its master at %dpx under %s (drift IoU %.3f)'
-                            % (f, size, RENDERER, v))
+            # Name both pictures, not only the number: the next person has to be able to tell a stale
+            # raster from a host that drew a different picture, and that is settled by comparing the file
+            # on disk with the one this run rendered, not by reading a percentage.
+            problems.append('rasters: %s does not match its master at %dpx under %s (drift IoU %.3f) - '
+                            'shipped sha %s bbox %s, fresh render sha %s bbox %s'
+                            % (f, size, RENDERER, v,
+                               file_sha(os.path.join(PNGD, f)), mask_bbox(shipped),
+                               file_sha(master), mask_bbox(fresh)))
         elif v < 0.99:
             unmeasured.append('rasters: %s drift %.3f under %s, unjudged' % (f, v, RENDERER))
         checked_rasters += 1

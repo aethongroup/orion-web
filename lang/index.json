@@ -44,23 +44,23 @@
 }
 },
 "ar": {
-"keys": 1144,
+"keys": 1146,
 "tot": 1146,
-"done": 1144,
-"pending": 2,
-"pending_total": 2,
+"done": 1146,
+"pending": 0,
+"pending_total": 0,
 "cognates": 0,
 "script": "other",
-"blank": 2,
+"blank": 0,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
+"identical_allowlisted": 1,
 "provenance": {
 "default": "authored",
 "origin": {
 "english-copy": 4,
 "authored": 1160,
 "machine": 0,
-"agent": 102
+"agent": 104
 },
 "reviewed_person": 0
 }
@@ -1263,7 +1263,7 @@
 "script": "latin",
 "blank": 49,
 "placeholder_only": 0,
-"identical_allowlisted": 1,
+"identical_allowlisted": 2,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1285,7 +1285,7 @@
 "script": "other",
 "blank": 49,
 "placeholder_only": 1,
-"identical_allowlisted": 144,
+"identical_allowlisted": 145,
 "provenance": {
 "default": "machine",
 "origin": {

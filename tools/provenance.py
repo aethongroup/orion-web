@@ -358,7 +358,6 @@ def main():
         print('FAIL %-26s %s: ships with no origin and is not in the baseline' % ('new_missing_entry', id_))
     if len(outside) > 40:
         print('... and %d more cells outside the baseline' % (len(outside) - 40))
-    total_violations = len(outside)
 
     if total_strings == 0:
         print('NOT CHECKED: the selected packs carry no strings, so a clean result would mean nothing')
@@ -383,6 +382,11 @@ def main():
         cell = '%s::%s' % (row[0], detail.split(': ships with no origin')[0])
         return ('baseline' if cell in baseline_ids else 'FAIL'), bucket, detail
     shown = [_cell(v) for v in report['violations']]
+    # THE COUNT IS THE FAIL ROWS. It used to be reset to the outside-the-baseline cells alone, so a run whose
+    # log printed "FAIL stale_entry" still ended "0 violations" and read as a pass - measured 2026-12-18, deploy
+    # run 50340943731: two stale records refused the ship while the gate's own verdict line said nothing was
+    # wrong. Every word printed as FAIL is counted here, and the exit code follows this number.
+    total_violations = sum(1 for w, _, _ in shown if w == 'FAIL')
     for word, bucket, detail in shown[:40]:
         print('%-8s %-26s %s' % (word, bucket, detail))
     if len(shown) > 40:

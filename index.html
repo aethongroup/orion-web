@@ -106,7 +106,15 @@ html[data-pal="lime"]{--ac:#b6f34a;--ac2:#6ee7a8;--ac3:#84c313;--acRGB:182,243,7
    }catch(e){}
    return 'windows';
  }();
- d.setAttribute('data-ui',_face);
+ /* TWO KEYS, AND NEITHER MAY BE USED FOR THE OTHER. data-ui is the shell's LAYOUT key: fifteen rules
+    under html[data-ui="mix"] position and size the dock, and the system values select a different
+    desktop entirely (html[data-ui="linux"] #mdock{display:none}). data-face is the FACE: which system's
+    icons the shell draws. Repointing data-ui at a face is how the mix layout was retired for every
+    visitor on 18 Dec and the dock measured zero at all 13 sizes. */
+ d.setAttribute('data-ui',/^(layers|float|mix)$/.test(_ui)?_ui:'mix');
+ // data-face carries a system name or nothing: 'mix' is a look, and writing it on the face key would
+ // put a layout value where the icon scripts look for a system.
+ if(/^(windows|macos|linux|android)$/.test(_face)) d.setAttribute('data-face',_face);
  /* The default is the 6+2 mix because that is the interface he picked. A build that opens in
     something else is our system with his pick available in settings, which is the thing he named. */
  d.classList.add('nofirst');

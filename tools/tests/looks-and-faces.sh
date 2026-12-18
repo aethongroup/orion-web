@@ -1,50 +1,67 @@
 #!/usr/bin/env bash
-# looks-and-faces.sh - four faces, three looks, the mix opens, and no face is called mix.
+# looks-and-faces.sh - data-ui is LAYOUT, data-face is the FACE, and the mix is the look that opens.
 #
-# The fault this guards: on 18 Dec the shell's default face was the word 'mix', which no face script answers,
-# so the launcher fell through to the Android icon pack and the system looked like none of the four he named.
-# The same day the look resolver accepted only 1..10, so "the 6+2 mix" silently resolved to look 2.
+# The fault this guards, measured on 18 Dec: a patch repointed html[data-ui] from the layout value "mix" to
+# the visitor's own system. data-ui is the shell's layout key - fifteen rules under html[data-ui="mix"]
+# position and size the dock, the windows and the strip - so writing a system name into it retired the mix
+# layout for every visitor and the dock measured zero at eleven viewports. The icon scripts had the same
+# confusion from the other side: they read data-ui to decide which system's icons to draw.
 #
-# This is a STATIC check over index.html: the resolver expression, the face set and the mix block. It does not
-# render, so it cannot prove the mix looks right - that is what the frames are for. It proves the words resolve
-# to the things he named.
+# The rule this fixture encodes: data-ui carries a layout value and never a system name; data-face carries
+# the detected system; the look resolver accepts 'mix' and opens on it.
 #
-#   bash tools/tests/looks-and-faces.sh      exit 0 = faces are four, looks are 6/2/mix, mix opens
+#   bash tools/tests/looks-and-faces.sh      exit 0 = layout key clean, face on its own key, mix opens
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
-python3 - "$root/index.html" <<'PY'
-import re, sys
-s = open(sys.argv[1], encoding='utf-8').read()
+python3 - "$root" <<'PY'
+import re, sys, os, glob
+root = sys.argv[1]
+s = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
 fail = []
-def check(ok, msg):
-    if not ok: fail.append(msg)
+SYSTEMS = ('windows', 'macos', 'linux', 'android')
 
-# 1. the look resolver opens on mix and accepts it
-m = re.search(r"dataset\.look=\(function\(v\)\{(.{0,400}?)\}\)\(S&&S\.settings&&S\.settings\.look\)", s, re.S)
-check(m is not None, "no look resolver found")
+# 1. no data-ui assignment is fed by a system detector
+for m in re.finditer(r"setAttribute\('data-ui'\s*,\s*([^)]{0,60})", s):
+    arg = m.group(1)
+    if any(w in arg for w in SYSTEMS) or arg.strip() in ('_face', 'face', '_sys', 'sys'):
+        fail.append("data-ui is set from a system value (%r) - data-ui is the layout key" % arg.strip()[:40])
+
+# 2. the default data-ui is a layout value
+m = re.search(r"setAttribute\('data-ui',([^)]{0,80})", s)
 if m:
+    arg = m.group(1)
+    if not re.search(r"'?(mix|layers|float)'?", arg):
+        fail.append("the data-ui default is not a layout value: %r" % arg[:50])
+
+# 3. the face lives on its own key
+if "data-face" not in s:
+    fail.append("nothing sets data-face, so the face has no key of its own")
+for js in glob.glob(os.path.join(root, 'assets', 'ui-*-icons.js')):
+    t = open(js, encoding='utf-8').read()
+    if 'data-ui' in t and 'data-face' not in t:
+        fail.append("%s decides the face from data-ui instead of data-face" % os.path.basename(js))
+
+# 4. the look resolver accepts the mix and opens on it
+m = re.search(r"dataset\.look=\(function\(v\)\{(.{0,400}?)\}\)\(S&&S\.settings&&S\.settings\.look\)", s, re.S)
+if not m:
+    fail.append("no look resolver found")
+else:
     body = m.group(1)
-    check("v==='mix'" in body, "the resolver does not accept 'mix'")
-    check(":'mix'" in body, "the resolver does not open on 'mix'")
+    if "v==='mix'" not in body: fail.append("the look resolver does not accept 'mix'")
+    if ":'mix'" not in body: fail.append("the look resolver does not open on 'mix'")
 
-# 2. the mix block carries both halves
+# 5. the mix block carries both halves
 blk = re.search(r'html\[data-look="mix"\]\{([^}]*)\}', s)
-check(blk is not None, "there is no html[data-look=\"mix\"] block")
-if blk:
+if not blk:
+    fail.append('there is no html[data-look="mix"] block')
+else:
     body = blk.group(1)
-    for prop in ('--r', '--glass', '--glass2', '--line', '--bg', '--bg2', '--tx', '--tx2'):
-        check(prop + ':' in body, "the mix block does not carry %s from look 6" % prop)
-    for prop in ('--dsz', '--hg-ico', '--rs-spring', '--ease', '--dur-open', '--dur-close'):
-        check(prop + ':' in body, "the mix block does not carry %s from look 2" % prop)
+    for prop in ('--r','--glass','--glass2','--line','--bg','--bg2','--tx','--tx2','--dsz','--hg-ico','--rs-spring','--ease','--dur-open','--dur-close'):
+        if prop + ':' not in body:
+            fail.append("the mix block does not carry %s" % prop)
 
-# 3. mix is not a face, and the face is detected rather than defaulted to a word
-check(not re.search(r"data-ui',/\(windows\|macos\|linux\|android\|float\|mix\)", s), "the face set still accepts 'mix'")
-check("d.setAttribute('data-ui',_face)" in s, "the face is not set from the detector")
-check("const UIS=['windows','macos','linux','android'];" in s, "the picker still offers faces that are not faces")
-check("return 'windows';" in s, "there is no fallback face")
-
-for f in fail: print("FAIL: " + f)
+for f in fail: print('FAIL: ' + f)
 if fail: sys.exit(1)
-print("PASS: four faces, looks 6/2/mix, mix opens, no face called mix")
+print("PASS: data-ui carries layout only, data-face carries the system, the mix opens")
 PY

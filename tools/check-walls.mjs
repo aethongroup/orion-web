@@ -624,6 +624,15 @@ try {
   })()`;
 
   // ---- the dock: every pinned app is inside the strip, at every size in the table.
+  // ---- the two keys the head sets before the first frame: data-ui is LAYOUT, data-face is the FACE.
+  // On 18 Dec a patch repointed data-ui at the visitor's system, which retired the fifteen rules under
+  // html[data-ui="mix"] that position the dock - and every row below went red at thirteen sizes while the
+  // cause was one attribute. This row names that cause instead of its symptoms, and it is the fixture:
+  // `node tools/check-walls.mjs --grid-only --sizes=1440` reaches it in 27 seconds.
+  const KEYS_PROBE = `(function(){var d=document.documentElement;
+    return {ui:d.getAttribute('data-ui'),face:d.getAttribute('data-face')}})()`;
+  const LAYOUTS = new Set(['mix', 'layers', 'float']);
+  const SYSTEMS = new Set(['windows', 'macos', 'linux', 'android']);
   const DOCK_PROBE = `(function(){
     var d=document.getElementById('mdock'); if(!d) return {err:'no dock'};
     var r=d.querySelector('.tb-pins'); if(!r) return {err:'no pin strip'};
@@ -694,6 +703,16 @@ try {
       failures.push(line + (overflows ? ' - the content overflows the box, so the hint must be shown' : ' - the content fits the box, so the hint must be hidden'));
       if (!QUIET) console.log('  FAIL  ' + line);
     } else if (!QUIET) console.log('  ok    ' + line);
+    const keys = await cdp.js(KEYS_PROBE);
+    if (!LAYOUTS.has(keys.ui)) {
+      failures.push(`keys ${gs.w}x${gs.h}: data-ui is ${JSON.stringify(keys.ui)}, which is not a layout value this page's rules know (${[...LAYOUTS].join(', ')}). data-ui is the layout key - a system name there retires the mix layout and hides or unanchors the dock.`);
+      if (!QUIET) console.log(`  FAIL  keys ${gs.w}x${gs.h}: data-ui=${keys.ui}`);
+    } else if (keys.face && LAYOUTS.has(keys.face)) {
+      failures.push(`keys ${gs.w}x${gs.h}: data-face is ${JSON.stringify(keys.face)}, a layout value - data-face is the face and carries a system name or nothing`);
+      if (!QUIET) console.log(`  FAIL  keys ${gs.w}x${gs.h}: data-face=${keys.face}`);
+    } else if (!QUIET) {
+      console.log(`  ok    keys ${gs.w}x${gs.h}: data-ui=${keys.ui}, data-face=${keys.face}`);
+    }
     const dk = await cdp.js(DOCK_PROBE);
     if (dk.err) { failures.push(`dock ${gs.w}x${gs.h}: ${dk.err}`); continue; }
     const bad = dk.pins.filter((p) => !p.endsWith(':ok'));

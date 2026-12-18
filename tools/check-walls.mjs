@@ -617,12 +617,8 @@ try {
       }
     }
   }
-  // ---- the launcher grid: it fits its box, or it says there is more below. Never both, never neither.
-  // Two numbers cannot prove that on their own: scrollHeight is clamped to the box, so "554 in 554" and
-  // "592 in 554" both read as equal. The content is therefore computed from the tracks, the gaps and the
-  // padding, and the hint's state is asserted against that comparison, in both directions, at every
-  // viewport in the table: a build where the content fits and the hint shows is as wrong as one where the
-  // content overflows and it does not.
+  // Measure the last tile against the actual viewport. CSS tracks and scrollHeight are diagnostics,
+  // not the verdict: both can include an empty widget reserve after the last app row.
   const GRID_PROBE = `(function(){
     var g=document.getElementById('homegrid'); if(!g) return {err:'no launcher grid'};
     var cs=getComputedStyle(g);
@@ -632,8 +628,12 @@ try {
     var content=sum+Math.max(0,tracks.length-1)*gap+padT+padB;
     var hint=document.getElementById('gmore');
     var shown=hint?getComputedStyle(hint).display!=='none':false;
-    var tiles=g.querySelectorAll('.hg').length;
-    return {tiles:tiles,groups:g.children.length-tiles,tracks:tracks.length,
+    var ts=[...g.querySelectorAll('.hg')].map(x=>x.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
+    var box=g.getBoundingClientRect(), vv=window.visualViewport;
+    var edge=Math.min(box.top+g.clientTop+g.clientHeight,vv?vv.offsetTop+vv.height:innerHeight);
+    var tileBottom=Math.max(0,...ts.map(r=>r.bottom));
+    var tiles=ts.length;
+    return {tiles:tiles,tileBottom,edge,groups:g.children.length-tiles,tracks:tracks.length,
       content:Math.round(content*10)/10,clientH:g.clientHeight,scrollH:g.scrollHeight,shown:shown};
   })()`;
 
@@ -706,12 +706,9 @@ try {
     await new Promise((r) => setTimeout(r, 1800));
     const m = await cdp.js(GRID_PROBE);
     if (m.err) { failures.push(`grid ${gs.w}x${gs.h}: ${m.err}`); continue; }
-    // The overflow question is the browser's own answer, not a sum I rebuild: scrollH against clientH
-    // is what the scroller actually does. The computed track list stays as the explanatory number, but
-    // it resolves to a single auto track on some pages, and a content sum of 27.5 that "fits" a 462 px
-    // box is how an assertion can demand a hidden hint on a surface that really does overflow.
-    const overflows = m.scrollH > m.clientH + 0.5;
-    const line = `grid ${gs.w}x${gs.h}: tiles ${m.tiles}, groups ${m.groups}, content ${m.content}, box ${m.clientH}, scrollH ${m.scrollH}, hint ${m.shown ? 'shown' : 'hidden'}`;
+    // Empty reserve under the last tile can be scrollable without another row to reveal.
+    const overflows = m.tileBottom > m.edge + 2;
+    const line = `grid ${gs.w}x${gs.h}: tiles ${m.tiles}, groups ${m.groups}, content ${m.content}, box ${m.clientH}, scrollH ${m.scrollH}, last tile ${Math.round(m.tileBottom)}, edge ${Math.round(m.edge)}, hint ${m.shown ? 'shown' : 'hidden'}`;
     report.grid.push({ w: gs.w, h: gs.h, ...m });
     if (m.shown !== overflows) {
       failures.push(line + (overflows ? ' - the content overflows the box, so the hint must be shown' : ' - the content fits the box, so the hint must be hidden'));

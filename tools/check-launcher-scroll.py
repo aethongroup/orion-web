@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Does the launcher tell the truth about what it is hiding?
 
-The rule this gate enforces, in one sentence: if the launcher grid can scroll, the affordance that says
-so must be visible, and if it cannot scroll the affordance must not be. It exists because on 2026-12-09 a
+The rule this gate enforces, in one sentence: if a tile is below the visible grid edge, the affordance must be visible;
+scrollable padding alone must not show it. It exists because on 2026-12-09 a
 wrapper run found the opposite at 1280x691 - 907px of content in a 413px viewport, the page scrolling,
 and the "more" chevron sitting at display:flex with opacity 0: laid out, taking its place on the grid's
 edge, and invisible. A grid that scrolls without saying so is a defect the eye cannot catch in a
@@ -38,7 +38,7 @@ JS = r"""
  var vv=window.visualViewport, visH=vv?vv.height:window.innerHeight;
  return JSON.stringify({
   grid:true,
-  scrolls:(g.scrollHeight-g.clientHeight)>1,
+  scrolls:[...g.querySelectorAll('.hg')].some(e=>{const t=e.getBoundingClientRect();return t.width>0&&t.height>0&&t.bottom>Math.min(r.top+g.clientTop+g.clientHeight,visH)+2}),
   scrollH:g.scrollHeight, clientH:g.clientHeight, scrollTop:g.scrollTop,
   chevron: m?{display:mc.display, opacity:parseFloat(mc.opacity),
               top:Math.round(mr.top), bottom:Math.round(mr.bottom), h:Math.round(mr.height)}:null,
@@ -58,7 +58,8 @@ SEQ = r"""
  var frame=function(){return new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})})};
  var read=function(){var c=getComputedStyle(m),r=m.getBoundingClientRect();
    return {display:c.display,opacity:parseFloat(c.opacity),h:Math.round(r.height)};};
- var out={scrolls:(g.scrollHeight-g.clientHeight)>1};
+ var gr=g.getBoundingClientRect(), edge=Math.min(gr.top+g.clientTop+g.clientHeight,window.visualViewport?visualViewport.height:innerHeight);
+ var out={scrolls:[...g.querySelectorAll('.hg')].some(e=>{const t=e.getBoundingClientRect();return t.width>0&&t.height>0&&t.bottom>edge+2})};
  out.top=read();
  if(out.scrolls){
   /* Halfway down, the rows above the fold leave through the top of the box. A hard cut there slices
@@ -91,6 +92,27 @@ SEQ = r"""
   g.scrollTop=0;
  }
  return JSON.stringify(out);
+})()
+"""
+
+# A controlled replica of a five-pin desktop with a large widget reserve: force empty scroll
+# space, then add tiles using the same grid. This must fail on the old scrollHeight-only rule.
+RESERVE = r"""
+(function(){
+ var g=document.querySelector('.homegrid'),m=document.getElementById('gmore');
+ if(!g||!m||typeof window.orionGridHint!=='function')return JSON.stringify({missing:true});
+ const seed=g.querySelector('.hg');if(!seed)return JSON.stringify({missing:true});
+ const height=g.clientHeight, n=g.querySelectorAll('.hg').length;
+ const visible=()=>getComputedStyle(m).display!=='none';
+ g.style.setProperty('padding-bottom',(height+30)+'px','important');
+ window.orionGridHint();
+ const empty={scroll:g.scrollHeight>g.clientHeight,shown:visible()};
+ g.style.removeProperty('padding-bottom');g._pb=null;
+ const extras=[];for(let i=0;i<85;i++){const x=seed.cloneNode(true);extras.push(x);g.append(x)}
+ window.orionGridHint();const full=visible();
+ g.scrollTop=g.scrollHeight;window.orionGridHint();const end=visible();
+ extras.forEach(x=>x.remove());g.scrollTop=0;window.orionGridHint();
+ return JSON.stringify({tiles:n,empty,full,end});
 })()
 """
 
@@ -128,9 +150,14 @@ def main():
                 time.sleep(2.2)
                 c.js('1')  # force a round trip so the frame after the last timer has landed
                 d = json.loads(c.js(JS))
+                for _ in range(10):
+                    if d.get('grid') and d.get('clientH', 0) > 0:
+                        break
+                    time.sleep(.25)
+                    d = json.loads(c.js(JS))
                 tag = '%dx%d' % (w, h)
-                if not d.get('grid'):
-                    fails.append('%s: no .homegrid on the page - nothing was measured, so this size is not a pass' % tag)
+                if not d.get('grid') or d.get('clientH', 0) <= 0:
+                    fails.append('%s: no visible .homegrid on the page - nothing was measured, so this size is not a pass' % tag)
                     print('%-10s GRID MISSING' % tag); continue
                 compared += 1
                 ch = d['chevron']
@@ -155,6 +182,12 @@ def main():
                 if shown and (ch['top'] < -1 or ch['bottom'] > d['visH'] + 1):
                     fails.append('%s: the chevron is visible but sits outside the visible area (top %d, bottom %d, '
                                  'viewport %d)' % (tag, ch['top'], ch['bottom'], d['visH']))
+                if not d['scrolls']:
+                    extra = json.loads(c.js(RESERVE))
+                    good = not extra.get('missing') and extra['empty']['scroll'] and not extra['empty']['shown'] and extra['full'] and not extra['end']
+                    if not good:
+                        fails.append('%s: padding-only, added rows, or end-of-grid state failed: %s' % (tag, extra))
+                    print('%-10s reserve-only and real rows: %s %s' % (tag, 'PASS' if good else 'FAIL', extra))
                 # The scroll sequence, in the page, the way the device harness does it.
                 sq = json.loads(c.js(SEQ, awaitp=True))
                 # SEQ answers with {scrolls:...} and only reports {grid:false} when there is nothing to

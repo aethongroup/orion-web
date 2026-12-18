@@ -6,6 +6,7 @@
 /_headers
 /_redirects
 /accent.js
+/app-error/index.html
 /apple-touch-icon.png
 /apps.d/registry.json
 /assets/1/about-d.svg

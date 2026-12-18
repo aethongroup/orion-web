@@ -53,13 +53,13 @@ shape = fam.group(1)
 png = re.search(r"const icon5=\(id,size\)=>\{(.*?)\};", s, re.S).group(1)
 svg = re.search(r"const icon5v=\(id,state\)=>\{(.*?)\};", s, re.S).group(1)
 fails = []
-if "fam===SHAPE_FAM&&orionShapeHas(id)" not in png: fails.append('icon5 does not route the shape set by SHAPE_FAM')
-if "fam===SHAPE_FAM&&orionShapeHas(id)" not in svg: fails.append('icon5v does not route the shape set by SHAPE_FAM')
+if not re.search(r"fam===SHAPE_FAM&&\w+\(id\)", png): fails.append('icon5 does not route the shape set by SHAPE_FAM')
+if not re.search(r"fam===SHAPE_FAM&&\w+\(id\)", svg): fails.append('icon5v does not route the shape set by SHAPE_FAM')
 if "assets/orion/'+id+'-'+iconFamTheme()" not in png: fails.append('icon5 does not ask for assets/orion/<id>-<l|d>.svg')
 if "assets/icons5/png/'+id+'-'+s+'.png" not in png: fails.append('icon5 no longer falls back to the icons5 PNG pack')
 if "assets/'+fam+'/'+id+'-'+iconFamTheme()" not in png: fails.append('icon5 no longer routes other families to their own path')
 if "assets/icons5/svg/'+id+'-'+(state||'idle')" not in svg: fails.append('icon5v no longer falls back to the icons5 SVG pack')
-if "fam===ICON5FAM&&orionShapeHas" in s: fails.append('the shape set is still keyed to the DEFAULT family, which redraws every existing desktop')
+if re.search(r"fam===ICON5FAM&&\w+\(", s): fails.append('the shape set is still keyed to the DEFAULT family, which redraws every existing desktop')
 # AND THE KEY MUST NOT BE THE DEFAULT'S. Planting SHAPE_FAM='orion' passed every assertion above, because
 # "fam===SHAPE_FAM" is true either way - so the one thing that separates a new row from a redraw is the
 # value, and it has to be asserted as a value.

@@ -219,7 +219,10 @@ jobs:
           set -euo pipefail
           # The manifest records it as one string, "RSVG 2.52.5", so both sides are compared in that shape.
           want=$(python3 -c "import json;print(json.load(open('assets/icons5/png/MANIFEST.json')).get('svg_delegate') or '')" 2>/dev/null || echo "")
-          have="RSVG $(rsvg-convert --version 2>/dev/null | awk '{print $2}')"
+          # rsvg-convert prints "rsvg-convert version 2.52.5", so the number is the first dotted run in that line -
+          # not field 2, which is the word "version". My first cut read field 2 and this check failed a host that
+          # had exactly the right delegate, reporting "RSVG version" against "RSVG 2.52.5".
+          have="RSVG $(rsvg-convert --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | head -1)"
           [ "$have" = "RSVG " ] && have="" 
           echo "delegate: pack=$want host=$have"
           if [ -z "$want" ]; then

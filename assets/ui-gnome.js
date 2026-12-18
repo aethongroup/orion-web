@@ -111,10 +111,39 @@
     }
   }
 
+  /* ------------------------------------------------------------ activities */
+  /* GNOME reaches everything through Activities, and the word is the control: a logo or a glyph in that
+     slot is not GNOME, it is ORBIT's own button wearing a Linux bar. The label goes through t() so a
+     translated pack can carry it; until the key exists in the packs, the platform's own word is the
+     fallback rather than a shape that means nothing to a reader. The key itself belongs to the language
+     lane, not to this file. */
+  function activities() {
+    if (!linux()) return;
+    var bar = $('#tbar');
+    if (!bar) return;
+    if ($('#gnacts', bar)) return;
+    var host = $('.l', bar) || bar;
+    var b = document.createElement('button');
+    b.id = 'gnacts';
+    b.className = 'tbtn gnacts';
+    b.type = 'button';
+    /* t() answers a missing key with its own placeholder ('[[key]]'), which would put brackets on the
+       bar - a fallback that fires only on an empty string never fires at all. */
+    var label = (typeof t === 'function') ? String(t('activities') || '') : '';
+    if (!label || /^\[\[.*\]\]$/.test(label)) label = 'Activities';
+    b.textContent = label;
+    b.setAttribute('aria-label', label);
+    b.onclick = function () {
+      try { if (typeof openOverview === 'function') openOverview(); } catch (e) {}
+    };
+    host.insertBefore(b, host.firstChild);
+  }
+
   function tick() {
     if (!linux()) return;
     paintClock();
     buildStrip();
+    activities();
   }
   setInterval(tick, 600);
   document.addEventListener('DOMContentLoaded', tick);

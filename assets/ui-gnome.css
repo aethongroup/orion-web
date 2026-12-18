@@ -308,3 +308,15 @@ html[data-ui="linux"] #launcher .hgcat{display:none!important}
 html[data-ui="linux"] .win ::-webkit-scrollbar{width:8px;height:8px}
 html[data-ui="linux"] .win ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.28);border-radius:4px;border:2px solid transparent;background-clip:content-box}
 html[data-ui="linux"] .win ::-webkit-scrollbar-track{background:transparent}
+
+/* The Activities control: GNOME's own word, at the left of the bar, sized to its text. The shell's
+   own app button (#tl) is hidden in this face because Activities is where GNOME reaches programs -
+   two controls that both open something is one control too many. */
+html[data-ui="linux"] #tbar #tl{display:none!important}
+html[data-ui="linux"] #tbar .gnacts{
+  flex:0 0 auto!important;width:auto!important;min-width:auto!important;white-space:nowrap!important;
+  padding:0 10px!important;height:26px!important;border:0!important;border-radius:6px!important;
+  background:none!important;box-shadow:none!important;color:var(--tx)!important;
+  font:600 13px/1 var(--gn-font)!important;cursor:pointer!important;
+}
+html[data-ui="linux"] #tbar .gnacts:hover{background:rgba(255,255,255,.10)!important}

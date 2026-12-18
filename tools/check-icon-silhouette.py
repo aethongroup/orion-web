@@ -191,6 +191,52 @@ def alpha(src, size):
             os.unlink(tmp)
 
 
+def mask_sha(mask):
+    """First eight hex of the opaque-pixel map that is actually compared.
+
+    Not the file's sha. The first version of this line printed the MASTER svg's sha, which is the same for
+    every size, so six different rasters appeared to share one fingerprint - and that read, reasonably, as
+    a render loop reusing one image. A number that looks like a measurement has to be one. Hashing the mask
+    fingerprints the picture the comparison uses; hashing the files would compare a PNG container against a
+    temp render.
+    """
+    return hashlib.sha256(mask.tobytes()).hexdigest()[:8]
+
+
+def mask_bbox(mask):
+    """(x0,y0,x1,y1) of the opaque pixels, which is what a shifted or rescaled mark moves."""
+    ys, xs = mask.nonzero()
+    if not len(xs):
+        return '(empty)'
+    return '(%d,%d,%d,%d)' % (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+
+
+def crop_to_bbox(mask):
+    """The opaque pixels only, cropped to their own bounding box: a shape, with no origin."""
+    ys, xs = mask.nonzero()
+    if not len(xs):
+        return mask
+    return mask[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+
+
+def shape_iou(a, b):
+    """IoU of two masks as shapes: each cropped to its own box, then padded to a common canvas.
+
+    Two crops of different sizes cannot be compared directly - the first version of this raised
+    'operands could not be broadcast together' on a planted mismatch, which is the check crashing
+    rather than judging. Both are anchored at the top-left of their own bounding box, which is what
+    makes this a shape comparison and not a position one.
+    """
+    ca, cb = crop_to_bbox(a), crop_to_bbox(b)
+    h = max(ca.shape[0], cb.shape[0])
+    w = max(ca.shape[1], cb.shape[1])
+    pa = np.zeros((h, w), dtype=bool)
+    pb = np.zeros((h, w), dtype=bool)
+    pa[:ca.shape[0], :ca.shape[1]] = ca
+    pb[:cb.shape[0], :cb.shape[1]] = cb
+    return iou(pa, pb)
+
+
 def iou(a, b):
     u = (a | b).sum()
     return 1.0 if u == 0 else (a & b).sum() / u

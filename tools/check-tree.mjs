@@ -906,6 +906,32 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   for (const m of html.matchAll(/\bt\('([a-z0-9_]+)'\)/g)) asked.add(m[1]);
   for (const m of html.matchAll(/\btn\('([a-z0-9_]+)'/g)) asked.add(m[1]);
   for (const k of asked) if (!(k in en)) fails.push('the code asks for t(' + k + ') but lang/en.json does not carry it');
+
+  /* The other direction, and the one that stopped an ISO build: the shell's own inline English can carry a key
+     the reference does not, and then every pack is short of it while nothing in this file noticed - the ISO
+     build found it instead, 96 packs short by two keys, and stopped. So the inline English is read as a
+     dictionary and compared with lang/en.json: a key defined there and missing here is named at the commit that
+     introduces it rather than at the next ISO build. */
+  {
+    const start = html.indexOf('const L={en:{');
+    if (start < 0) fails.push('the shell\'s inline English dictionary was not found, so this check read nothing');
+    else {
+      const open = html.indexOf('{', start + 'const L={en:'.length);
+      let depth = 0, end = -1;
+      for (let i = open; i < html.length; i++) {
+        if (html[i] === '{') depth++;
+        else if (html[i] === '}') { depth--; if (!depth) { end = i; break; } }
+      }
+      if (end < 0) fails.push('the shell\'s inline English dictionary is not closed, so this check read nothing');
+      else {
+        const body = html.slice(open + 1, end);
+        const inline = new Set();
+        for (const m of body.matchAll(/(?:^|[,{])\s*([a-z][a-z0-9_]{1,40}):'/g)) inline.add(m[1]);
+        const orphan = [...inline].filter((k) => !(k in en));
+        if (orphan.length) fails.push(inline.size + ' inline English key(s) read; ' + orphan.length + ' defined in index.html and absent from lang/en.json, so every pack is short of them: ' + orphan.slice(0, 8).map((k) => JSON.stringify(k)).join(', ') + (orphan.length > 8 ? ' ...' : ''));
+      }
+    }
+  }
 }
 
 // 20. the build stamp in the page must be the build the artifact carries. tools/stamp-build-orion.mjs writes

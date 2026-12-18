@@ -1886,12 +1886,13 @@
    "n": 682,
    "build": "0061a9fab979",
    "by": "deploy",
-   "evidence": "host build.json read at 2026-12-18T15:22:37.394Z",
+   "evidence": "deployment 7e861318-b8cd-4df6-b78a-2bb8726759ef from run 50324641368 at commit 5c8f64781234, read from the host",
    "at": "2026-12-18T15:22:37.394Z",
    "files": [
     "tools/build-stamps.json"
    ],
-   "hashes": {}
+   "hashes": {},
+   "proved_at": "2026-12-18T15:27:32.530Z"
   }
  ]
 }

@@ -7,7 +7,7 @@
 #
 # What this proves, statically: no shipped .html carries ORION or أوريون as a visible string, with two named
 # exceptions - the window.ORION_PERF alias in index.html, which is plumbing a host may still set, and the look
-# whose id and name are 'orion'/'أوريون', which names a look rather than the system.
+# whose stored id is 'orion', which is a stored value and stays.
 # What it cannot prove: what a language pack renders at runtime, or what the ISO and the store listings say.
 #
 #   bash tools/tests/brand-visible-strings.sh      exit 0 = no page calls the system ORION
@@ -32,7 +32,10 @@ for p in pages:
     s2 = s.replace('window.ORION_PERF', '')
     if rel == 'index.html':
         # the look named Orion is a look, not the system: its id and Arabic name stay
-        s2 = re.sub(r"const LOOKS=\[.*?\];", "", s2, flags=re.S)   # the look names are a look, not the system
+        # only the look's ID is plumbing now: its visible name is ORBIT, so a visible ORION in that row
+        # has to fail rather than pass. Measured 2026-12-18: the exemption used to blank the whole LOOKS
+        # line, which would have let the row keep saying ORION after the rename he ordered.
+        s2 = re.sub(r"id:'orion'", "id:''", s2)
     for m in re.finditer(r'ORION|أوريون', s2):
         line = s2[max(0, s2.rfind('\n', 0, m.start())):s2.find('\n', m.start())]
         fail.append('%s: %r' % (rel, line.strip()[:90]))

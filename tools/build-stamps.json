@@ -1,12 +1,6 @@
 {
  "stamps": [
   {
-   "n": 480,
-   "build": "4ae8804882c2",
-   "by": "deploy",
-   "at": "2026-12-11T11:05:53.673Z"
-  },
-  {
    "n": 481,
    "build": "517c2af65bd4",
    "by": "deploy",
@@ -1893,6 +1887,13 @@
    ],
    "hashes": {},
    "proved_at": "2026-12-18T15:27:32.530Z"
+  },
+  {
+   "n": 683,
+   "build": "9bc135becdd5",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-18T15:28:56.536Z"
   }
  ]
 }

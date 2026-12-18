@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ORBIT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orion-2t5.pages.dev/og.png">
-<meta name="build" content="da96f7b1f7b0">
+<meta name="build" content="9bc135becdd5">
 <meta name="stamp" content="orion-web-v683">
 <title>ORBIT by DATUM</title>
 <script>/* A language switch reloads the page. That reload is not a boot, and a person changing a
@@ -3311,7 +3311,14 @@ var MOTIONS=[[1,'Drifting gradient','تدرّج منجرف'],[2,'Slow aurora cur
 function apDraw(){
   var host=document.getElementById('apx');if(!host)return;
   var all=!!window.__apAll;
-  var walls=all?AP_WALLS:AP_WALLS.slice(0,8);
+  /* The wallpaper row is drawn from the generated list, not from a literal. It was AP_WALLS=[101..116],
+     ids that have no file at all, so the row was sixteen dead tiles and his approved set - the ones he
+     picked on 15 Dec - never appeared in the picker. wall/walls.gen.js is written from the wall directory,
+     so this row can only offer a file that exists. Motion walls (301-310) and the four drawn gradients
+     (0-3) have their own rows below, so they are filtered out here rather than repeated. */
+  var _wallFiles=(window.WALLPICK||[]).filter(function(n){return n>=200&&n<400||n>=400&&n<500});
+  var walls=(_wallFiles.length?_wallFiles:AP_WALLS);
+  walls=all?walls:walls.slice(0,8);
   var PRES=[['Calm','هادئ',1,1,9,2],['Compact','مدمج',2,2,6,3],['Focus','تركيز',4,5,8,9],['Classic','كلاسيكي',1,3,1,1]];
   var cur=[S.settings.pos||1,S.settings.grp||1,apCurBar(),apCurWin()].join(',');
   var curStyle=SYSTEM_STYLES.filter(function(x){return x[3]===(S.settings.pos||1)&&x[4]===(S.settings.grp||1)&&x[5]===apCurBar()&&x[6]===apCurWin()})[0];

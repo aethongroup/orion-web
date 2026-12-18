@@ -347,7 +347,26 @@ jobs:
           outcome="${RUNNER_TEMP:-/tmp}/ship-outcome"
           rm -f "$outcome"
           rc=0
-          SHIP_OUTCOME_FILE="$outcome" sh tools/ship.sh || rc=$?
+          # WHICH PHASE FAILED, NAMED IN THE STEP. ship.sh is one program doing six things in order - the gates,
+          # the upload, the live proof, the deployment record, the tag, the push - and three reds in a row on
+          # 2026-12-18 each read "Ship - gates, upload, live proof, deployment record, tag, push" and told a
+          # reader nothing about which of the six refused. It prints a marker as each phase begins, so the last
+          # marker in its output is the phase it died in; that is printed here as the step's own annotation.
+          log="${RUNNER_TEMP:-/tmp}/ship.log"
+          rc=0
+          SHIP_OUTCOME_FILE="$outcome" sh tools/ship.sh 2>&1 | tee "$log" || rc=${PIPESTATUS[0]}
+          if [ "$rc" != "0" ]; then
+            phase=$(grep -oE '^ship: (order: the gates|uploading commit|deployment |the remote carries|pushed the build)' "$log" 2>/dev/null | tail -1)
+            case "$phase" in
+              "ship: order: the gates")   named="the gates";;
+              "ship: uploading commit")   named="the upload";;
+              "ship: deployment")         named="the live proof and the deployment record";;
+              "ship: the remote carries") named="the tag";;
+              "ship: pushed the build")   named="the push";;
+              *)                          named="a phase ship.sh did not reach a marker for, so it stopped before the gates finished";;
+            esac
+            echo "::error::ship failed in $named (exit $rc). The line above it in this log is that phase's own sentence."
+          fi
           if [ "$rc" = 3 ]; then
             if [ -s "$outcome" ]; then
               echo "::error::ship ended as could-not-measure: the bytes ARE LIVE AND UNTAGGED at $(cat "$outcome"), because one measurement was never taken (see the COULD-NOT-RUN lines above). The site serves this build and no tag names it."

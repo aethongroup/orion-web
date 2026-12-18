@@ -1298,16 +1298,12 @@
 /orion-mark-64.png
 /orion-mark-96.png
 /orion-mark-maskable-512.png
+/orion-mark-src-512.png
 /orion-mark.png
 /orion-open.js
 /orion-taskbar-24.png
 /orion-taskbar-32.png
 /orion-taskbar-48.png
-/orion-taskbar-orbs-16.png
-/orion-taskbar-orbs-24.png
-/orion-taskbar-orbs-256.png
-/orion-taskbar-orbs-32.png
-/orion-taskbar-orbs-48.png
 /orion-tile-1024.png
 /orion-tile-128.png
 /orion-tile-192.png

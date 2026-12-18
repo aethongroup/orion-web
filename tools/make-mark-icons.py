@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Build the ORBIT icon set from the frameless orb artwork.
+"""Build the ORBIT icon set from the approved mark.
 
-His rule: glass surfaces, shape-only icons, no solid plate. The four orbs are the mark; a dark
-rounded tile behind them is a plate, so every icon this project publishes is the orbs alone on a
-transparent canvas, and the platform supplies the shape (launcher mask, home-screen squircle).
+THE MARK IS OPTION 8 WITH THE CENTRE BALL REMOVED, approved on 2026-12-17 at 21:20 with
+«ايوة اعتمدها». It replaces the four-orb drawing entirely; that drawing is gone from the tree and from
+every reference. The dark rounded tile is part of this mark rather than a plate behind it - he approved
+the tile, the ring and the cross as one drawing, so it is rendered as it was approved and not cut out.
 
-Source: orion-taskbar-orbs-256.png, the frameless orbs already used in the dock. It is the largest
-frameless rendering in the tree; larger targets are Lanczos upscales of it, which stays clean because
-the art is soft gradients with no hard edges.
+Source: orion-mark-src-512.png, the 512 master exactly as it was approved. Larger targets are Lanczos
+upscales of it; the art is soft gradients and a cross, with no hard edges to smear.
 
 Two content ratios:
   any      0.84 of the canvas, so the orbs breathe inside a home-screen squircle
@@ -21,7 +21,7 @@ import os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'orion-taskbar-orbs-256.png')
+SRC = os.path.join(ROOT, 'orion-mark-src-512.png')
 
 ANY = 0.84
 MASKABLE = 0.62

@@ -1034,6 +1034,8 @@
 /assets/progs/libreoffice-l.svg
 /assets/progs/vscodium-d.svg
 /assets/progs/vscodium-l.svg
+/assets/ui-android-icons.js
+/assets/ui-gnome-icons.js
 /assets/ui-gnome.css
 /assets/ui-gnome.js
 /assets/ui-macos-icons.js

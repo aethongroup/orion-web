@@ -1,12 +1,6 @@
 {
  "stamps": [
   {
-   "n": 479,
-   "build": "4ae8804882c2",
-   "by": "deploy",
-   "at": "2026-12-11T11:03:58.132Z"
-  },
-  {
    "n": 480,
    "build": "4ae8804882c2",
    "by": "deploy",
@@ -1887,6 +1881,17 @@
    "evidence": "deployment c22f47c0-2d0d-4421-828e-76f84ae95446 from run 50318295526 at commit 97db407703a9, read from the host",
    "at": "2026-12-18T14:32:29.014Z",
    "proved_at": "2026-12-18T14:54:27.323Z"
+  },
+  {
+   "n": 682,
+   "build": "0061a9fab979",
+   "by": "deploy",
+   "evidence": "host build.json read at 2026-12-18T15:22:37.394Z",
+   "at": "2026-12-18T15:22:37.394Z",
+   "files": [
+    "tools/build-stamps.json"
+   ],
+   "hashes": {}
   }
  ]
 }

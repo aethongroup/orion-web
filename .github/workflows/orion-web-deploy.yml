@@ -148,6 +148,24 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq librsvg2-bin
 
+      - name: The renderer the icon gate uses, and its version
+        # The gate calls rsvg-convert itself now. ImageMagick resolves SVG through a delegate that this
+        # workflow cannot pin: on 2026-12-18 the runner's ImageMagick carried librsvg 2.40.20 while the
+        # pack was made with 2.52.5, and 192 rasters across twelve marks came back red for the
+        # instrument rather than the artwork. The version is read back from the program that will draw
+        # the comparison, and a mismatch fails here instead of being excused downstream.
+        run: |
+          if ! command -v rsvg-convert >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+          fi
+          HAVE=$(rsvg-convert --version | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          WANT=$(python3 -c "import json;print(json.load(open('assets/icons5/png/MANIFEST.json'))['version'].split()[-1])")
+          echo "rsvg-convert on this runner: $HAVE (the pack says $WANT)"
+          if [ "$HAVE" != "$WANT" ]; then
+            echo "FAIL: the icon gate renders with rsvg-convert $HAVE and the pack was made with $WANT. Two versions of one renderer do not draw the same pixels, and the gate refuses rather than excusing it."
+            exit 1
+          fi
+
           # ImageMagick, pinned to the version the icon pack was rendered with.
           #
           # The gate must judge drift with the renderer that made the pack, and the runner's apt build is

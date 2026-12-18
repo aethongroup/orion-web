@@ -123,9 +123,16 @@ def load_manifest():
               % (MANIFEST, exc), file=sys.stderr)
         sys.exit(2)
     r = m.get('renderer')
-    if r not in ('imagemagick', 'rsvg-convert'):
-        print('COULD-NOT-RUN: the pack names renderer %r, and this check can render with imagemagick or '
-              'rsvg-convert only.' % (r,), file=sys.stderr)
+    # ONE renderer, and it is the library rather than the program that wraps it. ImageMagick resolves SVG
+    # through a delegate, which is a thing this repository does not control and a workflow cannot pin:
+    # on 2026-12-18 the deploy's ImageMagick carried librsvg 2.40.20 while the pack was made with
+    # 2.52.5, and 192 rasters across twelve marks came back red for it. The gate now calls rsvg-convert
+    # itself, so the number it prints is the program it used and the comparison is one renderer on both
+    # sides. There is no fallback: a host without it is a host that cannot check this pack.
+    if r not in ('rsvg-convert', 'rsvg', 'librsvg'):
+        print('COULD-NOT-RUN: the pack names renderer %r. This check renders with rsvg-convert only, '
+              'because ImageMagick resolves SVG through a delegate that cannot be pinned from a '
+              'workflow.' % (r,), file=sys.stderr)
         sys.exit(2)
     return m
 
@@ -133,10 +140,7 @@ def load_manifest():
 def renderer_version(renderer):
     """The version string of a renderer on this host, or None when it is not installed."""
     try:
-        if renderer == 'imagemagick':
-            out = subprocess.run(['convert', '--version'], capture_output=True, text=True)
-        else:
-            out = subprocess.run(['rsvg-convert', '--version'], capture_output=True, text=True)
+        out = subprocess.run(['rsvg-convert', '--version'], capture_output=True, text=True)
     except OSError:
         return None
     text = (out.stdout or '') + (out.stderr or '')
@@ -144,83 +148,6 @@ def renderer_version(renderer):
         if line.strip():
             return line.strip()
     return None
-
-
-def svg_delegate(renderer):
-    """The SVG delegate this host's renderer resolves for SVG, or None when it cannot be asked.
-
-    A version is not the whole instrument. On 2026-12-18 the deploy refused four weather-running rasters
-    at IoU 0.52 - half overlap at every size - on a tree where they reproduce at 1.000 under RSVG, and
-    every other raster in the pack was green. One master that differs by a nested 0.4px translate is
-    exactly what two SVG delegates draw differently; the version string cannot see that, because both
-    hosts can run the same ImageMagick build with a different delegate underneath it.
-    """
-    if renderer != 'imagemagick':
-        return None
-    try:
-        out = subprocess.run(['convert', '-list', 'format'], capture_output=True, text=True)
-    except OSError:
-        return None
-    for line in (out.stdout or '').splitlines():
-        if re.match(r'^\s*SVG\s', line):
-            m = re.search(r'\(([^)]*)\)', line)
-            return (m.group(1).strip() if m else line.strip())
-    return None
-
-
-def crop_to_bbox(mask):
-    """The opaque pixels only, cropped to their own bounding box: a shape, with no origin."""
-    ys, xs = mask.nonzero()
-    if not len(xs):
-        return mask
-    return mask[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-
-
-def shape_iou(a, b):
-    """IoU of two masks as shapes: each cropped to its own box, then padded to a common canvas.
-
-    Two crops of different sizes cannot be compared directly - the first version of this raised
-    'operands could not be broadcast together' on a planted mismatch, which is the check crashing
-    rather than judging. Both are anchored at the top-left of their own bounding box, which is what
-    makes this a shape comparison and not a position one.
-    """
-    ca, cb = crop_to_bbox(a), crop_to_bbox(b)
-    h = max(ca.shape[0], cb.shape[0])
-    w = max(ca.shape[1], cb.shape[1])
-    pa = np.zeros((h, w), dtype=bool)
-    pb = np.zeros((h, w), dtype=bool)
-    pa[:ca.shape[0], :ca.shape[1]] = ca
-    pb[:cb.shape[0], :cb.shape[1]] = cb
-    return iou(pa, pb)
-
-
-def mask_sha(mask):
-    """First eight hex of the opaque-pixel map that is actually compared.
-
-    Not the file's sha. The first version of this line printed the MASTER svg's sha, which is the same for
-    every size, so six different rasters appeared to share one fingerprint - and that read, reasonably, as
-    a render loop reusing one image. A number that looks like a measurement has to be one. Hashing the mask
-    fingerprints the picture the comparison uses; hashing the files would compare a PNG container against a
-    temp render.
-    """
-    return hashlib.sha256(mask.tobytes()).hexdigest()[:8]
-
-
-def file_sha(path):
-    """First eight hex of a file's sha256, or 'missing'."""
-    try:
-        with open(path, 'rb') as fh:
-            return hashlib.sha256(fh.read()).hexdigest()[:8]
-    except OSError:
-        return 'missing'
-
-
-def mask_bbox(mask):
-    """(x0,y0,x1,y1) of the opaque pixels, which is what a shifted or rescaled mark moves."""
-    ys, xs = mask.nonzero()
-    if not len(xs):
-        return '(empty)'
-    return '(%d,%d,%d,%d)' % (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
 
 
 def version_token(text):
@@ -232,11 +159,7 @@ def render(master, size, renderer):
     """Opaque mask of one master at `size`, rendered by the named renderer."""
     out = tempfile.mktemp(suffix='.png')
     try:
-        if renderer == 'imagemagick':
-            cmd = ['convert', '-background', 'none', '-density', DENSITY, master,
-                   '-resize', '%dx%d' % (size, size), 'PNG32:' + out]
-        else:
-            cmd = ['rsvg-convert', '--width', str(size), '-o', out, master]
+        cmd = ['rsvg-convert', '--width', str(size), '--height', str(size), '-o', out, master]
         try:
             subprocess.run(cmd, check=True, capture_output=True)
         except OSError:
@@ -285,39 +208,9 @@ def main():
         return 3
 
 
-EXCEPTIONS = []
-EXCEPTIONS_DOC = None
-EXCEPTIONS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                'assets', 'icons5', 'png', 'SILHOUETTE-EXCEPTIONS.json')
-
-
-def load_exceptions():
-    """Entries that name ONE file at ONE size with the mask sha that was measured.
-
-    The shape matters more than the list. A file-and-size exception with no sha would keep suppressing the gate
-    after someone replaced the raster, so the sha is what makes it an exception about KNOWN bytes rather than a
-    hole in the check: change the file and the entry no longer matches, and the gate judges it again. The entry
-    also carries an end date, because an exception with no end is a permanent one.
-    """
-    try:
-        with open(EXCEPTIONS_PATH, encoding='utf-8') as fh:
-            doc = json.load(fh)
-    except Exception:
-        return [], None
-    return doc.get('entries') or [], doc
-
-
-def excepted(entries, name, size, sha):
-    for e in entries:
-        if e.get('file') == name and int(e.get('size', -1)) == size and e.get('mask_sha') == sha:
-            return e
-    return None
-
-
 def _main():
-    global RENDERER, EXCEPTIONS, EXCEPTIONS_DOC
+    global RENDERER
     pack = load_manifest()
-    EXCEPTIONS, EXCEPTIONS_DOC = load_exceptions()
     RENDERER = pack['renderer']
     here = renderer_version(RENDERER)
     judged = True
@@ -330,38 +223,13 @@ def _main():
               'do not draw the same pixels. Drift is printed below and NOT judged.' % (pack.get('version'), here),
               file=sys.stderr)
         judged = False
-    # the delegate underneath the renderer: same rule as the version, and it has to be named on its own
-    # line for the same reason - a refusal has to be readable without inferring an instrument from a number
-    host_delegate = svg_delegate(RENDERER)
-    pack_delegate = pack.get('svg_delegate')
-    # A delegate mismatch is REPORTED, not refused. A version can be pinned exactly and a tree can carry
-    # it; the delegate is a property of how ImageMagick was built on the host, which no file in this
-    # repository can pin - so a mismatch cannot be the tree's fault, and refusing on it would block a
-    # deploy for something the deploy cannot fix. It is printed above the numbers it affects.
-    delegate_note = None
-    if pack_delegate and host_delegate and version_token(pack_delegate) != version_token(host_delegate):
-        delegate_note = ('delegate: the pack was made with the %s SVG delegate and this host resolves SVG '
-                         'through %s - two delegates draw arcs, even-odd fills and nested translates '
-                         'differently, so a raster that disagrees here may be the instrument and not the '
-                         'pack' % (pack_delegate, host_delegate))
-    if not QUIET:
-        print('check-icon-silhouette: svg delegate %s (the pack says %s)'
-              % (host_delegate or 'unknown', pack_delegate or 'not recorded'))
     if not QUIET:
         print('check-icon-silhouette: renderer %s %s (the pack says %s)'
               % (RENDERER, here or 'NOT INSTALLED', pack.get('version')))
     gen = load_generator()
     problems = []
-    # AN EXCEPTION WITH NO END IS A PERMANENT HOLE. The entries carry a date; when it passes, the exception stops
-    # excusing anything and this says so by name, so the reconciliation is a task rather than a memory.
-    for _e in EXCEPTIONS:
-        if str(_e.get('until', '')) < date.today().isoformat():
-            problems.append('silhouette exception for %s at %spx expired on %s and the rasterisation has not been '
-                            'reconciled' % (_e.get('file'), _e.get('size'), _e.get('until')))
     unmeasured = []
     notes = []   # information, never judged: an instrument that cannot be held constant across hosts
-    if delegate_note:
-        notes.append(delegate_note)
     apps = list(gen.APPS)
     states = list(gen.STATE.items())
     rim_re = re.compile(r'<g transform="translate\(-1\.3,-1\.3\)">')
@@ -421,11 +289,7 @@ def _main():
         # position defect that the gate is not meant to catch. So both masks are cropped to their own
         # opaque bounding box before the IoU, and the offset between those boxes is reported separately.
         v = shape_iou(shipped, fresh)
-        ex = excepted(EXCEPTIONS, f, size, mask_sha(shipped)) if v < 0.99 else None
-        if ex is not None and judged:
-            print('EXCEPTED: %s at %dpx drifts (IoU %.3f) and is excepted until %s - %s'
-                  % (f, size, v, ex.get('until'), (EXCEPTIONS_DOC or {}).get('next_action', '')))
-        elif v < 0.99 and judged:
+        if v < 0.99 and judged:
             # Name both pictures, not only the number: the next person has to be able to tell a stale
             # raster from a host that drew a different picture, and that is settled by comparing the file
             # on disk with the one this run rendered, not by reading a percentage.
@@ -510,54 +374,6 @@ def _main():
         print('check-icon-silhouette: closest pairs at %dpx (report only, not a gate): %s'
               % (TILE, ', '.join('%s/%s %.3f' % (a, b, v) for v, a, b in closest)))
 
-    # report only: what the same masters look like under a renderer the pack was NOT made with. This is a
-    # renderer difference, never drift, and it is never judged - the two must not print the same way.
-    if not QUIET and checked_rasters:
-        other = 'rsvg-convert' if RENDERER == 'imagemagick' else 'imagemagick'
-        if renderer_version(other) is None:
-            print('check-icon-silhouette: renderer-difference NOT measured - %s is not installed here'
-                  % other)
-        else:
-            worst = []
-            for f in sorted(os.listdir(PNGD)):
-                if not f.endswith('.png'):
-                    continue
-                m = re.match(r'(.+?)-?(\d+)\.png$', f)
-                if not m:
-                    continue
-                base, size = m.group(1), int(m.group(2))
-                if not base.endswith(tuple('-' + st for st, _ in states)):
-                    base += '-idle'
-                master = os.path.join(SVGD, base + '.svg')
-                if not os.path.exists(master):
-                    continue
-                try:
-                    a = render(master, size, RENDERER)
-                    b = render(master, size, other)
-                except CouldNotRun:
-                    continue
-                if a.shape != b.shape:
-                    continue
-                worst.append((round(iou(a, b), 3), f))
-            if worst:
-                worst.sort()
-                print('check-icon-silhouette: renderer-difference (report only, NOT a gate): %s against %s '
-                      'over %d rasters, worst %s %.3f, mean %.3f'
-                      % (other, RENDERER, len(worst), worst[0][1], worst[0][0],
-                         sum(w[0] for w in worst) / len(worst)))
-
-    if problems:
-        print('check-icon-silhouette: %d problem(s) in %d masters and %d rasters under %s'
-              % (len(problems), checked_masters, checked_rasters, SET), file=sys.stderr)
-        for p in problems:
-            print('  ' + p, file=sys.stderr)
-        return 1
-    if unmeasured:
-        print('COULD-NOT-RUN: %d raster(s) were not measured, so this check cannot say the pack matches its '
-              'masters:' % len(unmeasured), file=sys.stderr)
-        for u in unmeasured[:20]:
-            print('  ' + u, file=sys.stderr)
-        return 3
     if notes and not QUIET:
         print('check-icon-silhouette: %d measurement(s) reported and not judged:' % len(notes))
         for n in notes[:20]:

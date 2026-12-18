@@ -58,8 +58,11 @@ def targets():
 def render(svg_name, png_name, size):
     src = os.path.join(SVG, svg_name)
     dst = os.path.join(PNG, png_name)
-    subprocess.run(['convert', '-background', 'none', '-density', str(DENSITY), src,
-                    '-resize', '%dx%d' % (size, size), 'PNG32:' + dst], check=True)
+    # rsvg-convert draws the file directly: ImageMagick's SVG goes through a delegate that cannot be
+    # pinned from a workflow, and on 2026-12-18 the deploy carried a delegate twelve minor versions
+    # older than the pack and 192 rasters came back red for it.
+    subprocess.run(['rsvg-convert', '--width', str(size), '--height', str(size), '-o', dst, src],
+                   check=True)
 
 
 # What a matte looks like is a file with no transparency at all: the shipped ones were 241,242,245
@@ -104,10 +107,11 @@ MANIFEST = os.path.join(PNG, 'MANIFEST.json')
 
 
 def renderer_version():
+    # rsvg-convert is the renderer now: ImageMagick's SVG goes through a delegate that cannot be pinned
     """What actually drew these files. The check reads this back and renders with it, because a gate that
     measures with a different renderer than the pack was made with reports renderer difference as drift -
     which is exactly what happened on 2026-12-17, 42 times, on a pack that was pixel-perfect."""
-    out = subprocess.run(['convert', '--version'], capture_output=True, text=True)
+    out = subprocess.run(['rsvg-convert', '--version'], capture_output=True, text=True)
     text = (out.stdout or '') + (out.stderr or '')
     for line in text.splitlines():
         if line.strip():
@@ -118,10 +122,9 @@ def renderer_version():
 def write_manifest(count):
     with open(MANIFEST, 'w') as f:
         json.dump({
-            'renderer': 'imagemagick',
+            'renderer': 'rsvg-convert',
             'version': renderer_version(),
-            'command': 'convert -background none -density %d <master> -resize <size>x<size> PNG32:<out>' % DENSITY,
-            'density': DENSITY,
+            'command': 'rsvg-convert --width <size> --height <size> -o <out> <master>',
             'generated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
             'files': count,
         }, f, indent=2)

@@ -638,7 +638,6 @@
 /assets/icons5/README.txt
 /assets/icons5/orion-appset-gen.py
 /assets/icons5/png/MANIFEST.json
-/assets/icons5/png/SILHOUETTE-EXCEPTIONS.json
 /assets/icons5/png/about-16.png
 /assets/icons5/png/about-24.png
 /assets/icons5/png/about-32.png

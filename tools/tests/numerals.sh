@@ -58,7 +58,17 @@ for c in calls:
     if not c.strip().startswith('numF('):
         fail.append("ws_n formats its number with %r instead of numF" % c.strip()[:30])
 
+# 5. a percentage a person reads is a quantity, not a style: every one printed into text goes through numF.
+# Measured 2026-12-18: the battery chip and its title read "100%" in Latin inside an otherwise Arabic-Indic
+# status bar, and the same shape of line was in the monitor's battery row and the download progress. The
+# rule is written here rather than against the three places, so the next percentage cannot skip it.
+for i, line in enumerate(s.splitlines(), 1):
+    if "'%'" not in line: continue
+    if '.style' in line: continue          # a width in a style attribute is not text
+    if 'numF(' not in line:
+        fail.append('line %d prints a percentage without numF: %r' % (i, line.strip()[:90]))
+
 for f in fail: print('FAIL: ' + f)
 if fail: sys.exit(1)
-print('PASS: numF is the rule, the exception is named and confined to times, ws_n is on numF')
+print('PASS: numF is the rule, the exception is named and confined to times, ws_n is on numF, every printed percentage is on numF')
 PY

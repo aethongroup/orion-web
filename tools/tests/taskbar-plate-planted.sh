@@ -16,13 +16,23 @@ if node tools/check-taskbar-plates.mjs "$root" >/dev/null 2>&1; then echo "FAIL:
 # 2. a removal: must PASS
 mk <<'HTML'
 <style>html[data-bar="9"] #mdock .tb-start .mdk{background:none;border:0;box-shadow:none}</style>
+<script>const LOGO='<img src="orion-bar-mark-96.png">';</script>
 <script>const ORBIT_MARK=(sz)=>{const f='orion-bar-mark-48.png';return f};</script>
 <script>SPECIAL.launcher.icon=()=>'<img src="orion-bar-mark-48.png">';</script>
 HTML
 if node tools/check-taskbar-plates.mjs "$root" >/dev/null 2>&1; then echo "PASS: background:none is quiet"; else echo "FAIL: a removal was called a plate"; ok=0; fi
+# 2b. the bar's own mark drawing the plated glyph set: must FAIL
+mk <<'HTML'
+<style>html[data-bar="9"] #mdock .tb-start .mdk{background:none}</style>
+<script>const LOGO='<img src="orion-bar-glyph-96.png">';</script>
+<script>const ORBIT_MARK=(sz)=>{const f='orion-bar-mark-48.png';return f};</script>
+<script>SPECIAL.launcher.icon=()=>'<img src="orion-bar-mark-48.png">';</script>
+HTML
+if node tools/check-taskbar-plates.mjs "$root" >/dev/null 2>&1; then echo "FAIL: the plated bar glyph passed"; ok=0; else echo "PASS: the plated bar glyph fails"; fi
 # 3. the app-icon artwork on the taskbar: must FAIL
 mk <<'HTML'
 <style>html[data-bar="9"] #mdock .tb-start .mdk{background:none}</style>
+<script>const LOGO='<img src="orion-bar-mark-96.png">';</script>
 <script>const ORBIT_MARK=(sz)=>{const f='orion-mark-48.png';return f};</script>
 <script>SPECIAL.launcher.icon=()=>'<img src="orion-mark-48.png">';</script>
 HTML

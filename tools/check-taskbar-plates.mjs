@@ -83,6 +83,14 @@ for (const [sel, map] of winners) {
   if (grounds.length) problems.push(sel + '  ->  ' + grounds.join('; '));
 }
 
+/* 2a. The bar's own mark button must draw the plate-less glyph too. The dock was made bare first and the top
+ *     bar's ORBIT button kept the plated artwork - found in a 4x crop of a frame that had already been sent as
+ *     the finished state, which is why this check now reads both. */
+const logo = html.match(/const LOGO='([^']+)'/);
+if (!logo) problems.push('the bar mark (LOGO) could not be found, so this check read nothing');
+else if (/orion-bar-glyph-|orion-mark-/.test(logo[1]) && !/orion-bar-mark-/.test(logo[1]))
+  problems.push('the bar mark draws ' + (logo[1].match(/src="([^"]+)"/) || [])[1] + ' - the plated artwork; the bar must draw orion-bar-mark-*');
+
 /* 2. The dock's launcher tile must draw the plate-less glyph, not the app-icon artwork. */
 const tile = html.match(/SPECIAL\.launcher\.icon\s*=\s*\(\)\s*=>\s*'([^']+)'/);
 if (!tile) problems.push('the launcher tile could not be found, so this check read nothing');

@@ -110,6 +110,12 @@ concurrency:
 
 env:
   CLOUDFLARE_ACCOUNT_ID: '958e5017e0e74e6858938ea978382ae9'
+  # A GATE MUST NOT LEAVE A FILE THE SHIP THEN REFUSES. The silhouette gate is a python tool, and running it
+  # wrote tools/__pycache__/ into the tree; the ship's own check then refused with "the tree holds files no
+  # commit names, and wrangler uploads the directory rather than the commit". Two deploys died that way on
+  # 2026-12-18 after every gate had passed, so the site stayed on an older build while the run said failure.
+  # No bytecode in the tree at all is the smallest fix that cannot come back.
+  PYTHONDONTWRITEBYTECODE: '1'
 
 jobs:
   deploy:

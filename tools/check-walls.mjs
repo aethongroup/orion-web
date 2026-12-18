@@ -64,7 +64,21 @@ const CONTRAST = arg('--contrast', 'default');
 const RECORD = argv.includes('--record');
 const BASELINE = resolve(arg('--baseline', join(here, 'wall-contrast-baseline.json')));
 
-const ALL_WALLS = [201, 202, 203, 204, 205, 206, 207, 208, 209, 210];
+/* every wallpaper the picker can offer is measured, not a literal that has to be kept in step with wall/.
+   The list comes from the generated manifest, which comes from the directory; the literal below is only
+   the fallback for a tree whose manifest has not been generated yet. On 18 Dec this list still held the
+   ten walls of 201-210 while the picker offered fifteen more, so the walls he actually picks were the
+   ones nothing measured. */
+const ALL_WALLS = (() => {
+  const fallback = [201, 202, 203, 204, 205, 206, 207, 208, 209, 210];
+  try {
+    const gen = readFileSync(join(here, '..', 'wall', 'walls.gen.js'), 'utf8');
+    const m = /window\.WALLPICK\s*=\s*\[([0-9,\s]+)\]/.exec(gen);
+    if (!m) return fallback;
+    const ids = m[1].split(',').map((n) => Number(n.trim())).filter((n) => n >= 200 && n < 500);
+    return ids.length ? ids : fallback;
+  } catch { return fallback; }
+})();
 // --walls=201,202 lets the full record run in halves: the sweep for ten walls does not fit inside one
 // command window, and a half-written baseline is worse than none. A --record run merges its entries
 // into the existing baseline instead of replacing it, so two halves make one complete record.

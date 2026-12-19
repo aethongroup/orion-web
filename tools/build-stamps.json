@@ -1938,11 +1938,119 @@
   },
   {
    "n": 721,
+   "build": "3b24c5042882",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T05:22:59.118Z"
+  },
+  {
+   "n": 721,
    "build": "66b94ffccae2",
-   "by": "deploy",
-   "evidence": "deployment 07419246-7113-4365-84ed-d767894759fa from run 50453021276 at commit bdb1cbbd36b5, read from the host",
-   "at": "2026-12-19T06:12:40.319Z",
-   "proved_at": "2026-12-19T06:23:24.491Z"
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T06:12:40.319Z"
+  },
+  {
+   "n": 722,
+   "build": "7fb01d260f03",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T05:32:15.647Z",
+   "note": "Local stamp made on 2026-12-19 at 05:32 while the launcher plate and halo were being measured. It never shipped: no deploy ran and no host read its build.json. The number is spent and unreachable, not a missing release."
+  },
+  {
+   "n": 723,
+   "build": "3e5e863d1673",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T05:36:38.061Z",
+   "note": "Local stamp made on 2026-12-19 at 05:36 for the same work, never shipped. Same reading as 722: unspent, not missing."
+  },
+  {
+   "n": 724,
+   "build": "0fee732624d5",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T05:41:32.597Z",
+   "note": "Local stamp made on 2026-12-19 at 05:41 for the same work, never shipped. Same reading as 722 and 723."
+  },
+  {
+   "n": 725,
+   "build": "4b4b7885164f",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T06:19:13.582Z",
+   "note": "The first number after 722-724 that will ship. Those three were local stamps that never left the machine, so they are unspent rather than missing, and nothing is owed for them."
+  },
+  {
+   "n": 726,
+   "build": "1fc0f981ea3e",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T06:42:24.892Z"
+  },
+  {
+   "n": 727,
+   "build": "e50d8aa8bc5d",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T06:52:06.640Z"
+  },
+  {
+   "n": 728,
+   "build": "1e0160896269",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T06:52:51.987Z"
+  },
+  {
+   "n": 729,
+   "build": "b454a45c8b1e",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T06:53:22.492Z"
+  },
+  {
+   "n": 730,
+   "build": "25d735e1d526",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T06:53:54.932Z"
+  },
+  {
+   "n": 731,
+   "build": "02d2dc0ca768",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T07:00:51.771Z"
+  },
+  {
+   "n": 732,
+   "build": "55bf5f728ebf",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T07:00:54.647Z"
+  },
+  {
+   "n": 733,
+   "build": "eaa71a95ed82",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T07:02:01.331Z"
+  },
+  {
+   "n": 734,
+   "build": "234b1a127011",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T07:02:34.733Z"
+  },
+  {
+   "n": 735,
+   "build": "c904a743a234",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T07:03:06.091Z"
   }
  ]
 }

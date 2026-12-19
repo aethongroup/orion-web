@@ -29,7 +29,10 @@ from cdp import Chrome
 # 320x568 is in the list because the shell scales below its own 360 px minimum rather than reflowing,
 # and that path is only exercised at a width under 360. It was found by hand on 2026-12-12: the top
 # bar's globe and the right edge of every window were clipped with no gesture to get them back.
-DEFAULT_SIZES = [(1440, 900), (360, 740), (320, 568)]
+DEFAULT_SIZES = [(1440, 900), (360, 740), (320, 568), (844, 364), (844, 390)]
+# 844x364 and 844x390 are the Android wrapper's landscape viewport. Added 2026-12-19, after the home grid
+# was found scrolling there with a tile below the fold and the window grab strips were found hanging 3px
+# off the screen edge: nothing in this gate had ever opened the shell at a landscape phone size.
 
 # One app at a time, in a fresh window: the check is per window, because a window is what the user sees.
 OPEN = """(function(){try{openApp(%s)}catch(e){return 'open-failed: '+e}return 'ok'})()"""

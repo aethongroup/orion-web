@@ -82,9 +82,17 @@ const defFam = FAMILIES.find((f) => f.key === dflt);
 if (!dflt) problems.push('orion-icons.js declares no default family (no "return \'<key>\';" fallback found)');
 else if (!defFam) problems.push(`the default family "${dflt}" is not one of the ${FAMILIES.length} families the picker offers`);
 else {
+  /* The default family's marks are its own, not necessarily the icons5 pack: on 2026-12-19 the
+     default became "ink", whose art lives in assets/orion through its own src(). Resolving every id
+     through that family's resolver is what the check actually means - a default tile must have art -
+     and hardcoding icons5 made a correct tree red. */
   for (const id of defFam.ids || []) {
-    const idle = path.join(ASSETS, 'icons5', 'svg', `${id}-idle.svg`);
-    if (!has(idle)) problems.push(`default family ${dflt}: ${id} has no idle master at assets/icons5/svg/${id}-idle.svg`);
+    const paths = typeof defFam.src === 'function'
+      ? [defFam.src(BASE, id, 'd'), defFam.src(BASE, id, 'l')]
+      : [path.join(ASSETS, defFam.key, `${id}-d.svg`), path.join(ASSETS, defFam.key, `${id}-l.svg`)];
+    for (const p of new Set(paths)) {
+      if (!has(p)) problems.push(`default family ${dflt}: ${id} has no mark at ${path.relative(ROOT, p)}`);
+    }
   }
 }
 
@@ -96,11 +104,18 @@ const shell = (html.match(/const ICON5='([^']*)'\.split/) || [])[1];
 if (!shell) { problems.push('index.html declares no ICON5 list'); }
 else {
   const shellIds = shell.split(/\s+/).filter(Boolean).sort();
-  const famIds = [...((defFam && defFam.ids) || [])].sort();
+  /* ICON5 describes the icons5 pack, which is the family keyed "orion" - not whichever family happens
+     to be the default. Compare against that family, and separately require the default to carry every
+     app ICON5 names, because a tile the default cannot draw falls back to the shell's own mark. */
+  const packFam = FAMILIES.find((f) => f.key === 'orion') || defFam;
+  const famIds = [...((packFam && packFam.ids) || [])].sort();
   const onlyShell = shellIds.filter((i) => !famIds.includes(i));
   const onlyFam = famIds.filter((i) => !shellIds.includes(i));
-  if (onlyShell.length) problems.push(`ICON5 carries ${onlyShell.join(', ')} but the ${dflt} family does not, so the picker would claim a pack it cannot draw`);
-  if (onlyFam.length) problems.push(`the ${dflt} family carries ${onlyFam.join(', ')} but ICON5 does not, so those tiles would never use the pack`);
+  if (onlyShell.length) problems.push(`ICON5 carries ${onlyShell.join(', ')} but the ${packFam.key} family does not, so the picker would claim a pack it cannot draw`);
+  if (onlyFam.length) problems.push(`the ${packFam.key} family carries ${onlyFam.join(', ')} but ICON5 does not, so those tiles would never use the pack`);
+  const defIds = [...((defFam && defFam.ids) || [])];
+  const lost = shellIds.filter((i) => !defIds.includes(i));
+  if (lost.length) problems.push(`the default family ${dflt} does not carry ${lost.join(', ')}, so those tiles fall back to the shell's own mark`);
 }
 
 if (problems.length) {

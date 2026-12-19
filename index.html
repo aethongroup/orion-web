@@ -12541,7 +12541,11 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
      1280x691 with eight pins the grid scrolled 508 in a 496 box while every one of those answers said
      no - the affordance was hidden on a grid that could be scrolled. This test cannot disagree with the
      scroll box, because it is the scroll box. */
-  try{if(!more&&g.scrollTop+g.clientHeight<g.scrollHeight-1)more=true}catch(e){}
+  /* The gate's slack, not a new one: tools/check-walls.mjs calls the content overflowing when the last tile ends
+     more than 2px past the edge, so a scroll of 2px or less is rounding and not something to point at. Measured
+     2026-12-19 at 732x380: scrollHeight 208 against a 206 box, which is that rounding - the ship stopped because
+     this guard called it a scroll while the gate called it a fit. */
+  try{if(!more&&g.scrollTop+g.clientHeight+2<g.scrollHeight)more=true}catch(e){}
   if(more){clearTimeout(m._hid);m._hid=0;m.style.display='flex';m.style.opacity='1'}
   else{m.style.opacity='0';m.style.display='none'}
  }catch(e){}}

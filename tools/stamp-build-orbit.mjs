@@ -85,14 +85,23 @@ if (process.argv.includes('--selftest')) {
      and reported SELFTEST FAIL, so the one guard that proves "the same tree stamps twice to the same id, and an
      unblanked id moves it" had not been running. Resolved from import.meta.url so a rename cannot break it again. */
   const SELF = fileURLToPath(import.meta.url);
+  /* CWD IS THE COPY, not wherever this was run from. Measured 2026-12-19: without it, the stamper inside the
+     copy runs `git show origin/main:tools/build-stamps.json` in the CALLER's repository, so the copy's own
+     ledger was merged with the live one - the fixture stamped a 0.5.7 tree against a ledger whose newest
+     entry said 0.5.15 and every case failed on "a version never moves backwards". The selftest passed in CI
+     (where the checkout and the ledger agree) and failed on any tree that was behind main, which is the
+     shape of a guard nobody can trust. With cwd set, the copy has no .git, the pushed ledger is unreadable
+     by design, and the fixture is the only thing the cases measure. */
   const run = (env) => spawnSync(process.execPath, [join(tmp, 'tools', basename(SELF))],
-    { encoding: 'utf8', env: { ...process.env, ORBIT_SHIP_OFFLINE: '1', ...(env || {}) } });
+    { cwd: tmp, encoding: 'utf8', env: { ...process.env, ORBIT_SHIP_OFFLINE: '1', ...(env || {}) } });
   const idOf = () => JSON.parse(fsx.readFileSync(join(tmp, 'version.json'), 'utf8')).build;
   let bad = 0;
   try {
     fsx.cpSync(root, tmp, { recursive: true, filter: (src) => !/[\\/]\.git([\\/]|$)/.test(src) && !/[\\/]node_modules([\\/]|$)/.test(src) });
     /* the copy is this tree's bytes, so its ledger already carries this id: both stamps here are a
        deliberate re-deploy of unchanged bytes and say so, which is what the refusal asks for */
+    /* the fixture's own version, read before anything stamps: every expectation below is relative to it */
+    const fixtureVersion = JSON.parse(fsx.readFileSync(join(tmp, 'version.json'), 'utf8')).version;
     const a = run({ ORBIT_STAMP_SAME: '1' });
     if (a.status !== 0) { console.log('FAIL  the first stamp in the copy exited ' + a.status + '\n' + (a.stderr || a.stdout || '').slice(0, 800)); bad++; }
     const id1 = idOf();
@@ -121,7 +130,11 @@ if (process.argv.includes('--selftest')) {
        version but not the id, or the id but not the version, is the defect this rule exists to end. */
     const verOf = () => JSON.parse(fsx.readFileSync(join(tmp, 'version.json'), 'utf8')).version;
     const ver3 = verOf();
-    if (ver3 !== '0.5.8') { console.log('FAIL  the content moved and the version did not move with it: it is ' + ver3 + ', expected 0.5.8'); bad++; }
+    /* the expected step is derived from the fixture's own number, not typed: a literal made this case fail the
+       moment the product shipped a version other than the one it was written for. */
+    const base = String(fixtureVersion).split('.').map(Number);
+    const want = base[0] + '.' + base[1] + '.' + (base[2] + 1);
+    if (ver3 !== want) { console.log('FAIL  the content moved and the version did not move with it: it is ' + ver3 + ', expected ' + want); bad++; }
     else console.log('ok    the content moved and the version moved with it (0.5.7 -> ' + ver3 + ')');
     /* and the same bytes twice must not move the version: stamp again over the same tree, which is the
        unchanged-bytes case the refusal allows only when asked for */
@@ -134,6 +147,12 @@ if (process.argv.includes('--selftest')) {
     if (e.status === 0) { console.log('FAIL  ORBIT_VERSION=0.4.0 below the tree version was accepted'); bad++; }
     else if (verOf() !== ver3) { console.log('FAIL  a refused backwards version still wrote a version (' + verOf() + ')'); bad++; }
     else console.log('ok    a version below the tree\'s own is refused and nothing is written');
+    /* and the updated field names this run, not a date a person typed once: it said 9 December on a build
+       that shipped on the 19th, because nothing assigned it. */
+    const upd = JSON.parse(fsx.readFileSync(join(tmp, 'version.json'), 'utf8')).updated;
+    const ageMs = Date.now() - Date.parse(upd);
+    if (!upd || !(ageMs >= 0 && ageMs < 10 * 60 * 1000)) { console.log('FAIL  version.json\'s updated field is ' + JSON.stringify(upd) + ', not this run\'s time'); bad++; }
+    else console.log('ok    version.json\'s updated field is this run\'s time (' + upd + ')');
   } finally {
     try { fsx.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
   }
@@ -398,6 +417,13 @@ version.build = id;                 // the id: the content, hashed, so it names 
 version.buildDigest = id;           // kept equal to .build for readers that already use this field
 version.indexSha256 = createHash('sha256').update(finalBytes).digest('hex');
 version.indexBytes = finalBytes.length;
+/* THE ONE FIELD NOTHING WROTE. Measured 2026-12-19: version.json carried "updated":"2026-12-09T12:21:00.732Z"
+   on a build that shipped that evening (ledger n=760, deployment 92da2e0b, proved at 18:28Z). Nothing in this
+   tree ever assigned it - the stamper wrote stamp, build, buildDigest, indexSha256 and indexBytes, and this
+   field stayed at whatever a person typed once. A reader dating the build from it read ten-day-old news, which
+   is the label standing still while the bytes move, one field down. It is blanked out of the id (build-id.mjs
+   DERIVED), so writing it cannot move the id. */
+version.updated = new Date().toISOString();
 if (!version.notes) version.notes = [];
 writeFileSync(vpath, JSON.stringify(version, null, 1) + '\n');
 

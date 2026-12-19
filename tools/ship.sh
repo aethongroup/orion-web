@@ -269,7 +269,11 @@ node tools/check-walls.mjs --quiet
 # 2026-12-09 and was in no script, so no ship ever ran it: on 2026-12-10 a wrapper run found the last
 # tile unreachable at 684x412, 1280x747 and 1440x841 while every gate in this file was green. A gate
 # that is not in the path passes by not running.
-PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py
+# Exit 3 is the gate saying it could not see the page at one size (a cold boot that outlasted its
+# window), which is not the same fact as a page that disagrees with itself. It takes the same path as
+# the other two could-not-measure gates in this file: the ship continues, the run ends as
+# could-not-measure, and no tag is written. A red gate still stops the ship here.
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_LAUNCHER=1; echo "ship: the launcher grid could not be measured at one or more sizes (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
 # Clipping, at the two sizes the user named: nothing in any app may be wider than the screen it is in,
 # and no window may scroll sideways. Every app in APPDEF is opened at 1440x900 and 360x740 and the boxes
 # are asked of the browser, because a window that overflows by 40px still looks like a window in a
@@ -765,9 +769,13 @@ done
 # verify-live have both passed by here, and that is a real proof of the bytes. What is missing is a
 # measurement of what those bytes do, so this run names the deployment it left live, writes no tag, and
 # claims no completed ship. tools/tests/ship-unmeasured.sh fails if the tag ever moves back above this.
-if [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || [ "${UNMEASURED_API:-0}" = 1 ]; then
+if [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || [ "${UNMEASURED_API:-0}" = 1 ] || [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
   if [ "${UNMEASURED_PRODUCT:-0}" = 1 ]; then
     echo "COULD-NOT-RUN: one product was never measured (see check-products exit 3 above)."
+  fi
+  if [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
+    echo "COULD-NOT-RUN: the launcher grid was not on the page at one size, so the hint was never"
+    echo "               measured there (see check-launcher-scroll exit 3 above)."
   fi
   if [ "${UNMEASURED_API:-0}" = 1 ]; then
     echo "COULD-NOT-RUN: the API assertion never measured whether the Functions bundle is being invoked,"

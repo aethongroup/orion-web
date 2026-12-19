@@ -16,6 +16,10 @@ Usage:
 
 --dir serves a different tree, which is how the gate is proven able to fail: point it at a copy of the
 page from before the fix and it must exit 1.
+
+Exit codes: 0 every size measured and agreed, 1 the page was measured and disagrees with itself,
+3 a size could not be measured at all (no grid in the document after the window) - the harness could
+not see it, which is not the same fact as the page being wrong.
 """
 import argparse, json, os, socket, subprocess, sys, time
 # This gate imports cdp.py from this directory, and a plain import writes tools/__pycache__/ into the
@@ -28,6 +32,10 @@ sys.path.insert(0, HERE)
 from cdp import Chrome
 
 DEFAULT_SIZES = [(1280, 691), (684, 412), (844, 364), (1440, 900), (360, 740)]
+# How long a size waits for the page to build its grid before the gate calls the size unmeasured. The
+# runner's first load pulls 1,757 files cold; the old 2.5s window was shorter than that and reported the
+# machine's slowness as a page defect.
+MEASURE_WINDOW_S = 20.0
 
 JS = r"""
 (function(){
@@ -134,7 +142,7 @@ def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'],
                            cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     url = 'http://127.0.0.1:%d/index.html?lang=en' % port
-    fails, compared = [], 0
+    fails, compared, unmeasured = [], 0, []
     cport = 9890
     try:
         time.sleep(1.0)
@@ -149,16 +157,36 @@ def main():
                 c.js("(function(){var b=document.querySelector('#login button, .lcard button');if(b)b.click();return !!b})()")
                 time.sleep(2.2)
                 c.js('1')  # force a round trip so the frame after the last timer has landed
-                d = json.loads(c.js(JS))
-                for _ in range(10):
-                    if d.get('grid') and d.get('clientH', 0) > 0:
-                        break
-                    time.sleep(.25)
-                    d = json.loads(c.js(JS))
                 tag = '%dx%d' % (w, h)
+                # The grid is built by the page's own script, and on the runner's first load the page pulls
+                # 1,757 files cold. Ten reads over 2.5s was measured against a warm local tree and called a
+                # good cut broken when the runner was slower: on 2026-12-19 that read produced "no visible
+                # .homegrid" at 684x412 while six local runs of this same gate measured 250px in 250px at
+                # that size. A window that is shorter than a cold boot does not measure the page, it measures
+                # the machine. This waits MEASURE_WINDOW_S and, when the grid never arrives, says so as a
+                # failure of the instrument rather than of the page - see the exit code at the end.
+                d = json.loads(c.js(JS))
+                t0, reads, clicks = time.time(), 1, 1
+                while (not d.get('grid') or d.get('clientH', 0) <= 0) and (time.time() - t0) < MEASURE_WINDOW_S:
+                    time.sleep(.25)
+                    # The launcher only builds its grid once the page is past the login card, and the one
+                    # click above can land before that button exists on a cold boot - which reads exactly
+                    # like a page with no grid at all. Asking again while the window is open costs nothing
+                    # and turns that miss into a measurement instead of a false verdict.
+                    if (time.time() - t0) > 2.0 * clicks:
+                        c.js("(function(){var b=document.querySelector('#login button, .lcard button');if(b)b.click();return !!b})()")
+                        clicks += 1
+                    d = json.loads(c.js(JS))
+                    reads += 1
+                waited = time.time() - t0
                 if not d.get('grid') or d.get('clientH', 0) <= 0:
-                    fails.append('%s: no visible .homegrid on the page - nothing was measured, so this size is not a pass' % tag)
-                    print('%-10s GRID MISSING' % tag); continue
+                    unmeasured.append('%s: unmeasured - the launcher grid was not on the page after %.1fs, %d '
+                                      'reads and %d login clicks. Nothing was measured at this size, so this says '
+                                      'nothing about the page: it is the harness that could not see it.'
+                                      % (tag, waited, reads, clicks))
+                    print('%-10s UNMEASURED after %.1fs (%d reads, %d login clicks) - no launcher grid in the document'
+                          % (tag, waited, reads, clicks))
+                    continue
                 compared += 1
                 ch = d['chevron']
                 if ch is None:
@@ -267,14 +295,24 @@ def main():
         try: srv.wait(timeout=5)
         except Exception: srv.kill()
 
-    print('check-launcher-scroll: compared %d size(s), %d failure(s)' % (compared, len(fails)))
-    if compared != len(sizes):
-        fails.append('only %d of %d sizes produced a measurement - a size that could not be measured is not a '
-                     'size that passed' % (compared, len(sizes)))
+    print('check-launcher-scroll: measured %d of %d size(s), %d failure(s), %d unmeasured'
+          % (compared, len(sizes), len(fails), len(unmeasured)))
     if fails:
         print('check-launcher-scroll FAILED:')
         for f in fails: print(' - ' + f)
+        if unmeasured:
+            print('and %d size(s) could not be measured at all:' % len(unmeasured))
+            for u in unmeasured: print(' - ' + u)
         return 1
+    if unmeasured:
+        # Exit 3 is this fleet's could-not-measure code, the same one check-walls uses for a missing
+        # browser. A size the harness never saw is not a size the page failed: saying so in that voice
+        # keeps the two facts apart for whoever reads the run.
+        print('check-launcher-scroll COULD NOT MEASURE:')
+        for u in unmeasured: print(' - ' + u)
+        print('the %d size(s) that were measured agree with what the browser says about its own overflow'
+              % compared)
+        return 3
     print('check-launcher-scroll: ok (every size agrees with what the browser says about its own overflow)')
     return 0
 

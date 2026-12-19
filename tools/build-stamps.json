@@ -1,30 +1,6 @@
 {
  "stamps": [
   {
-   "n": 540,
-   "build": "40647f80809f",
-   "by": "deploy",
-   "at": "2026-12-12T12:54:47.813Z"
-  },
-  {
-   "n": 541,
-   "build": "9fb4471d4c04",
-   "by": "deploy",
-   "at": "2026-12-12T13:05:09.281Z"
-  },
-  {
-   "n": 542,
-   "build": "f64c2985862f",
-   "by": "deploy",
-   "at": "2026-12-12T13:14:20.617Z"
-  },
-  {
-   "n": 543,
-   "build": "471886a476a7",
-   "by": "deploy",
-   "at": "2026-12-12T13:28:11.492Z"
-  },
-  {
    "n": 544,
    "build": "e1a8f84b12bb",
    "by": "deploy",
@@ -1966,6 +1942,34 @@
    "evidence": "deployment 11a7a12c-2609-4354-b3aa-2e11e246d12e from run 50466109258 at commit d45a963da79a, read from the host",
    "at": "2026-12-19T08:30:08.189Z",
    "proved_at": "2026-12-19T08:48:01.420Z"
+  },
+  {
+   "n": 739,
+   "build": "f438f693ea86",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T08:53:36.759Z"
+  },
+  {
+   "n": 740,
+   "build": "1d90444ff07a",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T08:54:19.368Z"
+  },
+  {
+   "n": 741,
+   "build": "02c2d9df7838",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T08:56:13.529Z"
+  },
+  {
+   "n": 742,
+   "build": "1d90444ff07a",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T08:56:41.154Z"
   }
  ]
 }

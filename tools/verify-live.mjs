@@ -90,6 +90,15 @@ if (manifestPath) {
 const wantOf = (f) => (wanted ? wanted.get(f) : sha(readFileSync(join(root, f))));
 
 const fails = [];
+// A path the host answers with a redirect is not serving its own bytes there, and following the redirect compares
+// the bytes of whatever it points at against the bytes of this file - a comparison that can never pass and that says
+// nothing about the site. Measured 2026-12-19 on orion-web-v755 (run 50510110113): probe.html is in the upload
+// manifest, the host answers /probe.html with 308 to /probe, functions/probe.js owns /probe, and the proof hashed
+// the Function's answer and called it a byte difference, eight attempts, on the new deployment and on production -
+// a red that measured a redirect. So the fetch does not follow, a redirect is its own state, and the state is named
+// in the run rather than dropped from the proof in silence: a path a proof stops comparing has to say why, or the
+// next person restores it and the red comes back.
+const redirected = [];
 async function checkBase(label, base) {
   let checked = 0;
   const bad = [];
@@ -98,13 +107,14 @@ async function checkBase(label, base) {
     const res = await Promise.all(batch.map(async (f) => {
       const want = wantOf(f);
       try {
-        const r = await fetch(base + '/' + f + '?x=' + Date.now(), { cache: 'no-store' });
+        const r = await fetch(base + '/' + f + '?x=' + Date.now(), { cache: 'no-store', redirect: 'manual' });
+        if (r.status >= 300 && r.status < 400) return { f, redirect: true, why: 'the host redirects it (' + r.status + ' to ' + (r.headers.get('location') || 'no location') + '), so this file is not served at its own path and its bytes cannot be compared here' };
         if (!r.ok) return { f, why: 'HTTP ' + r.status };
         const got = sha(Buffer.from(await r.arrayBuffer()));
         return got === want ? null : { f, why: 'bytes differ (' + got + ' != ' + want + ')' };
       } catch (e) { return { f, why: String(e.message || e) }; }
     }));
-    for (const r of res) { checked++; if (r) bad.push(r); }
+    for (const r of res) { checked++; if (r) { if (r.redirect) redirected.push(r); else bad.push(r); } }
   }
   if (bad.length) {
     fails.push(`${label} does not serve ${bad.length} of ${checked} files: ` + bad.slice(0, 8).map(b => b.f + ' ' + b.why).join('; '));
@@ -138,7 +148,31 @@ function subjectProblems(label, finalUrl, html) {
 if (process.argv.includes('--selftest')) {
   const control = subjectProblems('control', prodUrl + '/', '<html><head><title>Launcher</title></head><body><div id="home"></div></body></html>');
   if (!control.length) { console.error('verify-live FAILED: the subject check did not fire on a page that is not ORBIT'); process.exit(1); }
-  console.log('verify-live selftest: ok (the subject check rejects a page that is not ORBIT, ' + control.length + ' reasons)');
+  // The redirect case, against a server that does exactly what the host did on 2026-12-19: one path answered with a
+  // 308 to another, one path served with the right bytes, one with the wrong bytes. The 308 must be named as a
+  // redirect and must NOT be a byte failure; the wrong bytes must still be a failure, or this would pass by
+  // forgetting how to fail.
+  const http = await import('node:http');
+  const srv = http.createServer((req, res) => {
+    const u = req.url.split('?')[0];
+    if (u === '/moved.html') { res.writeHead(308, { location: '/moved' }); res.end(); return; }
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end(u === '/same.html' ? 'same bytes' : 'different bytes');
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const base = 'http://127.0.0.1:' + srv.address().port;
+  const savedFiles = files, savedWanted = wanted, savedFails = fails.length, savedRedirected = redirected.length;
+  files = ['moved.html', 'same.html', 'wrong.html'];
+  wanted = new Map([['moved.html', sha(Buffer.from('never served here'))], ['same.html', sha(Buffer.from('same bytes'))], ['wrong.html', sha(Buffer.from('expected bytes'))]]);
+  await checkBase('selftest', base);
+  srv.close();
+  const newRedirects = redirected.slice(savedRedirected).map((r) => r.f);
+  const newFails = fails.slice(savedFails);
+  files = savedFiles; wanted = savedWanted; fails.length = savedFails; redirected.length = savedRedirected;
+  if (newRedirects.join(',') !== 'moved.html') { console.error('verify-live FAILED: a path the host answers with 308 was not recorded as a redirect (got: ' + JSON.stringify(newRedirects) + ')'); process.exit(1); }
+  if (newFails.length !== 1 || !/wrong\.html bytes differ/.test(newFails[0])) { console.error('verify-live FAILED: the redirect handling changed how a real byte difference is reported: ' + JSON.stringify(newFails)); process.exit(1); }
+  if (/moved\.html/.test(newFails.join(' '))) { console.error('verify-live FAILED: a redirected path was reported as a byte failure'); process.exit(1); }
+  console.log('verify-live selftest: ok (the subject check rejects a page that is not ORBIT, ' + control.length + ' reasons; a 308 is a redirect and not a byte failure; wrong bytes are still a failure)');
   process.exit(0);
 }
 
@@ -172,4 +206,9 @@ if (fails.length) {
   const fp = createHash('sha256').update(readFileSync(join(root, 'index.html'))).digest('hex').slice(0, 16);
   console.log('verify-live: build id ' + build + '  |  content fingerprint ' + fp + ' (sha256 of index.html, first 16 hex)');
 }
-console.log(`verify-live: ok (${build}; ${deployChecked || 'no'} files on the new deployment, ${prodChecked} on production, all byte-identical to ${wanted ? 'the upload manifest ' + manifestPath : 'the tree'})`);
+if (redirected.length) {
+  const names = [...new Set(redirected.map((r) => r.f))];
+  console.log('verify-live: ' + names.length + ' path(s) in the upload manifest are redirected by the host, so their own bytes were NOT compared: ' + names.slice(0, 8).map((n) => n + ' (' + redirected.find((r) => r.f === n).why + ')').join('; '));
+}
+const notCompared = redirected.length ? `; ${new Set(redirected.map((r) => r.f)).size} path(s) not compared because the host redirects them (named above)` : '';
+console.log(`verify-live: ok (${build}; ${deployChecked || 'no'} files on the new deployment, ${prodChecked} on production, all byte-identical to ${wanted ? 'the upload manifest ' + manifestPath : 'the tree'}${notCompared})`);

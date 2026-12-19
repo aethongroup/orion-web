@@ -116,6 +116,24 @@ if (process.argv.includes('--selftest')) {
     const id3 = idOf();
     if (id3 === id2) { console.log('FAIL  an unblanked file carrying the id did not move it, so the id does not cover the tree'); bad++; }
     else console.log('ok    an unblanked place carrying the id moves it (' + id2 + ' -> ' + id3 + '), so the double-stamp test can fail');
+    /* THE VERSION MOVES WITH THE BUILD. The third stamp above moved the content and no person touched the
+       version, so the version it wrote must be one patch above the one it started from. A tool that bumps the
+       version but not the id, or the id but not the version, is the defect this rule exists to end. */
+    const verOf = () => JSON.parse(fsx.readFileSync(join(tmp, 'version.json'), 'utf8')).version;
+    const ver3 = verOf();
+    if (ver3 !== '0.5.8') { console.log('FAIL  the content moved and the version did not move with it: it is ' + ver3 + ', expected 0.5.8'); bad++; }
+    else console.log('ok    the content moved and the version moved with it (0.5.7 -> ' + ver3 + ')');
+    /* and the same bytes twice must not move the version: stamp again over the same tree, which is the
+       unchanged-bytes case the refusal allows only when asked for */
+    const d = run({ ORBIT_STAMP_SAME: '1' });
+    if (d.status !== 0) { console.log('FAIL  a deliberate re-stamp of unchanged bytes exited ' + d.status + '\n' + (d.stderr || '').slice(0, 500)); bad++; }
+    else if (verOf() !== ver3) { console.log('FAIL  re-stamping unchanged bytes moved the version (' + ver3 + ' -> ' + verOf() + ')'); bad++; }
+    else console.log('ok    unchanged bytes keep the version they shipped as (' + ver3 + ')');
+    /* and a version may never move backwards: an explicit lower one is refused, not written */
+    const e = run({ ORBIT_VERSION: '0.4.0' });
+    if (e.status === 0) { console.log('FAIL  ORBIT_VERSION=0.4.0 below the tree version was accepted'); bad++; }
+    else if (verOf() !== ver3) { console.log('FAIL  a refused backwards version still wrote a version (' + verOf() + ')'); bad++; }
+    else console.log('ok    a version below the tree\'s own is refused and nothing is written');
   } finally {
     try { fsx.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
   }
@@ -251,6 +269,77 @@ if (lastStamp && lastStamp.build === token && (process.env.ORBIT_STAMP_SAME || p
     : 'COULD-NOT-RUN: these bytes are already stamped as build ' + token + ' under orion-web-v' + lastStamp.n + ', with no host in the ledger, so nothing has shipped them either - there is nothing to release.');
   process.exit(3);
 }
+/* THE VERSION MOVES WITH THE BUILD. Measured 2026-12-19: two deploys landed on the live site (orion-web-v747
+ * then v751) while version.json said 0.5.7 the whole time, and apk-vs-site.py's verdict on the newest APK was
+ * "order unreadable, version not bumped" - a person holding two downloads could not tell which was newer.
+ * The version was a number a person edits, so it stood still exactly when the content moved.
+ *
+ * The rule now: when the content moves, the version moves, and this tool derives it. The patch steps by one
+ * from whatever version the tree carries, so a person still owns major.minor and a real release can jump as
+ * far as they like with ORBIT_VERSION. Two things are refused rather than written: an explicit version below
+ * the tree's own, and a derivation that would go backwards - a version that moves backwards is worse than one
+ * that stands still, because the download that is newer sorts below the one it replaces.
+ *
+ * The version is blanked out of the tree id (tools/build-id.mjs), so this cannot move the id: the id still
+ * names the bytes, the version names the build, and the unchanged-bytes refusal below still fires on the same
+ * content no matter which version it was stamped as. */
+const vparse = (v) => {
+  const m = /^(\d+)\.(\d+)\.(\d+)/.exec(String(v || ''));
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+};
+const vcmp = (a, b) => {
+  const A = vparse(a); const B = vparse(b);
+  if (!A || !B) return null;
+  for (let i = 0; i < 3; i++) { if (A[i] !== B[i]) return A[i] < B[i] ? -1 : 1; }
+  return 0;
+};
+const explicitVersion = process.env.ORBIT_VERSION || process.env.ORION_VERSION || null;
+const lastVersion = lastStamp && typeof lastStamp.version === 'string' && lastStamp.version ? lastStamp.version : null;
+const treeVersion = String(version.version || '');
+let derivedVersion = treeVersion;
+if (explicitVersion) {
+  const c = vcmp(explicitVersion, treeVersion);
+  if (c === null) {
+    console.error('stamp-build: ORBIT_VERSION=' + explicitVersion + ' is not a version number, so it cannot be shipped as one.');
+    process.exit(1);
+  }
+  if (c < 0) {
+    console.error('stamp-build: ORBIT_VERSION=' + explicitVersion + ' is lower than the version this tree carries (' + treeVersion + ').');
+    console.error('stamp-build: a version never moves backwards - the newer download would sort below the one it replaces. Nothing was written.');
+    process.exit(1);
+  }
+  derivedVersion = explicitVersion;
+} else if (lastVersion && treeVersion === lastVersion && lastStamp && lastStamp.build !== token) {
+  const b = vparse(treeVersion);
+  if (!b) {
+    console.error('stamp-build: the tree\'s version (' + treeVersion + ') is not x.y.z, so the next one cannot be derived from it. Set ORBIT_VERSION.');
+    process.exit(1);
+  }
+  derivedVersion = b[0] + '.' + b[1] + '.' + (b[2] + 1);
+  console.log('stamp-build: the content moved and the version did not (it was ' + treeVersion + ' on orion-web-v' + lastStamp.n + '), so this build ships as ' + derivedVersion + ' - derived, not typed. ORBIT_VERSION sets a bigger jump.');
+} else if (lastVersion && vcmp(treeVersion, lastVersion) < 0) {
+  console.error('stamp-build: the tree says ' + treeVersion + ' and the last stamped build said ' + lastVersion + '.');
+  console.error('stamp-build: a version never moves backwards. Nothing was written.');
+  process.exit(1);
+}
+if (derivedVersion !== treeVersion) {
+  version.version = derivedVersion;
+  /* the page carries the version in a constant, and the id is blanked against it, so writing it cannot move
+     the id - asserted below rather than assumed. */
+  for (const name of readdirSync(root)) {
+    if (!name.endsWith('.html')) continue;
+    const p = join(root, name);
+    const src = readFileSync(p, 'utf8');
+    const out = src.replace(APPVER_RE, "const VER='" + derivedVersion + "'");
+    if (out !== src) writeFileSync(p, out);
+  }
+  if (treeId(root) !== token) {
+    console.error('stamp-build: writing the version moved the tree id (' + token + ' -> ' + treeId(root) + '), so the version is still part of what the id names.');
+    console.error('stamp-build: tools/build-id.mjs must blank it (version.json "version" and const VER=) before this rule can hold. Nothing was published.');
+    process.exit(1);
+  }
+}
+
 if (!ledger.stamps.some((e) => Number(e.n) === n)) {
   /* An entry may only say the bytes are deployed when something asked the host. Until 2026-12-16 every entry said
      "by": "deploy" - including the ones a stamp on a laptop wrote - and two local stamps made the next deploy skip
@@ -260,6 +349,9 @@ if (!ledger.stamps.some((e) => Number(e.n) === n)) {
   ledger.stamps.push({
     n: n,
     build: token,
+    /* the version this build shipped as. Without it nothing can answer "did the label move with the
+       bytes?" on the next ship, and the answer is the whole point of the rule below. */
+    version: version.version,
     by: (process.env.ORBIT_STAMP_BY || process.env.ORION_STAMP_BY) || (shipped ? 'deploy' : 'local'),
     evidence: shipped ? 'host build.json read at ' + new Date().toISOString() : 'local run, not deployed',
     at: new Date().toISOString(),

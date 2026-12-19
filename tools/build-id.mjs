@@ -38,7 +38,10 @@ const TEXT = new Set(['.html', '.js', '.mjs', '.json', '.css', '.txt', '.md', '.
 /* Fields that carry a derived value in the two JSON files that repeat the id. Dropped before hashing:
  * they are outputs of the derivation, not content, and keeping them would make the hash depend on itself. */
 const DERIVED = {
-  'version.json': ['build', 'stamp', 'buildDigest', 'indexSha256', 'indexBytes', 'updated'],
+  /* 'version' belongs here since 2026-12-19: the stamper now derives the version from the build, so the
+   * version is an OUTPUT of the derivation. Hashed, a version bump moved the id, which made the
+   * unchanged-bytes refusal impossible to keep - every run would have looked like new content. */
+  'version.json': ['build', 'stamp', 'buildDigest', 'indexSha256', 'indexBytes', 'updated', 'version'],
   'build.json': ['stamp', 'build', 'files', 'digest', 'bytes'],
 };
 
@@ -62,6 +65,8 @@ export function blankForHash(name, text) {
     .replace(/\?v=[0-9a-z]+/g, '?v=' + PLACEHOLDER)
     .replace(/(<meta name="build" content=")[^"]*(")/g, '$1' + PLACEHOLDER + '$2')
     .replace(/(<meta name="stamp" content=")[^"]*(")/g, '$1' + PLACEHOLDER + '$2');
+  /* the page's own version constant: written from version.json on every stamp, so it is an output too */
+  out = out.replace(/(const VER=')[^']*(')/g, '$1' + PLACEHOLDER + '$2');
   /* the service worker's cache name: the suffix is the id, so it is blanked by name rather than by shape */
   if (base === 'sw.js' || base === 'orion-open.js') out = out.replace(/(const V=')[^']*(')/g, '$1' + PLACEHOLDER + '$2');
   return out;

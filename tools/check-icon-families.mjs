@@ -42,10 +42,22 @@ catch (e) { console.error('check-icon-families: cannot read ' + MOD + ': ' + e.m
 
 const m = src.match(/var FAMILIES = (\[[\s\S]*?\n  \]);/);
 if (!m) { console.error('check-icon-families: could not find the FAMILIES table in orion-icons.js'); process.exit(2); }
-let FAMILIES, BASE;
+/* THE TABLE IS EVALUATED IN THE ENVIRONMENT THE PAGE RUNS IT IN. The face packs name their ids once,
+   in `var FACE_IDS`, and the four face families point at it. This gate used to evaluate the table with
+   only BASE and SVGEXT in scope, so a table written that way died with "FACE_IDS is not defined" and
+   the ORION face-pack ship went red at this step while the page itself was fine. The names the table
+   may use are read out of the same file and handed in; a name the file does not define still throws,
+   so a table that reaches for something that is not there is still refused rather than skipped. */
+let FAMILIES, BASE, FACE_IDS;
 try {
   const ext = (src.match(/var SVGEXT = '([^']*)';/) || [])[1] || '.svg';
-  FAMILIES = new Function('BASE', 'SVGEXT', 'return ' + m[1])(ASSETS + '/', ext);
+  const fm = src.match(/var FACE_IDS = (\[[^\]]*\]);/);
+  if (/\bFACE_IDS\b/.test(m[1]) && !fm) {
+    console.error('check-icon-families: the FAMILIES table names FACE_IDS and orion-icons.js does not define it, so the four face families would carry no ids at all');
+    process.exit(2);
+  }
+  FACE_IDS = fm ? new Function('return ' + fm[1])() : undefined;
+  FAMILIES = new Function('BASE', 'SVGEXT', 'FACE_IDS', 'return ' + m[1])(ASSETS + '/', ext, FACE_IDS);
   BASE = ASSETS + '/';
 } catch (e) { console.error('check-icon-families: the FAMILIES table does not evaluate: ' + e.message); process.exit(2); }
 if (!Array.isArray(FAMILIES) || !FAMILIES.length) { console.error('check-icon-families: FAMILIES is not a non-empty array'); process.exit(2); }

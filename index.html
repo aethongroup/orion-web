@@ -98,7 +98,7 @@ try{d.setAttribute('data-tbfloat',String((st&&st.tbfloat)===0?'0':'1'))}catch(e)
    var inShell=false;
    try{
      var u=navigator.userAgent||'';
-     inShell = location.protocol==='file:' || /; wv\)/.test(u) || /ORBIT_HOST|OrionShell/i.test(u) ||
+     inShell = location.protocol==='file:' || /; wv\)/.test(u) || /ORBIT_HOST|ORION_HOST|OrionShell|ORION-Android/i.test(u) ||
        (u.indexOf('Android')>=0&&u.indexOf('Version/4.0')>=0) || /[?&]shell=1/.test(location.search) || !!window.ORBIT_SHELL;
      if(!inShell) return 'mix';
      if(/Android/i.test(u)) return 'android';
@@ -2294,7 +2294,7 @@ html[data-look="2"] .homegrid .hg:active{transform:scale(.96)}
    screen). Signals: a file:// load, an Android WebView user agent, a custom shell agent, ?shell=1, or a
    shell that sets window.ORBIT_SHELL before this script runs. */
 (function(){try{var ua=navigator.userAgent||'';
- var shell=location.protocol==='file:'||/; wv\)/.test(ua)||/ORBIT_HOST|OrionShell/i.test(ua)||
+ var shell=location.protocol==='file:'||/; wv\)/.test(ua)||/ORBIT_HOST|ORION_HOST|OrionShell|ORION-Android/i.test(ua)||
   (ua.indexOf('Android')>=0&&ua.indexOf('Version/4.0')>=0)||/[?&]shell=1/.test(location.search)||!!window.ORBIT_SHELL;
  if(shell){document.documentElement.className+=' shell';window.__orionShell=true}}catch(e){}})();</script>
 <style>html.shell #orionopen-static,html.shell #orionopen,html.shell #boot{display:none!important}
@@ -3917,7 +3917,11 @@ const HOST_WAIT_MS=[120,250,500,1000,2000];   /* five more tries, about 3.9 s in
    is bounded so a wrapper that never answers ends on the honest verdict instead of reading forever. */
 const HOST_SLOW_MS=4000, HOST_SLOW_MAX_MS=60000;
 function hostCall(name,args){
- const h=window.ORBIT_HOST;
+ /* Two wrappers, one page: the desktop app exposes ORBIT_HOST, the Android wrapper registers
+    ORION_HOST. The page used to look only for ORBIT_HOST, so inside the app every host call
+    answered "absent" - the wrapper's own insets, its update state and its processor readings were
+    all unreachable, and the gate's host row was the one place that said so out loud. */
+ const h=window.ORION_HOST||window.ORBIT_HOST;
  if(!h||typeof h[name]!=='function')return {state:'absent',value:undefined,err:null};
  try{return {state:'ok',value:h[name].apply(h,args||[]),err:null}}
  catch(e){return {state:'notready',value:undefined,err:e}}
@@ -6467,7 +6471,7 @@ function speak(text,force){if(!(force||SF.fromMic||S.settings.speak))return;if(!
    VER is the web app's version, and the OS cannot be told apart (mac and mac-intel share a UA).
    A wrapper that says it is the desktop app but forgets one of the two fields is a stated failure,
    never a fallback to the web path: falling back is the defect this replaced. */
-const HOSTOBJ=window.ORBIT_HOST||null;
+const HOSTOBJ=window.ORION_HOST||window.ORBIT_HOST||null;
 const IS_DESKTOP=!!(HOSTOBJ&&HOSTOBJ.isDesktop);
 const IN_APP=!!HOSTOBJ&&!IS_DESKTOP;
 const DESK_OS=(IS_DESKTOP&&HOSTOBJ.platform)||'';

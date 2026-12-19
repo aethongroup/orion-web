@@ -1993,6 +1993,14 @@
    "evidence": "deployment 3073eac8-dcc7-434a-aec3-deeb6d122df3 from run 50510110113 at commit 751eb93229da, read from the host",
    "at": "2026-12-19T16:18:10.792Z",
    "proved_at": "2026-12-19T16:34:55.680Z"
+  },
+  {
+   "n": 756,
+   "build": "222564e770df",
+   "version": "0.5.11",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T16:40:10.207Z"
   }
  ]
 }

@@ -13384,6 +13384,17 @@ html[data-theme="dark"] .app-browse .bpg iframe{background:#10131c}
    with every tile in the top row. His rule is a column down the left, so this one wins. */
 html[data-icol="col"] .homegrid{grid-template-columns:var(--rs-icon-col,104px)!important;grid-auto-flow:row!important;justify-items:center!important;align-content:start!important;max-width:calc(var(--rs-icon-col,104px) + 8px)!important}
 html[data-icol="col"] .homegrid .hg{width:var(--rs-icon-col,104px)!important}
+/* ON A PHONE, THE COLUMN IS A SHELF. Column mode is a deliberate setting on a desktop: one 86px column
+   of icons down the left, wallpaper around it. At 430 the same rule leaves two thirds of the screen as
+   wallpaper and the launcher reads as an empty shelf, which is what the 0.6.1 frame showed. The setting
+   keeps its meaning where it has room; on a phone the icons use the width they are on, in the same
+   tiles, the same labels and the same look. Measured 2026-12-19 at 430x900: grid width 94px of 430. */
+@media (max-width:560px){
+  html[data-icol="col"] .homegrid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))!important;
+    max-width:none!important;left:calc(12px + var(--railw,0px))!important;right:calc(12px + var(--railwr,0px))!important;
+    justify-items:center!important}
+  html[data-icol="col"] .homegrid .hg{width:100%!important}
+}
 
 /* A LANDSCAPE PHONE CANNOT HOLD THE COLUMN. Five 64px tiles plus gaps need more height than an 844x364
    or 844x390 viewport has under the top bar, so the grid scrolled and a tile rested off-screen -

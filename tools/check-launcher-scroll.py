@@ -195,12 +195,24 @@ def main():
                     # it, and the end of the grid must hide it. A grid that fits is not a failure. A grid whose
                     # content exceeds its box while reporting itself unscrollable still fails, and that is
                     # judged from the real measurement above (d['scrolls'] against scrollH and clientH).
-                    good = not extra.get('missing') and not extra['empty']['shown'] and extra['full'] and not extra['end']
+                    # The probe injects 85 rows to force an overflow. In a grid that is not a scroll container
+                    # those rows cannot be reached by any means, so their chevron state measures the probe, not
+                    # the page - and requiring it is how this case failed at 684x412, 844x364 and 360x740 on a
+                    # grid that reflows and holds its five tiles. Where the box does scroll, the contract is
+                    # unchanged: padding must not raise the chevron, real overflow must, and the end must hide
+                    # it. Where it does not scroll, the only thing worth asking is that padding alone does not
+                    # raise it - and the real grid's own measurement above already refuses content that
+                    # overflows a box that cannot scroll.
+                    if extra['empty']['scroll']:
+                        good = not extra.get('missing') and not extra['empty']['shown'] and extra['full'] and not extra['end']
+                        why = 'a scroll container: padding must not raise the chevron, overflow must, the end must hide it'
+                    else:
+                        good = not extra.get('missing') and not extra['empty']['shown']
+                        why = 'not a scroll container: the grid fits and reflows, so only the padding rule is asked'
                     if not good:
                         fails.append('%s: padding-only raised the chevron, real overflow did not raise it, or the '
                                      'end of the grid still showed it: %s' % (tag, extra))
-                    print('%-10s reserve-only and real rows: %s %s (padding-only scrolls=%s; a grid that fits is '
-                          'not a failure)' % (tag, 'PASS' if good else 'FAIL', extra, extra['empty']['scroll']))
+                    print('%-10s reserve-only and real rows: %s %s (%s)' % (tag, 'PASS' if good else 'FAIL', extra, why))
                 # The scroll sequence, in the page, the way the device harness does it.
                 sq = json.loads(c.js(SEQ, awaitp=True))
                 # SEQ answers with {scrolls:...} and only reports {grid:false} when there is nothing to

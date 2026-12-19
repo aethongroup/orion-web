@@ -1,42 +1,6 @@
 {
  "stamps": [
   {
-   "n": 516,
-   "build": "842c57778af8",
-   "by": "deploy",
-   "at": "2026-12-11T13:08:30.009Z"
-  },
-  {
-   "n": 517,
-   "build": "842c57778af8",
-   "by": "deploy",
-   "at": "2026-12-11T13:08:34.820Z"
-  },
-  {
-   "n": 518,
-   "build": "99b50a5d4fdb",
-   "by": "deploy",
-   "at": "2026-12-11T13:28:06.505Z"
-  },
-  {
-   "n": 519,
-   "build": "6dea4fb73cf2",
-   "by": "deploy",
-   "at": "2026-12-11T13:28:44.266Z"
-  },
-  {
-   "n": 520,
-   "build": "a2953f0845d8",
-   "by": "deploy",
-   "at": "2026-12-11T13:40:03.395Z"
-  },
-  {
-   "n": 521,
-   "build": "0f3ca3823d05",
-   "by": "deploy",
-   "at": "2026-12-11T13:47:27.741Z"
-  },
-  {
    "n": 522,
    "build": "ceccf97ca875",
    "by": "deploy",
@@ -1931,10 +1895,51 @@
   {
    "n": 714,
    "build": "d14823cd7f42",
-   "by": "deploy",
-   "evidence": "deployment 2f55fb32-2fb8-4302-a0f1-28058349bb82 from run 50414283983 at commit 6b0fef11e0e3, read from the host",
-   "at": "2026-12-18T23:46:42.221Z",
-   "proved_at": "2026-12-19T00:09:09.249Z"
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-18T23:46:42.221Z"
+  },
+  {
+   "n": 715,
+   "build": "6b2c61c75e4d",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-18T23:51:04.850Z"
+  },
+  {
+   "n": 716,
+   "build": "d14823cd7f42",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T00:02:59.061Z"
+  },
+  {
+   "n": 717,
+   "build": "fba29092dff3",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T00:11:52.309Z"
+  },
+  {
+   "n": 718,
+   "build": "078286599ce8",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T00:14:55.965Z"
+  },
+  {
+   "n": 719,
+   "build": "88718ba488bc",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T00:15:24.501Z"
+  },
+  {
+   "n": 720,
+   "build": "ebf0ceb33f13",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-19T00:15:56.567Z"
   }
  ]
 }

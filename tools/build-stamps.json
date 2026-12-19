@@ -2001,9 +2001,10 @@
    "n": 760,
    "build": "0fca46ddd4c1",
    "version": "0.5.15",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-19T17:57:30.229Z"
+   "by": "deploy",
+   "evidence": "deployment 92da2e0b-5339-4daf-b8d0-5a7897e13b06 from run 50520565862 at commit 68187a6a4c54, read from the host",
+   "at": "2026-12-19T17:57:30.229Z",
+   "proved_at": "2026-12-19T18:28:21.450Z"
   }
  ]
 }

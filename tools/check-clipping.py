@@ -51,6 +51,16 @@ CHECK = r"""
   out.app=WINS[WINS.length-1]?WINS[WINS.length-1].app:'?';
   var r=w.getBoundingClientRect();
   out.win=[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)];
+  /* THE DESKTOP IS NOT THE VIEWPORT: the dock floats over the bottom of the screen, so a window whose last
+     line is clear of its own body can still have it behind the dock. Measured 2026-12-20 at 1280x740: About's
+     closing line 69px inside its body, and the line below it under the dock. The area is read the same way
+     fitWin reads it in the page. */
+  var areaTop=0,areaBottom=innerHeight;
+  var tbar=document.querySelector('#tbar');
+  if(tbar){var tr=tbar.getBoundingClientRect();if(tr.height>0&&tr.bottom>0&&tr.bottom<innerHeight*0.45)areaTop=tr.bottom}
+  var dock=document.querySelector('#mdock');
+  if(dock){var dr=dock.getBoundingClientRect();if(dr.height>0&&dr.top>innerHeight*0.45)areaBottom=dr.top}
+  out.area=[Math.round(areaTop),Math.round(areaBottom)];
   var b=w.querySelector('.wb');
   if(b&&b.scrollWidth-b.clientWidth>1)out.viol.push(['window body scrolls sideways',0,b.scrollWidth-b.clientWidth]);
   /* VERTICAL CLIPPING, the half this gate never asked about. Until 2026-12-20 every assertion here was
@@ -82,6 +92,7 @@ CHECK = r"""
    });
    if(!scrollsY){
     if(deepest>br.bottom+1)out.viol.push(['painted below the window body (no scroll)',Math.round(deepest-br.bottom),0]);
+    if(deepest>areaBottom+1)out.viol.push(['painted below the desktop area, under the dock',Math.round(deepest-areaBottom),0]);
    } else {
     var s0=b.scrollTop;
     b.scrollTop=b.scrollHeight;
@@ -89,6 +100,7 @@ CHECK = r"""
     b.querySelectorAll('*').forEach(function(e){var q=e.getBoundingClientRect();if(q.height&&!hidden(e)&&!inScrollerY(e)&&q.bottom>d2)d2=q.bottom});
     b.scrollTop=s0;
     if(d2>br2.bottom+1)out.viol.push(['last content still below the edge at the end of the scroll',Math.round(d2-br2.bottom),0]);
+    if(d2>areaBottom+1)out.viol.push(['last content under the dock at the end of the scroll',Math.round(d2-areaBottom),0]);
     /* AND THE WINDOW MAY NOT SCROLL WHEN IT COULD HAVE BEEN TALL ENOUGH TO SHOW EVERYTHING. This is the rule
        About needed on 2026-12-20: its body scrolled, its last line was reachable, and the window had 686px of
        room to be 661px tall - so nothing was unreachable and the old assertions were all satisfied, while the

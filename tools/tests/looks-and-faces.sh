@@ -61,6 +61,26 @@ else:
         if prop + ':' not in body:
             fail.append("the mix block does not carry %s" % prop)
 
+# 6. THE FACE FOLLOWS THE INTERFACE HE PICKS, AND THE DESKTOP OS IS NEVER CONSULTED.
+# Measured 2026-12-20 on the published 0.6.4 package: inside the installed app, ui=mix and ui=layers both
+# reported data-face=windows on a Windows user agent, so the coloured ORBIT set he approved on 14 December
+# was unreachable on his own computer and the floating look was the only route to it. The four platform
+# picks must carry their system; the three ORBIT interfaces (layers, float, mix) must carry none.
+m = re.search(r"var _face=function\(\)\{(.*?)\n \}\(\);", s, re.S)
+if not m:
+    fail.append("no face resolver found")
+else:
+    body = m.group(1)
+    if not re.search(r"/\^\(windows\|macos\|linux\|android\)\$/\.test\(_ui\)", body):
+        fail.append("the face does not follow a picked platform interface")
+    if not re.search(r"/\^\(layers\|float\|mix\)\$/\.test\(_ui\)", body):
+        fail.append("the three ORBIT interfaces do not resolve to the ORBIT set, so the face falls through to a detector")
+    code = re.sub(r"/\*.*?\*/", "", body, flags=re.S)
+    code = re.sub(r"//[^\n]*", "", code)
+    for w in ('Windows', 'Macintosh', 'Linux|X11', 'iPhone|iPad'):
+        if w in code:
+            fail.append("the face resolver reads the operating system (%r): the face is the interface he picks" % w)
+
 for f in fail: print('FAIL: ' + f)
 if fail: sys.exit(1)
 print("PASS: data-ui carries layout only, data-face carries the system, the mix opens")

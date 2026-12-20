@@ -69,6 +69,15 @@ elif shape == _d.group(1): fails.append("SHAPE_FAM is %r, the same key as the de
 ic = open(root + '/orion-icons.js', encoding='utf-8').read()
 if ("key: '%s'" % shape) not in ic: fails.append('no picker row for the shape family key %r' % shape)
 if 'icons5/svg/' not in ic: fails.append('the orion row no longer points at icons5')
+# THE SHARP ASSET AT THE CALL SITE, not only in the file. The launcher tile and the programs list asked
+# icon5() for a fixed-size PNG (40 and 58) and drew it at 58 CSS px, so the two surfaces that show the
+# pack most were the two that shipped a raster: measured 2026-12-20 on the published 0.6.4 package, the
+# launcher requested assets/icons5/png/<id>-40.png while the pack carries 96px PNGs and the vector master
+# the dock already draws. Both call sites now ask for the vector.
+if "icon5(id,40)" in s or "icon5(id,58)" in s:
+    fails.append('a surface still asks the PNG pack for a fixed size (icon5(id,40) or icon5(id,58)) instead of the vector master')
+if s.count("icon5v(id)||appIcon(id)") < 2:
+    fails.append('the launcher tile and the programs list do not both draw the vector master (icon5v)')
 for f in fails: print('FAIL: ' + f)
 if fails: sys.exit(1)
 print('PASS: routing - the shape set is keyed %r and asks for assets/orion/<id>-<l|d>.svg, orion still asks for icons5, another family asks for its own path, an id outside the set falls back to the PNG pack' % shape)

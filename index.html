@@ -77,41 +77,29 @@ try{d.setAttribute('data-tbfloat',String((st&&st.tbfloat)===0?'0':'1'))}catch(e)
     الطبقات, look 2 العائم, and the 6+2 mix). It is applied before the first frame so a restart opens in
     the interface that was chosen, and the default is the layers material this shell already runs. */
  var _ui=String((st&&st.ui)||'');
- // A face is one of the four systems, and mix is not one of them: mix is a LOOK. The old default was the
- // word 'mix', which no face script answers, so the launcher fell through to whichever icon pack ran last -
- // Android - and the shell looked like none of the four. The default face is the visitor's own system where
- // the browser says so, and Windows otherwise.
+ // A face is one of the four systems, and mix is not one of them: mix is a LOOK, and the key carries a
+ // system name or nothing. The default face is the ORBIT set, because the default interface is the mix;
+ // the four platform interfaces carry their own system's name and nothing else does.
  var _face=function(){
-   if(/^(windows|macos|linux|android|float)$/.test(_ui)) return _ui;
-   /* THE VISITOR'S SYSTEM IS THE FACE ONLY WHERE THE SHELL IS THE SYSTEM. On the public site the
-      interface is the one he picked, because that is the look he accepted - and it is the look the dock
-      gates measure. Detecting the OS from the user agent and applying it here changed what every Linux
-      visitor sees: data-ui="linux" is the GNOME face, and ui-gnome.css hides #mdock on the desktop
-      (html[data-ui="linux"] #mdock{display:none!important}, shown again only in the app menu), so a
-      visitor on Linux got a desktop with no launcher dock at all. Measured 2026-12-18 on the deploy of
-      bff22c8: check-walls read "dock 0, strip 0/0, pins ...:clipped" at all 13 sizes, and the same page
-      served as 5e558f2 read dock 66, strip 52/52, every pin :ok.
-      Inside the installed app the OS is the right answer: the shell replaces that desktop and the wrapper
-      says so before this runs (file://, a WebView user agent, ORBIT_HOST/OrionShell, ?shell=1, or a shell
-      that set window.ORBIT_SHELL). The same signals the app-shell guard uses, read here because that guard
-      is in the body and this runs in the head. */
-   var inShell=false;
-   try{
-     var u=navigator.userAgent||'';
-     inShell = location.protocol==='file:' || /; wv\)/.test(u) || /ORBIT_HOST|ORION_HOST|OrionShell|ORION-Android/i.test(u) ||
-       (u.indexOf('Android')>=0&&u.indexOf('Version/4.0')>=0) || /[?&]shell=1/.test(location.search) || !!window.ORBIT_SHELL;
-     /* A PHONE BROWSER IS THE ANDROID FACE. He holds a phone, the launcher grid is the first thing he
-        sees there, and his rule is that every system wears its own icon language. This sets the ICON
-        face only: data-ui still owns layout, so no dock or desktop rule moves. That separation is the
-        18 Dec lesson - repointing data-ui at a face cost Linux visitors their dock; data-face changes
-        nothing but which artwork the icons resolve to. */
-     if(!inShell){ if(/Android/i.test(u)) return 'android'; return 'mix'; }
-     if(/Android/i.test(u)) return 'android';
-     if(/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(u)) return 'macos';
-     if(/Linux|X11/i.test(u)) return 'linux';
-     if(/Windows/i.test(u)) return 'windows';
-   }catch(e){}
-   return 'windows';
+   /* THE INTERFACE IS THE FACE, AND THE MACHINE IS NOT. A picked platform interface wears that system's
+      icons; ORBIT's own three interfaces - the layers material, the floating look and the mix of them -
+      wear the ORBIT set. Nothing below reads the operating system on a desktop, because the face is
+      something he picks, not something the computer decides. On a Windows install the shell used to
+      answer "windows" from the user agent whenever the pick was layers or mix, so the coloured ORBIT set
+      he approved on 14 December was unreachable there and the floating look was the only way to it.
+      Measured 2026-12-20 on the published 0.6.4 package: ui=mix and ui=layers both reported
+      data-face=windows on a Windows user agent, and ui=float reported no face at all. */
+   if(/^(windows|macos|linux|android)$/.test(_ui)) return _ui;
+   if(/^(layers|float|mix)$/.test(_ui)) return 'mix';
+   /* Nothing has been picked yet. A phone - the Android app or a phone browser - opens as the Android
+      interface, the one default that is about the device he is holding rather than the computer it runs
+      on; every other first run opens in the shell's default interface, the mix, and so in the ORBIT set.
+      data-face only decides which artwork the icons resolve to: data-ui still owns layout, which is the
+      18 Dec lesson (repointing data-ui at a face cost Linux visitors their dock). */
+   var u='';
+   try{ u=navigator.userAgent||''; }catch(e){}
+   if(/Android/i.test(u)) return 'android';
+   return 'mix';
  }();
  /* TWO KEYS, AND NEITHER MAY BE USED FOR THE OTHER. data-ui is the shell's LAYOUT key: fifteen rules
     under html[data-ui="mix"] position and size the dock, and the system values select a different
@@ -5385,7 +5373,7 @@ function buildHomeGrid(){
   var tile=function(id){var def=APPDEF[id];if(!def)return '';
    var lab='';try{lab=def.label?def.label():t(def.k)}catch(e){lab=def.k}
    var cat=(typeof APP_CAT!=='undefined'&&APP_CAT[id])||'system';
-   return '<button class="lapp hg" data-a="'+id+'" data-g="'+cat+'">'+(def.prog?progGlyph(def.prog):(icon5(id,40)||appIcon(id)))+'<span>'+esc(lab)+'</span></button>'};
+   return '<button class="lapp hg" data-a="'+id+'" data-g="'+cat+'">'+(def.prog?progGlyph(def.prog):(icon5v(id)||appIcon(id)))+'<span>'+esc(lab)+'</span></button>'};
   var heads=order.filter(function(c){return groups[c]&&groups[c].length}).map(function(c){
    var head='';try{head=t('grp_'+c)}catch(e){head=c}
    return '<div class="hgcat" data-g="'+c+'" style="grid-column:1/-1">'+esc(head)+'</div>'}).join('');
@@ -11433,7 +11421,7 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
   /* an installed program wears the same icon here as it does on the desktop: the registry's own if it has
      one, otherwise the tile generated from its name. appIcon() only knows the built-in apps, so a program
      drawn with it came out as the generic default while its desktop tile was correct. */
-  function progIco(id){var d=APPDEF[id];return (d&&d.prog)?progGlyph(d.prog):(icon5(id,58)||appIcon(id))}
+  function progIco(id){var d=APPDEF[id];return (d&&d.prog)?progGlyph(d.prog):(icon5v(id)||appIcon(id))}
   function tile(id){
    return '<button class="lapp" data-a="'+id+'" title="'+esc(nm(id))+'">'+progIco(id)+'<span class="lb">'+esc(nm(id))+'</span></button>';
   }

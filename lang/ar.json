@@ -1266,5 +1266,7 @@
  "plz_lucid_note_starts": "لديك \"{v1}\" مفتوح، وهو بلا كلمات.",
  "plz_lucid_summary": "\"{v1}\" بلا كلمات.",
  "plz_lucid_summary_top": "\"{v1}\" بلا كلمات.",
- "plz_orbit_has_been_running_for_this": "يعمل ORBIT منذ {v1} في هذه الجلسة (أول جلسة)."
+ "plz_orbit_has_been_running_for_this": "يعمل ORBIT منذ {v1} في هذه الجلسة (أول جلسة).",
+ "qs_game": "وضع الألعاب",
+ "qs_batpct": "نسبة البطارية"
 }

@@ -1146,5 +1146,8 @@
  "your_files_notes_and_settings_stay_a": "Your files, notes and settings stay as they are.",
  "your_installed_system_is_erased": "Your installed system is erased.",
  "qs_game": "Game mode",
- "qs_batpct": "Battery percentage"
+ "qs_batpct": "Battery percentage",
+ "ab_measuring": "measuring…",
+ "ab_boot_none": "the firmware’s boot mode is not readable from a page",
+ "ab_disk_note": "available to ORBIT on this device"
 }

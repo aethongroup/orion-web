@@ -1268,5 +1268,8 @@
  "plz_lucid_summary_top": "\"{v1}\" بلا كلمات.",
  "plz_orbit_has_been_running_for_this": "يعمل ORBIT منذ {v1} في هذه الجلسة (أول جلسة).",
  "qs_game": "وضع الألعاب",
- "qs_batpct": "نسبة البطارية"
+ "qs_batpct": "نسبة البطارية",
+ "ab_measuring": "جارٍ القياس…",
+ "ab_boot_none": "لا يمكن قراءة وضع الإقلاع من داخل الصفحة",
+ "ab_disk_note": "المتاح لـ ORBIT على هذا الجهاز"
 }

@@ -362,6 +362,8 @@
 "icf_9_d": "agent",
 "icf_9_n": "agent",
 "icf_foot": "authored",
+"icf_ink_d": "agent",
+"icf_ink_n": "agent",
 "icf_orion_d": "agent",
 "icf_orion_n": "agent",
 "icf_w18_d": "agent",
@@ -790,11 +792,13 @@
 "q_yes": "authored",
 "qs_air_on": "agent",
 "qs_airplane": "agent",
+"qs_batpct": "authored",
 "qs_batt": "authored",
 "qs_bri": "authored",
 "qs_charging": "authored",
 "qs_clip": "authored",
 "qs_dnd": "authored",
+"qs_game": "authored",
 "qs_lock": "authored",
 "qs_motion": "authored",
 "qs_net": "authored",
@@ -1265,9 +1269,7 @@
 "you_are_offline_so_this_app_cannot_l": "authored",
 "you_are_online": "authored",
 "your_files_notes_and_settings_stay_a": "authored",
-"your_installed_system_is_erased": "authored",
-"icf_ink_n": "agent",
-"icf_ink_d": "agent"
+"your_installed_system_is_erased": "authored"
 },
 "reviewed": []
 }

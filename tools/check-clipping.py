@@ -59,7 +59,12 @@ CHECK = r"""
   var tbar=document.querySelector('#tbar');
   if(tbar){var tr=tbar.getBoundingClientRect();if(tr.height>0&&tr.bottom>0&&tr.bottom<innerHeight*0.45)areaTop=tr.bottom}
   var dock=document.querySelector('#mdock');
-  if(dock){var dr=dock.getBoundingClientRect();if(dr.height>0&&dr.top>innerHeight*0.45)areaBottom=dr.top}
+  if(dock){var dr=dock.getBoundingClientRect();if(dr.height>0&&dr.top>innerHeight*0.45){
+   /* the dock's painted top: its glass and shadow start above its box, and a window that clears the box can
+      still be under the glass - the same rule the page's own workArea() uses */
+   var up=0;try{var bs=getComputedStyle(dock).boxShadow||'';var m=bs.match(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px\s*(-?[\d.]+)px/);
+     if(m){up=Math.max(0,parseFloat(m[3])/2-parseFloat(m[2])+parseFloat(m[4]||0))}}catch(e){}
+   areaBottom=dr.top-up}}
   out.area=[Math.round(areaTop),Math.round(areaBottom)];
   var b=w.querySelector('.wb');
   if(b&&b.scrollWidth-b.clientWidth>1)out.viol.push(['window body scrolls sideways',0,b.scrollWidth-b.clientWidth]);

@@ -547,10 +547,28 @@ jobs:
           # "shipped" is a claim about the ship step, not about this one. On 2026-12-17 the ship ended as
           # could-not-measure - bytes live, no tag - and this line still said "shipped", which is the one
           # sentence a reader would take as the run's own verdict. A pushed tree is not a shipped build.
-          if [ "${{ steps.ship.outcome }}" = "success" ]; then
-            echo "shipped $HEAD_SHA, a descendant of the pushed $GITHUB_SHA"
+          # TWO RULES, BECAUSE THIS LINE ONCE SAID BOTH THINGS WRONGLY (measured 2026-12-20, run 50651569072):
+          # it claimed "$HEAD_SHA is a descendant of the pushed $GITHUB_SHA" when the two were the same
+          # commit - true of a stamp the ship wrote, false and confusing of a push that shipped nothing - and
+          # it sent the reader to "its message" without printing one, so the run's own summary could not say
+          # why. A pushed tree is not a shipped build, and the sentence has to carry the reason itself.
+          if [ "$HEAD_SHA" = "$GITHUB_SHA" ]; then
+            REL="is the pushed commit"
           else
-            echo "PUSHED, NOT SHIPPED: $HEAD_SHA is a descendant of the pushed $GITHUB_SHA, and the ship step ended '${{ steps.ship.outcome }}' - see its message for whether anything was uploaded and whether a tag was written"
+            REL="is a descendant of the pushed $GITHUB_SHA"
+          fi
+          if [ "${{ steps.ship.outcome }}" = "success" ]; then
+            echo "shipped $HEAD_SHA, which $REL"
+          else
+            echo "PUSHED, NOT SHIPPED: $HEAD_SHA $REL, and the ship step ended '${{ steps.ship.outcome }}'"
+            shiplog="${RUNNER_TEMP:-/tmp}/ship.log"
+            said=$(grep -aE 'FAIL|COULD-NOT-RUN|REFUS|refus' "$shiplog" 2>/dev/null | tail -3)
+            if [ -n "$said" ]; then
+              echo "the ship step's own last words:"
+              printf '%s\n' "$said" | sed 's/^/  /'
+            else
+              echo "the ship step wrote no FAIL or COULD-NOT-RUN line to $shiplog, so read its full log - this summary cannot say why it stopped"
+            fi
           fi
           echo "build  $(node -e 'process.stdout.write(require("./version.json").build)')"
           echo "record $(cat build.json | tr -d '\n')"

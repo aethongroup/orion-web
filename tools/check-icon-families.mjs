@@ -48,7 +48,7 @@ if (!m) { console.error('check-icon-families: could not find the FAMILIES table 
    the ORION face-pack ship went red at this step while the page itself was fine. The names the table
    may use are read out of the same file and handed in; a name the file does not define still throws,
    so a table that reaches for something that is not there is still refused rather than skipped. */
-let FAMILIES, BASE, FACE_IDS, CO_IDS;
+let FAMILIES, BASE, FACE_IDS;
 try {
   const ext = (src.match(/var SVGEXT = '([^']*)';/) || [])[1] || '.svg';
   const fm = src.match(/var FACE_IDS = (\[[^\]]*\]);/);
@@ -57,17 +57,7 @@ try {
     process.exit(2);
   }
   FACE_IDS = fm ? new Function('return ' + fm[1])() : undefined;
-  /* The company marks are named once too, in `var CO_IDS`, and the four face families point at it: a
-     face carries the twenty system apps and the eight company programs. Read the same way FACE_IDS is,
-     so the table evaluates in the environment the page runs it in; a name the file does not define
-     still throws and is still refused. */
-  const cm = src.match(/var CO_IDS = (\[[^\]]*\]);/);
-  if (/\bCO_IDS\b/.test(m[1]) && !cm) {
-    console.error('check-icon-families: the FAMILIES table names CO_IDS and orion-icons.js does not define it, so the four face families would carry no company marks');
-    process.exit(2);
-  }
-  CO_IDS = cm ? new Function('return ' + cm[1])() : undefined;
-  FAMILIES = new Function('BASE', 'SVGEXT', 'FACE_IDS', 'CO_IDS', 'return ' + m[1])(ASSETS + '/', ext, FACE_IDS, CO_IDS);
+  FAMILIES = new Function('BASE', 'SVGEXT', 'FACE_IDS', 'return ' + m[1])(ASSETS + '/', ext, FACE_IDS);
   BASE = ASSETS + '/';
 } catch (e) { console.error('check-icon-families: the FAMILIES table does not evaluate: ' + e.message); process.exit(2); }
 if (!Array.isArray(FAMILIES) || !FAMILIES.length) { console.error('check-icon-families: FAMILIES is not a non-empty array'); process.exit(2); }

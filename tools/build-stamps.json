@@ -1980,9 +1980,10 @@
    "n": 765,
    "build": "d56540a20768",
    "version": "0.5.20",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-20T14:01:37.329Z"
+   "by": "deploy",
+   "evidence": "deployment 512f8b4e-3c63-438c-ac04-997e1027d6fa from run 50634800135 at commit c757fb1adf70, read from the host",
+   "at": "2026-12-20T14:01:37.329Z",
+   "proved_at": "2026-12-20T14:20:05.605Z"
   }
  ]
 }

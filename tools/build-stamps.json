@@ -1,35 +1,6 @@
 {
  "stamps": [
   {
-   "n": 570,
-   "build": "88a80ed9ec59",
-   "by": "deploy",
-   "at": "2026-12-15T18:45:10.179Z",
-   "files": [
-    "boot.html",
-    "build.json",
-    "files.txt",
-    "index.html",
-    "manifest-files.json",
-    "motion.html",
-    "opening.html",
-    "sw.js",
-    "tools/build-stamps.json",
-    "version.json"
-   ],
-   "hashes": {
-    "boot.html": "f70e5169141812c31ab542c22b6b53b5ce47fb55",
-    "build.json": "a08bcd10938e7226cbc2e31c57e2536b3a295f92",
-    "files.txt": "414d3224380d6b28430e2d3def5d4ef4cd74b292",
-    "index.html": "05aa552eabdb8af4eba3d43b8410c74eabdab8e1",
-    "manifest-files.json": "90c00e4447985f6778da4eed45ee74585482ce0d",
-    "motion.html": "f84f6e76e4e2ec393e6ad831fac4d457a0dc296b",
-    "opening.html": "83c8bd0b70a6953f298d0d22ae0b883a010b04d3",
-    "sw.js": "df3c97f46a150c148d652ba8b9b1f0ceab272b4a",
-    "version.json": "f34683849817cbb4d5d9d40110ee63e466658ab4"
-   }
-  },
-  {
    "n": 571,
    "build": "38e8801265c5",
    "by": "deploy",
@@ -1929,6 +1900,14 @@
    "by": "local",
    "evidence": "local run, not deployed",
    "at": "2026-12-20T16:37:15.513Z"
+  },
+  {
+   "n": 769,
+   "build": "abd6e5539fff",
+   "version": "0.5.24",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-20T17:22:41.630Z"
   }
  ]
 }

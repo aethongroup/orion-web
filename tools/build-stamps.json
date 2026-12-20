@@ -1,62 +1,6 @@
 {
  "stamps": [
   {
-   "n": 570,
-   "build": "88a80ed9ec59",
-   "by": "deploy",
-   "at": "2026-12-15T18:45:10.179Z",
-   "files": [
-    "boot.html",
-    "build.json",
-    "files.txt",
-    "index.html",
-    "manifest-files.json",
-    "motion.html",
-    "opening.html",
-    "sw.js",
-    "tools/build-stamps.json",
-    "version.json"
-   ],
-   "hashes": {
-    "boot.html": "f70e5169141812c31ab542c22b6b53b5ce47fb55",
-    "build.json": "a08bcd10938e7226cbc2e31c57e2536b3a295f92",
-    "files.txt": "414d3224380d6b28430e2d3def5d4ef4cd74b292",
-    "index.html": "05aa552eabdb8af4eba3d43b8410c74eabdab8e1",
-    "manifest-files.json": "90c00e4447985f6778da4eed45ee74585482ce0d",
-    "motion.html": "f84f6e76e4e2ec393e6ad831fac4d457a0dc296b",
-    "opening.html": "83c8bd0b70a6953f298d0d22ae0b883a010b04d3",
-    "sw.js": "df3c97f46a150c148d652ba8b9b1f0ceab272b4a",
-    "version.json": "f34683849817cbb4d5d9d40110ee63e466658ab4"
-   }
-  },
-  {
-   "n": 571,
-   "build": "38e8801265c5",
-   "by": "deploy",
-   "at": "2026-12-15T19:27:13.976Z",
-   "files": [
-    "boot.html",
-    "build.json",
-    "index.html",
-    "manifest-files.json",
-    "motion.html",
-    "opening.html",
-    "sw.js",
-    "tools/build-stamps.json",
-    "version.json"
-   ],
-   "hashes": {
-    "boot.html": "cc69d6c5d8b0c94a9104a37d761a264c76461856",
-    "build.json": "0ffd8230d8441e7d5795e6afac593a60c97d745f",
-    "index.html": "3a486a9c72081a2ef3c58175bf6e4ef5d608a115",
-    "manifest-files.json": "e2b63dfe86da5fb29ce4e8aa953e199364161b50",
-    "motion.html": "4cc04adad3ab274fab441df4ac989de67bed1555",
-    "opening.html": "e7aa7ec25c89adc0d68f136475f23428f4c758dc",
-    "sw.js": "5b77cb818e42307e2eedd1a3d4bfbcefe8be0b65",
-    "version.json": "c74af7d76b53e3fd953d2157ba88bf116ce52e16"
-   }
-  },
-  {
    "n": 572,
    "build": "97b62dcc5871",
    "by": "deploy",
@@ -1929,6 +1873,22 @@
    "by": "local",
    "evidence": "local run, not deployed",
    "at": "2026-12-20T16:37:15.513Z"
+  },
+  {
+   "n": 769,
+   "build": "abd6e5539fff",
+   "version": "0.5.24",
+   "by": "local",
+   "evidence": "preview on icons/real-marks, not main",
+   "at": "2026-12-20T17:22:37.000Z"
+  },
+  {
+   "n": 770,
+   "build": "d59bcc503238",
+   "version": "0.5.25",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-20T17:26:03.678Z"
   }
  ]
 }

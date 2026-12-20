@@ -53,6 +53,52 @@ CHECK = r"""
   out.win=[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)];
   var b=w.querySelector('.wb');
   if(b&&b.scrollWidth-b.clientWidth>1)out.viol.push(['window body scrolls sideways',0,b.scrollWidth-b.clientWidth]);
+  /* VERTICAL CLIPPING, the half this gate never asked about. Until 2026-12-20 every assertion here was
+     horizontal: an element was a violation if its right edge passed the viewport's right edge, and the
+     page's and the body's sideways scroll were the only scrolls measured. About grew a row and its closing
+     line painted 24px below its own body's bottom edge - cut through the middle, the footer out of the frame
+     - and this gate reported 56 surfaces checked, 0 failing, because it never compared a child's painted
+     bottom with its container's. Two rules, one for each kind of body: a body that does not scroll may not
+     paint anything below its own edge, and a body that does scroll must land its last content inside the
+     edge when scrolled to the end. */
+  if(b){
+   var br=b.getBoundingClientRect();
+   var scrollsY=b.scrollHeight-b.clientHeight>1;
+   /* an element that lives inside its own vertical scroller is that scroller's content, not a row painted
+      below the window: Settings and Store keep long lists in one, and counting those would report a scroll
+      container as a defect. The walk stops at the body itself. */
+   function inScrollerY(e){
+    for(var p=e.parentElement;p&&p!==b;p=p.parentElement){
+     var cs=getComputedStyle(p);
+     if((cs.overflowY==='auto'||cs.overflowY==='scroll')&&p.scrollHeight-p.clientHeight>1)return true;
+    }
+    return false;
+   }
+   var deepest=-1e9, deepEl=null;
+   b.querySelectorAll('*').forEach(function(e){
+    var q=e.getBoundingClientRect();
+    if(!q.height||hidden(e)||inScrollerY(e))return;
+    if(q.bottom>deepest){deepest=q.bottom;deepEl=e}
+   });
+   if(!scrollsY){
+    if(deepest>br.bottom+1)out.viol.push(['painted below the window body (no scroll)',Math.round(deepest-br.bottom),0]);
+   } else {
+    var s0=b.scrollTop;
+    b.scrollTop=b.scrollHeight;
+    var br2=b.getBoundingClientRect(), d2=-1e9;
+    b.querySelectorAll('*').forEach(function(e){var q=e.getBoundingClientRect();if(q.height&&!hidden(e)&&!inScrollerY(e)&&q.bottom>d2)d2=q.bottom});
+    b.scrollTop=s0;
+    if(d2>br2.bottom+1)out.viol.push(['last content still below the edge at the end of the scroll',Math.round(d2-br2.bottom),0]);
+    /* AND THE WINDOW MAY NOT SCROLL WHEN IT COULD HAVE BEEN TALL ENOUGH TO SHOW EVERYTHING. This is the rule
+       About needed on 2026-12-20: its body scrolled, its last line was reachable, and the window had 686px of
+       room to be 661px tall - so nothing was unreachable and the old assertions were all satisfied, while the
+       closing line was cut through the middle at rest. If the content plus the window's own chrome fits in the
+       space below its title bar, scrolling is a sizing defect, not a feature. */
+    var chromeH=Math.round(w.getBoundingClientRect().height-br.height);
+    var need=b.scrollHeight+chromeH+2, avail=Math.round(innerHeight-br.top+ (br.top-w.getBoundingClientRect().top) -12);
+    if(need<=avail)out.viol.push(['window scrolls although it could be '+need+'px tall inside '+avail+'px',need,avail]);
+   }
+  }
   function inScroller(e){
     for(var p=e.parentElement;p&&p!==w;p=p.parentElement){
       var cs=getComputedStyle(p);

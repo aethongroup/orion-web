@@ -1,23 +1,6 @@
 {
  "stamps": [
   {
-   "n": 565,
-   "build": "6cdcd9311844",
-   "by": "deploy",
-   "at": "2026-12-14T23:53:23.629Z",
-   "files": [
-    "boot.html",
-    "build.json",
-    "index.html",
-    "manifest-files.json",
-    "motion.html",
-    "opening.html",
-    "sw.js",
-    "tools/build-stamps.json",
-    "version.json"
-   ]
-  },
-  {
    "n": 566,
    "build": "86dd0db56ee8",
    "by": "deploy",
@@ -2011,6 +1994,14 @@
    "by": "local",
    "evidence": "local run, not deployed",
    "at": "2026-12-20T13:56:33.596Z"
+  },
+  {
+   "n": 764,
+   "build": "aca09f91284d",
+   "version": "0.5.19",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-20T14:00:01.063Z"
   }
  ]
 }

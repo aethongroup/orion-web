@@ -746,6 +746,8 @@
 /assets/face-mac/view-l.svg
 /assets/face-mac/weather-d.svg
 /assets/face-mac/weather-l.svg
+/assets/face-sources/android.json
+/assets/face-sources/linux.json
 /assets/face-win/about-d.svg
 /assets/face-win/about-l.svg
 /assets/face-win/arc-d.svg

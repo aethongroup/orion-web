@@ -15,10 +15,10 @@
      beside the table and the picker draws it first. */
   var FACE_ROW = { key: FACE_KEY, name: 'Each system its own', note: 'Windows face wears Windows icons, Mac Mac, Linux Linux, Android Android. ORBIT keeps its own.', face: true };
   var FAMILIES = [
-    { key: 'face-win', name: 'Windows icons', note: 'Windows 11 language: flat, one blue-steel family, no tile.', hidden: true, ids: FACE_IDS },
-    { key: 'face-mac', name: 'Mac icons', note: 'macOS language: each app its own colour, depth and gloss, no tile.', hidden: true, ids: FACE_IDS },
-    { key: 'face-linux', name: 'Linux icons', note: 'GNOME language: one colour per app, heavy keyline, no tile.', hidden: true, ids: FACE_IDS },
-    { key: 'face-android', name: 'Android icons', note: 'Material language: round, one colour per app, thick white detail, no tile.', hidden: true, ids: FACE_IDS },
+    { key: 'face-win', name: 'Windows icons', note: 'Windows 11 language: flat, one blue-steel family, no tile.', ids: FACE_IDS },
+    { key: 'face-mac', name: 'Mac icons', note: 'macOS language: each app its own colour, depth and gloss, no tile.', ids: FACE_IDS },
+    { key: 'face-linux', name: 'Linux icons', note: 'GNOME language: one colour per app, heavy keyline, no tile.', ids: FACE_IDS },
+    { key: 'face-android', name: 'Android icons', note: 'Material language: round, one colour per app, thick white detail, no tile.', ids: FACE_IDS },
     /* The pack this desktop actually draws: assets/icons5 - shape only, no tile, from the vector
        masters, so it stays sharp at every size. It is the default for a browser that has never
        chosen, and its key is a name rather than a number, so it cannot be read as family 5, which

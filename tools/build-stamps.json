@@ -1944,9 +1944,10 @@
    "n": 767,
    "build": "b1ba7795c161",
    "version": "0.5.22",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-20T15:22:28.106Z"
+   "by": "deploy",
+   "evidence": "deployment 61604f35-9e0b-4480-91f4-d8c53f79d0a4 from run 50643415797 at commit bf6137dcfb86, read from the host",
+   "at": "2026-12-20T15:22:28.106Z",
+   "proved_at": "2026-12-20T15:39:36.105Z"
   }
  ]
 }

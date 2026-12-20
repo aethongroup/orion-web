@@ -8,6 +8,10 @@
  */
 (function () {
   var FACE_IDS = ['about','arc','browse','calc','cam','clock','edit','files','media','mon','net','notes','pdf','prod','set','shot','store','term','view','weather'];
+  /* THE COMPANY MARKS ARE PART OF EVERY FACE NOW. They used to sit outside every face pack, so they fell
+     back to the monochrome shape set and came up flat grey beside a coloured grid. Each face carries its
+     own drawing of the eight, in its own construction, so a face is one language all the way down. */
+  var CO_IDS = ['cortex','eon','forge','legal','lucid','prism','redline','sentrix'];
   var FACE_SYS = { windows: 'face-win', macos: 'face-mac', linux: 'face-linux', android: 'face-android' };
   var FACE_KEY = 'face';
   /* The resolver row is NOT a family with a directory of its own: it names a rule, and the gate that
@@ -15,16 +19,16 @@
      beside the table and the picker draws it first. */
   var FACE_ROW = { key: FACE_KEY, name: 'Each system its own', note: 'Windows face wears Windows icons, Mac Mac, Linux Linux, Android Android. ORBIT keeps its own.', face: true };
   var FAMILIES = [
-    { key: 'face-win', name: 'Windows icons', note: 'Windows 11 language: flat, one blue-steel family, no tile.', hidden: true, ids: FACE_IDS },
-    { key: 'face-mac', name: 'Mac icons', note: 'macOS language: each app its own colour, depth and gloss, no tile.', hidden: true, ids: FACE_IDS },
-    { key: 'face-linux', name: 'Linux icons', note: 'GNOME language: one colour per app, heavy keyline, no tile.', hidden: true, ids: FACE_IDS },
-    { key: 'face-android', name: 'Android icons', note: 'Material language: round, one colour per app, thick white detail, no tile.', hidden: true, ids: FACE_IDS },
+    { key: 'face-win', name: 'Windows icons', note: 'Windows 11 language: flat, one blue-steel family, no tile.', hidden: true, ids: FACE_IDS.concat(CO_IDS) },
+    { key: 'face-mac', name: 'Mac icons', note: 'macOS language: each app its own colour, depth and gloss, no tile.', hidden: true, ids: FACE_IDS.concat(CO_IDS) },
+    { key: 'face-linux', name: 'Linux icons', note: 'GNOME language: one colour per app, heavy keyline, no tile.', hidden: true, ids: FACE_IDS.concat(CO_IDS) },
+    { key: 'face-android', name: 'Android icons', note: 'Material language: round, one colour per app, thick white detail, no tile.', hidden: true, ids: FACE_IDS.concat(CO_IDS) },
     /* The pack this desktop actually draws: assets/icons5 - shape only, no tile, from the vector
        masters, so it stays sharp at every size. It is the default for a browser that has never
        chosen, and its key is a name rather than a number, so it cannot be read as family 5, which
        is a different set in assets/5 that only the appIcon lane ever drew. */
     { key: 'orion', name: 'ORBIT set (this desktop)', note: 'The marks this desktop ships with: shape only, no tile.',
-      ids: ['about','arc','browse','calc','cam','clock','edit','files','media','mon','net','notes','pdf','prod','set','shot','store','term','view','weather'],
+      ids: ['about','arc','browse','calc','cam','clock','cortex','edit','eon','files','forge','legal','lucid','media','mon','net','notes','pdf','prism','prod','redline','sentrix','set','shot','store','term','view','weather'],
       src: function (base, id) { return base + 'icons5/svg/' + id + '-idle' + SVGEXT; } },
     /* THE SHAPE SET, keyed so the choice is real. assets/orion carries the shape-only marks and the
        picker's first row describes them - "shape only, no tile" - but that row is keyed 'orion' and draws
@@ -139,7 +143,12 @@
          this closes a hole rather than a reported blank - paint() rewrites every img.oi to the current
          family, and any surface that draws a company program that way would have gone blank. */
       if (f && f.ids && f.ids.indexOf(id) < 0) {
-        var alt = api.get('ink');
+        /* THE FALLBACK IS 1B, NOT THE SHAPE SET. A face pack carries the twenty system apps and
+           nothing else, so the eight company programs used to fall back to assets/orion - the
+           monochrome shape set - and LUCID or PRISM came up flat grey on every face while the
+           system apps beside them were in colour. He asked for 1b everywhere it is not, so the
+           fallback is the family he chose, and the shape set stays a family he can pick. */
+        var alt = api.get('orion');
         if (alt && alt.ids && alt.ids.indexOf(id) >= 0) f = alt;
       }
       if (f && typeof f.src === 'function') return f.src(BASE, id, th);

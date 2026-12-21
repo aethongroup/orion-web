@@ -372,3 +372,16 @@ html:not(.light)[data-ui="linux"] .win .shdr .sht{color:#fff!important}
 html[data-ui="linux"] .win .shdr .wmb{height:46px!important;display:flex!important;align-items:center!important}
 html[data-ui="linux"] .win .shdr .wmbtn{font:400 13px/1 var(--gn-font)!important;padding:6px 9px!important;border-radius:6px!important;color:#1d1d1d!important}
 html:not(.light)[data-ui="linux"] .win .shdr .wmbtn{color:#fff!important}
+
+/* THE LINUX CAPTION WAS HIDDEN BY THE LOOK, NOT BY THE FACE. body.wx11 hides every .tb (index.html:1878), and
+   the mac face overrides that for itself; linux had no override, so measured 2026-12-21 the window had no
+   caption at all - .tb display:none, .tt "Files" in a 0x0 box - and the menu row at [1,1] was doing the
+   caption's job while the app's frame ran 21px past the window's bottom. Adwaita's headerbar is the caption
+   on this face: it shows again, the row moves onto its own line under it, and the frame ends at the window's
+   inner bottom because the caption's height is now reserved. */
+html[data-ui="linux"] body.wx11 .win .tb{display:flex!important}
+/* the caption pushes the body down by its own height on this face, so the body reserves nothing itself:
+   measured 2026-12-21 with a padding the same size there was a 46px empty band between the two. */
+html[data-ui="linux"] .win .wb{display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
+html[data-ui="linux"] .win .wb>.fm{flex:1 1 auto!important;min-height:0!important}
+html[data-ui="linux"] .win .wb>.wmrow{margin-inline-start:0!important;margin-inline-end:0!important}

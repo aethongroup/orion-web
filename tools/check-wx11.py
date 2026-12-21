@@ -161,11 +161,10 @@ MEASURE = r"""
  }
  var sh=WINS.filter(function(x){return x.el.offsetParent!==null&&!x.el.classList.contains('hasfr')})[0];
  if(sh){
-  var tb2=sh.el.querySelector('.tb'),tt=sh.el.querySelector('.tt'),pm2=tb2?tb2.querySelector('.pmenu'):null;
-  var cs2=getComputedStyle(sh.el),tbs=getComputedStyle(tb2);
-  out.shell={stripH:Math.round(tb2.getBoundingClientRect().height),stripBg:tbs.backgroundColor,
-   ink:(cs2.getPropertyValue('--winac-ink')||'').trim(),src:(cs2.getPropertyValue('--winac-src')||'').trim(),
-   labelColor:getComputedStyle(tt).color,menuInStrip:!!pm2};
+  var tb2=sh.el.querySelector('.tb'),ctl2=sh.el.querySelector('.wctl'),tbs=tb2?getComputedStyle(tb2):null;
+  out.shell={tbDisplay:tbs?tbs.display:null,tbH:tb2?Math.round(tb2.getBoundingClientRect().height):null,
+   ctl:ctl2?[].map.call(ctl2.querySelectorAll('.dot'),function(d){var r=d.getBoundingClientRect();return {w:Math.round(r.width)}}):null,
+   appHdrPad:sh.el.querySelector('.apphdr')?getComputedStyle(sh.el.querySelector('.apphdr')).paddingLeft:null};
  }
  return JSON.stringify(out);
 })()
@@ -296,12 +295,15 @@ def main():
                 if not sh:
                     want('%s/shell' % theme, False, 'no shell window opened')
                 else:
-                    want('%s a shell window keeps its strip' % theme, sh.get('stripH') == STRIP_H,
-                         'the shell window\'s strip is %s px' % sh.get('stripH'))
-                    if sh.get('ink'):
-                        ratio = contrast(parse_rgb(sh['ink'].replace(' ', ',')), parse_rgb(sh['stripBg']))
-                        want('%s shell ink clears %.1f' % (theme, MIN_CONTRAST), ratio >= MIN_CONTRAST,
-                             'ink %s on %s measures %.2f to 1' % (sh['ink'], sh['stripBg'], ratio))
+                    want('%s a shell window draws no strip either' % theme,
+                         sh.get('tbDisplay') == 'none' or sh.get('tbH') == 0,
+                         'a Files window still draws a %s strip at %s px' % (sh.get('tbDisplay'), sh.get('tbH')))
+                    want('%s a shell window carries the controls in its own header' % theme,
+                         len(sh.get('ctl') or []) == 3,
+                         'the Files window carries %d controls' % len(sh.get('ctl') or []))
+                    want('%s the Files header makes room for them' % theme,
+                         (sh.get('appHdrPad') or '0px').startswith('96'),
+                         'the Files header starts %s from the window edge' % sh.get('appHdrPad'))
             finally:
                 c.close()
     finally:

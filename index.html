@@ -4851,7 +4851,7 @@ function desktop(){
  window.addEventListener('resize',fitAll);try{osFit()}catch(e){}appUpMark('desktop')}
 /* The greeting is built once and never redrawn, so it has to be built once the pack is in effect. It
    was fired at the desktop's first paint, while a non-English pack was still being fetched: a French
-   system greeted "Welcome, Abdelrhman Kotb" and stayed that way for the pill's whole life. Arabic was
+   system greeted the user by name, in English, and stayed that way for the pill's whole life. Arabic was
    right only because Arabic also ships inline. So it waits for the pack, then says it. */
 function greetWhenReady(){
  const fire=()=>{try{if(!deskBuilt||innerWidth<=560)return;toastWhenFree(tn('welcome_back',{n:S.user.full}))}catch(e){}};

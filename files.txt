@@ -1405,6 +1405,7 @@
 /auth/index.html
 /boot.html
 /build.json
+/docs/framing-and-captures.md
 /docs/known-problems.md
 /favicon-16.png
 /favicon-32.png

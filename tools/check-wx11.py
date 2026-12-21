@@ -717,9 +717,9 @@ def main():
                          rowm['w'] == tbm['w'],
                          'the row is %s wide and the caption %s' % (rowm['w'], tbm['w']))
                     want('%s the linux window has exactly one close control' % theme,
-                         ln.get('closes') == 1 and ln.get('closeHits') == 1,
-                         'the caption carries %s visible close controls and %s of them take the click'
-                         % (ln.get('closes'), ln.get('closeHits')))
+                         ln.get('closes') == 1 and ln.get('closeTakeOk') is True,
+                         'the caption carries %s visible close controls and the click at the close\'s centre '
+                         'lands on %s' % (ln.get('closes'), ln.get('closeTake')))
                     want('%s the linux app frame ends at the window\'s inner bottom' % theme,
                          fmm['bottom'] == ln.get('winH', 0) - 1,
                          'the frame ends at %s and the window is %s tall'
@@ -802,14 +802,22 @@ LINORDER = r"""
     the wired one at the same spot: it looked clickable and did nothing, and a display/opacity count called it
     clean. So each visible candidate is hit-tested at its own centre and only counts when the point returns it
     or something inside it. */
- var closes=0,hit=0,groups=el.querySelectorAll('.wctl .dot.c,.tb .dots');
+ /* WHAT THE POINT ACTUALLY TAKES, ASKED OF THE POINT. The first version enumerated candidates it already
+    believed were closes and hit-tested each one, so an overlay from a class it had never heard of could sit on
+    the wired close and the assertion would still pass - the same blindness as a gate that never looked at the
+    face. This takes the wired close's own centre and asks elementFromPoint what is there: anything but the
+    close, or something inside it, is named. */
+ var closes=0,groups=el.querySelectorAll('.wctl .dot.c,.tb .dots');
  for(var i=0;i<groups.length;i++){var g=groups[i],r=g.getBoundingClientRect(),cs=getComputedStyle(g);
-  if(r.width>1&&r.height>1&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity!==0){closes++;
-   var hh=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
-   if(hh&&(hh===g||g.contains(hh)))hit++}}
+  if(r.width>1&&r.height>1&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity!==0)closes++}
+ var wired=el.querySelector('.wctl .dot.c'),take=null,takeOk=false;
+ if(wired){var wr2=wired.getBoundingClientRect();
+  if(wr2.width>1&&wr2.height>1){var hh=document.elementFromPoint(wr2.left+wr2.width/2,wr2.top+wr2.height/2);
+   take=hh?((hh.tagName||'')+'.'+((hh.className||'')+'').split(' ').filter(Boolean).join('.')):null;
+   takeOk=!!(hh&&(hh===wired||wired.contains(hh)))}}
  return JSON.stringify({winH:Math.round(wr.height),tb:bx(tb),row:bx(row),fm:bx(fm),
   tt:tt?bx(tt):null,ttDisplay:tt?getComputedStyle(tt).display:null,ttText:tt?(tt.textContent||'').trim():null,
-  closes:closes,closeHits:hit})
+  closes:closes,closeTake:take,closeTakeOk:takeOk})
 })()
 """
 

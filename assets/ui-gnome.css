@@ -385,3 +385,9 @@ html[data-ui="linux"] body.wx11 .win .tb{display:flex!important}
 html[data-ui="linux"] .win .wb{display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
 html[data-ui="linux"] .win .wb>.fm{flex:1 1 auto!important;min-height:0!important}
 html[data-ui="linux"] .win .wb>.wmrow{margin-inline-start:0!important;margin-inline-end:0!important}
+
+/* ONE CLOSE BUTTON. The headerbar draws its own .dots cluster at [661,-8,32,32] and the shell's cluster draws
+   .dot.c at [658,8] with the same x glyph - measured 2026-12-21, so the caption wore two identical closes.
+   The shell's is the wired one (.dot.m and .dot.x are already hidden on this face and .dot.c carries the
+   handler), so the strip's decorative cluster goes, the way the mac face's did. */
+html[data-ui="linux"] .win .tb .dots{display:none!important}

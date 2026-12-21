@@ -112,7 +112,14 @@ CHECK = r"""
        closing line was cut through the middle at rest. If the content plus the window's own chrome fits in the
        space below its title bar, scrolling is a sizing defect, not a feature. */
     var chromeH=Math.round(w.getBoundingClientRect().height-br.height);
-    var need=b.scrollHeight+chromeH+2, avail=Math.round(innerHeight-br.top+ (br.top-w.getBoundingClientRect().top) -12);
+    /* THE ROOM A WINDOW HAS IS THE DESKTOP AREA, NOT THE SCREEN. This read innerHeight until 2026-12-21, and on a
+       short screen the dock has taken the bottom of it: measured at 1280x646, the work area ends at 544 while the
+       screen ends at 646, so the rule claimed a window had 592px of room when 492 was all there was, and reported
+       weather, about and cam as defects they could not fix by being sized correctly. The shell's own workArea() is
+       the painted top of the dock, which is the same boundary fitWin grows into; when it is not there (a page with
+       no dock, a harness) the screen is the honest fallback. */
+    var areaBottom=(typeof workArea==='function')?(function(){try{var a=workArea();return (a&&a.bottom)||innerHeight}catch(e){return innerHeight}})():innerHeight;
+    var need=b.scrollHeight+chromeH+2, avail=Math.round(areaBottom-w.getBoundingClientRect().top-12);
     if(need<=avail)out.viol.push(['window scrolls although it could be '+need+'px tall inside '+avail+'px',need,avail]);
    }
   }
@@ -201,6 +208,17 @@ def main():
     args = ap.parse_args()
     root = os.path.abspath(args.dir)
     sizes = [tuple(int(n) for n in s.split('x')) for s in args.sizes.split(',')]
+    # A RUN OF THIS GATE THAT MEASURED SOME OF ITS SIZES IS NOT THIS GATE'S ANSWER, and on 2026-12-20 and again on
+    # 2026-12-21 it was quoted as one: two lanes ran --sizes with their own pair, said "check-clipping green", and the
+    # deploy - which runs this file with no arguments, so the list is DEFAULT_SIZES above and nothing else - refused
+    # the tree at 844x364, 844x390, 1280x646 and 1280x691. The list is not copied anywhere: ship.sh calls this script
+    # bare, so this constant IS the deploy's list. What was missing was a line saying when a run had narrowed it, so
+    # the output could not be read as more than it measured.
+    _omitted = [s for s in DEFAULT_SIZES if s not in sizes]
+    if _omitted:
+        print('check-clipping: SUBSET RUN - %d of the %d sizes this gate ships, and NOT the deploy\'s measurement. '
+              'Not measured here: %s. The deploy runs this file with no arguments; run it that way before saying green.'
+              % (len(sizes), len(DEFAULT_SIZES), ', '.join('%dx%d' % s for s in _omitted)))
     httpd, port = serve(root)
     base = 'http://127.0.0.1:%d/index.html?lang=%s&theme=%s' % (port, args.lang, args.theme)
     # the server has to answer before any number is worth recording: a dead server renders Chrome's

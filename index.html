@@ -1850,6 +1850,16 @@ body.wx11 .win .tb .dot{box-shadow:0 0 0 1px rgba(var(--winac-ink,255,255,255),.
 body.wx11 .win .tb .wmk{order:1;margin-inline-start:auto}
 body.wx11 .win .tb .wmk.has{display:block}
 body.wx11 .win .tb .tt{order:2;flex:0 0 auto;margin-inline-start:6px;margin-inline-end:0;padding-inline-end:0;font-size:.8em;font-weight:600;letter-spacing:.01em;color:rgb(var(--winac-ink,255,255,255));text-shadow:none;text-align:end}
+/* ONE STRIP, NOT TWO. He said the strip under the coloured one has to go, and it was ours: the product
+   row repeated the program's mark and name that the strip already carries, and the only thing on it that
+   did anything was its menu. So the row is hidden here and its menu is moved into the strip at creation
+   (renderProduct), where it sits after the name. The program's own page then starts directly under the
+   strip instead of 44px further down. */
+body.wx11 .win .pbarh{display:none}
+body.wx11 .win .tb .pmenu{order:3;margin-inline-start:6px;flex:0 0 auto}
+body.wx11 .win .tb .pmenu .btn{background:transparent;border:0;box-shadow:none;color:rgb(var(--winac-ink,255,255,255));padding:2px 4px;opacity:.85}
+body.wx11 .win .tb .pmenu .btn:hover,body.wx11 .win .tb .pmenu .btn[aria-expanded="true"]{opacity:1;background:rgba(var(--winac-ink,255,255,255),.14);border-radius:6px}
+body.wx11 .win .tb .pmenu .pmenul{top:calc(100% + 8px)}
 body.wx11 .win:not(.focus) .tb{filter:saturate(.92) brightness(.97)}
 body.wx11 .win:not(.focus) .tb .tt{opacity:.85}
 
@@ -5755,7 +5765,7 @@ try{addEventListener('resize',syncSetFull)}catch(e){}
 function closeWin0(w,silent){if(w.onClose)try{w.onClose()}catch(e){}w.clean.forEach(f=>{try{f()}catch(e){}});w.el.remove();WINS=WINS.filter(o=>o!==w);if(focused===w){focused=null;const o=[...WINS].filter(x=>!x.min&&x.ws==curWs).sort((a,b)=>b.z-a.z)[0];if(o&&!silent)focus(o)}if(!silent){updTitle();buildDock()}try{syncSetFull()}catch(e){}}
 function fitAll(){const B=bounds();for(const w of WINS){if(w.max){w.x=0;w.y=winTopMin(B);w.w=B.W;w.h=B.bot-w.y}else{w.w=Math.min(w.w,B.W);w.h=Math.min(w.h,Math.max(140,B.bot-B.top));w.x=Math.max(-w.w+80,Math.min(w.x,B.W-80));w.y=Math.max(winTopMin(B),Math.min(w.y,B.bot-30))}place(w)}}
 function dragInit(w){const tb=$('.tb',w.el);let s=null;
- tb.addEventListener('pointerdown',e=>{if(e.target.closest('.dot'))return;if(e.pointerType==='touch'&&pinching)return;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y};tb.setPointerCapture(e.pointerId);tb.style.cursor='grabbing'});
+ tb.addEventListener('pointerdown',e=>{if(e.target.closest('.dot')||e.target.closest('.pmenu'))return;if(e.pointerType==='touch'&&pinching)return;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y};tb.setPointerCapture(e.pointerId);tb.style.cursor='grabbing'});
  tb.addEventListener('pointermove',e=>{if(!s||pinching)return;const B=bounds();if(w.max||w.snap){const rx=(e.clientX)/B.W;Object.assign(w,w.prev);w.max=false;if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);w.el.classList.remove('maxd');w.x=e.clientX-w.w*rx;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y}}
   const kk=window.__osK||1;/* below the shell's minimum width the root is zoomed, so one viewport pixel is more than one layout pixel and a drag that ignored that would fall behind the finger */
   w.x=Math.max(-w.w+90,Math.min(B.W-90,s.x+(e.clientX-s.px)/kk));w.y=Math.max(winTopMin(B),Math.min(Math.max(winTopMin(B),w.h<=B.bot-B.top+30?B.bot-w.h:B.bot-24),s.y+(e.clientY-s.py)/kk));place(w)});
@@ -6602,8 +6612,11 @@ function renderProduct(w){const p=prodById(w.opts.pid);if(!p){
   cannot render in a frame is not left to that button: the eight-second load timer above swaps the body for the
   product's own card, and that card carries its own Open in browser. So the chrome keeps one menu - reload the
   page, open in browser - and the plain words still appear where a person is actually stuck. */
- $('#pob',b).onclick=()=>{closeMenu();openExternal(p.url)};$('#prl',b).onclick=()=>{closeMenu();fr.src=p.url};
- const mo=$('#pmo',b),ml=$('#pml',b);
+ $('#pob',w.el).onclick=()=>{closeMenu();openExternal(p.url)};$('#prl',w.el).onclick=()=>{closeMenu();fr.src=p.url};
+ /* THE PRODUCT ROW'S ONE CONTROL MOVES INTO THE WINDOW'S STRIP. The row itself is hidden by the window
+    top's own rule, and a row does not get deleted by dropping what was on it, so the menu comes with it. */
+ try{var _tbx=w.el.querySelector('.tb'),_pm=b.querySelector('.pbarh .pmenu');if(_tbx&&_pm)_tbx.appendChild(_pm)}catch(e){}
+ const mo=$('#pmo',w.el),ml=$('#pml',w.el);
  const closeMenu=()=>{if(ml)ml.hidden=true;if(mo)mo.setAttribute('aria-expanded','false')};
  if(mo&&ml){
   mo.onclick=(e)=>{e.stopPropagation();const open=ml.hidden;ml.hidden=!open;mo.setAttribute('aria-expanded',open?'true':'false')};

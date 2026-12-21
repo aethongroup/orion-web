@@ -319,7 +319,9 @@ def main():
                 # red, green, blue, violet and grey, and the ink has to clear the floor on every one.
                 # A strip that cannot clear it with either black or white is darkened until it can, so
                 # this measures the ink the person actually reads, on the colour actually painted.
-                cycle = ['#e0709f', '#8c1d2c', '#12b981', '#2f6df6', '#7c4dff', '#8a8f98']
+                # IDENT's own accent as the live page declares it today, first: the other six are the
+                # cycle's colours as representative hexes, and a representative is not the thing itself.
+                cycle = ['#c770ab', '#e0709f', '#8c1d2c', '#12b981', '#2f6df6', '#7c4dff', '#8a8f98']
                 # and one that no choice of black or white can clear on its own, so the darkening branch
                 # is exercised rather than trusted: at 105,125,145 the best of the two is 4.35:1
                 needs_dark = '#697d91'
@@ -335,9 +337,19 @@ def main():
                         worst = (col, rr, mc['bg'], mc['ink'], mc.get('src', ''))
                     want('%s ink clears %.1f on %s' % (tag, MIN_CONTRAST, col), rr >= MIN_CONTRAST,
                          'the shell chose ink %s on strip %s, which measures %.2f to 1' % (mc['ink'], mc['bg'], rr))
+                    # the paint follows the variable through a .35s transition, so give it that long
+                    # rather than sampling the frame the send landed on
+                    painted = None
+                    end = time.time() + 2.5
+                    while time.time() < end:
+                        pm2 = json.loads(c.js(DECIDE))
+                        if parse_rgb(pm2['painted']) == rb:
+                            painted = pm2['painted']
+                            break
+                        time.sleep(0.2)
                     want('%s the strip is painted with the colour the shell chose on %s' % (tag, col),
-                         parse_rgb(mc['painted']) == rb or settle() and parse_rgb(settle()['stripBg']) == rb,
-                         'the shell chose %s and the strip is painted %s' % (mc['bg'], mc['painted']))
+                         painted is not None,
+                         'the shell chose %s and the strip is painted %s' % (mc['bg'], pm2.get('painted')))
                 if worst:
                     print('  %s worst of the cycle: %s -> strip %s, ink %s, %.2f to 1 (declared %s)'
                           % (tag, worst[0], worst[2], worst[3], worst[1], worst[4]))

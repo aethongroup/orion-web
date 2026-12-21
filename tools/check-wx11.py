@@ -92,6 +92,16 @@ MEASURE = r"""
   menuInStrip:!!tb.querySelector('.pmenu'),
   menuInBar:(function(){var p=el.querySelector('.pbarh');return !!(p&&p.querySelector('.pmenu'))})(),
   menuRight:(function(){var p=tb.querySelector('.pmenu');return p?Math.round(wr.right-p.getBoundingClientRect().right):null})(),
+  /* THE ELEMENT INSIDE THE WRAPPER, measured rather than assumed. On 2026-12-21 this check read
+     `.pmenu` and called it the button: the wrapper was 34px and the button 28px, so "36px" and
+     "28px" were both true of different elements, and the 1px the button sat above the strip's top
+     edge was invisible until hover painted it. Naming the button is what makes the number mean the
+     control a person presses. */
+  menuBtn:(function(){var p=tb.querySelector('.pmenu'),b=p&&p.querySelector('.btn');if(!b)return null;
+    var r=b.getBoundingClientRect(),pr=p.getBoundingClientRect();
+    return {h:Math.round(r.height),tag:b.tagName,
+      inStrip:(r.top>=tr.top-0.5&&r.bottom<=tr.bottom+0.5),
+      inWrapper:(r.top>=pr.top-0.5&&r.bottom<=pr.bottom+0.5)}})(),
   win:[Math.round(wr.left),Math.round(wr.top),Math.round(wr.width),Math.round(wr.height)]
  });
 })()
@@ -262,6 +272,17 @@ def main():
                 if m['frameTop'] is not None:
                     want('%s the page starts under the strip' % tag, abs(m['frameTop'] - m['stripH']) <= 2,
                          'the program starts %dpx from the window top, the strip is %dpx' % (m['frameTop'], m['stripH']))
+                # The number has to belong to the control, not to the box around it. Both wants below
+                # refuse when the button cannot be found, so a renamed class cannot turn this green.
+                mb_ = m.get('menuBtn')
+                want('%s the menu button is the element measured, and it is 28px' % tag,
+                     bool(mb_) and mb_.get('tag') == 'BUTTON' and mb_.get('h') == 28,
+                     'the element inside .pmenu is %s at %spx, wanted a BUTTON at 28px'
+                     % ((mb_ or {}).get('tag'), (mb_ or {}).get('h')))
+                want('%s the menu button fits inside the strip it sits in' % tag,
+                     bool(mb_) and mb_.get('inStrip') and mb_.get('inWrapper'),
+                     'the button is inside the strip: %s, inside its wrapper: %s'
+                     % ((mb_ or {}).get('inStrip'), (mb_ or {}).get('inWrapper')))
                 want('%s the menu sits at the right end' % tag, m['menuRight'] is not None and m['menuRight'] <= EDGE,
                      'the menu ends %s px from the window\'s right edge' % (m['menuRight'],))
                 want('%s the menu survived the merge' % tag, m['menuInStrip'],

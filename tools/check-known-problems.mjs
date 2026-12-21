@@ -72,7 +72,7 @@ function mechanismProblem(mech) {
   }
   const file = mech.match(/^([\w./-]+\.(?:html|js|mjs|py|json|md|css))$/);
   if (file) {
-    if (!existsSync(join(ROOT, file))) return `cites ${file[1]}, which is not in the tree`;
+    if (!existsSync(join(ROOT, file[1]))) return `cites ${file[1]}, which is not in the tree`;
     return null;
   }
   if (/^tools\/[\w.-]+$/.test(mech)) return existsSync(join(ROOT, mech)) ? null : `cites ${mech}, which is not in the tree`;

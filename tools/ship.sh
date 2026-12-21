@@ -561,6 +561,18 @@ fi
 if [ "$(git rev-parse HEAD)" = "$SHIP_HEAD" ] && [ "${COMMIT_DIRTY:-0}" = "0" ]; then
   echo "ship: note - the build commit changed nothing, so $COMMIT is the commit the ship started from"
 fi
+# A PUSH FROM A DETACHED HEAD PUSHES WHATEVER THE LAST STEP LEFT BEHIND. On 2026-12-22 a rebase stopped on
+# a conflict, the push ran against the detached HEAD, and a revert with nothing on top landed on main for a
+# minute - the state a rebase leaves you in is exactly when nobody is looking. Both checks run before the
+# push and name the state rather than the symptom.
+if ! git symbolic-ref -q HEAD >/dev/null; then
+  echo "ship: refusing to push - HEAD is detached, so the commit that would land is not a branch tip. A rebase or a checkout left it there: finish it, check out the branch, and run again." >&2
+  exit 1
+fi
+if [ -d "$(git rev-parse --git-dir)/rebase-merge" ] || [ -d "$(git rev-parse --git-dir)/rebase-apply" ]; then
+  echo "ship: refusing to push - a rebase is in progress in this tree. Finish or abort it before shipping." >&2
+  exit 1
+fi
 # The push, before anything is deployed.
 if git push "$SHIP_REMOTE" HEAD:main; then
   echo "ship: pushed commit $COMMIT"

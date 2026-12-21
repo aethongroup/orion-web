@@ -410,6 +410,10 @@
     var wins = document.querySelectorAll('#wins .win');
     for (var i = 0; i < wins.length; i++) {
       if (wins[i].querySelector('.fm')) buildExplorer(wins[i]);
+      /* A narrow Explorer folds its command labels away, the way Windows does, instead of letting the bar
+         run out of room: measured 2026-12-21 at a 388px window the bar cut its last item at the window's
+         edge. The window carries the state; the sheet does the folding. */
+      try { wins[i].classList.toggle('wx-tight', wins[i].clientWidth < 520); } catch (e) { }
     }
   }
 

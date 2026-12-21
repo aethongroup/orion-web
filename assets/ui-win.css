@@ -388,6 +388,9 @@ html[data-ui="windows"] .win .wx-cmd{
 }
 html[data-ui="windows"] .wx-cmd::-webkit-scrollbar{display:none!important}
 html:not(.light)[data-ui="windows"] .win .wx-cmd{background:#2b2b2b!important;border-bottom-color:rgba(255,255,255,.07)!important}
+/* a narrow window keeps the glyphs and drops the words, so nothing has to be cut at the window's edge */
+html[data-ui="windows"] .win.wx-tight .wx-cmd .wx-cb>span:not(.cr){display:none!important}
+html[data-ui="windows"] .win.wx-tight .wx-cmd .wx-cb{padding:0 6px!important;min-width:0!important}
 html[data-ui="windows"] .win .wx-cb{
   display:flex!important;align-items:center!important;gap:6px!important;height:32px!important;padding:0 8px!important;
   border-radius:4px!important;background:none!important;border:0!important;box-shadow:none!important;

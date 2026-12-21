@@ -400,7 +400,7 @@ table.pt td,table.pt th{padding:6px 4px;border-bottom:1px solid var(--line);text
 html[data-look=aurora]{--r:18px}html[data-look=ember]{--r:10px}html[data-look=void]{--r:6px;--glass:rgba(8,8,12,.78);--line:rgba(255,255,255,.18)}
 html.light[data-look=void]{--glass:rgba(255,255,255,.9);--line:rgba(0,0,0,.28)}
 html.tt *,html.tt{transition:background-color .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)!important}
-.dock,#launcher{display:none!important}
+.dock{display:none!important}
 #bar{position:absolute;left:0;right:0;bottom:calc(10px + var(--sa-b));height:48px;z-index:9000;pointer-events:none;touch-action:none}
 #bar>*{pointer-events:auto}
 /* Depth, in one sentence: raised depth belongs to an actionable control sitting on a panel; rows
@@ -5099,10 +5099,72 @@ function relangAll(){
 }
 /* launcher */
 function toggleLauncher(){if($('#launcher'))closeLauncher();else openLauncher()}
-function closeLauncher(){const l=$('#launcher');if(l)l.remove()}
+function closeLauncher(){const l=$('#launcher');if(l)l.remove();try{document.body.classList.remove('smopen')}catch(e){}}
 function openLauncher(focusSearch){const l=document.createElement('div');l.id='launcher';dsk().appendChild(l);buildLauncher();/* opened from the bar's search pill, the caret belongs in the palette's field: the pill promised a search. */
  if(focusSearch){const i=l.querySelector('input');if(i)setTimeout(()=>{try{i.focus()}catch(e){}},30)}
  l.onpointerdown=e=>{if(e.target===l)closeLauncher()}}
+/* THE START MENU. openLauncher() built an empty div because buildLauncher had been deleted, and a later
+   stylesheet hid the div outright (#launcher{display:none!important}), so pressing Start on every interface
+   did nothing at all - measured 2026-12-21: the launcher's box was 0x0. The panel is built here to the
+   shape the v32 stylesheet already describes: .sm > .smcard holding .smhead, .smbody with the rail and the
+   scrolling .smwrap (pinned tiles over the two-column app list), then .smfoot with the user card and
+   .smlegal. The search field filters tiles and rows as it is typed, Escape or a click on the scrim closes
+   it, and a tile opens its app and closes the menu. */
+function buildLauncher(l){
+ try{
+  l=l||document.getElementById('launcher');if(!l)return;
+  var ids=Object.keys(APPDEF).filter(function(id){return id!=='prod'&&APPDEF[id]&&APPDEF[id].k});
+  var pins=ids.slice(0,6);
+  var tile=function(id){return '<button class="lapp" data-la="'+esc(id)+'" aria-label="'+esc(t(APPDEF[id].k))+'">'
+   +'<span class="ico">'+aic(id)+'</span><span class="lb">'+esc(t(APPDEF[id].k))+'</span></button>'};
+  var row=function(id){return '<button class="smrow" data-la="'+esc(id)+'" aria-label="'+esc(t(APPDEF[id].k))+'">'
+   +'<span class="ico">'+aic(id)+'</span><span class="nm">'+esc(t(APPDEF[id].k))+'</span></button>'};
+  var nm=(S.user&&S.user.name)||'guest';
+
+  var ini=nm.split(/[\s._-]+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')||'G';
+  var card=document.createElement('div');card.className='sm';
+  card.innerHTML='<div class="smcard">'
+   +'<div class="smhead"><span class="mag">'+svg('search',18)+'</span>'
+   +'<input id="smq" type="text" autocomplete="off" spellcheck="false" placeholder="'+esc(t('sp_ph'))+'" aria-label="'+esc(t('sp_ph'))+'">'
+   +'<span class="smkbd">Esc</span></div>'
+   +'<div class="smbody">'
+   +'<div class="smrail"><button class="on" data-smr="all">'+esc(t('sc_cat_cap'))+'<span class="cnt">'+ids.length+'</span></button></div>'
+   +'<div class="smwrap" id="smw">'
+   +'<div class="smsec"><b>Pinned</b><span>'+pins.length+'</span></div><div class="smtiles" id="smt">'+pins.map(tile).join('')+'</div>'
+   +'<div class="smsec"><b>'+esc(t('sc_cat_cap'))+'</b><span>'+ids.length+'</span></div>'
+   +'<div class="smlist2" id="sml">'+ids.map(row).join('')+'</div>'
+   +'<div class="smempty" id="smnone" hidden>'+esc(t('sp_none'))+'</div>'
+   +'</div></div>'
+   +'<div class="smfoot"><div class="smuser"><span class="smav">'+esc(ini)+'</span><div class="smuid"><b>'+esc(nm)+'</b>'
+   +'<small>'+esc(location.host||'orion')+'</small></div></div>'
+   +'<div class="smacts"><button class="btn" data-sma="set">'+esc(t('a_set'))+'</button></div></div>'
+   +'<div class="smlegal"><a href="#" data-lg="privacy">'+esc(t('privacy'))+'</a>'
+   +'<span>&middot;</span><a href="#" data-lg="terms">'+esc(t('terms'))+'</a></div>'
+   +'</div>';
+  l.appendChild(card);
+  var q=card.querySelector('#smq'),none=card.querySelector('#smnone'),wrap=card.querySelector('#smw');
+  card.addEventListener('click',function(e){if(e.target===l)closeLauncher()});
+  card.querySelectorAll('[data-la]').forEach(function(b){
+   b.onclick=function(){var id=b.getAttribute('data-la');closeLauncher();try{openApp(id)}catch(e){}}});
+  var setb=card.querySelector('[data-sma="set"]');
+  if(setb)setb.onclick=function(){closeLauncher();try{openApp('set')}catch(e){}};
+  card.querySelectorAll('[data-lg]').forEach(function(a2){a2.onclick=function(e){
+   e.preventDefault();var g=a2.getAttribute('data-lg');closeLauncher();try{openLegal(g)}catch(e){}}});
+  var filter=function(){
+   var v=(q.value||'').trim().toLowerCase(),shown=0;
+   card.querySelectorAll('[data-la]').forEach(function(b){
+    var hit=!v||(b.getAttribute('aria-label')||'').toLowerCase().indexOf(v)>=0;
+    b.style.display=hit?'':'none';if(hit)shown++});
+   if(none)none.hidden=shown>0;
+   if(wrap)wrap.classList.toggle('more',wrap.scrollHeight>wrap.clientHeight+4)};
+  q.addEventListener('input',filter);
+  q.addEventListener('keydown',function(e){
+   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeLauncher();return}
+   if(e.key==='Enter'){var first=card.querySelector('[data-la]:not([style*="none"])');if(first)first.click()}});
+  document.body.classList.add('smopen');
+  setTimeout(function(){try{q.focus()}catch(e){}},30);
+  requestAnimationFrame(function(){try{filter()}catch(e){}});
+ }catch(e){try{window.__smErr=String((e&&e.stack)||e)}catch(_){}}}
 /* the old buildLauncher (a second launcher with its own power row) was deleted here: the palette further
    down is the launcher, and nothing called this one. */
 /* the phone home grid: at a phone width the desktop had nothing on it but wallpaper, which reads as a
@@ -13376,16 +13438,23 @@ html[data-ui="mix"] #mdock{background:var(--ly-band,linear-gradient(180deg,rgba(
 html[data-ui="windows"] .win{border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.42)}
 html[data-ui="windows"] .tb,html[data-ui="windows"] .sh{height:32px;min-height:32px;padding-inline:10px 0;gap:8px}
 html[data-ui="windows"] .dots{order:99;margin-inline-start:auto;gap:0;align-self:stretch}
-/* position:relative, or the three glyphs anchor to the cluster instead of to their own buttons and all
-   three paint on top of each other: measured 2026-12-21, the windows frame showed one ✕ where the row
-   should read – □ ✕. The pseudo-elements carry inset:0 and need a positioned box to be inset into. */
-html[data-ui="windows"] .dot{position:relative;width:46px;height:32px;border-radius:0;background:none!important;box-shadow:none;order:0;color:var(--tx)}
-html[data-ui="windows"] .dot.m{order:1}html[data-ui="windows"] .dot.x{order:2}html[data-ui="windows"] .dot.c{order:3}
-html[data-ui="windows"] .dot::after{content:'';position:absolute;inset:0;background:none;border-radius:0;box-shadow:none}
-html[data-ui="windows"] .dot::before{content:'';position:absolute;inset:0}
-html[data-ui="windows"] .dot.m::after{content:'\2013'!important;display:grid!important;place-items:center;font:500 15px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
-html[data-ui="windows"] .dot.x::after{content:'\25A1'!important;display:grid!important;place-items:center;font:500 13px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
-html[data-ui="windows"] .dot.c::after{content:'\2715'!important;display:grid!important;place-items:center;font:500 14px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
+/* THREE FLEX BUTTONS, NOT THREE FLOATING PSEUDOS. The glyphs used to be ::after content with inset:0,
+   which needs a positioned box; when the box was not positioned they anchored to the cluster and all three
+   painted in one place - the windows frame showed one ✕ where the row should read – □ ✕. A flex row of
+   three buttons with the glyph laid out inside each cannot stack its children, which removes the class of
+   bug rather than this instance of it. The glyph is laid out inside its own button (static, not inset into
+   the cluster), so each of the three paints in its own cell. */
+html[data-ui="windows"] .dot,html[data-ui="linux"] .dot{display:flex;align-items:center;justify-content:center;
+ width:46px;height:32px;border-radius:0;background:none!important;box-shadow:none;order:0;color:var(--tx)}
+html[data-ui="windows"] .dot.m,html[data-ui="linux"] .dot.m{order:1}
+html[data-ui="windows"] .dot.x,html[data-ui="linux"] .dot.x{order:2}
+html[data-ui="windows"] .dot.c,html[data-ui="linux"] .dot.c{order:3}
+html[data-ui="windows"] .dot::after,html[data-ui="linux"] .dot::after{position:static!important;inset:auto!important;
+ background:none!important;border-radius:0!important;box-shadow:none!important;display:block!important;content:''}
+html[data-ui="windows"] .dot::before,html[data-ui="linux"] .dot::before{content:none!important}
+html[data-ui="windows"] .dot.m::after,html[data-ui="linux"] .dot.m::after{content:'\2013'!important;font:500 15px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
+html[data-ui="windows"] .dot.x::after,html[data-ui="linux"] .dot.x::after{content:'\25A1'!important;font:500 13px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
+html[data-ui="windows"] .dot.c::after,html[data-ui="linux"] .dot.c::after{content:'\2715'!important;font:500 14px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
 html[data-ui="windows"] .dot:hover{background:var(--chip-bg)!important}
 html[data-ui="windows"] .dot.c:hover{background:var(--bad)!important;color:#fff}
 /* A Windows desktop is a full-width taskbar on the bottom edge with the start control inside it -
@@ -13987,5 +14056,17 @@ html:not(.light)[data-look="mix"] .topbar{background:rgba(22,25,33,.9)!important
 html:not(.light)[data-look="mix"] .topbar .tsearch,html:not(.light)[data-look="mix"] .topbar input{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.14)!important;color:#e9edf6!important}
 html:not(.light)[data-look="mix"] .topbar svg{color:#dfe6f4!important}
 </style>
+<!-- The interface behaviours and icon packs. Every one of these files existed and none was linked, so
+     the Windows face had no Start menu, no two-line clock and no tray, macOS had no menus and no traffic
+     lights that answer a click, and every interface painted the same icons: the packs were never asked
+     for. Each file guards itself on data-ui / data-face, so loading all of them costs nothing on the
+     interface that is not showing. -->
+<script src="assets/ui-win.js"></script>
+<script src="assets/ui-macos.js"></script>
+<script src="assets/ui-gnome.js"></script>
+<script src="assets/ui-win-icons.js"></script>
+<script src="assets/ui-macos-icons.js"></script>
+<script src="assets/ui-gnome-icons.js"></script>
+<script src="assets/ui-android-icons.js"></script>
 </body>
 </html>

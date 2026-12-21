@@ -66,6 +66,24 @@ CHECK = r"""
      if(m){up=Math.max(0,parseFloat(m[3])/2-parseFloat(m[2])+parseFloat(m[4]||0))}}catch(e){}
    areaBottom=dr.top-up}}
   out.area=[Math.round(areaTop),Math.round(areaBottom)];
+  /* CHROME HANGS OFF NOTHING. Until 2026-12-21 this gate read the dock for one number, its painted top, and
+     never asked where its left edge was. The floating taskbar computed left:0 with translateX(-50%) on the
+     served v780 build and sat half off the left edge of the desktop - 175px of a 351px bar outside a 1600px
+     screen - and this gate reported 116 surfaces checked, 0 failing, because every element assertion below
+     runs on w.querySelectorAll, the inside of a window, and the only whole-page test was scrollWidth, which
+     left overflow cannot move. The chrome is measured here, at every size, in every app state. */
+  [['#tbar',document.querySelector('#tbar')],['#mdock',dock]].forEach(function(pair){
+   var e=pair[1];if(!e)return;
+   if(e.classList&&e.classList.contains('away'))return;
+   if(getComputedStyle(e).opacity==='0')return;
+   var q=e.getBoundingClientRect();
+   if(!q.width||!q.height)return;
+   if(hidden(e))return;
+   if(q.left<-1)out.viol.push([pair[0]+' hangs off the left edge',Math.round(q.left),0]);
+   if(q.right>innerWidth+1)out.viol.push([pair[0]+' hangs off the right edge',Math.round(q.right-innerWidth),0]);
+   if(q.top<-1)out.viol.push([pair[0]+' hangs off the top edge',Math.round(q.top),0]);
+   if(q.bottom>innerHeight+1)out.viol.push([pair[0]+' hangs off the bottom edge',Math.round(q.bottom-innerHeight),0]);
+  });
   var b=w.querySelector('.wb');
   if(b&&b.scrollWidth-b.clientWidth>1)out.viol.push(['window body scrolls sideways',0,b.scrollWidth-b.clientWidth]);
   /* VERTICAL CLIPPING, the half this gate never asked about. Until 2026-12-20 every assertion here was

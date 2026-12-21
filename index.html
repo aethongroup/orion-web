@@ -1866,6 +1866,29 @@ body.wx11 .win .tb .tt{order:2;flex:0 0 auto;margin-inline-start:6px;margin-inli
    (renderProduct), where it sits after the name. The program's own page then starts directly under the
    strip instead of 44px further down. */
 body.wx11 .win .pbarh{display:none}
+/* HE SAID THE STRIP OUTSIDE GOES: "خلي الخروج والحاجات دي جوة التطبيقات نفسها من غير ما تعمل شريط برة".
+   A window that carries a product frame draws no shell strip at all - the frame starts at the window's
+   top edge and the app's own header is the first thing in the window. The shell keeps its strip for its
+   own windows (Files, Settings, Notes), which the shell draws and which have their own headers. */
+body.wx11 .win.hasfr .tb{display:none}
+body.wx11 .win.hasfr .pfr{top:0;height:100%}
+body.wx11 .win.hasfr .pload{inset:0}
+/* THE FALLBACK, AND WHY IT EXISTS. An app that does not draw its own controls yet (FORGE and CORTEX have
+   no header at all) would be a window nobody can close, and that is worse than a bar. So the same three
+   controls and the menu float at the window's top-left with ZERO layout height: they take no space, the
+   app's content still starts at the top edge, and they are removed the moment the app says it draws its
+   own. They are a floor, not the design. */
+body.wx11 .win.hasfr .wctl{position:absolute;left:0;top:0;height:0;display:flex;align-items:flex-start;gap:6px;
+ padding:7px 9px;z-index:6;pointer-events:none}
+body.wx11 .win.hasfr .wctl>*{pointer-events:auto}
+body.wx11 .win.hasfr .wctl .dot{border-radius:50%;flex:0 0 auto;
+ box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.75),0 1px 2px rgba(0,0,0,.25)}
+body.wx11 .win.hasfr .wctl .dot.c{width:18px;height:18px;background:radial-gradient(circle at 35% 30%,#ff8ae0,#ff2fb8 55%,#a3127a)}
+body.wx11 .win.hasfr .wctl .dot.m{width:16px;height:16px;background:radial-gradient(circle at 35% 30%,#8ff6ff,#2fd8f0 55%,#0d8fa3)}
+body.wx11 .win.hasfr .wctl .dot.x{width:14px;height:14px;background:radial-gradient(circle at 35% 30%,#f2ff8a,#d6f02f 55%,#8fa30d)}
+body.wx11 .win.hasfr .wctl .wcm{border-radius:7px;padding:2px 5px;line-height:1;
+ background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.05));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.18);color:#fff}
 body.wx11 .win .tb .pmenu{order:3;margin-inline-start:6px;flex:0 0 auto}
 /* the menu button joins the same family as the controls: the same gloss as a small chip, in the strip's
    ink, so it belongs to them without adding a fourth colour to a three-colour set */
@@ -6652,6 +6675,9 @@ function renderProduct(w){const p=prodById(w.opts.pid);if(!p){
  /* THE PRODUCT ROW'S ONE CONTROL MOVES INTO THE WINDOW'S STRIP. The row itself is hidden by the window
     top's own rule, and a row does not get deleted by dropping what was on it, so the menu comes with it. */
  winMenuPlace(w);
+ /* The window carries an app, so the shell draws no strip for it (see body.wx11 .win.hasfr). The three
+    controls and the menu float here with zero layout height until the app draws its own. */
+ try{w.el.classList.add('hasfr');winCtlBuild(w)}catch(e){}
  const mo=$('#pmo',w.el),ml=$('#pml',w.el);
  const closeMenu=()=>{if(ml)ml.hidden=true;if(mo)mo.setAttribute('aria-expanded','false')};
  if(mo&&ml){
@@ -8771,6 +8797,44 @@ function winTopStyle(){try{document.body.classList.add('wx11')}catch(e){}
  try{if(typeof WINS!=='undefined')WINS.forEach(function(w){try{winMenuPlace(w)}catch(e){}})}catch(e){}}
 /* Which bar holds the page menu, for the look that is on now. Idempotent: it moves nothing when the menu
    is already where it belongs, so it is safe to call on every render and on every look change. */
+/* THE CONTROLS A FRAMED WINDOW KEEPS UNTIL ITS APP DRAWS THEM.
+   He asked for the close and the rest to live inside the applications rather than on a strip the shell
+   draws. An app can do that through the window protocol below; until it does, this cluster is the floor -
+   zero layout height at the window's top-left, so the app's content still starts at the window's top edge
+   and nothing is reserved for a bar. It is not the design; it is what keeps a window closable. */
+function winCtlBuild(w){try{
+ if(!w||!w.el||w.el.querySelector('.wctl'))return;
+ var box=document.createElement('div');box.className='wctl';
+ var mk=function(cls,label,fn){var b=document.createElement('button');b.className='dot '+cls;b.setAttribute('aria-label',label);
+  b.onclick=function(e){e.stopPropagation();e.preventDefault();try{fn()}catch(err){}};box.appendChild(b);return b};
+ mk('c','Close window',function(){closeWin(w)});
+ mk('m','Minimise window',function(){minimize(w)});
+ mk('x','Maximise or restore',function(){toggleMax(w)});
+ w.el.appendChild(box);
+}catch(e){}}
+/* THE WINDOW PROTOCOL. A framed app draws its own controls, so it has to be able to ask for the four
+   things a title bar does. Same source check as the accent channel: only the frame that belongs to this
+   window is heard, and an app that has drawn its own controls can drop the shell's fallback with
+   'controls:own'. */
+window.addEventListener('message',function(e){
+ if(!e||!e.data||e.data.type!=='orion:window')return;
+ var w=null;try{w=WINS.filter(function(x){var f=x.el.querySelector('.pfr');return f&&f.contentWindow===e.source})[0]}catch(err){}
+ if(!w)return;
+ var a=String(e.data.action||'');
+ if(a==='controls'){try{if(e.data.own){var c=w.el.querySelector('.wctl');if(c)c.remove()}}catch(err){}return}
+ if(a==='close'){closeWin(w);return}
+ if(a==='minimise'||a==='minimize'){minimize(w);return}
+ if(a==='maximise'||a==='maximize'){toggleMax(w);return}
+ if(a==='drag'){
+  /* The app's own header is the handle now: it sends the pointer deltas it sees, and the window follows.
+     The clamps are the same ones the shell's own drag uses, so a window dragged from inside an app cannot
+     be lost off the screen or above the top edge. */
+  var B=bounds(),dx=Number(e.data.dx)||0,dy=Number(e.data.dy)||0;
+  if(w.max||w.snap){Object.assign(w,w.prev);w.max=false;if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);w.el.classList.remove('maxd')}
+  w.x=Math.max(-w.w+90,Math.min(B.W-90,w.x+dx));
+  w.y=Math.max(winTopMin(B),Math.min(Math.max(winTopMin(B),w.h<=B.bot-B.top+30?B.bot-w.h:B.bot-24),w.y+dy));
+  place(w);return}
+});
 function winMenuPlace(w){
  /* Returns a short status instead of nothing: a placement that silently does not happen is the same
     class of defect as the menu that armed a snap, and both were invisible until something asked. */
@@ -8781,7 +8845,8 @@ function winMenuPlace(w){
   if(!pb)return 'no-pbarh';
   var pm=w.el.querySelector('.pmenu')||pb.querySelector('.pmenu');
   if(!pm)return 'no-menu';
-  var want=document.body.classList.contains('wx11')?tb:pb;
+  var ctl=w.el.querySelector('.wctl');
+ var want=ctl?ctl:(document.body.classList.contains('wx11')?tb:pb);
   if(pm.parentElement!==want)want.appendChild(pm);
   return 'in-'+(pm.parentElement===tb?'strip':'bar');
  }catch(e){return 'ERR '+e}}

@@ -6229,11 +6229,46 @@ const markImg=id=>'<img src="'+MARKS[id]+'" alt="" style="width:100%;height:100%
    picks an accent inside the program sees the strip follow), 2. the dominant saturated colour of the
    program's own mark, sampled once and cached per program, 3. the shell accent for a program with no
    mark at all. No product is named in this block: a program added tomorrow opens with its own strip. */
-function winAccentInk(rgb){var a=String(rgb).split(',').map(Number);
+/* The label on the strip is chosen by contrast, not by preference, and the strip gives way when it has
+   to. Black and white are both measured against the strip's colour; the better of the two is used. If
+   even that is under 4.5:1 the strip itself is darkened, by exactly as much as white needs to clear the
+   floor, and the label goes white. The floor is not decoration: with a free choice of black or white the
+   worst a colour can do is 4.35:1 (near L=0.19, where the two meet), so a rule that never darkens can
+   leave a label just under the readable floor on an accent someone picked on purpose. Darkening is the
+   only lever that always works: white ink on black is 21:1, so every colour can be made to clear 4.5.
+   The colour the program declared is kept in --winac-src, so nothing has to guess what it was. */
+var WINAC_FLOOR=4.5;
+function winAccentPair(rgb){
+ var a=String(rgb).split(',').map(Number),r=a[0]||0,g=a[1]||0,b=a[2]||0;
  var lin=function(c){c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4)};
- var L=0.2126*lin(a[0]||0)+0.7152*lin(a[1]||0)+0.0722*lin(a[2]||0);
- return (1.05/(L+0.05))>=(L+0.05)/0.05?'255,255,255':'16,16,16'}
-function winAccentSet(w,rgb){try{w.el.style.setProperty('--winac',rgb);w.el.style.setProperty('--winac-ink',winAccentInk(rgb))}catch(e){}}
+ var lum=function(R,G,B){return 0.2126*lin(R)+0.7152*lin(G)+0.0722*lin(B)};
+ var ratio=function(l1,l2){var hi=Math.max(l1,l2),lo=Math.min(l1,l2);return (hi+0.05)/(lo+0.05)};
+ /* The ink colours are the two the stylesheet actually paints, 16,16,16 and 255,255,255 - not pure
+    black and white. Measuring against 0 instead of 16 overstates the dark ink by a tenth of a point,
+    which is exactly the margin that put a label at 4.20 on a strip the rule had called 4.64. */
+ var L=lum(r,g,b),INK_DARK=lum(16,16,16),INK_LIGHT=lum(255,255,255);
+ var cb=ratio(L,INK_DARK),cw=ratio(L,INK_LIGHT);
+ var out={bg:[r,g,b],ink:cw>cb?'255,255,255':'16,16,16',ratio:Math.max(cb,cw),darkened:false};
+ if(out.ratio<WINAC_FLOOR){
+  /* lum(k*c) falls as k falls, so a bisection on k finds the first darkening that clears the floor with
+     white ink. Twenty steps put it inside a thousandth of the colour it started from. */
+  var lo=0,hi=1;
+  for(var i=0;i<20;i++){var m=(lo+hi)/2;if(ratio(lum(r*m,g*m,b*m),INK_LIGHT)>=WINAC_FLOOR)lo=m;else hi=m}
+  var k=lo;
+  out.bg=[Math.round(r*k),Math.round(g*k),Math.round(b*k)];out.ink='255,255,255';out.darkened=true;
+  out.ratio=ratio(lum(out.bg[0],out.bg[1],out.bg[2]),INK_LIGHT);
+  /* Rounding the channels after the bisection can land a hundredth under the floor - 4.49 on
+     105,125,145 - so step down until the colour that is actually painted clears it. */
+  while(out.ratio<WINAC_FLOOR&&(out.bg[0]>0||out.bg[1]>0||out.bg[2]>0)){
+   out.bg=[Math.max(0,out.bg[0]-1),Math.max(0,out.bg[1]-1),Math.max(0,out.bg[2]-1)];
+   out.ratio=ratio(lum(out.bg[0],out.bg[1],out.bg[2]),INK_LIGHT);}
+ }
+ return out}
+function winAccentInk(rgb){return winAccentPair(rgb).ink}
+function winAccentSet(w,rgb){try{var p=winAccentPair(rgb);
+ w.el.style.setProperty('--winac-src',rgb);
+ w.el.style.setProperty('--winac',p.bg.join(','));
+ w.el.style.setProperty('--winac-ink',p.ink)}catch(e){}}
 function winAccentOf(w){return (w.opts&&w.opts.pid)?w.opts.pid:w.app}
 function winMark(w){var mk=w.el&&w.el.querySelector('.wmk');if(!mk||mk.firstChild)return;
  var pid=w.opts&&w.opts.pid;
@@ -6615,7 +6650,7 @@ function renderProduct(w){const p=prodById(w.opts.pid);if(!p){
  $('#pob',w.el).onclick=()=>{closeMenu();openExternal(p.url)};$('#prl',w.el).onclick=()=>{closeMenu();fr.src=p.url};
  /* THE PRODUCT ROW'S ONE CONTROL MOVES INTO THE WINDOW'S STRIP. The row itself is hidden by the window
     top's own rule, and a row does not get deleted by dropping what was on it, so the menu comes with it. */
- try{var _tbx=w.el.querySelector('.tb'),_pm=b.querySelector('.pbarh .pmenu');if(_tbx&&_pm)_tbx.appendChild(_pm)}catch(e){}
+ winMenuPlace(w);
  const mo=$('#pmo',w.el),ml=$('#pml',w.el);
  const closeMenu=()=>{if(ml)ml.hidden=true;if(mo)mo.setAttribute('aria-expanded','false')};
  if(mo&&ml){
@@ -8728,7 +8763,27 @@ function applyRunStyle(){document.body.dataset.run=String((+mx('rstyle'))||1)}
    the appearance pane has no row for the window top: the two rows that look like one are the taskbar skin
    and the window interior, and the interior row sets the content layout, not the top. If he ever asks for a
    chooser, that row gets built with all eleven values in it. Do not re-derive this. */
-function winTopStyle(){try{document.body.classList.add('wx11')}catch(e){}}
+function winTopStyle(){try{document.body.classList.add('wx11')}catch(e){}
+ /* The page menu has one home per look: inside the strip when the strip carries the window top, and back
+    on its own page bar when it does not. It is a DOM move, not a CSS rule, so the look changing has to
+    re-place it - a look that hides the bar the menu was on would take the menu with it. */
+ try{if(typeof WINS!=='undefined')WINS.forEach(function(w){try{winMenuPlace(w)}catch(e){}})}catch(e){}}
+/* Which bar holds the page menu, for the look that is on now. Idempotent: it moves nothing when the menu
+   is already where it belongs, so it is safe to call on every render and on every look change. */
+function winMenuPlace(w){
+ /* Returns a short status instead of nothing: a placement that silently does not happen is the same
+    class of defect as the menu that armed a snap, and both were invisible until something asked. */
+ try{
+  if(!w||!w.el)return 'no-window';
+  var tb=w.el.querySelector('.tb'),pb=w.body&&w.body.querySelector('.pbarh');
+  if(!tb)return 'no-tb';
+  if(!pb)return 'no-pbarh';
+  var pm=w.el.querySelector('.pmenu')||pb.querySelector('.pmenu');
+  if(!pm)return 'no-menu';
+  var want=document.body.classList.contains('wx11')?tb:pb;
+  if(pm.parentElement!==want)want.appendChild(pm);
+  return 'in-'+(pm.parentElement===tb?'strip':'bar');
+ }catch(e){return 'ERR '+e}}
 function dockStyle(n){document.body.className=document.body.className.replace(/\bdk\d+\b/g,'').trim();document.body.classList.add('dk'+(n||1));winTopStyle()}
 window.dockStyle=dockStyle;
 function renderDock(){const d=$('#mdock');if(!d)return;dockStyle(mx('dstyle')||1);

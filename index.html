@@ -6432,8 +6432,16 @@ function uiName(id){
  /* Names, not numbers: he picks by number, and the twelve below still carry 1..12, so a "2 Floating" over a
     "2 Shelf" would be the same number meaning two things three lines apart. His own words are the names. */
  var ar=isAr();var nm=ar?p[2]:p[1];return ['',nm,(ar?'':'Look: ')+nm]}
-function setUI(id){if(UIS.indexOf(id)<0)return;S.settings.ui=id;save();themeFx();applyUI()}
-function applyUI(){var v=S.settings.ui||'layers';document.documentElement.setAttribute('data-ui',UIS.indexOf(v)<0?'layers':v);try{uiBars()}catch(e){}try{uiMenuLift.dirty=1;uiMenuLift()}catch(e){}/* A window already open when the look changes must move with it: under Layers its tab needs the gap that
+/* the same seven as applyUI: the three look tiles never reached the shell because this guard dropped them
+   before the value was ever stored, which is why 6, 2 and the mix all drew layers */
+function setUI(id){if(UIS.indexOf(id)<0&&!/^(layers|float|mix)$/.test(id))return;S.settings.ui=id;save();themeFx();applyUI()}
+/* THE SEVEN, NOT THE FOUR. UIS lists the four platforms because that is what the appearance pane's first
+   group draws from, but the pane also offers the three looks - 6 الطبقات, 2 العائم and the mix of the two -
+   and this line accepted only the four, so all three fell back to 'layers' and the three tiles drew the same
+   interface. The head script that applies the stored value at boot has always accepted all three
+   (/^(layers|float|mix)$/), so the two disagreed and the runtime one won: measured 2026-12-21, setUI('float')
+   and setUI('mix') both left data-ui at 'layers', with 10 and 24 CSS rules waiting for values nothing set. */
+function applyUI(){var v=S.settings.ui||'layers';document.documentElement.setAttribute('data-ui',(UIS.indexOf(v)>=0||/^(layers|float|mix)$/.test(v))?v:'layers');try{uiBars()}catch(e){}try{uiMenuLift.dirty=1;uiMenuLift()}catch(e){}/* A window already open when the look changes must move with it: under Layers its tab needs the gap that
    the other six do not, and a window left where the last look put it would keep its controls under the bar. */
 try{const B=bounds();(window.WINS||[]).forEach(function(w){if(w.max){w.y=winTopMin(B);w.w=B.right!==undefined?B.right-B.left:B.W;w.h=B.bot-w.y;w.x=B.left||0}place(w)})}catch(e){}}
 /* Where each system puts the clock. macOS and Windows keep it at the trailing edge; a GNOME top bar keeps it

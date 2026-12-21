@@ -1,145 +1,6 @@
 {
  "stamps": [
   {
-   "n": 583,
-   "build": "a70e57be9b81",
-   "by": "deploy",
-   "at": "2026-12-16T05:49:52.912Z",
-   "files": [
-    "boot.html",
-    "build.json",
-    "index.html",
-    "manifest-files.json",
-    "motion.html",
-    "opening.html",
-    "tools/build-stamps.json",
-    "version.json"
-   ],
-   "hashes": {
-    "boot.html": "422c2509eff24f2d6c79cd2f600254f0b41b4387",
-    "build.json": "75195639d0796c8cb4fdce72c4838ebfb332bdce",
-    "index.html": "e1c1b6ea2135946ea20d98634a0c433d170486f4",
-    "manifest-files.json": "213d59841c45690d6b7ee1c6c661e3e2c2315be1",
-    "motion.html": "b05bbbb9e914db598f27a674fc757049854af7af",
-    "opening.html": "e703a0f2bd6c4ff23356bcb9b17358334bead6a9",
-    "version.json": "9d10c2cd38bce2a6b6da5f5e5d7ed3fd3dcf2999"
-   }
-  },
-  {
-   "n": 584,
-   "build": "0714739c0001",
-   "by": "deploy",
-   "at": "2026-12-16T08:31:32.510Z",
-   "files": [
-    "boot.html",
-    "build.json",
-    "index.html",
-    "manifest-files.json",
-    "motion.html",
-    "opening.html",
-    "sw.js",
-    "tools/build-stamps.json",
-    "version.json"
-   ],
-   "hashes": {
-    "boot.html": "3181ee2311b6f28f6adc98e4d4baeeb47691f13c",
-    "build.json": "94c6877b0758b0eea5b57c44e8c9ad351721ea98",
-    "index.html": "ff04285c36a552028753aefe3f76da78c56211ca",
-    "manifest-files.json": "f5b3c1ee10fbbaf09107c8c7e24cf8139bf2a329",
-    "motion.html": "d196754292db58a9c84e56ada8e3202a0575ceae",
-    "opening.html": "13a35f6340726dfd262e3fb1d9019e56bc209db8",
-    "sw.js": "ea41d2d0ff2ea3ec750be3b8443dcef3e1bbbc81",
-    "version.json": "437b8c663b5e9d553195687c8189f20dd19635bf"
-   }
-  },
-  {
-   "n": 585,
-   "build": "6754c7da5025",
-   "by": "deploy",
-   "at": "2026-12-16T09:06:23.619Z",
-   "files": [
-    "boot.html",
-    "build.json",
-    "index.html",
-    "manifest-files.json",
-    "motion.html",
-    "opening.html",
-    "sw.js",
-    "tools/build-stamps.json",
-    "version.json"
-   ],
-   "hashes": {
-    "boot.html": "279219b44e13772277b4fd4fe79af0eca3978ac5",
-    "build.json": "3391e500275ba1e08b1b0018c29cf86e97e808ea",
-    "index.html": "9b3d67d96919da105cb098aafd51af118f0687e8",
-    "manifest-files.json": "01662350d0ea0fce2cc063aad04107c028298ae5",
-    "motion.html": "c9d32a9a1eb08863f0b0b7637f12cd732c9ca2a0",
-    "opening.html": "e368b2fd55e3b4892c583543ee60c2fe56f84fac",
-    "sw.js": "17f53bed9cf0f513bf84abdfce1b5fcf969aef70",
-    "version.json": "a004ebc7c65b1ee3cb5173e82026829954c14441"
-   }
-  },
-  {
-   "n": 586,
-   "build": "89579f33e0e6",
-   "by": "deploy",
-   "at": "2026-12-16T09:12:50.114Z",
-   "files": [
-    "boot.html",
-    "build.json",
-    "index.html",
-    "manifest-files.json",
-    "motion.html",
-    "opening.html",
-    "sw.js",
-    "tools/build-stamps.json",
-    "version.json"
-   ],
-   "hashes": {
-    "boot.html": "ec43f47146134f510b5512d2c10dbc7d44d789de",
-    "build.json": "b40e2371d8f6042c95cc6b6c1b0381aba42e752b",
-    "index.html": "97b6408d6194b049973d95e2523f27bf2fa2117b",
-    "manifest-files.json": "485f986be56fb5873f2f7742baeef67a507ab210",
-    "motion.html": "5cdcbd54c45759dd6a696d776e230ece884b4489",
-    "opening.html": "4269096e8c134ae8440e0c4ca8c23de56c4e5f8a",
-    "sw.js": "aed5076ea34d811fb3d45ceabcafe02829ef9556",
-    "version.json": "78700639f7a7ef14f80c3a6dbc40e3035cdf065e"
-   }
-  },
-  {
-   "n": 587,
-   "build": "a6ab2de9858f",
-   "by": "deploy",
-   "at": "2026-12-16T09:24:30.810Z",
-   "files": [
-    "boot.html",
-    "build.json",
-    "index.html",
-    "manifest-files.json",
-    "motion.html",
-    "opening.html",
-    "sw.js",
-    "tools/build-stamps.json",
-    "version.json"
-   ],
-   "hashes": {
-    "boot.html": "358ffae2f3e340095294a44176c444189828aeec",
-    "build.json": "4b51e3af3b7958e68e1c048a5add22d16718f41f",
-    "index.html": "b7f9ac1b4f7b6b394673a97907e5a0e7801f6266",
-    "manifest-files.json": "5ae8b61646e281985ea59d4fad3715c5e59761a8",
-    "motion.html": "29cd325fbc3ce9660c17c575e3b3bdc498ad5a7a",
-    "opening.html": "f11bf924d05fcbee85acf248912efb5bf501193e",
-    "sw.js": "703c9507b5e996cef47ac20e733bb14938d4695a",
-    "version.json": "e548812d1473cbf5e1368093ff811a548b1edf13"
-   }
-  },
-  {
-   "n": 588,
-   "build": "6bcc6da8c3dd",
-   "by": "deploy",
-   "at": "2026-12-16T09:32:55.472Z"
-  },
-  {
    "n": 589,
    "build": "03f396bd1455",
    "by": "deploy",
@@ -1708,9 +1569,60 @@
    "n": 781,
    "build": "584829c9f099",
    "version": "0.5.36",
+   "by": "deploy",
+   "evidence": "deployment 71935f1d-4444-4c7f-91a2-833e025ed75e from run 50732019139 at commit a7805f684356, read from the host",
+   "at": "2026-12-21T04:59:50.260Z",
+   "proved_at": "2026-12-21T05:30:15.533Z"
+  },
+  {
+   "n": 782,
+   "build": "743c6ae2054a",
+   "version": "0.5.37",
+   "by": "deploy",
+   "evidence": "deployment 378e7387-090d-4bb7-a707-eecfa0dd4d3a from run 50736208659 at commit dd3e6e27d952, read from the host",
+   "at": "2026-12-21T05:33:57.449Z",
+   "proved_at": "2026-12-21T05:48:51.208Z"
+  },
+  {
+   "n": 783,
+   "build": "228d2d2c956b",
+   "version": "0.5.38",
    "by": "local",
    "evidence": "local run, not deployed",
-   "at": "2026-12-21T04:59:50.260Z"
+   "at": "2026-12-21T05:52:36.188Z"
+  },
+  {
+   "n": 784,
+   "build": "c9a21c2cd933",
+   "version": "0.5.39",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-21T06:26:22.218Z"
+  },
+  {
+   "n": 785,
+   "build": "2dc539929d5c",
+   "version": "0.5.40",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-21T06:28:36.596Z"
+  },
+  {
+   "n": 786,
+   "build": "78b2db677ef9",
+   "version": "0.5.41",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-21T06:35:58.899Z"
+  },
+  {
+   "n": 787,
+   "build": "af98b4754ca9",
+   "version": "0.5.42",
+   "by": "deploy",
+   "evidence": "deployment bdcb726c-71da-42de-9612-412b7315927e from run 50755183098 at commit 804909481442, read from the host",
+   "at": "2026-12-21T07:53:48.964Z",
+   "proved_at": "2026-12-21T08:11:54.292Z"
   }
  ]
 }

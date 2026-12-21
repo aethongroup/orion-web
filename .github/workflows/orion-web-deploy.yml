@@ -328,6 +328,11 @@ jobs:
         # changed. It reds against the old ship.sh and reds when one gate is moved out.
         run: bash tools/tests/ship-skip-gates.sh
 
+      - name: The clipping gate sees a dock that hangs off the screen
+        # 2026-12-21: v780 shipped the floating taskbar 175px off the left edge and check-clipping reported
+        # 116 surfaces, 0 failing - it measured the dock's top and never its left. This plants that exact
+        # shift in a copy of the tree and requires the gate to call it.
+        run: bash tools/tests/clipping-dock.sh
       - name: The silhouette gate names its renderer, refuses without it, and judges shape
         # On 2026-12-18 the gate printed one program's version while the check read another, and 192 rasters
         # came back red for a delegate twelve minor versions older than the pack's. The fix is only worth

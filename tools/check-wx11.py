@@ -79,6 +79,7 @@ MEASURE = r"""
  return JSON.stringify({
   app:w.app,pid:(w.opts&&w.opts.pid)||null,
   accent:(getComputedStyle(el).getPropertyValue('--winac')||'').trim(),
+  accentSrc:(getComputedStyle(el).getPropertyValue('--winac-src')||'').trim(),
   ink:(getComputedStyle(el).getPropertyValue('--winac-ink')||'').trim(),
   stripBg:cs.backgroundColor,stripH:Math.round(tr.height),
   labelColor:ts.color,labelSize:ts.fontSize,labelWeight:ts.fontWeight,
@@ -89,7 +90,18 @@ MEASURE = r"""
     return {h:Math.round(r.height),display:getComputedStyle(p).display}})(),
   frameTop:(function(){var f=el.querySelector('.pfr');return f?Math.round(f.getBoundingClientRect().top-wr.top):null})(),
   menuInStrip:!!tb.querySelector('.pmenu'),
+  menuInBar:(function(){var p=el.querySelector('.pbarh');return !!(p&&p.querySelector('.pmenu'))})(),
   menuRight:(function(){var p=tb.querySelector('.pmenu');return p?Math.round(wr.right-p.getBoundingClientRect().right):null})(),
+  /* THE ELEMENT INSIDE THE WRAPPER, measured rather than assumed. On 2026-12-21 this check read
+     `.pmenu` and called it the button: the wrapper was 34px and the button 28px, so "36px" and
+     "28px" were both true of different elements, and the 1px the button sat above the strip's top
+     edge was invisible until hover painted it. Naming the button is what makes the number mean the
+     control a person presses. */
+  menuBtn:(function(){var p=tb.querySelector('.pmenu'),b=p&&p.querySelector('.btn');if(!b)return null;
+    var r=b.getBoundingClientRect(),pr=p.getBoundingClientRect();
+    return {h:Math.round(r.height),tag:b.tagName,
+      inStrip:(r.top>=tr.top-0.5&&r.bottom<=tr.bottom+0.5),
+      inWrapper:(r.top>=pr.top-0.5&&r.bottom<=pr.bottom+0.5)}})(),
   win:[Math.round(wr.left),Math.round(wr.top),Math.round(wr.width),Math.round(wr.height)]
  });
 })()
@@ -108,6 +120,22 @@ GEOM = r"""
  var pr=pm?pm.getBoundingClientRect():null,wr=el.getBoundingClientRect();
  return JSON.stringify({x:w.x,y:w.y,max:!!w.max,snap:w.snap||null,
   bandEnd:B.top-4+10,menu:pr?[pr.left,pr.top,pr.width,pr.height]:null,winTop:wr.top});
+})()
+"""
+
+# What the shell DECIDED for the strip, read from the variables it set. The painted colour lags behind
+# the decision by a .35s transition, so a cycle that measured the paint paired one colour with another
+# colour's ink twice in five runs. The decision is the thing the rule owns; the paint is asserted once,
+# separately, so "the CSS follows the variable" still has to be true.
+DECIDE = r"""
+(function(){
+ var w=WINS.filter(function(x){return x.el.offsetParent!==null})[0];
+ if(!w)return JSON.stringify({error:'no open window'});
+ var cs=getComputedStyle(w.el);
+ return JSON.stringify({bg:(cs.getPropertyValue('--winac')||'').trim(),
+  ink:(cs.getPropertyValue('--winac-ink')||'').trim(),
+  src:(cs.getPropertyValue('--winac-src')||'').trim(),
+  painted:getComputedStyle(w.el.querySelector('.tb')).backgroundColor});
 })()
 """
 
@@ -144,6 +172,37 @@ def main():
 
     fails, checks = 0, 0
 
+    def wait_measure(pred, timeout=3.0):
+        """Poll the page until pred(measurement) holds, or give up.
+
+        A reading taken at a fixed delay is a race: the strip has a .35s background transition, and a send
+        that has not been applied yet returns the previous colour - which reads as "the channel is dead"
+        when it is only slow. So wait for the state instead of guessing how long it takes.
+        """
+        end = time.time() + timeout
+        last = None
+        while time.time() < end:
+            last = json.loads(c.js(MEASURE))
+            if pred(last):
+                return last
+            time.sleep(0.2)
+        return last
+
+    def settle(timeout=3.5):
+        """Read until two consecutive measurements agree, then return that reading.
+
+        The strip has a .35s background transition, so a single reading can land mid-fade and pair one
+        colour with another colour's ink - which measures a state nobody ever sees. Waiting for the
+        value to stop moving is the only wait that is right for a colour that may also be darkened."""
+        prev, m, end = None, None, time.time() + timeout
+        while time.time() < end:
+            m = json.loads(c.js(MEASURE))
+            if m.get('stripBg') == prev:
+                return m
+            prev = m.get('stripBg')
+            time.sleep(0.25)
+        return m
+
     def want(name, ok, detail):
         nonlocal fails, checks
         checks += 1
@@ -157,6 +216,10 @@ def main():
             try:
                 c.viewport(1440, 900, dpr=1, mobile=False)
                 c.cmd('Network.enable')
+                # A cached page is a page from an earlier run: the light theme measured a 44px default top
+                # that the tree does not have, because the browser had kept the previous copy. The gate
+                # measures the tree on disk, so it refuses to read anything it has read before.
+                c.cmd('Network.setCacheDisabled', {'cacheDisabled': True})
                 c.cmd('Network.setBypassServiceWorker', {'bypass': True})
                 c.goto(base % theme, wait=5.0)
                 c.js("try{openApp('prod',{pid:'sentrix'})}catch(e){}")
@@ -181,9 +244,14 @@ def main():
                 want('%s strip paints the accent' % tag, m['accent'] != '',
                      'no --winac on the window, so the strip has nothing of the program in it')
                 if m['accent']:
-                    want('%s strip colour is the accent' % tag,
-                         parse_rgb(m['accent'].replace(' ', ',')) == bg,
-                         'strip %s vs accent %s' % (m['stripBg'], m['accent']))
+                    # The strip is the program's colour, or that colour darkened by only as much as the
+                    # ink floor needed - never a colour nobody asked for. Darkening is one-way: each
+                    # channel can only fall, so a strip that is not equal must be a darker version.
+                    src = m.get('accentSrc') or m['accent']
+                    srcrgb = parse_rgb(src.replace(' ', ','))
+                    want('%s strip is the accent, or that accent darkened' % tag,
+                         bg == srcrgb or all(b <= s for b, s in zip(bg, srcrgb)),
+                         'strip %s against the accent the program declared, %s' % (m['stripBg'], src))
 
                 # controls at the left end, mark and name at the right end
                 want('%s controls at the left end' % tag, m['dotsLeft'] <= EDGE,
@@ -204,6 +272,17 @@ def main():
                 if m['frameTop'] is not None:
                     want('%s the page starts under the strip' % tag, abs(m['frameTop'] - m['stripH']) <= 2,
                          'the program starts %dpx from the window top, the strip is %dpx' % (m['frameTop'], m['stripH']))
+                # The number has to belong to the control, not to the box around it. Both wants below
+                # refuse when the button cannot be found, so a renamed class cannot turn this green.
+                mb_ = m.get('menuBtn')
+                want('%s the menu button is the element measured, and it is 28px' % tag,
+                     bool(mb_) and mb_.get('tag') == 'BUTTON' and mb_.get('h') == 28,
+                     'the element inside .pmenu is %s at %spx, wanted a BUTTON at 28px'
+                     % ((mb_ or {}).get('tag'), (mb_ or {}).get('h')))
+                want('%s the menu button fits inside the strip it sits in' % tag,
+                     bool(mb_) and mb_.get('inStrip') and mb_.get('inWrapper'),
+                     'the button is inside the strip: %s, inside its wrapper: %s'
+                     % ((mb_ or {}).get('inStrip'), (mb_ or {}).get('inWrapper')))
                 want('%s the menu sits at the right end' % tag, m['menuRight'] is not None and m['menuRight'] <= EDGE,
                      'the menu ends %s px from the window\'s right edge' % (m['menuRight'],))
                 want('%s the menu survived the merge' % tag, m['menuInStrip'],
@@ -220,8 +299,7 @@ def main():
                 st = c.js(SEND % json.dumps('#12b981'))
                 want('%s accent channel' % tag, st == 'sent',
                      'could not send from the window frame: %s' % st)
-                time.sleep(0.6)
-                m2 = json.loads(c.js(MEASURE))
+                m2 = wait_measure(lambda m: parse_rgb(m['stripBg']) == (18, 185, 129))
                 want('%s strip follows the program' % tag,
                      parse_rgb(m2['stripBg']) == (18, 185, 129),
                      'after the program sent #12b981 the strip is %s' % m2['stripBg'])
@@ -258,6 +336,47 @@ def main():
                          % (my, geo['bandEnd'], after['max'], after['snap']))
                     c.js("(function(){var l=document.querySelector('#pml');if(l)l.hidden=true;return 1})()")
 
+                # THE WHOLE CYCLE, not the colour it happens to be on: IDENT moves through pink, dark
+                # red, green, blue, violet and grey, and the ink has to clear the floor on every one.
+                # A strip that cannot clear it with either black or white is darkened until it can, so
+                # this measures the ink the person actually reads, on the colour actually painted.
+                cycle = ['#e0709f', '#8c1d2c', '#12b981', '#2f6df6', '#7c4dff', '#8a8f98']
+                # and one that no choice of black or white can clear on its own, so the darkening branch
+                # is exercised rather than trusted: at 105,125,145 the best of the two is 4.35:1
+                needs_dark = '#697d91'
+                worst = None
+                for col in cycle:
+                    c.js(SEND % json.dumps(col))
+                    time.sleep(0.15)
+                    mc = json.loads(c.js(DECIDE))
+                    rb = parse_rgb(mc['bg'].replace(' ', ','))
+                    ri = parse_rgb((mc['ink'] or '').replace(' ', ','))
+                    rr = contrast(ri, rb)
+                    if worst is None or rr < worst[1]:
+                        worst = (col, rr, mc['bg'], mc['ink'], mc.get('src', ''))
+                    want('%s ink clears %.1f on %s' % (tag, MIN_CONTRAST, col), rr >= MIN_CONTRAST,
+                         'the shell chose ink %s on strip %s, which measures %.2f to 1' % (mc['ink'], mc['bg'], rr))
+                    want('%s the strip is painted with the colour the shell chose on %s' % (tag, col),
+                         parse_rgb(mc['painted']) == rb or settle() and parse_rgb(settle()['stripBg']) == rb,
+                         'the shell chose %s and the strip is painted %s' % (mc['bg'], mc['painted']))
+                if worst:
+                    print('  %s worst of the cycle: %s -> strip %s, ink %s, %.2f to 1 (declared %s)'
+                          % (tag, worst[0], worst[2], worst[3], worst[1], worst[4]))
+
+                # the branch that darkens the strip, driven rather than trusted
+                c.js(SEND % json.dumps(needs_dark))
+                time.sleep(0.15)
+                md = json.loads(c.js(DECIDE))
+                want('%s a colour neither ink can clear darkens the strip' % tag,
+                     parse_rgb(md['bg'].replace(' ', ',')) != parse_rgb(md['src'].replace(' ', ',')),
+                     'the strip stayed %s for %s, where black and white both measure under %.1f'
+                     % (md['bg'], needs_dark, MIN_CONTRAST))
+                rd = contrast(parse_rgb((md['ink'] or '').replace(' ', ',')), parse_rgb(md['bg'].replace(' ', ',')))
+                want('%s and the darkened strip still clears %.1f' % (tag, MIN_CONTRAST), rd >= MIN_CONTRAST,
+                     'after darkening, ink %s on strip %s measures %.2f to 1' % (md['ink'], md['bg'], rd))
+                c.js(SEND % json.dumps('#12b981'))
+                time.sleep(0.4)
+
                 # a colour in a shape the shell does not read must be refused, not guessed at
                 for bad in ('hsl(220 90% 60%)', '#12b98', 'blue'):
                     c.js(SEND % json.dumps(bad))
@@ -268,8 +387,15 @@ def main():
 
                 # and the class is what carries it: take it away and the old top is back
                 c.js("document.body.classList.remove('wx11')")
+                # the menu's home is a DOM move, not a CSS rule, so the look changing has to re-place it -
+                # the shell does that itself; the gate asks it to, the way a look change would
+                moved = c.js("(function(){var w=WINS.filter(function(x){return x.el.offsetParent!==null})[0];"
+                             "return JSON.stringify({cls:document.body.className,status:winMenuPlace(w)})})()")
                 time.sleep(0.6)
                 m3 = json.loads(c.js(MEASURE))
+                want('%s the menu goes back to its own bar with the look off' % tag, m3.get('menuInBar'),
+                     'with the look off the page menu is not on the page bar it belongs to (in strip: %s, move said %s)'
+                     % (m3.get('menuInStrip'), moved))
                 want('%s default top untouched' % tag,
                      m3['stripH'] == 38 and m3['stripBg'] == 'rgba(0, 0, 0, 0.18)' and m3['markDisplay'] == 'none',
                      'with the look off the strip is %dpx %s and the mark is %s'

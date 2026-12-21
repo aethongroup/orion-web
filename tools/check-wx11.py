@@ -204,6 +204,10 @@ HDR = r"""
  var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
  try{focus(w)}catch(e){}
  w.el.classList.remove('opening');w.el.style.animation='none';
+ /* every app is measured at its own default width, because a header's height depends on whether its
+    contents wrap, and a window that happened to open narrower would make the number say the wrong thing */
+ var dw=(typeof APPDEF!=='undefined'&&APPDEF[app]&&APPDEF[app].w)||w.w;
+ if(w.w!==dw){w.w=dw;place(w)}
  var el=w.el,wr=el.getBoundingClientRect(),h=el.querySelector('.apphdr'),ctl=el.querySelector('.wctl');
  if(!h)return JSON.stringify({error:'no header row'});
  if(!ctl)return JSON.stringify({error:'no control cluster'});
@@ -261,6 +265,26 @@ KEY = r"""
  var k=w.el.querySelector('[data-k="7"]');if(!k)return JSON.stringify({error:'no key'});
  var r=k.getBoundingClientRect();
  return JSON.stringify({x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)});
+})()
+"""
+
+UPBTN = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var b=w.el.querySelector('.apphdr #fu')||w.el.querySelector('#fu');
+ if(!b)return JSON.stringify({error:'no up button in the header'});
+ var r=b.getBoundingClientRect();
+ return JSON.stringify({x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)});
+})()
+"""
+
+PATHTXT = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var p=w.el.querySelector('.apphdr .path');
+ return JSON.stringify({path:p?p.textContent:null});
 })()
 """
 
@@ -487,34 +511,37 @@ def main():
                     sv = json.loads(c.js(SHOWN))
                     want('%s a press on a key is still a press' % theme, sv.get('shown') == '7',
                          'pressing 7 left the display reading %s' % sv.get('shown'))
-                    # a finger or a mouse wobbles 2px on the way down. That is a press, not a drag: the key
-                    # still types and the window does not move. Without the 4px threshold the wobble drags
-                    # the window two pixels and swallows the click, which is how a header that is also a
-                    # handle eats the controls that sit on it.
-                    # the close animates, and a single-instance app opened in the same tick finds the one that
-                    # is still closing and returns it, leaving no window: close, wait, then open
+                    # A finger or a mouse wobbles 2px on the way down. That is a press, not a drag: the
+                    # control still fires and the window does not move. The wobble has to land on a control
+                    # that sits IN a header, or it never reaches the drag path and the assertion cannot
+                    # fail - a wobble on a Calculator key proved nothing, which is why this one is Files'
+                    # up button, in the Files header, with the path above the list as the evidence.
                     c.js("try{WINS.slice().forEach(function(w){try{closeWin(w)}catch(e){}})}catch(e){}")
                     time.sleep(0.6)
-                    c.js("try{openApp('calc')}catch(e){}")
-                    time.sleep(0.9)
-                    k2 = json.loads(c.js(KEY))
-                    if k2.get('error'):
-                        want('%s/wobble' % theme, False, 'the second Calculator did not open: %s' % k2['error'])
+                    c.js("try{openApp('files')}catch(e){}")
+                    time.sleep(1.2)
+                    up = json.loads(c.js(UPBTN))
+                    if up.get('error'):
+                        want('%s/wobble' % theme, False, up['error'])
+                    path0 = json.loads(c.js(PATHTXT))
                     before = json.loads(c.js(POS))
-                    c.cmd('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': k2.get('x', 0), 'y': k2.get('y', 0),
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': up.get('x', 0), 'y': up.get('y', 0),
                                                        'button': 'left', 'clickCount': 1})
-                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': k2.get('x', 0) + 2, 'y': k2.get('y', 0) + 1,
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': up.get('x', 0) + 2, 'y': up.get('y', 0) + 1,
                                                        'button': 'left', 'buttons': 1})
-                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': k2.get('x', 0) + 2, 'y': k2.get('y', 0) + 1,
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': up.get('x', 0) + 2, 'y': up.get('y', 0) + 1,
                                                        'button': 'left', 'clickCount': 1})
-                    time.sleep(0.35)
-                    sv2 = json.loads(c.js(SHOWN))
+                    time.sleep(0.6)
+                    path1 = json.loads(c.js(PATHTXT))
                     after = json.loads(c.js(POS))
-                    want('%s a 2px wobble on a key is still a press' % theme, sv2.get('shown') == '7',
-                         'a press that moved 2px left the display reading %s' % sv2.get('shown'))
+                    want('%s a 2px wobble on a header control still fires it' % theme,
+                         path1.get('path') != path0.get('path'),
+                         'the up button was pressed with a 2px wobble and the path stayed %s' % path0.get('path'))
                     want('%s a 2px wobble does not move the window' % theme,
-                         abs((after.get('x') or 0) - (before.get('x') or 0)) <= 0,
-                         'a 2px wobble moved the window %s px' % ((after.get('x') or 0) - (before.get('x') or 0)))
+                         abs((after.get('x') or 0) - (before.get('x') or 0)) <= 0
+                         and abs((after.get('y') or 0) - (before.get('y') or 0)) <= 0,
+                         'a 2px wobble moved the window %s,%s'
+                         % ((after.get('x') or 0) - (before.get('x') or 0), (after.get('y') or 0) - (before.get('y') or 0)))
             finally:
                 c.close()
     finally:

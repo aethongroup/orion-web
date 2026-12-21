@@ -5629,7 +5629,10 @@ function fitWin(w){try{
  const el=w&&w.el;if(!el)return;
  const b=el.querySelector('.wb');if(!b)return;
  const r=el.getBoundingClientRect(),br=b.getBoundingClientRect();
- if(b.scrollHeight-br.height<=1)return;
+ /* a 1px residual is still a scroll: the clipping gate allows the window 2px more room than the body needs,
+    so a body that overflows by one pixel while the window could be taller is a sizing defect, and the
+    <=1 here is what let About report exactly that. Grow on any residual. */
+ if(b.scrollHeight-br.height<1)return;
  /* grow by the residual, not to the absolute content height: a body whose child is height:100% grows with
     the window, so "content + chrome" moves every time it is measured and the two never meet - measured on
     pdf at 1440x900, the window sat at 567px with 6px of overflow and a target of 575px that moved to 583 the
@@ -5717,8 +5720,11 @@ function openApp(id,opts){
         render, so a one-shot measurement at open time read an empty box and changed nothing. */
      const fit=()=>{
        try{
-         const tbH=Math.ceil($('.tb',el).getBoundingClientRect().height);
-         const need=Math.ceil(win.body.scrollHeight)+tbH;
+         /* the chrome above the body, whatever it is now: it used to be the strip, and since no window
+            draws a strip it is the window's own header. Measured as the difference rather than named, so a
+            window with a header and a window without one are both counted right. */
+         const chrome=Math.max(0,Math.round(el.getBoundingClientRect().height-win.body.getBoundingClientRect().height));
+         const need=Math.ceil(win.body.scrollHeight)+chrome;
          const cap=B.bot-B.top-8;
          if(need>win.h&&need<=cap){
            win.h=need;win.__baseH=need;
@@ -5838,7 +5844,7 @@ function dragInit(w){/* THE WINDOW IS DRAGGED BY ITS OWN HEADER, because the str
    the click that would follow a real drag is swallowed: the Editor's filename fills its header row and is a
    button, and a header that cannot be dragged because a button sits on it is the same defect as a bar that
    cannot be dragged because a control sits on it. */
- let s=null,moved=false,hd=null;
+ let s=null,moved=false,hd=null,pid=null;
  const handleFor=function(e){
   const t=e.target;if(!t||!t.closest)return null;
   const tb=$('.tb',w.el);if(tb&&tb.contains(t))return tb;
@@ -5848,15 +5854,17 @@ function dragInit(w){/* THE WINDOW IS DRAGGED BY ITS OWN HEADER, because the str
   const h=handleFor(e);if(!h)return;
   if(e.target.closest('.wctl,.dot,.pmenu,.rz,input,textarea,select,a'))return;
   if(e.pointerType==='touch'&&pinching)return;
-  hd=h;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y};moved=false;
-  try{w.el.setPointerCapture(e.pointerId)}catch(err){}});
+  /* no pointer capture on the press: a captured pointer retargets the click to the window, and the
+     control under the press never fires. Capture starts when the press becomes a drag, four pixels later. */
+  hd=h;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y};moved=false;pid=e.pointerId});
  w.el.addEventListener('pointermove',e=>{if(!s||pinching)return;
   if(!moved){if(Math.abs(e.clientX-s.px)+Math.abs(e.clientY-s.py)<4)return;moved=true;if(hd)hd.style.cursor='grabbing';
+   try{w.el.setPointerCapture(pid)}catch(err){}
    w.el.addEventListener('click',function(ev){ev.stopPropagation();ev.preventDefault()},{capture:true,once:true})}
   const B=bounds();if(w.max||w.snap){const rx=(e.clientX)/B.W;Object.assign(w,w.prev);w.max=false;if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);w.el.classList.remove('maxd');w.x=e.clientX-w.w*rx;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y}}
   const kk=window.__osK||1;/* below the shell's minimum width the root is zoomed, so one viewport pixel is more than one layout pixel and a drag that ignored that would fall behind the finger */
   w.x=Math.max(-w.w+90,Math.min(B.W-90,s.x+(e.clientX-s.px)/kk));w.y=Math.max(winTopMin(B),Math.min(Math.max(winTopMin(B),w.h<=B.bot-B.top+30?B.bot-w.h:B.bot-24),s.y+(e.clientY-s.py)/kk));place(w)});
- const up=()=>{s=null;moved=false;if(hd){hd.style.cursor='';hd=null}};
+ const up=()=>{if(pid!==null){try{w.el.releasePointerCapture(pid)}catch(err){}}pid=null;s=null;moved=false;if(hd){hd.style.cursor='';hd=null}};
  w.el.addEventListener('pointerup',up);w.el.addEventListener('pointercancel',up)}
 function resizeInit(w){w.el.querySelectorAll('.rz').forEach(h=>{let s=null;const k=h.className.replace('rz ','');
  h.addEventListener('pointerdown',e=>{e.stopPropagation();w.__userSized=true;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y,w:w.w,h:w.h};h.setPointerCapture(e.pointerId);if(w.max){w.max=false;w.el.classList.remove('maxd')}if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);focus(w)});
@@ -6196,7 +6204,11 @@ function badMark(){return '<b class="abbad abmark" role="img" aria-label="'+esc(
 function renderAbout(w){/* the fade is decided after the panel has laid out and after the storage quota lands, not
    during the render: measured inside the render the body had not been through layout, every panel reported that
    it fit, and the fade never appeared. A scroll shorter than a line is trailing padding, so it gets no cue. */
- try{const fit=()=>{try{const over=w.body.scrollHeight-w.body.clientHeight;w.body.classList.toggle('abfade', over>24)}catch(e){}};
+ try{const fit=()=>{try{const over=w.body.scrollHeight-w.body.clientHeight;w.body.classList.toggle('abfade', over>24)}catch(e){}
+  /* and the window itself grows to the content that has just arrived: About's figures land after the render,
+     so the fit that ran while the body was empty could not see them, and a body that scrolls when the
+     window could have been tall enough is the defect this app was reported for on 2026-12-20. */
+  try{fitWin(w)}catch(e){}};
  setTimeout(fit,60);setTimeout(fit,400)}catch(e){}const row=(k,v)=>'<div class="kv"><span>'+esc(k)+'</span><span>'+v+'</span></div>';
  /* Every figure here is read at the moment the window opens, and a figure this build cannot read says so
     instead of borrowing the spec's number. The requirements block states the spec's minimums as

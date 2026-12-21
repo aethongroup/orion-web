@@ -121,9 +121,16 @@ for (const r of builtReadList) reads.push(r);
 
 const fails = [];
 
-// 1. reads of tokens declared nowhere
+/* 1. reads of tokens declared nowhere.
+   THE QUESTION HERE IS "DOES THIS TOKEN EXIST AT ALL", NOT "IN WHICH SCOPE". Rule 1 used to answer it from
+   the scope-aware map above, which missed two tokens that are declared in the stylesheet and reported them
+   as declared nowhere: --tile-n is declared on the dock's own rule and read by the pin inside it, and --wsh
+   is declared by the looks that want a hard shadow. Both are real declarations; the map's rule split simply
+   does not keep a same-element declaration. So rule 1 reads the raw stylesheet for the declaration, which
+   cannot mistake a read for one because a read is written var(--x) and a declaration is written --x:. */
+const declaredAnywhere = new Set([...styleBlocks.join('\n').matchAll(/(--[a-z0-9-]+)\s*:/gi)].map(m => m[1]));
 const undeclared = new Map();
-for (const r of reads) if (!declared.has(r.token) && !runtime.has(r.token)) {
+for (const r of reads) if (!declared.has(r.token) && !declaredAnywhere.has(r.token) && !runtime.has(r.token)) {
   const k = r.token;
   if (!undeclared.has(k)) undeclared.set(k, []);
   undeclared.get(k).push(`${r.sel.slice(0, 90)} { ${r.prop} }`);

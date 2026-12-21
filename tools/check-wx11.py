@@ -724,6 +724,39 @@ def main():
                          fmm['bottom'] == ln.get('winH', 0) - 1,
                          'the frame ends at %s and the window is %s tall'
                          % (fmm['bottom'], ln.get('winH')))
+                # ---- THE ANDROID FACE AT BOTH WIDTHS: APP BAR CAPTION, NO WINDOW CONTROLS, FRAME AT THE BOTTOM.
+                for (vw, vh) in [(412, 915), (1440, 900)]:
+                    c.viewport(vw, vh, dpr=1, mobile=False)
+                    time.sleep(0.4)
+                    c.goto(base % theme, wait=4.5)
+                    c.js("try{localStorage.clear()}catch(e){};"
+                         "try{setUI('android');applyUI();renderDock();skinAttrs&&skinAttrs()}catch(e){}")
+                    time.sleep(1.8)
+                    c.js("try{openApp('files')}catch(e){}")
+                    time.sleep(2.4)
+                    an = json.loads(c.js(ANDORDER))
+                    tag = '%s/android-%d' % (theme, vw)
+                    if an.get('error'):
+                        want(tag, False, an['error'])
+                        continue
+                    want('%s carries no visible window controls' % tag,
+                         an.get('controls') == 0,
+                         '%s visible window control(s) on a phone face' % an.get('controls'))
+                    want('%s the app bar carries the window name' % tag,
+                         (an.get('sht') or {}).get('box', {}).get('w', 0) > 1
+                         and bool(((an.get('sht') or {}).get('txt') or '').strip()),
+                         'the app bar reads "%s" in a %s-wide box'
+                         % ((an.get('sht') or {}).get('txt'), (an.get('sht') or {}).get('box', {}).get('w')))
+                    want('%s the overflow sits inside the app bar' % tag,
+                         (an.get('wmb') or {}).get('box', {}).get('top') == 0
+                         and (an.get('wmb') or {}).get('box', {}).get('h', 0) >= an.get('shdr', {}).get('h', 1),
+                         'the overflow is %sx%s at y=%s and the app bar is %s tall'
+                         % ((an.get('wmb') or {}).get('box', {}).get('w'), (an.get('wmb') or {}).get('box', {}).get('h'),
+                            (an.get('wmb') or {}).get('box', {}).get('top'), an.get('shdr', {}).get('h')))
+                    want('%s the app frame ends at the window\'s bottom' % tag,
+                         (an.get('fm') or {}).get('bottom') == (an.get('winH') or 0),
+                         'the frame ends at %s and the window is %s tall'
+                         % ((an.get('fm') or {}).get('bottom'), an.get('winH')))
             finally:
                 c.close()
     finally:
@@ -818,6 +851,30 @@ LINORDER = r"""
  return JSON.stringify({winH:Math.round(wr.height),tb:bx(tb),row:bx(row),fm:bx(fm),
   tt:tt?bx(tt):null,ttDisplay:tt?getComputedStyle(tt).display:null,ttText:tt?(tt.textContent||'').trim():null,
   closes:closes,closeTake:take,closeTakeOk:takeOk})
+})()
+"""
+
+# THE ANDROID FACE, AT BOTH WIDTHS. Its caption is the app bar and its menu is the overflow - a phone has no
+# File/Help row, and giving it one would be putting desktop furniture on a phone. What it must not have is the
+# shell's window controls: they sat at [6,6] inside the app bar's band at wide width, where a back chevron
+# belongs, and the phone width never showed them, so the fault was width dependent. Both widths are asserted
+# from the same measurement so the two cannot drift apart again.
+ANDORDER = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var el=w.el,wr=el.getBoundingClientRect();
+ function bx(n){var r=n.getBoundingClientRect();return {top:Math.round(r.top-wr.top),left:Math.round(r.left-wr.left),
+  bottom:Math.round(r.bottom-wr.top),w:Math.round(r.width),h:Math.round(r.height)}}
+ var sh=el.querySelector('.shdr'),fm=el.querySelector('.fm'),sht=el.querySelector('.sht'),wmb=el.querySelector('.shdr .wmb');
+ var miss=[];if(!sh)miss.push('app bar');if(!fm)miss.push('app rows');
+ if(miss.length)return JSON.stringify({error:'absent: '+miss.join(', ')});
+ var ctl=0,dots=el.querySelectorAll('.wctl .dot');
+ for(var i=0;i<dots.length;i++){var g=dots[i],r=g.getBoundingClientRect(),cs=getComputedStyle(g);
+  if(r.width>1&&r.height>1&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity!==0)ctl++}
+ return JSON.stringify({vw:Math.round(wr.width),winH:Math.round(wr.height),shdr:bx(sh),fm:bx(fm),
+  sht:sht?{box:bx(sht),txt:(sht.textContent||'').trim()}:null,
+  wmb:wmb?{box:bx(wmb),txt:(wmb.textContent||'').trim()}:null,controls:ctl})
 })()
 """
 

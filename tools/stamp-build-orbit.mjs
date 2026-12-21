@@ -49,7 +49,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { basename } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { treeId } from './build-id.mjs';
+import { treeId, deployedFiles } from './build-id.mjs';
 
 /* A FLAG THIS SCRIPT DOES NOT KNOW IS REFUSED, NOT IGNORED. On 2026-12-16 a workflow asked the deploy audit for
    --selftest; that script implements --self-test, ignored the flag it did not know, and ran the live audit inside the
@@ -161,6 +161,55 @@ if (process.argv.includes('--selftest')) {
 }
 const vpath = join(root, 'version.json');
 const version = JSON.parse(readFileSync(vpath, 'utf8'));
+
+/* A STAMP IS A CLAIM ABOUT A COMMIT ONLY WHEN IT WAS DERIVED FROM A CLEAN CHECKOUT OF THAT COMMIT.
+ *
+ * Measured 2026-12-21: a stamp written in a git worktree that had been through a rebase abort and a
+ * reset wrote build f1b7f3c0b358 while the ship, deriving from the commit it was about to publish, got
+ * e1e848e97bca - six copies of the id disagreed with the tree and check-build-id refused to publish it.
+ * The worktree was not a clean copy of that commit, so the id it wrote described neither the commit nor
+ * the page. The ship catching it is the last line of defence; this is the first.
+ *
+ * Three states make the derivation meaningless, and each is refused by name rather than by a generic
+ * "dirty tree": an interrupted operation (rebase, merge, cherry-pick, revert, bisect), unmerged paths,
+ * and files the derivation would hash that git does not track - the id names the bytes that will be
+ * deployed, so an untracked file inside the deployed set is a byte in the id that no commit holds. A
+ * normal edit is not one of these: the stamper is meant to run over a tree whose index.html has just
+ * been changed, so tracked modifications are expected and are not what this refuses. */
+function refuseUncleanCheckout() {
+  const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  let gitDir;
+  try {
+    gitDir = git('rev-parse', '--git-dir').trim();
+  } catch {
+    return; /* not a checkout: the selftest runs in a temp copy, and a tree with no history has no commit to describe */
+  }
+  const dir = gitDir.startsWith('/') ? gitDir : join(root, gitDir);
+  const interrupted = [['rebase-merge', 'a rebase'], ['rebase-apply', 'a rebase or an am'], ['MERGE_HEAD', 'a merge'],
+    ['CHERRY_PICK_HEAD', 'a cherry-pick'], ['REVERT_HEAD', 'a revert'], ['BISECT_LOG', 'a bisect']]
+    .filter(([f]) => existsSync(join(dir, f)));
+  if (interrupted.length) {
+    console.error('stamp-build: refusing to stamp inside ' + interrupted.map(([, w]) => w).join(' and ') + ' in progress. ' +
+      'An id derived here describes no commit: finish or abort it, then stamp.');
+    process.exit(2);
+  }
+  const unmerged = git('diff', '--name-only', '--diff-filter=U').trim();
+  if (unmerged) {
+    console.error('stamp-build: refusing to stamp with unmerged paths:\n  ' + unmerged.split('\n').join('\n  '));
+    process.exit(2);
+  }
+  const untracked = new Set(git('ls-files', '--others', '--exclude-standard').split('\n').filter(Boolean));
+  if (untracked.size) {
+    const inTree = deployedFiles(root).filter((f) => untracked.has(f.replace(/^\.?\//, '')));
+    if (inTree.length) {
+      console.error('stamp-build: refusing to stamp: the derivation would hash files no commit holds -\n  ' +
+        inTree.slice(0, 8).join('\n  ') + (inTree.length > 8 ? '\n  ... and ' + (inTree.length - 8) + ' more' : '') +
+        '\nAn id that names bytes outside the commit describes a page that cannot be published.');
+      process.exit(2);
+    }
+  }
+}
+refuseUncleanCheckout();
 
 const STAMP = /orion-web-v[0-9a-z]+/g;
 const VER = /\?v=[0-9a-z]+/g;

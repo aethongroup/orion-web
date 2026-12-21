@@ -7332,7 +7332,7 @@ function edgeZone(x,y,B){const m=10,c=64;const L=x<=m,R=x>=B.W-m,T=y<=B.top-4+m&
 function showPrev(z){if(!z){if(snapPrev){snapPrev.remove();snapPrev=null}snapZone=null;return}
  const r=zoneRect(z,bounds());if(!snapPrev){snapPrev=document.createElement('div');snapPrev.className='snapprev';mxd().appendChild(snapPrev)}
  snapZone=z;Object.assign(snapPrev.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'})}
-document.addEventListener('pointerdown',e=>{const tb=e.target.closest&&e.target.closest('.win .tb');if(!tb||e.target.closest('.dot'))return;dragW=WINS.find(w=>w.el===tb.parentNode);},true);
+document.addEventListener('pointerdown',e=>{const tb=e.target.closest&&e.target.closest('.win .tb');/* The two things in the strip that are controls, not handle: the dots and the page menu. The dots were always excluded; the menu joined the strip on 21 Dec and was not, so a press on it armed the snap - and with the window at its top clamp the menu sits inside the desktop's 10px top band, so a pixel of jitter maximised the window on release. tools/check-wx11.py drives that press with real mouse events and went red on it before this line. */if(!tb||e.target.closest('.dot')||e.target.closest('.pmenu'))return;dragW=WINS.find(w=>w.el===tb.parentNode);},true);
 document.addEventListener('pointermove',e=>{if(!dragW||!(e.buttons&1))return;const B=bounds();showPrev(edgeZone(e.clientX,e.clientY,B))},true);
 const endDrag=()=>{if(dragW&&snapZone){const w=dragW,z=snapZone;showPrev(null);dragW=null;snapTo(w,z);return}showPrev(null);dragW=null};
 document.addEventListener('pointerup',endDrag,true);document.addEventListener('pointercancel',endDrag,true);

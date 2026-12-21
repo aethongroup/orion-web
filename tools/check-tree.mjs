@@ -8,6 +8,18 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+/* A FLAG THIS SCRIPT DOES NOT KNOW IS REFUSED, NOT IGNORED - and this script takes none at all.
+   On 2026-12-21 a report called this gate green as "check-tree --grid-only ok". --grid-only belongs to
+   tools/check-walls.mjs, and this file has no flags and no way to skip a section, so the sentence named a
+   narrower gate than it sounded like: the five keys that run had never looked at were read as five keys
+   this gate had cleared. A gate that cannot be quoted for more than it measured starts by refusing to be
+   called with an argument it does not implement. Exit 3 is this repository's could-not-run. */
+const ARGS = process.argv.slice(2);
+if (ARGS.length) {
+  console.error('check-tree: refusing to run with argument(s) ' + ARGS.join(' ') + ' - this gate takes none, and it skips nothing. ' +
+    '(--grid-only belongs to tools/check-walls.mjs.) Nothing was measured.');
+  process.exit(3);
+}
 // The leak baseline is the standard the gate measures against. A script that can rewrite it can
 // silence the gate, so its bytes are pinned here: any edit that is not accompanied by a deliberate
 // update to tools/latin-leak-baseline.sha256 fails loudly instead of quietly lowering the bar.

@@ -68,7 +68,13 @@
     "audio/mpeg",
     "video/mp4",
     "https",
-    "http"
+    "http",
+    "javascript:",
+    "data:",
+    "vbscript:",
+    "vbscript",
+    "javascript",
+    "data"
    ]
   },
   "protocol_and_api_identifiers": {
@@ -244,7 +250,8 @@
     "manifest",
     "Esc.",
     "quot",
-    "RAM"
+    "RAM",
+    "HTML"
    ]
   },
   "placeholder_and_field_names": {

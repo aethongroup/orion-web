@@ -1875,7 +1875,16 @@ body.wx11 .win .pbarh{display:none}
 /* AND THE SHELL'S OWN WINDOWS TOO: "والملفات والمجلدات". No window in the system draws a strip - Files,
    folders, Settings, every app. A shell window is an app that happens to be ours, and it carries the same
    controls in its own header. */
+/* WHICH FACES HAVE A CAPTION, SAID ONCE. The rule below hid the caption on every face, and then each face
+   that wanted one had to undo it in its own sheet: linux in ui-gnome.css, mac inside its own styling rule -
+   and windows never undid it because its caption is the tab strip inside the frame, while android's is the app
+   bar. Three separate undos of one global hide is why three faces were wrong at the same time (measured
+   2026-12-21: mac and linux both shipped frames with no caption, and the Windows frame lost its caption twice).
+   The faces that declare a caption are named here, beside the hide, so a new face either joins this list or
+   does not have one - and nobody has to re-enable anything in a sheet they cannot see. */
 body.wx11 .win .tb{display:none}
+html[data-ui="macos"] body.wx11 .win .tb,
+html[data-ui="linux"] body.wx11 .win .tb{display:flex!important}
 body.wx11 .win.hasfr .pfr{top:0;height:100%}
 body.wx11 .win.hasfr .pload{inset:0}
 /* THE FALLBACK, AND WHY IT EXISTS. An app that does not draw its own controls yet (FORGE and CORTEX have

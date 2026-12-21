@@ -379,7 +379,6 @@ html:not(.light)[data-ui="linux"] .win .shdr .wmbtn{color:#fff!important}
    caption's job while the app's frame ran 21px past the window's bottom. Adwaita's headerbar is the caption
    on this face: it shows again, the row moves onto its own line under it, and the frame ends at the window's
    inner bottom because the caption's height is now reserved. */
-html[data-ui="linux"] body.wx11 .win .tb{display:flex!important}
 /* the caption pushes the body down by its own height on this face, so the body reserves nothing itself:
    measured 2026-12-21 with a padding the same size there was a 46px empty band between the two. */
 html[data-ui="linux"] .win .wb{display:flex!important;flex-direction:column!important;box-sizing:border-box!important}

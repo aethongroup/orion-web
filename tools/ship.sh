@@ -571,28 +571,24 @@ else
     beat "failed: push rejected $PUSH_TRIES times"
     exit 1
   fi
-  echo "ship: push rejected - another lane got there first. Discarding this stamp and taking the number it left."
-  # Put the tree back exactly where this attempt found it: the commit is unmade with --soft so nothing
-  # in the working tree is touched by git itself, then the stamped files are restored from PRE_STAMP and
-  # the index is brought back with them. No reset --hard, so a file this ship did not write cannot be lost.
-  git reset -q --soft "$PRE_STAMP"
-  for _f in $(git diff --name-only HEAD); do git show "HEAD:$_f" > "$_f"; done
-  git add -A
-  # A rejected push means the remote has a commit this tree does not, so discarding the stamp is only half
-  # of it: without bringing the tree onto that commit, every retry is rejected the same way and the loop
-  # just spends its attempts. -X ours because the files that conflict here are the ones the stamp writes,
-  # and this attempt's values are about to be thrown away anyway; the ledger entries on the other side are
-  # re-read by stamp-build from the pushed ref, so nothing is lost by preferring ours in the merge.
-  git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main
-  if ! git -c user.name=ORBIT -c user.email=dev@aethongroup.example merge -q -X ours --no-edit refs/remotes/origin/main; then
-    echo "ship: the rejected push left a tree that could not be brought onto the remote's tip automatically, so this run stops here." >&2
-    echo "ship: nothing was deployed. Resolve it by hand and ship again." >&2
-    beat "failed: merge after a rejected push"
-    exit 1
-  fi
-  _attempt=$((_attempt + 1))
-  sleep 5
-  continue
+  # THE RETRY DOES NOT MERGE. Measured 2026-12-21, run 50781237327: the push of the stamp commit was
+  # rejected, and the retry merged origin/main into this tree so the next push would land. That moved HEAD
+  # from f1754cd8 to eca3c11c inside the run, so check-build-id derived the id of a tree this run never
+  # built (e1e848e97bca against a stamp of f1b7f3c0b358) and refused. The refusal was right and the retry
+  # was wrong: publishing that tree would have put a combination of two commits' sources live under one
+  # commit's name, assembled after the build. A label re-derived afterwards would be honest about the
+  # bytes and still describe a tree nobody tested. So a rejected push stops the ship here.
+  #
+  # Nothing has been uploaded at this point - the push is the step before the upload - and the next push
+  # of the same commit is a fresh run that builds the head it publishes. A red on a busy repository is
+  # the price and it is the right price.
+  git fetch -q "$SHIP_REMOTE" main:refs/remotes/origin/main 2>/dev/null || true
+  REMOTE_HEAD=$(git rev-parse --short refs/remotes/origin/main 2>/dev/null || echo unreadable)
+  echo "ship: push rejected - the remote moved while this run was building. Stopping before anything is uploaded." >&2
+  echo "ship: this run built $SHIP_HEAD and stamped $COMMIT; the remote's main is now $REMOTE_HEAD." >&2
+  echo "ship: nothing was deployed and nothing was stamped. Re-run the ship on the current main - a retry across a merge would publish a tree no run built." >&2
+  beat "failed: push rejected, nothing deployed"
+  exit 1
 fi
 fi
 SHIP_STAGE="upload"

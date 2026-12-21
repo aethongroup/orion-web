@@ -1626,16 +1626,17 @@
    "build": "81088467b41c",
    "version": "0.5.46",
    "by": "deploy",
-   "evidence": "host build.json read at 2026-12-21T10:09:10.909Z",
-   "at": "2026-12-21T10:09:10.909Z"
+   "evidence": "deployment f4d4642a-e63a-48e2-91ad-2513560e2977 from run 50777187099 at commit 9fab529449da, read from the host",
+   "at": "2026-12-21T10:09:10.909Z",
+   "proved_at": "2026-12-21T10:28:55.320Z"
   },
   {
    "n": 792,
    "build": "f1b7f3c0b358",
    "version": "0.5.47",
    "by": "deploy",
-   "evidence": "host build.json read at 2026-12-21T10:32:25.193Z",
-   "at": "2026-12-21T10:32:25.193Z"
+   "evidence": "host build.json read at 2026-12-21T10:32:45.508Z",
+   "at": "2026-12-21T10:32:45.509Z"
   }
  ]
 }

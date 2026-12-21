@@ -13675,6 +13675,11 @@ html[data-ui="linux"] .tb .tt{text-align:center;font-weight:600}
 html[data-ui="android"] .win{inset:0!important;width:100%!important;height:100%!important;max-width:none;max-height:none;border-radius:0;border:0;box-shadow:none}
 html[data-ui="android"] .tb,html[data-ui="android"] .sh{height:36px;min-height:36px;padding-inline:2px 0}
 html[data-ui="android"] .dots .dot.m,html[data-ui="android"] .dots .dot.x{display:none}
+/* A PHONE HAS NO WINDOW CONTROLS. The shell's cluster sat at [6,6] inside the app bar's own 56px band, where a
+   back chevron belongs, so it read as a broken back button (measured 2026-12-21 on the android face: .wctl
+   [6,6,62,14], .shdr [0,0,1440,56], .sht "Files" at [52,0]). It is desktop furniture and it goes entirely
+   rather than moving, because there is nowhere on a phone for it to go. */
+html[data-ui="android"] .win .wctl{display:none!important}
 html[data-ui="android"] .dot{width:36px;height:36px;border-radius:50%;background:none!important;box-shadow:none;color:var(--tx)}
 html[data-ui="android"] .dot.c::after{content:'\2039'!important;display:grid!important;place-items:center;inset:0;background:none;font:400 22px/1 system-ui,sans-serif;color:var(--tx)}
 html[data-ui="android"] .topbar{display:none}

@@ -862,6 +862,16 @@ if [ "$landed" != "1" ]; then
   exit 1
 fi
 if [ "$(git rev-parse HEAD)" != "$TAGGED" ]; then
+  # THIS REBASE HAPPENS AFTER THE UPLOAD, so the deployed bytes are already the ones this run built. What a
+  # rebase can still spoil is the NAME: if it brought another lane's changes into the tree, the commit that
+  # landed is not the tree that was published, and the tag would name a tree nobody deployed. That was a
+  # sentence in a message until 2026-12-21; it is a check now.
+  LANDED_TREE=$(git rev-parse 'HEAD^{tree}')
+  TAGGED_TREE=$(git rev-parse "$TAGGED^{tree}")
+  if [ "$LANDED_TREE" != "$TAGGED_TREE" ]; then
+    echo "FAIL: the rebase after a rejected push changed the tree. $TAG names $TAGGED (tree $TAGGED_TREE) and the push landed $(git rev-parse HEAD) (tree $LANDED_TREE). The bytes that were uploaded are the ones this run built; the commit that landed is a different tree, so the tag no longer names what is live." >&2
+    exit 1
+  fi
   echo "ship: $TAG names $TAGGED, and the rebase landed $(git rev-parse HEAD); both carry the same tree, so the tag names these bytes and is not moved"
 fi
 # The name is checked against the remote, not assumed from the pushes above. A live build that nothing names

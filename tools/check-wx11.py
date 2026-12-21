@@ -816,6 +816,10 @@ WXORDER = r"""
  if(!cmd)miss.push('command bar');if(!addr)miss.push('address row');
  if(miss.length)return JSON.stringify({error:'absent: '+miss.join(', ')});
  var tab=el.querySelector('.wx-tab .lb'),nm=el.querySelector('.wx-name'),btn=row.querySelector('.wmbtn');
+ /* ON WINDOWS THE TAB IS THE TITLE. The name element is hidden on that face - Explorer states the window's
+    name in the tab, not beside the controls - so the measured name is the tab's own label when the name
+    element has no box. The assertion stays in the same form for every face: the first row carries a name. */
+ if(nm){var nbx=bx(nm);if(!nbx||!nbx.w||!nbx.h)nm=el.querySelector('.wx-tab.on .lb')||tab}
  var b=tabs?bx(tabs):null,r=row?bx(row):null,k=cmd?bx(cmd):null,a=addr?bx(addr):null;
  return JSON.stringify({bodyTop:bx(wb).top,tabsTop:b.top,tabsH:b.h,tabsW:b.w,rowTop:r.top,rowH:r.h,rowW:r.w,
   cmdTop:k.top,cmdH:k.h,addrTop:a.top,addrH:a.h,

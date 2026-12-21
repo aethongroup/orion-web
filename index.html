@@ -8995,14 +8995,7 @@ function winShdrEnsure(w){try{
   if(col){
    if(!col.contains(row0))col.insertBefore(row0,tb0.nextSibling);
    else if(row0.previousElementSibling!==tb0)col.insertBefore(row0,tb0.nextSibling);
-  /* OUTSIDE THE SCROLLING BODY, WHICH IS WHAT hd IS. hd is .wb - the body that scrolls - so putting the row
-     first in it made the body's content one row taller than the body for ever: the body holds a height:100%
-     frame, so growing the window grew the content with it and fitWin chased 22px without ever arriving. The
-     clipping gate saw the result on seven surfaces at 1440x900 ("window scrolls although it could be 598px
-     tall inside 631px") while the window still had room, which is the sizing defect it exists for. The row is
-     a sibling of the body, immediately before it: caption, menu row, then the app's own rows, and the scroll
-     box is only ever the app's content. */
-  } else if(row0.parentNode!==hd.parentNode||row0.nextElementSibling!==hd)hd.parentNode.insertBefore(row0,hd);
+  } else if(row0.parentNode!==hd||hd.firstElementChild!==row0)hd.insertBefore(row0,hd.firstChild);
   var c0=w.el.querySelector('.wctl'),wb0=w.el.querySelector('.wb');
   /* THE CONTROLS SIT AT ONE END OR THE OTHER, so the row clears whichever end they are on: an inset at the
      start when they are on the left (the gate's window), an inset at the end when they are on the right (this

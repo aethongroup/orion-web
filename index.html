@@ -1884,7 +1884,7 @@ body.wx11 .win.hasfr .pload{inset:0}
    app's content still starts at the top edge, and they are removed the moment the app says it draws its
    own. They are a floor, not the design. */
 body.wx11 .win .wctl{position:absolute;left:0;top:0;height:0;display:flex;align-items:flex-start;gap:6px;
- padding:7px 9px;z-index:6;pointer-events:none}
+ padding:7px 9px;z-index:30;pointer-events:none}
 body.wx11 .win .wctl>*{pointer-events:auto}
 body.wx11 .win .wctl .dot{border-radius:50%;flex:0 0 auto;
  box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.75),0 1px 2px rgba(0,0,0,.25)}
@@ -13376,7 +13376,10 @@ html[data-ui="mix"] #mdock{background:var(--ly-band,linear-gradient(180deg,rgba(
 html[data-ui="windows"] .win{border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.42)}
 html[data-ui="windows"] .tb,html[data-ui="windows"] .sh{height:32px;min-height:32px;padding-inline:10px 0;gap:8px}
 html[data-ui="windows"] .dots{order:99;margin-inline-start:auto;gap:0;align-self:stretch}
-html[data-ui="windows"] .dot{width:46px;height:32px;border-radius:0;background:none!important;box-shadow:none;order:0;color:var(--tx)}
+/* position:relative, or the three glyphs anchor to the cluster instead of to their own buttons and all
+   three paint on top of each other: measured 2026-12-21, the windows frame showed one ✕ where the row
+   should read – □ ✕. The pseudo-elements carry inset:0 and need a positioned box to be inset into. */
+html[data-ui="windows"] .dot{position:relative;width:46px;height:32px;border-radius:0;background:none!important;box-shadow:none;order:0;color:var(--tx)}
 html[data-ui="windows"] .dot.m{order:1}html[data-ui="windows"] .dot.x{order:2}html[data-ui="windows"] .dot.c{order:3}
 html[data-ui="windows"] .dot::after{content:'';position:absolute;inset:0;background:none;border-radius:0;box-shadow:none}
 html[data-ui="windows"] .dot::before{content:'';position:absolute;inset:0}

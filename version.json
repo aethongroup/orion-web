@@ -1,6 +1,6 @@
 {
- "version": "0.5.45",
- "build": "90ccb1a8df14",
+ "version": "0.5.46",
+ "build": "81088467b41c",
  "notes": [
   {
    "en": "The home screen is the app list now: eight apps, and each one opens. The dock keeps the four you use most, so the same five no longer appear twice. Long names wrap onto a second line instead of shrinking, so every label is one size.",
@@ -11,9 +11,9 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "dc3beb30dd3d5a313fa4e932adfd8dbebbce974aac761bab3ed9accbf786a03e",
- "indexBytes": 1794641,
- "stamp": "orion-web-v790",
- "buildDigest": "90ccb1a8df14",
- "updated": "2026-12-21T09:50:54.141Z"
+ "indexSha256": "904da58c1f88eb3882d8cc0978d0054f320afed176371ba7f293ca0794c15936",
+ "indexBytes": 1794678,
+ "stamp": "orion-web-v791",
+ "buildDigest": "81088467b41c",
+ "updated": "2026-12-21T10:09:10.934Z"
 }

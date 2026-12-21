@@ -95,6 +95,22 @@ MEASURE = r"""
 })()
 """
 
+# Where the window and its menu are, and whether the window is snapped or maximised. The window is put at
+# its top clamp first, because that is the position where the strip's upper rows fall inside the desktop's
+# 10px top edge band - the band that arms the drag-to-edge snap.
+GEOM = r"""
+(function(){
+ var w=WINS.filter(function(x){return x.el.offsetParent!==null})[0];
+ if(!w)return JSON.stringify({error:'no open window'});
+ var B=bounds();
+ w.x=250;w.y=winTopMin(B);place(w);
+ var el=w.el,pm=el.querySelector('.tb .pmenu');
+ var pr=pm?pm.getBoundingClientRect():null,wr=el.getBoundingClientRect();
+ return JSON.stringify({x:w.x,y:w.y,max:!!w.max,snap:w.snap||null,
+  bandEnd:B.top-4+10,menu:pr?[pr.left,pr.top,pr.width,pr.height]:null,winTop:wr.top});
+})()
+"""
+
 # Send the accent the way a program does: a message whose source is the window's own frame.
 SEND = r"""
 (function(col){
@@ -218,6 +234,29 @@ def main():
                           "var l=document.querySelector('#pml');return l?(l.hidden?'closed':'open'):'no-menu'})()")
                 want('%s the merged menu opens' % tag, op == 'open', 'clicking the menu in the strip gave %s' % op)
                 c.js("(function(){var l=document.querySelector('#pml');if(l)l.hidden=true;return 1})()")
+
+                # PRESSING THE MENU MUST NOT ARM THE DRAG-TO-EDGE SNAP. The menu is inside .tb, and the
+                # capture listener that arms the snap takes any pointerdown in .tb except a dot. Put the
+                # window at its top clamp and the menu's upper rows sit inside the desktop's 10px top band,
+                # so a press with a pixel of jitter would maximise the window on release - a control that
+                # maximises the window it lives in. Driven with real mouse events, not a synthetic click.
+                geo = json.loads(c.js(GEOM))
+                if geo.get('menu') and geo['menu'][1] <= geo['bandEnd']:
+                    mx, my = geo['menu'][0] + geo['menu'][2] / 2.0, geo['menu'][1] + 2
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': mx, 'y': my,
+                                                       'button': 'left', 'buttons': 1, 'clickCount': 1})
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': mx + 2, 'y': my + 1,
+                                                       'button': 'left', 'buttons': 1})
+                    time.sleep(0.05)
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': mx + 2, 'y': my + 1,
+                                                       'button': 'left', 'buttons': 0, 'clickCount': 1})
+                    time.sleep(0.5)
+                    after = json.loads(c.js(GEOM))
+                    want('%s pressing the menu does not snap the window' % tag,
+                         after['max'] is False and after['snap'] is None,
+                         'a press on the menu at y=%d (top band ends at y=%d) left the window max=%s snap=%s'
+                         % (my, geo['bandEnd'], after['max'], after['snap']))
+                    c.js("(function(){var l=document.querySelector('#pml');if(l)l.hidden=true;return 1})()")
 
                 # a colour in a shape the shell does not read must be refused, not guessed at
                 for bad in ('hsl(220 90% 60%)', '#12b98', 'blue'):

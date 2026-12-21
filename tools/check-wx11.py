@@ -191,6 +191,93 @@ PROTO = r"""
 """
 
 
+# ---- the header row every window carries, and the numbers that make it a measurement -----------------
+# Every number below is a LAYOUT pixel. A window is drawn at 96.5% while it is unfocused and the opening
+# animation starts at 96%, so a rect taken at the wrong moment is 3.5-4% short of the layout and a check
+# written against it is wrong by that much - which is exactly what the first version of this file did.
+# The harness removes the opening animation and asserts the transform is none before it measures.
+HDR = r"""
+(function(app){
+ try{WINS.slice().forEach(function(w){try{closeWin(w)}catch(e){}})}catch(e){}
+ try{openApp(app)}catch(e){return JSON.stringify({error:'open '+e})}
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ try{focus(w)}catch(e){}
+ w.el.classList.remove('opening');w.el.style.animation='none';
+ var el=w.el,wr=el.getBoundingClientRect(),h=el.querySelector('.apphdr'),ctl=el.querySelector('.wctl');
+ if(!h)return JSON.stringify({error:'no header row'});
+ if(!ctl)return JSON.stringify({error:'no control cluster'});
+ var hr=h.getBoundingClientRect(),cr=ctl.getBoundingClientRect();
+ var under=null,all=el.querySelectorAll('*');
+ for(var i=0;i<all.length;i++){var e=all[i];
+  if(e===h||h.contains(e)||e.contains(h))continue;
+  if(e.classList.contains('wctl')||e.closest('.wctl'))continue;
+  var r=e.getBoundingClientRect();
+  if(r.width<2||r.height<2)continue;
+  var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)continue;
+  if(r.top<cr.bottom-1&&r.left<cr.right-1&&r.right>cr.left+1){
+   under={cls:((e.className||e.tagName)+'').slice(0,40),top:Math.round(r.top-wr.top),left:Math.round(r.left-wr.left)};break}}
+ var nm=h.querySelector('.wht'),nr=nm?nm.getBoundingClientRect():null;
+ var bk=el.querySelector('.wback'),br=bk?bk.getBoundingClientRect():null;
+ var tb=el.querySelector('.tb');
+ return JSON.stringify({app:app,transform:getComputedStyle(el).transform,
+  winW:Math.round(wr.width),winH:Math.round(wr.height),
+  hdrH:Math.round(hr.height),hdrW:Math.round(hr.width),hdrTop:Math.round(hr.top-wr.top),
+  ctlRight:Math.round(cr.right-wr.left),ctlBottom:Math.round(cr.bottom-wr.top),
+  name:nm?nm.textContent:null,nameLeft:nr?Math.round(nr.left-wr.left):null,
+  clipped:h.scrollWidth>h.clientWidth+1,under:under,
+  wback:br?{left:Math.round(br.left-wr.left),w:Math.round(br.width),h:Math.round(br.height),display:getComputedStyle(bk).display}:null,
+  tbDisplay:tb?getComputedStyle(tb).display:null});
+})(%s)
+"""
+
+# The header is the drag handle now. A real mouse, pressed on the header, moved 60x30: the window has to
+# follow by exactly that. Synthetic events would prove the handler runs; these prove the window moves.
+PRESS = r"""
+(function(app){
+ try{WINS.slice().forEach(function(w){try{closeWin(w)}catch(e){}})}catch(e){}
+ try{openApp(app)}catch(e){return JSON.stringify({error:'open'})}
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];w.el.classList.remove('opening');w.el.style.animation='none';
+ var h=w.el.querySelector('.apphdr');if(!h)return JSON.stringify({error:'no header'});
+ var r=h.getBoundingClientRect();
+ return JSON.stringify({x:Math.round(r.left+r.width*0.55),y:Math.round(r.top+r.height/2),wx:w.x,wy:w.y});
+})(%s)
+"""
+
+POS = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ return JSON.stringify({x:w.x,y:w.y});
+})()
+"""
+
+# A press that does not move must stay a press: the Calculator's key still has to type.
+KEY = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var k=w.el.querySelector('[data-k="7"]');if(!k)return JSON.stringify({error:'no key'});
+ var r=k.getBoundingClientRect();
+ return JSON.stringify({x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)});
+})()
+"""
+
+SHOWN = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var r=w.el.querySelector('#cr');
+ return JSON.stringify({shown:r?r.textContent:null});
+})()
+"""
+
+# what a header row must measure: the height of the row that holds it, and the name's own position
+HDR_H = {'files': 65, 'edit': 49, 'notes': 49, 'set': 40, 'term': 49, 'calc': 49, 'mon': 49, 'about': 49}
+NAMED = ['term', 'calc', 'mon', 'about']
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dir', default=os.path.dirname(HERE))
@@ -304,6 +391,130 @@ def main():
                     want('%s the Files header makes room for them' % theme,
                          (sh.get('appHdrPad') or '0px').startswith('96'),
                          'the Files header starts %s from the window edge' % sh.get('appHdrPad'))
+
+                # ---- every shell app's own header row, measured in layout pixels
+                for app in ['files', 'edit', 'notes', 'set', 'term', 'calc', 'mon', 'about']:
+                    h = json.loads(c.js(HDR % json.dumps(app)))
+                    time.sleep(0.7)
+                    if h.get('error'):
+                        want('%s/%s header' % (theme, app), False, h['error'])
+                        continue
+                    want('%s/%s the header is a layout pixel measurement' % (theme, app),
+                         h.get('transform') == 'none',
+                         'the window is drawn at %s, so every rect below is short of the layout' % h.get('transform'))
+                    want('%s/%s the header sits at the window top' % (theme, app),
+                         (h.get('hdrTop') or 99) <= 1,
+                         'the header starts %s px down' % h.get('hdrTop'))
+                    want('%s/%s the header is the height its row holds' % (theme, app),
+                         h.get('hdrH') == HDR_H[app],
+                         'the %s header measures %s px, not %s' % (app, h.get('hdrH'), HDR_H[app]))
+                    want('%s/%s nothing sits under the controls' % (theme, app),
+                         h.get('under') is None,
+                         '%s at %sx%s is under the controls' % ((h.get('under') or {}).get('cls'),
+                                                                 (h.get('under') or {}).get('left'),
+                                                                 (h.get('under') or {}).get('top')))
+                    want('%s/%s the controls end where the row gives way' % (theme, app),
+                         h.get('ctlRight') == 79,
+                         'the controls end %s px into the window, not 79' % h.get('ctlRight'))
+                    want('%s/%s the header does not clip' % (theme, app), h.get('clipped') is False,
+                         'the header is %s wide and its contents are wider' % h.get('hdrW'))
+                    if app in NAMED:
+                        want('%s/%s the row names the program' % (theme, app), bool(h.get('name')),
+                             'the row carries no name')
+                        want('%s/%s the name starts where the controls give way' % (theme, app),
+                             h.get('nameLeft') == 97,
+                             'the name starts %s px into the window, not 97' % h.get('nameLeft'))
+                    if app == 'notes':
+                        want('%s/notes the sidebar header carries no title word' % theme, h.get('name') is None,
+                             'the sidebar header still carries "%s"' % h.get('name'))
+
+                # ---- Settings on a phone: the way back is in the row, after the controls
+                c.viewport(600, 900, dpr=1, mobile=False)
+                time.sleep(0.4)
+                c.goto(base % theme, wait=4.0)
+                h = json.loads(c.js(HDR % json.dumps('set')))
+                time.sleep(0.7)
+                if h.get('error'):
+                    want('%s/set-narrow header' % theme, False, h['error'])
+                else:
+                    bk = h.get('wback') or {}
+                    want('%s Settings keeps a way back on a phone' % theme,
+                         bk.get('display') not in (None, 'none') and (bk.get('w') or 0) >= 36,
+                         'the back control measures %s x %s and is %s' % (bk.get('w'), bk.get('h'), bk.get('display')))
+                    want('%s the way back sits after the controls' % theme,
+                         (bk.get('left') or 0) >= (h.get('ctlRight') or 0) + 8,
+                         'the back control starts at %s and the controls end at %s' % (bk.get('left'), h.get('ctlRight')))
+                    want('%s the way back does not open the row' % theme, h.get('hdrH') == 40,
+                         'the row grows to %s px to hold it' % h.get('hdrH'))
+                c.viewport(1440, 900, dpr=1, mobile=False)
+                time.sleep(0.3)
+                c.goto(base % theme, wait=4.0)
+
+                # ---- the header is the handle: a real mouse press and drag moves the window by exactly that
+                p = json.loads(c.js(PRESS % json.dumps('term')))
+                time.sleep(0.8)
+                if p.get('error'):
+                    want('%s/header-drag' % theme, False, p['error'])
+                else:
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': p['x'], 'y': p['y'],
+                                                       'button': 'left', 'clickCount': 1})
+                    for i in range(1, 7):
+                        c.cmd('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': p['x'] + i * 10,
+                                                           'y': p['y'] + i * 5, 'button': 'left', 'buttons': 1})
+                        time.sleep(0.04)
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': p['x'] + 60,
+                                                       'y': p['y'] + 30, 'button': 'left', 'clickCount': 1})
+                    time.sleep(0.35)
+                    q = json.loads(c.js(POS))
+                    want('%s a drag from the header moves the window' % theme,
+                         abs((q.get('x') or 0) - (p.get('wx') or 0) - 60) <= 1
+                         and abs((q.get('y') or 0) - (p.get('wy') or 0) - 30) <= 1,
+                         'the mouse moved +60+30 and the window moved %s%s'
+                         % ((q.get('x') or 0) - (p.get('wx') or 0), (q.get('y') or 0) - (p.get('wy') or 0)))
+
+                # ---- a press that does not move stays a press: the Calculator still types
+                c.js("try{WINS.slice().forEach(function(w){try{closeWin(w)}catch(e){}})}catch(e){};openApp('calc')")
+                time.sleep(0.9)
+                k = json.loads(c.js(KEY))
+                if k.get('error'):
+                    want('%s/calc-key' % theme, False, k['error'])
+                else:
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': k['x'], 'y': k['y'],
+                                                       'button': 'left', 'clickCount': 1})
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': k['x'], 'y': k['y'],
+                                                       'button': 'left', 'clickCount': 1})
+                    time.sleep(0.3)
+                    sv = json.loads(c.js(SHOWN))
+                    want('%s a press on a key is still a press' % theme, sv.get('shown') == '7',
+                         'pressing 7 left the display reading %s' % sv.get('shown'))
+                    # a finger or a mouse wobbles 2px on the way down. That is a press, not a drag: the key
+                    # still types and the window does not move. Without the 4px threshold the wobble drags
+                    # the window two pixels and swallows the click, which is how a header that is also a
+                    # handle eats the controls that sit on it.
+                    # the close animates, and a single-instance app opened in the same tick finds the one that
+                    # is still closing and returns it, leaving no window: close, wait, then open
+                    c.js("try{WINS.slice().forEach(function(w){try{closeWin(w)}catch(e){}})}catch(e){}")
+                    time.sleep(0.6)
+                    c.js("try{openApp('calc')}catch(e){}")
+                    time.sleep(0.9)
+                    k2 = json.loads(c.js(KEY))
+                    if k2.get('error'):
+                        want('%s/wobble' % theme, False, 'the second Calculator did not open: %s' % k2['error'])
+                    before = json.loads(c.js(POS))
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': k2.get('x', 0), 'y': k2.get('y', 0),
+                                                       'button': 'left', 'clickCount': 1})
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': k2.get('x', 0) + 2, 'y': k2.get('y', 0) + 1,
+                                                       'button': 'left', 'buttons': 1})
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': k2.get('x', 0) + 2, 'y': k2.get('y', 0) + 1,
+                                                       'button': 'left', 'clickCount': 1})
+                    time.sleep(0.35)
+                    sv2 = json.loads(c.js(SHOWN))
+                    after = json.loads(c.js(POS))
+                    want('%s a 2px wobble on a key is still a press' % theme, sv2.get('shown') == '7',
+                         'a press that moved 2px left the display reading %s' % sv2.get('shown'))
+                    want('%s a 2px wobble does not move the window' % theme,
+                         abs((after.get('x') or 0) - (before.get('x') or 0)) <= 0,
+                         'a 2px wobble moved the window %s px' % ((after.get('x') or 0) - (before.get('x') or 0)))
             finally:
                 c.close()
     finally:

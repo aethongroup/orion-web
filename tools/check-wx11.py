@@ -89,6 +89,10 @@ MEASURE = r"""
   pbarh:(function(){var p=el.querySelector('.pbarh');if(!p)return null;var r=p.getBoundingClientRect();
     return {h:Math.round(r.height),display:getComputedStyle(p).display}})(),
   frameTop:(function(){var f=el.querySelector('.pfr');return f?Math.round(f.getBoundingClientRect().top-wr.top):null})(),
+  dots:(function(){var out=[];var ds=el.querySelectorAll('.tb .dot');for(var i=0;i<ds.length;i++){var d=ds[i],r=d.getBoundingClientRect(),c=getComputedStyle(d);
+    out.push({cls:d.className,w:Math.round(r.width),h:Math.round(r.height),bg:c.backgroundImage,text:(d.textContent||'').trim()})}return out})(),
+  menuBtn:(function(){var b=el.querySelector('.tb .pmenu .btn');if(!b)return null;var c=getComputedStyle(b);
+    return {bg:c.backgroundImage,radius:c.borderRadius,opacity:c.opacity}})(),
   menuInStrip:!!tb.querySelector('.pmenu'),
   menuInBar:(function(){var p=el.querySelector('.pbarh');return !!(p&&p.querySelector('.pmenu'))})(),
   menuRight:(function(){var p=tb.querySelector('.pmenu');return p?Math.round(wr.right-p.getBoundingClientRect().right):null})(),
@@ -264,6 +268,29 @@ def main():
                          'the program starts %dpx from the window top, the strip is %dpx' % (m['frameTop'], m['stripH']))
                 want('%s the menu sits at the right end' % tag, m['menuRight'] is not None and m['menuRight'] <= EDGE,
                      'the menu ends %s px from the window\'s right edge' % (m['menuRight'],))
+                # THE CHOSEN CONTROLS, PINNED. He picked the glossy spheres in neon on 21 Dec and said
+                # no symbols inside them; a later change that repaints them, flattens them or puts a
+                # glyph back has to fail here rather than be discovered in a screenshot.
+                dots = m.get('dots') or []
+                want('%s there are three window controls' % tag, len(dots) == 3,
+                     'the strip carries %d controls' % len(dots))
+                if len(dots) == 3:
+                    want('%s the three controls are three sizes' % tag,
+                         dots[0]['w'] > dots[1]['w'] > dots[2]['w'],
+                         'control widths are %s' % [d['w'] for d in dots])
+                    want('%s the controls carry no symbols' % tag,
+                         all(d['text'] == '' for d in dots),
+                         'a control carries text: %s' % [d['text'] for d in dots])
+                    want('%s the controls keep their gloss' % tag,
+                         all('radial-gradient' in d['bg'] for d in dots),
+                         'a control is painted flat: %s' % [d['bg'][:40] for d in dots])
+                    want('%s the three controls are three colours' % tag,
+                         len({d['bg'] for d in dots}) == 3,
+                         'two controls share a paint: %s' % [d['bg'][:40] for d in dots])
+                mb = m.get('menuBtn') or {}
+                want('%s the menu button joins the controls' % tag,
+                     'linear-gradient' in (mb.get('bg') or '') and (mb.get('radius') or '0px') != '0px',
+                     'the menu button is %s with radius %s' % ((mb.get('bg') or '')[:40], mb.get('radius')))
                 want('%s the menu survived the merge' % tag, m['menuInStrip'],
                      'the product row carried a menu and it is not in the strip, so the row was deleted with it')
 

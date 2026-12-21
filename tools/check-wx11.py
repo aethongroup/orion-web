@@ -85,6 +85,11 @@ MEASURE = r"""
   dotsLeft:Math.round(dr.left-wr.left),nameRight:Math.round(wr.right-xr.right),
   markDisplay:mk?getComputedStyle(mk).display:'none',
   markRight:mr?Math.round(wr.right-mr.right):null,markGapToName:mr?Math.round(xr.left-mr.right):null,
+  pbarh:(function(){var p=el.querySelector('.pbarh');if(!p)return null;var r=p.getBoundingClientRect();
+    return {h:Math.round(r.height),display:getComputedStyle(p).display}})(),
+  frameTop:(function(){var f=el.querySelector('.pfr');return f?Math.round(f.getBoundingClientRect().top-wr.top):null})(),
+  menuInStrip:!!tb.querySelector('.pmenu'),
+  menuRight:(function(){var p=tb.querySelector('.pmenu');return p?Math.round(wr.right-p.getBoundingClientRect().right):null})(),
   win:[Math.round(wr.left),Math.round(wr.top),Math.round(wr.width),Math.round(wr.height)]
  });
 })()
@@ -167,13 +172,26 @@ def main():
                 # controls at the left end, mark and name at the right end
                 want('%s controls at the left end' % tag, m['dotsLeft'] <= EDGE,
                      'dots sit %dpx from the window\'s left edge, limit %dpx' % (m['dotsLeft'], EDGE))
-                want('%s name at the right end' % tag, m['nameRight'] <= EDGE,
-                     'name ends %dpx from the window\'s right edge, limit %dpx' % (m['nameRight'], EDGE))
+                # the right end is now: mark, name, menu button. What has to sit at the edge is the last of them.
+                want('%s the right end is used' % tag, m['nameRight'] <= EDGE + 90,
+                     'name ends %dpx from the window\'s right edge, which is not the right end' % m['nameRight'])
                 want('%s mark is shown' % tag, m['markDisplay'] != 'none',
                      'the mark slot is %s, so the strip carries a name with no program mark' % m['markDisplay'])
                 if m['markRight'] is not None:
                     want('%s mark sits before the name' % tag, m['markRight'] > m['nameRight'] and (m['markGapToName'] or 0) >= 0,
                          'mark %s from the right, name %s from the right, gap %s' % (m['markRight'], m['nameRight'], m['markGapToName']))
+
+                # ONE STRIP, NOT TWO: the product row is gone and the program's page starts under the strip
+                want('%s the second bar is gone' % tag,
+                     m['pbarh'] is None or m['pbarh']['display'] == 'none' or m['pbarh']['h'] == 0,
+                     'the product row is still %s' % (m['pbarh'],))
+                if m['frameTop'] is not None:
+                    want('%s the page starts under the strip' % tag, abs(m['frameTop'] - m['stripH']) <= 2,
+                         'the program starts %dpx from the window top, the strip is %dpx' % (m['frameTop'], m['stripH']))
+                want('%s the menu sits at the right end' % tag, m['menuRight'] is not None and m['menuRight'] <= EDGE,
+                     'the menu ends %s px from the window\'s right edge' % (m['menuRight'],))
+                want('%s the menu survived the merge' % tag, m['menuInStrip'],
+                     'the product row carried a menu and it is not in the strip, so the row was deleted with it')
 
                 # the ink is computed from the colour and clears the shell's own floor
                 want('%s ink is set' % tag, m['ink'] != '', 'no --winac-ink on the window')
@@ -194,6 +212,12 @@ def main():
                 r2 = contrast(parse_rgb(m2['ink'].replace(' ', ',')), parse_rgb(m2['stripBg']))
                 want('%s ink follows the accent' % tag, r2 >= MIN_CONTRAST,
                      'ink %s on the new strip measures %.2f to 1' % (m2['ink'], r2))
+
+                # and the merged menu still opens
+                op = c.js("(function(){var b=document.querySelector('#pmo');if(!b)return 'no-button';b.click();"
+                          "var l=document.querySelector('#pml');return l?(l.hidden?'closed':'open'):'no-menu'})()")
+                want('%s the merged menu opens' % tag, op == 'open', 'clicking the menu in the strip gave %s' % op)
+                c.js("(function(){var l=document.querySelector('#pml');if(l)l.hidden=true;return 1})()")
 
                 # a colour in a shape the shell does not read must be refused, not guessed at
                 for bad in ('hsl(220 90% 60%)', '#12b98', 'blue'):

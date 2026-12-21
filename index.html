@@ -1895,6 +1895,16 @@ body.wx11 .win .wctl .dot.x{width:14px;height:14px;background:radial-gradient(ci
    gaps, so the row that owns the top of the app starts 96px in. Files' header (back button and path) is
    the first of these; the others are added as they are measured. */
 body.wx11 .win .apphdr{padding-left:96px}
+/* WHERE THE CONTROLS SIT IS THE INTERFACE'S, NOT THE SHELL'S. Windows puts minimise, maximise and close at
+   the top-RIGHT of the window with close rightmost; macOS puts close, minimise and zoom at the top-LEFT;
+   GNOME puts close at the right. The shell drew all three at the left for every interface, which is what he
+   saw first in the windows frame. The dots are the same three controls; only their end and order change. */
+html[data-ui="windows"] body.wx11 .win .wctl,html[data-ui="linux"] body.wx11 .win .wctl{left:auto;right:0;justify-content:flex-end}
+html[data-ui="windows"] body.wx11 .win .wctl .dot.m,html[data-ui="linux"] body.wx11 .win .wctl .dot.m{order:1}
+html[data-ui="windows"] body.wx11 .win .wctl .dot.x,html[data-ui="linux"] body.wx11 .win .wctl .dot.x{order:2}
+html[data-ui="windows"] body.wx11 .win .wctl .dot.c,html[data-ui="linux"] body.wx11 .win .wctl .dot.c{order:3}
+html[data-ui="windows"] body.wx11 .win .apphdr,html[data-ui="linux"] body.wx11 .win .apphdr{padding-left:8px;padding-right:96px}
+html[data-ui="windows"] body.wx11 .win .whdr .wht,html[data-ui="linux"] body.wx11 .win .whdr .wht{order:-1;margin-inline-end:auto}
 /* A WINDOW WHOSE APP DRAWS NO HEADER OF ITS OWN GETS ONE FROM THE SHELL, and it is the same row Files and
    Editor build themselves: .apphdr, so every look's padding, gap, border and type already apply, with the
    program's name where their title sits and nothing else added. 47 is the height Editor's own header
@@ -6441,7 +6451,14 @@ function setUI(id){if(UIS.indexOf(id)<0&&!/^(layers|float|mix)$/.test(id))return
    interface. The head script that applies the stored value at boot has always accepted all three
    (/^(layers|float|mix)$/), so the two disagreed and the runtime one won: measured 2026-12-21, setUI('float')
    and setUI('mix') both left data-ui at 'layers', with 10 and 24 CSS rules waiting for values nothing set. */
-function applyUI(){var v=S.settings.ui||'layers';document.documentElement.setAttribute('data-ui',(UIS.indexOf(v)>=0||/^(layers|float|mix)$/.test(v))?v:'layers');try{uiBars()}catch(e){}try{uiMenuLift.dirty=1;uiMenuLift()}catch(e){}/* A window already open when the look changes must move with it: under Layers its tab needs the gap that
+function applyUI(){var v=S.settings.ui||'layers';document.documentElement.setAttribute('data-ui',(UIS.indexOf(v)>=0||/^(layers|float|mix)$/.test(v))?v:'layers');
+ /* THE FACE FOLLOWS THE INTERFACE AT RUNTIME TOO. The boot script has always set data-face from the stored
+    pick, and nothing set it again after that - so changing the interface in the appearance pane changed the
+    layout and left the icons on whatever face the page opened with, and the interfaces all drew one icon
+    set. Measured 2026-12-21: after setUI('windows'), data-face was still absent. */
+ try{var _f=/^(windows|macos|linux|android)$/.test(v)?v:'mix';
+  if(_f==='mix')document.documentElement.removeAttribute('data-face');
+  else document.documentElement.setAttribute('data-face',_f)}catch(e){}try{uiBars()}catch(e){}try{uiMenuLift.dirty=1;uiMenuLift()}catch(e){}/* A window already open when the look changes must move with it: under Layers its tab needs the gap that
    the other six do not, and a window left where the last look put it would keep its controls under the bar. */
 try{const B=bounds();(window.WINS||[]).forEach(function(w){if(w.max){w.y=winTopMin(B);w.w=B.right!==undefined?B.right-B.left:B.W;w.h=B.bot-w.y;w.x=B.left||0}place(w)})}catch(e){}}
 /* Where each system puts the clock. macOS and Windows keep it at the trailing edge; a GNOME top bar keeps it

@@ -234,6 +234,7 @@ HDR = r"""
   if(r.top<cr.bottom-1&&r.left<cr.right-1&&r.right>cr.left+1){
    under={cls:((e.className||e.tagName)+'').slice(0,40),top:Math.round(r.top-wr.top),left:Math.round(r.left-wr.left)};break}}
  var wbx=el.querySelector('.wb'),wbr=wbx?wbx.getBoundingClientRect():null;
+ var wbn=wbx;
  var mr=el.querySelector('.wmrow'),mb=mr?mr.querySelector('.wmbtn'):null;
  var mrr=mr?mr.getBoundingClientRect():null,mbr=mb?mb.getBoundingClientRect():null;
  var nm=h.querySelector('.wht'),nr=nm?nm.getBoundingClientRect():null;
@@ -249,6 +250,18 @@ HDR = r"""
   tbDisplay:tb?getComputedStyle(tb).display:null,
   wbTop:wbr?Math.round(wbr.top-wr.top):null,
   menuRow:mrr?{w:Math.round(mrr.width),h:Math.round(mrr.height),top:Math.round(mrr.top-wr.top)}:null,
+  /* THE WINDOW MUST HOLD ITS OWN CHROME. The menu row is chrome and it lives inside the body, so a body that
+     is a plain block grew its app frame to the whole body and pushed the row out of the bottom: measured
+     2026-12-22 on the shipped build, seven surfaces scrolled by exactly the row's height while the window had
+     room to be taller. This gate was 134 assertions green and walked straight past it, because nothing here
+     compared the body's scroll height with its client height. */
+  /* wbr is a RECT, not the element: the first version read .scrollHeight off it and got NaN, which JSON
+     turned into null, and the assertion below read null as zero and passed. The element is wbx. */
+  wbResidual:wbx?(wbx.scrollHeight-wbx.clientHeight):null,
+  wbH:wbr?Math.round(wbr.height):null,
+  winH2:Math.round(wr.height),
+  availH:(function(){try{var a=(typeof workArea==='function')?workArea():null;var bot=a&&a.bottom?a.bottom:innerHeight;
+   return Math.round(bot-wr.top-12)}catch(e){return null}})(),
   menuBtn:mbr?{left:Math.round(mbr.left-wr.left),top:Math.round(mbr.top-wr.top),
    w:Math.round(mbr.width),h:Math.round(mbr.height),txt:(mb.textContent||'').trim()}:null});
 })(%s)
@@ -487,6 +500,21 @@ def main():
                     # These two ask for a real box and for the first label inside the window, under the
                     # caption - the numbers, not a truthiness test.
                     mr_ = h.get('menuRow') or {}
+                    # THE WINDOW HOLDS ITS OWN CHROME. The rule is the one the clipping gate states, in the
+                    # form that can be asserted per window: a body may scroll only when growing the window to
+                    # the room it has would still not show everything. Comparing the body's scroll height with
+                    # its client height alone is too strict - About scrolls 105px and growing it by the 23px of
+                    # room it has would not fix that - and the first version of this assertion failed About for
+                    # exactly that reason. The room left is avail minus the window's height; the assertion is
+                    # red only when that room covers the overflow.
+                    want('%s/%s the window is not short of room it has' % (theme, app),
+                         (h.get('wbResidual') or 0) <= 1
+                         or (h.get('availH') is not None
+                             and ((h.get('availH') or 0) - (h.get('winH2') or 0)) < (h.get('wbResidual') or 0)),
+                         'the body scrolls %s px, the window is %s tall and could be %s - the %s px of room '
+                         'it has would cover the overflow'
+                         % (h.get('wbResidual'), h.get('winH2'), h.get('availH'),
+                            (h.get('availH') or 0) - (h.get('winH2') or 0)))
                     want('%s/%s the menu row has a real box' % (theme, app),
                          (mr_.get('w') or 0) > 1 and (mr_.get('h') or 0) > 1,
                          'the menu row measures %sx%s' % (mr_.get('w'), mr_.get('h')))

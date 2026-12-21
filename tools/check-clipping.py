@@ -223,6 +223,12 @@ def main():
     ap.add_argument('--sizes', default=','.join('%dx%d' % s for s in DEFAULT_SIZES))
     ap.add_argument('--lang', default='en')
     ap.add_argument('--theme', default='dark')
+    # A GATE THAT NEVER FINISHES IS NOT A GATE. On 2026-12-21 this file did not return inside 115 seconds at the
+    # shipped size list, so two lanes reported it as "not run" and the two clipping defects it exists to catch
+    # were found by eye instead. --budget bounds the wall clock and --apps narrows the app set; a run that hits
+    # the budget prints what it covered and what it did not, and exits 2, which is neither a pass nor a failure.
+    ap.add_argument('--budget', type=float, default=0.0, help='wall-clock seconds; 0 means no budget')
+    ap.add_argument('--apps', default='', help='comma list of app ids; empty means every app in APPDEF')
     args = ap.parse_args()
     root = os.path.abspath(args.dir)
     sizes = [tuple(int(n) for n in s.split('x')) for s in args.sizes.split(',')]
@@ -254,8 +260,16 @@ def main():
         return 1
     fails = 0
     checked = 0
+    only = [a.strip() for a in args.apps.split(',') if a.strip()]
+    t0 = time.time()
+    stopped = False
+    covered = []
+    missing = []
     try:
         for w_, h_ in sizes:
+            if stopped:
+                missing.append('%dx%d (all)' % (w_, h_))
+                continue
             dpr = 2 if w_ < 700 else 1
             c = Chrome(port=free_port(), width=w_, height=h_, dpr=dpr)
             try:
@@ -264,7 +278,13 @@ def main():
                 c.cmd('Network.setBypassServiceWorker', {'bypass': True})
                 c.goto(base, wait=5.0)
                 apps = json.loads(c.js("JSON.stringify(Object.keys(APPDEF))"))
+                if only:
+                    apps = [a for a in apps if a in only]
                 for app in apps:
+                    if args.budget and time.time() - t0 > args.budget:
+                        stopped = True
+                        missing.append('%dx%d %s.. (rest of this size)' % (w_, h_, app))
+                        break
                     st = c.js(OPEN % json.dumps(app))
                     if st != 'ok':
                         print('FAIL %dx%d %s: %s' % (w_, h_, app, st))
@@ -273,6 +293,7 @@ def main():
                     time.sleep(0.45)
                     r = json.loads(c.js(CHECK))
                     checked += 1
+                    covered.append('%dx%d %s' % (w_, h_, app))
                     if r['viol']:
                         fails += 1
                         print('FAIL %dx%d %s: %d violation(s)' % (w_, h_, app, len(r['viol'])))
@@ -280,6 +301,8 @@ def main():
                             print('   %s  left=%s right=%s' % (v[0], v[1], v[2]))
                     c.js("(function(){var x=WINS[WINS.length-1];if(x)closeWin(x,true);return 1})()")
                     time.sleep(0.1)
+                if stopped:
+                    continue
                 for name, fn in (('launcher', 'toggleLauncher()'), ('notifications', 'toggleNC()'),
                                  ('overview', 'toggleOverview()')):
                     c.js("(function(){try{%s}catch(e){return 'x'}return 1})()" % fn)
@@ -295,6 +318,11 @@ def main():
                 c.close()
     finally:
         httpd.shutdown()
+    if stopped:
+        print('check-clipping: STOPPED BY BUDGET after %.1fs - %d surface(s) measured, %d failing so far. '
+              'Not measured: %s. This is a partial run and is NOT a pass.'
+              % (time.time() - t0, checked, fails, '; '.join(missing[:6])))
+        return 2
     print('check-clipping: %d surface(s) checked at %s, %d failing' %
           (checked, ', '.join('%dx%d' % s for s in sizes), fails))
     return 1 if fails else 0

@@ -717,8 +717,9 @@ def main():
                          rowm['w'] == tbm['w'],
                          'the row is %s wide and the caption %s' % (rowm['w'], tbm['w']))
                     want('%s the linux window has exactly one close control' % theme,
-                         ln.get('closes') == 1,
-                         'the caption carries %s visible close controls' % ln.get('closes'))
+                         ln.get('closes') == 1 and ln.get('closeHits') == 1,
+                         'the caption carries %s visible close controls and %s of them take the click'
+                         % (ln.get('closes'), ln.get('closeHits')))
                     want('%s the linux app frame ends at the window\'s inner bottom' % theme,
                          fmm['bottom'] == ln.get('winH', 0) - 1,
                          'the frame ends at %s and the window is %s tall'
@@ -797,12 +798,18 @@ LINORDER = r"""
  var tb=el.querySelector('.tb'),row=el.querySelector('.wmrow'),fm=el.querySelector('.fm'),tt=el.querySelector('.tb .tt');
  var miss=[];if(!tb)miss.push('caption');if(!row)miss.push('menu row');if(!fm)miss.push('app rows');
  if(miss.length)return JSON.stringify({error:'absent: '+miss.join(', ')});
- var closes=0,groups=el.querySelectorAll('.wctl .dot.c,.tb .dots');
+ /* A CLOSE IS ONLY A CLOSE IF THE POINT TAKES IT. Tonight's real fault was a decorative cluster sitting on top of
+    the wired one at the same spot: it looked clickable and did nothing, and a display/opacity count called it
+    clean. So each visible candidate is hit-tested at its own centre and only counts when the point returns it
+    or something inside it. */
+ var closes=0,hit=0,groups=el.querySelectorAll('.wctl .dot.c,.tb .dots');
  for(var i=0;i<groups.length;i++){var g=groups[i],r=g.getBoundingClientRect(),cs=getComputedStyle(g);
-  if(r.width>1&&r.height>1&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity!==0)closes++}
+  if(r.width>1&&r.height>1&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity!==0){closes++;
+   var hh=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+   if(hh&&(hh===g||g.contains(hh)))hit++}}
  return JSON.stringify({winH:Math.round(wr.height),tb:bx(tb),row:bx(row),fm:bx(fm),
   tt:tt?bx(tt):null,ttDisplay:tt?getComputedStyle(tt).display:null,ttText:tt?(tt.textContent||'').trim():null,
-  closes:closes})
+  closes:closes,closeHits:hit})
 })()
 """
 

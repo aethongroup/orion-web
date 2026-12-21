@@ -152,6 +152,23 @@ def main():
             try:
                 c.viewport(w, h, dpr=1, mobile=False)
                 c.goto(url, wait=1.0)
+                # The state below is written into the page's own globals, and on a cold boot the page may not
+                # have defined them yet: on 2026-12-21 at 844x364 this size was declared unmeasured after 20s
+                # and 11 login clicks while the same size measured 208px in 138px when it was run alone. The
+                # difference was that in the sequence the server was still feeding the previous browser, so at
+                # 1.0s S did not exist, S.installed=true threw into a silent catch, the page stayed on the
+                # login card, and the click landed on a button with nothing behind it. Wait for the page to be
+                # a page before writing to it, and say so if it never becomes one.
+                ready = False
+                for _ in range(40):
+                    if c.js("(function(){try{return typeof S!=='undefined'&&!!S&&!!document.querySelector('#login button, .lcard button, #homegrid, .homegrid')}catch(e){return false}})()"):
+                        ready = True
+                        break
+                    time.sleep(.25)
+                if not ready:
+                    print('%-10s UNMEASURED - the page did not define its own state within 10s of load, so nothing was written to it' % ('%dx%d' % (w, h)))
+                    unmeasured.append('%dx%d: unmeasured - the page never became a page (no S, no login card, no grid) within 10s of load' % (w, h))
+                    continue
                 c.js("S.installed=true;S.user={name:'k',full:'Kotb'};save(true)")
                 c.goto(url, wait=1.2)
                 c.js("(function(){var b=document.querySelector('#login button, .lcard button');if(b)b.click();return !!b})()")

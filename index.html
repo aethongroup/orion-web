@@ -2203,6 +2203,11 @@ html.light .wsw.wx209{background-image:url(wall/209-drape-light.jpg)}
 @media (min-width:561px){
   /* the same tiles on a wide screen: a pointer-sized grid anchored top-left, the widget cards stay bottom-right */
   .homegrid{display:grid;position:absolute;inset-inline-start:28px;inset-inline-end:auto;top:calc(56px + 28px + var(--sa-t));
+    /* A COLUMN, NOT A SCROLLING LIST. The desktop icons used to run down one column and overflow it, so the
+       box cut a row and a half-drawn label sat above the dock - the Windows frame of 2026-12-21 showed
+       "About ORBIT" sliced with a scroll chevron over it. A desktop fills a column and then starts the next
+       one, which is what Windows does and what removes the cut rather than moving it. */
+    grid-auto-flow:column;grid-template-rows:repeat(auto-fill,86px);grid-auto-columns:86px;align-content:start;
     width:auto;max-width:min(664px,calc(100% - 48px));
     /* the grid ends above the dock, not behind it: at 1280x800 the last category row sat under the
        bar and five apps could not be clicked at all. Bounded to the dock's own height, and it scrolls

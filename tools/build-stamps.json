@@ -1,16 +1,6 @@
 {
  "stamps": [
   {
-   "n": 582,
-   "build": "b662df1dbfb3",
-   "by": "deploy",
-   "at": "2026-12-16T05:33:32.149Z",
-   "files": [
-    "tools/build-stamps.json"
-   ],
-   "hashes": {}
-  },
-  {
    "n": 583,
    "build": "a70e57be9b81",
    "by": "deploy",
@@ -1713,6 +1703,14 @@
    "by": "local",
    "evidence": "local run, not deployed",
    "at": "2026-12-21T04:55:34.069Z"
+  },
+  {
+   "n": 781,
+   "build": "584829c9f099",
+   "version": "0.5.36",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-21T04:59:50.260Z"
   }
  ]
 }

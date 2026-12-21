@@ -689,6 +689,40 @@ def main():
                          fmm['top'] >= rowm['top'] + rowm['h'],
                          'the app rows start at %s and the row ends at %s'
                          % (fmm['top'], rowm['top'] + rowm['h']))
+                # ---- THE LINUX FACE: CAPTION WITH ITS NAME, ROW BELOW IT, ONE CLOSE, FRAME AT THE BOTTOM.
+                c.goto(base % theme, wait=4.5)
+                c.js("try{localStorage.clear()}catch(e){};"
+                     "try{setUI('linux');applyUI();renderDock();skinAttrs&&skinAttrs()}catch(e){}")
+                time.sleep(1.8)
+                c.js("try{openApp('files')}catch(e){}")
+                time.sleep(2.6)
+                ln = json.loads(c.js(LINORDER))
+                if ln.get('error'):
+                    want('%s/linux-face caption' % theme, False, ln['error'])
+                else:
+                    tbm, rowm, fmm, ttm = ln['tb'], ln['row'], ln['fm'], ln.get('tt') or {}
+                    want('%s the linux caption has a real box' % theme,
+                         tbm['w'] > 1 and tbm['h'] > 1,
+                         'the caption measures %sx%s' % (tbm['w'], tbm['h']))
+                    want('%s the linux caption shows the window name' % theme,
+                         ln.get('ttDisplay') != 'none' and (ttm.get('w') or 0) > 1 and (ttm.get('h') or 0) > 1
+                         and bool((ln.get('ttText') or '').strip()),
+                         'the title is %s in a %sx%s box and reads "%s"'
+                         % (ln.get('ttDisplay'), ttm.get('w'), ttm.get('h'), ln.get('ttText')))
+                    want('%s the linux menu row does not overlap the caption band' % theme,
+                         rowm['top'] >= tbm['top'] + tbm['h'],
+                         'the row starts at %s and the caption ends at %s'
+                         % (rowm['top'], tbm['top'] + tbm['h']))
+                    want('%s the linux menu row is as wide as the caption' % theme,
+                         rowm['w'] == tbm['w'],
+                         'the row is %s wide and the caption %s' % (rowm['w'], tbm['w']))
+                    want('%s the linux window has exactly one close control' % theme,
+                         ln.get('closes') == 1,
+                         'the caption carries %s visible close controls' % ln.get('closes'))
+                    want('%s the linux app frame ends at the window\'s inner bottom' % theme,
+                         fmm['bottom'] == ln.get('winH', 0) - 1,
+                         'the frame ends at %s and the window is %s tall'
+                         % (fmm['bottom'], ln.get('winH')))
             finally:
                 c.close()
     finally:
@@ -746,6 +780,29 @@ MACORDER = r"""
  return JSON.stringify({tb:bx(tb),row:bx(row),fm:bx(fm),
   tt:tt?bx(tt):null,ttDisplay:tt?getComputedStyle(tt).display:null,ttText:tt?(tt.textContent||'').trim():null,
   clusters:clusters})
+})()
+"""
+
+# THE LINUX FACE, ITS OWN MEASUREMENT. Its caption is the Adwaita headerbar, its close sits at the caption's
+# right end, and its body is pushed down by the caption's height rather than overlapping it - so the numbers
+# are its own, not the mac face's. The last assertion is the trap that bit twice already: a hidden caption must
+# fail here, so the caption's own box is required before any of the rows below it are believed.
+LINORDER = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var el=w.el,wr=el.getBoundingClientRect();
+ function bx(n){var r=n.getBoundingClientRect();return {top:Math.round(r.top-wr.top),left:Math.round(r.left-wr.left),
+  bottom:Math.round(r.bottom-wr.top),w:Math.round(r.width),h:Math.round(r.height)}}
+ var tb=el.querySelector('.tb'),row=el.querySelector('.wmrow'),fm=el.querySelector('.fm'),tt=el.querySelector('.tb .tt');
+ var miss=[];if(!tb)miss.push('caption');if(!row)miss.push('menu row');if(!fm)miss.push('app rows');
+ if(miss.length)return JSON.stringify({error:'absent: '+miss.join(', ')});
+ var closes=0,groups=el.querySelectorAll('.wctl .dot.c,.tb .dots');
+ for(var i=0;i<groups.length;i++){var g=groups[i],r=g.getBoundingClientRect(),cs=getComputedStyle(g);
+  if(r.width>1&&r.height>1&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity!==0)closes++}
+ return JSON.stringify({winH:Math.round(wr.height),tb:bx(tb),row:bx(row),fm:bx(fm),
+  tt:tt?bx(tt):null,ttDisplay:tt?getComputedStyle(tt).display:null,ttText:tt?(tt.textContent||'').trim():null,
+  closes:closes})
 })()
 """
 

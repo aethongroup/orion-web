@@ -89,6 +89,7 @@ MEASURE = r"""
   pbarh:(function(){var p=el.querySelector('.pbarh');if(!p)return null;var r=p.getBoundingClientRect();
     return {h:Math.round(r.height),display:getComputedStyle(p).display}})(),
   frameTop:(function(){var f=el.querySelector('.pfr');return f?Math.round(f.getBoundingClientRect().top-wr.top):null})(),
+  mrowH:(function(){var r=el.querySelector('.wmrow');return r?Math.round(r.getBoundingClientRect().height):0})(),
   dots:(function(){var out=[];var ds=el.querySelectorAll('.tb .dot');for(var i=0;i<ds.length;i++){var d=ds[i],r=d.getBoundingClientRect(),c=getComputedStyle(d);
     out.push({cls:d.className,w:Math.round(r.width),h:Math.round(r.height),bg:c.backgroundImage,text:(d.textContent||'').trim()})}return out})(),
   menuBtn:(function(){var b=el.querySelector('.tb .pmenu .btn');if(!b)return null;var c=getComputedStyle(b);
@@ -164,6 +165,7 @@ MEASURE = r"""
   var wr=el.getBoundingClientRect(),cs=tb?getComputedStyle(tb):null;
   out.product={tbDisplay:cs?cs.display:null,tbH:tb?Math.round(tb.getBoundingClientRect().height):null,
    frameTop:fr?Math.round(fr.getBoundingClientRect().top-wr.top):null,
+   mrowH:(function(){var r=el.querySelector('.wmrow');return r?Math.round(r.getBoundingClientRect().height):0})(),
    ctl:ctl?[].map.call(ctl.querySelectorAll('.dot'),function(d){var r=d.getBoundingClientRect(),c=getComputedStyle(d);
      return {w:Math.round(r.width),h:Math.round(r.height),bg:c.backgroundImage,text:(d.textContent||'').trim()}}):null,
    menuInCtl:!!(ctl&&ctl.querySelector('.pmenu')),
@@ -231,6 +233,9 @@ HDR = r"""
   var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)continue;
   if(r.top<cr.bottom-1&&r.left<cr.right-1&&r.right>cr.left+1){
    under={cls:((e.className||e.tagName)+'').slice(0,40),top:Math.round(r.top-wr.top),left:Math.round(r.left-wr.left)};break}}
+ var wbx=el.querySelector('.wb'),wbr=wbx?wbx.getBoundingClientRect():null;
+ var mr=el.querySelector('.wmrow'),mb=mr?mr.querySelector('.wmbtn'):null;
+ var mrr=mr?mr.getBoundingClientRect():null,mbr=mb?mb.getBoundingClientRect():null;
  var nm=h.querySelector('.wht'),nr=nm?nm.getBoundingClientRect():null;
  var bk=el.querySelector('.wback'),br=bk?bk.getBoundingClientRect():null;
  var tb=el.querySelector('.tb');
@@ -241,7 +246,11 @@ HDR = r"""
   name:nm?nm.textContent:null,nameLeft:nr?Math.round(nr.left-wr.left):null,
   clipped:h.scrollWidth>h.clientWidth+1,under:under,
   wback:br?{left:Math.round(br.left-wr.left),w:Math.round(br.width),h:Math.round(br.height),display:getComputedStyle(bk).display}:null,
-  tbDisplay:tb?getComputedStyle(tb).display:null});
+  tbDisplay:tb?getComputedStyle(tb).display:null,
+  wbTop:wbr?Math.round(wbr.top-wr.top):null,
+  menuRow:mrr?{w:Math.round(mrr.width),h:Math.round(mrr.height),top:Math.round(mrr.top-wr.top)}:null,
+  menuBtn:mbr?{left:Math.round(mbr.left-wr.left),top:Math.round(mbr.top-wr.top),
+   w:Math.round(mbr.width),h:Math.round(mbr.height),txt:(mb.textContent||'').trim()}:null});
 })(%s)
 """
 
@@ -365,8 +374,13 @@ def main():
                          p.get('tbDisplay') == 'none' or p.get('tbH') == 0,
                          'the strip is %s at %spx over a window that carries an app' % (p.get('tbDisplay'), p.get('tbH')))
                     # the window's own 1px border sits above the frame; what matters is that no bar does
-                    want('%s the app starts at the window top' % theme, abs(p.get('frameTop') or 0) <= 1,
-                         'the app starts %s px below the window top' % p.get('frameTop'))
+                    # THE APP STARTS AT THE TOP OR DIRECTLY UNDER THE MENU ROW. The menu row is the second
+                    # row of the window, so the app's own frame begins under it; the number comes from the
+                    # row's measured height, not from an allowance.
+                    want('%s the app starts at the window top or under the menu row' % theme,
+                         abs(p.get('frameTop') or 0) <= 1 or abs((p.get('frameTop') or 0) - (p.get('mrowH') or 0)) <= 1,
+                         'the app starts %s px below the window top and the menu row is %s tall'
+                         % (p.get('frameTop'), p.get('mrowH')))
                     ctl = p.get('ctl') or []
                     want('%s the window keeps three controls' % theme, len(ctl) == 3,
                          'the fallback cluster carries %d controls' % len(ctl))
@@ -436,9 +450,24 @@ def main():
                     want('%s/%s the header is a layout pixel measurement' % (theme, app),
                          h.get('transform') == 'none',
                          'the window is drawn at %s, so every rect below is short of the layout' % h.get('transform'))
-                    want('%s/%s the header sits at the window top' % (theme, app),
-                         (h.get('hdrTop') or 99) <= 1,
-                         'the header starts %s px down' % h.get('hdrTop'))
+                    # THE MENU ROW IS THE WINDOW'S SECOND ROW, SO THE HEADER STARTS UNDER IT. On this look
+                    # the element the gate used to call "the header" is the address row, which sits below the
+                    # caption and the command bar - so "the header is at the window top" was asserting the
+                    # wrong element's position. What a person sees is: the menu row at the top of the body,
+                    # and the header directly under it. Both numbers, no constant allowance.
+                    mrt_ = (h.get('menuRow') or {}).get('top')
+                    want('%s/%s the menu row is the first thing in the body' % (theme, app),
+                         mrt_ is not None and h.get('wbTop') is not None and mrt_ == h.get('wbTop'),
+                         'the menu row starts %s px down and the body starts at %s'
+                         % (mrt_, h.get('wbTop')))
+                    # Two shapes, each exact: where the header lives inside the body the menu row is above
+                    # it and the header starts under the row; where the header is the window's caption the
+                    # header is at the top and the row is the first thing under it. Nothing in between.
+                    mrh_ = (h.get('menuRow') or {}).get('h')
+                    want('%s/%s the header is at the top or directly under the menu row' % (theme, app),
+                         (h.get('hdrTop') or 99) <= 1 or (mrh_ is not None and h.get('hdrTop') == mrt_ + mrh_),
+                         'the header starts at %s, the row at %s and is %s tall'
+                         % (h.get('hdrTop'), mrt_, mrh_))
                     want('%s/%s the header is the height its row holds' % (theme, app),
                          h.get('hdrH') == HDR_H[app],
                          'the %s header measures %s px, not %s' % (app, h.get('hdrH'), HDR_H[app]))
@@ -452,6 +481,22 @@ def main():
                          'the controls end %s px into the window, not 79' % h.get('ctlRight'))
                     want('%s/%s the header does not clip' % (theme, app), h.get('clipped') is False,
                          'the header is %s wide and its contents are wider' % h.get('hdrW'))
+                    # A MENU THAT CANNOT BE SEEN IS NOT A MENU. offsetParent stays non-null for an element
+                    # that measures nothing, so the window menu was built into a zero-by-zero strip and the
+                    # gate passed a window whose menu had no label and whose dropdown opened from the edge.
+                    # These two ask for a real box and for the first label inside the window, under the
+                    # caption - the numbers, not a truthiness test.
+                    mr_ = h.get('menuRow') or {}
+                    want('%s/%s the menu row has a real box' % (theme, app),
+                         (mr_.get('w') or 0) > 1 and (mr_.get('h') or 0) > 1,
+                         'the menu row measures %sx%s' % (mr_.get('w'), mr_.get('h')))
+                    mb_ = h.get('menuBtn') or {}
+                    want('%s/%s the menu\'s first label is inside the window' % (theme, app),
+                         (mb_.get('w') or 0) > 1 and (mb_.get('h') or 0) > 1 and
+                         (mb_.get('left') or -1) >= 0 and (mb_.get('top') or -1) >= 0 and
+                         (mb_.get('top') or 999) < (h.get('winH') or 0),
+                         'the first label is %sx%s at %s,%s in a %s-tall window'
+                         % (mb_.get('w'), mb_.get('h'), mb_.get('left'), mb_.get('top'), h.get('winH')))
                     if app in NAMED:
                         want('%s/%s the row names the program' % (theme, app), bool(h.get('name')),
                              'the row carries no name')
@@ -552,6 +597,98 @@ def main():
                          and abs((after.get('y') or 0) - (before.get('y') or 0)) <= 0,
                          'a 2px wobble moved the window %s,%s'
                          % ((after.get('x') or 0) - (before.get('x') or 0), (after.get('y') or 0) - (before.get('y') or 0)))
+                # ---- THE WINDOWS FACE: CAPTION, THEN THE MENU ROW, THEN THE COMMAND BAR, THEN THE ADDRESS.
+                c.goto(base % theme, wait=4.5)
+                c.js("try{localStorage.clear()}catch(e){};"
+                     "try{setUI('windows');applyUI();renderDock();skinAttrs&&skinAttrs()}catch(e){}")
+                time.sleep(1.8)
+                c.js("try{openApp('files')}catch(e){}")
+                time.sleep(2.4)
+                wx = json.loads(c.js(WXORDER))
+                if wx.get('error'):
+                    want('%s/windows-face caption' % theme, False, wx['error'])
+                else:
+                    want('%s the caption is the first thing in the window' % theme,
+                         wx.get('tabsTop') == wx.get('bodyTop'),
+                         'the caption starts %s px down and the body at %s'
+                         % (wx.get('tabsTop'), wx.get('bodyTop')))
+                    want('%s the caption has a real box' % theme,
+                         (wx.get('tabsW') or 0) > 1 and (wx.get('tabsH') or 0) > 1,
+                         'the caption measures %sx%s' % (wx.get('tabsW'), wx.get('tabsH')))
+                    # a label in a zero-by-zero tab is the same disease as a menu in a zero-by-zero strip: the
+                    # text is there and nobody can read it, so the box is asserted beside the string.
+                    want('%s the tab carries the window\'s name' % theme,
+                         bool((wx.get('tabText') or '').strip())
+                         and (wx.get('tabW') or 0) > 1 and (wx.get('tabH') or 0) > 1,
+                         'the tab label is "%s" in a %sx%s tab'
+                         % (wx.get('tabText'), wx.get('tabW'), wx.get('tabH')))
+                    want('%s the window carries exactly one menu row' % theme,
+                         wx.get('rows') == 1, 'the window carries %s menu rows' % wx.get('rows'))
+                    want('%s the menu row sits directly under the caption' % theme,
+                         wx.get('rowTop') == (wx.get('tabsTop') or 0) + (wx.get('tabsH') or 0),
+                         'the row starts at %s, the caption at %s and is %s tall'
+                         % (wx.get('rowTop'), wx.get('tabsTop'), wx.get('tabsH')))
+                    want('%s the command bar sits directly under the menu row' % theme,
+                         wx.get('cmdTop') == (wx.get('rowTop') or 0) + (wx.get('rowH') or 0),
+                         'the command bar starts at %s, the row at %s and is %s tall'
+                         % (wx.get('cmdTop'), wx.get('rowTop'), wx.get('rowH')))
+                    want('%s the address row sits directly under the command bar' % theme,
+                         wx.get('addrTop') == (wx.get('cmdTop') or 0) + (wx.get('cmdH') or 0),
+                         'the address row starts at %s, the command bar at %s and is %s tall'
+                         % (wx.get('addrTop'), wx.get('cmdTop'), wx.get('cmdH')))
+                    want('%s the menu row is as wide as the caption' % theme,
+                         wx.get('rowW') == wx.get('tabsW'),
+                         'the row is %s wide and the caption %s' % (wx.get('rowW'), wx.get('tabsW')))
+                    want('%s the menu\'s first label is inside the caption\'s column' % theme,
+                         (wx.get('tabsH') or 0) > 1 and (wx.get('btnW') or 0) > 1 and (wx.get('btnH') or 0) > 1
+                         and (wx.get('btnTop') or 0) >= (wx.get('tabsTop') or 0) + (wx.get('tabsH') or 0),
+                         'the first label is %sx%s at y=%s, the caption ends at %s'
+                         % (wx.get('btnW'), wx.get('btnH'), wx.get('btnTop'),
+                            (wx.get('tabsTop') or 0) + (wx.get('tabsH') or 0)))
+                    want('%s the caption names the window' % theme,
+                         bool((wx.get('nameText') or '').strip())
+                         and (wx.get('nameW') or 0) > 1 and (wx.get('nameH') or 0) > 1,
+                         'the caption carries "%s" in a %sx%s box'
+                         % (wx.get('nameText'), wx.get('nameW'), wx.get('nameH')))
+                    want('%s the caption\'s name clears the controls' % theme,
+                         (wx.get('nameW') or 0) > 1 and wx.get('nameRight') is not None
+                         and wx.get('ctlLeft') is not None and 0 <= wx.get('nameRight') <= wx.get('ctlLeft'),
+                         'the name ends at %s and the controls start at %s'
+                         % (wx.get('nameRight'), wx.get('ctlLeft')))
+                # ---- THE MAC FACE: CAPTION WITH ITS NAME, MENU ROW BELOW IT, ONE SET OF LIGHTS.
+                c.goto(base % theme, wait=4.5)
+                c.js("try{localStorage.clear()}catch(e){};"
+                     "try{setUI('macos');applyUI();renderDock();skinAttrs&&skinAttrs()}catch(e){}")
+                time.sleep(1.8)
+                c.js("try{openApp('files')}catch(e){}")
+                time.sleep(2.6)
+                mc = json.loads(c.js(MACORDER))
+                if mc.get('error'):
+                    want('%s/macos-face caption' % theme, False, mc['error'])
+                else:
+                    tbm, rowm, fmm, ttm = mc['tb'], mc['row'], mc['fm'], mc.get('tt') or {}
+                    want('%s the mac caption has a real box' % theme,
+                         tbm['w'] > 1 and tbm['h'] > 1,
+                         'the caption measures %sx%s' % (tbm['w'], tbm['h']))
+                    want('%s the mac caption shows the window name' % theme,
+                         mc.get('ttDisplay') != 'none' and (ttm.get('w') or 0) > 1 and (ttm.get('h') or 0) > 1
+                         and bool((mc.get('ttText') or '').strip()),
+                         'the title is %s in a %sx%s box and reads "%s"'
+                         % (mc.get('ttDisplay'), ttm.get('w'), ttm.get('h'), mc.get('ttText')))
+                    want('%s the mac menu row does not overlap the caption band' % theme,
+                         rowm['top'] >= tbm['top'] + tbm['h'],
+                         'the row starts at %s and the caption ends at %s'
+                         % (rowm['top'], tbm['top'] + tbm['h']))
+                    want('%s the mac window wears exactly one traffic-light cluster' % theme,
+                         mc.get('clusters') == 1,
+                         'the window draws %s clusters of lights' % mc.get('clusters'))
+                    want('%s the mac menu row is as wide as the caption' % theme,
+                         rowm['w'] == tbm['w'],
+                         'the row is %s wide and the caption %s' % (rowm['w'], tbm['w']))
+                    want('%s the mac app rows start under the menu row' % theme,
+                         fmm['top'] >= rowm['top'] + rowm['h'],
+                         'the app rows start at %s and the row ends at %s'
+                         % (fmm['top'], rowm['top'] + rowm['h']))
             finally:
                 c.close()
     finally:
@@ -560,6 +697,57 @@ def main():
     print('check-wx11: %d assertion(s) at %s, %d failing' % (checks, args.themes, fails))
     return 1 if fails else 0
 
+
+# THE WINDOWS FACE DRAWS A CAPTION, AND THE GATE ABOVE NEVER LOOKED AT IT. The look the rest of this file
+# measures is the wx11 look under the default face, where no tab strip exists - so "the menu row is the first
+# thing in the body" was true there and false on the face that ships, and a window with no caption at all
+# passed. This measures the shipped face, edge to edge, in the order a person reads it.
+WXORDER = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var el=w.el,wr=el.getBoundingClientRect();
+ function bx(n){var r=n.getBoundingClientRect();return {top:Math.round(r.top-wr.top),left:Math.round(r.left-wr.left),
+  right:Math.round(r.right-wr.left),w:Math.round(r.width),h:Math.round(r.height)}}
+ var wb=el.querySelector('.wb'),tabs=el.querySelector('.wx-tabs'),row=el.querySelector('.wmrow'),
+     cmd=el.querySelector('.wx-cmd'),addr=el.querySelector('.wx-addr'),ctl=el.querySelector('.wctl');
+ var miss=[];if(!wb)miss.push('body');if(!tabs)miss.push('caption');if(!row)miss.push('menu row');
+ if(!cmd)miss.push('command bar');if(!addr)miss.push('address row');
+ if(miss.length)return JSON.stringify({error:'absent: '+miss.join(', ')});
+ var tab=el.querySelector('.wx-tab .lb'),nm=el.querySelector('.wx-name'),btn=row.querySelector('.wmbtn');
+ var b=tabs?bx(tabs):null,r=row?bx(row):null,k=cmd?bx(cmd):null,a=addr?bx(addr):null;
+ return JSON.stringify({bodyTop:bx(wb).top,tabsTop:b.top,tabsH:b.h,tabsW:b.w,rowTop:r.top,rowH:r.h,rowW:r.w,
+  cmdTop:k.top,cmdH:k.h,addrTop:a.top,addrH:a.h,
+  tabText:tab?(tab.textContent||'').trim():null,tabW:tab?bx(tab).w:null,tabH:tab?bx(tab).h:null,
+  nameText:nm?(nm.textContent||'').trim():null,nameRight:nm?bx(nm).right:null,
+  nameW:nm?bx(nm).w:null,nameH:nm?bx(nm).h:null,
+  ctlLeft:ctl?bx(ctl).left:null,btnTop:btn?bx(btn).top:null,btnW:btn?bx(btn).w:null,btnH:btn?bx(btn).h:null,
+  rows:el.querySelectorAll('.wmrow').length})
+})()
+"""
+
+# THE MAC FACE, MEASURED THE SAME WAY. The gate above never looks at it, which is how the Windows face shipped
+# with no caption and the mac face shipped with six traffic lights and no name. These five ask for what a person
+# sees: a caption with a real box and a visible name, a menu row that starts below the caption band rather than
+# inside it, one cluster of lights, a row as wide as the caption, and the app's rows under the row.
+MACORDER = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var el=w.el,wr=el.getBoundingClientRect();
+ function bx(n){var r=n.getBoundingClientRect();return {top:Math.round(r.top-wr.top),left:Math.round(r.left-wr.left),
+  w:Math.round(r.width),h:Math.round(r.height)}}
+ var tb=el.querySelector('.tb'),row=el.querySelector('.wmrow'),fm=el.querySelector('.fm'),tt=el.querySelector('.tb .tt');
+ var miss=[];if(!tb)miss.push('caption');if(!row)miss.push('menu row');if(!fm)miss.push('app rows');
+ if(miss.length)return JSON.stringify({error:'absent: '+miss.join(', ')});
+ var clusters=0,groups=el.querySelectorAll('.wctl,.dots');
+ for(var i=0;i<groups.length;i++){var g=groups[i],r=g.getBoundingClientRect(),cs=getComputedStyle(g);
+  if(r.width>1&&r.height>1&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity!==0)clusters++}
+ return JSON.stringify({tb:bx(tb),row:bx(row),fm:bx(fm),
+  tt:tt?bx(tt):null,ttDisplay:tt?getComputedStyle(tt).display:null,ttText:tt?(tt.textContent||'').trim():null,
+  clusters:clusters})
+})()
+"""
 
 if __name__ == '__main__':
     sys.exit(main())

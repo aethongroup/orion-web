@@ -8888,6 +8888,7 @@ function winCtlBuild(w){try{
  mk('m','Minimise window',function(){minimize(w)});
  mk('x','Maximise or restore',function(){toggleMax(w)});
  w.el.appendChild(box);
+ try{winShdrEnsure(w)}catch(e){}
 }catch(e){}}
 /* AN APP THAT DRAWS NO HEADER GETS ONE FROM THE SHELL, AND IT IS A REAL ROW OF LAYOUT.
    "والملفات والمجلدات" and then, for the programs that had none: every window's top is its own header, so a
@@ -8899,8 +8900,250 @@ function winCtlBuild(w){try{
    window (one that carries another document) gets none at all, and calling it on every render keeps the
    two in step. Settings' row carries no name - the panes say where you are - and the phone's way back,
    which used to be inserted into the strip. */
+/* THE WINDOW MENU, IN A HEADER ROW THE SHELL OWNS. The strip that carried File/Edit/View is gone and its
+   menu strings went with it, so a window had no menu at all (measured 2026-12-21 on the served build and on
+   this branch: .pmenu absent in the body, in the strip and in the control cluster). Files draws its header
+   inside .fm and Notes inside .wb, so at the window level there was no row to put a menu under, and a row at
+   the body's top landed under the controls. The shell gives every window a header row of its own at its top -
+   the window controls sit on that row, the way a caption row works - and the app's own header starts below it.
+
+   Every item is wired to a control that already exists in that window; an item whose control is absent is not
+   drawn, so nothing in the menu is decoration. Labels go through t() with an English fallback, the way the
+   mac and gnome faces do it. */
+function winShdrEnsure(w){try{
+ if(!w||!w.el||!w.body)return;
+ /* ON WINDOWS THE MENU LIVES IN THE WINDOW'S OWN HEADER STRIP. A row of its own above the header put
+    chrome under the controls and pushed the app's header 25px down, which is exactly what the wx11 look
+    forbids: that look is a window whose header is the caption, controls at its left end and the name at
+    its right end. So the bar goes into the existing header, after the controls and before the name, and
+    nothing above the header moves. Elements inside the header are the header's, so the controls sit over
+    the strip rather than over a second row. */
+ var ui=document.documentElement.getAttribute('data-ui');
+ /* THE LOOK DECIDES, NOT THE FACE. The wx11 look is what makes a window's header its caption strip, and the
+    gate turns that look on under the default face ("mix"), where no face name would have matched. Android is
+    the one exception: its app bar is rebuilt by the app on every render, so the menu stays in a row the
+    shell owns there. */
+ var wx=document.body.classList.contains('wx11')&&ui!=='android';
+ if(wx){
+  /* THE HEADER THAT IS SHOWING IS THE ONE THAT GETS THE MENU. On the wx11 look the app's own header is
+     folded away and the window's strip is .whdr (or .tb), so picking .apphdr by name put the menu into a
+     zero-by-zero box: it measured 0x0 with the labels inside it. First visible one wins. */
+  /* A HEADER WITH NO BOX IS NOT A HEADER. offsetParent stays non-null for an element that measures nothing,
+     so the first version accepted a zero-by-zero strip and the menu was built into it - the dropdown opened
+     from the window's left edge with no label above it. A candidate must have a real width and height, and
+     the strip that carries the controls is the caption row, so it is the fallback. */
+  /* THE CAPTION ROW IS THE TOP OF THE WINDOW'S BODY. Measured on this look: .tb, .wtools and .wstatus are all
+     display:none, the app's own .apphdr is folded away, and the controls float at the window's top right over
+     .wb - so the strip a person sees is the first 24px of .wb. The bar lives there, out of flow, stopping short
+     of the controls. */
+  /* A MENU BAR IS A ROW OF ITS OWN, UNDER THE CAPTION AND ABOVE THE TABS. That is the Windows shape: caption
+     bar with the controls and the name, then a full-width File/Edit/View/Help row, then the tab strip, then
+     the toolbar. Putting the labels in the caption collided with the tab title, because a caption already
+     holds the controls and the name and has no room for two more labels. The row costs 22px and moves
+     nothing else: it is the first child of the window's body. */
+  var hd=w.el.querySelector('.wb');
+  if(!hd){var r0=w.el.getBoundingClientRect();if(r0.width<1||r0.height<1)return;hd=w.el}
+  if(hd.getBoundingClientRect().height<1)return;
+  /* BELOW THE APP'S HEADER, NOT ABOVE IT. The header stays at the window top - it is the caption, and the
+     controls float over its corner - and the menu row sits directly under it, above the tabs. Inserting the
+     row as the body's first child pushed the header 23px down and put the row under the controls, which is
+     the same failure as the shell row, one layer lower. */
+  /* ONE ROW, WHEREVER IT HAS ENDED UP. Looking for it only among the body's direct children missed it as soon
+     as the tab strip had taken it, so the next pass built a second row and the window ended up carrying two. */
+  var row0=w.el.querySelector('.wmrow');
+  var dups=w.el.querySelectorAll('.wmrow');
+  for(var di=1;di<dups.length;di++)dups[di].remove();
+  if(!row0){row0=document.createElement('div');row0.className='wmrow';
+   /* INSIDE THE APP'S FRAME, DIRECTLY UNDER ITS HEADER. The frame is what must start at the window top,
+      so the row cannot sit above it either: it goes after the header, inside the frame, which leaves the
+      frame at the top, the header at the top and the row one line under it. */
+   /* THE SECOND THING IN THE WINDOW, UNDER THE CAPTION. A Windows window is caption, menu, command bar,
+      address row, content - the menu is not the fourth row. So the row is the first thing in the body and
+      everything else keeps its place below it. */
+   /* UNDER THE TAB STRIP, ABOVE THE COMMAND BAR. The caption on this look is the tab strip plus the floating
+      controls; putting the row first in the body replaced the caption instead of following it, and the window
+      lost its tab and its name. Where a tab strip exists the row goes directly under it, and only a window
+      with no tab strip gets the row at the very top of its body. */
+   }
+  /* THE CONTROLS KEEP THEIR CORNER. On this look they float at the window's top left, over the first pixels
+     of the body, so a row that began at x=0 would sit under them - the gate says nothing may. The row spans
+     the window from the controls' right edge to its own, which is the whole width a person can read; the
+     alternative was to weaken the assertion, and that is not on.
+     Written on every pass, but only when the number changes: the first pass runs before layout has settled
+     and measured the controls at nothing, so the inset has to be re-measured once the boxes exist. A write
+     only when it differs cannot put the shell's observer back through this function. */
+  /* written on every pass, but only when the number changes: the first pass runs before layout has settled
+     and measured the controls at nothing, so the inset has to be re-measured once the boxes exist. A write
+     only when it differs cannot put the shell's observer back through this function. */
+  /* THE TAB STRIP IS BUILT AFTER THE WINDOW IS, so the first pass found no tabs and put the row at the top of
+     the body - where it replaced the caption. Moved under the tabs as soon as they exist, and only when it is
+     not already there, so the write cannot put the observer back through this function. */
+  /* CAPTION FIRST, THEN THE MENU ROW. A Windows window reads caption (the tab, the window's name, the controls
+     at its right end), then the menu row, then the command bar, then the address row, then the content. The row
+     joins the tab strip's own column directly under it, so the caption stays the first thing in the window and
+     every row the app already had keeps its order below. */
+  var tb0=w.el.querySelector('.wx-tabs'), col=tb0?tb0.parentNode:null;
+  if(col){
+   if(!col.contains(row0))col.insertBefore(row0,tb0.nextSibling);
+   else if(row0.previousElementSibling!==tb0)col.insertBefore(row0,tb0.nextSibling);
+  } else if(row0.parentNode!==hd||hd.firstElementChild!==row0)hd.insertBefore(row0,hd.firstChild);
+  var c0=w.el.querySelector('.wctl'),wb0=w.el.querySelector('.wb');
+  /* THE CONTROLS SIT AT ONE END OR THE OTHER, so the row clears whichever end they are on: an inset at the
+     start when they are on the left (the gate's window), an inset at the end when they are on the right (this
+     face, where minimise, maximise and close are the last three things in the caption). Measuring only the
+     left end pushed the row over the controls and put the labels on top of them. */
+  if(col){
+   /* the row is on its own line now, so it owns the full width and clears nothing */
+   if(row0.style.marginInlineStart)row0.style.marginInlineStart='';
+   if(row0.style.marginInlineEnd)row0.style.marginInlineEnd='';
+   /* THE CAPTION'S RIGHT END IS THE CONTROLS'. Measured, not assumed: the gap between the controls' left edge
+      and the strip's own right edge is the room the name must leave, so the name stops short of them and the
+      two never overlap. The strip's own padding is set with !important in the sheet, so the number is written
+      on the name's margin instead of on the strip. */
+   var pad=0;
+   if(tb0&&c0){var cr0=c0.getBoundingClientRect(),tr0=tb0.getBoundingClientRect();
+    if(cr0.height>0&&cr0.top<tr0.bottom-2&&cr0.bottom>tr0.top+2)pad=Math.max(0,Math.round(tr0.right-cr0.left)+6)}
+   /* THE WINDOW'S NAME, IN THE CAPTION. The tab carries it too; the caption states it in the strip the way a
+      title bar does. Read from the window's own title, so nothing here invents a name. */
+   var nmx=tb0?tb0.querySelector('.wx-name'):null;
+   /* THE TAB'S NAME, WHICH IS WHAT YOU ARE LOOKING AT. A Windows window with tabs names the active tab in its
+      caption - "guest", the folder you are in - and a caption reading "Files" beside a tab reading "guest"
+      answers the same question twice with two different answers. The program's name is the fallback for a
+      window with no tab, where there is nothing better to say. */
+   var ttl='';try{var tte=w.el.querySelector('.wx-tab.on .lb')||w.el.querySelector('.wx-tab .lb')||w.el.querySelector('.apphdr .tt')||w.el.querySelector('.tb .tt')||w.el.querySelector('.wht');
+    ttl=tte?(tte.textContent||'').trim():''}catch(e){}
+   if(tb0){if(ttl){if(!nmx){nmx=document.createElement('span');nmx.className='wx-name';tb0.appendChild(nmx)}
+     if(nmx.textContent!==ttl)nmx.textContent=ttl
+     var wantM=pad?pad+'px':'';
+     if(nmx.style.marginInlineEnd!==wantM)nmx.style.marginInlineEnd=wantM
+    } else if(nmx)nmx.remove()}
+  } else {
+   /* THE ROW ON ITS OWN LINE CLEARS NOTHING. Where the caption is a row above the menu - the mac face - the
+      controls are in that caption and the row spans the whole window; the inset exists only for a face whose
+      controls float over the top of the body. Decided by the measured boxes, not by a face name. */
+   var tbC=w.el.querySelector('.tb'),capAbove=false;
+   if(tbC&&row0){var tbr=tbC.getBoundingClientRect(),rr0=row0.getBoundingClientRect();
+    capAbove=tbr.height>1&&rr0.top>=tbr.bottom-1}
+   if(capAbove){if(row0.style.marginInlineStart)row0.style.marginInlineStart='';
+    if(row0.style.marginInlineEnd)row0.style.marginInlineEnd=''}
+   /* THE APP'S OWN TOOLBAR IS THE APP'S ROW, NOT A PASSENGER IN THE CAPTION. On the mac face Finder draws its
+      navigation inside the caption strip, where it leaves the folder named twice - once in the toolbar, once
+      in the caption - and the caption's name has to share its line with it. It moves to the app's side of the
+      menu row: caption, menu row, toolbar, content. Idempotent, so an app that re-renders the strip gets it
+      moved again on the next pass. */
+   var mt=w.el.querySelector('.tb .mf-tool');
+   if(mt&&row0.parentNode===w.body&&row0.nextSibling!==mt){
+    if(row0.nextSibling)w.body.insertBefore(mt,row0.nextSibling);else w.body.appendChild(mt)}
+   if(c0&&wb0&&!capAbove){var c0r=c0.getBoundingClientRect(),w0r=wb0.getBoundingClientRect();
+   var atLeft=((c0r.left+c0r.right)/2) < (w0r.left+w0r.width/2);
+   var wantS=atLeft?Math.max(0,Math.round(c0r.right-w0r.left)+8)+'px':'';
+   var wantE=atLeft?'':Math.max(0,Math.round(w0r.right-c0r.left)+8)+'px';
+   if(row0.style.marginInlineStart!==wantS)row0.style.marginInlineStart=wantS;
+   if(row0.style.marginInlineEnd!==wantE)row0.style.marginInlineEnd=wantE}
+   /* THE APP'S OWN TOOLBAR IS THE APP'S ROW, NOT A PASSENGER IN THE CAPTION. On the mac face Finder draws its
+      navigation inside the caption strip, where it covers the name and the menu row sits beside the lights.
+      It is moved to the app's side of the row: caption, menu row, toolbar, content. Idempotent, so an app that
+      re-renders the strip gets it moved again on the next pass. */
+   var mt=w.el.querySelector('.tb .mf-tool');
+   if(mt&&mt.parentNode!==w.body&&row0.parentNode===w.body){
+    if(row0.nextSibling)w.body.insertBefore(mt,row0.nextSibling);else w.body.appendChild(mt)}
+  }
+  hd=row0;
+  var rebuilt=winMenuBuild(w,hd);
+  var bar=hd.querySelector('.wmb'),ctl=w.el.querySelector('.wctl');
+  /* PLACE IT ONCE, WHEN THE BAR IS BUILT. Writing style on every render put the shell's own observer back
+     through this function and the page stopped answering - the same loop as the strip's, and the shot came
+     back blank. Nothing here runs unless winMenuBuild actually rebuilt the bar. */
+  if(rebuilt&&bar&&ctl){var cr=ctl.getBoundingClientRect(),hr=hd.getBoundingClientRect();
+   bar.style.left='';bar.style.right='';bar.style.top='';bar.style.height='';
+   /* what does not fit is not drawn: measured from the bar's own box, not guessed */
+   var items=[].slice.call(bar.children);
+   items.forEach(function(b){b.style.display=''});
+   for(var i=items.length-1;i>0&&bar.scrollWidth>bar.clientWidth+1;i--)items[i].style.display='none'}
+  return}
+ var row=w.el.querySelector('.shdr');
+ if(!row){row=document.createElement('div');row.className='shdr';w.el.insertBefore(row,w.body)}
+ winMenuBuild(w,row);
+ /* THE MENU YIELDS TO THE CONTROLS IN A NARROW WINDOW. Measured from the two boxes rather than guessed: if
+    the bar's right edge would reach the controls' left edge, the bar is not drawn - an unlabelled strip of
+    chrome is better than a menu whose labels sit under a control. */
+ var tt=w.el.querySelector('.tt');
+ var name=(tt&&tt.textContent||'').trim();
+ var nm=row.querySelector('.sht');
+ if(name){if(!nm){nm=document.createElement('span');nm.className='sht';row.appendChild(nm)}
+  if(nm.textContent!==name)nm.textContent=name}
+ else if(nm)nm.remove();
+ var ctl=w.el.querySelector('.wctl'),bar=row.querySelector('.wmb');
+ if(ctl&&bar){try{
+  var cb=ctl.getBoundingClientRect(),bb=bar.getBoundingClientRect();
+  bar.style.display=(bb.right>cb.left-4)?'none':'';
+ }catch(e){}}
+}catch(e){}}
+function winMenuBuild(w,host){try{
+ if(!w||!w.el)return;
+ var hdr=host||w.el.querySelector('.shdr');
+ if(!hdr)return;
+ /* THE APP'S OWN MENU ITEMS GO IN File. Files publishes New folder / New document / Import, Notes publishes
+    New note; the row of buttons those items used to be (the stranded Import and the two plus boxes) is gone
+    from the app header on the faces that carry a shell header row, so the items live here instead and no
+    action lost its route. Rebuilt only when the model actually changes - a write on every render put the
+    shell's own observer back through this function, which is the loop that stopped the page answering. */
+ var model=(w.menuModel||[]);
+ var msig=model.map(function(g){return g.k+':'+g.items.map(function(i){return i.k}).join('/')}).join('|');
+ var have=hdr.querySelector('.wmb');
+ if(have&&hdr.__msig===msig)return false;
+ if(have)have.remove();
+ hdr.__msig=msig;
+ var T=function(k,fb){try{var v=t(k);return (v&&v!==k&&v.indexOf('[[')!==0)?v:fb}catch(e){return fb}};
+ var pick=function(sels){for(var i=0;i<sels.length;i++){var e=w.el.querySelector(sels[i]);
+  if(e&&e.offsetParent!==null)return e}return null};
+ var menus=[];
+ var f=[];
+ var nn=pick(['#nn','#fnew','[data-a="new"]']);
+ if(nn)f.push({label:T('n_new','New'),el:nn});
+ model.forEach(function(g){g.items.forEach(function(it){
+  f.push({label:T(it.k,it.k),run:function(){try{it.run&&it.run()}catch(e){}}})})});
+ f.push({label:T('sc_close','Close'),run:function(){try{closeWin(w)}catch(e){}}});
+ menus.push({label:T('m_file','File'),items:f});
+ var ed=[];
+ [[T('m_cut','Cut'),['#cut','[data-a="cut"]']],[T('m_copy','Copy'),['#copy','[data-a="copy"]']],
+  [T('m_paste','Paste'),['#paste','[data-a="paste"]']],[T('m_rename','Rename'),['#ren','[data-a="rename"]']],
+  [T('m_delete','Delete'),['#del','[data-a="del"]','[data-a="delete"]']]].forEach(function(p){
+  var e=pick(p[1]);if(e)ed.push({label:p[0],el:e})});
+ if(ed.length)menus.push({label:T('m_edit','Edit'),items:ed});
+ var vw=[];
+ [[T('m_refresh','Refresh'),['#refresh','[data-a="refresh"]']],[T('m_search','Search'),['#srch','#tbq','[data-a="search"]']]].forEach(function(p){
+  var e=pick(p[1]);if(e)vw.push({label:p[0],el:e})});
+ if(vw.length)menus.push({label:T('m_view','View'),items:vw});
+ menus.push({label:T('m_help','Help'),items:[{label:T('a_about','About ORBIT'),run:function(){try{openApp('about')}catch(e){}}}]});
+ var bar=document.createElement('div');bar.className='wmb';
+ /* THE DROPDOWN IS THE SHELL'S OWN menu(), NOT A SECOND ONE. A hand-rolled list here was clipped by the row's
+    overflow and painted with a glass token behind it, so the row underneath showed through the items
+    (measured: File "on", list 184x126 at 449,210, nothing painted). openMenuAt is the one menu in the system:
+    opaque on purpose, clamped inside the window, closes on Escape and on an outside click. */
+ /* A PHONE HAS NO MENU BAR. Android gets one overflow button in its app bar carrying every item the window
+    publishes, which is where Material puts New folder / New file / Import once the header buttons are gone. */
+ if(document.documentElement.getAttribute('data-ui')==='android'){
+  var all=[];menus.forEach(function(m){m.items.forEach(function(it){all.push(it)})});
+  var ov=document.createElement('button');ov.type='button';ov.className='wmbtn aovf';ov.textContent='\u22EE';
+  ov.setAttribute('aria-label','More');
+  ov.onclick=function(e){e.stopPropagation();
+   openMenuAt(ov,all.map(function(it){return [it.label,function(){
+    try{if(it.run)it.run();else if(it.el)it.el.click()}catch(er){}}]}))};
+  bar.appendChild(ov);hdr.appendChild(bar);return true}
+ menus.forEach(function(m){
+  var wrap=document.createElement('div');wrap.className='wmi';
+  var b=document.createElement('button');b.type='button';b.className='wmbtn';b.textContent=m.label;
+  b.onclick=function(e){e.stopPropagation();
+   openMenuAt(b,m.items.map(function(it){return [it.label,function(){
+    try{if(it.run)it.run();else if(it.el)it.el.click()}catch(er){}}]}))};
+  wrap.appendChild(b);bar.appendChild(wrap)});
+ hdr.appendChild(bar);
+ return true
+}catch(e){return false}}
 function winHdrEnsure(w){try{
  if(!w||!w.el||!w.body)return;
+ try{winShdrEnsure(w)}catch(e){}
  var cur=w.el.querySelector('.whdr');
  /* A HEADER THAT IS NOT THE WINDOW'S IS NOT THE WINDOW'S HEADER. This asked whether any .apphdr existed
     anywhere inside the body, and Notes' sidebar carries one - so the shell decided Notes had a header and
@@ -13574,6 +13817,44 @@ html[data-ui="android"] .inp{border-radius:12px;min-height:44px}
 html[data-ui="android"] .ch3,html[data-ui="android"] .br3,html[data-ui="android"] .app{border-radius:999px}
 html[data-ui="android"] .frow{min-height:64px;padding:10px 16px;gap:14px;border-bottom:0}
 html[data-ui="android"] .frow .more{width:40px;height:40px;border-radius:999px}
+/* THE APP BAR IS THE SHELL'S HEADER ROW ON THIS FACE. Material's is 56px with the title at the leading edge
+   and one overflow at the trailing edge; the row of buttons that used to sit at the far right of the path row
+   (two plus boxes and a stranded Import, 1440px away from the path they belonged to) is gone, and their
+   actions are in the overflow. */
+html[data-ui="android"] .win .shdr{height:56px!important;min-height:56px!important;max-height:56px!important;
+ padding:0 4px 0 52px!important;position:relative!important;background:var(--bg2)!important;
+ border-bottom:1px solid var(--line)!important}
+html[data-ui="android"] .win .shdr .sht{position:static!important;margin:0!important;text-align:start!important;
+ font:600 20px/56px system-ui,sans-serif!important;color:var(--tx)!important;pointer-events:auto!important}
+html[data-ui="android"] .win .shdr .wmb{margin-inline-start:auto!important;height:56px!important;display:flex!important;align-items:center!important}
+html[data-ui="android"] .win .shdr .wmbtn{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;
+ border-radius:50%!important;font:400 20px/1 system-ui,sans-serif!important;color:var(--tx)!important;background:none!important}
+html[data-ui="android"] .win .shdr .wmbtn:hover{background:rgba(255,255,255,.10)!important}
+html[data-ui="android"] .win .apphdr #fnf,
+html[data-ui="android"] .win .apphdr #fnt,
+html[data-ui="android"] .win .apphdr #fim{display:none!important}
+/* the title leads and the overflow trails, in that order, whatever order the row was built in */
+html[data-ui="android"] .win .shdr .sht{order:-1!important}
+html[data-ui="android"] .win .shdr .wmb{order:1!important}
+/* A PHONE HAS NO MINIMISE OR MAXIMISE. The cluster carried all three dots; the rule that hides two of them
+   asked for a .dots ancestor and this cluster is .wctl, so the two sat in the app bar as stray circles. */
+html[data-ui="android"] .win .wctl .dot.m,
+html[data-ui="android"] .win .wctl .dot.x{display:none!important}
+html[data-ui="android"] .win .wctl{top:6px!important;inset-inline-start:6px!important}
+html[data-ui="android"] .win .wctl .dot.c{
+ width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;
+ background:none!important;box-shadow:none!important;border:0!important;display:grid!important;place-items:center!important}
+html[data-ui="android"] .win .wctl .dot.c::after{font:400 24px/1 system-ui,sans-serif!important;color:var(--tx)!important;background:none!important}
+/* THE BOTTOM OF AN ANDROID SCREEN IS A NAVIGATION BAR, NOT A TASKBAR. The dock under an open app carried the
+   launcher, the running apps, a globe, a battery reading and the clock - a desktop taskbar in the most
+   visible place on a phone. Under an app the dock is gone and three navigation buttons take its place: back,
+   home, apps. The app's surface stops above them rather than running under them. */
+html[data-ui="android"] .anav{display:flex!important}
+html[data-ui="android"] body:has(.win) #mdock{display:none!important}
+html[data-ui="android"] .win{inset:0 0 48px 0!important}
+html[data-ui="android"] .tbstat{display:none!important}
+/* the home screen's row of apps sits above the navigation bar, not behind it */
+html[data-ui="android"] #mdock{bottom:56px!important}
 html[data-ui="android"] .i-chip,html[data-ui="android"] .i-tab{border-radius:999px}
 /* Hiding the nav left its 236px column standing with nothing in it but the search box, which reads as a
    screen that failed to load. The categories are listed on this interface like the other six; the pane
@@ -13998,4 +14279,69 @@ html[data-bar="6"] #mdock.shell-bar>.tb-pins{background:transparent}</style><sty
    box and the affordance are untouched; only the scrollbar's own chrome is hidden. */
 #homegrid{scrollbar-width:none;-ms-overflow-style:none}
 #homegrid::-webkit-scrollbar{width:0;height:0;display:none}</style></body>
+<!-- The interface behaviours and icon packs. Every one of these files existed and none was linked, so
+     the Windows face had no Start menu, no two-line clock and no tray, macOS had no menus and no traffic
+     lights that answer a click, and every interface painted the same icons: the packs were never asked
+     for. Each file guards itself on data-ui / data-face, so loading all of them costs nothing on the
+     interface that is not showing. -->
+<script src="assets/ui-win.js"></script>
+<script src="assets/ui-macos.js"></script>
+<script src="assets/ui-gnome.js"></script>
+<script src="assets/ui-win-icons.js"></script>
+<script src="assets/ui-macos-icons.js"></script>
+<script src="assets/ui-gnome-icons.js"></script>
+<script src="assets/ui-android-icons.js"></script>
+<style id="anav-css">
+/* Android's navigation bar: one control per button, nothing decorative. Hidden on every other face. */
+.anav{display:none;position:fixed;left:0;right:0;bottom:0;height:48px;z-index:9500;align-items:center;
+ justify-content:space-around;background:var(--bg2);border-top:1px solid var(--line)}
+.anav button{flex:1 1 0;height:44px;margin:2px 6px;background:none;border:0;color:var(--tx);
+ font:400 20px/1 system-ui,sans-serif;border-radius:22px;cursor:pointer}
+.anav button:hover{background:rgba(255,255,255,.10)}
+.anav button:active{background:rgba(255,255,255,.18)}
+</style>
+<div class="anav" id="anav" role="navigation" aria-label="Navigation">
+ <button type="button" data-nv="back" aria-label="Back" onclick="try{if(focused)closeWin(focused)}catch(e){}">&#8249;</button>
+ <button type="button" data-nv="home" aria-label="Home" onclick="try{WINS.filter(function(w){return !w.min&amp;&amp;w.el}).forEach(function(w){try{minimize(w)}catch(e){}})}catch(e){}">&#8962;</button>
+ <button type="button" data-nv="apps" aria-label="Apps" onclick="try{openLauncher()}catch(e){}">&#9638;</button>
+</div>
+<style id="winmenu-css">
+/* the shell's own header row: the menu sits on it, the window controls sit on top of it */
+.shdr{display:flex;align-items:center;height:24px;min-height:24px;max-height:24px;flex:0 0 auto;
+ padding:0 6px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.10);overflow:hidden}
+/* A MENU THAT CANNOT LEAVE ITS ROW IS NOT A MENU. overflow:hidden clipped the dropdown to the row's own box:
+   the File button measured "on" and the list measured 184x126 at 449,210, and nothing painted. The labels
+   cannot spill anyway - winShdrEnsure drops the bar when its right edge would reach the controls. */
+html.light .shdr{background:rgba(15,23,42,.03);border-bottom-color:rgba(15,23,42,.08)}
+.wmb{display:flex;align-items:center;gap:1px;flex:0 0 auto;position:relative}
+/* IN THE WINDOW'S OWN STRIP THE BAR FLOATS. In flow it made the header taller, pushed the program's name
+   266px in, and clipped a narrow window - three gate failures at once. Out of flow it changes no height and
+   moves no name: it sits between the controls and the name and clips itself, dropping trailing items that do
+   not fit rather than squeezing four labels into a strip that holds two. */
+.apphdr>.wmb,.whdr>.wmb{position:absolute!important;top:0!important;bottom:0!important;display:flex!important;
+ align-items:center!important;overflow:hidden!important;gap:1px!important;z-index:6!important}
+/* the Windows menu row: full width, its own line, above the tab strip */
+.wmrow{display:flex!important;align-items:center!important;flex:0 0 auto!important;
+ height:22px!important;min-height:22px!important;max-height:22px!important;padding:0 8px!important;
+ border-bottom:1px solid rgba(255,255,255,.07)!important;background:rgba(0,0,0,.10)!important;overflow:hidden!important}
+html.light .wmrow{background:rgba(15,23,42,.03)!important;border-bottom-color:rgba(15,23,42,.08)!important}
+.wmrow .wmb{position:static!important;display:flex!important;align-items:center!important;gap:1px!important;
+ overflow:hidden!important;height:22px!important}
+/* the tab strip starts where the menu ends, so the labels never sit on the tab's own title */
+html[data-ui="windows"] .win .wb>.wmb~.wx-tabs,
+html[data-ui="windows"] .win .wb>.wx-tabs{padding-inline-start:86px!important}
+/* THE WINDOW'S NAME SITS AT THE CAPTION'S RIGHT END, before the controls: the tab carries it too, and the
+   strip states it once the way a title bar does. It takes the room left over between the tabs and the
+   controls and gives it back with an ellipsis rather than pushing the controls. */
+html[data-ui="windows"] .win .wx-tabs .wx-name{margin-inline-start:auto!important;flex:0 1 auto!important;
+ align-self:center!important;min-width:0!important;padding-inline:10px 2px!important;font-size:12px!important;line-height:1!important;
+ color:rgba(240,240,240,.72)!important;white-space:nowrap!important;overflow:hidden!important;
+ text-overflow:ellipsis!important}
+html.light[data-ui="windows"] .win .wx-tabs .wx-name{color:rgba(20,30,50,.70)!important}
+.wmbtn{background:none;border:0;color:inherit;font:inherit;font-size:12px;line-height:1;padding:5px 8px;border-radius:4px;cursor:default}
+.wmbtn:hover,.wmbtn.on{background:rgba(255,255,255,.12)}
+html.light .wmbtn:hover,html.light .wmbtn.on{background:rgba(15,23,42,.10)}
+.wmi{position:relative}
+</style>
+</body>
 </html>

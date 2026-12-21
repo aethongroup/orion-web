@@ -164,7 +164,33 @@ html[data-ui="linux"] .win .tb .tt{
 html:not(.light)[data-ui="linux"] .win .tb .tt{color:#fff!important}
 html[data-ui="linux"] .win:not(.focus) .tb .tt{color:#8e8e8e!important}
 /* Adwaita headerbars carry the title and one close button, nothing beside them */
-html[data-ui="linux"] .win .tb>*:not(.tt):not(.dots){display:none!important}
+/* Adwaita headerbars carry the title, the window menu and one close button, nothing beside them.
+   .menubar is the shell's own window menu (it holds Files' New folder / New document / Import), so it
+   stays: hiding it with the rest stranded those three actions with no route at all. */
+html[data-ui="linux"] .win .tb>*:not(.tt):not(.dots):not(.menubar){display:none!important}
+/* The menu sits beside the close button as Adwaita's own hamburger: one round control, a glyph, no label. */
+html[data-ui="linux"] .win .tb>.menubar{
+  position:absolute!important;inset-inline-end:46px!important;top:7px!important;
+  display:flex!important;align-items:center!important;height:32px!important;margin:0!important;
+}
+html[data-ui="linux"] .win .tb>.menubar .mbm{
+  width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;
+  border:0!important;border-radius:50%!important;background:rgba(0,0,0,.07)!important;box-shadow:none!important;
+  color:transparent!important;font-size:0!important;position:relative!important;
+}
+html:not(.light)[data-ui="linux"] .win .tb>.menubar .mbm{background:rgba(255,255,255,.12)!important}
+html[data-ui="linux"] .win .tb>.menubar .mbm:hover{background:rgba(0,0,0,.13)!important}
+html[data-ui="linux"] .win .tb>.menubar .mbm::after{
+  content:'\2630'!important;display:grid!important;place-items:center!important;
+  position:absolute!important;inset:0!important;
+  font:400 15px/1 var(--gn-font)!important;color:#1d1d1d!important;
+}
+html:not(.light)[data-ui="linux"] .win .tb>.menubar .mbm::after{color:#fff!important}
+/* Adwaita's Files keeps New Folder, New Document and Open in that menu, not as a second row of buttons
+   under the headerbar. Their actions are all in the menu above, so nothing is lost by removing them here. */
+html[data-ui="linux"] .win .apphdr #fnf,
+html[data-ui="linux"] .win .apphdr #fnt,
+html[data-ui="linux"] .win .apphdr #fim{display:none!important}
 /* GNOME keeps a single round close button, at the trailing edge */
 html[data-ui="linux"] .win .dots{
   position:absolute!important;inset-inline-end:6px!important;top:7px!important;
@@ -325,3 +351,24 @@ html[data-ui="linux"] #tbar .gnacts{
   font:600 13px/1 var(--gn-font)!important;cursor:pointer!important;
 }
 html[data-ui="linux"] #tbar .gnacts:hover{background:rgba(255,255,255,.10)!important}
+
+/* THE SHELL'S HEADER ROW IS GNOME'S HEADERBAR. Adwaita's is 46px, the title centred in it and the close
+   button at the trailing edge, so the shell row takes that height on this face and keeps its labels clear
+   of the close button. Without this the row was 24px, the window had no name anywhere (the wx11 look hides
+   .tb, which is where the title lived), and the labels ran under the controls. */
+html[data-ui="linux"] .win .shdr{
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  padding:0 48px!important;position:relative!important;justify-content:flex-start!important;
+  background:#ebebeb!important;border-bottom:1px solid rgba(0,0,0,.12)!important;
+}
+html:not(.light)[data-ui="linux"] .win .shdr{background:#303030!important;border-bottom-color:rgba(0,0,0,.45)!important}
+html[data-ui="linux"] .win .shdr .sht{
+  position:absolute!important;left:0!important;right:0!important;margin:0!important;
+  text-align:center!important;pointer-events:none!important;
+  font:700 15px/46px var(--gn-font)!important;color:#1d1d1d!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+html:not(.light)[data-ui="linux"] .win .shdr .sht{color:#fff!important}
+html[data-ui="linux"] .win .shdr .wmb{height:46px!important;display:flex!important;align-items:center!important}
+html[data-ui="linux"] .win .shdr .wmbtn{font:400 13px/1 var(--gn-font)!important;padding:6px 9px!important;border-radius:6px!important;color:#1d1d1d!important}
+html:not(.light)[data-ui="linux"] .win .shdr .wmbtn{color:#fff!important}

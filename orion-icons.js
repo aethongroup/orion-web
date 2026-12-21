@@ -7,7 +7,10 @@
  *   after any setting  -> OrionIcons.onChange = rerender;
  */
 (function () {
-  var FACE_IDS = ['about','arc','browse','calc','cam','clock','edit','files','media','mon','net','notes','pdf','prod','set','shot','store','term','view','weather'];
+  /* 'sec' joined the list because Security is one of the apps this build has a window for and the packs had no
+   mark for it: without an id in this list the picker refuses the file, the tile falls back to the default
+   pack, and Security wore a folder outline instead of its shield. */
+var FACE_IDS = ['about','arc','browse','calc','cam','clock','edit','files','media','mon','net','notes','pdf','prod','sec','set','shot','store','term','view','weather'];
   var FACE_SYS = { windows: 'face-win', macos: 'face-mac', linux: 'face-linux', android: 'face-android' };
   var FACE_KEY = 'face';
   /* The resolver row is NOT a family with a directory of its own: it names a rule, and the gate that

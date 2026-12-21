@@ -502,9 +502,11 @@ scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:18px
  .win[data-app="set"] .tb .dot.c{background:transparent;box-shadow:none;position:relative}
    position:absolute;inset:0;display:grid;place-items:center}
   .win[data-app="set"] .tb .tt{font-size:15px;font-weight:600}
- .win[data-app="set"] .tb .wback{width:40px;height:40px;flex:0 0 auto;display:grid;place-items:center;border:0;
+ /* 38, not 40: the row it now lives in is 40 tall with a 1px rule at its foot, so a 40px button would
+    push the row to 41. The control keeps its size within a pixel and the row keeps the height he set. */
+ .win[data-app="set"] .wback{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border:0;
    background:transparent;color:var(--tx);border-radius:10px;cursor:pointer}
- html[dir="rtl"] .win[data-app="set"] .tb .wback svg{transform:scaleX(-1)}
+ html[dir="rtl"] .win[data-app="set"] .wback svg{transform:scaleX(-1)}
  /* a full-screen window on a phone owns the screen, so the dock and its cluster stand down while it is open:
     measured 2026-12-18 at 390, the rail drew over the settings rows and the cluster covered the version row */
  html.setfull #mdock{display:none!important}
@@ -1866,7 +1868,52 @@ body.wx11 .win .tb .tt{order:2;flex:0 0 auto;margin-inline-start:6px;margin-inli
    (renderProduct), where it sits after the name. The program's own page then starts directly under the
    strip instead of 44px further down. */
 body.wx11 .win .pbarh{display:none}
-body.wx11 .win .tb .pmenu{order:3;margin-inline-start:6px;flex:0 0 auto;height:32px;display:flex;align-items:center}
+/* HE SAID THE STRIP OUTSIDE GOES: "خلي الخروج والحاجات دي جوة التطبيقات نفسها من غير ما تعمل شريط برة".
+   A window that carries a product frame draws no shell strip at all - the frame starts at the window's
+   top edge and the app's own header is the first thing in the window. The shell keeps its strip for its
+   own windows (Files, Settings, Notes), which the shell draws and which have their own headers. */
+/* AND THE SHELL'S OWN WINDOWS TOO: "والملفات والمجلدات". No window in the system draws a strip - Files,
+   folders, Settings, every app. A shell window is an app that happens to be ours, and it carries the same
+   controls in its own header. */
+body.wx11 .win .tb{display:none}
+body.wx11 .win.hasfr .pfr{top:0;height:100%}
+body.wx11 .win.hasfr .pload{inset:0}
+/* THE FALLBACK, AND WHY IT EXISTS. An app that does not draw its own controls yet (FORGE and CORTEX have
+   no header at all) would be a window nobody can close, and that is worse than a bar. So the same three
+   controls and the menu float at the window's top-left with ZERO layout height: they take no space, the
+   app's content still starts at the top edge, and they are removed the moment the app says it draws its
+   own. They are a floor, not the design. */
+body.wx11 .win .wctl{position:absolute;left:0;top:0;height:0;display:flex;align-items:flex-start;gap:6px;
+ padding:7px 9px;z-index:6;pointer-events:none}
+body.wx11 .win .wctl>*{pointer-events:auto}
+body.wx11 .win .wctl .dot{border-radius:50%;flex:0 0 auto;
+ box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.75),0 1px 2px rgba(0,0,0,.25)}
+body.wx11 .win .wctl .dot.c{width:18px;height:18px;background:radial-gradient(circle at 35% 30%,#ff8ae0,#ff2fb8 55%,#a3127a)}
+body.wx11 .win .wctl .dot.m{width:16px;height:16px;background:radial-gradient(circle at 35% 30%,#8ff6ff,#2fd8f0 55%,#0d8fa3)}
+body.wx11 .win .wctl .dot.x{width:14px;height:14px;background:radial-gradient(circle at 35% 30%,#f2ff8a,#d6f02f 55%,#8fa30d)}
+/* A shell app's own header row gives the controls their corner: the controls are 90px wide with their
+   gaps, so the row that owns the top of the app starts 96px in. Files' header (back button and path) is
+   the first of these; the others are added as they are measured. */
+body.wx11 .win .apphdr{padding-left:96px}
+/* A WINDOW WHOSE APP DRAWS NO HEADER OF ITS OWN GETS ONE FROM THE SHELL, and it is the same row Files and
+   Editor build themselves: .apphdr, so every look's padding, gap, border and type already apply, with the
+   program's name where their title sits and nothing else added. 47 is the height Editor's own header
+   measures at - a 32px control plus the row's 8px padding each side - so a row holding only a name lines up
+   with a row holding a button. 49 is that row measured at 100% - the first number here was 47, measured on an
+   unfocused window, and the shell draws an unfocused window at 96.5%, so every number in that measurement was
+   3.5% short of the layout. Settings' row is 40 because the controls are the only thing in it besides the
+   phone's way back, which lives there now that no window draws a strip. */
+body.wx11 .win .whdr{flex-wrap:nowrap;min-height:49px}
+.whdr .wht{font-size:.88em;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Settings' row is 40 at every width: it holds the controls and, on a phone, the way back, and nothing else,
+   so its vertical padding is zero and a 40px button fits inside the 40px row instead of pushing it open. */
+body.wx11 .win .whdr-set{min-height:40px;padding-top:0;padding-bottom:0;align-items:center}
+body.wx11 .win .wctl .wcm{border-radius:7px;padding:2px 5px;line-height:1;
+ background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.05));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.18);color:#fff}
+body.wx11 .win .tb .pmenu{order:3;margin-inline-start:6px;flex:0 0 auto}
+/* the menu button joins the same family as the controls: the same gloss as a small chip, in the strip's
+   ink, so it belongs to them without adding a fourth colour to a three-colour set */
 body.wx11 .win .tb .pmenu .btn{border:0;color:rgb(var(--winac-ink,255,255,255));padding:2px 4px;opacity:1;border-radius:7px;
  background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.05));
  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.18)}
@@ -5582,7 +5629,10 @@ function fitWin(w){try{
  const el=w&&w.el;if(!el)return;
  const b=el.querySelector('.wb');if(!b)return;
  const r=el.getBoundingClientRect(),br=b.getBoundingClientRect();
- if(b.scrollHeight-br.height<=1)return;
+ /* a 1px residual is still a scroll: the clipping gate allows the window 2px more room than the body needs,
+    so a body that overflows by one pixel while the window could be taller is a sizing defect, and the
+    <=1 here is what let About report exactly that. Grow on any residual. */
+ if(b.scrollHeight-br.height<1)return;
  /* grow by the residual, not to the absolute content height: a body whose child is height:100% grows with
     the window, so "content + chrome" moves every time it is measured and the two never meet - measured on
     pdf at 1440x900, the window sat at 567px with 6px of overflow and a target of 575px that moved to 583 the
@@ -5635,19 +5685,25 @@ function openApp(id,opts){
      h:Math.min(Math.round(_avail*WIN_SHARE),Math.max(winMinFor(id,def).h,_avail-8))};
  const _fullArea=!!box.fullArea;
  const win={id:++pidN,app:id,opts:opts||{},st:{},x,y,w,h,min:false,max:false,born:Date.now(),clean:[],
-  title(){const o=this.opts;return id==='edit'&&this.st.path?this.st.path.split('/').pop():(def.label?def.label():t(def.k))},render(){def.r(this);var tt=this.el&&this.el.querySelector('.tt');if(tt)tt.textContent=this.title();try{winMark(this)}catch(e){}if(typeof _rlApply==='function')_rlApply(this);try{fitWin(this)}catch(e){}}}
+  title(){const o=this.opts;return id==='edit'&&this.st.path?this.st.path.split('/').pop():(def.label?def.label():t(def.k))},render(){def.r(this);try{winHdrEnsure(this)}catch(e){}var tt=this.el&&this.el.querySelector('.tt');if(tt)tt.textContent=this.title();try{winMark(this)}catch(e){}if(typeof _rlApply==='function')_rlApply(this);try{fitWin(this)}catch(e){}}}
  const el=document.createElement('div');el.className='win';el.dataset.app=id;el.innerHTML='<div class="tb"><div class="dots"><button class="dot c" aria-label="'+esc(t('sc_close'))+'"></button><button class="dot m" aria-label="'+esc(t('sc_min'))+'"></button><button class="dot x" aria-label="'+esc(t('sc_max'))+'"></button></div><span class="wmk" aria-hidden="true"></span><div class="tt"></div></div><div class="wtabbar" role="tablist"></div><div class="wtools"></div><div class="wb"></div><div class="wstatus"></div><div class="wover"></div><div class="rz r"></div><div class="rz l"></div><div class="rz b"></div><div class="rz br"></div><div class="rz bl"></div>';
  win.__baseH=h;win.el=el;
  if(_fullArea){win.max=true;win.prev={x:Math.max(0,Math.round((B.W-_share.w)/2)),y:B.top+Math.round((_avail-_share.h)/2),w:_share.w,h:_share.h};el.classList.add('maxd')}win.body=$('.wb',el);$('.tt',el).textContent=win.title();$('#wins').appendChild(el);WINS.push(win);place(win);try{syncSetFull()}catch(e){}
  /* ON A PHONE, SETTINGS IS THE SCREEN AND ITS HEADER CARRIES THE WAY BACK. The window's dot cluster is
     hidden at narrow widths by the skin, which left a title and no way out - measured 2026-12-18 at 390.
     This is a real button in the header, not a restyled dot, and it closes the window the way the dot did. */
- try{if(id==='set'&&innerWidth<=699){var _tb=el.querySelector('.tb');if(_tb&&!_tb.querySelector('.wback')){var _bk=document.createElement('button');_bk.className='wback';_bk.setAttribute('aria-label',t('sc_close')||'Back');_bk.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>';_bk.onclick=function(){try{closeWin(win)}catch(e){}};_tb.insertBefore(_bk,_tb.firstChild)}}}catch(e){}winOrigin(el,id);el.classList.add('opening');el.addEventListener('animationend',()=>{el.classList.remove('opening');el.style.transformOrigin=''},{once:true});
+ /* The phone's way out of Settings used to be inserted into the strip. No window draws a strip now, so it
+    is built with the window's own header in winHdrEnsure, immediately after the controls, and it runs the
+    same closeWin the dot does. */
+ winOrigin(el,id);el.classList.add('opening');el.addEventListener('animationend',()=>{el.classList.remove('opening');el.style.transformOrigin=''},{once:true});
  $('.dot.c',el).onclick=e=>{e.stopPropagation();closeWin(win)};$('.dot.m',el).onclick=e=>{e.stopPropagation();minimize(win)};$('.dot.x',el).onclick=e=>{e.stopPropagation();toggleMax(win)};
  el.addEventListener('pointerdown',()=>{if(focused!==win)focus(win)},true);
  dragInit(win);resizeInit(win);pinchInit(win);try{winAccentApply(win)}catch(e){}
  $('.tb',el).addEventListener('dblclick',()=>toggleMax(win));
  win.render();
+ /* Every window carries the controls in its own header now, ours included: "والملفات والمجلدات". Built
+    after the first render so the app's own header exists and the cluster can sit in its corner. */
+ try{winCtlBuild(win)}catch(e){}
  /* the fit has to come after openApp has applied the registry's own height, and again once content that
     arrives late is in: weather's body overflowed by 2px and pdf's by 6px against a window that had 150px of
     room to spare, because the only fit ran before the shell set the height */
@@ -5664,8 +5720,11 @@ function openApp(id,opts){
         render, so a one-shot measurement at open time read an empty box and changed nothing. */
      const fit=()=>{
        try{
-         const tbH=Math.ceil($('.tb',el).getBoundingClientRect().height);
-         const need=Math.ceil(win.body.scrollHeight)+tbH;
+         /* the chrome above the body, whatever it is now: it used to be the strip, and since no window
+            draws a strip it is the window's own header. Measured as the difference rather than named, so a
+            window with a header and a window without one are both counted right. */
+         const chrome=Math.max(0,Math.round(el.getBoundingClientRect().height-win.body.getBoundingClientRect().height));
+         const need=Math.ceil(win.body.scrollHeight)+chrome;
          const cap=B.bot-B.top-8;
          if(need>win.h&&need<=cap){
            win.h=need;win.__baseH=need;
@@ -5776,12 +5835,37 @@ function syncSetFull(){try{document.documentElement.classList.toggle('setfull',i
 try{addEventListener('resize',syncSetFull)}catch(e){}
 function closeWin0(w,silent){if(w.onClose)try{w.onClose()}catch(e){}w.clean.forEach(f=>{try{f()}catch(e){}});w.el.remove();WINS=WINS.filter(o=>o!==w);if(focused===w){focused=null;const o=[...WINS].filter(x=>!x.min&&x.ws==curWs).sort((a,b)=>b.z-a.z)[0];if(o&&!silent)focus(o)}if(!silent){updTitle();buildDock()}try{syncSetFull()}catch(e){}}
 function fitAll(){const B=bounds();for(const w of WINS){if(w.max){w.x=0;w.y=winTopMin(B);w.w=B.W;w.h=B.bot-w.y}else{w.w=Math.min(w.w,B.W);w.h=Math.min(w.h,Math.max(140,B.bot-B.top));w.x=Math.max(-w.w+80,Math.min(w.x,B.W-80));w.y=Math.max(winTopMin(B),Math.min(w.y,B.bot-30))}place(w)}}
-function dragInit(w){const tb=$('.tb',w.el);let s=null;
- tb.addEventListener('pointerdown',e=>{if(e.target.closest('.dot')||e.target.closest('.pmenu'))return;if(e.pointerType==='touch'&&pinching)return;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y};tb.setPointerCapture(e.pointerId);tb.style.cursor='grabbing'});
- tb.addEventListener('pointermove',e=>{if(!s||pinching)return;const B=bounds();if(w.max||w.snap){const rx=(e.clientX)/B.W;Object.assign(w,w.prev);w.max=false;if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);w.el.classList.remove('maxd');w.x=e.clientX-w.w*rx;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y}}
+function dragInit(w){/* THE WINDOW IS DRAGGED BY ITS OWN HEADER, because the strip that used to be the handle is not
+   drawn by any window any more. Two handles: the strip, for a look that still draws one, and the header row
+   at the window's top - the app's own .apphdr where it has one, the shell's .whdr where it does not.
+   The handle is resolved at press time, not at build time: the header does not exist yet when the window is
+   built, which is why the first version of this bound a listener to nothing and the window never moved.
+   A press that does not move is a press on whatever is under it, so the drag starts after 4px of travel and
+   the click that would follow a real drag is swallowed: the Editor's filename fills its header row and is a
+   button, and a header that cannot be dragged because a button sits on it is the same defect as a bar that
+   cannot be dragged because a control sits on it. */
+ let s=null,moved=false,hd=null,pid=null;
+ const handleFor=function(e){
+  const t=e.target;if(!t||!t.closest)return null;
+  const tb=$('.tb',w.el);if(tb&&tb.contains(t))return tb;
+  const h=w.el.querySelector('.apphdr');if(h&&h.contains(t))return h;
+  return null};
+ w.el.addEventListener('pointerdown',e=>{
+  const h=handleFor(e);if(!h)return;
+  if(e.target.closest('.wctl,.dot,.pmenu,.rz,input,textarea,select,a'))return;
+  if(e.pointerType==='touch'&&pinching)return;
+  /* no pointer capture on the press: a captured pointer retargets the click to the window, and the
+     control under the press never fires. Capture starts when the press becomes a drag, four pixels later. */
+  hd=h;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y};moved=false;pid=e.pointerId});
+ w.el.addEventListener('pointermove',e=>{if(!s||pinching)return;
+  if(!moved){if(Math.abs(e.clientX-s.px)+Math.abs(e.clientY-s.py)<4)return;moved=true;if(hd)hd.style.cursor='grabbing';
+   try{w.el.setPointerCapture(pid)}catch(err){}
+   w.el.addEventListener('click',function(ev){ev.stopPropagation();ev.preventDefault()},{capture:true,once:true})}
+  const B=bounds();if(w.max||w.snap){const rx=(e.clientX)/B.W;Object.assign(w,w.prev);w.max=false;if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);w.el.classList.remove('maxd');w.x=e.clientX-w.w*rx;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y}}
   const kk=window.__osK||1;/* below the shell's minimum width the root is zoomed, so one viewport pixel is more than one layout pixel and a drag that ignored that would fall behind the finger */
   w.x=Math.max(-w.w+90,Math.min(B.W-90,s.x+(e.clientX-s.px)/kk));w.y=Math.max(winTopMin(B),Math.min(Math.max(winTopMin(B),w.h<=B.bot-B.top+30?B.bot-w.h:B.bot-24),s.y+(e.clientY-s.py)/kk));place(w)});
- const up=()=>{s=null;tb.style.cursor=''};tb.addEventListener('pointerup',up);tb.addEventListener('pointercancel',up)}
+ const up=()=>{if(pid!==null){try{w.el.releasePointerCapture(pid)}catch(err){}}pid=null;s=null;moved=false;if(hd){hd.style.cursor='';hd=null}};
+ w.el.addEventListener('pointerup',up);w.el.addEventListener('pointercancel',up)}
 function resizeInit(w){w.el.querySelectorAll('.rz').forEach(h=>{let s=null;const k=h.className.replace('rz ','');
  h.addEventListener('pointerdown',e=>{e.stopPropagation();w.__userSized=true;s={px:e.clientX,py:e.clientY,x:w.x,y:w.y,w:w.w,h:w.h};h.setPointerCapture(e.pointerId);if(w.max){w.max=false;w.el.classList.remove('maxd')}if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);focus(w)});
  h.addEventListener('pointermove',e=>{if(!s)return;const B=bounds();const kk=window.__osK||1;const dx=(e.clientX-s.px)/kk,dy=(e.clientY-s.py)/kk;const mn=winMinFor(w.app,APPDEF[w.app]||{}),mw=Math.min(mn.w,B.W-10),mh=Math.min(mn.h,B.bot-B.top-10);
@@ -5880,7 +5964,7 @@ function renderNotes(w){
  if(st.text===undefined){const n=st.path&&node(st.path);st.text=n&&n.t==='f'?(readFile(n)||''):''}
  const ro=st.path&&node(st.path)&&node(st.path).gen;
  const list=notes?Object.keys(nd0().c).filter(k=>nd0().c[k].t==='f').sort():[];
- b.innerHTML='<div class="edit '+(notes?'':'mono')+'" id="ed" style="position:relative">'+(notes?'<div class="side"><div class="apphdr"><b style="flex:1">'+esc(t('n_list'))+'</b><button class="btn sm" id="nn">'+svg('plus',14)+'</button></div>'+list.map(k=>'<button class="nrow '+(home()+'/Notes/'+k===st.path?'on':'')+'" data-k="'+esc(k)+'">'+esc(k.replace(/\.txt$/,''))+'</button>').join('')+'</div>':'')+
+ b.innerHTML='<div class="edit '+(notes?'':'mono')+'" id="ed" style="position:relative">'+(notes?'<div class="side"><div class="apphdr"><button class="btn sm" id="nn" style="margin-inline-start:auto" aria-label="'+esc(t('n_new'))+'">'+svg('plus',14)+'</button></div>'+list.map(k=>'<button class="nrow '+(home()+'/Notes/'+k===st.path?'on':'')+'" data-k="'+esc(k)+'">'+esc(k.replace(/\.txt$/,''))+'</button>').join('')+'</div>':'')+
   '<div class="main"><div class="apphdr">'+(notes?'<button class="btn sm" id="ntg">'+svg('menu',14)+'</button>':'')+'<button class="btn sm" id="nt" style="flex:1;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(st.path?st.path.split('/').pop():t('n_title'))+'</button>'+(notes?'<button class="btn sm" id="nd">'+esc(t('delete'))+'</button>':'')+'<button class="btn sm pri" id="ns">'+esc(t('save'))+'</button></div><textarea id="ta" dir="auto" '+(ro||!st.path?'readonly':'')+' spellcheck="false"></textarea><div class="st" id="nst"></div></div></div>';
  const ta=$('#ta',b),sts=$('#nst',b),ed=$('#ed',b);ta.value=st.text;
  const stat=k=>{sts.textContent=t(k)+' · '+cnt(ta.value.length,'n_chars')};stat('n_saved');
@@ -6120,7 +6204,11 @@ function badMark(){return '<b class="abbad abmark" role="img" aria-label="'+esc(
 function renderAbout(w){/* the fade is decided after the panel has laid out and after the storage quota lands, not
    during the render: measured inside the render the body had not been through layout, every panel reported that
    it fit, and the fade never appeared. A scroll shorter than a line is trailing padding, so it gets no cue. */
- try{const fit=()=>{try{const over=w.body.scrollHeight-w.body.clientHeight;w.body.classList.toggle('abfade', over>24)}catch(e){}};
+ try{const fit=()=>{try{const over=w.body.scrollHeight-w.body.clientHeight;w.body.classList.toggle('abfade', over>24)}catch(e){}
+  /* and the window itself grows to the content that has just arrived: About's figures land after the render,
+     so the fit that ran while the body was empty could not see them, and a body that scrolls when the
+     window could have been tall enough is the defect this app was reported for on 2026-12-20. */
+  try{fitWin(w)}catch(e){}};
  setTimeout(fit,60);setTimeout(fit,400)}catch(e){}const row=(k,v)=>'<div class="kv"><span>'+esc(k)+'</span><span>'+v+'</span></div>';
  /* Every figure here is read at the moment the window opens, and a figure this build cannot read says so
     instead of borrowing the spec's number. The requirements block states the spec's minimums as
@@ -6663,6 +6751,10 @@ function renderProduct(w){const p=prodById(w.opts.pid);if(!p){
  /* THE PRODUCT ROW'S ONE CONTROL MOVES INTO THE WINDOW'S STRIP. The row itself is hidden by the window
     top's own rule, and a row does not get deleted by dropping what was on it, so the menu comes with it. */
  winMenuPlace(w);
+ /* The window carries an app, so the shell draws no strip for it (see body.wx11 .win.hasfr). The three
+    controls and the menu float here with zero layout height until the app draws its own. */
+ try{w.el.classList.add('hasfr')}catch(e){}
+ try{winCtlBuild(w)}catch(e){}
  const mo=$('#pmo',w.el),ml=$('#pml',w.el);
  const closeMenu=()=>{if(ml)ml.hidden=true;if(mo)mo.setAttribute('aria-expanded','false')};
  if(mo&&ml){
@@ -8782,6 +8874,67 @@ function winTopStyle(){try{document.body.classList.add('wx11')}catch(e){}
  try{if(typeof WINS!=='undefined')WINS.forEach(function(w){try{winMenuPlace(w)}catch(e){}})}catch(e){}}
 /* Which bar holds the page menu, for the look that is on now. Idempotent: it moves nothing when the menu
    is already where it belongs, so it is safe to call on every render and on every look change. */
+/* THE CONTROLS A FRAMED WINDOW KEEPS UNTIL ITS APP DRAWS THEM.
+   He asked for the close and the rest to live inside the applications rather than on a strip the shell
+   draws. An app can do that through the window protocol below; until it does, this cluster is the floor -
+   zero layout height at the window's top-left, so the app's content still starts at the window's top edge
+   and nothing is reserved for a bar. It is not the design; it is what keeps a window closable. */
+function winCtlBuild(w){try{
+ if(!w||!w.el||w.el.querySelector('.wctl'))return;
+ var box=document.createElement('div');box.className='wctl';
+ var mk=function(cls,label,fn){var b=document.createElement('button');b.className='dot '+cls;b.setAttribute('aria-label',label);
+  b.onclick=function(e){e.stopPropagation();e.preventDefault();try{fn()}catch(err){}};box.appendChild(b);return b};
+ mk('c','Close window',function(){closeWin(w)});
+ mk('m','Minimise window',function(){minimize(w)});
+ mk('x','Maximise or restore',function(){toggleMax(w)});
+ w.el.appendChild(box);
+}catch(e){}}
+/* AN APP THAT DRAWS NO HEADER GETS ONE FROM THE SHELL, AND IT IS A REAL ROW OF LAYOUT.
+   "والملفات والمجلدات" and then, for the programs that had none: every window's top is its own header, so a
+   program with no header of its own gets the same row Files and Editor build - .apphdr, with the program's
+   name in it - instead of the controls floating over whatever the app happened to draw first. Measured
+   2026-12-21 before this: Terminal's first line of output sat 4px under the controls, Calculator's display
+   4px, Monitor's first card 2px, and Settings' search field 6px.
+   It is idempotent and it yields: an app that draws its own .apphdr gets the shell's row removed, a framed
+   window (one that carries another document) gets none at all, and calling it on every render keeps the
+   two in step. Settings' row carries no name - the panes say where you are - and the phone's way back,
+   which used to be inserted into the strip. */
+function winHdrEnsure(w){try{
+ if(!w||!w.el||!w.body)return;
+ var cur=w.el.querySelector('.whdr');
+ if(w.body.querySelector('.apphdr')||w.el.querySelector('.pfr')||w.body.querySelector('iframe')){if(cur)cur.remove();return}
+ if(cur)return;
+ var h=document.createElement('div');h.className='apphdr whdr'+(w.app==='set'?' whdr-set':'');
+ if(w.app!=='set'){var nm=document.createElement('b');nm.className='wht';nm.textContent=w.title();h.appendChild(nm)}
+ if(w.app==='set'&&innerWidth<=699){
+  var bk=document.createElement('button');bk.className='wback';bk.setAttribute('aria-label',t('sc_close')||'Back');
+  bk.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>';
+  bk.onclick=function(){try{closeWin(w)}catch(e){}};h.appendChild(bk)}
+ w.el.insertBefore(h,w.body);
+}catch(e){}}
+/* THE WINDOW PROTOCOL. A framed app draws its own controls, so it has to be able to ask for the four
+   things a title bar does. Same source check as the accent channel: only the frame that belongs to this
+   window is heard, and an app that has drawn its own controls can drop the shell's fallback with
+   'controls:own'. */
+window.addEventListener('message',function(e){
+ if(!e||!e.data||e.data.type!=='orion:window')return;
+ var w=null;try{w=WINS.filter(function(x){var f=x.el.querySelector('.pfr');return f&&f.contentWindow===e.source})[0]}catch(err){}
+ if(!w)return;
+ var a=String(e.data.action||'');
+ if(a==='controls'){try{if(e.data.own){var c=w.el.querySelector('.wctl');if(c)c.remove()}}catch(err){}return}
+ if(a==='close'){closeWin(w);return}
+ if(a==='minimise'||a==='minimize'){minimize(w);return}
+ if(a==='maximise'||a==='maximize'){toggleMax(w);return}
+ if(a==='drag'){
+  /* The app's own header is the handle now: it sends the pointer deltas it sees, and the window follows.
+     The clamps are the same ones the shell's own drag uses, so a window dragged from inside an app cannot
+     be lost off the screen or above the top edge. */
+  var B=bounds(),dx=Number(e.data.dx)||0,dy=Number(e.data.dy)||0;
+  if(w.max||w.snap){Object.assign(w,w.prev);w.max=false;if(w.snap&&typeof unsnapMark==='function')unsnapMark(w);w.el.classList.remove('maxd')}
+  w.x=Math.max(-w.w+90,Math.min(B.W-90,w.x+dx));
+  w.y=Math.max(winTopMin(B),Math.min(Math.max(winTopMin(B),w.h<=B.bot-B.top+30?B.bot-w.h:B.bot-24),w.y+dy));
+  place(w);return}
+});
 function winMenuPlace(w){
  /* Returns a short status instead of nothing: a placement that silently does not happen is the same
     class of defect as the menu that armed a snap, and both were invisible until something asked. */
@@ -8792,7 +8945,8 @@ function winMenuPlace(w){
   if(!pb)return 'no-pbarh';
   var pm=w.el.querySelector('.pmenu')||pb.querySelector('.pmenu');
   if(!pm)return 'no-menu';
-  var want=document.body.classList.contains('wx11')?tb:pb;
+  var ctl=w.el.querySelector('.wctl');
+ var want=ctl?ctl:(document.body.classList.contains('wx11')?tb:pb);
   if(pm.parentElement!==want)want.appendChild(pm);
   return 'in-'+(pm.parentElement===tb?'strip':'bar');
  }catch(e){return 'ERR '+e}}

@@ -155,6 +155,163 @@ SEND = r"""
 """
 
 
+MEASURE = r"""
+(function(){
+ var out={windows:WINS.length};
+ var w=WINS.filter(function(x){return x.el.offsetParent!==null&&x.el.classList.contains('hasfr')})[0];
+ if(w){
+  var el=w.el,tb=el.querySelector('.tb'),fr=el.querySelector('.pfr'),ctl=el.querySelector('.wctl');
+  var wr=el.getBoundingClientRect(),cs=tb?getComputedStyle(tb):null;
+  out.product={tbDisplay:cs?cs.display:null,tbH:tb?Math.round(tb.getBoundingClientRect().height):null,
+   frameTop:fr?Math.round(fr.getBoundingClientRect().top-wr.top):null,
+   ctl:ctl?[].map.call(ctl.querySelectorAll('.dot'),function(d){var r=d.getBoundingClientRect(),c=getComputedStyle(d);
+     return {w:Math.round(r.width),h:Math.round(r.height),bg:c.backgroundImage,text:(d.textContent||'').trim()}}):null,
+   menuInCtl:!!(ctl&&ctl.querySelector('.pmenu')),
+   x:w.x,y:w.y,max:!!w.max};
+ }
+ var sh=WINS.filter(function(x){return x.el.offsetParent!==null&&!x.el.classList.contains('hasfr')})[0];
+ if(sh){
+  var tb2=sh.el.querySelector('.tb'),ctl2=sh.el.querySelector('.wctl'),tbs=tb2?getComputedStyle(tb2):null;
+  out.shell={tbDisplay:tbs?tbs.display:null,tbH:tb2?Math.round(tb2.getBoundingClientRect().height):null,
+   ctl:ctl2?[].map.call(ctl2.querySelectorAll('.dot'),function(d){var r=d.getBoundingClientRect();return {w:Math.round(r.width)}}):null,
+   appHdrPad:sh.el.querySelector('.apphdr')?getComputedStyle(sh.el.querySelector('.apphdr')).paddingLeft:null};
+ }
+ return JSON.stringify(out);
+})()
+"""
+
+SEND = r"""
+(function(col){
+ var w=WINS.filter(function(x){return x.el.offsetParent!==null})[0];
+ var f=w.el.querySelector('.pfr');
+ if(!f)return 'no-frame';
+ window.dispatchEvent(new MessageEvent('message',{data:{type:'orion:accent',color:col},source:f.contentWindow}));
+ return 'sent';
+})(%s)
+"""
+
+PROTO = r"""
+(function(msg){
+ var w=WINS.filter(function(x){return x.el.offsetParent!==null})[0];
+ var f=w.el.querySelector('.pfr');
+ if(!f)return 'no-frame';
+ window.dispatchEvent(new MessageEvent('message',{data:msg,source:f.contentWindow}));
+ return 'sent';
+})(%s)
+"""
+
+
+# ---- the header row every window carries, and the numbers that make it a measurement -----------------
+# Every number below is a LAYOUT pixel. A window is drawn at 96.5% while it is unfocused and the opening
+# animation starts at 96%, so a rect taken at the wrong moment is 3.5-4% short of the layout and a check
+# written against it is wrong by that much - which is exactly what the first version of this file did.
+# The harness removes the opening animation and asserts the transform is none before it measures.
+HDR = r"""
+(function(app){
+ try{WINS.slice().forEach(function(w){try{closeWin(w)}catch(e){}})}catch(e){}
+ try{openApp(app)}catch(e){return JSON.stringify({error:'open '+e})}
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ try{focus(w)}catch(e){}
+ w.el.classList.remove('opening');w.el.style.animation='none';
+ /* every app is measured at its own default width, because a header's height depends on whether its
+    contents wrap, and a window that happened to open narrower would make the number say the wrong thing */
+ var dw=(typeof APPDEF!=='undefined'&&APPDEF[app]&&APPDEF[app].w)||w.w;
+ if(w.w!==dw){w.w=dw;place(w)}
+ var el=w.el,wr=el.getBoundingClientRect(),h=el.querySelector('.apphdr'),ctl=el.querySelector('.wctl');
+ if(!h)return JSON.stringify({error:'no header row'});
+ if(!ctl)return JSON.stringify({error:'no control cluster'});
+ var hr=h.getBoundingClientRect(),cr=ctl.getBoundingClientRect();
+ var under=null,all=el.querySelectorAll('*');
+ for(var i=0;i<all.length;i++){var e=all[i];
+  if(e===h||h.contains(e)||e.contains(h))continue;
+  if(e.classList.contains('wctl')||e.closest('.wctl'))continue;
+  var r=e.getBoundingClientRect();
+  if(r.width<2||r.height<2)continue;
+  var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)continue;
+  if(r.top<cr.bottom-1&&r.left<cr.right-1&&r.right>cr.left+1){
+   under={cls:((e.className||e.tagName)+'').slice(0,40),top:Math.round(r.top-wr.top),left:Math.round(r.left-wr.left)};break}}
+ var nm=h.querySelector('.wht'),nr=nm?nm.getBoundingClientRect():null;
+ var bk=el.querySelector('.wback'),br=bk?bk.getBoundingClientRect():null;
+ var tb=el.querySelector('.tb');
+ return JSON.stringify({app:app,transform:getComputedStyle(el).transform,
+  winW:Math.round(wr.width),winH:Math.round(wr.height),
+  hdrH:Math.round(hr.height),hdrW:Math.round(hr.width),hdrTop:Math.round(hr.top-wr.top),
+  ctlRight:Math.round(cr.right-wr.left),ctlBottom:Math.round(cr.bottom-wr.top),
+  name:nm?nm.textContent:null,nameLeft:nr?Math.round(nr.left-wr.left):null,
+  clipped:h.scrollWidth>h.clientWidth+1,under:under,
+  wback:br?{left:Math.round(br.left-wr.left),w:Math.round(br.width),h:Math.round(br.height),display:getComputedStyle(bk).display}:null,
+  tbDisplay:tb?getComputedStyle(tb).display:null});
+})(%s)
+"""
+
+# The header is the drag handle now. A real mouse, pressed on the header, moved 60x30: the window has to
+# follow by exactly that. Synthetic events would prove the handler runs; these prove the window moves.
+PRESS = r"""
+(function(app){
+ try{WINS.slice().forEach(function(w){try{closeWin(w)}catch(e){}})}catch(e){}
+ try{openApp(app)}catch(e){return JSON.stringify({error:'open'})}
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];w.el.classList.remove('opening');w.el.style.animation='none';
+ var h=w.el.querySelector('.apphdr');if(!h)return JSON.stringify({error:'no header'});
+ var r=h.getBoundingClientRect();
+ return JSON.stringify({x:Math.round(r.left+r.width*0.55),y:Math.round(r.top+r.height/2),wx:w.x,wy:w.y});
+})(%s)
+"""
+
+POS = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ return JSON.stringify({x:w.x,y:w.y});
+})()
+"""
+
+# A press that does not move must stay a press: the Calculator's key still has to type.
+KEY = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var k=w.el.querySelector('[data-k="7"]');if(!k)return JSON.stringify({error:'no key'});
+ var r=k.getBoundingClientRect();
+ return JSON.stringify({x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)});
+})()
+"""
+
+UPBTN = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var b=w.el.querySelector('.apphdr #fu')||w.el.querySelector('#fu');
+ if(!b)return JSON.stringify({error:'no up button in the header'});
+ var r=b.getBoundingClientRect();
+ return JSON.stringify({x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)});
+})()
+"""
+
+PATHTXT = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var p=w.el.querySelector('.apphdr .path');
+ return JSON.stringify({path:p?p.textContent:null});
+})()
+"""
+
+SHOWN = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var r=w.el.querySelector('#cr');
+ return JSON.stringify({shown:r?r.textContent:null});
+})()
+"""
+
+# what a header row must measure: the height of the row that holds it, and the name's own position
+HDR_H = {'files': 65, 'edit': 49, 'notes': 49, 'set': 40, 'term': 49, 'calc': 49, 'mon': 49, 'about': 49}
+NAMED = ['term', 'calc', 'mon', 'about']
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dir', default=os.path.dirname(HERE))
@@ -176,37 +333,6 @@ def main():
 
     fails, checks = 0, 0
 
-    def wait_measure(pred, timeout=3.0):
-        """Poll the page until pred(measurement) holds, or give up.
-
-        A reading taken at a fixed delay is a race: the strip has a .35s background transition, and a send
-        that has not been applied yet returns the previous colour - which reads as "the channel is dead"
-        when it is only slow. So wait for the state instead of guessing how long it takes.
-        """
-        end = time.time() + timeout
-        last = None
-        while time.time() < end:
-            last = json.loads(c.js(MEASURE))
-            if pred(last):
-                return last
-            time.sleep(0.2)
-        return last
-
-    def settle(timeout=3.5):
-        """Read until two consecutive measurements agree, then return that reading.
-
-        The strip has a .35s background transition, so a single reading can land mid-fade and pair one
-        colour with another colour's ink - which measures a state nobody ever sees. Waiting for the
-        value to stop moving is the only wait that is right for a colour that may also be darkened."""
-        prev, m, end = None, None, time.time() + timeout
-        while time.time() < end:
-            m = json.loads(c.js(MEASURE))
-            if m.get('stripBg') == prev:
-                return m
-            prev = m.get('stripBg')
-            time.sleep(0.25)
-        return m
-
     def want(name, ok, detail):
         nonlocal fails, checks
         checks += 1
@@ -220,225 +346,212 @@ def main():
             try:
                 c.viewport(1440, 900, dpr=1, mobile=False)
                 c.cmd('Network.enable')
-                # A cached page is a page from an earlier run: the light theme measured a 44px default top
-                # that the tree does not have, because the browser had kept the previous copy. The gate
-                # measures the tree on disk, so it refuses to read anything it has read before.
                 c.cmd('Network.setCacheDisabled', {'cacheDisabled': True})
                 c.cmd('Network.setBypassServiceWorker', {'bypass': True})
                 c.goto(base % theme, wait=5.0)
-                c.js("try{openApp('prod',{pid:'sentrix'})}catch(e){}")
-                time.sleep(1.5)
-                # THE LOOK IS NEVER TURNED ON HERE. It has to be on when the page boots, or this gate cannot
-                # tell a boot default from a class the check itself added - and that is exactly how ten window
-                # tops sat in the stylesheet unset for weeks.
                 boot = c.js("document.body.className||''")
                 want('%s look is on at boot' % theme, 'wx11' in boot.split(),
                      'body classes at cold start are "%s", with no wx11 among them' % boot)
+
+                # ---- a window that carries an app draws no shell strip
+                c.js("try{openApp('prod',{pid:'sentrix'})}catch(e){}")
+                time.sleep(2.5)
                 m = json.loads(c.js(MEASURE))
-                if m.get('error'):
-                    want('%s/window' % theme, False, m['error'])
-                    continue
-                tag = '%s %s' % (theme, m['app'])
+                p = m.get('product') or {}
+                if not p:
+                    want('%s/product' % theme, False, 'no product window opened')
+                else:
+                    want('%s the window carries no shell strip' % theme,
+                         p.get('tbDisplay') == 'none' or p.get('tbH') == 0,
+                         'the strip is %s at %spx over a window that carries an app' % (p.get('tbDisplay'), p.get('tbH')))
+                    # the window's own 1px border sits above the frame; what matters is that no bar does
+                    want('%s the app starts at the window top' % theme, abs(p.get('frameTop') or 0) <= 1,
+                         'the app starts %s px below the window top' % p.get('frameTop'))
+                    ctl = p.get('ctl') or []
+                    want('%s the window keeps three controls' % theme, len(ctl) == 3,
+                         'the fallback cluster carries %d controls' % len(ctl))
+                    if len(ctl) == 3:
+                        want('%s the controls are three sizes' % theme, ctl[0]['w'] > ctl[1]['w'] > ctl[2]['w'],
+                             'control widths are %s' % [d['w'] for d in ctl])
+                        want('%s the controls carry no symbols' % theme, all(d['text'] == '' for d in ctl),
+                             'a control carries text: %s' % [d['text'] for d in ctl])
+                        want('%s the controls keep their gloss' % theme,
+                             all('radial-gradient' in d['bg'] for d in ctl),
+                             'a control is painted flat: %s' % [d['bg'][:40] for d in ctl])
+                        want('%s the controls are three colours' % theme, len({d['bg'] for d in ctl}) == 3,
+                             'two controls share a paint')
+                    want('%s the menu lives with the controls' % theme, p.get('menuInCtl'),
+                         'the page menu is not in the cluster that carries the controls')
 
-                want('%s strip height' % tag, m['stripH'] == STRIP_H,
-                     'strip is %dpx, the look ships at %dpx' % (m['stripH'], STRIP_H))
-
-                # the strip paints the window's own accent, not some other colour
-                bg = parse_rgb(m['stripBg'])
-                want('%s strip paints the accent' % tag, m['accent'] != '',
-                     'no --winac on the window, so the strip has nothing of the program in it')
-                if m['accent']:
-                    # The strip is the program's colour, or that colour darkened by only as much as the
-                    # ink floor needed - never a colour nobody asked for. Darkening is one-way: each
-                    # channel can only fall, so a strip that is not equal must be a darker version.
-                    src = m.get('accentSrc') or m['accent']
-                    srcrgb = parse_rgb(src.replace(' ', ','))
-                    want('%s strip is the accent, or that accent darkened' % tag,
-                         bg == srcrgb or all(b <= s for b, s in zip(bg, srcrgb)),
-                         'strip %s against the accent the program declared, %s' % (m['stripBg'], src))
-
-                # controls at the left end, mark and name at the right end
-                want('%s controls at the left end' % tag, m['dotsLeft'] <= EDGE,
-                     'dots sit %dpx from the window\'s left edge, limit %dpx' % (m['dotsLeft'], EDGE))
-                # the right end is now: mark, name, menu button. What has to sit at the edge is the last of them.
-                want('%s the right end is used' % tag, m['nameRight'] <= EDGE + 90,
-                     'name ends %dpx from the window\'s right edge, which is not the right end' % m['nameRight'])
-                want('%s mark is shown' % tag, m['markDisplay'] != 'none',
-                     'the mark slot is %s, so the strip carries a name with no program mark' % m['markDisplay'])
-                if m['markRight'] is not None:
-                    want('%s mark sits before the name' % tag, m['markRight'] > m['nameRight'] and (m['markGapToName'] or 0) >= 0,
-                         'mark %s from the right, name %s from the right, gap %s' % (m['markRight'], m['nameRight'], m['markGapToName']))
-
-                # ONE STRIP, NOT TWO: the product row is gone and the program's page starts under the strip
-                want('%s the second bar is gone' % tag,
-                     m['pbarh'] is None or m['pbarh']['display'] == 'none' or m['pbarh']['h'] == 0,
-                     'the product row is still %s' % (m['pbarh'],))
-                if m['frameTop'] is not None:
-                    want('%s the page starts under the strip' % tag, abs(m['frameTop'] - m['stripH']) <= 2,
-                         'the program starts %dpx from the window top, the strip is %dpx' % (m['frameTop'], m['stripH']))
-                # The number has to belong to the control, not to the box around it. Both wants below
-                # refuse when the button cannot be found, so a renamed class cannot turn this green.
-                mb_ = m.get('menuBtn')
-                want('%s the menu button is the element measured, and it is 28px' % tag,
-                     bool(mb_) and mb_.get('tag') == 'BUTTON' and mb_.get('h') == 28,
-                     'the element inside .pmenu is %s at %spx, wanted a BUTTON at 28px'
-                     % ((mb_ or {}).get('tag'), (mb_ or {}).get('h')))
-                want('%s the menu button fits inside the strip it sits in' % tag,
-                     bool(mb_) and mb_.get('inStrip') and mb_.get('inWrapper'),
-                     'the button is inside the strip: %s, inside its wrapper: %s'
-                     % ((mb_ or {}).get('inStrip'), (mb_ or {}).get('inWrapper')))
-                want('%s the menu sits at the right end' % tag, m['menuRight'] is not None and m['menuRight'] <= EDGE,
-                     'the menu ends %s px from the window\'s right edge' % (m['menuRight'],))
-                # THE CHOSEN CONTROLS, PINNED. He picked the glossy spheres in neon on 21 Dec and said
-                # no symbols inside them; a later change that repaints them, flattens them or puts a
-                # glyph back has to fail here rather than be discovered in a screenshot.
-                dots = m.get('dots') or []
-                want('%s there are three window controls' % tag, len(dots) == 3,
-                     'the strip carries %d controls' % len(dots))
-                if len(dots) == 3:
-                    want('%s the three controls are three sizes' % tag,
-                         dots[0]['w'] > dots[1]['w'] > dots[2]['w'],
-                         'control widths are %s' % [d['w'] for d in dots])
-                    want('%s the controls carry no symbols' % tag,
-                         all(d['text'] == '' for d in dots),
-                         'a control carries text: %s' % [d['text'] for d in dots])
-                    want('%s the controls keep their gloss' % tag,
-                         all('radial-gradient' in d['bg'] for d in dots),
-                         'a control is painted flat: %s' % [d['bg'][:40] for d in dots])
-                    want('%s the three controls are three colours' % tag,
-                         len({d['bg'] for d in dots}) == 3,
-                         'two controls share a paint: %s' % [d['bg'][:40] for d in dots])
-                mb = m.get('menuBtn') or {}
-                want('%s the menu button joins the controls' % tag,
-                     'linear-gradient' in (mb.get('bg') or '') and (mb.get('radius') or '0px') != '0px',
-                     'the menu button is %s with radius %s' % ((mb.get('bg') or '')[:40], mb.get('radius')))
-                want('%s the menu survived the merge' % tag, m['menuInStrip'],
-                     'the product row carried a menu and it is not in the strip, so the row was deleted with it')
-
-                # the ink is computed from the colour and clears the shell's own floor
-                want('%s ink is set' % tag, m['ink'] != '', 'no --winac-ink on the window')
-                if m['ink']:
-                    ratio = contrast(parse_rgb(m['ink'].replace(' ', ',')), bg)
-                    want('%s ink clears %.1f' % (tag, MIN_CONTRAST), ratio >= MIN_CONTRAST,
-                         'ink %s on %s measures %.2f to 1' % (m['labelColor'], m['stripBg'], ratio))
-
-                # the program's own channel moves the strip
-                st = c.js(SEND % json.dumps('#12b981'))
-                want('%s accent channel' % tag, st == 'sent',
-                     'could not send from the window frame: %s' % st)
-                m2 = wait_measure(lambda m: parse_rgb(m['stripBg']) == (18, 185, 129))
-                want('%s strip follows the program' % tag,
-                     parse_rgb(m2['stripBg']) == (18, 185, 129),
-                     'after the program sent #12b981 the strip is %s' % m2['stripBg'])
-                r2 = contrast(parse_rgb(m2['ink'].replace(' ', ',')), parse_rgb(m2['stripBg']))
-                want('%s ink follows the accent' % tag, r2 >= MIN_CONTRAST,
-                     'ink %s on the new strip measures %.2f to 1' % (m2['ink'], r2))
-
-                # and the merged menu still opens
-                op = c.js("(function(){var b=document.querySelector('#pmo');if(!b)return 'no-button';b.click();"
-                          "var l=document.querySelector('#pml');return l?(l.hidden?'closed':'open'):'no-menu'})()")
-                want('%s the merged menu opens' % tag, op == 'open', 'clicking the menu in the strip gave %s' % op)
-                c.js("(function(){var l=document.querySelector('#pml');if(l)l.hidden=true;return 1})()")
-
-                # PRESSING THE MENU MUST NOT ARM THE DRAG-TO-EDGE SNAP. The menu is inside .tb, and the
-                # capture listener that arms the snap takes any pointerdown in .tb except a dot. Put the
-                # window at its top clamp and the menu's upper rows sit inside the desktop's 10px top band,
-                # so a press with a pixel of jitter would maximise the window on release - a control that
-                # maximises the window it lives in. Driven with real mouse events, not a synthetic click.
-                geo = json.loads(c.js(GEOM))
-                if geo.get('menu') and geo['menu'][1] <= geo['bandEnd']:
-                    mx, my = geo['menu'][0] + geo['menu'][2] / 2.0, geo['menu'][1] + 2
-                    c.cmd('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': mx, 'y': my,
-                                                       'button': 'left', 'buttons': 1, 'clickCount': 1})
-                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': mx + 2, 'y': my + 1,
-                                                       'button': 'left', 'buttons': 1})
-                    time.sleep(0.05)
-                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': mx + 2, 'y': my + 1,
-                                                       'button': 'left', 'buttons': 0, 'clickCount': 1})
-                    time.sleep(0.5)
-                    after = json.loads(c.js(GEOM))
-                    want('%s pressing the menu does not snap the window' % tag,
-                         after['max'] is False and after['snap'] is None,
-                         'a press on the menu at y=%d (top band ends at y=%d) left the window max=%s snap=%s'
-                         % (my, geo['bandEnd'], after['max'], after['snap']))
-                    c.js("(function(){var l=document.querySelector('#pml');if(l)l.hidden=true;return 1})()")
-
-                # THE WHOLE CYCLE, not the colour it happens to be on: IDENT moves through pink, dark
-                # red, green, blue, violet and grey, and the ink has to clear the floor on every one.
-                # A strip that cannot clear it with either black or white is darkened until it can, so
-                # this measures the ink the person actually reads, on the colour actually painted.
-                # IDENT's own accent as the live page declares it today, first: the other six are the
-                # cycle's colours as representative hexes, and a representative is not the thing itself.
-                cycle = ['#c770ab', '#e0709f', '#8c1d2c', '#12b981', '#2f6df6', '#7c4dff', '#8a8f98']
-                # and one that no choice of black or white can clear on its own, so the darkening branch
-                # is exercised rather than trusted: at 105,125,145 the best of the two is 4.35:1
-                needs_dark = '#697d91'
-                worst = None
-                for col in cycle:
-                    c.js(SEND % json.dumps(col))
-                    time.sleep(0.15)
-                    mc = json.loads(c.js(DECIDE))
-                    rb = parse_rgb(mc['bg'].replace(' ', ','))
-                    ri = parse_rgb((mc['ink'] or '').replace(' ', ','))
-                    rr = contrast(ri, rb)
-                    if worst is None or rr < worst[1]:
-                        worst = (col, rr, mc['bg'], mc['ink'], mc.get('src', ''))
-                    want('%s ink clears %.1f on %s' % (tag, MIN_CONTRAST, col), rr >= MIN_CONTRAST,
-                         'the shell chose ink %s on strip %s, which measures %.2f to 1' % (mc['ink'], mc['bg'], rr))
-                    # the paint follows the variable through a .35s transition, so give it that long
-                    # rather than sampling the frame the send landed on
-                    painted = None
-                    end = time.time() + 2.5
-                    while time.time() < end:
-                        pm2 = json.loads(c.js(DECIDE))
-                        if parse_rgb(pm2['painted']) == rb:
-                            painted = pm2['painted']
-                            break
-                        time.sleep(0.2)
-                    want('%s the strip is painted with the colour the shell chose on %s' % (tag, col),
-                         painted is not None,
-                         'the shell chose %s and the strip is painted %s' % (mc['bg'], pm2.get('painted')))
-                if worst:
-                    print('  %s worst of the cycle: %s -> strip %s, ink %s, %.2f to 1 (declared %s)'
-                          % (tag, worst[0], worst[2], worst[3], worst[1], worst[4]))
-
-                # the branch that darkens the strip, driven rather than trusted
-                c.js(SEND % json.dumps(needs_dark))
-                time.sleep(0.15)
-                md = json.loads(c.js(DECIDE))
-                want('%s a colour neither ink can clear darkens the strip' % tag,
-                     parse_rgb(md['bg'].replace(' ', ',')) != parse_rgb(md['src'].replace(' ', ',')),
-                     'the strip stayed %s for %s, where black and white both measure under %.1f'
-                     % (md['bg'], needs_dark, MIN_CONTRAST))
-                rd = contrast(parse_rgb((md['ink'] or '').replace(' ', ',')), parse_rgb(md['bg'].replace(' ', ',')))
-                want('%s and the darkened strip still clears %.1f' % (tag, MIN_CONTRAST), rd >= MIN_CONTRAST,
-                     'after darkening, ink %s on strip %s measures %.2f to 1' % (md['ink'], md['bg'], rd))
-                c.js(SEND % json.dumps('#12b981'))
-                time.sleep(0.4)
-
-                # a colour in a shape the shell does not read must be refused, not guessed at
-                for bad in ('hsl(220 90% 60%)', '#12b98', 'blue'):
-                    c.js(SEND % json.dumps(bad))
+                    # ---- the window protocol: drag, maximise, close, all from inside the app
+                    before = p.get('x')
+                    c.js(PROTO % json.dumps({'type': 'orion:window', 'action': 'drag', 'dx': 40, 'dy': 0}))
+                    time.sleep(0.3)
+                    m2 = json.loads(c.js(MEASURE)); p2 = m2.get('product') or {}
+                    want('%s a drag asked for from inside the app moves the window' % theme,
+                         abs((p2.get('x') or 0) - (before or 0) - 40) <= 1,
+                         'the app asked for +40 and the window moved %s' % ((p2.get('x') or 0) - (before or 0)))
+                    c.js(PROTO % json.dumps({'type': 'orion:window', 'action': 'maximise'}))
                     time.sleep(0.4)
-                    mb = json.loads(c.js(MEASURE))
-                    want('%s refuses %s' % (tag, bad), parse_rgb(mb['stripBg']) == (18, 185, 129),
-                         'a %s value moved the strip to %s' % (bad, mb['stripBg']))
+                    m3 = json.loads(c.js(MEASURE)); p3 = m3.get('product') or {}
+                    want('%s maximise asked for from inside the app maximises' % theme, p3.get('max') is True,
+                         'the app asked to maximise and max is %s' % p3.get('max'))
+                    c.js(PROTO % json.dumps({'type': 'orion:window', 'action': 'close'}))
+                    # closing runs the shell's own close path (it animates out), so wait for the window
+                    # to be gone rather than guessing how long the animation takes
+                    m4 = {}
+                    for _ in range(20):
+                        time.sleep(0.15)
+                        m4 = json.loads(c.js(MEASURE))
+                        if (m4.get('windows') or 0) == 0:
+                            break
+                    want('%s close asked for from inside the app closes it' % theme,
+                         (m4.get('windows') or 0) == 0,
+                         'the app asked to close and %s window(s) remain' % m4.get('windows'))
 
-                # and the class is what carries it: take it away and the old top is back
-                c.js("document.body.classList.remove('wx11')")
-                # the menu's home is a DOM move, not a CSS rule, so the look changing has to re-place it -
-                # the shell does that itself; the gate asks it to, the way a look change would
-                moved = c.js("(function(){var w=WINS.filter(function(x){return x.el.offsetParent!==null})[0];"
-                             "return JSON.stringify({cls:document.body.className,status:winMenuPlace(w)})})()")
-                time.sleep(0.6)
-                m3 = json.loads(c.js(MEASURE))
-                want('%s the menu goes back to its own bar with the look off' % tag, m3.get('menuInBar'),
-                     'with the look off the page menu is not on the page bar it belongs to (in strip: %s, move said %s)'
-                     % (m3.get('menuInStrip'), moved))
-                want('%s default top untouched' % tag,
-                     m3['stripH'] == 38 and m3['stripBg'] == 'rgba(0, 0, 0, 0.18)' and m3['markDisplay'] == 'none',
-                     'with the look off the strip is %dpx %s and the mark is %s'
-                     % (m3['stripH'], m3['stripBg'], m3['markDisplay']))
+                # ---- a shell window keeps its strip, and the ink rule still holds on it
+                c.js("try{openApp('files')}catch(e){}")
+                time.sleep(1.8)
+                ms = json.loads(c.js(MEASURE)); sh = ms.get('shell') or {}
+                if not sh:
+                    want('%s/shell' % theme, False, 'no shell window opened')
+                else:
+                    want('%s a shell window draws no strip either' % theme,
+                         sh.get('tbDisplay') == 'none' or sh.get('tbH') == 0,
+                         'a Files window still draws a %s strip at %s px' % (sh.get('tbDisplay'), sh.get('tbH')))
+                    want('%s a shell window carries the controls in its own header' % theme,
+                         len(sh.get('ctl') or []) == 3,
+                         'the Files window carries %d controls' % len(sh.get('ctl') or []))
+                    want('%s the Files header makes room for them' % theme,
+                         (sh.get('appHdrPad') or '0px').startswith('96'),
+                         'the Files header starts %s from the window edge' % sh.get('appHdrPad'))
+
+                # ---- every shell app's own header row, measured in layout pixels
+                for app in ['files', 'edit', 'notes', 'set', 'term', 'calc', 'mon', 'about']:
+                    h = json.loads(c.js(HDR % json.dumps(app)))
+                    time.sleep(0.7)
+                    if h.get('error'):
+                        want('%s/%s header' % (theme, app), False, h['error'])
+                        continue
+                    want('%s/%s the header is a layout pixel measurement' % (theme, app),
+                         h.get('transform') == 'none',
+                         'the window is drawn at %s, so every rect below is short of the layout' % h.get('transform'))
+                    want('%s/%s the header sits at the window top' % (theme, app),
+                         (h.get('hdrTop') or 99) <= 1,
+                         'the header starts %s px down' % h.get('hdrTop'))
+                    want('%s/%s the header is the height its row holds' % (theme, app),
+                         h.get('hdrH') == HDR_H[app],
+                         'the %s header measures %s px, not %s' % (app, h.get('hdrH'), HDR_H[app]))
+                    want('%s/%s nothing sits under the controls' % (theme, app),
+                         h.get('under') is None,
+                         '%s at %sx%s is under the controls' % ((h.get('under') or {}).get('cls'),
+                                                                 (h.get('under') or {}).get('left'),
+                                                                 (h.get('under') or {}).get('top')))
+                    want('%s/%s the controls end where the row gives way' % (theme, app),
+                         h.get('ctlRight') == 79,
+                         'the controls end %s px into the window, not 79' % h.get('ctlRight'))
+                    want('%s/%s the header does not clip' % (theme, app), h.get('clipped') is False,
+                         'the header is %s wide and its contents are wider' % h.get('hdrW'))
+                    if app in NAMED:
+                        want('%s/%s the row names the program' % (theme, app), bool(h.get('name')),
+                             'the row carries no name')
+                        want('%s/%s the name starts where the controls give way' % (theme, app),
+                             h.get('nameLeft') == 97,
+                             'the name starts %s px into the window, not 97' % h.get('nameLeft'))
+                    if app == 'notes':
+                        want('%s/notes the sidebar header carries no title word' % theme, h.get('name') is None,
+                             'the sidebar header still carries "%s"' % h.get('name'))
+
+                # ---- Settings on a phone: the way back is in the row, after the controls
+                c.viewport(600, 900, dpr=1, mobile=False)
+                time.sleep(0.4)
+                c.goto(base % theme, wait=4.0)
+                h = json.loads(c.js(HDR % json.dumps('set')))
+                time.sleep(0.7)
+                if h.get('error'):
+                    want('%s/set-narrow header' % theme, False, h['error'])
+                else:
+                    bk = h.get('wback') or {}
+                    want('%s Settings keeps a way back on a phone' % theme,
+                         bk.get('display') not in (None, 'none') and (bk.get('w') or 0) >= 36,
+                         'the back control measures %s x %s and is %s' % (bk.get('w'), bk.get('h'), bk.get('display')))
+                    want('%s the way back sits after the controls' % theme,
+                         (bk.get('left') or 0) >= (h.get('ctlRight') or 0) + 8,
+                         'the back control starts at %s and the controls end at %s' % (bk.get('left'), h.get('ctlRight')))
+                    want('%s the way back does not open the row' % theme, h.get('hdrH') == 40,
+                         'the row grows to %s px to hold it' % h.get('hdrH'))
+                c.viewport(1440, 900, dpr=1, mobile=False)
+                time.sleep(0.3)
+                c.goto(base % theme, wait=4.0)
+
+                # ---- the header is the handle: a real mouse press and drag moves the window by exactly that
+                p = json.loads(c.js(PRESS % json.dumps('term')))
+                time.sleep(0.8)
+                if p.get('error'):
+                    want('%s/header-drag' % theme, False, p['error'])
+                else:
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': p['x'], 'y': p['y'],
+                                                       'button': 'left', 'clickCount': 1})
+                    for i in range(1, 7):
+                        c.cmd('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': p['x'] + i * 10,
+                                                           'y': p['y'] + i * 5, 'button': 'left', 'buttons': 1})
+                        time.sleep(0.04)
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': p['x'] + 60,
+                                                       'y': p['y'] + 30, 'button': 'left', 'clickCount': 1})
+                    time.sleep(0.35)
+                    q = json.loads(c.js(POS))
+                    want('%s a drag from the header moves the window' % theme,
+                         abs((q.get('x') or 0) - (p.get('wx') or 0) - 60) <= 1
+                         and abs((q.get('y') or 0) - (p.get('wy') or 0) - 30) <= 1,
+                         'the mouse moved +60+30 and the window moved %s%s'
+                         % ((q.get('x') or 0) - (p.get('wx') or 0), (q.get('y') or 0) - (p.get('wy') or 0)))
+
+                # ---- a press that does not move stays a press: the Calculator still types
+                c.js("try{WINS.slice().forEach(function(w){try{closeWin(w)}catch(e){}})}catch(e){};openApp('calc')")
+                time.sleep(0.9)
+                k = json.loads(c.js(KEY))
+                if k.get('error'):
+                    want('%s/calc-key' % theme, False, k['error'])
+                else:
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': k['x'], 'y': k['y'],
+                                                       'button': 'left', 'clickCount': 1})
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': k['x'], 'y': k['y'],
+                                                       'button': 'left', 'clickCount': 1})
+                    time.sleep(0.3)
+                    sv = json.loads(c.js(SHOWN))
+                    want('%s a press on a key is still a press' % theme, sv.get('shown') == '7',
+                         'pressing 7 left the display reading %s' % sv.get('shown'))
+                    # A finger or a mouse wobbles 2px on the way down. That is a press, not a drag: the
+                    # control still fires and the window does not move. The wobble has to land on a control
+                    # that sits IN a header, or it never reaches the drag path and the assertion cannot
+                    # fail - a wobble on a Calculator key proved nothing, which is why this one is Files'
+                    # up button, in the Files header, with the path above the list as the evidence.
+                    c.js("try{WINS.slice().forEach(function(w){try{closeWin(w)}catch(e){}})}catch(e){}")
+                    time.sleep(0.6)
+                    c.js("try{openApp('files')}catch(e){}")
+                    time.sleep(1.2)
+                    up = json.loads(c.js(UPBTN))
+                    if up.get('error'):
+                        want('%s/wobble' % theme, False, up['error'])
+                    path0 = json.loads(c.js(PATHTXT))
+                    before = json.loads(c.js(POS))
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': up.get('x', 0), 'y': up.get('y', 0),
+                                                       'button': 'left', 'clickCount': 1})
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseMoved', 'x': up.get('x', 0) + 2, 'y': up.get('y', 0) + 1,
+                                                       'button': 'left', 'buttons': 1})
+                    c.cmd('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': up.get('x', 0) + 2, 'y': up.get('y', 0) + 1,
+                                                       'button': 'left', 'clickCount': 1})
+                    time.sleep(0.6)
+                    path1 = json.loads(c.js(PATHTXT))
+                    after = json.loads(c.js(POS))
+                    want('%s a 2px wobble on a header control still fires it' % theme,
+                         path1.get('path') != path0.get('path'),
+                         'the up button was pressed with a 2px wobble and the path stayed %s' % path0.get('path'))
+                    want('%s a 2px wobble does not move the window' % theme,
+                         abs((after.get('x') or 0) - (before.get('x') or 0)) <= 0
+                         and abs((after.get('y') or 0) - (before.get('y') or 0)) <= 0,
+                         'a 2px wobble moved the window %s,%s'
+                         % ((after.get('x') or 0) - (before.get('x') or 0), (after.get('y') or 0) - (before.get('y') or 0)))
             finally:
                 c.close()
     finally:

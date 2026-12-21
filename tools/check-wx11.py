@@ -678,6 +678,11 @@ def main():
                          and (wx.get('nameW') or 0) > 1 and (wx.get('nameH') or 0) > 1,
                          'the caption carries "%s" in a %sx%s box'
                          % (wx.get('nameText'), wx.get('nameW'), wx.get('nameH')))
+                    want('%s the window controls sit at the caption\'s right end' % theme,
+                         wx.get('ctlRight') is not None and wx.get('capRight') is not None
+                         and 0 <= (wx.get('capRight') - wx.get('ctlRight')) <= 14,
+                         'the controls end at %s and the caption at %s'
+                         % (wx.get('ctlRight'), wx.get('capRight')))
                     want('%s the caption\'s name clears the controls' % theme,
                          (wx.get('nameW') or 0) > 1 and wx.get('nameRight') is not None
                          and wx.get('ctlLeft') is not None and 0 <= wx.get('nameRight') <= wx.get('ctlLeft'),
@@ -817,7 +822,7 @@ WXORDER = r"""
   tabText:tab?(tab.textContent||'').trim():null,tabW:tab?bx(tab).w:null,tabH:tab?bx(tab).h:null,
   nameText:nm?(nm.textContent||'').trim():null,nameRight:nm?bx(nm).right:null,
   nameW:nm?bx(nm).w:null,nameH:nm?bx(nm).h:null,
-  ctlLeft:ctl?bx(ctl).left:null,btnTop:btn?bx(btn).top:null,btnW:btn?bx(btn).w:null,btnH:btn?bx(btn).h:null,
+  ctlLeft:ctl?bx(ctl).left:null,ctlRight:ctl?bx(ctl).right:null,capRight:tabs?bx(tabs).right:null,btnTop:btn?bx(btn).top:null,btnW:btn?bx(btn).w:null,btnH:btn?bx(btn).h:null,
   rows:el.querySelectorAll('.wmrow').length})
 })()
 """

@@ -8902,7 +8902,17 @@ function winCtlBuild(w){try{
 function winHdrEnsure(w){try{
  if(!w||!w.el||!w.body)return;
  var cur=w.el.querySelector('.whdr');
- if(w.body.querySelector('.apphdr')||w.el.querySelector('.pfr')||w.body.querySelector('iframe')){if(cur)cur.remove();return}
+ /* A HEADER THAT IS NOT THE WINDOW'S IS NOT THE WINDOW'S HEADER. This asked whether any .apphdr existed
+    anywhere inside the body, and Notes' sidebar carries one - so the shell decided Notes had a header and
+    drew none, leaving the window with its content at y=1 under the controls (measured 2026-12-21 at 200px:
+    .apphdr found at parent "side", the window's own .whdr absent). Only a direct child of the body counts. */
+ var ownHdr=null;try{
+  var all=w.body.querySelectorAll('.apphdr');
+  for(var hi=0;hi<all.length;hi++){var inSide=false;
+   for(var p=all[hi].parentElement;p&&p!==w.body;p=p.parentElement){if(p.classList&&p.classList.contains('side')){inSide=true;break}}
+   if(!inSide){ownHdr=all[hi];break}}
+ }catch(e){ownHdr=null}
+ if(ownHdr||w.el.querySelector('.pfr')||w.body.querySelector('iframe')){if(cur)cur.remove();return}
  if(cur)return;
  var h=document.createElement('div');h.className='apphdr whdr'+(w.app==='set'?' whdr-set':'');
  if(w.app!=='set'){var nm=document.createElement('b');nm.className='wht';nm.textContent=w.title();h.appendChild(nm)}

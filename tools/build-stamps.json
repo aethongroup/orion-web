@@ -1,33 +1,6 @@
 {
  "stamps": [
   {
-   "n": 606,
-   "build": "5a262f10aea1",
-   "by": "deploy",
-   "at": "2026-12-16T18:40:23.432Z",
-   "files": [
-    "boot.html",
-    "build.json",
-    "index.html",
-    "manifest-files.json",
-    "motion.html",
-    "opening.html",
-    "sw.js",
-    "tools/build-stamps.json",
-    "version.json"
-   ],
-   "hashes": {
-    "boot.html": "15c97cda4547a59278ec8a5618f458273a98b701",
-    "build.json": "993e6037a8aef935a2cbf9ec95f793a316e87f5b",
-    "index.html": "1b44388d8cd8191e167ab3914ffae59aa461cb33",
-    "manifest-files.json": "82233e7bd00fb8a52c59a25a50ecc519c4f48626",
-    "motion.html": "1c46ddc4d063dc55c63ce0083a125318477aa6be",
-    "opening.html": "1c3cee59e4c336edce7b153ddc1e5e27a5b0a295",
-    "sw.js": "6b43045cabc1bfeb18c4a51fdf6faf5dfc902d0e",
-    "version.json": "d4cd4f183a6c96bf62c61db1d449993675c9df5b"
-   }
-  },
-  {
    "n": 607,
    "build": "97c788fab354",
    "by": "deploy",
@@ -1604,6 +1577,14 @@
    "evidence": "deployment 25927c4a-959b-4608-bc46-fa818fd7e264 from run 50930771271 at commit cc7ac150f522, read from the host",
    "at": "2026-12-21T23:52:44.104Z",
    "proved_at": "2026-12-22T00:27:23.709Z"
+  },
+  {
+   "n": 805,
+   "build": "17462ac3717d",
+   "version": "0.5.60",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-22T04:08:00.102Z"
   }
  ]
 }

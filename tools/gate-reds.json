@@ -30,6 +30,12 @@
       "broke": "the tree's version.json with no surfaces block in it",
       "said": "check-surfaces: version.json carries no surfaces block - a number with no surface named beside it, exit 1",
       "evidence": "its first run, before the block was written into version.json"
+    },
+    "tools/check-asset-shrink.mjs": {
+      "red": "2026-12-22",
+      "broke": "nothing - it was run against the tree as shipped, which held 148 placeholders where artwork had been",
+      "said": "check-asset-shrink: FAIL, 148 asset(s) collapsed to a placeholder (1218 small assets compared), naming assets/face-win/weather-l.svg is 273 bytes and its history holds 87269",
+      "evidence": "its first run, on origin/main before the artwork was restored"
     }
   },
   "debt": {

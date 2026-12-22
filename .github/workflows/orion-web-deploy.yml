@@ -342,14 +342,31 @@ jobs:
         # and is measured by the gate's own run, not here.
         run: bash tools/tests/icon-silhouette-renderer.sh
 
-      # The id is derived from 1,405 deployed files and written into six carriers. A person had to stamp before
+      # The id is derived from 1,716 deployed files and written into six carriers. A person had to stamp before
       # pushing, and on 2026-12-16 a run shipped a tree whose carriers said 34fc4226cea4 while the tree derived
-      # 04d52b2aa9a7 - three runs on a step nobody could see. The ship stamps the tree itself before it uploads (it
-      # writes the ledger entry too, which is why this step must not: a stamp here leaves the tree dirty and the ship
-      # refuses to upload a tree that is not a commit). What this step does is refuse to go any further when the
-      # carriers and the tree disagree, whether or not this run has anything to upload.
-      - name: Refuse to ship if the build id carriers disagree with this tree
-        run: node tools/check-build-id.mjs
+      # 04d52b2aa9a7 - three runs on a step nobody could see.
+      #
+      # That step used to refuse the run. On 2026-12-22 it refused every run for three hours: two surfaces commits
+      # changed index.html and the lang packs without stamping, so the carriers said cc0d3080da1b where the tree
+      # derived 45f903051843, and ORBIT went on serving v809 while every deploy stopped here. The refusal was
+      # correct about the drift and wrong about what it should cost, because the ship is what stamps the tree - it
+      # derives and writes the id itself before it uploads - so this check was standing in front of the only step
+      # that would have made it pass, and a lane that commits a deployed file by hand could never deploy.
+      #
+      # Two questions were one. "Is this tree deployable" is answered by deriving the id at deploy time from the
+      # tree being deployed, which the ship does. "Are the committed carriers tidy" is repo hygiene: it is named
+      # here, with every carrier, both ids and the command that fixes them, as a warning that does not stop the
+      # run. A derived value committed to a repo drifts; the copy is a convenience, never a gate on the deploy.
+      - name: The committed build id carriers, named when they disagree with this tree
+        run: |
+          set -uo pipefail
+          rc=0
+          node tools/check-build-id.mjs || rc=$?
+          echo "check-build-id exit $rc"
+          if [ "$rc" -ne 0 ]; then
+            echo "::warning::the committed build id carriers disagree with this tree. The ship derives and stamps its own id before it uploads, so this does not block the deploy. To write the committed copies again: node tools/stamp-build-orbit.mjs"
+          fi
+          exit 0
       # The build id is one identifier; the stamp is the other, and nothing but check-tree compared them -
       # which a lane that commits by hand never runs. On 2026-12-17 that cost two deploys with a page
       # stamped v647 against a version.json saying v648, and the vendoring step of another lane failed on

@@ -6488,7 +6488,10 @@ function uiName(id){
  var ar=isAr();var nm=ar?p[2]:p[1];return ['',nm,(ar?'':'Look: ')+nm]}
 function setUI(id){if(UIS.indexOf(id)<0&&LOOKUIS.indexOf(id)<0)return;S.settings.ui=id;save();themeFx();applyUI()}
 function applyUI(){var v=S.settings.ui||'layers';/* A tap has to land before a reload: a system pick keeps the layered layout it always used, and one of the three layouts applies as itself. Without this a tile that stores float would paint layers until the next load. */
- var _lay=UIS.indexOf(v)>=0?'layers':v;document.documentElement.setAttribute('data-ui',/^(layers|float|mix)$/.test(_lay)?_lay:'mix');try{uiBars()}catch(e){}try{uiMenuLift.dirty=1;uiMenuLift()}catch(e){}/* A window already open when the look changes must move with it: under Layers its tab needs the gap that
+ var _lay=UIS.indexOf(v)>=0?'layers':v;document.documentElement.setAttribute('data-ui',/^(layers|float|mix)$/.test(_lay)?_lay:'mix');/* And the face follows the interface in the same breath. It used to be applied at boot and nowhere else, so
+   tapping Windows stored the choice and left ORBIT's icons on the screen until a reload - a tap that looks
+   like it worked. A system interface wears that system's icons now; the three ORBIT layouts wear ORBIT's. */
+if(UIS.indexOf(v)>=0)document.documentElement.setAttribute('data-face',v);else document.documentElement.removeAttribute('data-face');try{uiBars()}catch(e){}try{uiMenuLift.dirty=1;uiMenuLift()}catch(e){}/* A window already open when the look changes must move with it: under Layers its tab needs the gap that
    the other six do not, and a window left where the last look put it would keep its controls under the bar. */
 try{const B=bounds();(window.WINS||[]).forEach(function(w){if(w.max){w.y=winTopMin(B);w.w=B.right!==undefined?B.right-B.left:B.W;w.h=B.bot-w.y;w.x=B.left||0}place(w)})}catch(e){}}
 /* Where each system puts the clock. macOS and Windows keep it at the trailing edge; a GNOME top bar keeps it

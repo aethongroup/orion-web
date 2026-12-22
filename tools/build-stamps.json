@@ -1540,9 +1540,10 @@
    "n": 818,
    "build": "72b39bf1cfa2",
    "version": "0.5.73",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-22T14:37:23.803Z"
+   "by": "deploy",
+   "evidence": "deployment e89c71a0-8dae-4231-b861-653e4ba14800 from run 51084473871 at commit 5cef4cd96cf9, read from the host",
+   "at": "2026-12-22T14:37:23.803Z",
+   "proved_at": "2026-12-22T14:55:00.094Z"
   }
  ]
 }

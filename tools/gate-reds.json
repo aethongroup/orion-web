@@ -1,0 +1,29 @@
+{
+  "note": "Every gate in this tree must have been shown to fail. One entry per gate: the date it was last shown red, what was broken to make it fail, and what it said. A gate missing from this file is a gate nobody has seen fail, and tools/check-gate-reds.mjs names it.",
+  "gates": {
+    "tools/check-wx11.py": {
+      "red": "2026-12-22",
+      "broke": "the window name removed from each of the four faces in turn, and a second name added to the windows face",
+      "said": "the face shows 0 name element(s) / 2 name element(s) - the NAMECOUNT assertion failed on all four faces, dark theme",
+      "evidence": "on the branch that added the assertion, run against a copy of the tree with each fault put back"
+    },
+    "tools/check-merge.py": {
+      "red": "2026-12-22",
+      "broke": "a merge resolution that keeps html[data-ui=\"linux\"] .win .wctl and drops html[data-ui=\"linux\"] .win .menubar",
+      "said": "MISSING: html[data-ui=\"linux\"] .win .menubar, then FAIL: 1 selector(s) the change introduced are not in the merged tree, exit 1",
+      "evidence": "tools/check-merge-test.sh, case 1, a scratch repository built for it"
+    },
+    "tools/check-asked-for-keys.mjs": {
+      "red": "2026-12-22",
+      "broke": "the previous keys-audit.mjs restored, with the new list and the new fixture in place",
+      "said": "FAIL: tools/asked-for-keys.json does not describe this shell ... 186 key(s) the list still names and the shell no longer asks for, exit 1",
+      "evidence": "run on the branch that carries the data pass, before and after restoring the old audit"
+    },
+    "tools/check-gate-reds.mjs": {
+      "red": "2026-12-22",
+      "broke": "the ledger holding only three of the tree's gates, so thirty had never been shown to fail",
+      "said": "check-gate-reds: 33 gates, 3 with a recorded red, 30 without, then FAIL, 30 problem(s), exit 1",
+      "evidence": "its first run, before the entries above were written"
+    }
+  }
+}

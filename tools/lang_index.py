@@ -32,7 +32,9 @@ cognate the language really uses (Terminal, Browser, PDF), so it is counted in i
 as neither done nor pending.
 
 index.json carries, per language: keys (present), tot, done, pending, cognates, script, and the three
-audit fields blank, placeholder_only and identical_allowlisted. A locale that loses strings against the
+audit fields blank, placeholder_only and identical_allowlisted. It also carries a provenance block
+per locale, which this script does not compute and therefore never removes: tools/provenance.py merges it
+in, and every field this run does not know is carried forward as it was found. A locale that loses strings against the
 index it is replacing is named in a drift table before the file is written, so a drop is a fact with a
 locale attached rather than a number that moved.
 
@@ -200,6 +202,50 @@ for code, d in files.items():
         drift.append((code, was['done'], done, was.get('pending'), pending, len(tokonly)))
 index['en'] = {'keys': tot, 'tot': tot, 'done': tot, 'pending': 0, 'pending_total': 0, 'cognates': 0, 'script': 'latin',
                'blank': 0, 'placeholder_only': 0, 'identical_allowlisted': 0}
+
+# A field this script does not compute is not a field it may delete. lang/index.json also carries a
+# per-locale `provenance` block that tools/provenance.py merges in after this script runs. On 2026-12-22 a
+# lane found that running this script on its own dropped that block from all 98 entries - and check-tree's
+# own failure text tells a reader to run this script on its own to settle a tot disagreement. So every
+# field the committed file carries that this run does not compute is carried forward untouched, and the
+# count of them is printed: a field that stops being carried is a field somebody lost, not a tidy-up.
+kept = 0
+for _code, _entry in index.items():
+    for _k, _v in (old.get(_code) or {}).items():
+        if _k not in _entry:
+            _entry[_k] = _v
+            kept += 1
+if kept:
+    print('index: kept %d field(s) this script does not compute (the provenance block and anything else a person added)' % kept)
+
+if '--check' in sys.argv[1:]:
+    # Read-only: does the committed index still describe this tree? Exit 0 when it does, 1 when it does
+    # not, 3 when there was nothing to check against - a check that could not look has not answered.
+    if not old:
+        sys.exit('lang_index.py --check: read 0 entries of lang/index.json, so there is nothing to check against (exit 3)')
+    diffs = []
+    for _code, _entry in index.items():
+        _was = old.get(_code)
+        if not _was:
+            diffs.append('%s: in the tree, not in the committed index' % _code)
+            continue
+        for _k, _v in _entry.items():
+            if _was.get(_k) != _v:
+                diffs.append('%s %s: committed %r, this tree says %r' % (_code, _k, _was.get(_k), _v))
+    for _code in old:
+        if _code not in index:
+            diffs.append('%s: in the committed index, not in this tree' % _code)
+    print('lang_index.py --check: read %d committed entries and %d packs' % (len(old), len(index) - 1))
+    if diffs:
+        print('lang_index.py --check: the committed index does not describe this tree - %d difference(s)' % len(diffs))
+        for _d in diffs[:20]:
+            print('  ' + _d)
+        if len(diffs) > 20:
+            print('  ... and %d more' % (len(diffs) - 20))
+        print('  Run python3 tools/lang_index.py and commit the result in the commit that moved the packs or en.json.')
+        sys.exit(1)
+    print('lang_index.py --check: lang/index.json describes this tree - %d locales against %d English keys' % (len(index) - 1, tot))
+    sys.exit(0)
 
 json.dump(index, open(os.path.join(lang, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 

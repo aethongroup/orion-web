@@ -216,6 +216,11 @@ python3 tools/provenance.py --lang-dir lang --index lang/index.json \
 # the ship then commits with the stamp.
 node tools/files-list.mjs
 fi
+# The index has to describe the tree it ships, and it has to still carry the fields the generators above do
+# not compute. Both are checked here rather than assumed, on both calls: a generator that rebuilds a tracked
+# file from what it knows deletes whatever a person added to it, which is how lang/index.json lost its
+# provenance block whenever lang_index.py was run on its own. Read-only, so the skip branch can run it too.
+python3 tools/lang_index.py --check || { echo "ship: lang/index.json does not describe this tree, or a field it carried is gone - run python3 tools/lang_index.py, commit the result, and ship again"; exit 1; }
 # Every copy of the build id held equal to a fresh derivation from the tree: version.json, build.json, the
 # page's meta tag, the service worker's cache name and the manifest. The id is the content hash, so a
 # stale copy is a report quoting the wrong tree. It runs here, after the manifest, because the manifest

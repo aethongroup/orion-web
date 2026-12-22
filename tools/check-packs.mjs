@@ -194,7 +194,11 @@ if (base && !refusals.length) {
     const r = byCode.get(code);
     if (!r) { fails.push(`lang/${code}.json no longer ships, and tools/packs-baseline.json still counts it at ${was} - remove the entry in the commit that drops the language`); continue; }
     if (r.error) { fails.push(`lang/${code}.json does not parse (${r.error}), so the pack carries nothing`); continue; }
-    if (r.have < was) fails.push(`lang/${code}.json carries ${r.have} of the ${keys.length} English keys and carried ${was} when the ratchet was set: a pack losing a string is a translation being deleted - restore it, or lower the baseline in a commit that says why`);
+    /* The record has to equal the tree, not merely bound it from above. A baseline that only fires when a
+       pack falls can sit at 1,092 while every pack carries 1,097 - and a record that no longer describes the
+       tree is worse than no record, because it looks like one. Both directions fail here, and both are
+       settled the same way: re-take the record in the commit that moved it and say which string moved it. */
+    if (r.have !== was) fails.push(`lang/${code}.json carries ${r.have} of the ${keys.length} English keys and tools/packs-baseline.json records ${was}: the record no longer describes the tree. Re-take it with node tools/check-packs.mjs --write-baseline in the commit that moved it, and say in that commit which string moved it - a pack below its number lost a translation, a pack above it gained one`);
   }
   for (const r of rows) if (!(r.code in counts)) fails.push(`lang/${r.code}.json ships and tools/packs-baseline.json has no entry for it - write the baseline again so the new language is measured too`);
 }
@@ -212,4 +216,4 @@ if (fails.length) {
   if (fails.length > 20) console.error(` ... and ${fails.length - 20} more`);
   process.exit(1);
 }
-console.log(`check-packs: ok (${rows.length} packs at or above their baseline, reference ${keys.length} keys, sha256 ${keysHash.slice(0, 16)})`);
+console.log(`check-packs: ok (${rows.length} packs at their baseline, reference ${keys.length} keys, sha256 ${keysHash.slice(0, 16)})`);

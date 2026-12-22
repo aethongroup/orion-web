@@ -151,11 +151,7 @@
 "surf_sim",
 "surf_web"
 ],
-"ar": [
-"surf_android",
-"surf_sim",
-"surf_web"
-],
+"ar": [],
 "az": [
 "a_sec",
 "ab_boot_none",

@@ -1102,7 +1102,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       const have = Object.keys(en).filter((k) => typeof d[k] === 'string' && d[k].trim()).length;
       if (v.keys !== have) bad.push(code + ' keys ' + v.keys + ' vs ' + have + ' present');
     }
-    if (bad.length) fails.push('lang/index.json does not agree with the tree on ' + bad.length + ' field(s) (' + bad.slice(0, 6).join('; ') + ') - regenerate it with python3 tools/lang_index.py; the coverage numbers other agents read are built on these two fields');
+    if (bad.length) fails.push('lang/index.json does not agree with the tree on ' + bad.length + ' field(s) (' + bad.slice(0, 6).join('; ') + ') - regenerate it with python3 tools/lang_index.py (it carries forward the fields it does not compute, including the provenance block tools/provenance.py merges in, and --check answers the same question without writing); the coverage numbers other agents read are built on these two fields');
     else console.log('check-tree: lang/index.json agrees with the tree - ' + Object.keys(idx).length + ' locales, reference ' + ref + ' keys, every keys count equal to its pack');
   } catch (e) {
     fails.push('lang/index.json could not be checked against the tree: ' + e.message);

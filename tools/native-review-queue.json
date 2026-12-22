@@ -18,6 +18,15 @@
    "problem": "lang/my.json carries 558 of en.json's 1053 keys and 495 of them are blank, so nearly half the interface draws the gap marker in Burmese. It is offered in the picker: langCodes() in index.html lists every locale in lang/index.json with no coverage filter, so a reader can select Burmese today and land on gap markers.",
    "evidence": "lang/index.json:my = {keys: 558, tot: 1053, done: 556, blank: 495, pending: 497}; index.html langCodes() (no coverage threshold) against lang/index.json.",
    "ask": "Two decisions, both the owner's: whether Burmese stays offered in the picker while it is half empty (hiding a locale changes what he sees, so a lane must not do it), and whether it is finished by the fleet fill or dropped. It is on the fleet fill list."
+  },
+  {
+   "id": "ar-surf-labels-agent-written",
+   "locale": "ar",
+   "level": "string",
+   "found": "2026-12-22",
+   "problem": "Three ORBIT surface labels in lang/ar.json were written by the language lane itself, not by a native reader: surf_web 'إصدار الويب' (Web build), surf_sim 'المحاكي' (Simulator) and surf_android 'حزمة أندرويد' (Android package). They are ordinary technical Arabic and the pack's own vocabulary was followed (its ab_build and download_the_new_build both use إصدار for a build), but a lane's own Arabic is not a native review, and these are the labels on the row the owner picks a build target from.",
+   "evidence": "lang/ar.json surf_web, surf_sim, surf_android, written 2026-12-22 in the commit that added the three keys to lang/en.json; tools/lang-gaps-baseline.json no longer lists them for ar.",
+   "ask": "Read the three words as they sit in the row and confirm or replace them. The question is only whether إصدار الويب / المحاكي / حزمة أندرويد are what he would call those three targets; if not, his word wins and the pack is edited to it."
   }
  ]
 }

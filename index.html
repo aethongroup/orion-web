@@ -85,7 +85,7 @@ try{d.setAttribute('data-tbfloat',String((st&&st.tbfloat)===0?'0':'1'))}catch(e)
  }();
  /* TWO KEYS, AND NEITHER MAY BE USED FOR THE OTHER. data-ui is the shell's LAYOUT key: fifteen rules
     under html[data-ui="mix"] position and size the dock, and the system values select a different
-    desktop entirely (html[data-ui="linux"] #mdock{display:none}). data-face is the FACE: which system's
+    desktop entirely (:is(html[data-ui="linux"],html[data-face="linux"]) #mdock{display:none}). data-face is the FACE: which system's
     icons the shell draws. Repointing data-ui at a face is how the mix layout was retired for every
     visitor on 18 Dec and the dock measured zero at all 13 sizes. */
  d.setAttribute('data-ui',/^(layers|float|mix)$/.test(_ui)?_ui:'mix');
@@ -1897,8 +1897,8 @@ body.wx11 .win .wb>.fm{flex:1 1 auto;min-height:0;height:auto}
    The faces that declare a caption are named here, beside the hide, so a new face either joins this list or
    does not have one - and nobody has to re-enable anything in a sheet they cannot see. */
 body.wx11 .win .tb{display:none}
-html[data-ui="macos"] body.wx11 .win .tb,
-html[data-ui="linux"] body.wx11 .win .tb{display:flex!important}
+:is(html[data-ui="macos"],html[data-face="macos"]) body.wx11 .win .tb,
+:is(html[data-ui="linux"],html[data-face="linux"]) body.wx11 .win .tb{display:flex!important}
 body.wx11 .win.hasfr .pfr{top:0;height:100%}
 body.wx11 .win.hasfr .pload{inset:0}
 /* THE FALLBACK, AND WHY IT EXISTS. An app that does not draw its own controls yet (FORGE and CORTEX have
@@ -5976,7 +5976,7 @@ function renderFiles(w){
  /* Windows names its storage, and both rows are real: C: is this same tree measured in bytes, and Program
     Files is the programs the shell actually has, opened from the same registry the launcher uses. The paths
     behind them do not change with the pick - only the name the system gives them. */
- const isWin=document.documentElement.getAttribute('data-ui')==='windows';
+ const isWin=faceOf()==='windows';
  const winPath=p=>isWin?('C:\\Users\\'+String((S.user&&S.user.name)||'guest')+String(p).slice(home().length)).replace(/\//g,'\\'):p;
  if(st.apps){b.innerHTML='<div class="fm"><div class="apphdr"><button class="btn sm" id="pkb">'+esc(t('back'))+'</button><span class="path">'+esc(isWin?'C:\\Program Files':'/usr/share/orion/apps.d')+'</span></div><div style="flex:1;overflow:auto" id="fl">'+APPS.map(id=>'<button class="frow" data-app="'+id+'"><span class="fico" style="color:var(--ac2)">'+appIcon(id)+'</span><span class="nm">'+esc(t((APPDEF[id]&&APPDEF[id].k)||id))+'</span></button>').join('')+'</div></div>';
   $('#pkb',b).onclick=()=>{st.apps=false;renderFiles(w)};
@@ -6504,13 +6504,22 @@ try{const B=bounds();(window.WINS||[]).forEach(function(w){if(w.max){w.y=winTopM
    write from inside the shell's own render put the mutation back through the observer that called the render,
    and the page stopped answering when Files was opened under macOS - the loop was mine. Deferring it means the
    worst case is one extra paint, not a hang. */
+/* THE FACE IS THE SYSTEM; data-ui IS THE LAYOUT. Every menu, clock and window decision below used to read
+   data-ui for a system name, and since the 18 Dec split data-ui only ever holds layers|float|mix - so all of it
+   was dead: the macOS strip drew a title where its menus belong, Windows kept its menus out of its own window,
+   Android never got its overflow button, and Files named its storage /home/guest on a Windows face. This is the
+   one reader for the face: data-face first, and a legacy data-ui system value only while a page still carries it. */
+function faceOf(){try{var h=document.documentElement,f=String(h.getAttribute('data-face')||''),u=String(h.getAttribute('data-ui')||'');
+ if(/^(windows|macos|linux|android)$/.test(f))return f;
+ if(/^(windows|macos|linux|android)$/.test(u))return u;
+ return ''}catch(e){return ''}}
 function uiMenuLift(){
  /* Only when the inputs changed. Scheduling on every call meant a 0ms timeout that re-entered whenever
     anything in the shell re-rendered, and under macOS that measured 1,635 mutations in 1.5s against 118 with
     the lift stubbed out - the loop was this scheduler. The key is the whole input: the interface, the focused
     window and the menus it publishes. */
  var m=(focused&&focused.menuModel)||[];
- var key=document.documentElement.getAttribute('data-ui')+'|'+(focused?focused.id:'-')+'|'+m.map(function(g){return g.k}).join(',');
+ var key=faceOf()+'|'+document.documentElement.getAttribute('data-ui')+'|'+(focused?focused.id:'-')+'|'+m.map(function(g){return g.k}).join(',');
  if(key===uiMenuLift.k&&!uiMenuLift.dirty)return;
  uiMenuLift.k=key;uiMenuLift.dirty=0;
  if(uiMenuLift.t)return;uiMenuLift.t=setTimeout(function(){uiMenuLift.t=0;uiMenuLiftNow()},0)}
@@ -6531,6 +6540,7 @@ function uiMenuLiftNow(){
   uiMenuLift.k='';uiMenuLift.dirty=1;
  }
  var ui=document.documentElement.getAttribute('data-ui');
+ var fc=faceOf();
  /* Floating has no fixed strip: the pill sits over the focused window and moves with it. It is positioned
     here because this is the one place the shell already runs when the focused window changes. */
  if(ui==='float'){try{var fe=focused&&focused.el;var cx=fe?(fe.offsetLeft+fe.offsetWidth/2):(window.innerWidth/2);document.documentElement.style.setProperty('--pill-l',Math.round(cx)+'px')}catch(e0){}}
@@ -6540,10 +6550,10 @@ function uiMenuLiftNow(){
     here is conditional now - the loop was mine, not the driver's. */
  /* The four ORBIT looks and Android keep no menus: the three systems that have a menu bar are macOS, Windows
     and GNOME, and each puts it somewhere different. */
- if(!(ui==='macos'||ui==='windows'||ui==='linux')||!m.length){if(host.firstChild)host.innerHTML='';if(!host.hidden)host.hidden=true;if(document.documentElement.classList.contains('ui-menuon'))document.documentElement.classList.remove('ui-menuon');return}
+ if(!(fc==='macos'||fc==='windows'||fc==='linux')||!m.length){if(host.firstChild)host.innerHTML='';if(!host.hidden)host.hidden=true;if(document.documentElement.classList.contains('ui-menuon'))document.documentElement.classList.remove('ui-menuon');return}
  /* One control, not two: on a Mac the bold app name IS the menu. Showing the window's title beside a menu
     button of the same name printed "Files  Files" at the leading edge. */
- if(ui==='macos'&&!document.documentElement.classList.contains('ui-menuon'))document.documentElement.classList.add('ui-menuon');
+ if(fc==='macos'&&!document.documentElement.classList.contains('ui-menuon'))document.documentElement.classList.add('ui-menuon');
  host.hidden=false;
  /* The signature is checked BEFORE the write. Checking it after was a bug that cost me two runs: the write
     replaced the buttons, the check then returned early, and the new buttons had no handlers - so the menu
@@ -6560,9 +6570,9 @@ function uiMenuLiftNow(){
     places - so the menu cannot differ between them. */
  try{
   var place=null;
-  if(ui==='macos')place=document.querySelector('.topbar .l');
-  else if(focused&&focused.el)place=ui==='windows'?focused.el.querySelector('.wb'):focused.el.querySelector('.tb');
-  if(place&&host.parentNode!==place)place.insertBefore(host,ui==='windows'?place.firstChild:null);
+  if(fc==='macos')place=document.querySelector('.topbar .l');
+  else if(focused&&focused.el)place=fc==='windows'?focused.el.querySelector('.wb'):focused.el.querySelector('.tb');
+  if(place&&host.parentNode!==place)place.insertBefore(host,fc==='windows'?place.firstChild:null);
  }catch(e3){}
  }finally{uiMenuLift.busy=0}
 }
@@ -6590,8 +6600,7 @@ function openMenuAt(btn,items){
 function uiBars(){
  var tb=document.querySelector('.topbar');if(!tb)return;
  var ck=document.getElementById('tclk'),r=tb.querySelector('.r');if(!ck||!r)return;
- var ui=document.documentElement.getAttribute('data-ui');
- if(ui==='linux'){if(ck.parentNode!==tb)tb.insertBefore(ck,r)}
+ if(faceOf()==='linux'){if(ck.parentNode!==tb)tb.insertBefore(ck,r)}
  else if(ck.parentNode!==r){r.insertBefore(ck,r.querySelector('#tpow')||null)}
  /* The no-window name is drawn by the stylesheet, not written here. Writing #tt from this function fought
     updTitle(), which blanks it whenever nothing is focused: the two writers took turns, every write was a
@@ -9024,12 +9033,12 @@ function winShdrEnsure(w){try{
     its right end. So the bar goes into the existing header, after the controls and before the name, and
     nothing above the header moves. Elements inside the header are the header's, so the controls sit over
     the strip rather than over a second row. */
- var ui=document.documentElement.getAttribute('data-ui');
+ var fc0=faceOf();
  /* THE LOOK DECIDES, NOT THE FACE. The wx11 look is what makes a window's header its caption strip, and the
     gate turns that look on under the default face ("mix"), where no face name would have matched. Android is
     the one exception: its app bar is rebuilt by the app on every render, so the menu stays in a row the
     shell owns there. */
- var wx=document.body.classList.contains('wx11')&&ui!=='android';
+ var wx=document.body.classList.contains('wx11')&&fc0!=='android';
  if(wx){
   /* THE HEADER THAT IS SHOWING IS THE ONE THAT GETS THE MENU. On the wx11 look the app's own header is
      folded away and the window's strip is .whdr (or .tb), so picking .apphdr by name put the menu into a
@@ -9248,7 +9257,7 @@ function winMenuBuild(w,host){try{
     opaque on purpose, clamped inside the window, closes on Escape and on an outside click. */
  /* A PHONE HAS NO MENU BAR. Android gets one overflow button in its app bar carrying every item the window
     publishes, which is where Material puts New folder / New file / Import once the header buttons are gone. */
- if(document.documentElement.getAttribute('data-ui')==='android'){
+ if(faceOf()==='android'){
   var all=[];menus.forEach(function(m){m.items.forEach(function(it){all.push(it)})});
   var ov=document.createElement('button');ov.type='button';ov.className='wmbtn aovf';ov.textContent='\u22EE';
   ov.setAttribute('aria-label','More');
@@ -9278,6 +9287,16 @@ function winMenuBuild(w,host){try{
    openMenuAt(b,m.items.map(function(it){return [it.label,function(){
     try{if(it.run)it.run();else if(it.el)it.el.click()}catch(er){}}]}))};
   wrap.appendChild(b);bar.appendChild(wrap)});
+ /* A MAC PUTS ITS MENUS IN THE STRIP AT THE TOP OF THE SCREEN, NOT IN THE WINDOW. The frame showed File/Help
+    inside the window directly under an app name the top strip already carries, which is the one place a Mac
+    never puts it and the one place it was missing. The row moves there instead. */
+ /* ONE STRIP ROW, NOT ONE PER RENDER. This row is rebuilt on every render, and the duplicate check that used
+    to hold it back asks the window header - where the row no longer lives once it moves to the strip, so the
+    first version printed File Help six times across the top of the screen. The strip is cleared first. */
+ try{var olds=document.querySelectorAll('.topbar .l .wmb');
+  for(var oi=0;oi<olds.length;oi++)olds[oi].remove()}catch(e4){}
+ if(faceOf()==='macos'){var tstrip=document.querySelector('.topbar .l');
+  if(tstrip){tstrip.appendChild(bar);return true}}
  hdr.appendChild(bar);
  return true
 }catch(e){return false}}
@@ -13848,78 +13867,78 @@ html[data-ui="float"]{--ly-rim:transparent;--ly-shade:transparent;--ly-band:none
 html[data-ui="mix"] #mdock{background:var(--ly-band,linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.018) 62%,rgba(255,255,255,0))),var(--glass2)}
 
 /* ---- Windows: square frames, caption controls at the trailing edge, title at the leading edge ---- */
-html[data-ui="windows"] .win{border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.42)}
-html[data-ui="windows"] .tb,html[data-ui="windows"] .sh{height:32px;min-height:32px;padding-inline:10px 0;gap:8px}
-html[data-ui="windows"] .dots{order:99;margin-inline-start:auto;gap:0;align-self:stretch}
-html[data-ui="windows"] .dot{width:46px;height:32px;border-radius:0;background:none!important;box-shadow:none;order:0;color:var(--tx)}
-html[data-ui="windows"] .dot.m{order:1}html[data-ui="windows"] .dot.x{order:2}html[data-ui="windows"] .dot.c{order:3}
-html[data-ui="windows"] .dot::after{content:'';position:absolute;inset:0;background:none;border-radius:0;box-shadow:none}
-html[data-ui="windows"] .dot::before{content:'';position:absolute;inset:0}
-html[data-ui="windows"] .dot.m::after{content:'\2013'!important;display:grid!important;place-items:center;font:500 15px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
-html[data-ui="windows"] .dot.x::after{content:'\25A1'!important;display:grid!important;place-items:center;font:500 13px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
-html[data-ui="windows"] .dot.c::after{content:'\2715'!important;display:grid!important;place-items:center;font:500 14px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
-html[data-ui="windows"] .dot:hover{background:var(--chip-bg)!important}
-html[data-ui="windows"] .dot.c:hover{background:var(--bad)!important;color:#fff}
+:is(html[data-ui="windows"],html[data-face="windows"]) .win{border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.42)}
+:is(html[data-ui="windows"],html[data-face="windows"]) .tb,:is(html[data-ui="windows"],html[data-face="windows"]) .sh{height:32px;min-height:32px;padding-inline:10px 0;gap:8px}
+:is(html[data-ui="windows"],html[data-face="windows"]) .dots{order:99;margin-inline-start:auto;gap:0;align-self:stretch}
+:is(html[data-ui="windows"],html[data-face="windows"]) .dot{width:46px;height:32px;border-radius:0;background:none!important;box-shadow:none;order:0;color:var(--tx)}
+:is(html[data-ui="windows"],html[data-face="windows"]) .dot.m{order:1}:is(html[data-ui="windows"],html[data-face="windows"]) .dot.x{order:2}:is(html[data-ui="windows"],html[data-face="windows"]) .dot.c{order:3}
+:is(html[data-ui="windows"],html[data-face="windows"]) .dot::after{content:'';position:absolute;inset:0;background:none;border-radius:0;box-shadow:none}
+:is(html[data-ui="windows"],html[data-face="windows"]) .dot::before{content:'';position:absolute;inset:0}
+:is(html[data-ui="windows"],html[data-face="windows"]) .dot.m::after{content:'\2013'!important;display:grid!important;place-items:center;font:500 15px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
+:is(html[data-ui="windows"],html[data-face="windows"]) .dot.x::after{content:'\25A1'!important;display:grid!important;place-items:center;font:500 13px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
+:is(html[data-ui="windows"],html[data-face="windows"]) .dot.c::after{content:'\2715'!important;display:grid!important;place-items:center;font:500 14px/1 system-ui,sans-serif;color:var(--tx);opacity:.92}
+:is(html[data-ui="windows"],html[data-face="windows"]) .dot:hover{background:var(--chip-bg)!important}
+:is(html[data-ui="windows"],html[data-face="windows"]) .dot.c:hover{background:var(--bad)!important;color:#fff}
 /* A Windows desktop is a full-width taskbar on the bottom edge with the start control inside it -
    not a floating pill in the middle, and not our search bar pinned to the top. The dock is his, and it
    stays for the ORBIT looks; under Windows it goes, because the pick is meant to change everything. */
-html[data-ui="windows"] .topbar{display:none}
-html[data-ui="windows"] .widget,html[data-ui="windows"] #mxw,html[data-ui="windows"] .mxw{display:none}
+:is(html[data-ui="windows"],html[data-face="windows"]) .topbar{display:none}
+:is(html[data-ui="windows"],html[data-face="windows"]) .widget,:is(html[data-ui="windows"],html[data-face="windows"]) #mxw,:is(html[data-ui="windows"],html[data-face="windows"]) .mxw{display:none}
 /* The bar was 48px tall and its tiles are 56: the tiles stood 4px proud of the bar at both ends and the
    screen edge cut the bottom 4px off every icon. The bar is measured against its own contents now. */
-html[data-ui="windows"] #mdock{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;bottom:0!important;margin:0!important;transform:none!important;border-radius:0!important;border:0;border-top:1px solid var(--line);background:var(--bg2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-start;gap:2px;padding:4px 6px;height:64px;min-height:64px;align-items:center}
+:is(html[data-ui="windows"],html[data-face="windows"]) #mdock{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;bottom:0!important;margin:0!important;transform:none!important;border-radius:0!important;border:0;border-top:1px solid var(--line);background:var(--bg2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-start;gap:2px;padding:4px 6px;height:64px;min-height:64px;align-items:center}
 /* HIS PICK: the small floating bar in the middle, not a bar welded to the bottom edge.
    data-tbfloat="1" is what the system opens with; "0" keeps the full-width bar. */
 /* Measured 2026-12-21: this rule set left:50% and then inset-inline:auto, which resets the
    inline axis and left the dock at left:0 with translateX(-50%) - half of it off the left edge of
    the desktop, visible as a white pill in the corner. The declaration is gone; the dock centres. */
 html[data-tbfloat="1"] #mdock{left:50%!important;right:auto!important;width:auto!important;max-width:min(94vw,720px)!important;bottom:14px!important;margin:0!important;transform:translateX(-50%)!important;top:auto!important;border-radius:20px!important;border:1px solid var(--line)!important;background:var(--glass2)!important;box-shadow:0 18px 44px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);height:auto!important;min-height:56px!important;justify-content:center!important;gap:4px!important;padding:6px 10px!important}
-html[data-ui="windows"] #mdock .mdk{border-radius:4px;padding:4px}
-html[data-ui="windows"] #mdock .mdk[data-s=launcher]{order:-1}
-html[data-ui="windows"] #mdock .msep2,html[data-ui="windows"] #mdock .msep{background:var(--line)}
+:is(html[data-ui="windows"],html[data-face="windows"]) #mdock .mdk{border-radius:4px;padding:4px}
+:is(html[data-ui="windows"],html[data-face="windows"]) #mdock .mdk[data-s=launcher]{order:-1}
+:is(html[data-ui="windows"],html[data-face="windows"]) #mdock .msep2,:is(html[data-ui="windows"],html[data-face="windows"]) #mdock .msep{background:var(--line)}
 
 /* ---- macOS: traffic lights at the leading edge, title centred, taller band ---- */
-html[data-ui="macos"] .win{border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-html[data-ui="macos"] .tb,html[data-ui="macos"] .sh{position:relative;height:40px;min-height:40px;justify-content:center}
-html[data-ui="macos"] .dots{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%)}
-html[data-ui="macos"] .dot{width:12px;height:12px}
-html[data-ui="macos"] .dot::after{display:none}
-html[data-ui="macos"] .tb:hover .dot::after{display:grid;place-items:center;inset:0;background:none;font:700 8px/1 system-ui,sans-serif;color:rgba(0,0,0,.55)}
-html[data-ui="macos"] .tb:hover .dot.c::after{content:'\2715'}
-html[data-ui="macos"] .tb:hover .dot.m::after{content:'\2013'}
-html[data-ui="macos"] .tb:hover .dot.x::after{content:'\25A1'}
-html[data-ui="macos"] .tb .tt{text-align:center}
+:is(html[data-ui="macos"],html[data-face="macos"]) .win{border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+:is(html[data-ui="macos"],html[data-face="macos"]) .tb,:is(html[data-ui="macos"],html[data-face="macos"]) .sh{position:relative;height:40px;min-height:40px;justify-content:center}
+:is(html[data-ui="macos"],html[data-face="macos"]) .dots{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%)}
+:is(html[data-ui="macos"],html[data-face="macos"]) .dot{width:12px;height:12px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .dot::after{display:none}
+:is(html[data-ui="macos"],html[data-face="macos"]) .tb:hover .dot::after{display:grid;place-items:center;inset:0;background:none;font:700 8px/1 system-ui,sans-serif;color:rgba(0,0,0,.55)}
+:is(html[data-ui="macos"],html[data-face="macos"]) .tb:hover .dot.c::after{content:'\2715'}
+:is(html[data-ui="macos"],html[data-face="macos"]) .tb:hover .dot.m::after{content:'\2013'}
+:is(html[data-ui="macos"],html[data-face="macos"]) .tb:hover .dot.x::after{content:'\25A1'}
+:is(html[data-ui="macos"],html[data-face="macos"]) .tb .tt{text-align:center}
 
 /* ---- Linux: a headerbar with the controls as chips at the trailing edge, centred title ---- */
-html[data-ui="linux"] .win{border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
-html[data-ui="linux"] .tb,html[data-ui="linux"] .sh{position:relative;height:42px;min-height:42px;justify-content:center}
-html[data-ui="linux"] .dots{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);gap:4px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .win{border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+:is(html[data-ui="linux"],html[data-face="linux"]) .tb,:is(html[data-ui="linux"],html[data-face="linux"]) .sh{position:relative;height:42px;min-height:42px;justify-content:center}
+:is(html[data-ui="linux"],html[data-face="linux"]) .dots{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);gap:4px}
 /* KDE and GNOME both put close last, at the trailing edge. Our DOM order is close, min, max, so the
    controls have to be re-ordered or the headerbar reads backwards to anyone who uses Linux. */
-html[data-ui="linux"] .dot.m{order:1}html[data-ui="linux"] .dot.x{order:2}html[data-ui="linux"] .dot.c{order:3}
-html[data-ui="linux"] .dot{width:22px;height:22px;background:var(--chip-bg)!important;box-shadow:inset 0 0 0 1px var(--chip-line);color:var(--tx)}
-html[data-ui="linux"] .dot::after{content:'';display:grid;place-items:center;inset:0;background:none;font:400 11px/1 system-ui,sans-serif}
-html[data-ui="linux"] .dot.m::after{content:'\2013'!important;display:grid!important;place-items:center;color:var(--tx)}
-html[data-ui="linux"] .dot.x::after{content:'\25A1'!important;display:grid!important;place-items:center;color:var(--tx)}
-html[data-ui="linux"] .dot.c::after{content:'\2715'!important;display:grid!important;place-items:center;color:var(--tx)}
-html[data-ui="linux"] .tb .tt{text-align:center;font-weight:600}
+:is(html[data-ui="linux"],html[data-face="linux"]) .dot.m{order:1}:is(html[data-ui="linux"],html[data-face="linux"]) .dot.x{order:2}:is(html[data-ui="linux"],html[data-face="linux"]) .dot.c{order:3}
+:is(html[data-ui="linux"],html[data-face="linux"]) .dot{width:22px;height:22px;background:var(--chip-bg)!important;box-shadow:inset 0 0 0 1px var(--chip-line);color:var(--tx)}
+:is(html[data-ui="linux"],html[data-face="linux"]) .dot::after{content:'';display:grid;place-items:center;inset:0;background:none;font:400 11px/1 system-ui,sans-serif}
+:is(html[data-ui="linux"],html[data-face="linux"]) .dot.m::after{content:'\2013'!important;display:grid!important;place-items:center;color:var(--tx)}
+:is(html[data-ui="linux"],html[data-face="linux"]) .dot.x::after{content:'\25A1'!important;display:grid!important;place-items:center;color:var(--tx)}
+:is(html[data-ui="linux"],html[data-face="linux"]) .dot.c::after{content:'\2715'!important;display:grid!important;place-items:center;color:var(--tx)}
+:is(html[data-ui="linux"],html[data-face="linux"]) .tb .tt{text-align:center;font-weight:600}
 
 /* ---- Android: no desktop chrome. A window is the screen, the back control is the only control,
         and the dock becomes the system's bottom bar ---- */
-html[data-ui="android"] .win{inset:0!important;width:100%!important;height:100%!important;max-width:none;max-height:none;border-radius:0;border:0;box-shadow:none}
-html[data-ui="android"] .tb,html[data-ui="android"] .sh{height:36px;min-height:36px;padding-inline:2px 0}
-html[data-ui="android"] .dots .dot.m,html[data-ui="android"] .dots .dot.x{display:none}
+:is(html[data-ui="android"],html[data-face="android"]) .win{inset:0!important;width:100%!important;height:100%!important;max-width:none;max-height:none;border-radius:0;border:0;box-shadow:none}
+:is(html[data-ui="android"],html[data-face="android"]) .tb,:is(html[data-ui="android"],html[data-face="android"]) .sh{height:36px;min-height:36px;padding-inline:2px 0}
+:is(html[data-ui="android"],html[data-face="android"]) .dots .dot.m,:is(html[data-ui="android"],html[data-face="android"]) .dots .dot.x{display:none}
 /* A PHONE HAS NO WINDOW CONTROLS. The shell's cluster sat at [6,6] inside the app bar's own 56px band, where a
    back chevron belongs, so it read as a broken back button (measured 2026-12-21 on the android face: .wctl
    [6,6,62,14], .shdr [0,0,1440,56], .sht "Files" at [52,0]). It is desktop furniture and it goes entirely
    rather than moving, because there is nowhere on a phone for it to go. */
-html[data-ui="android"] .win .wctl{display:none!important}
-html[data-ui="android"] .dot{width:36px;height:36px;border-radius:50%;background:none!important;box-shadow:none;color:var(--tx)}
-html[data-ui="android"] .dot.c::after{content:'\2039'!important;display:grid!important;place-items:center;inset:0;background:none;font:400 22px/1 system-ui,sans-serif;color:var(--tx)}
-html[data-ui="android"] .topbar{display:none}
-html[data-ui="android"] #mdock{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;bottom:0!important;margin:0!important;transform:none!important;border-radius:0!important;border:0;border-top:1px solid var(--line);background:var(--bg2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:space-around;height:64px;min-height:64px;padding:4px;align-items:center}
-html[data-ui="android"] #mdock .mdk{border-radius:999px;padding:4px}
-html[data-ui="android"] #mdock .mdk[data-s=launcher]{order:-1}
+:is(html[data-ui="android"],html[data-face="android"]) .win .wctl{display:none!important}
+:is(html[data-ui="android"],html[data-face="android"]) .dot{width:36px;height:36px;border-radius:50%;background:none!important;box-shadow:none;color:var(--tx)}
+:is(html[data-ui="android"],html[data-face="android"]) .dot.c::after{content:'\2039'!important;display:grid!important;place-items:center;inset:0;background:none;font:400 22px/1 system-ui,sans-serif;color:var(--tx)}
+:is(html[data-ui="android"],html[data-face="android"]) .topbar{display:none}
+:is(html[data-ui="android"],html[data-face="android"]) #mdock{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;bottom:0!important;margin:0!important;transform:none!important;border-radius:0!important;border:0;border-top:1px solid var(--line);background:var(--bg2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:space-around;height:64px;min-height:64px;padding:4px;align-items:center}
+:is(html[data-ui="android"],html[data-face="android"]) #mdock .mdk{border-radius:999px;padding:4px}
+:is(html[data-ui="android"],html[data-face="android"]) #mdock .mdk[data-s=launcher]{order:-1}
 
 /* ---- the pick changes the whole system, not the desktop -------------------------------------------
    He asked for it in his own words: «واللي هختاره يعمل تغيير واختلاف كامل في النظام الواجهة والتاسك بار
@@ -13929,20 +13948,60 @@ html[data-ui="android"] #mdock .mdk[data-s=launcher]{order:-1}
    theme he picked survive all seven. */
 
 /* Windows: dense, square, hairline separators, uppercase section labels, 32px controls */
-html[data-ui="windows"]{--r:4px}
-html[data-ui="windows"] .st3s{border-radius:6px;box-shadow:none}
-html[data-ui="windows"] .st3r{min-height:42px;padding:7px 12px;border-radius:0;border-bottom:1px solid var(--line)}
-html[data-ui="windows"] .st3h{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
-html[data-ui="windows"] .aph{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-html[data-ui="windows"] .apphdr{min-height:40px;border-bottom:1px solid var(--line)}
-html[data-ui="windows"] .btn,html[data-ui="windows"] .tbtn{border-radius:4px;min-height:32px}
-html[data-ui="windows"] .inp{border-radius:4px;min-height:32px}
-html[data-ui="windows"] .ch3,html[data-ui="windows"] .br3,html[data-ui="windows"] .app{border-radius:4px}
-html[data-ui="windows"] .frow{min-height:34px;padding:4px 10px;gap:9px}
+/* THE CONTROL CLUSTER BELONGS INSIDE THE TITLE BAR. Under the mix look .dots is positioned against the
+   window rather than the bar, so on the macOS and Linux faces it painted 35px above the caption as a dark
+   floating pill carrying a second set of controls outside the window - measured on the 1356x847 frames at
+   411,70 (532x29) under macOS and 867,71 (76x29) under Linux, against a .tb at y=105. These rules pin it
+   back into the bar it belongs to: in flow at the bar's leading (macOS) or trailing (GNOME) edge, sized to
+   its own dots, with no surface of its own. */
+:is(html[data-ui="macos"],html[data-face="macos"]) .win .tb .dots,
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb .dots{position:absolute!important;top:50%!important;bottom:auto!important;inset-block-start:50%!important;transform:translateY(-50%)!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;z-index:1}
+:is(html[data-ui="macos"],html[data-face="macos"]) .win .tb .dots{inset-inline-start:12px!important;inset-inline-end:auto!important}
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb .dots{inset-inline-end:8px!important;inset-inline-start:auto!important}
+/* THE TITLE NEEDS ROOM BESIDE THE CONTROLS. With the cluster pinned inside the bar the app name printed
+   underneath it - the name is a chip at the bar's trailing end, which is exactly where Adwaita puts the
+   controls. The bar reserves their width so the name stops short of them. */
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb{padding-inline-end:104px!important}
+/* ONE SET OF CONTROLS, NOT TWO. With the shell's cluster pinned inside the bar the app-drawn set that the
+   header also carries printed beside it - the frame showed - [] x at the left and the same three at the
+   right. Adwaita keeps them at the trailing edge, so the app's own set goes under this face and the shell's
+   stays. */
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb .wctl,:is(html[data-ui="linux"],html[data-face="linux"]) .win .sh .wctl{display:none!important}/* .wctl IS A CHILD OF THE WINDOW, NOT OF THE BAR. Hiding it through .tb matched nothing (measured: .wctl at
+   399,39 78x14, a sibling of the 42px .tb), which is why the app-drawn set survived the first attempt. */
+:is(html[data-ui="linux"],html[data-face="linux"]) .win>.wctl{display:none!important}
+/* ONE MENU PER WINDOW, AND CONTROLS THAT LOOK LIVE ON THE BAR THEY SIT ON. The Linux frame carried a
+   hamburger at the leading edge AND a File/Help row under the bar (two menus), and both the hamburger and the
+   window controls were painted with the neutral chip surface, which on the accent bar reads as disabled. The
+   hamburger stays, the row goes, and the controls get the dark surface and white glyphs the bar needs. */
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .wmb{display:none!important}
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb .dots .dot{background:rgba(0,0,0,.34)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)!important}
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb .dots .dot:hover{background:rgba(0,0,0,.5)!important}
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb>.menubar .mbm{background:rgba(0,0,0,.34)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)!important}
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb>.menubar .mbm:hover{background:rgba(0,0,0,.5)!important}
+:is(html[data-ui="macos"],html[data-face="macos"]) .win .wmb{display:none!important}
+:is(html[data-ui="macos"],html[data-face="macos"]) .topbar .l .wmb{display:flex!important;align-items:center;gap:2px;margin-inline-start:8px;height:auto;background:none;border:0}
+:is(html[data-ui="macos"],html[data-face="macos"]) .topbar .l .wmb .wmbtn{border-radius:4px;padding:2px 8px;background:none;color:var(--tx);font:500 12px/1.4 system-ui,sans-serif}
+:is(html[data-ui="macos"],html[data-face="macos"]) .topbar .l .wmb .wmbtn:hover{background:var(--chip-bg)}
+/* THE TITLE SITS IN THE MIDDLE OF A MAC TITLE BAR. The bar was centred as a flex row but the name and its
+   icon were pushed to the trailing edge by an auto margin from the look, so macOS and Linux disagreed about
+   where a title lives. The auto margin goes, the row centres, and the traffic lights stay where they are. */
+:is(html[data-ui="macos"],html[data-face="macos"]) .win .tb{justify-content:center!important}
+:is(html[data-ui="macos"],html[data-face="macos"]) .win .tb .wmk,:is(html[data-ui="macos"],html[data-face="macos"]) .win .tb .tt{margin-inline:0!important;margin-inline-start:0!important;margin-inline-end:0!important}
+:is(html[data-ui="macos"],html[data-face="macos"]) .win .tb .tt{text-align:center!important}
+:is(html[data-ui="windows"],html[data-face="windows"]){--r:4px}
+:is(html[data-ui="windows"],html[data-face="windows"]) .st3s{border-radius:6px;box-shadow:none}
+:is(html[data-ui="windows"],html[data-face="windows"]) .st3r{min-height:42px;padding:7px 12px;border-radius:0;border-bottom:1px solid var(--line)}
+:is(html[data-ui="windows"],html[data-face="windows"]) .st3h{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+:is(html[data-ui="windows"],html[data-face="windows"]) .aph{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+:is(html[data-ui="windows"],html[data-face="windows"]) .apphdr{min-height:40px;border-bottom:1px solid var(--line)}
+:is(html[data-ui="windows"],html[data-face="windows"]) .btn,:is(html[data-ui="windows"],html[data-face="windows"]) .tbtn{border-radius:4px;min-height:32px}
+:is(html[data-ui="windows"],html[data-face="windows"]) .inp{border-radius:4px;min-height:32px}
+:is(html[data-ui="windows"],html[data-face="windows"]) .ch3,:is(html[data-ui="windows"],html[data-face="windows"]) .br3,:is(html[data-ui="windows"],html[data-face="windows"]) .app{border-radius:4px}
+:is(html[data-ui="windows"],html[data-face="windows"]) .frow{min-height:34px;padding:4px 10px;gap:9px}
 /* A drive is a location, not a folder: it sits above the folder list with its own weight, and the hairline
    under it separates what the machine has from what is inside it. */
-html[data-ui="windows"] .frow.drv{min-height:48px;border-bottom:1px solid var(--line)}
-html[data-ui="windows"] .frow.drv .nm b{font-weight:600;letter-spacing:.01em}
+:is(html[data-ui="windows"],html[data-face="windows"]) .frow.drv{min-height:48px;border-bottom:1px solid var(--line)}
+:is(html[data-ui="windows"],html[data-face="windows"]) .frow.drv .nm b{font-weight:600;letter-spacing:.01em}
 /* ---- the three ORBIT looks: three answers to how a desktop holds its surfaces ---------------------
    Measured before this block existed: all three set data-look=2 and differed only in window and dock
    radius, so two of them were the same screen. Each rule below changes where something lives or what it
@@ -14011,94 +14070,94 @@ html[data-ui="mix"] #mdock.shell-bar>.tb-pins>.tb-pin{width:100%;justify-content
 /* The rail shows every pinned app at once, so the bar's expand control has nothing left to expand. */
 html[data-ui="mix"] #mdock.shell-bar>.tb-pins>.tb-pin.more{display:none}
 
-html[data-ui="windows"] .frow .more{width:30px;height:30px;border-radius:4px}
-html[data-ui="windows"] .i-chip,html[data-ui="windows"] .i-tab{border-radius:4px}
+:is(html[data-ui="windows"],html[data-face="windows"]) .frow .more{width:30px;height:30px;border-radius:4px}
+:is(html[data-ui="windows"],html[data-face="windows"]) .i-chip,:is(html[data-ui="windows"],html[data-face="windows"]) .i-tab{border-radius:4px}
 
 /* macOS: inset grouped cards, small-caps labels, 28px controls, very dense lists */
-html[data-ui="macos"]{--r:12px}
-html[data-ui="macos"] .st3s{border-radius:10px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
-html[data-ui="macos"] .st3r{min-height:38px;padding:6px 14px;border-radius:0;border-bottom:1px solid var(--line)}
-html[data-ui="macos"] .st3r:last-child{border-bottom:0}
-html[data-ui="macos"] .st3h{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;color:var(--tx2);padding-inline-start:4px}
-html[data-ui="macos"] .aph{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:none}
-html[data-ui="macos"] .apphdr{min-height:44px}
-html[data-ui="macos"] .btn,html[data-ui="macos"] .tbtn{border-radius:6px;min-height:28px}
-html[data-ui="macos"] .inp{border-radius:6px;min-height:28px}
-html[data-ui="macos"] .ch3,html[data-ui="macos"] .br3,html[data-ui="macos"] .app{border-radius:8px}
-html[data-ui="macos"] .frow{min-height:28px;padding:2px 10px;gap:8px;border-bottom:0}
-html[data-ui="macos"] .frow .more{width:26px;height:26px;border-radius:6px}
-html[data-ui="macos"] .i-chip,html[data-ui="macos"] .i-tab{border-radius:999px}
+:is(html[data-ui="macos"],html[data-face="macos"]){--r:12px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .st3s{border-radius:10px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+:is(html[data-ui="macos"],html[data-face="macos"]) .st3r{min-height:38px;padding:6px 14px;border-radius:0;border-bottom:1px solid var(--line)}
+:is(html[data-ui="macos"],html[data-face="macos"]) .st3r:last-child{border-bottom:0}
+:is(html[data-ui="macos"],html[data-face="macos"]) .st3h{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;color:var(--tx2);padding-inline-start:4px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .aph{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:none}
+:is(html[data-ui="macos"],html[data-face="macos"]) .apphdr{min-height:44px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .btn,:is(html[data-ui="macos"],html[data-face="macos"]) .tbtn{border-radius:6px;min-height:28px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .inp{border-radius:6px;min-height:28px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .ch3,:is(html[data-ui="macos"],html[data-face="macos"]) .br3,:is(html[data-ui="macos"],html[data-face="macos"]) .app{border-radius:8px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .frow{min-height:28px;padding:2px 10px;gap:8px;border-bottom:0}
+:is(html[data-ui="macos"],html[data-face="macos"]) .frow .more{width:26px;height:26px;border-radius:6px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .i-chip,:is(html[data-ui="macos"],html[data-face="macos"]) .i-tab{border-radius:999px}
 
 /* Linux: a flat headerband, hairline rows, an accent pill on the selected rail entry, 32px controls */
-html[data-ui="linux"]{--r:8px}
-html[data-ui="linux"] .st3s{border-radius:8px;background:var(--glass);box-shadow:none}
-html[data-ui="linux"] .st3r{min-height:44px;padding:8px 12px;border-radius:0;border-bottom:1px solid var(--line)}
-html[data-ui="linux"] .st3h{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:0;color:var(--tx2)}
-html[data-ui="linux"] .st3nav .on,html[data-ui="linux"] .st3nav [aria-current]{border-radius:999px}
-html[data-ui="linux"] .aph{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:0}
-html[data-ui="linux"] .apphdr{min-height:44px;border-bottom:1px solid var(--line)}
-html[data-ui="linux"] .btn,html[data-ui="linux"] .tbtn{border-radius:6px;min-height:32px}
-html[data-ui="linux"] .inp{border-radius:6px;min-height:32px}
-html[data-ui="linux"] .ch3,html[data-ui="linux"] .br3,html[data-ui="linux"] .app{border-radius:6px}
-html[data-ui="linux"] .frow{min-height:36px;padding:5px 11px;gap:10px}
-html[data-ui="linux"] .frow .more{width:32px;height:32px;border-radius:6px}
-html[data-ui="linux"] .i-chip,html[data-ui="linux"] .i-tab{border-radius:999px}
+:is(html[data-ui="linux"],html[data-face="linux"]){--r:8px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .st3s{border-radius:8px;background:var(--glass);box-shadow:none}
+:is(html[data-ui="linux"],html[data-face="linux"]) .st3r{min-height:44px;padding:8px 12px;border-radius:0;border-bottom:1px solid var(--line)}
+:is(html[data-ui="linux"],html[data-face="linux"]) .st3h{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:0;color:var(--tx2)}
+:is(html[data-ui="linux"],html[data-face="linux"]) .st3nav .on,:is(html[data-ui="linux"],html[data-face="linux"]) .st3nav [aria-current]{border-radius:999px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .aph{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:0}
+:is(html[data-ui="linux"],html[data-face="linux"]) .apphdr{min-height:44px;border-bottom:1px solid var(--line)}
+:is(html[data-ui="linux"],html[data-face="linux"]) .btn,:is(html[data-ui="linux"],html[data-face="linux"]) .tbtn{border-radius:6px;min-height:32px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .inp{border-radius:6px;min-height:32px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .ch3,:is(html[data-ui="linux"],html[data-face="linux"]) .br3,:is(html[data-ui="linux"],html[data-face="linux"]) .app{border-radius:6px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .frow{min-height:36px;padding:5px 11px;gap:10px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .frow .more{width:32px;height:32px;border-radius:6px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .i-chip,:is(html[data-ui="linux"],html[data-face="linux"]) .i-tab{border-radius:999px}
 
 /* Android: full-bleed, touch-sized rows, filled pills, no hairline between rows */
-html[data-ui="android"]{--r:16px}
-html[data-ui="android"] .st3s{border-radius:16px;background:var(--glass);box-shadow:none}
-html[data-ui="android"] .st3r{min-height:56px;padding:12px 16px;border-radius:0;border-bottom:0}
-html[data-ui="android"] .st3h{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.02em;color:var(--tx2)}
-html[data-ui="android"] .aph{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.02em}
-html[data-ui="android"] .apphdr{min-height:56px}
-html[data-ui="android"] .btn,html[data-ui="android"] .tbtn{border-radius:999px;min-height:40px;padding-inline:18px}
-html[data-ui="android"] .inp{border-radius:12px;min-height:44px}
-html[data-ui="android"] .ch3,html[data-ui="android"] .br3,html[data-ui="android"] .app{border-radius:999px}
-html[data-ui="android"] .frow{min-height:64px;padding:10px 16px;gap:14px;border-bottom:0}
-html[data-ui="android"] .frow .more{width:40px;height:40px;border-radius:999px}
+:is(html[data-ui="android"],html[data-face="android"]){--r:16px}
+:is(html[data-ui="android"],html[data-face="android"]) .st3s{border-radius:16px;background:var(--glass);box-shadow:none}
+:is(html[data-ui="android"],html[data-face="android"]) .st3r{min-height:56px;padding:12px 16px;border-radius:0;border-bottom:0}
+:is(html[data-ui="android"],html[data-face="android"]) .st3h{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.02em;color:var(--tx2)}
+:is(html[data-ui="android"],html[data-face="android"]) .aph{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.02em}
+:is(html[data-ui="android"],html[data-face="android"]) .apphdr{min-height:56px}
+:is(html[data-ui="android"],html[data-face="android"]) .btn,:is(html[data-ui="android"],html[data-face="android"]) .tbtn{border-radius:999px;min-height:40px;padding-inline:18px}
+:is(html[data-ui="android"],html[data-face="android"]) .inp{border-radius:12px;min-height:44px}
+:is(html[data-ui="android"],html[data-face="android"]) .ch3,:is(html[data-ui="android"],html[data-face="android"]) .br3,:is(html[data-ui="android"],html[data-face="android"]) .app{border-radius:999px}
+:is(html[data-ui="android"],html[data-face="android"]) .frow{min-height:64px;padding:10px 16px;gap:14px;border-bottom:0}
+:is(html[data-ui="android"],html[data-face="android"]) .frow .more{width:40px;height:40px;border-radius:999px}
 /* THE APP BAR IS THE SHELL'S HEADER ROW ON THIS FACE. Material's is 56px with the title at the leading edge
    and one overflow at the trailing edge; the row of buttons that used to sit at the far right of the path row
    (two plus boxes and a stranded Import, 1440px away from the path they belonged to) is gone, and their
    actions are in the overflow. */
-html[data-ui="android"] .win .shdr{height:56px!important;min-height:56px!important;max-height:56px!important;
+:is(html[data-ui="android"],html[data-face="android"]) .win .shdr{height:56px!important;min-height:56px!important;max-height:56px!important;
  padding:0 4px 0 52px!important;position:relative!important;background:var(--bg2)!important;
  border-bottom:1px solid var(--line)!important}
-html[data-ui="android"] .win .shdr .sht{position:static!important;margin:0!important;text-align:start!important;
+:is(html[data-ui="android"],html[data-face="android"]) .win .shdr .sht{position:static!important;margin:0!important;text-align:start!important;
  font:600 20px/56px system-ui,sans-serif!important;color:var(--tx)!important;pointer-events:auto!important}
-html[data-ui="android"] .win .shdr .wmb{margin-inline-start:auto!important;height:56px!important;display:flex!important;align-items:center!important}
-html[data-ui="android"] .win .shdr .wmbtn{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;
+:is(html[data-ui="android"],html[data-face="android"]) .win .shdr .wmb{margin-inline-start:auto!important;height:56px!important;display:flex!important;align-items:center!important}
+:is(html[data-ui="android"],html[data-face="android"]) .win .shdr .wmbtn{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;
  border-radius:50%!important;font:400 20px/1 system-ui,sans-serif!important;color:var(--tx)!important;background:none!important}
-html[data-ui="android"] .win .shdr .wmbtn:hover{background:rgba(255,255,255,.10)!important}
-html[data-ui="android"] .win .apphdr #fnf,
-html[data-ui="android"] .win .apphdr #fnt,
-html[data-ui="android"] .win .apphdr #fim{display:none!important}
+:is(html[data-ui="android"],html[data-face="android"]) .win .shdr .wmbtn:hover{background:rgba(255,255,255,.10)!important}
+:is(html[data-ui="android"],html[data-face="android"]) .win .apphdr #fnf,
+:is(html[data-ui="android"],html[data-face="android"]) .win .apphdr #fnt,
+:is(html[data-ui="android"],html[data-face="android"]) .win .apphdr #fim{display:none!important}
 /* the title leads and the overflow trails, in that order, whatever order the row was built in */
-html[data-ui="android"] .win .shdr .sht{order:-1!important}
-html[data-ui="android"] .win .shdr .wmb{order:1!important}
+:is(html[data-ui="android"],html[data-face="android"]) .win .shdr .sht{order:-1!important}
+:is(html[data-ui="android"],html[data-face="android"]) .win .shdr .wmb{order:1!important}
 /* A PHONE HAS NO MINIMISE OR MAXIMISE. The cluster carried all three dots; the rule that hides two of them
    asked for a .dots ancestor and this cluster is .wctl, so the two sat in the app bar as stray circles. */
-html[data-ui="android"] .win .wctl .dot.m,
-html[data-ui="android"] .win .wctl .dot.x{display:none!important}
-html[data-ui="android"] .win .wctl{top:6px!important;inset-inline-start:6px!important}
-html[data-ui="android"] .win .wctl .dot.c{
+:is(html[data-ui="android"],html[data-face="android"]) .win .wctl .dot.m,
+:is(html[data-ui="android"],html[data-face="android"]) .win .wctl .dot.x{display:none!important}
+:is(html[data-ui="android"],html[data-face="android"]) .win .wctl{top:6px!important;inset-inline-start:6px!important}
+:is(html[data-ui="android"],html[data-face="android"]) .win .wctl .dot.c{
  width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;
  background:none!important;box-shadow:none!important;border:0!important;display:grid!important;place-items:center!important}
-html[data-ui="android"] .win .wctl .dot.c::after{font:400 24px/1 system-ui,sans-serif!important;color:var(--tx)!important;background:none!important}
+:is(html[data-ui="android"],html[data-face="android"]) .win .wctl .dot.c::after{font:400 24px/1 system-ui,sans-serif!important;color:var(--tx)!important;background:none!important}
 /* THE BOTTOM OF AN ANDROID SCREEN IS A NAVIGATION BAR, NOT A TASKBAR. The dock under an open app carried the
    launcher, the running apps, a globe, a battery reading and the clock - a desktop taskbar in the most
    visible place on a phone. Under an app the dock is gone and three navigation buttons take its place: back,
    home, apps. The app's surface stops above them rather than running under them. */
-html[data-ui="android"] .anav{display:flex!important}
-html[data-ui="android"] body:has(.win) #mdock{display:none!important}
-html[data-ui="android"] .win{inset:0 0 48px 0!important}
-html[data-ui="android"] .tbstat{display:none!important}
+:is(html[data-ui="android"],html[data-face="android"]) .anav{display:flex!important}
+:is(html[data-ui="android"],html[data-face="android"]) body:has(.win) #mdock{display:none!important}
+:is(html[data-ui="android"],html[data-face="android"]) .win{inset:0 0 48px 0!important}
+:is(html[data-ui="android"],html[data-face="android"]) .tbstat{display:none!important}
 /* the home screen's row of apps sits above the navigation bar, not behind it */
-html[data-ui="android"] #mdock{bottom:56px!important}
-html[data-ui="android"] .i-chip,html[data-ui="android"] .i-tab{border-radius:999px}
+:is(html[data-ui="android"],html[data-face="android"]) #mdock{bottom:56px!important}
+:is(html[data-ui="android"],html[data-face="android"]) .i-chip,:is(html[data-ui="android"],html[data-face="android"]) .i-tab{border-radius:999px}
 /* Hiding the nav left its 236px column standing with nothing in it but the search box, which reads as a
    screen that failed to load. The categories are listed on this interface like the other six; the pane
    beside them is what Android keeps full-bleed. */
-html[data-ui="android"] .st3nav{display:flex}
+:is(html[data-ui="android"],html[data-face="android"]) .st3nav{display:flex}
 
 /* The status cluster: battery, the connection kind and its state, at the trailing edge of whichever bar the
    interface uses. Hidden where the system keeps those readings somewhere else, so nothing is shown twice. */
@@ -14106,9 +14165,9 @@ html[data-ui="android"] .st3nav{display:flex}
 .tbstat .stt{display:flex;align-items:center;line-height:1}
 .tbstat .stt.off{opacity:.6}
 .tbstat .stt.unk{opacity:.6}
-html[data-ui="macos"] .tbstat,html[data-ui="linux"] .tbstat,html[data-ui="layers"] .tbstat,html[data-ui="float"] .tbstat,html[data-ui="mix"] .tbstat{display:none}
-html[data-ui="windows"] #mdock .tbstat{margin-inline-start:auto;border-inline-start:1px solid var(--line);padding-inline-start:10px;height:32px}
-html[data-ui="android"] #mdock .tbstat{margin-inline-start:auto;padding-inline-start:8px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .tbstat,:is(html[data-ui="linux"],html[data-face="linux"]) .tbstat,html[data-ui="layers"] .tbstat,html[data-ui="float"] .tbstat,html[data-ui="mix"] .tbstat{display:none}
+:is(html[data-ui="windows"],html[data-face="windows"]) #mdock .tbstat{margin-inline-start:auto;border-inline-start:1px solid var(--line);padding-inline-start:10px;height:32px}
+:is(html[data-ui="android"],html[data-face="android"]) #mdock .tbstat{margin-inline-start:auto;padding-inline-start:8px}
 
 /* The style grid clipped at 132px, which was two rows of the small chips. The seven tiles are taller than a
    chip, so at that height the second row - the three looks he named - was cut in half and read as missing.
@@ -14116,71 +14175,71 @@ html[data-ui="android"] #mdock .tbstat{margin-inline-start:auto;padding-inline-s
 .apx2 .appresty{max-height:250px}
 @media(max-width:560px){.apx2 .appresty{max-height:none}}
 .tbstat .tclk2{display:none;font:400 12px/1 system-ui,sans-serif;color:var(--tx);white-space:nowrap;padding-inline-end:8px}
-html[data-ui="windows"] .tbstat .tclk2,html[data-ui="android"] .tbstat .tclk2{display:block}
+:is(html[data-ui="windows"],html[data-face="windows"]) .tbstat .tclk2,:is(html[data-ui="android"],html[data-face="android"]) .tbstat .tclk2{display:block}
 .appre.apprui{max-height:none}
 
 /* macOS and Linux keep ORBIT's widget cards and search field in the first pass, which made them read as our
    desktop with their window frame - the thing a pick is supposed to stop being. Neither system puts floating
    cards on the desktop, and neither puts a search field in its top strip: macOS has a menu bar (the focused
    app's name leading, the status cluster and clock trailing) and GNOME has a top bar with the clock centred. */
-html[data-ui="macos"] #mxw,html[data-ui="macos"] .mxw,html[data-ui="macos"] .widget,
-html[data-ui="linux"] #mxw,html[data-ui="linux"] .mxw,html[data-ui="linux"] .widget{display:none}
-html[data-ui="macos"]{--topbar:28px}
-html[data-ui="macos"] .topbar #tbq{display:none}
-html[data-ui="macos"] .topbar{background:var(--glass2);border-bottom:1px solid var(--line);padding-inline:12px}
-html[data-ui="macos"] .topbar .ttl{font:600 12px/1 system-ui,sans-serif;color:var(--tx)}
-html[data-ui="linux"]{--topbar:30px}
-html[data-ui="linux"] .topbar #tbq{display:none}
-html[data-ui="linux"] .topbar{background:var(--bg2);border-bottom:1px solid var(--line);padding-inline:12px}
+:is(html[data-ui="macos"],html[data-face="macos"]) #mxw,:is(html[data-ui="macos"],html[data-face="macos"]) .mxw,:is(html[data-ui="macos"],html[data-face="macos"]) .widget,
+:is(html[data-ui="linux"],html[data-face="linux"]) #mxw,:is(html[data-ui="linux"],html[data-face="linux"]) .mxw,:is(html[data-ui="linux"],html[data-face="linux"]) .widget{display:none}
+:is(html[data-ui="macos"],html[data-face="macos"]){--topbar:28px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .topbar #tbq{display:none}
+:is(html[data-ui="macos"],html[data-face="macos"]) .topbar{background:var(--glass2);border-bottom:1px solid var(--line);padding-inline:12px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .topbar .ttl{font:600 12px/1 system-ui,sans-serif;color:var(--tx)}
+:is(html[data-ui="linux"],html[data-face="linux"]){--topbar:30px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .topbar #tbq{display:none}
+:is(html[data-ui="linux"],html[data-face="linux"]) .topbar{background:var(--bg2);border-bottom:1px solid var(--line);padding-inline:12px}
 /* the top strip's clock exists but is switched off globally; both of these systems put a clock up there */
-html[data-ui="macos"] #tclk,html[data-ui="linux"] #tclk{display:block!important;font:400 12px/1 system-ui,sans-serif;color:var(--tx)}
+:is(html[data-ui="macos"],html[data-face="macos"]) #tclk,:is(html[data-ui="linux"],html[data-face="linux"]) #tclk{display:block!important;font:400 12px/1 system-ui,sans-serif;color:var(--tx)}
 
 /* The strips have to differ in shape, not in tone. macOS: the focused application's name leads, because on a
    Mac the mark lives in the Dock and the leftmost thing on the menu bar is the app you are in. GNOME: the
    clock is centred, with the workspace label leading and the status cluster trailing. */
-html[data-ui="macos"] .topbar #tl{display:none}
-html[data-ui="macos"] .topbar .l{gap:2px}
+:is(html[data-ui="macos"],html[data-face="macos"]) .topbar #tl{display:none}
+:is(html[data-ui="macos"],html[data-face="macos"]) .topbar .l{gap:2px}
 /* The title element in the top strip is display:none by default - it is the launcher's label, not the strip's.
    On a Mac the strip's leading item IS the app's name, so it has to be shown, and shown in bold. */
 /* The shell injects '#tbar #tt{display:none!important}' at runtime; two ids beat one id plus a class even
    when both are important, so this selector carries the id of the strip as well. */
-html[data-ui="macos"] #tbar #tt{display:block!important;font:700 12px/1 system-ui,sans-serif;color:var(--tx)}
-html[data-ui="linux"] .topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-html[data-ui="linux"] .topbar .l{grid-column:1;justify-self:start}
-html[data-ui="linux"] .topbar #tclk{grid-column:2;justify-self:center}
-html[data-ui="linux"] .topbar .r{grid-column:3;justify-self:end}
-html[data-ui="linux"] .topbar #tl{display:none}
-html[data-ui="linux"] .topbar .bname{display:block;font:600 12px/1 system-ui,sans-serif;letter-spacing:.02em;margin-inline-start:0;color:var(--tx)}
-html[data-ui="macos"] .menubar{display:flex;align-items:center;gap:2px;margin-inline-start:10px}
+:is(html[data-ui="macos"],html[data-face="macos"]) #tbar #tt{display:block!important;font:700 12px/1 system-ui,sans-serif;color:var(--tx)}
+:is(html[data-ui="linux"],html[data-face="linux"]) .topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+:is(html[data-ui="linux"],html[data-face="linux"]) .topbar .l{grid-column:1;justify-self:start}
+:is(html[data-ui="linux"],html[data-face="linux"]) .topbar #tclk{grid-column:2;justify-self:center}
+:is(html[data-ui="linux"],html[data-face="linux"]) .topbar .r{grid-column:3;justify-self:end}
+:is(html[data-ui="linux"],html[data-face="linux"]) .topbar #tl{display:none}
+:is(html[data-ui="linux"],html[data-face="linux"]) .topbar .bname{display:block;font:600 12px/1 system-ui,sans-serif;letter-spacing:.02em;margin-inline-start:0;color:var(--tx)}
+:is(html[data-ui="macos"],html[data-face="macos"]) .menubar{display:flex;align-items:center;gap:2px;margin-inline-start:10px}
 .mbm{background:none;border:0;color:var(--tx);font:400 12px/1 system-ui,sans-serif;padding:3px 8px;border-radius:5px;cursor:pointer}
 .mbm:hover{background:var(--chip-bg)}
-html[data-ui="macos"].ui-menuon #tbar #tt{display:none!important}
-html[data-ui="macos"] .menubar .mbm:first-child{font-weight:700}
+:is(html[data-ui="macos"],html[data-face="macos"]).ui-menuon #tbar #tt{display:none!important}
+:is(html[data-ui="macos"],html[data-face="macos"]) .menubar .mbm:first-child{font-weight:700}
 /* In-window placements: Windows puts the menus in a strip under the title bar, GNOME puts one hamburger at
    the trailing edge of the window header. Same buttons, same popover. */
 /* It measured 560x23 at y=218 - present, visible, and read as a stray word below the toolbar. order:-1 puts it
    directly under the title bar where a Windows program keeps its menus, and the label gets an affordance so it
    reads as something to click rather than as a caption. */
-html[data-ui="windows"] .win .wb>.menubar{display:flex;align-items:center;gap:2px;padding:3px 8px;border-bottom:1px solid var(--line);background:var(--bg2);flex:none;order:-1;grid-row:1}
-html[data-ui="windows"] .win .wb>.menubar .mbm:after{content:'\25BE';font-size:8px;opacity:.7;margin-inline-start:6px}
-html[data-ui="windows"] .win .wb>.menubar .mbm:hover{background:var(--chip-bg)}
-html[data-ui="windows"] .win .wb>.menubar .mbm{border-radius:3px;padding:3px 9px}
-html[data-ui="linux"] .win .tb>.menubar{display:flex;align-items:center;margin-inline-start:8px}
-html[data-ui="linux"] .win .tb>.menubar .mbm{width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:6px;background:var(--chip-bg);box-shadow:inset 0 0 0 1px var(--chip-line);font-size:0}
-html[data-ui="linux"] .win .tb>.menubar .mbm:before{content:'\2630';font-size:13px}
+:is(html[data-ui="windows"],html[data-face="windows"]) .win .wb>.menubar{display:flex;align-items:center;gap:2px;padding:3px 8px;border-bottom:1px solid var(--line);background:var(--bg2);flex:none;order:-1;grid-row:1}
+:is(html[data-ui="windows"],html[data-face="windows"]) .win .wb>.menubar .mbm:after{content:'\25BE';font-size:8px;opacity:.7;margin-inline-start:6px}
+:is(html[data-ui="windows"],html[data-face="windows"]) .win .wb>.menubar .mbm:hover{background:var(--chip-bg)}
+:is(html[data-ui="windows"],html[data-face="windows"]) .win .wb>.menubar .mbm{border-radius:3px;padding:3px 9px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb>.menubar{display:flex;align-items:center;margin-inline-start:8px}
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb>.menubar .mbm{width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:6px;background:var(--chip-bg);box-shadow:inset 0 0 0 1px var(--chip-line);font-size:0}
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .tb>.menubar .mbm:before{content:'\2630';font-size:13px}
 /* With no program focused and no menus up, the macOS strip still names the system, the way a Mac names the
    Finder. It is a static label shown by CSS, so an idle frame writes nothing. */
-html[data-ui="macos"] #tbar .bname{display:none}
+:is(html[data-ui="macos"],html[data-face="macos"]) #tbar .bname{display:none}
 /* The focused app's name is the one leading word, and it comes from the window's own title (.ttl), not from a
    fixed ORBIT label: with About focused the strip read "About ORBIT  ORBIT" because the generic label came back
    whenever the app published no menus. The name is never duplicated - when the menu control carries it, the
    plain title steps aside. */
-html[data-ui="macos"] #tbar .ttl{font:700 12px/1 system-ui,sans-serif;letter-spacing:0;margin-inline-start:6px;color:var(--tx)}
-html[data-ui="macos"] #tbar .l:has(#tbarmenu:not([hidden])) .ttl{display:none!important}
+:is(html[data-ui="macos"],html[data-face="macos"]) #tbar .ttl{font:700 12px/1 system-ui,sans-serif;letter-spacing:0;margin-inline-start:6px;color:var(--tx)}
+:is(html[data-ui="macos"],html[data-face="macos"]) #tbar .l:has(#tbarmenu:not([hidden])) .ttl{display:none!important}
 /* The name is hidden while the menu control is up, decided by the DOM itself rather than by a class a script
    has to remember to toggle: :has() reads whether the host is visible. The class-based version left "Files ORBIT"
    on the strip when the two disagreed. */
-html[data-ui="macos"] #tbar .l:has(#tbarmenu:not([hidden])) .bname{display:none!important}
+:is(html[data-ui="macos"],html[data-face="macos"]) #tbar .l:has(#tbarmenu:not([hidden])) .bname{display:none!important}
 </style>
 <style id="inner1">
 /* Files at phone width: five controls and the location shared one row, so the location shrank to
@@ -14594,8 +14653,8 @@ html.light .wmrow{background:rgba(15,23,42,.03)!important;border-bottom-color:rg
 .wmrow .wmb{position:static!important;display:flex!important;align-items:center!important;gap:1px!important;
  overflow:hidden!important;height:22px!important}
 /* the tab strip starts where the menu ends, so the labels never sit on the tab's own title */
-html[data-ui="windows"] .win .wb>.wmb~.wx-tabs,
-html[data-ui="windows"] .win .wb>.wx-tabs{padding-inline-start:86px!important}
+:is(html[data-ui="windows"],html[data-face="windows"]) .win .wb>.wmb~.wx-tabs,
+:is(html[data-ui="windows"],html[data-face="windows"]) .win .wb>.wx-tabs{padding-inline-start:86px!important}
 /* THE WINDOW CONTROLS SIT AT THE CAPTION'S RIGHT END ON THIS FACE. Every other face positioned .wctl - the
    linux rule puts it absolutely at left 0 - and the body keeps that class on every face, so on this one the
    controls were laid out at the caption's left with each button 46x32: a crowded row of marks in the middle
@@ -14603,14 +14662,14 @@ html[data-ui="windows"] .win .wb>.wx-tabs{padding-inline-start:86px!important}
    168px, in a window from x=440 to x=1000. left must be said explicitly here, because the linux rule's left:0
    is what wins otherwise - setting only the end inset moved nothing, which is how this was found.
    The look is the 23:27 frame's: controls at the right end, at a caption button's size. */
-html[data-ui="windows"] .win .wctl{position:absolute!important;left:auto!important;right:8px!important;
+:is(html[data-ui="windows"],html[data-face="windows"]) .win .wctl{position:absolute!important;left:auto!important;right:8px!important;
  top:2px!important;height:22px!important;display:flex!important;align-items:center!important;gap:2px!important;z-index:7!important}
-html[data-ui="windows"] .win .wctl .dot{width:30px!important;min-width:30px!important;height:22px!important;
+:is(html[data-ui="windows"],html[data-face="windows"]) .win .wctl .dot{width:30px!important;min-width:30px!important;height:22px!important;
  border-radius:4px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 /* THE WINDOW'S NAME SITS AT THE CAPTION'S RIGHT END, before the controls: the tab carries it too, and the
    strip states it once the way a title bar does. It takes the room left over between the tabs and the
    controls and gives it back with an ellipsis rather than pushing the controls. */
-html[data-ui="windows"] .win .wx-tabs .wx-name{margin-inline-start:auto!important;flex:0 1 auto!important;
+:is(html[data-ui="windows"],html[data-face="windows"]) .win .wx-tabs .wx-name{margin-inline-start:auto!important;flex:0 1 auto!important;
  align-self:center!important;min-width:0!important;padding-inline:10px 2px!important;font-size:12px!important;line-height:1!important;
  color:rgba(240,240,240,.72)!important;white-space:nowrap!important;overflow:hidden!important;
  text-overflow:ellipsis!important}

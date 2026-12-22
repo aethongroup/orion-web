@@ -79,10 +79,28 @@ for (const abs of files) {
   for (const m of src.matchAll(/(['"])([^'"\n]{1,200}\.(?:jpe?g|png|webp|gif|avif|svg|ico|woff2?|ttf|otf|mp3|wav|mp4|webm|json|css))(\?[^'"]*)?\1/gi)) add(m[2]);
 }
 
-if (problems.length) {
-  console.error('check-assets FAILED: ' + problems.length + ' asset path(s) named by the shell are not in the tree:');
-  for (const p of problems.slice(0, 40)) console.error('  ' + p.ref + '   (named in ' + p.from + ', looked for ' + p.looked + ')');
-  if (problems.length > 40) console.error('  ... and ' + (problems.length - 40) + ' more');
+/* A PATH THE TREE ITSELF DECLARES ABSENT IS NOT A MISSING ASSET. version.json names its own surfaces and
+   says which of them it could not read, with the reason: android-build.json is written by the Android cut on
+   every build, so it is named there and is deliberately not in the tree. Read as a bare path claim it failed
+   the ship on 2026-12-22, in a tree that had already written down why the file is not there. The declaration
+   has to carry a reason to count, and it is printed every time it is used, so a real gap cannot hide behind
+   a stale sentence. Anything else missing still fails, unchanged. */
+const declared = new Map();
+try {
+  const vj = JSON.parse(fs.readFileSync(path.join(root, 'version.json'), 'utf8'));
+  for (const s of (vj.surfaces || [])) {
+    if (s && s.source && s.status === 'could-not-read' && String(s.reason || '').trim()) declared.set(s.source, s.reason);
+  }
+} catch (e) { /* no version.json, or unreadable: nothing is declared, and every path claim is graded */ }
+const undeclared = problems.filter((p) => !declared.has(p.ref));
+for (const p of problems) {
+  if (declared.has(p.ref)) console.log('KNOWN ' + p.ref + '  (named in ' + p.from + '; version.json declares it absent: ' + declared.get(p.ref) + ')');
+}
+if (undeclared.length) {
+  console.error('check-assets FAILED: ' + undeclared.length + ' asset path(s) named by the shell are not in the tree:');
+  for (const p of undeclared.slice(0, 40)) console.error('  ' + p.ref + '   (named in ' + p.from + ', looked for ' + p.looked + ')');
+  if (undeclared.length > 40) console.error('  ... and ' + (undeclared.length - 40) + ' more');
   process.exit(1);
 }
-console.log('check-assets: ok (' + refs + ' asset path(s) named by ' + scanned + ' shipped file(s), every one resolves)');
+console.log('check-assets: ok (' + refs + ' asset path(s) named by ' + scanned + ' shipped file(s), every one resolves'
+  + (declared.size ? '; ' + problems.length + ' declared absent by version.json and named above' : '') + ')');

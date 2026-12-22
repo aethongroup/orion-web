@@ -169,6 +169,15 @@ html[data-ui="linux"] .win:not(.focus) .tb .tt{color:#8e8e8e!important}
    stays: hiding it with the rest stranded those three actions with no route at all. */
 html[data-ui="linux"] .win .tb>*:not(.tt):not(.dots):not(.menubar){display:none!important}
 /* The menu sits beside the close button as Adwaita's own hamburger: one round control, a glyph, no label. */
+/* THE CLOSE SITS AT THE CAPTION'S END, WHERE THE MENU ALREADY EXPECTED IT. The menu button is placed at
+   inset-inline-end 46px, which reserves the last 46px of the headerbar for the close - and the close was not
+   there: .wctl was laid out at the caption's left, measured 2026-12-22 on the served build at [1,1,50,14] with
+   its one visible dot at [10,8,32,32], while the hamburger sat at [621,8] in a 698-wide caption. Adwaita puts
+   the close at the end. The windows face already had this rule; the linux face was the other half of the same
+   loss. */
+html[data-ui="linux"] .win .wctl{position:absolute!important;left:auto!important;right:8px!important;
+ top:7px!important;height:32px!important;display:flex!important;align-items:center!important;z-index:7!important}
+html[data-ui="linux"] .win .wctl .dot.c{width:32px!important;height:32px!important}
 html[data-ui="linux"] .win .tb>.menubar{
   position:absolute!important;inset-inline-end:46px!important;top:7px!important;
   display:flex!important;align-items:center!important;height:32px!important;margin:0!important;

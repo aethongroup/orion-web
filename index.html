@@ -14242,6 +14242,25 @@ html[data-theme="dark"] .app-browse .bpg iframe{background:#10131c}
    with every tile in the top row. His rule is a column down the left, so this one wins. */
 html[data-icol="col"] .homegrid{grid-template-columns:var(--rs-icon-col,104px)!important;grid-auto-flow:row!important;justify-items:center!important;align-content:start!important;max-width:calc(var(--rs-icon-col,104px) + 8px)!important}
 html[data-icol="col"] .homegrid .hg{width:var(--rs-icon-col,104px)!important}
+/* THE COLUMN STOPS ABOVE THE BAR. Measured on the served page at 1440x900 (v804): the grid's box was
+   86px wide, nine 100px tiles ran from y58 to y958 in one column, and the dock's top edge sat at 657 -
+   four tiles (Settings 658, System Monitor 758, About ORBIT 858, Security 958) under the bar. The column
+   is what he asked for; what it lacked was a bound. The rows now fill the work area the grid's box
+   already spans (502px, bottom 560) and the flow starts a second column only once the first is full:
+   five 100px rows fit, so the second column begins at the sixth icon and not before. The threshold is
+   the box, not a number in the rule, so it follows the work area on any screen. Measured both sides of
+   it in the report: five icons stay one column, six make two.
+   Scoped above 700px tall on purpose: the landscape and phone blocks below already reflow to two and
+   three columns where the height cannot hold five rows, and they keep their own rules. */
+@media (min-width:561px) and (min-height:701px){
+  html[data-icol="col"] .homegrid{
+    grid-template-columns:none!important;
+    grid-template-rows:repeat(auto-fill,100px)!important;
+    grid-auto-flow:column!important;
+    grid-auto-columns:var(--rs-icon-col,104px)!important;
+    width:max-content!important;max-width:none!important;right:auto!important;
+    justify-items:center!important;align-content:start!important}
+}
 /* ON A PHONE, THE COLUMN IS A SHELF. Column mode is a deliberate setting on a desktop: one 86px column
    of icons down the left, wallpaper around it. At 430 the same rule leaves two thirds of the screen as
    wallpaper and the launcher reads as an empty shelf, which is what the 0.6.1 frame showed. The setting

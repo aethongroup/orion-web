@@ -373,6 +373,25 @@ jobs:
       # it. This is the cheap comparison, in the place that ships, named after both files.
       - name: Refuse to ship if the page and its record carry different stamps
         run: node tools/check-stamp-pair.mjs
+      # 154 ASSETS LOST THEIR ARTWORK AND EVERY CHECK PASSED. On 2026-12-22 the tree carried 338-byte
+      # placeholders at 148 paths across four faces, replaced in one bulk commit: the names were right, the
+      # files were present, the deploy shipped them, the counts balanced, and every tile in those faces drew
+      # the same grey glyph. A size is the only thing a placeholder cannot fake, so this compares each asset
+      # with the heaviest version its own history holds. It ran nowhere until now - a guard a person has to
+      # remember to run is the reason the placeholders sat there for a week.
+      #
+      # IT IS A STOP, AND A COULD-NOT-RUN IS A STOP TOO. The guard names every file it could not compare and
+      # exits 3 rather than printing "ok" over files it never read; on a shallow or partial clone that is the
+      # whole answer, so the checkout above is fetch-depth 0 and this step says so if it is not.
+      - name: No asset lost its artwork before this ship
+        run: |
+          set -euo pipefail
+          node tools/check-asset-shrink.mjs --self-test
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            echo "COULD-NOT-RUN: this checkout is shallow, so the history the artwork guard compares against is not here." >&2
+            exit 3
+          fi
+          node tools/check-asset-shrink.mjs
       # The tree the ship stamps has to be the tree the commit holds. On 2026-12-16 a run derived one id from the
       # commit and another from what it was about to ship, and nothing printed which files moved. This names them.
       - name: Point 1 - every deployed path and its hash, before the ship

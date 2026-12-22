@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>labels built once</title></head>
+<body>
+<div id="bar"></div>
+<script>
+/* THE SHAPE LUCID HAD ON 2026-12-22: the words are read through tr() when the card is built, and kept. The
+   second label is read at paint time on purpose, so a scan that flags the whole page is distinguishable from a
+   scan that flags the label that did not move. */
+var PACKS={en:{Refresh:'Refresh',Close:'Close'},de:{Refresh:'Aktualisieren',Close:'Schliessen'}};
+var L='en';
+function tr(k){return (PACKS[L]&&PACKS[L][k])||k}
+var LABELS={go:tr('Refresh')};
+function paint(){document.getElementById('bar').innerHTML='<button>'+LABELS.go+'</button><span>'+tr('Close')+'</span>'}
+function setLang(l){L=l;document.documentElement.lang=l;paint()}
+paint();
+</script>
+</body></html>

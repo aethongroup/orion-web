@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>labels read at paint</title></head>
+<body>
+<div id="bar"></div>
+<script>
+/* The same page with the fault removed: every word is read through tr() where it is painted. */
+var PACKS={en:{Refresh:'Refresh',Close:'Close'},de:{Refresh:'Aktualisieren',Close:'Schliessen'}};
+var L='en';
+function tr(k){return (PACKS[L]&&PACKS[L][k])||k}
+function paint(){document.getElementById('bar').innerHTML='<button>'+tr('Refresh')+'</button><span>'+tr('Close')+'</span>'}
+function setLang(l){L=l;document.documentElement.lang=l;paint()}
+paint();
+</script>
+</body></html>

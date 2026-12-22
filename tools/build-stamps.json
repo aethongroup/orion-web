@@ -1,49 +1,6 @@
 {
  "stamps": [
   {
-   "n": 613,
-   "build": "cbe153c8d932",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-16T21:20:00.811Z"
-  },
-  {
-   "n": 614,
-   "build": "918d4aea0597",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-16T21:21:13.400Z"
-  },
-  {
-   "n": 615,
-   "build": "f591ce9bca36",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-16T21:22:13.485Z"
-  },
-  {
-   "n": 616,
-   "build": "76ab1f5426ec",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-16T21:24:16.566Z"
-  },
-  {
-   "n": 617,
-   "build": "688b58f32186",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-16T21:26:56.360Z",
-   "note": "This stamp is the one commit 05ce856 owed and wrongly said it did not need. 05ce856's message says the build id is unchanged at 76ab1f5426ec and that the language packs are not part of the deployed walk; both are false - the packs are in the walk, the patch moved the id, and check-build-id had already refused on that tree before the commit was made. The message is left as it was because rewriting a pushed commit is worse than a wrong message with a correction beside it."
-  },
-  {
-   "n": 618,
-   "build": "41e3f92aedab",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-16T21:32:21.175Z"
-  },
-  {
    "n": 619,
    "build": "3c4d57f419fd",
    "by": "local",
@@ -1536,6 +1493,54 @@
    "evidence": "deployment 1ff67f1d-ca7e-4572-918d-d9256916fec0 from run 51059864846 at commit 9f33b5beca2f, read from the host",
    "at": "2026-12-22T12:30:02.259Z",
    "proved_at": "2026-12-22T12:58:31.177Z"
+  },
+  {
+   "n": 812,
+   "build": "d5a55544decd",
+   "version": "0.5.67",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-22T13:19:05.232Z"
+  },
+  {
+   "n": 813,
+   "build": "9aea644fc96d",
+   "version": "0.5.68",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-22T13:22:04.890Z"
+  },
+  {
+   "n": 814,
+   "build": "8da8071fe605",
+   "version": "0.5.69",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-22T13:25:29.754Z"
+  },
+  {
+   "n": 815,
+   "build": "a0ae30f71f82",
+   "version": "0.5.70",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-22T13:38:26.715Z"
+  },
+  {
+   "n": 816,
+   "build": "a3ec937d8790",
+   "version": "0.5.71",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-22T13:41:03.713Z"
+  },
+  {
+   "n": 817,
+   "build": "e2d4e724d9b2",
+   "version": "0.5.72",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-22T13:42:15.224Z"
   }
  ]
 }

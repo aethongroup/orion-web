@@ -803,6 +803,24 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   }
 }
 
+// 15b. who wrote each pack, in the pack. The fleet's rule from 2026-12-22: a pack says it itself, as _meta
+//      with machine, date and hand, so the answer travels with the file instead of living in a side record
+//      that can drift. Forward-only: the packs that predate the rule are named in tools/pack-meta-baseline.json
+//      and stay visibly unrecorded until someone fills them, that list only shrinks, and a NEW pack cannot
+//      join it. ORBIT already keeps a per-cell record in tools/provenance/, so its _meta can be derived from
+//      that rather than guessed - this gate is what stops the set growing while that backfill waits.
+{
+  try {
+    const out = execFileSync('python3', [join(root, 'tools', 'pack-meta.py'), '--root', root, '--dir', join(root, 'lang'), '--strict'],
+                             { encoding: 'utf8', maxBuffer: 1 << 24, cwd: root });
+    console.log('check-tree: ' + (out.trim().split('\n').pop() || 'pack _meta: ok'));
+  } catch (e) {
+    const out = String((e && e.stdout) || '') + String((e && e.stderr) || '');
+    const lines = out.trim().split('\n').filter(Boolean);
+    fails.push('pack _meta: ' + (lines.slice(-3).join(' / ') || 'tools/pack-meta.py did not run, and a check that skips is a gate that lies'));
+  }
+}
+
 // 16a. the ninety conflicts no source can settle, named in the repo rather than in a chat. The list can
 //      only shrink: a line whose key the pack now carries is stale and has to go in the same commit, and
 //      the ceiling is the length of the list, so a new conflict cannot be parked here without a decision.

@@ -106,21 +106,51 @@ SEQ = r"""
 # A controlled replica of a five-pin desktop with a large widget reserve: force empty scroll
 # space, then add tiles using the same grid. This must fail on the old scrollHeight-only rule.
 RESERVE = r"""
-(function(){
+(async function(){
+ var frame=function(){return new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})})};
  var g=document.querySelector('.homegrid'),m=document.getElementById('gmore');
  if(!g||!m||typeof window.orionGridHint!=='function')return JSON.stringify({missing:true});
  const seed=g.querySelector('.hg');if(!seed)return JSON.stringify({missing:true});
- const height=g.clientHeight, n=g.querySelectorAll('.hg').length;
  const visible=()=>getComputedStyle(m).display!=='none';
- g.style.setProperty('padding-bottom',(height+30)+'px','important');
- window.orionGridHint();
- const empty={scroll:g.scrollHeight>g.clientHeight,shown:visible()};
- g.style.removeProperty('padding-bottom');g._pb=null;
- const extras=[];for(let i=0;i<85;i++){const x=seed.cloneNode(true);extras.push(x);g.append(x)}
- window.orionGridHint();const full=visible();
- g.scrollTop=g.scrollHeight;window.orionGridHint();const end=visible();
- extras.forEach(x=>x.remove());g.scrollTop=0;window.orionGridHint();
- return JSON.stringify({tiles:n,empty,full,end});
+ const n=g.querySelectorAll('.hg').length;
+ /* 1. SPACE THAT IS NOT A TILE. This used to force padding-bottom, which fitLauncher then overwrote with
+    the widget reserve before anything was read - so the test measured whatever the page's own reserve
+    happened to be, and at 1440x900 that was 107px against a 714px box: no scroll, and the assertion read
+    the page's reserve rather than the rule. A spacer element is space the launcher does not manage, so
+    the box really scrolls with nothing below the edge. */
+ /* the grid is taken to its end first, so no tile is below the edge in any layout: on a size where the
+    launcher still draws one column (1280x691, below the 701px column rule) nine tiles are below the fold
+    before anything is added, and the chevron is right to show. Scrolled to the end, the only thing that
+    can put content below the edge is the space this test adds. */
+ g.scrollTop=g.scrollHeight;try{window.orionGridHint()}catch(e){}await frame();
+ /* the spacer goes in the row AFTER the last tile row. A grid child with no row set is auto-placed
+    into the first free cell, and a full-width one starts a new row - it pushed all nine tiles below the
+    edge at 684x412 and made the page look as if it were advertising them (measured: below 0 -> 9). */
+ const rowsUsed=new Set([].map.call(g.querySelectorAll('.hg'),function(e){return Math.round(e.offsetTop)})).size;
+ const pad=document.createElement('div');pad.id='__gpad';
+ pad.style.cssText='grid-column:1;grid-row:'+(rowsUsed+1)+';height:'+(g.clientHeight*2)+'px';
+ g.append(pad);try{window.orionGridHint()}catch(e){}await frame();
+ /* If the grid's own box is cut by the viewport, tiles are hidden below the SCREEN and the chevron is
+    right to show them: at 684x412 the box is taller than the window. That is a different question from
+    "space alone must not advertise", so the reading records it instead of pretending the box is whole. */
+ const gr=g.getBoundingClientRect(), vh=window.visualViewport?visualViewport.height:innerHeight;
+ const cut=Math.round(gr.bottom)>Math.round(vh)+1;
+ const empty={scroll:g.scrollHeight>g.clientHeight,shown:visible(),cut:cut};
+ pad.remove();try{window.orionGridHint()}catch(e){}await frame();
+ /* 2. HOW MANY TILES MAKE THIS LAYOUT OVERFLOW IS THE LAYOUT'S OWN ANSWER. A fixed 85 was the old
+    capacity and stopped being enough once the launcher laid itself out in columns across the width.
+    Twice the measured capacity always overflows, whatever the layout does with it. */
+ const tileH=Math.max(1,Math.round(seed.getBoundingClientRect().height||100));
+ const tileW=Math.max(1,Math.round(seed.getBoundingClientRect().width||104));
+ const capacity=Math.max(1,Math.floor(g.clientHeight/tileH))*Math.max(1,Math.floor(g.clientWidth/tileW));
+ const extras=[];const want=capacity*2+8;
+ for(let i=0;i<want;i++){const x=seed.cloneNode(true);extras.push(x);g.append(x)}
+ try{window.orionGridHint()}catch(e){}await frame();
+ const full=visible(), scrollH=g.scrollHeight, clientH=g.clientHeight;
+ g.scrollTop=g.scrollHeight;try{window.orionGridHint()}catch(e){}await frame();
+ const end=visible();
+ extras.forEach(x=>x.remove());g.scrollTop=0;try{window.orionGridHint()}catch(e){}
+ return JSON.stringify({tiles:n,added:want,capacity,empty,full,end,scrollH,clientH});
 })()
 """
 
@@ -228,8 +258,12 @@ def main():
                     fails.append('%s: the chevron is visible but sits outside the visible area (top %d, bottom %d, '
                                  'viewport %d)' % (tag, ch['top'], ch['bottom'], d['visH']))
                 if not d['scrolls']:
-                    extra = json.loads(c.js(RESERVE))
-                    good = not extra.get('missing') and extra['empty']['scroll'] and not extra['empty']['shown'] and extra['full'] and not extra['end']
+                    extra = json.loads(c.js(RESERVE, awaitp=True))
+                    emp = extra.get('empty') or {}
+                    # a box cut by the viewport hides tiles below the screen and the chevron is right;
+                    # that reading is reported, not counted as the page advertising empty space
+                    good = (not extra.get('missing') and emp.get('scroll') and (not emp.get('shown') or emp.get('cut'))
+                            and extra['full'] and not extra['end'])
                     if not good:
                         fails.append('%s: padding-only, added rows, or end-of-grid state failed: %s' % (tag, extra))
                     print('%-10s reserve-only and real rows: %s %s' % (tag, 'PASS' if good else 'FAIL', extra))

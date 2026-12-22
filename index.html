@@ -13166,7 +13166,40 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
     scroll position brought them out. The tail is the distance from the strip's top to the box's bottom
     plus a gap, so the last row comes to rest above the strip. No column is lost, and nothing is taken
     out of the strip. Measured, never guessed: with no overlap the tail is removed again. */
+ /* THE COLUMN FILLS DOWN AND THEN WRAPS, AND IT STOPS AT THE SCREEN'S EDGE. Column flow alone grows
+    sideways: with 94 tiles at 1440x900 the box measured 1634px wide with 14 tiles past the right edge,
+    nothing below the fold, and the chevron hidden - tiles hidden with no affordance, which is the exact
+    fault the launcher's chevron exists to prevent, and it is why check-launcher-scroll refused the tree.
+    CSS cannot express "fill this column, then start another, and when the columns run out add rows", so
+    the placement is computed here: the rows the box holds, then as many columns as fit the width, then
+    enough rows to hold the rest. Column-major order is kept, so nine tiles still read 7 then 2, and when
+    the rows exceed the box the grid scrolls and the chevron tells the truth again. */
+ function layoutHomeGrid(){
+  try{
+   var g=document.querySelector('.homegrid');if(!g)return;
+   var col=document.documentElement.getAttribute('data-icol')==='col';
+   var wide=window.matchMedia&&matchMedia('(min-width:561px) and (min-height:701px)').matches;
+   var tiles=[].slice.call(g.querySelectorAll('.hg'));
+   if(!col||!wide||!tiles.length){if(g._lay){tiles.forEach(function(e){e.style.gridRow='';e.style.gridColumn=''});g.style.removeProperty('grid-template-columns');g.style.removeProperty('grid-template-rows');g._lay=0}return}
+   var cs=getComputedStyle(g);
+   var rowH=100, colW=parseFloat(cs.getPropertyValue('--rs-icon-col'))||104;
+   var boxH=g.clientHeight||parseFloat(cs.height)||0, boxW=g.clientWidth||parseFloat(cs.width)||0;
+   if(!(boxH>0&&boxW>0))return;
+   var rowsFit=Math.max(1,Math.floor(boxH/rowH)), colsFit=Math.max(1,Math.floor(boxW/colW));
+   var n=tiles.length, cols, rows;
+   if(n<=rowsFit){cols=1;rows=n}
+   else{cols=Math.min(Math.ceil(n/rowsFit),colsFit);rows=Math.ceil(n/cols)}
+   /* important, because the column rule in the stylesheet sets one column with !important and an inline
+      declaration loses to it: without this the items were placed into an implicit 1314px second column
+      while the explicit grid stayed 86px wide (measured 2026-12-22). */
+   g.style.setProperty('grid-template-columns','repeat('+cols+','+colW+'px)','important');
+   g.style.setProperty('grid-template-rows','repeat('+rows+','+rowH+'px)','important');
+   for(var i=0;i<n;i++){tiles[i].style.gridColumn=String(Math.floor(i/rows)+1);tiles[i].style.gridRow=String((i%rows)+1)}
+   g._lay=1;
+  }catch(e){}
+ }
  function fitLauncher(){try{
+  layoutHomeGrid();
   var g=document.querySelector('.homegrid'),x=document.getElementById('mxw');if(!g)return;
   var want='';
   if(x&&getComputedStyle(x).display!=='none'){
@@ -14265,18 +14298,19 @@ html[data-icol="col"] .homegrid .hg{width:var(--rs-icon-col,104px)!important}
    four tiles (Settings 658, System Monitor 758, About ORBIT 858, Security 958) under the bar. The column
    is what he asked for; what it lacked was a bound. The rows now fill the work area the grid's box
    already spans (502px, bottom 560) and the flow starts a second column only once the first is full:
-   five 100px rows fit, so the second column begins at the sixth icon and not before. The threshold is
-   the box, not a number in the rule, so it follows the work area on any screen. Measured both sides of
-   it in the report: five icons stay one column, six make two.
+   the rows the box holds, then as many columns as the width allows, then enough rows for the rest -
+   computed in layoutHomeGrid() because CSS has no "fill down, wrap, then wrap again" flow. Measured
+   both sides of the threshold in the report, and at 94 tiles: every tile inside the screen and the
+   chevron showing.
    Scoped above 700px tall on purpose: the landscape and phone blocks below already reflow to two and
    three columns where the height cannot hold five rows, and they keep their own rules. */
 @media (min-width:561px) and (min-height:701px){
   html[data-icol="col"] .homegrid{
-    grid-template-columns:none!important;
-    grid-template-rows:repeat(auto-fill,100px)!important;
-    grid-auto-flow:column!important;
-    grid-auto-columns:var(--rs-icon-col,104px)!important;
-    width:max-content!important;max-width:none!important;right:auto!important;
+    /* The box takes the work area's width, not its content's: layoutHomeGrid() needs the width it has to
+       work out how many columns fit, and a max-content box answers that question with its own answer. */
+    right:calc(12px + var(--railwr,0px))!important;
+    width:auto!important;max-width:none!important;
+    grid-auto-flow:row!important;
     justify-items:center!important;align-content:start!important}
 }
 /* ON A PHONE, THE COLUMN IS A SHELF. Column mode is a deliberate setting on a desktop: one 86px column

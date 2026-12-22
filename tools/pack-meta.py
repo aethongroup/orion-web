@@ -106,7 +106,10 @@ def hand_claim_broken(meta, pack_path):
     if isinstance(claimed, int) and now is not None and now != claimed:
         return (claimed, now)
     return None
-SKIP = {'index.json', 'provenance.json', 'README.md'}
+# en.json is not a pack: it is the key space every pack is measured against, so it has no origin to record
+# and adding a key to it would move the reference by one and open a gap in every pack. It is the product's
+# own words; there is nothing to attribute.
+SKIP = {'index.json', 'provenance.json', 'README.md', 'en.json'}
 # A pack is a file named for a locale. LUCID keeps its side records in the same directory (origin.json,
 # complete.json, unreferenced.json, brand-debt.json) and counting those as packs with no _meta would report
 # four defects that are not packs at all - a count that is wrong in the direction of more work.

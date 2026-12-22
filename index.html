@@ -471,7 +471,7 @@ html[dir=rtl] #surf{transform:translateX(-50%)}
    inside it so no row is ever sliced. Measured 2026-12-18 on the served page at 390x844. */
 @media(max-width:699px){
  .win[data-app="set"]{left:0!important;top:0!important;width:100%!important;height:100%!important;
-   max-height:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+   max-height:100%!important;border:0!important;border-radius:0;box-shadow:none!important}
  .win[data-app="set"] .wb{overflow:auto;-webkit-overflow-scrolling:touch;max-height:none;/* A ROW CUT AT THE EDGE WITH NO SCROLLBAR READS AS A BROKEN WINDOW, not as a list that continues:
    the panel ended mid-row and nothing said there was more. The settings body carries a visible
    scrollbar and a last-row of padding, so the content ends clean whichever row is last. */
@@ -898,7 +898,7 @@ html[data-look="1"] #bar{height:56px;bottom:0;background:#15171f;border-top:1px 
 html[data-look="1"] .sbtn,html[data-look="1"] .lbtn{bottom:6px;width:44px;height:44px;border-radius:0;border:1px solid rgba(255,255,255,.28);background:#1c1f29;backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-look="1"] .sbtn{inset-inline-start:12px}html[data-look="1"] .lbtn{inset-inline-end:12px}
 html[data-look="1"] .lbtn img{border-radius:0}
-html[data-look="1"] #surf[data-m="pill"]{border-radius:0!important;width:min(520px,46vw)!important;height:40px!important;background:#1c1f29;border:1px solid rgba(255,255,255,.28);bottom:8px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-look="1"] #surf[data-m="pill"]{border-radius:0;width:min(520px,46vw)!important;height:40px!important;background:#1c1f29;border:1px solid rgba(255,255,255,.28);bottom:8px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-look="1"] .sh{height:38px;min-height:38px}
 html[data-look="1"] #cin{font-size:14px;letter-spacing:.02em}
 html[data-look="1"] .win{border-radius:0;border:1px solid rgba(255,255,255,.26);box-shadow:6px 6px 0 rgba(0,0,0,.55)}
@@ -932,7 +932,7 @@ html[data-look="2"] .widget .big{font-weight:100;font-size:64px}
 html[data-look="2"] #bar{height:64px;bottom:14px}
 html[data-look="2"] .sbtn,html[data-look="2"] .lbtn{bottom:8px;width:52px;height:52px;border-radius:26px;background:rgba(20,24,40,.42);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(34px) saturate(1.6);-webkit-backdrop-filter:blur(34px) saturate(1.6);box-shadow:0 12px 34px rgba(0,0,0,.34)}
 html[data-look="2"] .sbtn{inset-inline-start:22px}html[data-look="2"] .lbtn{inset-inline-end:22px}
-html[data-look="2"] #surf[data-m="pill"]{border-radius:999px!important;width:min(460px,44vw)!important;height:52px!important;background:rgba(20,24,40,.44);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(40px) saturate(1.7);-webkit-backdrop-filter:blur(40px) saturate(1.7);box-shadow:0 16px 44px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.18);bottom:6px}
+html[data-look="2"] #surf[data-m="pill"]{border-radius:999px;width:min(460px,44vw)!important;height:52px!important;background:rgba(20,24,40,.44);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(40px) saturate(1.7);-webkit-backdrop-filter:blur(40px) saturate(1.7);box-shadow:0 16px 44px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.18);bottom:6px}
 html[data-look="2"] .sh{height:50px;min-height:50px;padding-inline-start:18px}
 html[data-look="2"] .win{border-radius:var(--rs-win-r);border:0;box-shadow:var(--rs-win-shadow)}
 html[data-look="2"] .win.focus{border-color:rgba(var(--acRGB),.45);box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 1px rgba(var(--acRGB),.28),inset 0 1px 0 rgba(255,255,255,.16)}
@@ -1007,7 +1007,7 @@ html[data-look="4"] #wall svg.const{opacity:.22;filter:grayscale(1)}
 html[data-look="4"] .topbar{background:rgba(14,14,15,.92);border-bottom:1px solid rgba(255,255,255,.12);font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-look="4"] .widget .big{font:200 56px/1 ui-monospace,Menlo,monospace;color:#fafafa}
 html[data-look="4"] .sbtn,html[data-look="4"] .lbtn{background:#1a1a1d;border:1px solid rgba(255,255,255,.16);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:10px}
-html[data-look="4"] #surf[data-m="pill"]{background:#1a1a1d;border:1px solid rgba(255,255,255,.16);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:10px!important;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+html[data-look="4"] #surf[data-m="pill"]{background:#1a1a1d;border:1px solid rgba(255,255,255,.16);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 html[data-look="4"] .win{background:#151517;border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 html[data-look="4"] .win.focus{border-color:var(--ac);box-shadow:0 22px 56px rgba(0,0,0,.7),0 0 0 1px var(--ac)}
 html[data-look="4"] .tb{background:#1c1c1f;border-bottom:1px solid rgba(255,255,255,.10)}
@@ -1054,7 +1054,7 @@ html[data-look="5"] .topbar{background:rgba(0,0,0,.6);border-bottom:1px solid rg
 html[data-look="5"] .widget .big{font-weight:100;color:#fff}
 html[data-look="5"] .widget .dt{color:#82868d}
 html[data-look="5"] .sbtn,html[data-look="5"] .lbtn{background:#070708;border:1px solid rgba(255,255,255,.13);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:22px}
-html[data-look="5"] #surf[data-m="pill"]{background:#070708;border:1px solid rgba(255,255,255,.13);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:999px!important}
+html[data-look="5"] #surf[data-m="pill"]{background:#070708;border:1px solid rgba(255,255,255,.13);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:999px}
 html[data-look="5"] .win{background:#030304;border:1px solid rgba(255,255,255,.14);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.9),0 18px 40px rgba(0,0,0,.85)}
 html[data-look="5"] .win.focus{border-color:rgba(255,255,255,.34);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 46px rgba(0,0,0,.9)}
 html[data-look="5"] .tb{background:#000;border-bottom:1px solid rgba(255,255,255,.10);height:34px}
@@ -1133,7 +1133,7 @@ html[data-look="7"] .widget .big{font:800 54px/1 ui-monospace,Menlo,monospace;le
 html[data-look="7"] #bar{height:60px;bottom:0;background:#000;border-top:2px solid #fff}
 html[data-look="7"] .sbtn,html[data-look="7"] .lbtn{bottom:8px;width:44px;height:44px;border-radius:0;background:#000;border:2px solid #fff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:4px 4px 0 var(--ac)}
 html[data-look="7"] .lbtn img{border-radius:0}
-html[data-look="7"] #surf[data-m="pill"]{border-radius:0!important;width:min(520px,44vw)!important;height:42px!important;background:#000;border:2px solid #fff;box-shadow:4px 4px 0 var(--ac);backdrop-filter:none;-webkit-backdrop-filter:none;bottom:8px}
+html[data-look="7"] #surf[data-m="pill"]{border-radius:0;width:min(520px,44vw)!important;height:42px!important;background:#000;border:2px solid #fff;box-shadow:4px 4px 0 var(--ac);backdrop-filter:none;-webkit-backdrop-filter:none;bottom:8px}
 html[data-look="7"] #cin{font:700 13px/1 ui-monospace,Menlo,monospace}
 html[data-look="7"] .win{border:2px solid #fff;border-radius:0;background:#101010;box-shadow:8px 8px 0 rgba(255,255,255,.9)}
 html[data-look="7"] .win.focus{border-color:var(--ac);box-shadow:8px 8px 0 var(--ac)}
@@ -1162,7 +1162,7 @@ html[data-look="8"] #wall svg.const{opacity:.3}
 html[data-look="8"] .topbar{background:rgba(18,22,36,.42);border-bottom:1px solid rgba(255,255,255,.14);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8)}
 html[data-look="8"] .widget .big{font-weight:200;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 html[data-look="8"] .sbtn,html[data-look="8"] .lbtn{background:rgba(18,22,36,.42);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(34px) saturate(1.8);-webkit-backdrop-filter:blur(34px) saturate(1.8);box-shadow:0 12px 34px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.4)}
-html[data-look="8"] #surf[data-m="pill"]{background:rgba(18,22,36,.46);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(36px) saturate(1.8);-webkit-backdrop-filter:blur(36px) saturate(1.8);box-shadow:0 16px 44px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.45);border-radius:999px!important}
+html[data-look="8"] #surf[data-m="pill"]{background:rgba(18,22,36,.46);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(36px) saturate(1.8);-webkit-backdrop-filter:blur(36px) saturate(1.8);box-shadow:0 16px 44px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.45);border-radius:999px}
 html[data-look="8"] .win{background:rgba(18,22,36,.38);border:0;border-radius:20px;backdrop-filter:blur(40px) saturate(1.9);-webkit-backdrop-filter:blur(40px) saturate(1.9);box-shadow:0 28px 70px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.42),inset 0 0 0 1px rgba(255,255,255,.10)}
 html[data-look="8"] .win.focus{background:rgba(20,25,42,.46);border:0;box-shadow:0 32px 80px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.20)}
 html[data-look="8"] .tb{background:none;border-bottom:1px solid rgba(255,255,255,.16);height:40px}
@@ -1201,7 +1201,7 @@ html[data-look="9"] .tbtn:active,html[data-look="9"] .tbtn.on{background:rgba(60
 html[data-look="9"] .widget{text-shadow:none}
 html[data-look="9"] .widget .big{font-family:ui-serif,Georgia,serif;font-weight:400;color:#2b241b;letter-spacing:-.02em}
 html[data-look="9"] .sbtn,html[data-look="9"] .lbtn{background:#fbf7ee;border:1px solid rgba(60,46,30,.22);box-shadow:0 4px 14px rgba(90,70,45,.14);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:8px}
-html[data-look="9"] #surf[data-m="pill"]{background:#fbf7ee;border:1px solid rgba(60,46,30,.22);box-shadow:0 6px 18px rgba(90,70,45,.14);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:8px!important;color:#2b241b}
+html[data-look="9"] #surf[data-m="pill"]{background:#fbf7ee;border:1px solid rgba(60,46,30,.22);box-shadow:0 6px 18px rgba(90,70,45,.14);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:8px;color:#2b241b}
 html[data-look="9"] #cin{font-family:ui-serif,Georgia,serif}
 html[data-look="9"] .win{background:#fbf7ee;border:1px solid rgba(60,46,30,.24);border-radius:6px;box-shadow:0 14px 34px rgba(90,70,45,.18)}
 html[data-look="9"] .win.focus{border-color:rgba(60,46,30,.55);box-shadow:0 18px 40px rgba(90,70,45,.22),0 0 0 1px rgba(var(--acRGB),.30)}
@@ -1231,7 +1231,7 @@ html:not(.light)[data-look="9"] .tbtn:active,html:not(.light)[data-look="9"] .tb
 html:not(.light)[data-look="9"] .widget{text-shadow:none}
 html:not(.light)[data-look="9"] .widget .big{font-family:ui-serif,Georgia,serif;font-weight:400;color:#efe6d4;letter-spacing:-.02em}
 html:not(.light)[data-look="9"] .sbtn,html:not(.light)[data-look="9"] .lbtn{background:#1d1a16;border:1px solid rgba(233,220,196,.22);box-shadow:0 4px 14px rgba(0,0,0,.45);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:8px}
-html:not(.light)[data-look="9"] #surf[data-m="pill"]{background:#1d1a16;border:1px solid rgba(233,220,196,.22);box-shadow:0 6px 18px rgba(0,0,0,.45);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:8px!important;color:#efe6d4}
+html:not(.light)[data-look="9"] #surf[data-m="pill"]{background:#1d1a16;border:1px solid rgba(233,220,196,.22);box-shadow:0 6px 18px rgba(0,0,0,.45);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:8px;color:#efe6d4}
 html:not(.light)[data-look="9"] #cin{font-family:ui-serif,Georgia,serif}
 html:not(.light)[data-look="9"] .win{background:#1d1a16;border:1px solid rgba(233,220,196,.24);border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
 html:not(.light)[data-look="9"] .win.focus{border-color:rgba(233,220,196,.55);box-shadow:0 18px 40px rgba(0,0,0,.60),0 0 0 1px rgba(var(--acRGB),.30)}
@@ -2039,7 +2039,7 @@ body.wx4 .win .btn{border-radius:4px;padding:6px 12px;border:1px solid rgba(255,
 body.wx4 .win .side{border-inline-end:1px solid rgba(255,255,255,.07)}
 
 /* 5 terminal mono: 3px radius, dense, uppercase, no shadow */
-body.wx5 .win{--wr:3px;--wrow:22px;--wpad:8px;box-shadow:none;border:1px solid rgba(255,255,255,.22);font-family:ui-monospace,Menlo,monospace}
+body.wx5 .win{--wr:3px;--wrow:22px;--wpad:8px;box-shadow:none;border:1px solid rgba(255,255,255,.22)}
 body.wx5 .win .nrow{padding:4px 9px;font-size:.8em;border-bottom:1px dashed rgba(255,255,255,.10);text-transform:uppercase;letter-spacing:.04em}
 body.wx5 .win .nrow.on{background:rgba(var(--acRGB),.22)}
 body.wx5 .win .btn{border-radius:2px;padding:4px 8px;font-size:.74em;text-transform:uppercase;letter-spacing:.05em;border:1px solid rgba(255,255,255,.24);background:transparent}
@@ -2646,7 +2646,7 @@ html[data-bar="16"] #mdock .tb-task{background:#e6eaf0;border:1px solid rgba(120
 html[data-bar="16"] #mdock .tb-task.active{background:#d3d9e3;box-shadow:inset 0 2px 4px rgba(120,132,150,.5)}
 html[data-bar="16"] #mdock .tb-tray svg{opacity:.7;filter:brightness(.5)}
 html[data-bar="16"] #mdock .msep{background:rgba(120,132,150,.4);opacity:1}
-html[data-bar="20"] #mdock.shell-bar{background:#16181f;border-top:2px solid #3a4258;color:#e8ecf4;height:calc(var(--dsz) + 16px);font-family:ui-monospace,monospace}
+html[data-bar="20"] #mdock.shell-bar{background:#16181f;border-top:2px solid #3a4258;color:#e8ecf4;height:calc(var(--dsz) + 16px)}
 html[data-bar="20"] #mdock .tb-start .mdk{background:none;border:0;border-radius:6px}
 html[data-bar="20"] #mdock .tb-task{background:none;border:0;border-radius:0;border-bottom:2px solid transparent;font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;height:34px;padding:0 10px}
 html[data-bar="20"] #mdock .tb-task.active{border-bottom-color:#7c8cff;color:#fff}
@@ -12849,7 +12849,7 @@ html[data-bar="8"] #mdock.shell-bar .tb-pin img, html[data-bar="8"] #mdock.shell
 /* Mono is one ink, and that ink is the dock's own foreground: light on the dark glass, dark on the light one.
    brightness(0) alone paints solid black, which on dark glass reads as holes punched in the bar. */
 html[data-bar="8"]{--mono-ink:0}html[data-bar="8"][data-theme="dark"]{--mono-ink:1}
-html[data-bar="8"] #mdock.shell-bar .tb-pin>img,html[data-bar="8"] #mdock.shell-bar .tb-pin .ico,html[data-bar="8"] #mdock.shell-bar .tb-pin .ico>img,html[data-bar="8"] #mdock.shell-bar .tb-pin>svg,html[data-bar="8"] #mdock.shell-bar .tb-task>img,html[data-bar="8"] #mdock.shell-bar .tb-task .ico,html[data-bar="8"] #mdock.shell-bar .tb-task .ico>img{filter:brightness(0) invert(var(--mono-ink,0))!important;opacity:1!important;box-shadow:none!important;border-radius:0!important}
+html[data-bar="8"] #mdock.shell-bar .tb-pin>img,html[data-bar="8"] #mdock.shell-bar .tb-pin .ico,html[data-bar="8"] #mdock.shell-bar .tb-pin .ico>img,html[data-bar="8"] #mdock.shell-bar .tb-pin>svg,html[data-bar="8"] #mdock.shell-bar .tb-task>img,html[data-bar="8"] #mdock.shell-bar .tb-task .ico,html[data-bar="8"] #mdock.shell-bar .tb-task .ico>img{filter:brightness(0) invert(var(--mono-ink,0))!important;opacity:1!important;box-shadow:none!important;border-radius:0}
 html[data-bar="8"] #mdock.shell-bar .tb-pin:hover img,html[data-bar="8"] #mdock.shell-bar .tb-pin:focus-visible img,html[data-bar="8"] #mdock.shell-bar .tb-pin.run img,html[data-bar="8"] #mdock.shell-bar .tb-pin.foc img{filter:brightness(0) invert(var(--mono-ink,0))!important;opacity:1!important}
 html[data-bar="8"] #mdock.shell-bar .tb-pin.run:after, html[data-bar="8"] #mdock.shell-bar .tb-task:after{width:18px;height:2px;bottom:-6px;background:var(--ac);border-radius:0}
 html[data-bar="8"] #mdock.shell-bar .tb-task.active{background:rgba(255,255,255,.26)}
@@ -13614,7 +13614,7 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
 .win:not(.focus){z-index:4!important;opacity:.82!important;transform:scale(.965)!important;filter:saturate(.72) brightness(.92)!important}
 html.light .win:not(.focus){opacity:.9!important;filter:saturate(.9) brightness(.99)!important}
 .win.focus{z-index:5!important}
-#ncp.ppanel{border-radius:20px!important;padding:16px 18px!important}
+#ncp.ppanel{border-radius:20px;padding:16px 18px!important}
 
 /* Bar skin 8 (Glass, the skin Cap is drawn with) hardcodes color:#fff for the whole bar, which is
    white on a near-white surface in day mode. The ink follows the theme instead: a deliberate
@@ -13635,7 +13635,7 @@ html[data-bar="8"] #mdock#mdock.shell-bar{color:var(--tx)}
    survives only on the overflow tile, which carries a count and has no art of its own. */
 html #mdock.shell-bar .tb-start .mdk,
 html #mdock.shell-bar .tb-pins>.tb-pin{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
-html #mdock.shell-bar .tb-pins>.tb-pin.more{background:var(--tile-n)!important;border-radius:calc(var(--dsz)*.26)!important;box-shadow:0 2px 6px rgba(0,0,0,.28)!important;overflow:hidden!important;color:#fff!important}
+html #mdock.shell-bar .tb-pins>.tb-pin.more{background:var(--tile-n)!important;border-radius:calc(var(--dsz)*.26);box-shadow:0 2px 6px rgba(0,0,0,.28)!important;overflow:hidden!important;color:#fff!important}
 /* 94% of the tile: the 24px masters are drawn with their own margin, and the tile has no plate to hide
    behind now, so the art fills it without touching the pill's edge. */
 html #mdock.shell-bar .tb-start .mdk>.ico,
@@ -13644,7 +13644,7 @@ html #mdock.shell-bar .tb-start .mdk>img,
 html #mdock.shell-bar .tb-pins>.tb-pin>.ico,
 html #mdock.shell-bar .tb-pins>.tb-pin>.ico>img,
 html #mdock.shell-bar .tb-pins>.tb-pin>img,
-html #mdock.shell-bar .tb-pins>.tb-pin>svg{filter:none!important;opacity:1!important;width:calc(var(--dsz)*.94)!important;height:calc(var(--dsz)*.94)!important;border-radius:0!important;box-shadow:none!important;margin:auto;display:block;object-fit:contain}
+html #mdock.shell-bar .tb-pins>.tb-pin>svg{filter:none!important;opacity:1!important;width:calc(var(--dsz)*.94)!important;height:calc(var(--dsz)*.94)!important;border-radius:0;box-shadow:none!important;margin:auto;display:block;object-fit:contain}
 /* hover answers without bringing the plate back: a soft pool under the art that is gone at rest */
 html #mdock.shell-bar .tb-pins>.tb-pin:hover,
 html #mdock.shell-bar .tb-start .mdk:hover{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,currentColor 18%,transparent) 0%,color-mix(in srgb,currentColor 8%,transparent) 56%,transparent 74%)!important}
@@ -13886,13 +13886,13 @@ html[data-ui="mix"] #mdock{background:var(--ly-band,linear-gradient(180deg,rgba(
 :is(html[data-ui="windows"],html[data-face="windows"]) .widget,:is(html[data-ui="windows"],html[data-face="windows"]) #mxw,:is(html[data-ui="windows"],html[data-face="windows"]) .mxw{display:none}
 /* The bar was 48px tall and its tiles are 56: the tiles stood 4px proud of the bar at both ends and the
    screen edge cut the bottom 4px off every icon. The bar is measured against its own contents now. */
-:is(html[data-ui="windows"],html[data-face="windows"]) #mdock{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;bottom:0!important;margin:0!important;transform:none!important;border-radius:0!important;border:0;border-top:1px solid var(--line);background:var(--bg2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-start;gap:2px;padding:4px 6px;height:64px;min-height:64px;align-items:center}
+:is(html[data-ui="windows"],html[data-face="windows"]) #mdock{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;bottom:0!important;margin:0!important;transform:none!important;border-radius:0;border:0;border-top:1px solid var(--line);background:var(--bg2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-start;gap:2px;padding:4px 6px;height:64px;min-height:64px;align-items:center}
 /* HIS PICK: the small floating bar in the middle, not a bar welded to the bottom edge.
    data-tbfloat="1" is what the system opens with; "0" keeps the full-width bar. */
 /* Measured 2026-12-21: this rule set left:50% and then inset-inline:auto, which resets the
    inline axis and left the dock at left:0 with translateX(-50%) - half of it off the left edge of
    the desktop, visible as a white pill in the corner. The declaration is gone; the dock centres. */
-html[data-tbfloat="1"] #mdock{left:50%!important;right:auto!important;width:auto!important;max-width:min(94vw,720px)!important;bottom:14px!important;margin:0!important;transform:translateX(-50%)!important;top:auto!important;border-radius:20px!important;border:1px solid var(--line)!important;background:var(--glass2)!important;box-shadow:0 18px 44px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);height:auto!important;min-height:56px!important;justify-content:center!important;gap:4px!important;padding:6px 10px!important}
+html[data-tbfloat="1"] #mdock{left:50%!important;right:auto!important;width:auto!important;max-width:min(94vw,720px)!important;bottom:14px!important;margin:0!important;transform:translateX(-50%)!important;top:auto!important;border-radius:20px;border:1px solid var(--line)!important;background:var(--glass2)!important;box-shadow:0 18px 44px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);height:auto!important;min-height:56px!important;justify-content:center!important;gap:4px!important;padding:6px 10px!important}
 :is(html[data-ui="windows"],html[data-face="windows"]) #mdock .mdk{border-radius:4px;padding:4px}
 :is(html[data-ui="windows"],html[data-face="windows"]) #mdock .mdk[data-s=launcher]{order:-1}
 :is(html[data-ui="windows"],html[data-face="windows"]) #mdock .msep2,:is(html[data-ui="windows"],html[data-face="windows"]) #mdock .msep{background:var(--line)}
@@ -13936,7 +13936,7 @@ html[data-tbfloat="1"] #mdock{left:50%!important;right:auto!important;width:auto
 :is(html[data-ui="android"],html[data-face="android"]) .dot{width:36px;height:36px;border-radius:50%;background:none!important;box-shadow:none;color:var(--tx)}
 :is(html[data-ui="android"],html[data-face="android"]) .dot.c::after{content:'\2039'!important;display:grid!important;place-items:center;inset:0;background:none;font:400 22px/1 system-ui,sans-serif;color:var(--tx)}
 :is(html[data-ui="android"],html[data-face="android"]) .topbar{display:none}
-:is(html[data-ui="android"],html[data-face="android"]) #mdock{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;bottom:0!important;margin:0!important;transform:none!important;border-radius:0!important;border:0;border-top:1px solid var(--line);background:var(--bg2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:space-around;height:64px;min-height:64px;padding:4px;align-items:center}
+:is(html[data-ui="android"],html[data-face="android"]) #mdock{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;bottom:0!important;margin:0!important;transform:none!important;border-radius:0;border:0;border-top:1px solid var(--line);background:var(--bg2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:space-around;height:64px;min-height:64px;padding:4px;align-items:center}
 :is(html[data-ui="android"],html[data-face="android"]) #mdock .mdk{border-radius:999px;padding:4px}
 :is(html[data-ui="android"],html[data-face="android"]) #mdock .mdk[data-s=launcher]{order:-1}
 
@@ -14573,10 +14573,10 @@ html[data-icol="col"] .homegrid .hg{width:var(--rs-icon-col,104px)!important}
    rail he rejected: they force every child of the dock to full width and the pins to fill, which turns
    the floating bar into a stack. When the taskbar position is the floating one, the dock is a row of
    natural-width tiles in the bottom centre, exactly as the other shells draw it. */
-html[data-ui="mix"][data-pos="centre"] #mdock{left:50%!important;right:auto!important;top:auto!important;bottom:calc(26px + var(--sa-b))!important;transform:translateX(-50%)!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;flex-direction:row!important;align-items:center!important;gap:6px!important;padding:8px 12px!important;border-radius:20px!important}
+html[data-ui="mix"][data-pos="centre"] #mdock{left:50%!important;right:auto!important;top:auto!important;bottom:calc(26px + var(--sa-b))!important;transform:translateX(-50%)!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;flex-direction:row!important;align-items:center!important;gap:6px!important;padding:8px 12px!important;border-radius:20px}
 html[data-ui="mix"][data-pos="centre"] #mdock.shell-bar>*,[data-ui="mix"][data-pos="bottom"] #mdock.shell-bar>*{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important}#mdock.shell-bar>*{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important}
 html[data-ui="mix"][data-pos="centre"] #mdock.shell-bar>.tb-pins,[data-ui="mix"][data-pos="bottom"] #mdock.shell-bar>.tb-pins{flex-direction:row!important;flex-wrap:nowrap!important;overflow:visible!important;max-height:none!important;gap:6px!important}#mdock.shell-bar>.tb-pins{flex-direction:row!important;flex-wrap:nowrap!important;overflow:visible!important;max-height:none!important;gap:6px!important}
-html[data-ui="mix"][data-pos="centre"] #mdock.shell-bar>.tb-pins>.tb-pin,[data-ui="mix"][data-pos="bottom"] #mdock.shell-bar>.tb-pins>.tb-pin{width:auto!important;min-width:var(--dsz)!important;border-radius:14px!important}#mdock.shell-bar>.tb-pins>.tb-pin{width:auto!important;min-width:var(--dsz)!important;border-radius:14px!important}
+html[data-ui="mix"][data-pos="centre"] #mdock.shell-bar>.tb-pins>.tb-pin,[data-ui="mix"][data-pos="bottom"] #mdock.shell-bar>.tb-pins>.tb-pin{width:auto!important;min-width:var(--dsz)!important;border-radius:14px}#mdock.shell-bar>.tb-pins>.tb-pin{width:auto!important;min-width:var(--dsz)!important;border-radius:14px}
 
 /* DARK MIX, ON THE ELEMENTS. The mix palette is a light one, and the top bar was still reading it
    because a variable set further up the tree shadows the one on html. These paint the bar itself. */

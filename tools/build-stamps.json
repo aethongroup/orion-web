@@ -1600,9 +1600,10 @@
    "n": 804,
    "build": "760cf5ea8103",
    "version": "0.5.59",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-21T23:52:44.104Z"
+   "by": "deploy",
+   "evidence": "deployment 25927c4a-959b-4608-bc46-fa818fd7e264 from run 50930771271 at commit cc7ac150f522, read from the host",
+   "at": "2026-12-21T23:52:44.104Z",
+   "proved_at": "2026-12-22T00:27:23.709Z"
   }
  ]
 }

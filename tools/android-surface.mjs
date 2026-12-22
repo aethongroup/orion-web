@@ -38,7 +38,13 @@ function fromFeed(doc) {
     version: String(a.version),
     build: sha.slice(0, 12),
     sha256: sha,
-    date: a.published || null,
+    /* TWO DATES, AND THEY ARE NOT THE SAME FACT. `date` is when these numbers were READ - the rule in
+       tools/check-surfaces.mjs compares it against the commit that touched this file, so a hand edit that leaves
+       it alone is caught. `published` is when the artifact itself was published, which is legitimately older:
+       the first reading of a 21 December APK happens on the 22nd, and calling that stale would teach the next
+       person to edit the date to please the check. */
+    date: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
+    published: a.published || null,
     tag: a.tag,
     asset: a.file || null,
     bytes: a.size || null,
@@ -76,7 +82,7 @@ if (got.fail) {
 const body = JSON.stringify(got, null, 2) + '\n';
 if (args.includes('--write')) {
   writeFileSync(OUT, body);
-  console.log(`wrote ${OUT}: android ${got.version}, build ${got.build}, ${got.bytes || '?'} bytes, published ${got.date || '?'}`);
+  console.log(`wrote ${OUT}: android ${got.version}, build ${got.build}, ${got.bytes || '?'} bytes, artifact published ${got.published || '?'}, read ${got.date}`);
 } else {
   process.stdout.write(body);
 }

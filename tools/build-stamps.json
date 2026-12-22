@@ -1,20 +1,6 @@
 {
  "stamps": [
   {
-   "n": 621,
-   "build": "136cd7e9fc1d",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-16T22:33:05.262Z"
-  },
-  {
-   "n": 622,
-   "build": "694e5c04bcc2",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-16T22:37:40.214Z"
-  },
-  {
    "n": 623,
    "build": "56528e166ad0",
    "by": "local",
@@ -1545,6 +1531,22 @@
    "by": "local",
    "evidence": "local run, not deployed",
    "at": "2026-12-22T15:38:23.604Z"
+  },
+  {
+   "n": 820,
+   "build": "320f423b90fe",
+   "version": "0.5.75",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-22T15:44:57.740Z"
+  },
+  {
+   "n": 821,
+   "build": "f8a9f99d71ff",
+   "version": "0.5.76",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-22T15:45:04.097Z"
   }
  ]
 }

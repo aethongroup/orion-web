@@ -107,6 +107,40 @@ function selfTest() {
     console.error('SELF-TEST FAIL: a list missing a key the shell asks for did not report it as new');
     rc = 1;
   }
+  /* THE FIXTURE FOR THE SHAPE THAT WAS MISSING, and it runs against the shell rather than against this file.
+     On 2026-12-22, 186 keys were quoted in index.html as values - about:{k:'a_about'}, drawn by
+     t(APPDEF[id].k) - and none of the audit's call shapes could see them, so the list called the shell complete
+     while 1,344 of the 6,816 cells in tools/lang-gaps-baseline.json stayed English. So the self-test regenerates
+     the list and requires every k:'<key>' value in index.html to be in it. With the old audit this case fails
+     and names the keys; with the data pass it passes. A fixture that only compared the committed list to itself
+     would have passed both times. */
+  {
+    let fresh = null;
+    try { fresh = regenerate(); } catch (e) { fresh = null; } finally { fs.writeFileSync(LIST, committed); }
+    let dataKeys = new Set();
+    try {
+      const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+      const en = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang/en.json'), 'utf8'));
+      for (const m of html.matchAll(/k:\s*'([A-Za-z0-9_]+)'/g)) if (typeof en[m[1]] === 'string' && en[m[1]].trim()) dataKeys.add(m[1]);
+    } catch (e) { dataKeys = new Set(); }
+    if (!fresh) {
+      console.error('SELF-TEST FAIL: the generator did not run, so the data-shape case has no verdict');
+      rc = 1;
+    } else if (!dataKeys.size) {
+      console.error('SELF-TEST FAIL: index.html carries no k:\'<key>\' value, so the data-shape case cannot run');
+      rc = 1;
+    } else {
+      const have = new Set(keysOf(fresh));
+      const absent = [...dataKeys].filter((k) => !have.has(k)).sort();
+      if (absent.length) {
+        console.error(`SELF-TEST FAIL: the generator leaves ${absent.length} of ${dataKeys.size} keys the shell passes as data out of the list: ${absent.slice(0, 8).join(', ')}${absent.length > 8 ? ' (+' + (absent.length - 8) + ' more)' : ''}`);
+        rc = 1;
+      } else {
+        console.log(`SELF-TEST: the generator names all ${dataKeys.size} keys the shell passes as data (k:'<key>' in index.html)`);
+      }
+    }
+  }
+
   const same = compare(committed, committed);
   if (same.gone.length || same.came.length) {
     console.error('SELF-TEST FAIL: the committed list does not match itself');

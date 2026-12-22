@@ -156,6 +156,21 @@ const enKeys = new Set(Object.keys(en).filter((k) => typeof en[k] === 'string' &
   }
 }
 
+/* 3d. keys that arrive as data. The passes above read a key only where it is written in a call shape they
+ *     know: t('...'), the registration helpers, tn(), the plural and prefix families. A key that is only ever a
+ *     data value is invisible to all of them, and on 2026-12-22 that was 186 keys carrying 1,344 of the 6,816
+ *     cells in tools/lang-gaps-baseline.json - the launcher draws t(APPDEF[id].k) where the key arrives as
+ *     about:{k:'a_about'}, and the dock table passes keys as array elements (['clip','ac_clip','clip',...]).
+ *     A list missing those keys is a list a fill can gate on and still leave those cells English for ever.
+ *     The rule is the same one 3c uses and for the same reason: draw every quoted literal that is a key
+ *     English defines. It errs towards drawing too much, and an over-drawn key costs one translation while an
+ *     under-drawn one is invisible. */
+{
+  for (const m of src.matchAll(/(['"])([A-Za-z0-9_]{1,80})\1/g)) {
+    if (enKeys.has(m[2])) asked.push({ key: m[2], line: lineAt(m.index), how: 'data', call: "'" + m[2] + "' as a value" });
+  }
+}
+
 const uniq = new Map();
 for (const a of asked) if (!uniq.has(a.key)) uniq.set(a.key, a);
 

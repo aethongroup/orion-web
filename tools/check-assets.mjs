@@ -54,7 +54,24 @@ for (const abs of files) {
   const ext = path.extname(abs).toLowerCase();
   if (!SCAN.has(ext)) continue;
   const rel = path.relative(root, abs).split(path.sep).join('/');
-  const src = fs.readFileSync(abs, 'utf8');
+  let src = fs.readFileSync(abs, 'utf8');
+  /* _META IS THE RECORD'S OWN BOOKKEEPING, NOT SOMETHING THE PAGE NAMES. Every language pack carries
+     _meta.recorded_from: "tools/provenance/<lang>.provenance.json" - a path from the tree root, naming the
+     record the pack was built from. This check resolves a relative path against the directory of the file
+     naming it, which is right for a page and wrong for that field: it looked for
+     lang/tools/provenance/ar.provenance.json, which has never existed, and failed the ship on 97 packs in a
+     tree where every one of those files is present at the root. Metadata is excluded here the same way the
+     source gate excludes it: what a pack says about where it came from is not an asset the page loads.
+     Anything under _meta that a page really does load is still caught by the page that loads it. */
+  if (ext === '.json') {
+    try {
+      const j = JSON.parse(src);
+      if (j && typeof j === 'object' && '_meta' in j) {
+        const { _meta, ...rest } = j;
+        src = JSON.stringify(rest);
+      }
+    } catch (e) { /* not JSON this check can parse: scan it as text, as before */ }
+  }
   scanned++;
   const seen = new Set();
   const add = (raw) => {

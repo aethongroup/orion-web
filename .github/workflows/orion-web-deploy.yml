@@ -342,6 +342,12 @@ jobs:
         # upload. It reds if UNMEASURED_PRODUCT returns to the stop block or the sentence calls it a pass.
         run: bash tools/tests/ship-products-unmeasured.sh
 
+      - name: A pack's _meta is not an asset list, and a missing asset still fails
+        # 2026-12-22, run 51104552462: the ship got past the product check and stopped on 97 provenance paths
+        # that every pack names from the tree root while the check resolved them against lang/. The gate now
+        # skips _meta; this proves it still sees a page that names a file that is not there.
+        run: bash tools/tests/ship-assets-meta.sh
+
       - name: The silhouette gate names its renderer, refuses without it, and judges shape
         # On 2026-12-18 the gate printed one program's version while the check read another, and 192 rasters
         # came back red for a delegate twelve minor versions older than the pack's. The fix is only worth

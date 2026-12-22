@@ -24,7 +24,7 @@ const argv = process.argv.slice(2);
    --selftest; that script implements --self-test, ignored the flag it did not know, and ran the live audit inside the
    step whose whole job was to prove the instrument's own cases. A silent ignore turns a mistyped gate into the thing
    it was supposed to check, and it exits 0 while doing it. */
-const KNOWN_FLAGS = new Set(['--by', '--commit', '--deployment-id', '--failed-step', '--file', '--from-host', '--from-worker-doc', '--operator', '--project', '--run-conclusion', '--run-finished', '--run-id', '--run-started', '--source-commit', '--surface', '--verify-only', '--workflow']);
+const KNOWN_FLAGS = new Set(['--by', '--commit', '--deployment-id', '--failed-step', '--file', '--from-host', '--from-worker-doc', '--operator', '--project', '--run-conclusion', '--run-finished', '--run-id', '--run-started', '--source-commit', '--surface', '--unmeasured-file', '--verify-only', '--workflow']);
 const unknownFlags = process.argv.slice(2).filter((a) => a.startsWith('--') && !KNOWN_FLAGS.has(a.split('=')[0]));
 if (unknownFlags.length) {
   console.error(`${process.argv[1].split('/').pop()}: unknown flag(s): ${unknownFlags.join(', ')}. This script knows ${[...KNOWN_FLAGS].join(', ')}.`);
@@ -54,6 +54,21 @@ const HOST_WATCH = BY === 'host-watch';
    is what makes the deployment unattributable, so the line is written and carries what went wrong: the run's
    conclusion and the step it failed at. The check reports that line as red, which is the actionable state. */
 const RUN_CONCLUSION = opt('run-conclusion', '');
+/* A deploy that shipped while one measurement never ran says so in its own line, by name. On 2026-12-22 the
+   ORBIT ship was correct - build id checked over 1717 files, six copies agreeing - and it stopped because
+   sentrix.aethongroup.workers.dev answered 429. A sibling product being unmeasurable is not a fact about
+   these bytes, so the ship goes out; what it must never do is go out quietly. This reads the note the product
+   check wrote (product, host, status, attempts, time) and stores it on the line, so the record says which
+   product was never seen rather than claiming a clean pass. Absent or unreadable, the line carries nothing
+   extra - a record that invents an unmeasured product is worse than one that omits it. */
+const UNMEASURED_FILE = opt('unmeasured-file', '');
+let UNMEASURED = [];
+if (UNMEASURED_FILE) {
+  try {
+    const a = JSON.parse(fs.readFileSync(UNMEASURED_FILE, 'utf8'));
+    if (Array.isArray(a)) UNMEASURED = a.filter((u) => u && u.product && u.host && u.attempts);
+  } catch (e) { UNMEASURED = []; }
+}
 const VERIFY_ONLY = has('verify-only');
 /* A workflow that stamps and pushes a new commit during its own run deploys a commit that is NOT its head_sha, and
    the host records the stamp commit. Measured 2026-12-15: downloads-page run 49534162705 (head 2be9f33bc) deployed
@@ -231,6 +246,7 @@ const line = JSON.stringify({
   ...(STAMPED ? { run_commit: commit, stamped_commit: true } : {}),
   ...(RUN_CONCLUSION && RUN_CONCLUSION !== 'success' ? { run_conclusion: RUN_CONCLUSION, ...(FAILED_STEP ? { failed_step: FAILED_STEP } : {}) } : {}),
   workflow,
+  ...(UNMEASURED.length ? { unmeasured: UNMEASURED, unmeasured_note: 'products on other hosts that the pre-ship check could not reach; the ship went out and these were never seen' } : {}),
   at: new Date().toISOString(),
 });
 fs.mkdirSync(path.dirname(file), { recursive: true });

@@ -253,12 +253,61 @@ node tools/keys-audit.mjs
 # Exit 3 from it means a product could not be measured - the account or the edge refused to answer
 # (429/5xx on three attempts), not that the product is down. On 2026-12-13 that stopped a ship whose
 # only fault was sentrix answering 429 while every other product answered 200, and the run read as if
-# sentrix were dead. So the ship records it, carries on, and ends as could-not-measure rather than as
-# green: the page goes out, and the run still says a product was never seen. A 404 or a shell page
-# still exits 1 here and stops the ship, which is the difference that matters.
+# sentrix were dead; then it ended the ship as could-not-measure, which on 2026-12-22 kept publishing
+# dead for hours while the tree was correct.
+#
+# SO THE QUESTION IS WHICH SIDE THE UNMEASURED TILE IS ON, AND NOTHING ELSE. The launcher's tiles are
+# other products' sites. A gate fails when it measures the thing and finds it wrong; it reports when it
+# cannot measure. Only the first stops a ship, and only when the thing it could not measure is the thing
+# being shipped. A tile on somebody else's host that answered 429 is a fact about the account or the
+# edge, and the ship carries on, tags, and records it by name with the status, the attempt count and the
+# time - as "shipped with 1 product unmeasured", never as a pass. A tile served by SELF_HOST is this
+# site, so that one stops the ship before the upload: nothing was measured about the bytes going out.
+# A 404 or a shell page still exits 1 and stops the ship, which is the difference that matters.
 UNMEASURED_PRODUCT=0
+UNMEASURED_PRODUCT_STOPS=0
 UNMEASURED_API=0
-node tools/check-products.mjs || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_PRODUCT=1; echo "ship: a product could not be measured (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
+SELF_HOST="${SELF_HOST:-orion-2t5.pages.dev}"
+SHIP_UNMEASURED_FILE="${SHIP_UNMEASURED_FILE:-${TMPDIR:-/tmp}/ship-unmeasured.json}"
+rm -f "$SHIP_UNMEASURED_FILE"
+export SELF_HOST SHIP_UNMEASURED_FILE
+node tools/check-products.mjs || { rc=$?; if [ "$rc" = 3 ]; then
+  if [ -s "$SHIP_UNMEASURED_FILE" ]; then
+    if node -e '
+        const a = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+        process.exit(a.some((u) => u && u.own) ? 0 : 1);' "$SHIP_UNMEASURED_FILE"; then
+      UNMEASURED_PRODUCT_STOPS=1
+      echo "ship: the site this ship deploys was one of the products that could not be measured (see exit 3 above), so nothing is uploaded and nothing is tagged"
+      exit 3
+    fi
+    UNMEASURED_PRODUCT=1
+    echo "ship: a tile on another product's host could not be measured (exit 3 above); that is the account or the edge, not these bytes, so the ship continues and the record will name it"
+  else
+    echo "ship: check-products could not measure a product and wrote no note, so which product it was and whose host it is on are both unknown; the ship stops rather than treat an unknown tile as somebody else's"
+    exit 3
+  fi
+else exit "$rc"; fi; }
+# The sentence the run and the deployment record both carry when a tile on somebody else's host was never
+# seen. Not "passed": the ship shipped, and one product was not measured. It names the product, the host,
+# the status, the attempt count and when the last attempt was.
+unmeasured_line() {
+  node -e '
+    const fs = require("fs");
+    let a = [];
+    try { a = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch (e) { a = []; }
+    if (!Array.isArray(a) || !a.length) process.exit(0);
+    const parts = a.map((u) => u.product + " (" + u.host + " answered " + u.status + " on " + u.attempts + " attempts, the last at " + u.at + ")");
+    process.stdout.write("shipped with " + a.length + " product" + (a.length === 1 ? "" : "s") + " unmeasured: " + parts.join("; "));
+  ' "${SHIP_UNMEASURED_FILE:-/dev/null}" 2>/dev/null || true
+}
+announce_unmeasured() {
+  [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || return 0
+  _unm_line=$(unmeasured_line)
+  [ -n "$_unm_line" ] || return 0
+  echo "ship: $_unm_line"
+  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then printf '%s\n' "$_unm_line" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true; fi
+  return 0
+}
 # before the upload: every relative API path a page calls either has a handler in this tree or is the
 # installed host's own path, listed in tools/api-host-paths.json. A Pages site answers a missing
 # /api/<name> with its 404 document, which is HTML and looks alive, so nothing after the deploy can
@@ -669,6 +718,7 @@ if [ "${SKIP_RECORD:-0}" != "1" ]; then
   RECORDED=0
   for _rattempt in 1 2 3 4 5 6 7 8; do
     node tools/ci/record-deployment.mjs --surface orion-2t5 --project orion --from-host \
+      --unmeasured-file "$SHIP_UNMEASURED_FILE" \
       --commit "$COMMIT" --run-id "${GITHUB_RUN_ID:-0}" --workflow "${RECORD_WORKFLOW:-orion-web-deploy.yml}" || true
     if record_line_present; then RECORDED=1; break; fi
     # Say what is happening and how long it can last. Eight attempts eighty seconds apart is the worst case,
@@ -782,10 +832,12 @@ done
 # verify-live have both passed by here, and that is a real proof of the bytes. What is missing is a
 # measurement of what those bytes do, so this run names the deployment it left live, writes no tag, and
 # claims no completed ship. tools/tests/ship-unmeasured.sh fails if the tag ever moves back above this.
-if [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || [ "${UNMEASURED_API:-0}" = 1 ] || [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
-  if [ "${UNMEASURED_PRODUCT:-0}" = 1 ]; then
-    echo "COULD-NOT-RUN: one product was never measured (see check-products exit 3 above)."
-  fi
+# A product on somebody else's host is NOT in this condition. It is the same shape of fact as the three
+# below - a measurement that never ran - but not the same consequence: the API, the launcher grid and the
+# page itself are the thing being shipped, and a tile on another host is not. Stopping here for it is what
+# kept publishing dead on 2026-12-22 while the bytes were correct, so it is recorded instead
+# (announce_unmeasured) and the ship goes out.
+if [ "${UNMEASURED_API:-0}" = 1 ] || [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
   if [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
     echo "COULD-NOT-RUN: the launcher grid was not on the page at one size, so the hint was never"
     echo "               measured there (see check-launcher-scroll exit 3 above)."
@@ -819,6 +871,7 @@ if [ "${SKIP_STAMP:-0}" = "1" ]; then
     PUBLISHED=1
     SHIP_STAGE="announce"
     echo "ship: no new build number is spent, and $TAG_SKIP already names these bytes on the remote"
+    announce_unmeasured
     beat "done: deployed without a new build number"
     exit 0
   fi
@@ -837,6 +890,7 @@ if [ "${SKIP_STAMP:-0}" = "1" ]; then
     # tag, then died here with "Bad substitution" and reported a red over a deploy that had landed, been proved
     # and been recorded. printf is the portable way to say the same thing.
     echo "ship: tagged $TAG_SKIP at $(printf '%.12s' "$COMMIT"), the commit these bytes were deployed from, not at the record commit HEAD now points at"
+    announce_unmeasured
     beat "done: deployed unchanged bytes, and named them"
     exit 0
   fi
@@ -908,5 +962,6 @@ PUBLISHED=1
 SHIP_STAGE="announce"
 echo "ship: the remote carries $TAG at $(git rev-parse "$TAG")"
 beat "done: $TAG pushed"
+announce_unmeasured
 echo "ship: pushed the build commit and $TAG"
 

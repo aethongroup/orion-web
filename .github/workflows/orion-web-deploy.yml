@@ -333,6 +333,15 @@ jobs:
         # 116 surfaces, 0 failing - it measured the dock's top and never its left. This plants that exact
         # shift in a copy of the tree and requires the gate to call it.
         run: bash tools/tests/clipping-dock.sh
+      - name: A 429 from a sibling product does not stop the ship, and one from this site still does
+        # 2026-12-22: the ship stopped for hours because sentrix.aethongroup.workers.dev answered 429 while
+        # ORBIT's own build id checked out over 1717 files with six copies agreeing. A gate fails when it
+        # measures the thing and finds it wrong; it reports when it cannot measure, and only the first stops
+        # a ship - and only when the thing it could not measure is the thing being shipped. This fixture runs
+        # the decision both ways: a sibling note carries on and is named, an own-host note exits 3 before the
+        # upload. It reds if UNMEASURED_PRODUCT returns to the stop block or the sentence calls it a pass.
+        run: bash tools/tests/ship-products-unmeasured.sh
+
       - name: The silhouette gate names its renderer, refuses without it, and judges shape
         # On 2026-12-18 the gate printed one program's version while the check read another, and 192 rasters
         # came back red for a delegate twelve minor versions older than the pack's. The fix is only worth
@@ -421,11 +430,17 @@ jobs:
           # refuses a tree holding files no commit names - it uploads the directory, so an unnamed
           # file in it is an unnamed file on the host. Nothing here needs the caches.
           PYTHONDONTWRITEBYTECODE: '1'
+          # Where check-products leaves the products it could not reach, for the ship to name and for the
+          # record line to carry. Outside the tree on purpose: ship.sh refuses a tree holding files no
+          # commit names, and the upload is the whole directory.
+          SHIP_UNMEASURED_FILE: ${{ runner.temp }}/ship-unmeasured.json
         run: |
           # A could-not-measure is neither a pass nor a red, and it must not be read as either. Since
-          # 2026-12-16 the ship stops before the tag when a measurement could not run: the bytes are live at
-          # the deployment it names, no tag is written, and the build is not named as shipped (see
-          # tools/tests/ship-unmeasured.sh, which fails if the tag moves back above that branch).
+          # 2026-12-16 the ship stops before the tag when a measurement of ITS OWN BYTES could not run: the
+          # bytes are live at the deployment it names, no tag is written, and the build is not named as
+          # shipped (see tools/tests/ship-unmeasured.sh, which fails if the tag moves back above that branch).
+          # A launcher tile on another product's host is not those bytes: since 2026-12-22 the ship goes out
+          # and records it as "shipped with N products unmeasured" (see tools/tests/ship-products-unmeasured.sh).
           # Red, not a green with a warning: a run that cannot say what it shipped has not finished
           # shipping, and the run's conclusion is a claim about the ship. The message names which of the
           # two states it is, because they need different reactions - bytes live and untagged is a site
@@ -600,6 +615,17 @@ jobs:
           fi
           if [ "${{ steps.ship.outcome }}" = "success" ]; then
             echo "shipped $HEAD_SHA, which $REL"
+            # A ship that went out while a tile on another product's host was never reached is not a clean
+            # pass, and the run's own summary is where a reader looks. The line names the product, the
+            # status, the attempt count and the time; the same line is in the deployment record.
+            unm="${RUNNER_TEMP:-/tmp}/ship-unmeasured.json"
+            if [ -s "$unm" ]; then
+              node -e '
+                const a = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+                const parts = a.map((u) => `${u.product} (${u.host} answered ${u.status} on ${u.attempts} attempts, the last at ${u.at})`);
+                console.log(`shipped with ${a.length} product${a.length === 1 ? "" : "s"} unmeasured: ${parts.join("; ")}`);
+              ' "$unm"
+            fi
           else
             echo "PUSHED, NOT SHIPPED: $HEAD_SHA $REL, and the ship step ended '${{ steps.ship.outcome }}'"
             shiplog="${RUNNER_TEMP:-/tmp}/ship.log"

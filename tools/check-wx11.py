@@ -790,6 +790,25 @@ def main():
                          (an.get('fm') or {}).get('bottom') == (an.get('winH') or 0),
                          'the frame ends at %s and the window is %s tall'
                          % ((an.get('fm') or {}).get('bottom'), an.get('winH')))
+                # ---- ONE NAME PER WINDOW, ON ALL FOUR FACES.
+                c.viewport(1440, 900, dpr=1, mobile=False)
+                time.sleep(0.3)
+                c.goto(base % theme, wait=4.5)
+                for face in ['mix', 'windows', 'linux', 'android']:
+                    c.js("try{var x=WINS[WINS.length-1];if(x)closeWin(x,true)}catch(e){};"
+                         "try{setUI('%s');applyUI();renderDock();skinAttrs&&skinAttrs()}catch(e){}" % face)
+                    time.sleep(1.4)
+                    c.js("try{openApp('files')}catch(e){}")
+                    time.sleep(2.0)
+                    nc = json.loads(c.js(NAMECOUNT))
+                    if nc.get('error'):
+                        want('%s/%s name' % (theme, face), False, nc['error'])
+                        continue
+                    want('%s the %s face names the window exactly once' % (theme, face),
+                         nc.get('count') == 1,
+                         'the face shows %s name element(s): %s'
+                         % (nc.get('count'),
+                            ', '.join('%s="%s"' % (n['sel'], n['txt']) for n in (nc.get('names') or []))))
             finally:
                 c.close()
     finally:
@@ -912,6 +931,26 @@ ANDORDER = r"""
  return JSON.stringify({vw:Math.round(wr.width),winH:Math.round(wr.height),shdr:bx(sh),fm:bx(fm),
   sht:sht?{box:bx(sht),txt:(sht.textContent||'').trim()}:null,
   wmb:wmb?{box:bx(wmb),txt:(wmb.textContent||'').trim()}:null,controls:ctl})
+})()
+"""
+
+# ONE NAME PER WINDOW, ON EVERY FACE. The name is whatever element the face uses for it - the mix face's row
+# span, the windows tab's label, the linux caption's title, the android app bar's title - and the assertion asks
+# for exactly one of them, visible, with text. Two names is the same fault as none: the windows face drew the
+# tab's "guest" and a second "guest" beside the controls (measured 2026-12-22), and the mix face drew none at all
+# before that.
+NAMECOUNT = r"""
+(function(){
+ var ws=WINS.filter(function(x){return x.el&&x.el.offsetParent!==null&&x.el.classList.contains('win')});
+ var w=ws[ws.length-1];if(!w)return JSON.stringify({error:'no window'});
+ var el=w.el,out=[];
+ ['.wx-name','.wmsht','.tb .tt','.shdr .sht','.wx-tab.on .lb'].forEach(function(sel){
+  var n=el.querySelector(sel);if(!n)return;
+  var r=n.getBoundingClientRect(),cs=getComputedStyle(n);
+  if(r.width<2||r.height<2||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return;
+  var t=(n.textContent||'').trim();if(!t)return;
+  out.push({sel:sel,txt:t,w:Math.round(r.width),h:Math.round(r.height)})});
+ return JSON.stringify({names:out,count:out.length})
 })()
 """
 

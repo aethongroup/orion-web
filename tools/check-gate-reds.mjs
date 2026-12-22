@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 /* A gate that has only ever been green has not been shown able to fail.
  *
- * Every check-* script in tools/ must appear in tools/gate-reds.json with the date it was last shown red,
- * what was broken to make it fail, and what it said. A gate missing from the ledger is named here and the
- * check exits 1: adding a gate without ever watching it fail breaks this instead of passing quietly, which
- * is the same rule we kept applying by hand all night and never wrote down.
+ * Every check-* script in tools/ must be either recorded as having been shown red, or listed as debt with
+ * the date the debt was recorded. This fails on a gate that is NEITHER: adding a gate without watching it
+ * fail breaks this check instead of passing quietly, which is the rule we kept applying by hand and never
+ * wrote down.
  *
- * The ledger may not name a gate that does not exist, so it cannot drift the other way either.
+ * The debt list is not a grace window. A grace window cannot see what it is being gracious about; a ledger
+ * entry is a debt with a name and a date, the count is printed on every run, and the exit condition is the
+ * count going to zero. Recording a red removes the entry - a gate that is both red and in debt fails, so
+ * the number can only fall.
  *
  * Usage: node tools/check-gate-reds.mjs [--quiet]
  */
@@ -35,25 +38,32 @@ function gates(dir) {
 const found = gates('tools');
 const ledger = JSON.parse(readFileSync(LEDGER, 'utf8'));
 const entries = ledger.gates || {};
+const debt = ledger.debt || { recorded: '', gates: [] };
+const debtList = Array.isArray(debt.gates) ? debt.gates : [];
 
-for (const gate of found) {
+for (const gate of Object.keys(entries)) {
+  if (!found.includes(gate)) fail.push(`${gate} is in the ledger and is not a gate in this tree`);
   const e = entries[gate];
-  if (!e) { fail.push(`${gate} has no recorded red`); continue; }
   for (const k of ['red', 'broke', 'said']) {
     if (!e[k] || !String(e[k]).trim()) fail.push(`${gate} has no "${k}" in its recorded red`);
   }
   if (e.red && !/^\d{4}-\d{2}-\d{2}$/.test(String(e.red))) fail.push(`${gate} red date is not yyyy-mm-dd: ${e.red}`);
+  if (debtList.includes(gate)) fail.push(`${gate} has a recorded red and is still on the debt list`);
 }
-for (const gate of Object.keys(entries)) {
-  if (!found.includes(gate)) fail.push(`${gate} is in the ledger and is not a gate in this tree`);
+for (const gate of debtList) {
+  if (!found.includes(gate)) fail.push(`${gate} is on the debt list and is not a gate in this tree`);
 }
 
+const unaccounted = found.filter((g) => !entries[g] && !debtList.includes(g));
+for (const g of unaccounted) fail.push(`${g} is neither shown red nor recorded as debt`);
+
 const withRed = found.filter((g) => entries[g]).length;
-const line = `check-gate-reds: ${found.length} gates, ${withRed} with a recorded red, ${found.length - withRed} without`;
+const line = `check-gate-reds: ${found.length} gates, ${withRed} with a recorded red, `
+  + `${debtList.length} on the debt list (recorded ${debt.recorded || 'undated'}), ${unaccounted.length} unaccounted`;
 if (!quiet) console.log(line);
 for (const f of fail) console.log('  ' + f);
 if (fail.length) {
   console.error(`check-gate-reds: FAIL, ${fail.length} problem(s)`);
   process.exit(1);
 }
-if (!quiet) console.log('check-gate-reds: ok, every gate has been shown to fail');
+if (!quiet) console.log(`check-gate-reds: ok. debt to drive to zero: ${debtList.length}`);

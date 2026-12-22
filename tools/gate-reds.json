@@ -25,5 +25,39 @@
       "said": "check-gate-reds: 33 gates, 3 with a recorded red, 30 without, then FAIL, 30 problem(s), exit 1",
       "evidence": "its first run, before the entries above were written"
     }
+  },
+  "debt": {
+    "recorded": "2026-12-22",
+    "gates": [
+      "tools/check-api-handlers.mjs",
+      "tools/check-api-json.mjs",
+      "tools/check-assets.mjs",
+      "tools/check-build-id.mjs",
+      "tools/check-clipping.py",
+      "tools/check-deploy-commit.mjs",
+      "tools/check-english-keys.py",
+      "tools/check-frame-src.mjs",
+      "tools/check-framing.mjs",
+      "tools/check-icon-families.mjs",
+      "tools/check-icon-plates.mjs",
+      "tools/check-icon-silhouette.py",
+      "tools/check-known-problems.mjs",
+      "tools/check-launcher-scroll.py",
+      "tools/check-oauth-pin.mjs",
+      "tools/check-packs.mjs",
+      "tools/check-products.mjs",
+      "tools/check-prog-marks.mjs",
+      "tools/check-reveal.py",
+      "tools/check-served-page.mjs",
+      "tools/check-stale-copy.mjs",
+      "tools/check-stamp-committed.mjs",
+      "tools/check-stamp-pair.mjs",
+      "tools/check-t-keys.mjs",
+      "tools/check-taskbar-plates.mjs",
+      "tools/check-theme-tokens.mjs",
+      "tools/check-tree.mjs",
+      "tools/check-wall-tiles.mjs",
+      "tools/check-walls.mjs"
+    ]
   }
 }

@@ -5023,6 +5023,16 @@ function netSvg(){
 }
 function netWords(){if(airOn())return t('qs_air_on');const n=DEV.net||{};if(n.online===null||n.online===undefined)return t('m_na');
  if(n.online===false)return t('qs_offline');return t('qs_online')}
+/* THE STATUS BAR MAY NOT INVENT A NETWORK STATE. The bar already read through netWords, which says
+   "not available" when navigator.onLine is not a boolean, but System Monitor read navigator.onLine
+   directly - so with the API removed the bar said nothing was known and the monitor said "Offline", a
+   claim made from a value that does not exist (measured 2026-12-22 with onLine, connection and getBattery
+   all removed: bar "not available", monitor "Offline"). One reading, one sentence, both places. The
+   generation is appended only when the browser reports one, so a browser that has connection but no
+   effectiveType reads "Online" and claims no generation. */
+function netLine(){if(airOn())return t('qs_air_on');const n=netRead();
+ if(n.online===null||n.online===undefined)return t('m_na');
+ return (n.online?t('m_online'):t('m_offline'))+((n.online&&n.eff&&netGen(n.eff))?' · '+netGen(n.eff):'')}
 function battWords(){const b=DEV.batt||{};if(!b.known)return t('m_na');
  return numF(Math.round(b.level*100))+'%'+(b.charging?' · '+t('m_charging'):'')}
 function paintBar(){
@@ -6098,7 +6108,7 @@ function renderMon(w){
   let est={usage:0,quota:0};try{est=await navigator.storage.estimate()}catch(e){}const used=bytesUsed();
   $('#md').innerHTML=kv(t('m_disk_used'),fmtB(used)+' / '+numF(S.disk.size)+' GB')+'<div class="bar"><i style="width:'+Math.max(1,Math.min(100,used/(S.disk.size*1073741824)*100))+'%"></i></div>'+kv(t('m_quota'),est.quota?fmtB(est.usage)+' / '+fmtB(est.quota):t('m_na'));
   const c=navigator.connection;
-  $('#ms').innerHTML=kv(t('m_ver'),'ORBIT '+VER)+kv(t('m_host'),S.disk.host)+kv(t('m_cores'),navigator.hardwareConcurrency?numF(navigator.hardwareConcurrency):t('m_na'))+kv(t('m_up'),fmtUp(upSec()))+kv(t('m_boots'),numF(S.boots))+kv(t('m_net'),(navigator.onLine?t('m_online'):t('m_offline'))+(c&&netGen(c.effectiveType)?' · '+netGen(c.effectiveType):''))+kv(t('m_batt'),battTxt||t('m_na'));
+  $('#ms').innerHTML=kv(t('m_ver'),'ORBIT '+VER)+kv(t('m_host'),S.disk.host)+kv(t('m_cores'),navigator.hardwareConcurrency?numF(navigator.hardwareConcurrency):t('m_na'))+kv(t('m_up'),fmtUp(upSec()))+kv(t('m_boots'),numF(S.boots))+kv(t('m_net'),netLine())+kv(t('m_batt'),battTxt||t('m_na'));
   $('#mp').innerHTML='<tr><th>'+esc(t('m_pid'))+'</th><th>'+esc(t('f_name'))+'</th><th>'+esc(t('m_up'))+'</th><th></th></tr><tr><td data-num="id">1</td><td>orion-init</td><td>'+fmtUp(upSec())+'</td><td></td></tr>'+WINS.map(x=>'<tr><td data-num="id">'+x.id+'</td><td>'+esc(t(APPDEF[x.app].k))+'</td><td>'+fmtUp(Math.floor((Date.now()-x.born)/1000))+'</td><td>'+(x===w?'':'<button class="btn sm" data-k="'+x.id+'">'+esc(t('m_end'))+'</button>')+'</td></tr>').join('');
   b.querySelectorAll('[data-k]').forEach(k=>k.onclick=()=>{const x=WINS.find(o=>String(o.id)===k.dataset.k);if(x)closeWin(x);upd()})};
  upd();const iv=setInterval(upd,1000);w.clean.push(()=>clearInterval(iv))}

@@ -197,6 +197,34 @@ _attempt=1
 # spend), the ledger row recording what the stamp wrote, the build commit and the push. Everything below
 # reads the tree and must write nothing, because the skip branch has no commit to carry a write; the skip
 # branch checks that the tree is still the tree after this returns.
+# The sentence the run and the deployment record both carry when a tile on somebody else's host was never
+# seen. Not "passed": the ship shipped, and one product was not measured. It names the product, the host,
+# the status, the attempt count and when the last attempt was.
+unmeasured_line() {
+  node -e '
+    const fs = require("fs");
+    let a = [];
+    try { a = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch (e) { a = []; }
+    if (!Array.isArray(a) || !a.length) process.exit(0);
+    const parts = a.map((u) => u.product + " (" + u.host + " answered " + u.status + " on " + u.attempts + " attempts, the last at " + u.at + ")");
+    process.stdout.write("shipped with " + a.length + " product" + (a.length === 1 ? "" : "s") + " unmeasured: " + parts.join("; "));
+  ' "${SHIP_UNMEASURED_FILE:-/dev/null}" 2>/dev/null || true
+}
+announce_unmeasured() {
+  [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || return 0
+  _unm_line=$(unmeasured_line)
+  [ -n "$_unm_line" ] || return 0
+  echo "ship: $_unm_line"
+  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then printf '%s\n' "$_unm_line" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true; fi
+  return 0
+}
+
+# THESE TWO LIVE OUTSIDE prepare_and_gate(), AND THAT IS NOT STYLE. A gate fixture (tools/tests/
+# ship-skip-gates.sh) reads that function's body up to the first "}" on a line of its own, so a function
+# defined inside it ends the body early and every gate after it reads as running outside the gate function -
+# which is exactly what happened on 2026-12-22 run 51104245894: nine gates reported as skipped by the branch
+# that spends no build number, and the ship never started. A brace at column 0 inside a function is legal
+# shell and still a lie to every reader that counts braces.
 prepare_and_gate() {
 # THE WRITE MODE, AND ONLY IN PREPARE. These three generators write deployed paths, so they run on the call
 # before the stamp and never on the call after it: that call sets GATES_ONLY=1 and verifies without writing.
@@ -287,27 +315,6 @@ node tools/check-products.mjs || { rc=$?; if [ "$rc" = 3 ]; then
     exit 3
   fi
 else exit "$rc"; fi; }
-# The sentence the run and the deployment record both carry when a tile on somebody else's host was never
-# seen. Not "passed": the ship shipped, and one product was not measured. It names the product, the host,
-# the status, the attempt count and when the last attempt was.
-unmeasured_line() {
-  node -e '
-    const fs = require("fs");
-    let a = [];
-    try { a = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch (e) { a = []; }
-    if (!Array.isArray(a) || !a.length) process.exit(0);
-    const parts = a.map((u) => u.product + " (" + u.host + " answered " + u.status + " on " + u.attempts + " attempts, the last at " + u.at + ")");
-    process.stdout.write("shipped with " + a.length + " product" + (a.length === 1 ? "" : "s") + " unmeasured: " + parts.join("; "));
-  ' "${SHIP_UNMEASURED_FILE:-/dev/null}" 2>/dev/null || true
-}
-announce_unmeasured() {
-  [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || return 0
-  _unm_line=$(unmeasured_line)
-  [ -n "$_unm_line" ] || return 0
-  echo "ship: $_unm_line"
-  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then printf '%s\n' "$_unm_line" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true; fi
-  return 0
-}
 # before the upload: every relative API path a page calls either has a handler in this tree or is the
 # installed host's own path, listed in tools/api-host-paths.json. A Pages site answers a missing
 # /api/<name> with its 404 document, which is HTML and looks alive, so nothing after the deploy can

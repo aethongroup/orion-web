@@ -24,6 +24,12 @@
       "broke": "the ledger holding only three of the tree's gates, so thirty had never been shown to fail",
       "said": "check-gate-reds: 33 gates, 3 with a recorded red, 30 without, then FAIL, 30 problem(s), exit 1",
       "evidence": "its first run, before the entries above were written"
+    },
+    "tools/check-surfaces.mjs": {
+      "red": "2026-12-22",
+      "broke": "the tree's version.json with no surfaces block in it",
+      "said": "check-surfaces: version.json carries no surfaces block - a number with no surface named beside it, exit 1",
+      "evidence": "its first run, before the block was written into version.json"
     }
   },
   "debt": {

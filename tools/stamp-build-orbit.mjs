@@ -50,6 +50,7 @@ import { fileURLToPath } from 'node:url';
 import { basename } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { treeId, deployedFiles } from './build-id.mjs';
+import { surfaces } from './surfaces-version.mjs';
 
 /* A FLAG THIS SCRIPT DOES NOT KNOW IS REFUSED, NOT IGNORED. On 2026-12-16 a workflow asked the deploy audit for
    --selftest; that script implements --self-test, ignored the flag it did not know, and ran the live audit inside the
@@ -474,6 +475,12 @@ version.indexBytes = finalBytes.length;
    DERIVED), so writing it cannot move the id. */
 version.updated = new Date().toISOString();
 if (!version.notes) version.notes = [];
+/* EVERY SURFACE, EACH WITH ITS OWN NUMBER AND ITS OWN SOURCE. One number cannot be true for a web build, a
+   simulator release and an Android package cut by three lanes on three days; what is single is this call,
+   which reads each surface from that surface's own build and keeps a surface it cannot read in the block
+   saying so rather than dropping it. Blanked out of the id by build-id.mjs, so an Android cut cannot move
+   the web build id. */
+version.surfaces = surfaces({ root, version, web: { version: version.version, build: version.build, stamp: version.stamp, updated: version.updated } });
 writeFileSync(vpath, JSON.stringify(version, null, 1) + '\n');
 
 // build.json carries the two identifiers side by side, next to the file count and the digest

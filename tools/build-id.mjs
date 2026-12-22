@@ -41,7 +41,11 @@ const DERIVED = {
   /* 'version' belongs here since 2026-12-19: the stamper now derives the version from the build, so the
    * version is an OUTPUT of the derivation. Hashed, a version bump moved the id, which made the
    * unchanged-bytes refusal impossible to keep - every run would have looked like new content. */
-  'version.json': ['build', 'stamp', 'buildDigest', 'indexSha256', 'indexBytes', 'updated', 'version'],
+  /* 'surfaces' is blanked for the same reason as the rest: it carries the OTHER lanes' numbers (the
+     simulator's release, the Android package's build), and the web id must name the web bytes. Hashed, an
+     Android cut that only rewrote android-build.json would move the web build id without a byte of the web
+     tree changing. */
+  'version.json': ['build', 'stamp', 'buildDigest', 'indexSha256', 'indexBytes', 'updated', 'version', 'surfaces'],
   'build.json': ['stamp', 'build', 'files', 'digest', 'bytes'],
 };
 

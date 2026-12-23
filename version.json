@@ -1,5 +1,5 @@
 {
- "version": "0.5.86",
+ "version": "0.6.9",
  "build": "edc22bf52419",
  "notes": [
   {
@@ -11,18 +11,18 @@
   "version": "0.3.3",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-sim-v0.3.3/ORION-Simulator-0.3.3-x64.exe"
  },
- "indexSha256": "eb3962251bb66366397667efbd61a0b03cedba01adb80681428a27d465f68c95",
- "indexBytes": 1877421,
- "stamp": "orion-web-v831",
+ "indexSha256": "c0f468fe30b7a61890ddeba153941365b9c2dc2463922aa60a54fe724c05d7b1",
+ "indexBytes": 1877420,
+ "stamp": "orion-web-v832",
  "buildDigest": "edc22bf52419",
- "updated": "2026-12-23T23:13:52.646Z",
+ "updated": "2026-12-23T23:59:00.984Z",
  "surfaces": [
   {
    "surface": "web",
-   "version": "0.5.86",
+   "version": "0.6.9",
    "build": "edc22bf52419",
-   "stamp": "orion-web-v831",
-   "updated": "2026-12-23T23:13:52.646Z",
+   "stamp": "orion-web-v832",
+   "updated": "2026-12-23T23:59:00.984Z",
    "source": "derived from this build",
    "status": "read"
   },

@@ -210,7 +210,22 @@ unmeasured_line() {
     process.stdout.write("shipped with " + a.length + " product" + (a.length === 1 ? "" : "s") + " unmeasured: " + parts.join("; "));
   ' "${SHIP_UNMEASURED_FILE:-/dev/null}" 2>/dev/null || true
 }
+# THE ACCOUNT IS NOT THE BYTES. Measured 2026-12-24: orion-2t5, cortex-datum and prism-axd each answer every
+# /api/* path with their own site's HTML 404, and the CORTEX control route answers the same way, so Pages
+# Functions are not running for any project on this account. That is a fact about the account and not about the
+# bytes this ship uploaded and proved live, so it is named and recorded and the ship goes out. Main's ruling,
+# 2026-12-24: "an ORBIT ship continues and names the API measurement as unmeasured in the body and the log",
+# because blocking every ship on a condition the deploy cannot change is how a gate becomes something people
+# route around. The launcher grid still stops the ship: that one is a measurement of this page.
+API_UNMEASURED_LINE="the account answers every /api/* path with the site's HTML; the Functions bundle is in the tree and could not be measured"
+announce_unmeasured_api() {
+  [ "${UNMEASURED_API:-0}" = "1" ] || return 0
+  echo "ship: $API_UNMEASURED_LINE"
+  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then printf '%s\n' "- $API_UNMEASURED_LINE" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true; fi
+  return 0
+}
 announce_unmeasured() {
+  announce_unmeasured_api
   [ "${UNMEASURED_PRODUCT:-0}" = 1 ] || return 0
   _unm_line=$(unmeasured_line)
   [ -n "$_unm_line" ] || return 0
@@ -844,15 +859,12 @@ done
 # page itself are the thing being shipped, and a tile on another host is not. Stopping here for it is what
 # kept publishing dead on 2026-12-22 while the bytes were correct, so it is recorded instead
 # (announce_unmeasured) and the ship goes out.
-if [ "${UNMEASURED_API:-0}" = 1 ] || [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
-  if [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
-    echo "COULD-NOT-RUN: the launcher grid was not on the page at one size, so the hint was never"
-    echo "               measured there (see check-launcher-scroll exit 3 above)."
-  fi
-  if [ "${UNMEASURED_API:-0}" = 1 ]; then
-    echo "COULD-NOT-RUN: the API assertion never measured whether the Functions bundle is being invoked,"
-    echo "               because the account's Functions are not answering as data (see exit 3 above)."
-  fi
+# The API measurement is deliberately NOT in this condition. It reports the account, not these bytes, and it is
+# named by announce_unmeasured_api() wherever this run records itself. The launcher grid is in it because that is
+# a measurement of this page and there is no other place it can be taken.
+if [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
+  echo "COULD-NOT-RUN: the launcher grid was not on the page at one size, so the hint was never"
+  echo "               measured there (see check-launcher-scroll exit 3 above)."
   echo "ship: the bytes at $DEPLOY are live and verify-live passed, but this run did not measure what they"
   echo "      do, so it writes no tag and claims no completed ship. This is not a pass and not a red."
   # The caller has to be able to tell "live and untagged" from "nothing uploaded", because the two need

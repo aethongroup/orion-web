@@ -30,7 +30,7 @@ case "$block_stop" in
   *'UNMEASURED_PRODUCT'*) say_fail "the stop block still tests UNMEASURED_PRODUCT, so a 429 from a sibling product stops the ship again" ;;
 esac
 case "$block_stop" in
-  *'UNMEASURED_API'*) : ;; *) say_fail "the stop block no longer tests UNMEASURED_API - the API is the thing being shipped and must still stop a ship" ;;
+  *'UNMEASURED_LAUNCHER'*) : ;; *) say_fail "the stop block no longer tests UNMEASURED_LAUNCHER - the launcher grid is a measurement of this page and must still stop a ship" ;;
 esac
 
 # 2. the decision itself, run twice: a sibling note carries on, an own-host note exits 3 before the upload.
@@ -71,7 +71,9 @@ case "$out" in *CONTINUED*) say_fail "the own-host case fell through to the uplo
 case "$out" in *'nothing is uploaded and nothing is tagged'*) : ;; *) say_fail "the own-host case does not say that nothing was uploaded" ;; esac
 
 # 3. what the run and the record say when a sibling was never seen: shipped, and one product unmeasured.
-announce=$(awk '/^unmeasured_line\(\) \{/{p=1} p{print} p && /^}$/ && ++n==2{exit}' "$ship")
+# three functions in this block now: unmeasured_line, announce_unmeasured_api and announce_unmeasured. The API line
+# is announced from inside announce_unmeasured, so all three have to come out together for the fragment to run.
+announce=$(awk '/^unmeasured_line\(\) \{/{p=1} p{print} p && /^}$/ && ++n==3{exit}' "$ship")
 [ -n "$announce" ] || say_fail "unmeasured_line/announce_unmeasured could not be read out of ship.sh"
 if [ -n "$announce" ]; then
   work=$(mktemp -d)

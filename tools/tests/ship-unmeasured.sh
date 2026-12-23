@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # ship-unmeasured.sh - a ship that measured nothing about its own bundle may not name the build.
 #
+# 2026-12-24, main's ruling: the /api/* measurement reports the ACCOUNT, not these bytes - orion-2t5,
+# cortex-datum and prism-axd all answer every /api/* path with their own HTML - so it is named and recorded and
+# the ship goes out. The launcher grid is still a measurement of this page and still stops the ship. This fixture
+# now proves both directions: the launcher branch exits 3 without a tag, and the API alone does not.
+#
 # The fault this guards, measured on 2026-12-16: tools/ship.sh wrote and pushed the tag, printed
 # "done: $TAG pushed", and only then reported COULD-NOT-RUN and exited 3. The workflow turned that 3 into
 # exit 0 with a warning, so the run was green, the tag existed, and the one thing missing was a
@@ -37,7 +42,7 @@ else
     echo 'set -u'
     echo 'beat(){ echo "beat: $1"; }'
     echo 'DEPLOY="https://example.pages.dev"'
-    echo 'UNMEASURED_API=1; UNMEASURED_PRODUCT=0'
+    echo 'UNMEASURED_LAUNCHER=1; UNMEASURED_API=0; UNMEASURED_PRODUCT=0'
     printf '%s\n' "$block"
     echo 'echo "NO-EXIT: the branch fell through without exiting"'
   } > "$tmp"
@@ -57,5 +62,29 @@ else
   rm -f "$outcome"
 fi
 
-if [ "$fail" = 0 ]; then echo "PASS: an unmeasured ship names its deployment, writes no tag, and exits 3"; fi
+# 3. the API measurement alone does NOT stop the ship, and says what it is. Main's ruling, 2026-12-24.
+api_tmp=$(mktemp)
+{
+  echo 'set -u'
+  echo 'beat(){ echo "beat: $1"; }'
+  echo 'DEPLOY="https://example.pages.dev"'
+  echo 'UNMEASURED_API=1; UNMEASURED_LAUNCHER=0; UNMEASURED_PRODUCT=0'
+  printf '%s\n' "$block"
+  echo 'echo "FELL-THROUGH: the ship carries on"'
+} > "$api_tmp"
+api_outcome=$(mktemp); rm -f "$api_outcome"
+api_out=$(SHIP_OUTCOME_FILE="$api_outcome" sh "$api_tmp" 2>&1); api_rc=$?
+rm -f "$api_tmp"
+case "$api_out" in *"FELL-THROUGH"*) : ;; *) say_fail "the API measurement alone stopped the ship (exit $api_rc), and main ruled it must not";; esac
+case "$api_out" in *"no tag"*) say_fail "the API measurement alone still reports that it wrote no tag";; esac
+if [ -s "$api_outcome" ]; then say_fail "the API measurement alone wrote a bytes-live-untagged outcome file, so a caller would read it as a stopped ship"; fi
+rm -f "$api_outcome"
+
+# 4. and the line it names is the one main asked for, in the log
+case "$(cat "$ship")" in
+  *"the account answers every /api/* path with the site's HTML; the Functions bundle is in the tree and could not be measured"*) : ;;
+  *) say_fail "ship.sh no longer carries the sentence that names the API measurement as unmeasured";;
+esac
+
+if [ "$fail" = 0 ]; then echo "PASS: the launcher branch names its deployment, writes no tag and exits 3; the API alone is named and the ship goes out"; fi
 exit "$fail"

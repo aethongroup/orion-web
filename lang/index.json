@@ -1,13 +1,13 @@
 {
 "af": {
-"keys": 1128,
+"keys": 1149,
 "tot": 1171,
-"done": 1082,
-"pending": 43,
-"pending_total": 89,
-"cognates": 46,
+"done": 1102,
+"pending": 22,
+"pending_total": 69,
+"cognates": 47,
 "script": "latin",
-"blank": 43,
+"blank": 22,
 "placeholder_only": 0,
 "identical_allowlisted": 0,
 "provenance": {
@@ -15,7 +15,7 @@
 "origin": {
 "english-copy": 78,
 "authored": 9,
-"machine": 970,
+"machine": 991,
 "agent": 76
 },
 "reviewed_person": 0

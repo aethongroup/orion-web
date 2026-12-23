@@ -83,7 +83,7 @@ node tools/files-list.mjs >/dev/null
 # The same gates the ship runs before its upload, because a preview is the build a person actually
 # opens: this script used to run four of ship.sh's eleven and look identical to a ship while doing it.
 # A red gate here aborts before the upload, exactly as it does in the ship.
-for g in check-tree check-packs check-products check-api-handlers check-theme-tokens check-icon-plates check-icon-families; do
+for g in check-tree check-products check-api-handlers check-theme-tokens check-icon-plates check-icon-families; do
   printf 'deploy-preview: %-20s ' "$g"
   node "tools/$g.mjs" >/tmp/gate.log 2>&1 && echo ok || { echo FAIL; tail -10 /tmp/gate.log; exit 1; }
 done

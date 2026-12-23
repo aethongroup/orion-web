@@ -266,12 +266,12 @@ node tools/ci/check-flags.mjs
 # aethon-desktop's tools/release/i18n-invariant-tokens.json never reaches it. This compares the two and
 # refuses the ship on any name in one and not the other. Same file aethon-desktop runs, unedited.
 node tools/brand-terms-parity-runner.mjs --local tools/brand-terms.json --remote-url https://raw.githubusercontent.com/aethongroup/aethon-desktop/main/tools/release/i18n-invariant-tokens.json
-# the language ratchet: no pack below its baseline, and the English reference cannot grow unnoticed.
-# The record also carries the key list it was taken against and a sha256 over it, so a re-cut key space
-# refuses the ship (exit 3, both key sets printed) instead of being compared as if nothing had moved.
-node tools/check-packs.mjs
+# the language ratchet is check-tree's own ceilings, three lines above: lang gaps, per-pack lag, English-identical
+# values and Latin leaks are each pinned to a number that may only come down, and the key space is checked against
+# lang/index.json there too. check-packs.mjs used to repeat that rule in a weaker form; it was removed on
+# 2026-12-23 (7f33888) and this call was left behind, so the ship died on a module that no longer exists.
 # the keys the shell actually asks for, resolved against en.json: every t('literal') and every registration key.
-# check-packs measures coverage of the reference key set; this measures that the keys the page names exist at all,
+# check-tree measures coverage of the reference key set; this measures that the keys the page names exist at all,
 # which is the hole that let seg() print raw keys in every language with the ratchet green. It exits 0 printing
 # "none" when nothing is missing, and names the key and the row when something is.
 node tools/keys-audit.mjs

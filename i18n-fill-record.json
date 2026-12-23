@@ -1,24 +1,32 @@
 {
  "af": {
   "ab_boot_none": {
-   "source": "refused",
-   "code": "untranslated_fragment",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "ab_disk_note": {
-   "source": "refused",
-   "code": "untranslated_fragment",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "br_bm_off": {
-   "source": "refused",
-   "code": "untranslated_fragment",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "br_bm_on": {
-   "source": "refused",
-   "code": "untranslated_fragment",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "br_fwd": {
    "source": "refused",
@@ -51,18 +59,22 @@
    "at": "2026-12-23"
   },
   "br_min_ago": {
-   "source": "refused",
-   "code": "model_error",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "br_new_tab": {
-   "source": "refused",
-   "code": "model_error",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "br_no_bookmarks": {
    "source": "refused",
-   "code": "model_error",
+   "code": "sense_mismatch",
    "at": "2026-12-23"
   },
   "br_no_downloads": {
@@ -77,13 +89,15 @@
   },
   "br_none_closed": {
    "source": "refused",
-   "code": "model_error",
+   "code": "back_translation_failed",
    "at": "2026-12-23"
   },
   "br_note_engine": {
-   "source": "refused",
-   "code": "model_error",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "br_open_engine": {
    "source": "refused",
@@ -91,9 +105,11 @@
    "at": "2026-12-23"
   },
   "sec_scan_now": {
-   "source": "refused",
-   "code": "model_error",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "sec_scanned": {
    "source": "refused",
@@ -101,19 +117,25 @@
    "at": "2026-12-23"
   },
   "sec_scanning": {
-   "source": "refused",
-   "code": "model_error",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "sec_title": {
-   "source": "refused",
-   "code": "model_error",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "sec_transport": {
-   "source": "refused",
-   "code": "model_error",
-   "at": "2026-12-23"
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
   },
   "a_about": {
    "source": "refused",
@@ -299,9 +321,10 @@
   },
   "ab_real": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "A browser-based view of the ORBIT screw. It runs entirely on your device.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "ab_req": {
@@ -510,9 +533,9 @@
   },
   "apps": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "not proven: the only reading came from the same route that wrote it",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "arc_created": {
@@ -629,16 +652,18 @@
   },
   "bios_1": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "DATUM firearms 1.0",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "bios_2": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "ORBIT Virtual Machine, Secure Boot Enabled",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "boot_live": {
@@ -760,9 +785,10 @@
   },
   "cam_off2": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "Start it to see a live image. ORBIT asks the browser to the device; nothing is recorded until you take a photo.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "cam_photos": {
@@ -1231,9 +1257,10 @@
   },
   "d_disk1": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "Orbit virtual drive",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "d_disk2": {
@@ -1245,9 +1272,10 @@
   },
   "d_erase": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "Scrap disk and install ORBIT",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "d_free": {
@@ -1358,10 +1386,8 @@
    "at": "2026-12-23"
   },
   "did_you_mean": {
-   "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "source": "refused",
+   "code": "sense_mismatch",
    "at": "2026-12-23"
   },
   "dir_desktop": {
@@ -1599,16 +1625,15 @@
   },
   "f_sub": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "Recharge to start ORBIT from the disk you just set up.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "f_title": {
-   "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "source": "refused",
+   "code": "untranslated_fragment",
    "at": "2026-12-23"
   },
   "f_toobig": {
@@ -1792,9 +1817,9 @@
   },
   "i_title": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "not proven: the only reading came from the same route that wrote it",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "icf_foot": {
@@ -1972,10 +1997,11 @@
   },
   "is_selected": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
-   "at": "2026-12-23"
+   "proven": "shape restored from the source (spacing and/or terminal mark the door dropped): the app concatenates and the label carries its own punctuation",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "whitespace_restored": true
   },
   "is_showing_its_info_panel_the_ap": {
    "source": "refused",
@@ -2034,9 +2060,9 @@
   },
   "languages": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "not proven: the only reading came from the same route that wrote it",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "launcher": {
@@ -2125,9 +2151,10 @@
   },
   "lim_no": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "Orbit is no responsibility.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "lim_r1": {
@@ -2287,9 +2314,10 @@
   },
   "lim_yes": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "What does Orbit do in this",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "listening": {
@@ -2425,30 +2453,32 @@
   },
   "luc_sub": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "Your assistant within ORBIT. Here is exactly what it is.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "luc_sug": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "Let LUCID offer suggestions (it never happens without asking)",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "luc_title": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "not proven: the only reading came from the same route that wrote it",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "lucid_date": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "not proven: the only reading came from the same route that wrote it",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "lucid_desktop_empty": {
@@ -2458,10 +2488,11 @@
   },
   "lucid_found": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
-   "at": "2026-12-23"
+   "proven": "shape restored from the source (spacing and/or terminal mark the door dropped): the app concatenates and the label carries its own punctuation",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "whitespace_restored": true
   },
   "lucid_mem_not_reported": {
    "source": "refused",
@@ -2470,9 +2501,10 @@
   },
   "lucid_monitor": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "System screen is open: {v1}, {v2} of recording time, {v3} walk.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "lucid_note_empty": {
@@ -2482,16 +2514,18 @@
   },
   "lucid_settings": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "Settings are open. Mode: {v1}, appearance: {v2}, language: {v3}, ORBIT {v4}.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "lucid_storage": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "ORBIT files use {v1} of browser boot. Device memory: {v2}.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "lucid_summary": {
@@ -2535,8 +2569,10 @@
    "at": "2026-12-23"
   },
   "m_cores": {
-   "source": "refused",
-   "code": "model_error",
+   "source": "machine",
+   "proven": "not proven: the only reading came from the same route that wrote it",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "m_cpu": {
@@ -2584,9 +2620,9 @@
   },
   "m_ms": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "not proven: the only reading came from the same route that wrote it",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "m_na": {
@@ -2705,10 +2741,8 @@
    "at": "2026-12-23"
   },
   "n_ago": {
-   "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "source": "refused",
+   "code": "too_long",
    "at": "2026-12-23"
   },
   "n_batt_b": {
@@ -2903,9 +2937,10 @@
   },
   "net_none": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "This page only records traffic that ORBIT itself makes; it cannot see what other files or programs do.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "net_ok": {
@@ -2944,10 +2979,8 @@
    "at": "2026-12-23"
   },
   "net_sub": {
-   "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "source": "refused",
+   "code": "untranslated_fragment",
    "at": "2026-12-23"
   },
   "net_title": {
@@ -3117,9 +3150,10 @@
   },
   "per_sub": {
    "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "proven": "back-translation kept the sense",
+   "back": "Choose an appearance and what you use ORBIT for. It changes the shelf and the theme right now.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "per_title": {
@@ -3698,10 +3732,8 @@
    "at": "2026-12-23"
   },
   "resetting_orbit": {
-   "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "source": "refused",
+   "code": "sense_mismatch",
    "at": "2026-12-23"
   },
   "restart": {
@@ -3836,17 +3868,13 @@
    "at": "2026-12-23"
   },
   "s1": {
-   "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "source": "refused",
+   "code": "sense_mismatch",
    "at": "2026-12-23"
   },
   "s2": {
-   "source": "machine",
-   "proven": "short label: no back-translation can prove it",
-   "route": "m2m",
-   "model": "m2m100",
+   "source": "refused",
+   "code": "sense_mismatch",
    "at": "2026-12-23"
   },
   "s3": {
@@ -4086,11 +4114,8 @@
    "at": "2026-12-23"
   },
   "s3_lim_body": {
-   "source": "machine",
-   "proven": "back-translation kept the sense",
-   "back": "S3 – body",
-   "route": "m2m",
-   "model": "m2m100",
+   "source": "refused",
+   "code": "synonym_list",
    "at": "2026-12-23"
   },
   "s3_limits": {
@@ -4182,9 +4207,9 @@
   "s3_p_ask_d": {
    "source": "machine",
    "proven": "back-translation kept the sense",
-   "back": "s3_p_ask_d of the",
-   "route": "m2m",
-   "model": "m2m100",
+   "back": "Each button opens the browser’s query window for that one permission, and the state next to it is what the browser indicates.",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23"
   },
   "s3_p_cam": {
@@ -6381,6 +6406,111 @@
    "source": "machine",
    "route": "m2m",
    "model": "m2m100",
+   "at": "2026-12-23",
+   "added": true
+  },
+  "br_clear_history": {
+   "source": "refused",
+   "code": "sense_mismatch",
+   "at": "2026-12-23"
+  },
+  "br_dl_http": {
+   "source": "refused",
+   "code": "back_translation_failed",
+   "at": "2026-12-23"
+  },
+  "br_dl_page": {
+   "source": "refused",
+   "code": "back_translation_failed",
+   "at": "2026-12-23"
+  },
+  "br_engine_refused": {
+   "source": "refused",
+   "code": "model_error",
+   "at": "2026-12-23"
+  },
+  "br_saved_to": {
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
+  },
+  "br_search_engine": {
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
+  },
+  "br_search_for": {
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
+  },
+  "br_search_ph": {
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
+  },
+  "sec_host_none": {
+   "source": "refused",
+   "code": "back_translation_failed",
+   "at": "2026-12-23"
+  },
+  "sec_no_firmware": {
+   "source": "refused",
+   "code": "model_error",
+   "at": "2026-12-23"
+  },
+  "sec_no_host": {
+   "source": "refused",
+   "code": "model_error",
+   "at": "2026-12-23"
+  },
+  "br_clear_bookmarks": {
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
+  },
+  "br_close_tab": {
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
+  },
+  "br_day_ago": {
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
+  },
+  "br_dl_big": {
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
+  },
+  "br_dl_cors": {
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
+   "at": "2026-12-23",
+   "added": true
+  },
+  "br_dl_done": {
+   "source": "machine",
+   "route": "instruct",
+   "model": "llama",
    "at": "2026-12-23",
    "added": true
   }

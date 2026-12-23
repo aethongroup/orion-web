@@ -1,14 +1,6 @@
 {
  "stamps": [
   {
-   "n": 624,
-   "build": "e77d0e54e58d",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-16T23:04:54.293Z",
-   "note": "Bytes live and proven, tag withheld because the ship could not measure, repaired by the next number. Run 49927686745 uploaded deployment 27d9802f.orion-2t5.pages.dev and verify-live passed - \"verify-live: ok (e77d0e54e58d; 1401 files on the new deployment, 1401 on production, all byte-identical to the tree)\" - and then the ship ended as could-not-measure, because verify-live --from-host reads CF_API_TOKEN and the ship step passed the same secret only as CLOUDFLARE_API_TOKEN. Eight COULD-NOT-RUN lines, no tag, and the host serves this build with nothing naming it. The credential is fixed in cb59d29; by the owner's decision on 2026-12-17 this number stays spent and unnamed rather than having a tag written by hand, because the ship is the only thing that writes a tag and a tag written outside it teaches the next person that one can exist without the gate that makes it mean something."
-  },
-  {
    "n": 625,
    "build": "f5e3747f6266",
    "by": "local",
@@ -1550,6 +1542,14 @@
    "evidence": "deployment 24860ce3-c8b7-4db1-a05f-4c8a80cd6bba from run 51145106196 at commit c2af6a461f1b, read from the host",
    "at": "2026-12-22T19:09:09.545Z",
    "proved_at": "2026-12-22T19:25:32.251Z"
+  },
+  {
+   "n": 823,
+   "build": "002814ff3ab0",
+   "version": "0.5.78",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-23T06:22:29.887Z"
   }
  ]
 }

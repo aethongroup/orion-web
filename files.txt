@@ -1443,6 +1443,7 @@
 /docs/known-problems.md
 /favicon-16.png
 /favicon-32.png
+/i18n-fill-record.json
 /icon-1024.png
 /icon-128.png
 /icon-16.png

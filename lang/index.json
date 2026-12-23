@@ -1,13 +1,13 @@
 {
 "af": {
-"keys": 1097,
+"keys": 1128,
 "tot": 1171,
-"done": 1028,
-"pending": 74,
-"pending_total": 143,
-"cognates": 69,
+"done": 1082,
+"pending": 43,
+"pending_total": 89,
+"cognates": 46,
 "script": "latin",
-"blank": 74,
+"blank": 43,
 "placeholder_only": 0,
 "identical_allowlisted": 0,
 "provenance": {
@@ -22,16 +22,16 @@
 }
 },
 "am": {
-"keys": 1097,
+"keys": 1123,
 "tot": 1171,
-"done": 1095,
-"pending": 76,
-"pending_total": 76,
+"done": 1121,
+"pending": 50,
+"pending_total": 50,
 "cognates": 0,
 "script": "other",
-"blank": 74,
+"blank": 48,
 "placeholder_only": 0,
-"identical_allowlisted": 48,
+"identical_allowlisted": 47,
 "provenance": {
 "default": "machine",
 "origin": {

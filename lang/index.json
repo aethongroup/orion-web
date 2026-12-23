@@ -1,13 +1,13 @@
 {
 "af": {
-"keys": 1149,
+"keys": 1097,
 "tot": 1171,
-"done": 1102,
-"pending": 22,
-"pending_total": 69,
-"cognates": 47,
+"done": 1028,
+"pending": 74,
+"pending_total": 143,
+"cognates": 69,
 "script": "latin",
-"blank": 22,
+"blank": 74,
 "placeholder_only": 0,
 "identical_allowlisted": 0,
 "provenance": {
@@ -15,29 +15,29 @@
 "origin": {
 "english-copy": 78,
 "authored": 9,
-"machine": 991,
+"machine": 939,
 "agent": 76
 },
 "reviewed_person": 0
 }
 },
 "am": {
-"keys": 1123,
+"keys": 1097,
 "tot": 1171,
-"done": 1121,
-"pending": 50,
-"pending_total": 50,
+"done": 1095,
+"pending": 76,
+"pending_total": 76,
 "cognates": 0,
 "script": "other",
-"blank": 48,
+"blank": 74,
 "placeholder_only": 0,
-"identical_allowlisted": 47,
+"identical_allowlisted": 48,
 "provenance": {
 "default": "machine",
 "origin": {
 "english-copy": 59,
 "authored": 9,
-"machine": 985,
+"machine": 959,
 "agent": 75
 },
 "reviewed_person": 0

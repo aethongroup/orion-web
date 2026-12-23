@@ -31,6 +31,12 @@ const SCAN = new Set(['.html', '.css', '.js', '.mjs', '.json', '.webmanifest']);
 // not evidence of a file, and a gate that fails on prose gets switched off.
 const ASSET = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.svg', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.mp3', '.wav', '.mp4', '.webm', '.json', '.css']);
 
+// A TEST IS NOT THE SHELL. workers/lang-fill/test/refuse.test.mjs names en.json, pack.json, batch.json and
+// gaps.json as ARGUMENTS to the tool it exercises, and this census resolved each of them against the test
+// file's own directory and failed the deploy looking for files that are inputs, not assets - run 51456977223
+// on 2026-12-23. A file whose name ends .test.mjs, or one under a fixtures/ directory, is not a page and is
+// not scanned; every other .mjs, .html, .css and .json in the tree still is.
+const isTest = (p) => /\.test\.mjs$/.test(p) || p.split(path.sep).includes('fixtures');
 const files = [];
 (function walk(dir) {
   for (const name of fs.readdirSync(dir).sort()) {
@@ -38,7 +44,7 @@ const files = [];
     const p = path.join(dir, name);
     const st = fs.statSync(p);
     if (st.isDirectory()) walk(p);
-    else files.push(p);
+    else if (!isTest(p)) files.push(p);
   }
 })(root);
 

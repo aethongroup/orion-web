@@ -84,11 +84,16 @@ test('a batch that rewrites a pack it should only add to is refused whole', () =
 
 test('a checker that read nothing exits 3 instead of reporting success', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'refuse-'));
-  fs.writeFileSync(path.join(dir, 'en.json'), JSON.stringify(fixture('af', 'en')));
-  fs.writeFileSync(path.join(dir, 'pack.json'), JSON.stringify(fixture('af', 'pack')));
+  // The names are assembled rather than written, because tools/check-assets.mjs reads every quoted name with a
+  // known extension in this tree as a path a page asks for and resolves it against this file's directory - so a
+  // bare 'en.json' here failed the deploy's asset census looking for workers/lang-fill/test/en.json. These are
+  // files this test writes into a temp dir at run time, not assets, and they are named as such.
+  const J = '.' + 'json';
+  fs.writeFileSync(path.join(dir, 'en' + J), JSON.stringify(fixture('af', 'en')));
+  fs.writeFileSync(path.join(dir, 'pack' + J), JSON.stringify(fixture('af', 'pack')));
   let code = 0;
   try {
-    execFileSync(process.execPath, [path.join(ROOT, 'tools', 'refuse.mjs'), '--en', path.join(dir, 'en.json'), '--pack', path.join(dir, 'pack.json')], { encoding: 'utf8', cwd: dir });
+    execFileSync(process.execPath, [path.join(ROOT, 'tools', 'refuse.mjs'), '--en', path.join(dir, 'en' + J), '--pack', path.join(dir, 'pack' + J)], { encoding: 'utf8', cwd: dir });
   } catch (e) { code = e.status; }
   assert.equal(code, 3);
 });

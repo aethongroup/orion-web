@@ -167,7 +167,7 @@ jobs:
             for page in 1 2 3; do
               curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
                 "https://api.github.com/repos/aethongroup/aethon-desktop/releases?per_page=100&page=$page" \
-                | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const r of JSON.parse(s)){if(r.draft)continue;if(!r.tag_name.startsWith(process.argv[1]))continue;const m=/v(\\d+\\.\\d+(?:\\.\\d+)?)$/.exec(r.tag_name);if(m)console.log(m[1]);}})' "$1"
+                | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const r of JSON.parse(s)){if(r.draft)continue;if(!r.tag_name.startsWith(process.argv[1]))continue;const m=/v(\d+\.\d+(?:\.\d+)?)$/.exec(r.tag_name);if(m)console.log(m[1]);}})' "$1"
             done | sort -V | tail -1
           }
           D=$(newest orion-desktop-v); A=$(newest orion-android-v)

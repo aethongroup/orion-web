@@ -128,4 +128,15 @@ jobs:
         run: |
           rc='${{ steps.audit.outputs.rc }}'
           echo "audit exit: ${rc:-unknown}"
-          [ "$rc" = '0' ] || exit "${rc:-3}"
+          # A COULD-NOT-LOOK IS NOT A FINDING AND A FINDING IS NOT A COULD-NOT-LOOK.
+          # The audit's own codes are 0 clean, 1 a deployment that is new and anonymous, 2 it could not look.
+          # This step used to pass the code straight through, so a could-not-look left the job red with the
+          # same colour as a real finding - and the recording step above, seeing no summary line, said
+          # COULD-NOT-RUN too, so one run carried both words. Each ending now says which it is, and the
+          # could-not-look endings exit 3 so no reader has to infer it from the code.
+          case "${rc:-}" in
+            0) exit 0 ;;
+            1) echo "::error::the audit found a deployment that is new and anonymous - a real finding, and the line above names it."; exit 1 ;;
+            2) echo "COULD-NOT-RUN: the audit could not look (exit 2: a project or a deployment it needed was unreadable). Nothing is claimed about the fleet, and this is not a finding."; exit 3 ;;
+            *) echo "COULD-NOT-RUN: the audit printed no verdict at all (exit ${rc:-none}), so this run measured nothing."; exit 3 ;;
+          esac

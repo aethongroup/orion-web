@@ -1,0 +1,477 @@
+{
+ "id": {
+  "a_sec": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_addr": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Alamatnya",
+   "second": "Alamat"
+  },
+  "br_back": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_bm_off": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Menghapus dari Bookmarks",
+   "second": "Dihapus dari penanda buku"
+  },
+  "br_bm_on": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Tambahkan ke Bookmarks",
+   "second": "Ditambahkan ke bookmark"
+  },
+  "br_bookmark": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Bookmark yang",
+   "second": "Tandai"
+  },
+  "br_bookmarks": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Bookmark yang",
+   "second": "Tanda Buku"
+  },
+  "br_clear_bookmarks": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Bookmark yang jelas",
+   "second": null
+  },
+  "br_clear_history": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Sejarah yang jelas",
+   "second": "Hapus riwayat"
+  },
+  "br_cleared": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Bersih",
+   "second": null
+  },
+  "br_close": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "dekat",
+   "second": "Tutup"
+  },
+  "br_close_tab": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_delete": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Menghilangkan",
+   "second": "Hapus"
+  },
+  "br_dl_big": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "This file is larger than 25 MB, so ORBIT does not save it",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_dl_cors": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "The site does not allow ORBIT to read files, or the network fails.",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_dl_done": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Downloadnya",
+   "second": "Diunduh"
+  },
+  "br_dl_page": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Download halaman ini",
+   "second": "Unduh halaman ini"
+  },
+  "br_downloads": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Downloadnya",
+   "second": "Unduhan"
+  },
+  "br_engine_refused": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "The orbit engine does not open it.",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_engine_silent": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "No reason given.",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_failed": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_filter": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Filter yang",
+   "second": "Saring"
+  },
+  "br_fwd": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "ke depan",
+   "second": "Majukan"
+  },
+  "br_history": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Sejarah",
+   "second": "Riwayat"
+  },
+  "br_home": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Rumah",
+   "second": "Beranda"
+  },
+  "br_menu": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Menu yang",
+   "second": "Menu"
+  },
+  "br_new_tab": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_no_bookmarks": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "There is no bookmark.",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_no_downloads": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "There is no download yet.",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_none_closed": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "There is no closed tab to reopen.",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_note_engine": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "The engine runs its own ORBIT engine: a site that rejects a window opens in it, and each tab keeps its own trace.",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_note_web": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "In this build a site appears in the window only when the site allows. which rejects opens in the tab with one click, and it is the same page.",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_now": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_open_engine": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "Opening in the orbit engine",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_open_tab": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Buka dalam tab",
+   "second": "Buka di Tab"
+  },
+  "br_recent": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Terakhir",
+   "second": "Terbaru"
+  },
+  "br_reload": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Mengisi ulang",
+   "second": "Muat Ulang"
+  },
+  "br_reopen": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "Open the closed tab.",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_retry": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Kembali",
+   "second": null
+  },
+  "br_saved_to": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "menyelamatkan",
+   "second": "Disimpan ke"
+  },
+  "br_search_engine": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "br_search_for": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "pencarian untuk",
+   "second": "Cari"
+  },
+  "br_search_ph": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Mencari WEB",
+   "second": "Cari web"
+  },
+  "br_start_title": {
+   "source": "refused",
+   "code": "untranslated_fragment",
+   "at": "2026-12-24"
+  },
+  "sec_boot": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "perahu yang aman",
+   "second": "Boot Aman"
+  },
+  "sec_clean": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "sec_fw": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Firewall yang",
+   "second": "Firewall"
+  },
+  "sec_no_firmware": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "No firmware to ask.",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "sec_not_yet": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Belum berlari",
+   "second": "Belum berjalan"
+  },
+  "sec_scan": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "halaman scan",
+   "second": "Pindai halaman"
+  },
+  "sec_scan_now": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Scan sekarang",
+   "second": "Pindai sekarang"
+  },
+  "sec_title": {
+   "source": "machine",
+   "proven": "back-translation kept the sense",
+   "back": "What can be inspected by this building?",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "sec_transport": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "seed_ideas_body": {
+   "source": "machine",
+   "proven": "shape restored from the source (spacing and/or terminal mark the door dropped): the app concatenates and the label carries its own punctuation",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24",
+   "whitespace_restored": true
+  },
+  "seed_ideas_name": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "Idea",
+   "second": "Ide"
+  },
+  "qs_game": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "qs_batpct": {
+   "source": "machine",
+   "proven": "not proven",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24"
+  },
+  "ab_boot_none": {
+   "source": "refused",
+   "code": "untranslated_fragment",
+   "at": "2026-12-24"
+  },
+  "surf_web": {
+   "source": "refused",
+   "code": "readers-disagree",
+   "at": "2026-12-24",
+   "first": "WEB Membangun",
+   "second": "Buat Web"
+  },
+  "surf_sim": {
+   "source": "refused",
+   "code": "identical",
+   "at": "2026-12-24"
+  },
+  "plf_files_other": {
+   "source": "refused",
+   "code": "subrequest_budget",
+   "at": "2026-12-24"
+  },
+  "plf_folders_other": {
+   "source": "refused",
+   "code": "subrequest_budget",
+   "at": "2026-12-24"
+  },
+  "plf_items_other": {
+   "source": "refused",
+   "code": "subrequest_budget",
+   "at": "2026-12-24"
+  },
+  "plf_words_other": {
+   "source": "refused",
+   "code": "subrequest_budget",
+   "at": "2026-12-24"
+  },
+  "file": {
+   "source": "refused",
+   "code": "no-english-source",
+   "at": "2026-12-24"
+  },
+  "terminal": {
+   "source": "refused",
+   "code": "identical",
+   "at": "2026-12-24"
+  },
+  "ab_disk_note": {
+   "source": "machine",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24",
+   "added": true
+  },
+  "surf_android": {
+   "source": "machine",
+   "route": "m2m",
+   "model": "m2m100",
+   "at": "2026-12-24",
+   "added": true
+  }
+ },
+ "_packs_digest": "sha256:64e2f658890427d9040b05adef4d91fc8d8f47f8b7c9a53b38d45e78b307e58d"
+}

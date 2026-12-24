@@ -18,6 +18,9 @@ on:
 # later. The tree the job checks out is otherwise untouched.
 permissions:
   contents: write
+  # THE RUN MUST BE ABLE TO SAY WHO IT IS. The door verifies a GitHub Actions OIDC token, and without this the
+  # mint step fails with an empty ACTIONS_ID_TOKEN_REQUEST_URL - measured 2026-12-24 on run 51601348333.
+  id-token: write
 
 jobs:
   deploy:

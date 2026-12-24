@@ -48,7 +48,20 @@ SIG = r"""
 (function(){
   var SKIP=['#tclk','#wc','#wd','#tbat','#tnet','.toast','#lngpick','#daHost','#datumAccountBtn',
             '#tupd','.wg','#surf','#boot','#orionopen','#orionopen-static','.st3ctl','#lngq'];
-  function skip(el){for(var i=0;i<SKIP.length;i++){try{if(el.closest(SKIP[i]))return true}catch(e){}}return false}
+  /* USER DATA IS NOT A LABEL, and a gate that treats it as one fails on the person's own files.
+     The note widget's row is a button whose text is the note's FILE NAME (data-n). The desk seeds
+     'Ideas.txt' in the language of the first boot, and an Arabic first boot also seeds 'أفكار.txt',
+     so a profile switched to Arabic shows a different file name than a fresh Arabic load does -
+     and the difference is the person's data, not a word the switch left behind. Measured on
+     2026-12-24: "button.mxn | Ideas" was the only string left on the ORBIT ship chain, and it was
+     not a repaint miss; the fix is not to repaint it, and it is certainly not to rename the note,
+     which would be the gate writing the person's data to satisfy itself. Any node that renders a
+     stored object by name is left out, by the attribute that marks it. */
+  var USERDATA=['[data-n]','[data-path]','[data-f]','[data-file]'];
+  function skip(el){
+    for(var i=0;i<SKIP.length;i++){try{if(el.closest(SKIP[i]))return true}catch(e){}}
+    for(var j=0;j<USERDATA.length;j++){try{if(el.closest(USERDATA[j]))return true}catch(e){}}
+    return false}
   var out=[];
   /* A value that is only a number is not a word the language switch owns: the widget's uptime, the
      shelf's free space and a badge's count all change between the repaint and the fresh load, and a

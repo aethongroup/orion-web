@@ -1559,9 +1559,10 @@
    "n": 834,
    "build": "475ab820ffd4",
    "version": "0.6.11",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-24T00:35:38.572Z"
+   "by": "deploy",
+   "evidence": "deployment 6d728a80-2a51-48a9-87ef-171adfd9207b from run 51474518417 at commit b80e154421fd, read from the host",
+   "at": "2026-12-24T00:35:38.572Z",
+   "proved_at": "2026-12-24T00:53:21.211Z"
   }
  ]
 }

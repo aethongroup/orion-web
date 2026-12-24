@@ -31,7 +31,19 @@ to English is untranslated, full stop, and lands in pending. In a Latin-script l
 cognate the language really uses (Terminal, Browser, PDF), so it is counted in its own column and counts
 as neither done nor pending.
 
-index.json carries, per language: keys (present), tot, done, pending, cognates, script, and the three
+index.json carries, per language: pack_keys (the pack's own key count), tot, done, pending, cognates,
+script, and the three
+
+`pack_keys` is the pack's own key count: every key the file carries except metadata keys, which begin with
+an underscore and are not strings. It is not the coverage denominator - that is `tot`, the English key set -
+and it is not how many English keys the pack carries either, which is `tot - blank`.
+
+Until 2026-12-24 this field was called `keys` and was computed as the count of English keys present, under a
+name every reader took for the pack's size: it said 1097 for the 96 packs that hold 1102 keys, and because
+both this script and check-tree recomputed the same quantity the two agreed with each other and disagreed
+with the packs. The name was the defect, so the field was renamed to `pack_keys` and now carries the number
+its name promises; the English keys a pack carries stay derivable as `tot - blank`, and check-tree verifies
+both against the tree.
 audit fields blank, placeholder_only and identical_allowlisted. It also carries a provenance block
 per locale, which this script does not compute and therefore never removes: tools/provenance.py merges it
 in, and every field this run does not know is carried forward as it was found. A locale that loses strings against the
@@ -55,6 +67,13 @@ def placeholder_only(value):
     if not isinstance(value, str):
         return False
     return not any(ch.isalnum() for ch in PLACEHOLDER.sub('', value))
+
+def pack_keys(d):
+    """The pack's own key count. Metadata keys begin with an underscore and are not strings, so they are
+    not counted here (the `_` rule). This is the number a reader checks against the file itself; the
+    coverage denominator is `tot`."""
+    return sum(1 for k in d if not k.startswith('_'))
+
 
 files = {}
 for fn in sorted(os.listdir(lang)):
@@ -192,7 +211,7 @@ for code, d in files.items():
         pending = missing + len(identical) + len(tokonly)
     done = tot - pending - cognates
     pending_total = tot - done
-    index[code] = {'keys': len(present), 'tot': tot, 'done': done, 'pending': pending,
+    index[code] = {'pack_keys': pack_keys(d), 'tot': tot, 'done': done, 'pending': pending,
                    'pending_total': pending_total,
                    'cognates': cognates, 'script': SCRIPT_BY_CODE.get(code) or ('latin' if latin else 'other'),
                    'blank': missing, 'placeholder_only': len(tokonly),
@@ -200,7 +219,7 @@ for code, d in files.items():
     was = old.get(code)
     if was and was.get('done') is not None and was['done'] != done:
         drift.append((code, was['done'], done, was.get('pending'), pending, len(tokonly)))
-index['en'] = {'keys': tot, 'tot': tot, 'done': tot, 'pending': 0, 'pending_total': 0, 'cognates': 0, 'script': 'latin',
+index['en'] = {'pack_keys': tot, 'tot': tot, 'done': tot, 'pending': 0, 'pending_total': 0, 'cognates': 0, 'script': 'latin',
                'blank': 0, 'placeholder_only': 0, 'identical_allowlisted': 0}
 
 # A field this script does not compute is not a field it may delete. lang/index.json also carries a
@@ -209,12 +228,25 @@ index['en'] = {'keys': tot, 'tot': tot, 'done': tot, 'pending': 0, 'pending_tota
 # own failure text tells a reader to run this script on its own to settle a tot disagreement. So every
 # field the committed file carries that this run does not compute is carried forward untouched, and the
 # count of them is printed: a field that stops being carried is a field somebody lost, not a tidy-up.
+# A renamed field is not a field to carry forward. `keys` became `pack_keys` on 2026-12-24 (the old name read
+# as the pack's size, see the docstring); carrying it forward would leave two names for one number in the file
+# for good, which is the defect the rename exists to remove. This is the only place a carried field is dropped,
+# and it is named here rather than deleted quietly.
+RENAMED = {'keys': 'pack_keys'}
 kept = 0
+dropped = []
 for _code, _entry in index.items():
     for _k, _v in (old.get(_code) or {}).items():
-        if _k not in _entry:
-            _entry[_k] = _v
-            kept += 1
+        if _k in _entry:
+            continue
+        if _k in RENAMED:
+            if _k not in dropped:
+                dropped.append(_k)
+            continue
+        _entry[_k] = _v
+        kept += 1
+if dropped:
+    print('index: dropped renamed field(s) %s - a rename is not a loss, and the new name is written by this run' % ', '.join(dropped))
 if kept:
     print('index: kept %d field(s) this script does not compute (the provenance block and anything else a person added)' % kept)
 
@@ -261,6 +293,8 @@ else:
 complete = [c for c, v in index.items() if c != 'en' and v['pending'] == 0]
 partial = sorted(((c, v['done']) for c, v in index.items() if c != 'en' and v['pending'] > 0), key=lambda r: r[1])
 cog = sum(v.get('cognates', 0) for c, v in index.items() if c != 'en')
+print('pack_keys = each pack\'s own key count, metadata keys beginning with _ excluded; tot = the English key set; '
+      'the English keys a pack carries are tot - blank')
 print('languages %d, tot %d, token keys %d, complete %d, partial %d, cognates %d'
       % (len(index) - 1, tot, len(token), len(complete), len(partial), cog))
 print('exemptions printed on purpose: derived brand tokens %(derived_token)d, reviewed baseline %(reviewed_baseline)d, '

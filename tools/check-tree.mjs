@@ -1102,8 +1102,12 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
 // The shape gate above catches an index that lost its entries. It cannot catch an index whose numbers are
 // stale, and a number wrong by a constant is the worst kind: every percentage built on it is quietly low and
 // nobody notices. Two fields are arithmetic anyone can recompute from the tree, so they are checked here, in
-// both directions, for every locale: `tot` equals the reference key count, and `keys` equals the number of
-// reference keys that pack carries with a non-empty value. `done`, `pending` and `cognates` encode a counting
+// both directions, for every locale: `tot` equals the reference key count, `pack_keys` equals the number of
+// keys the pack file itself carries (metadata keys beginning with _ excluded), and `blank` equals the number of
+// reference keys that pack does not carry. `keys` was the old name of the present-count and read as the pack's
+// size to everyone who saw it: 1097 for a pack holding 1102 keys, agreed on by this gate and the producer
+// because both recomputed the same quantity. The name was the defect, so the field was renamed to `pack_keys`
+// and now means what it says; the present-count stays checked here, under the name that was always true of it. `done`, `pending` and `cognates` encode a counting
 // rule (brand tokens derived from the corpus, a reviewed baseline) and stay the producer's - a verifier that
 // adopts the producer's rule is not a verifier. The reference size is printed with the numbers, because a
 // coverage percentage that moves has to arrive with the denominator that moved it.
@@ -1118,10 +1122,12 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', code + '.json'), 'utf8')); } catch (e) { d = null; }
       if (!d) { bad.push(code + ' has no pack'); continue; }
       const have = Object.keys(en).filter((k) => typeof d[k] === 'string' && d[k].trim()).length;
-      if (v.keys !== have) bad.push(code + ' keys ' + v.keys + ' vs ' + have + ' present');
+      const held = Object.keys(d).filter((k) => !k.startsWith('_')).length;
+      if (v.pack_keys !== held) bad.push(code + ' pack_keys ' + v.pack_keys + ' vs ' + held + ' in the pack');
+      if (v.blank !== ref - have) bad.push(code + ' blank ' + v.blank + ' vs ' + (ref - have) + ' not carried');
     }
     if (bad.length) fails.push('lang/index.json does not agree with the tree on ' + bad.length + ' field(s) (' + bad.slice(0, 6).join('; ') + ') - regenerate it with python3 tools/lang_index.py (it carries forward the fields it does not compute, including the provenance block tools/provenance.py merges in, and --check answers the same question without writing); the coverage numbers other agents read are built on these two fields');
-    else console.log('check-tree: lang/index.json agrees with the tree - ' + Object.keys(idx).length + ' locales, reference ' + ref + ' keys, every keys count equal to its pack');
+    else console.log('check-tree: lang/index.json agrees with the tree - ' + Object.keys(idx).length + ' locales, reference ' + ref + ' keys, every pack_keys count equal to the pack it names and every blank count equal to the reference keys that pack does not carry');
   } catch (e) {
     fails.push('lang/index.json could not be checked against the tree: ' + e.message);
   }
@@ -1499,8 +1505,13 @@ try {
     const idx = JSON.parse(readFileSync(join(root, 'lang/index.json'), 'utf8'));
     const bad = [];
     for (const it of items) {
-      for (const f of ['id', 'locale', 'level', 'problem', 'ask']) if (!it[f]) bad.push((it.id || '?') + ': no ' + f);
-      if (it.locale && !idx[it.locale]) bad.push((it.id || '?') + ': locale ' + it.locale + ' is not in lang/index.json');
+      for (const f of ['id', 'level', 'problem', 'ask']) if (!it[f]) bad.push((it.id || '?') + ': no ' + f);
+      // A defect can belong to one pack or to every pack that lacks the same thing, so an entry names
+      // either `locale` or `locales`. Whichever it names, every code in it has to be a real locale: the
+      // multi-locale form is a wider claim, not a weaker one.
+      const codes = it.locales || (it.locale ? [it.locale] : []);
+      if (!codes.length) bad.push((it.id || '?') + ': no locale');
+      for (const c of codes) if (!idx[c]) bad.push((it.id || '?') + ': locale ' + c + ' is not in lang/index.json');
     }
     if (!items.length) fails.push(qp + ' lists no items - an empty queue reads as nothing to review, which is not what the file means');
     else if (bad.length) fails.push(qp + ' is not usable: ' + bad.slice(0, 4).join('; '));
@@ -1535,7 +1546,7 @@ try {
     if (wrong.length) fails.push('the picker and lang/index.json disagree about who is offered: ' + wrong.join(', ') + ' (threshold ' + api.max + ')');
     if (!offered.has('en')) fails.push('English is not offered by the picker');
     const q = existsSync(join(root, 'tools/native-review-queue.json')) ? JSON.parse(readFileSync(join(root, 'tools/native-review-queue.json'), 'utf8')) : { items: [] };
-    const recorded = new Set((q.items || []).map((i) => i.locale));
+    const recorded = new Set((q.items || []).flatMap((i) => i.locales || [i.locale]).filter(Boolean));
     const unrecorded = hidden.filter((c) => !recorded.has(c));
     if (unrecorded.length) fails.push('hidden from the picker with no entry in tools/native-review-queue.json: ' + unrecorded.join(', '));
     console.log('check-tree: language picker - ' + offered.size + ' of ' + Object.keys(idx).length + ' offered' +

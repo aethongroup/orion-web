@@ -1167,6 +1167,11 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       if (v.pack_keys !== held) bad.push(code + ' pack_keys ' + v.pack_keys + ' vs ' + held + ' in the pack');
       if ((v.not_applicable || 0) !== na) bad.push(code + ' not_applicable ' + (v.not_applicable || 0) + ' vs ' + na + ' categories this language does not use');
       if (v.blank !== (ref - na) - have) bad.push(code + ' blank ' + v.blank + ' vs ' + ((ref - na) - have) + ' not carried');
+      /* The row a person reads is 'done of the keys that apply'. Its arithmetic has to close, and it did
+         not until 2026-12-24: the picker divided by tot, which counts the plural slots a language cannot
+         write, so a row said '1028 of 1257' where 1201 was the number that could be translated. This is
+         the check that would have caught it - a field no check touches is a field that drifts. */
+      if (v.done + v.pending_total !== v.tot - (v.not_applicable || 0)) bad.push(code + ' done ' + v.done + ' + pending_total ' + v.pending_total + ' is not tot ' + v.tot + ' minus not_applicable ' + (v.not_applicable || 0) + ' (' + (v.tot - (v.not_applicable || 0)) + ') - the row a person reads would not add up');
     }
     if (bad.length) fails.push('lang/index.json does not agree with the tree on ' + bad.length + ' field(s) (' + bad.slice(0, 6).join('; ') + ') - regenerate it with python3 tools/lang_index.py (it carries forward the fields it does not compute, including the provenance block tools/provenance.py merges in, and --check answers the same question without writing); the coverage numbers other agents read are built on these two fields');
     else console.log('check-tree: lang/index.json agrees with the tree - ' + Object.keys(idx).length + ' locales, reference ' + ref + ' keys, every pack_keys count equal to the pack it names and every blank count equal to the reference keys that pack does not carry');

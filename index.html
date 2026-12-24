@@ -10824,7 +10824,17 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
     for(k in en)tot++;
     if(c==='en')return {tot:tot,tr:tot,pending:0};
     var m=langMeta()[c];
-    if(m&&typeof m.done==='number'&&typeof m.tot==='number')return {tot:m.tot,tr:m.done,pending:(typeof m.pending==='number'?m.pending:Math.max(0,m.tot-m.done))};
+    /* The denominator is the keys that APPLY to this language, not every English key. lang/index.json
+       marks the plural slots a language has no use for as `not_applicable` - Japanese is not charged
+       for a zero form it cannot write - and its own arithmetic closes on tot - not_applicable
+       (done + pending_total = that number, checked in tools/check-tree.mjs). The row divided by `tot`,
+       so on 2026-12-24 an Arabic-picker row for a language with 56 inapplicable keys said "1028 of
+       1257" when 1201 was the number that could be translated, and the arithmetic on screen did not
+       close. Both numbers come from the file; only one of them is the pack's. */
+    if(m&&typeof m.done==='number'&&typeof m.tot==='number'){
+      var totA=m.tot-(typeof m.not_applicable==='number'?m.not_applicable:0);
+      return {tot:totA,tr:m.done,pending:(typeof m.pending==='number'?m.pending:Math.max(0,totA-m.done))};
+    }
     if(raw){ for(i=0;i<raw.length;i++){ k=raw[i]; if(en[k]!==undefined&&typeof d[k]==='string'&&d[k].trim()&&d[k]!==en[k])tr++ } }
     else { for(k in en){ if(d[k]!==undefined&&d[k]!==en[k])tr++ } }
     return {tot:tot,tr:tr,pending:Math.max(0,tot-tr)};

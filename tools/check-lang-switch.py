@@ -89,6 +89,27 @@ SIG = r"""
 # What is on screen while the two signatures are taken: Settings, the browser app and the launcher.
 # One window would prove one window; the claim is that the whole system changes at once, so the
 # surface being compared has to be more than one app's worth of static markup.
+# The picker's row for a language: what it says, and what the file's own numbers say it should say,
+# both built through the page's formatter so the only thing under test is the number. A row that
+# divides by every English key instead of the keys that apply to that language is the defect this
+# compares - the file's arithmetic closes on tot - not_applicable, and the screen has to close on it too.
+ROW_CHECK = r"""
+(function(){
+  var want=['af','de','ar','ja'],out=[];
+  var meta=(typeof LANGMETA!=='undefined'&&LANGMETA)||{};
+  document.querySelectorAll('#lngpick .lngrow').forEach(function(b){
+    var c=b.dataset.c;if(want.indexOf(c)<0)return;
+    var m=meta[c]||{};
+    var applied=(m.tot||0)-(m.not_applicable||0);
+    var should=tn('lng_cover',{n:numF(m.done||0),m:numF(applied)});
+    var allKeys=tn('lng_cover',{n:numF(m.done||0),m:numF(m.tot||0)});
+    var e=b.querySelector('.ln3');
+    out.push([c,(e?e.textContent:'').trim(),should.trim(),allKeys.trim(),m.not_applicable||0].join('|'));
+  });
+  return out.join('\n');
+})()
+"""
+
 OPEN_SURFACE = ("(function(){try{openSettings(null)}catch(e){}\n"
                 " try{openApp('browse')}catch(e){}\n"
                 " try{openLauncher(1)}catch(e){}\n"
@@ -156,6 +177,22 @@ def main():
             return 3
         c.js(OPEN_SURFACE)
         settle(c, 1.6)
+        # The picker's rows, before the switch, in English: the number each row shows against the
+        # number the file says it should show. The picker has to be open for its rows to exist, and
+        # the first version of this read them before opening it and compared nothing (0 rows) - a
+        # probe that matches nothing must fail, not report a clean pass.
+        c.js("(function(){try{if(typeof openLangPicker==='function')openLangPicker()}catch(e){};return 1})()")
+        settle(c, 0.6)
+        rows = c.js(ROW_CHECK) or ''
+        row_fails = []
+        for line in [l for l in rows.splitlines() if l.strip()]:
+            code, shown, should, all_keys, na = (line.split('|') + [''] * 5)[:5]
+            if not shown:
+                row_fails.append('%s: the row showed no count' % code)
+            elif shown != should:
+                extra = ' (it shows the count over every English key, which includes %s this language ' \
+                        'cannot write)' % na if shown == all_keys else ''
+                row_fails.append('%s: the row says %r and the file says %r%s' % (code, shown, should, extra))
         before = signature(c)
         if before is None:
             print('check-lang-switch UNMEASURED: the page answered no signature before the switch')
@@ -204,6 +241,17 @@ def main():
         if lang != 'ar' or direction != 'rtl':
             print('  FAIL the page says lang=%r dir=%r after choosing Arabic' % (lang, direction))
             return 1
+        if not [l for l in rows.splitlines() if l.strip()]:
+            print('  FAIL the picker was open and its rows could not be read, so nothing about the '
+                  'count it quotes was measured')
+            return 1
+        if row_fails:
+            print('  FAIL the language picker quotes a count the file does not support:')
+            for f in row_fails[:6]:
+                print('    ' + f)
+            return 1
+        print('  ok the picker rows quote the keys that apply to each language (%d rows compared '
+              'against lang/index.json)' % len([l for l in rows.splitlines() if l.strip()]))
         if left or lost:
             print('  FAIL %d string(s) the repaint left in the previous language or did not draw:'
                   % len(left))

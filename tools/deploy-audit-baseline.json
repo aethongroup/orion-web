@@ -272,6 +272,16 @@
         "recorded": "2026-12-17T00:05:00Z",
         "recorded_by": "main, on the audit's own alarm line (run 49916065429), and it is not deleted"
       }
+    ],
+    "alroom": [
+      {
+        "id": "9411a821-bc18-4820-a8c4-d015c40eb38b",
+        "short_id": "9411a821",
+        "created_on": "2026-12-24T22:07:14.651972Z",
+        "reason": "the rebuilt alroom hand-out page, deployed by the Al-Hayat lane's alroom site",
+        "evidence": "record commit a19a8c1ff on aethongroup/aethon-desktop, whose message names this deployment id: \"record: alroom deployment 9411a821, the rebuilt hand-out page\". The deployment records no commit of its own (commit_dirty), which is why the audit cannot trace it from the host; the record commit is the provenance."
+      }
     ]
-  }
+  },
+  "explained_rule": "An entry in `explained` that cites a record commit is a RESOLUTION: the deployment is ours and its provenance exists where a reader can open it. An entry without one is a SUPPRESSION: it hides an unexplained deployment instead of resolving it. Only the first kind may be added; a reviewer tells them apart by the evidence field naming a commit. Written 2026-12-25 after alroom 9411a821, whose provenance is the record commit a19a8c1ff in aethongroup/aethon-desktop - a baseline move with evidence, not a run made green."
 }

@@ -29,7 +29,7 @@
    "ask": "Read the three words as they sit in the row and confirm or replace them. The question is only whether إصدار الويب / المحاكي / حزمة أندرويد are what he would call those three targets; if not, his word wins and the pack is edited to it."
   },
   {
-   "id": "surf-labels-absent-in-96-packs",
+   "id": "keys-absent-in-96-packs",
    "locales": [
     "af",
     "am",
@@ -130,9 +130,9 @@
    ],
    "level": "string",
    "found": "2026-12-24",
-   "problem": "The three ORBIT surface labels - surf_web 'Web build', surf_sim 'Simulator', surf_android 'Android package' - are absent from every pack except ar and en, so 96 languages draw the English words on the row the owner picks a build target from. They are counted gaps rather than written cells: lang/index.json counts them in blank for every one of the 96, and tools/lang-gaps-baseline.json lists them by locale and key. Arabic carries hand-written values, recorded separately as ar-surf-labels-agent-written.",
-   "evidence": "lang/en.json surf_web, surf_sim, surf_android added 2026-12-22 in 7a79a318 with the ceiling moved 6,816 to 7,107; lang/index.json blank per locale, 7,104 cells missing across the fleet of which these are 288; ar carries its three in lang/ar.json.",
-   "ask": "Read the three words in the language you know and write them, or say that the English word is right for that language. A fill may translate them once a person has read at least one answer in that script family - workers/lang-fill/tools/apply.mjs writes a family with no named reader as a gap, and that rule is not to be bent for three labels. Until then the cells stay counted gaps and this entry is the record that they are owed."
+   "problem": "Every pack except ar and en is missing the same 74 English keys, which is 7104 cells and the whole of this fleet's gap: the browser set (br_*, 49 keys), the security set (sec_*, 16), ab_build/ab_host_yes/ab_disk_note (3), a_sec (1), qs_batpct and qs_bat_low (2) and the three surface labels surf_web, surf_sim and surf_android (3). Nothing is scattered: lang/index.json counts 96 blank cells per pack and tools/keys-audit.mjs names the same 74 keys, so this is one translation job per language repeated 96 times, not 96 unrelated defects. A reader in those languages sees the English sentence on the browser, security and about screens and on the row that picks a build target.",
+   "evidence": "lang/en.json defines all 74; lang/index.json blank per locale; tools/keys-audit.mjs prints '74 keys are absent from at least one of 97 packs, 7104 cells in all'. The three surf_ keys are also missing from tools/asked-for-keys.json, whose generator does not read the shell's inline English dictionary, so a measurement taken against that list of 1060 keys undercounts the shell by three. Arabic carries all of them, and its three surface labels are recorded separately as ar-surf-labels-agent-written.",
+   "ask": "Read and write these keys in the language you know, or say that the English word is right for that language. A fill may do it only once a person has read at least one answer in that script family - workers/lang-fill/tools/apply.mjs writes a family with no named reader as a gap, and that rule is not to be bent for a short set. Until then they stay counted gaps, at the number check-tree prints, and this entry is the record that they are owed rather than a lane's to-do."
   }
  ]
 }

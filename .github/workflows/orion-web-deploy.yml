@@ -149,6 +149,13 @@ jobs:
       # page's own download links. Measured 2026-12-24: the page declared 0.6.22, its Android surface said
       # 0.6.9, and its Windows button pointed at ORION-Simulator-0.3.3-x64.exe - another product in the same
       # repository, wearing this one's prefix, so a tag-shaped check would have passed it.
+      # The ship refuses a commit that leaves its writers' output behind. tools/prepare-site-commit.sh runs
+      # those writers in the ship's order so a lane can commit the right paths; this fixture proves the two
+      # halves still line up, and proves the refusal by running the ship's OWN block out of tools/ship.sh
+      # rather than a copy. A command that drifted from the ship would be worse than none.
+      - name: The writers' command and the ship's own refusal agree
+        run: node tools/ci/prepare-site-commit.test.mjs
+
       - name: Every surface this page offers is this product's own asset, at a published release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # release-guard-ok: reads the release list, writes nothing

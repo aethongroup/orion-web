@@ -1210,7 +1210,15 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       const held = Object.keys(d).filter((k) => !k.startsWith('_')).length;
       if (v.pack_keys !== held) bad.push(code + ' pack_keys ' + v.pack_keys + ' vs ' + held + ' in the pack');
       if ((v.not_applicable || 0) !== na) bad.push(code + ' not_applicable ' + (v.not_applicable || 0) + ' vs ' + na + ' categories this language does not use');
-      if (v.blank !== (ref - na) - have) bad.push(code + ' blank ' + v.blank + ' vs ' + ((ref - na) - have) + ' not carried');
+      /* `blank` and `missing` were one field wearing the wrong name until 2026-12-24: it counted the
+         English keys a pack does not carry and called itself blank, and a picker hid languages on it.
+         They are two numbers now and each is counted from the pack: blank is the pack's own empty
+         values, missing is the applicable English keys it does not carry. Both are checked against the
+         file here, so a row that borrows one for the other fails instead of shipping. */
+      const emptyInPack = Object.keys(d).filter((k) => !k.startsWith('_') && !String(d[k] || '').trim()).length;
+      const absentApplicable = Object.keys(en).filter((k) => !notNeededForIndex(code, k) && !(k in d)).length;
+      if (v.blank !== emptyInPack) bad.push(code + ' blank ' + v.blank + ' vs ' + emptyInPack + ' empty value(s) in the pack');
+      if (v.missing !== absentApplicable) bad.push(code + ' missing ' + v.missing + ' vs ' + absentApplicable + ' applicable English key(s) the pack does not carry');
       /* The row a person reads is 'done of the keys that apply'. Its arithmetic has to close, and it did
          not until 2026-12-24: the picker divided by tot, which counts the plural slots a language cannot
          write, so a row said '1028 of 1257' where 1201 was the number that could be translated. This is

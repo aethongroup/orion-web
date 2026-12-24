@@ -10947,11 +10947,14 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
      drop the rest until they are properly translated. */
   var LANG_MAX_BLANK=0.40;
   function langOffered(c){
-    if(c==='en')return true;
-    var m=langMeta()[c];
-    if(!m||!m.tot)return true;                        /* no counts is not a reason to hide a pack */
-    var blank=(typeof m.blank==='number')?m.blank:Math.max(0,m.tot-(m.done||0));
-    return blank/m.tot<=LANG_MAX_BLANK;
+    /* EVERY LANGUAGE IS OFFERED. This used to hide a pack whose blank ratio passed LANG_MAX_BLANK, and
+       on 2026-12-24 that number was found to be carrying the count of English keys a pack does not have
+       rather than the count of empty values in it - a field whose name meant the opposite of what it
+       counted, deciding which languages a person was allowed to see. The owner's standing instruction is
+       that every product carries all 98 languages. A language with keys still in English shows them in
+       English, which is honest and visible; a language that disappears from the list is neither. The
+       row's job is to say how complete a pack is, not to decide what he may choose. */
+    return true;
   }
   function langCodes(){
     var ks=Object.keys(langMeta());

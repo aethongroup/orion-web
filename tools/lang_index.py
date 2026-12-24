@@ -251,17 +251,67 @@ for code, d in files.items():
         pending = missing + len(identical)
     done = tot - na - pending
     pending_total = tot - na - done
-    index[code] = {'pack_keys': pack_keys(d), 'tot': tot, 'not_applicable': na, 'done': done, 'pending': pending,
+    # EVERY FIELD BELOW IS COUNTED FROM THE PACK FILE IT NAMES, and the ones that are not had to stop
+    # borrowing a name that means the opposite. `blank` carried the count of English keys the pack does
+    # not carry - a number about the English set, published under a name that reads as "empty values in
+    # this file". Measured 2026-12-24 on de: the file has 0 blank values and the row said 104, and the
+    # picker hides a language by blank ratio, so the number was load-bearing and measuring something
+    # else. Now: `blank` is empty values in the pack, counted here; `missing` is the English keys the
+    # pack does not carry; `file_entries` is the file's own entry count including metadata, so nobody
+    # has to know that pack_keys excludes the keys beginning with _; `translated` is done minus the
+    # cognates, so a reader can see the two apart instead of subtracting.
+    blank_values = sum(1 for k in d if not k.startswith('_') and not str(d[k]).strip())
+    index[code] = {'pack_keys': pack_keys(d), 'file_entries': len(d), 'tot': tot, 'not_applicable': na,
+                   'done': done, 'translated': done - cognates, 'pending': pending,
                    'pending_total': pending_total,
                    'cognates': cognates, 'script': SCRIPT_BY_CODE.get(code) or ('latin' if latin else 'other'),
-                   'blank': missing, 'placeholder_only': len(tokonly),
+                   'blank': blank_values, 'missing': missing, 'placeholder_only': len(tokonly),
                    'identical_allowlisted': len(exempt)}
+    # AND THE ROW IS CHECKED AGAINST THE FILE IT NAMES, before it is written. A rename is what put a
+    # missing count under the name `blank` in the first place, so the fields are re-derived here from a
+    # fresh read of the pack - not from the values already in hand - and a row that disagrees stops the
+    # run with both numbers. A field that cannot be counted from the file it describes does not belong
+    # in a row a person reads.
+    row = index[code]
+    try:
+        fresh = json.load(open(os.path.join(lang, code + ".json"), encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        sys.exit('REFUSING: %s is in the index and its pack cannot be re-read for the check (%s)' % (code, exc))
+    f_all = len(fresh)
+    f_nonmeta = sum(1 for k in fresh if not k.startswith('_'))
+    f_blank = sum(1 for k in fresh if not k.startswith('_') and not str(fresh[k]).strip())
+    # `missing` counts the keys that APPLY to this language and are absent: a plural slot the language
+    # does not use is not work it owes. The guard counts it the same way, from the file, rather than
+    # reusing the value already in hand.
+    f_missing = sum(1 for k in ek if k not in fresh and not not_applicable(k, code))
+    wrong = []
+    if row['file_entries'] != f_all:
+        wrong.append('file_entries %s, the file holds %d' % (row['file_entries'], f_all))
+    if row['pack_keys'] != f_nonmeta:
+        wrong.append('pack_keys %s, the file holds %d non-metadata entries' % (row['pack_keys'], f_nonmeta))
+    if row['blank'] != f_blank:
+        wrong.append('blank %s, the file holds %d empty value(s)' % (row['blank'], f_blank))
+    if row['missing'] != f_missing:
+        wrong.append('missing %s, the file does not carry %d English key(s)' % (row['missing'], f_missing))
+    if row['blank'] == row['missing'] and f_blank != f_missing:
+        wrong.append('blank and missing are both %d, and they measure different things here (%d empty, %d absent)'
+                     % (row['blank'], f_blank, f_missing))
+    if row['done'] + row['pending'] != row['tot'] - row['not_applicable']:
+        wrong.append('done %d + pending %d is not tot %d minus not_applicable %d'
+                     % (row['done'], row['pending'], row['tot'], row['not_applicable']))
+    if row['translated'] != row['done'] - row['cognates']:
+        wrong.append('translated %d is not done %d minus cognates %d'
+                     % (row['translated'], row['done'], row['cognates']))
+    if wrong:
+        sys.exit('REFUSING to write %s: the row does not describe the pack it names:\n  %s'
+                 % (code, '\n  '.join(wrong)))
     was = old.get(code)
     if was and was.get('done') is not None and was['done'] != done:
         drift.append((code, was['done'], done, was.get('pending'), pending, len(tokonly)))
 _en_na = sum(1 for k in ek if not_applicable(k, 'en'))
-index['en'] = {'pack_keys': tot, 'tot': tot, 'not_applicable': _en_na, 'done': tot - _en_na, 'pending': 0, 'pending_total': 0,
-               'cognates': 0, 'script': 'latin', 'blank': 0, 'placeholder_only': 0, 'identical_allowlisted': 0}
+index['en'] = {'pack_keys': tot, 'file_entries': len(en), 'tot': tot, 'not_applicable': _en_na, 'done': tot - _en_na,
+               'translated': tot - _en_na, 'pending': 0, 'pending_total': 0,
+               'cognates': 0, 'script': 'latin', 'blank': 0, 'missing': 0, 'placeholder_only': 0, 'identical_allowlisted': 0}
 
 # A field this script does not compute is not a field it may delete. lang/index.json also carries a
 # per-locale `provenance` block that tools/provenance.py merges in after this script runs. On 2026-12-22 a

@@ -50,7 +50,12 @@ jobs:
         id: kv
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '958e5017e0e74e6858938ea978382ae9' }}
+          # THE SAME ACCOUNT THE SITE DEPLOYS TO, AS A LITERAL. orion-web-deploy.yml sets this id at workflow
+          # level as a literal and tools/ship.sh exports the same one, so a Pages deploy cannot resolve the
+          # account one way and this worker another. Measured 2026-12-24: a secret override here was the only
+          # place in the repository where the two could disagree, and the KV step failed on a token that could
+          # not read what it asked for while the Pages deploys on this same account went on working.
+          CLOUDFLARE_ACCOUNT_ID: '958e5017e0e74e6858938ea978382ae9'
         working-directory: workers/lang-fill
         run: |
           set -e
@@ -101,7 +106,12 @@ jobs:
         id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '958e5017e0e74e6858938ea978382ae9' }}
+          # THE SAME ACCOUNT THE SITE DEPLOYS TO, AS A LITERAL. orion-web-deploy.yml sets this id at workflow
+          # level as a literal and tools/ship.sh exports the same one, so a Pages deploy cannot resolve the
+          # account one way and this worker another. Measured 2026-12-24: a secret override here was the only
+          # place in the repository where the two could disagree, and the KV step failed on a token that could
+          # not read what it asked for while the Pages deploys on this same account went on working.
+          CLOUDFLARE_ACCOUNT_ID: '958e5017e0e74e6858938ea978382ae9'
           OIDC: ${{ steps.oidc.outputs.token }}
         working-directory: workers/lang-fill
         run: |

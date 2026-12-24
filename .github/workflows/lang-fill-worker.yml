@@ -66,7 +66,22 @@ jobs:
           ID=""
           if [ "$RC" = "0" ]; then ID=$(printf '%s' "$OUT" | grep -oE '"?id"?\s*[:=]\s*"?[0-9a-f]{32}' | grep -oE '[0-9a-f]{32}' | head -1); fi
           if [ -z "$ID" ]; then
-            ID=$(npx --yes wrangler@3 kv namespace list 2>/dev/null | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((n['id'] for n in d if n.get('title','').endswith('LANG_FILL_CAP')),''))" || true)
+            # THE LIST AND THE CREATE ARE TWO DIFFERENT FINDINGS. Reading wrangler's output is a job for
+          # tools/kv-id.mjs, which cuts to the JSON array (a banner before it is not an absence), prints the id
+          # when it finds one, and exits 3 with "the namespace list could not be read" when it cannot - so a
+          # parse failure can no longer run the create path and report the wrong reason. Measured 2026-12-24 on
+          # run 51601700920: a banner made this line die on "Expecting value: line 2 column 1", and the run
+          # reported "no LANG_FILL_CAP namespace id and none could be created" when the truth was that nobody
+          # had read the list.
+          set +e
+          ID=$(npx --yes wrangler@3 kv namespace list 2>/dev/null | node tools/kv-id.mjs LANG_FILL_CAP)
+          RC=$?
+          set -e
+          case "$RC" in
+            0) ;;
+            3) echo "FAIL: the namespace list could not be read, so whether one exists is unknown - nothing was created" >&2; exit 1 ;;
+            *) echo "FAIL: reading the namespace list exited $RC" >&2; exit 1 ;;
+          esac
           fi
           [ -n "$ID" ] || { echo "FAIL: no LANG_FILL_CAP namespace id and none could be created." >&2; exit 1; }
           sed -i "s/REPLACE_WITH_KV_NAMESPACE_ID/$ID/" wrangler.toml

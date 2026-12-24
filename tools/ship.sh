@@ -268,6 +268,13 @@ fi
 # so a drift there rewrites a tracked file at ship time and no derivation would ever say so. So the three
 # writers are held to the commit: whatever they write, the repository must already hold, and every path that
 # moved is named. This is a fact about the writers, not about one file - a sixth writer added later is covered.
+# WHAT THAT MEANS FOR WHOEVER ADDS A DEPLOYED FILE, written here because this is the message they will
+# read. A commit that adds a file to the site tree, or changes a deployed file, carries the writers' output in
+# the same commit: run node tools/files-list.mjs, python3 tools/lang_index.py and tools/provenance.py, then
+# node tools/stamp-build-orbit.mjs, and commit what they write. Measured 2026-12-24: two files added by the
+# lang-fill lane (workers/lang-fill/src/oidc.js at 14:07Z and workers/lang-fill/test/kv-id.test.mjs at 14:18Z)
+# arrived without that, and every ORBIT ship after them refused on the check below before the tag, so the host
+# went on serving build 5953429b6018 while the tree moved on.
 _moved=$(git diff --name-only)
 if [ -n "$_moved" ]; then
   echo "ship: the writers that run before the grade moved tracked files this commit does not carry:"

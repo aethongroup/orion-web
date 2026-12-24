@@ -6,6 +6,12 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+// A ZERO OR DUAL FORM NAMES ITS OWN COUNT. In a language that has those categories the form itself says the number -
+// Arabic لا ملفات for zero, ملفان for two - so it carries no {n}, and cph() renders those two categories at exactly 0
+// and exactly 2, so a numeral-free form there is right in every case it is used. That makes the pair correct by
+// construction in any language, not only in the one that has written it yet, which is why this is a rule and not an
+// entry in a list. It excuses only the missing {n}: a form that invents or renames a placeholder is broken as before.
+const selfCountedPlural = (k, token) => token === '{n}' && /^plf_.+_(zero|two)$/.test(String(k));
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 /* A FLAG THIS SCRIPT DOES NOT KNOW IS REFUSED, NOT IGNORED - and this script takes none at all.
@@ -349,6 +355,20 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
 {
   const baseline = JSON.parse(readFileSync(join(root, 'tools', 'lang-gaps-baseline.json'), 'utf8'));
   const allowedBy = baseline;
+  /* A pack owes a plural form only for the categories its language distinguishes. The category set comes from
+     tools/plural-categories.json, which tools/plural-categories.mjs writes from Intl.PluralRules; a language with
+     no entry in that file excuses nothing, so a missing table fails closed rather than opening a hole. Without
+     this, adding the fourteen families to English would charge Japanese for a zero form it cannot use, and the
+     ceiling would be 84 x 96 instead of the 3,024 cells the languages actually owe. */
+  let pluralCats = null;
+  try { pluralCats = JSON.parse(readFileSync(join(root, 'tools', 'plural-categories.json'), 'utf8')).locales || null; } catch (e) { pluralCats = null; }
+  const notNeeded = (code, k) => {
+    if (!k.startsWith('plf_')) return false;
+    const cat = k.slice(k.lastIndexOf('_') + 1);
+    const cats = pluralCats && pluralCats[code];
+    if (!cats) return false;
+    return !cats.includes(cat);
+  };
   const seenBy = {};
   for (const fn of readdirSync(join(root, 'lang'))) {
     if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
@@ -358,6 +378,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     const present = new Set();
     let miss = 0;
     for (const k of Object.keys(en)) {
+      if (notNeeded(code, k)) continue;
       /* A zero form may be written as a whole-line key instead of the ordinary one: pl_<key>_zero_whole holds the
          complete phrase. Either satisfies the reference, so the ledger and the missing-form report both read it that
          way rather than counting a language as short while it has the words. */
@@ -537,7 +558,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
          pack may fill, and the entry that says so carries the call site. Flagging it would teach everyone to
          ignore this line, which is the same failure as a line that never fires. */
       const byConstruction = new Set(((want && want.correct_by_construction) || []).map((x) => x.key + '|' + x.token));
-      const broken = d.templates.filter((t) => (t.slotMissing || t.slotWrong) && !byConstruction.has(t.key + '|' + t.token));
+      const broken = d.templates.filter((t) => (t.slotMissing || t.slotWrong) && !byConstruction.has(t.key + '|' + t.token) && !selfCountedPlural(t.key, t.token));
       const totalBroken = broken.reduce((a, t) => a + t.slotMissing + t.slotWrong, 0);
       if (want) {
         if (totalBroken > want.ceiling) fails.push('templated slots are broken in ' + totalBroken + ' pack(s), above the recorded ceiling of ' + want.ceiling + ': ' + broken.slice(0, 4).map((t) => t.key + ' ' + t.token + ' x' + (t.slotMissing + t.slotWrong)).join(', ') + ' - restore the slot, or raise the ceiling with the reason');
@@ -1116,15 +1137,26 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     const idx = JSON.parse(readFileSync(join(root, 'lang', 'index.json'), 'utf8'));
     const ref = Object.keys(en).length;
     const bad = [];
+    let pcats = null;
+    try { pcats = JSON.parse(readFileSync(join(root, 'tools', 'plural-categories.json'), 'utf8')).locales || null; } catch (e) { pcats = null; }
+    const notNeededForIndex = (code, k) => {
+      if (!k.startsWith('plf_')) return false;
+      const cat = k.slice(k.lastIndexOf('_') + 1);
+      const cats = pcats && pcats[code];
+      if (!cats) return false;
+      return !cats.includes(cat);
+    };
     for (const [code, v] of Object.entries(idx)) {
       if (!v || typeof v !== 'object') { bad.push(code + ' has no entry'); continue; }
       if (v.tot !== ref) bad.push(code + ' tot ' + v.tot + ' vs reference ' + ref);
       let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', code + '.json'), 'utf8')); } catch (e) { d = null; }
       if (!d) { bad.push(code + ' has no pack'); continue; }
-      const have = Object.keys(en).filter((k) => typeof d[k] === 'string' && d[k].trim()).length;
+      const have = Object.keys(en).filter((k) => !notNeededForIndex(code, k) && typeof d[k] === 'string' && d[k].trim()).length;
+      const na = Object.keys(en).filter((k) => notNeededForIndex(code, k)).length;
       const held = Object.keys(d).filter((k) => !k.startsWith('_')).length;
       if (v.pack_keys !== held) bad.push(code + ' pack_keys ' + v.pack_keys + ' vs ' + held + ' in the pack');
-      if (v.blank !== ref - have) bad.push(code + ' blank ' + v.blank + ' vs ' + (ref - have) + ' not carried');
+      if ((v.not_applicable || 0) !== na) bad.push(code + ' not_applicable ' + (v.not_applicable || 0) + ' vs ' + na + ' categories this language does not use');
+      if (v.blank !== (ref - na) - have) bad.push(code + ' blank ' + v.blank + ' vs ' + ((ref - na) - have) + ' not carried');
     }
     if (bad.length) fails.push('lang/index.json does not agree with the tree on ' + bad.length + ' field(s) (' + bad.slice(0, 6).join('; ') + ') - regenerate it with python3 tools/lang_index.py (it carries forward the fields it does not compute, including the provenance block tools/provenance.py merges in, and --check answers the same question without writing); the coverage numbers other agents read are built on these two fields');
     else console.log('check-tree: lang/index.json agrees with the tree - ' + Object.keys(idx).length + ' locales, reference ' + ref + ' keys, every pack_keys count equal to the pack it names and every blank count equal to the reference keys that pack does not carry');
@@ -1588,6 +1620,7 @@ try {
   const en = eno.strings || eno;
   const bad = [];
   let checked = 0;
+  let selfCounted = 0;
   for (const f of readdirSync(dir).filter((n) => n.endsWith('.json') && n !== 'index.json' && n !== 'en.json')) {
     const o = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     const s = o.strings || o;
@@ -1595,12 +1628,13 @@ try {
       if (typeof v !== 'string' || !v.trim() || typeof en[k] !== 'string') continue;
       const a = tok(en[k]), b = tok(v);
       if (!a.length && !b.length) continue;
+      if (selfCountedPlural(k, '{n}') && a.join(',') === '{n}' && !b.length) { selfCounted++; continue; }
       checked++;
       if (a.join(',') !== b.join(',')) bad.push(f.replace(/\.json$/, '') + ' ' + k + ' wants [' + a.join(' ') + '] has [' + b.join(' ') + ']');
     }
   }
   if (bad.length) fails.push('placeholder parity - ' + bad.length + ' of ' + checked + ' cells carry a different set of placeholders than their English source: ' + bad.slice(0, 5).join('; ') + (bad.length > 5 ? ' and ' + (bad.length - 5) + ' more' : ''));
-  else console.log('check-tree: placeholder parity - ' + checked + ' cells, every placeholder survives unchanged');
+  else console.log('check-tree: placeholder parity - ' + checked + ' cells, every placeholder survives unchanged' + (selfCounted ? '; ' + selfCounted + ' zero or dual form(s) name their own count and carry no {n}' : ''));
 }
 // 32. Brand terms stay Latin. He named these products himself, so the name is the brand and a translated
 //     name is a different product: ORBIT is not オリオン, DATUM is not 日付 or 基準値, and LUCID is not

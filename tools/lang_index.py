@@ -61,6 +61,27 @@ en = json.load(open(os.path.join(lang, 'en.json'), encoding='utf-8'))
 ek = list(en)
 tot = len(ek)
 
+# The plural families are keys in the English set, but a pack owes a form only for the categories its language
+# distinguishes. The table comes from tools/plural-categories.json, written by tools/plural-categories.mjs from
+# Intl.PluralRules; Python has no CLDR table of its own, and a second hand-typed copy would drift from it. A
+# language with no entry excuses nothing, so a missing table counts every category - it fails closed.
+try:
+    PLURAL = json.load(open(os.path.join(root, 'tools', 'plural-categories.json'), encoding='utf-8')).get('locales') or {}
+except (FileNotFoundError, ValueError):
+    PLURAL = {}
+
+
+def not_applicable(key, code):
+    """True when the key is a plural slot this language has no use for. It is then neither present nor
+    missing: the counter would otherwise charge Japanese for a zero form it cannot write, and a gap nobody
+    can fill is a gap that never closes."""
+    if not key.startswith('plf_'):
+        return False
+    cats = PLURAL.get(code)
+    if not cats:
+        return False
+    return key.rsplit('_', 1)[-1] not in cats
+
 # A value that is only placeholders, punctuation and space carries no word in any script.
 PLACEHOLDER = re.compile(r'\{[a-zA-Z0-9_]+\}')
 def placeholder_only(value):
@@ -164,7 +185,9 @@ index = {}
 drift = []
 audit = {'derived_token': 0, 'reviewed_baseline': 0, 'explicit': 0, 'placeholder_only': 0}
 for code, d in files.items():
-    present = [k for k in ek if isinstance(d.get(k), str) and d.get(k).strip()]
+    needed = [k for k in ek if not not_applicable(k, code)]
+    na = tot - len(needed)
+    present = [k for k in needed if isinstance(d.get(k), str) and d.get(k).strip()]
     # brand-equal: the values match once the brand tokens are removed from both sides
     brand_equal = set()
     for k in present:
@@ -195,7 +218,7 @@ for code, d in files.items():
     tokonly = [k for k in present if placeholder_only(d[k]) and k not in identical
                and not placeholder_only(en.get(k))]
     audit['placeholder_only'] += len(tokonly)
-    missing = tot - len(present)
+    missing = len(needed) - len(present)
     latin = latin_script(d)
     # Two remainders, because they answer two different questions. `pending` is the work: strings the
     # language does not carry, strings that are only a token, and (outside Latin script) strings that are
@@ -209,9 +232,9 @@ for code, d in files.items():
     else:
         cognates = 0
         pending = missing + len(identical) + len(tokonly)
-    done = tot - pending - cognates
-    pending_total = tot - done
-    index[code] = {'pack_keys': pack_keys(d), 'tot': tot, 'done': done, 'pending': pending,
+    done = tot - na - pending - cognates
+    pending_total = tot - na - done
+    index[code] = {'pack_keys': pack_keys(d), 'tot': tot, 'not_applicable': na, 'done': done, 'pending': pending,
                    'pending_total': pending_total,
                    'cognates': cognates, 'script': SCRIPT_BY_CODE.get(code) or ('latin' if latin else 'other'),
                    'blank': missing, 'placeholder_only': len(tokonly),
@@ -219,8 +242,9 @@ for code, d in files.items():
     was = old.get(code)
     if was and was.get('done') is not None and was['done'] != done:
         drift.append((code, was['done'], done, was.get('pending'), pending, len(tokonly)))
-index['en'] = {'pack_keys': tot, 'tot': tot, 'done': tot, 'pending': 0, 'pending_total': 0, 'cognates': 0, 'script': 'latin',
-               'blank': 0, 'placeholder_only': 0, 'identical_allowlisted': 0}
+_en_na = sum(1 for k in ek if not_applicable(k, 'en'))
+index['en'] = {'pack_keys': tot, 'tot': tot, 'not_applicable': _en_na, 'done': tot - _en_na, 'pending': 0, 'pending_total': 0,
+               'cognates': 0, 'script': 'latin', 'blank': 0, 'placeholder_only': 0, 'identical_allowlisted': 0}
 
 # A field this script does not compute is not a field it may delete. lang/index.json also carries a
 # per-locale `provenance` block that tools/provenance.py merges in after this script runs. On 2026-12-22 a

@@ -102,6 +102,14 @@ for (const m of src.matchAll(/\btn\(\s*(['"])([^'"\\]{1,80})\1/g)) {
 const families = new Set();
 for (const m of src.matchAll(/cph\(\s*[^,]+,\s*(['"])([a-z_]+)\1\s*\)/g)) families.add(m[2]);
 for (const m of src.matchAll(/['"]plf_([a-z_]+)_(?:zero|one|two|few|many|other)['"]/g)) families.add(m[1]);
+/* ...and every family English defines a key for. The two scans above only find the families written as literals
+   beside cph() and cnt(); the ones the CNT table names are strings in a map, so they were invisible here and this
+   line said "1 plural families" while the shell drew fourteen. A family is a family when the English key set
+   carries a slot for it: that is the definition, and it cannot drift from the packs. */
+for (const k of Object.keys(en)) {
+  const m = /^plf_(.+)_(?:zero|one|two|two_p|few|many|other)$/.exec(k);
+  if (m) families.add(m[1]);
+}
 
 /* 3b. keys the shell builds from a name rather than writing whole. Two shapes exist and both were
  *     invisible to a literal scan: the plural categories ('pl_' + key + '_' + category, and its _whole

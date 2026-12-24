@@ -144,6 +144,31 @@ jobs:
         with:
           node-version: '22'
 
+      # ONE PRODUCT, ONE NUMBER, ON EVERY SURFACE THE PAGE OFFERS - asked before anything ships, because the
+      # review lane's census is what found the last one and a census should never be the first reader of a
+      # page's own download links. Measured 2026-12-24: the page declared 0.6.22, its Android surface said
+      # 0.6.9, and its Windows button pointed at ORION-Simulator-0.3.3-x64.exe - another product in the same
+      # repository, wearing this one's prefix, so a tag-shaped check would have passed it.
+      - name: The page declares one number and every surface it offers carries it
+        run: |
+          set -euo pipefail
+          # THE TAGS, NOT THE RELEASE LIST. A page of releases is sorted by publish time and 100 of them do
+          # not reach back past a busy day, so a platform whose last cut was a day earlier reads as "no
+          # release at all" - measured 2026-12-25, android came back empty from the release list while
+          # orion-android-v0.6.9 was published and current. The refs are complete and cheap.
+          newest() {
+            git ls-remote --tags --refs https://github.com/aethongroup/aethon-desktop "$1*" \
+              | sed 's#.*refs/tags/##' | sed "s#^$1##" | sort -V | tail -1
+          }
+          D=$(newest orion-desktop-v); A=$(newest orion-android-v)
+          if [ -z "$D" ] || [ -z "$A" ]; then
+            echo "::error title=COULD-NOT-RUN::the newest tags could not be read (desktop '$D', android '$A'), so whether a surface trails the newest release was not measured"
+            exit 3
+          fi
+          printf '{"desktop":"%s","android":"%s'\n'}' "$D" "$A" > /tmp/newest-releases.json
+          echo "newest published: desktop $D, android $A"
+          node tools/check-version-surfaces.mjs --file version.json --releases /tmp/newest-releases.json
+
       - name: The binaries the ship's gates shell out to
         # ImageMagick: check-icon-silhouette.py runs `convert`, and the ubuntu-latest image no longer
         # carries it - run 50117311959 got through check-build-id and died with

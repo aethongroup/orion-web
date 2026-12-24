@@ -149,7 +149,7 @@ jobs:
       # page's own download links. Measured 2026-12-24: the page declared 0.6.22, its Android surface said
       # 0.6.9, and its Windows button pointed at ORION-Simulator-0.3.3-x64.exe - another product in the same
       # repository, wearing this one's prefix, so a tag-shaped check would have passed it.
-      - name: The page declares one number and every surface it offers carries it
+      - name: Every surface this page offers is this product's own asset, at a published release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # release-guard-ok: reads the release list, writes nothing
         run: |

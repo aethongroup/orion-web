@@ -13,7 +13,7 @@
  *   2. Does each url name the version the file claims for it? A url at another tag is a number that
  *      disagrees with its own label.
  *   3. Does any surface trail the newest published release? Trailing the site's own version is a cut in
- *      flight and is reported as a warning with both numbers; trailing the newest PUBLISHED release means
+ *      flight is compared against the newest PUBLISHED release; trailing or leading it means
  *      the page is offering something older than what exists, which is a failure.
  *
  * usage: check-version-surfaces.mjs [--file version.json] [--releases newest.json] [--self-test]
@@ -73,12 +73,15 @@ function check(doc, newest = {}) {
     if (tv && String(s.version || '') && tv !== String(s.version)) fails.push(`${s.name}: the url is at tag version ${tv} while the surface claims ${s.version}`);
   }
 
-  if (doc.exe && doc.exe.version && String(doc.exe.version) !== version) {
-    if (newest.desktop && String(doc.exe.version) !== String(newest.desktop)) {
-      fails.push(`exe: offers ${doc.exe.version} while the newest published desktop release is ${newest.desktop}`);
-    } else {
-      warns.push(`exe: offers ${doc.exe.version} while this page declares ${version} (a cut in flight, and the page must move when it lands)`);
-    }
+  /* ONE RULE, AND IT COMPARES TWO NUMBERS OF THE SAME KIND. The page's own version names the site build and
+     moves on every content deploy (tools/stamp-build-orbit.mjs derives it), so comparing a release row to it
+     compared two different version lines and warned on every deploy by construction - a check that always
+     warns is a check nobody reads. Measured and removed 2026-12-25. What stays: a surface must be at the
+     newest PUBLISHED release for its platform. Behind it means the page offers a build that has been
+     superseded; ahead of it means the page offers a build nobody can download yet, which is the same wound
+     as the Simulator link seen from the other side. */
+  if (doc.exe && doc.exe.version && newest.desktop && String(doc.exe.version) !== String(newest.desktop)) {
+    fails.push(`exe: offers ${doc.exe.version} while the newest published desktop release is ${newest.desktop}`);
   }
   for (const s of (doc.surfaces || [])) {
     if (!s || !s.version || !s.surface) continue;
@@ -86,8 +89,6 @@ function check(doc, newest = {}) {
     const newestFor = s.surface === 'android' ? newest.android : s.surface === 'simulator' ? newest.simulator : null;
     if (newestFor && String(s.version) !== String(newestFor)) {
       fails.push(`${s.surface}: says ${s.version} while the newest published release is ${newestFor}`);
-    } else if (String(s.version) !== version && s.surface !== 'simulator') {
-      warns.push(`${s.surface}: says ${s.version} while the page declares ${version}`);
     }
   }
   return { fails, warns, surfaces: surfaces.length };
@@ -113,11 +114,15 @@ if (has('self-test')) {
   // The honest state: everything on one number.
   const r3 = check({ version: '0.6.22', exe: { version: '0.6.22', url: 'https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.22/ORION-0.6.22-x64.exe' }, surfaces: [{ surface: 'android', version: '0.6.22', url: 'https://github.com/aethongroup/aethon-desktop/releases/download/orion-android-v0.6.22/ORION-Android-0.6.22-release.apk' }] }, { desktop: '0.6.22', android: '0.6.22' });
   if (r3.fails.length) failures.push('a page where every surface agrees was refused: ' + JSON.stringify(r3.fails));
-  // A cut in flight is a warning, not a failure.
-  const r4 = check({ version: '0.6.22', exe: { version: '0.6.9', url: 'https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.9/ORION-0.6.9-x64.exe' }, surfaces: [] }, { desktop: '0.6.9' });
-  if (r4.fails.length || !r4.warns.length) failures.push('a cut in flight was not reported as a warning: ' + JSON.stringify({ f: r4.fails, w: r4.warns }));
+  // The honest state after a site-only deploy: the page's own build number has moved ahead, and every
+  // surface is at the newest PUBLISHED release. That is not a finding, and it must not warn.
+  const r4 = check({ version: '0.6.23', exe: { version: '0.6.22', url: 'https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.22/ORION-0.6.22-x64.exe' }, surfaces: [{ surface: 'android', version: '0.6.22', url: 'https://github.com/aethongroup/aethon-desktop/releases/download/orion-android-v0.6.22/ORION-Android-0.6.22-release.apk' }] }, { desktop: '0.6.22', android: '0.6.22' });
+  if (r4.fails.length || r4.warns.length) failures.push('a page whose own build number is ahead of every published surface was not clean: ' + JSON.stringify({ f: r4.fails, w: r4.warns }));
+  // And the wound from tonight, from the other side: the android row names a build whose release is still a draft.
+  const r5 = check({ version: '0.6.23', exe: { version: '0.6.22', url: 'https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.22/ORION-0.6.22-x64.exe' }, surfaces: [{ surface: 'android', version: '0.6.22', url: 'https://github.com/aethongroup/aethon-desktop/releases/download/orion-android-v0.6.22/ORION-Android-0.6.22-release.apk' }] }, { desktop: '0.6.22', android: '0.6.9' });
+  if (!r5.fails.some((f) => /android: says 0\.6\.22 while the newest published release is 0\.6\.9/.test(f))) failures.push('a surface ahead of its published release was not refused: ' + JSON.stringify(r5.fails));
   if (failures.length) { for (const f of failures) console.error('FAIL self-test: ' + f); process.exit(1); }
-  console.log('check-version-surfaces self-test: the Simulator behind the button is refused as another product, a surface behind the newest release is refused, a page where every surface agrees passes, and a cut in flight is a warning with both numbers');
+  console.log('check-version-surfaces self-test: the Simulator behind the button is refused as another product, a surface behind OR ahead of its newest published release is refused, a page where every surface agrees passes, and a page whose own build number is ahead of every published surface is clean');
   process.exit(0);
 }
 

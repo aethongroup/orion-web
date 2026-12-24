@@ -789,9 +789,9 @@ beat "uploaded $DEPLOY, verifying"
 # "verify-live FAILED" plus no tag, which is worse than having no verifier at all - it teaches everyone to
 # ignore one. So the live check is retried over a bounded window instead of once, and if it still fails the
 # message names what was expected and what was seen at the last attempt (verify-live already prints both
-# digests per file). Bounded, never endless: eight attempts, fifteen seconds apart, about two minutes.
+# digests per file). Bounded, never endless - see the window below, which asks the deployment's own status
+# before it blames the edge.
 SHIP_STAGE="proof"
-VERIFY_TRIES=8
 # Rule 3, the cheap half: nothing may move the tree after the last upload. The record push above can be
 # rejected, and commit-record.sh answers a rejection with a rebase of this very working tree, so the tree
 # that gets proved can be a tree nobody uploaded. Measured here rather than argued: re-hash the tree and
@@ -811,22 +811,73 @@ if ! diff -q "$UPLOAD_MANIFEST" "$PRE_VERIFY_MANIFEST" >/dev/null 2>&1; then
   echo "NOTE: this proof is about the uploaded bytes, and the live check below compares against the manifest written before the upload. The files that differ in this tree:" >&2
   diff "$UPLOAD_MANIFEST" "$PRE_VERIFY_MANIFEST" | grep -E '^[<>]' | head -10 >&2 || true
 fi
+# THE DEPLOYMENT HAS ITS OWN STATUS, AND IT KNOWS MORE THAN THE EDGE DOES. Polling the URL blind tells us
+# the edge has not caught up and nothing about whether it will. On 2026-12-24 that cost a ship: eight
+# attempts over two minutes, "production still served the previous bytes", and the honest reading was that
+# we had stopped looking. So the wait asks the deployment first, and the URL second.
+#
+# A deployment's status is read from the Pages API by the alias this run just printed. It answers nothing
+# when the token or the project cannot be reached - and "we could not ask" must never be reported as a
+# verdict, so an unreadable status is its own word.
+pages_deploy_status() {
+  local alias=$1 proj=${PAGES_PROJECT:-orion-2t5} acct=${PAGES_ACCOUNT:-958e5017e0e74e6858938ea978382ae9}
+  [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || return 0
+  curl -fsS --max-time 20 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    "https://api.cloudflare.com/client/v4/accounts/$acct/pages/projects/$proj/deployments?per_page=20" 2>/dev/null \
+  | python3 -c 'import json,sys
+alias=sys.argv[1]
+try: d=json.load(sys.stdin)
+except Exception: sys.exit(0)
+for row in (d.get("result") or []):
+    if (row.get("url") or "").rstrip("/")==alias.rstrip("/"):
+        st=(row.get("latest_stage") or {}).get("status") or row.get("status") or ""
+        print(st); break' "$alias" 2>/dev/null || true
+}
+
+# WHAT THE WINDOW IS FOR. A Pages edge can take minutes to roll. The window is ten minutes with a backoff
+# that starts short and grows, because the first seconds are when a fast roll lands and the last minutes
+# are when a slow one does.
+VERIFY_WINDOW_SECONDS=${VERIFY_WINDOW_SECONDS:-600}
 _vattempt=1
+_vstarted=$(date +%s)
+_verdict=""
 while :; do
   if node tools/verify-live.mjs --deploy "$DEPLOY" --prod https://orion-2t5.pages.dev --manifest "$UPLOAD_MANIFEST"; then
-    [ "$_vattempt" -gt 1 ] && echo "verify-live: passed on attempt $_vattempt of $VERIFY_TRIES"
+    [ "$_vattempt" -gt 1 ] && echo "verify-live: passed on attempt $_vattempt"
+    _verdict=live
     break
   fi
-  if [ "$_vattempt" -ge "$VERIFY_TRIES" ]; then
-    echo "verify-live FAILED: production still served the previous bytes after $VERIFY_TRIES attempts over about two minutes." >&2
-    echo "verify-live FAILED: the per-file line above names the expected and the seen digest; this is not retried further." >&2
-    beat "failed: verify-live after $VERIFY_TRIES attempts"
-    exit 1
+  _elapsed=$(( $(date +%s) - _vstarted ))
+  if [ "$_elapsed" -ge "$VERIFY_WINDOW_SECONDS" ]; then
+    _verdict=expired
+    break
   fi
   _vattempt=$((_vattempt + 1))
-  echo "verify-live: production not there yet, attempt $_vattempt of $VERIFY_TRIES in 15s"
-  sleep 15
+  _wait=$(( _vattempt * 15 )); [ "$_wait" -gt 90 ] && _wait=90
+  _left=$(( VERIFY_WINDOW_SECONDS - _elapsed )); [ "$_wait" -gt "$_left" ] && _wait=$_left
+  echo "verify-live: the edge is not there yet, attempt $_vattempt in ${_wait}s (${_elapsed}s of ${VERIFY_WINDOW_SECONDS}s used)"
+  sleep "$_wait"
 done
+if [ "$_verdict" = expired ]; then
+  # TWO DIFFERENT FACTS, TWO DIFFERENT WORDS. A deployment that reports success while the edge never
+  # serves the bytes is a propagation problem worth chasing; a deployment still rolling when we stopped
+  # looking is our patience running out, and calling that FAILED teaches everyone to ignore the word.
+  _status=$(pages_deploy_status "$DEPLOY")
+  case "$_status" in
+    success)
+      echo "verify-live FAILED: the deployment reported success and the edge still serves the previous bytes after ${VERIFY_WINDOW_SECONDS}s over $_vattempt attempt(s). The per-file line above names the expected and the seen digest." >&2
+      beat "failed: verify-live after ${VERIFY_WINDOW_SECONDS}s"
+      exit 1 ;;
+    "" )
+      echo "COULD-NOT-RUN: the edge did not serve the uploaded bytes within ${VERIFY_WINDOW_SECONDS}s and the deployment's own status could not be read, so whether this is a propagation fault or a slow roll was never measured. The per-file line above names the expected and the seen digest." >&2
+      beat "could-not-run: verify-live window expired, deployment status unreadable"
+      exit 3 ;;
+    * )
+      echo "COULD-NOT-RUN: the edge did not serve the uploaded bytes within ${VERIFY_WINDOW_SECONDS}s and the deployment's own status was '$_status' when we stopped looking, so this run ran out of patience rather than proving a fault. The per-file line above names the expected and the seen digest." >&2
+      beat "could-not-run: verify-live window expired, deployment '$_status'"
+      exit 3 ;;
+  esac
+fi
 # and the deploy carries its Functions bundle. A Pages site uploaded without functions/ answers every
 # path with its own page: a 200, alive-looking, wrong, and no error anywhere - the same shape as the
 # /api/* 404s that stood here until 2026-12-09. The assertion is aethon-desktop's, called at a pinned

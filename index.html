@@ -9015,9 +9015,13 @@ function winCtlBuild(w){try{
  var box=document.createElement('div');box.className='wctl';
  var mk=function(cls,label,fn){var b=document.createElement('button');b.className='dot '+cls;b.setAttribute('aria-label',label);
   b.onclick=function(e){e.stopPropagation();e.preventDefault();try{fn()}catch(err){}};box.appendChild(b);return b};
- mk('c','Close window',function(){closeWin(w)});
- mk('m','Minimise window',function(){minimize(w)});
- mk('x','Maximise or restore',function(){toggleMax(w)});
+ /* The three labels are the window's own chrome and a person hears them in the language the session
+    is in: they were literals, so an Arabic session read "Close window" over every window. The keys
+    already existed (close_window, sc_min, sc_max) and Arabic already carried all three; the call
+    site was the defect, not the pack. */
+ mk('c',t('close_window'),function(){closeWin(w)});
+ mk('m',t('sc_min'),function(){minimize(w)});
+ mk('x',t('sc_max'),function(){toggleMax(w)});
  w.el.appendChild(box);
  try{winShdrEnsure(w)}catch(e){}
 }catch(e){}}

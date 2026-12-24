@@ -128,12 +128,56 @@ try {
   let rec = { languages: {} };
   try { rec = JSON.parse(readFileSync(join(root, 'tests', 'lang-boot-results.json'), 'utf8')); } catch { fails.push('tests/lang-boot-results.json is missing - no language may be claimed complete without a boot test'); }
   const langs = rec.languages || {};
-  const complete = Object.keys(idx).filter(c => idx[c] && idx[c].keys >= idx[c].tot);
+  /* `keys` was renamed to `pack_keys` on 2026-12-24 and this line kept reading the old name, so it compared
+     undefined with undefined and found no complete language at all: the boot-test gate below went quiet
+     without going red. The completeness question is now done against the keys that APPLY, which is what the
+     picker shows: a language that carries every applicable string is complete even when a plural family it
+     has no use for is absent. */
+  /* AND THE FIELDS THEMSELVES ARE CHECKED FIRST. A rename is what made this gate a no-op, so a row that does
+     not carry a number where the gate reads one is a failure on its own - not a language quietly dropped from
+     the comparison. Every row must carry the four numbers this test and the picker depend on. */
+  const REQUIRED = ['pack_keys', 'tot', 'done', 'pending'];
+  const shape = Object.keys(idx).filter(c => c !== 'en'
+    && (!idx[c] || REQUIRED.some(f => typeof idx[c][f] !== 'number')));
+  if (shape.length) {
+    fails.push(`${shape.length} lang/index.json row(s) do not carry the numbers the completeness gate reads (${REQUIRED.join(', ')}): ${shape.slice(0, 8).join(', ')} - a field that is renamed or missing fails here instead of turning the gate into a no-op`);
+  }
+  const complete = shape.length ? [] : Object.keys(idx).filter(c => idx[c] && typeof idx[c].done === 'number'
+    && idx[c].done >= (idx[c].tot - (idx[c].not_applicable || 0)));
   const untested = complete.filter(c => !langs[c] || langs[c].ok !== true);
   if (untested.length) fails.push(`${untested.length} language(s) are counted complete but have no passing boot test: ${untested.slice(0, 8).join(', ')}`);
   const bad = Object.keys(langs).filter(c => langs[c] && langs[c].ok === false);
   if (bad.length) fails.push(`${bad.length} language(s) fail the boot test and must not be counted complete: ${bad.slice(0, 8).join(', ')}`);
 } catch (e) { fails.push('cannot check the language boot records: ' + e.message); }
+
+// 5c. EVERY PICKER NUMBER AGAINST THE PACK IT NAMES. index.json is what the language picker renders, and on
+// 2026-12-24 a shipped APK was found carrying an index generated against an older tree: it said 1097 keys and
+// 1171 total for a pack that held 1102 of a 1257-key set, so a person read a number that described no file in
+// the package. The three numbers that can be checked against the pack itself are checked here, and the
+// arithmetic that ties done and pending to the key set is checked with them - a generation that drifts fails
+// at the push rather than in front of the owner.
+try {
+  const idx = JSON.parse(readFileSync(join(root, 'lang', 'index.json'), 'utf8'));
+  const en = JSON.parse(readFileSync(join(root, 'lang', 'en.json'), 'utf8'));
+  const enKeys = Object.keys(en).filter(k => !k.startsWith('_'));
+  const enSet = new Set(enKeys);
+  let bad = 0;
+  for (const [code, e] of Object.entries(idx)) {
+    if (code === 'en') continue;
+    let pack;
+    try { pack = JSON.parse(readFileSync(join(root, 'lang', code + '.json'), 'utf8')); }
+    catch { fails.push(`lang/index.json names ${code} and lang/${code}.json is not readable`); bad++; continue; }
+    const packKeys = Object.keys(pack).filter(k => !k.startsWith('_')).length;
+    if (e.pack_keys !== packKeys) { fails.push(`lang/index.json says ${code} holds ${e.pack_keys} keys; the pack holds ${packKeys}`); bad++; }
+    if (e.tot !== enKeys.length) { fails.push(`lang/index.json says ${code}'s key set is ${e.tot}; lang/en.json holds ${enKeys.length}`); bad++; }
+    const applicable = enKeys.length - (e.not_applicable || 0);
+    if (typeof e.done === 'number' && typeof e.pending === 'number' && e.done + e.pending !== applicable) {
+      fails.push(`lang/index.json says ${code} is done ${e.done} + pending ${e.pending} = ${e.done + e.pending}; the keys that apply are ${applicable}`);
+      bad++;
+    }
+  }
+  if (!bad) console.log(`lang/index.json: ${Object.keys(idx).length - 1} picker row(s) agree with the packs they name`);
+} catch (e) { fails.push('cannot check the language picker numbers against the packs: ' + e.message); }
 
 // 6. the page's own policy must let the embedded mark render: a CSP without data: in img-src
 //    makes the embedded mark unreachable, and something else then draws it.

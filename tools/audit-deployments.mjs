@@ -317,7 +317,12 @@ if (args.includes('--json')) {
       : (r.explained && !r.is_new_anonymous) ? ` - explained: ${r.explained.reason} (${r.explained.evidence})` : '';
     console.log(`${mark} ${r.project}: ${r.why}${hist}${said}${r.baseline_text ? ' - note: ' + r.baseline_text : ''}`);
   }
-  console.log(`audit-deployments: ${rows.length - bad.length - unreachable}/${rows.length} projects' newest deployment names a commit; ${bad.length} anonymous (${selfs.length} of them say what they are in their own version.json or build.json, ${known.length} already anonymous before the alarm, ${exps.length} explained with evidence, ${fresh.length} new and unexplained); ${unreachable} unreadable`);
+  /* THE NAME BELONGS IN THE LINE, NOT ONLY IN THE LOG ABOVE IT. The series that tracks this audit carries the
+     summary line and nothing else, so a movement from "1 new and unexplained" to "2" was unactionable without
+     opening a run's log - which is how the 00:53 movement was read: counts moved, project unknown. The names go
+     in the summary now, so the series itself says what changed. */
+  const freshNames = fresh.map((r) => r.project).sort();
+  console.log(`audit-deployments: ${rows.length - bad.length - unreachable}/${rows.length} projects' newest deployment names a commit; ${bad.length} anonymous (${selfs.length} of them say what they are in their own version.json or build.json, ${known.length} already anonymous before the alarm, ${exps.length} explained with evidence, ${fresh.length} new and unexplained${freshNames.length ? ': ' + freshNames.join(', ') : ''}); ${unreachable} unreadable`);
   if (probed) {
     console.log(catchAll.length
       ? `catch-all: ${catchAll.length} of ${probed} projects answer 200 to a path that cannot exist, so their 404s and their missing pages read as content: ${catchAll.map((r) => r.project).sort().join(', ')}`

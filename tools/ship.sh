@@ -800,13 +800,16 @@ VERIFY_TRIES=8
 # differently does.
 PRE_VERIFY_MANIFEST="${RUNNER_TEMP:-/tmp}/orion-pre-verify-manifest.txt"
 node tools/verify-live.mjs --write-manifest "$PRE_VERIFY_MANIFEST"
+# THE PROOF IS ANCHORED ON THE UPLOADED BYTES, NOT ON HEAD. A record push that is rejected is answered
+# with a rebase of this working tree, so HEAD can move to a newer main while the upload is untouched -
+# and that used to fail the whole deploy even though the live bytes were exactly the uploaded ones. What
+# must hold is that the live bytes equal the uploaded manifest, and verify-live below checks that against
+# $UPLOAD_MANIFEST, which is written before the upload and does not move with the tree. So a moved tree
+# is a note naming both commits, and the comparison target stays the upload.
 if ! diff -q "$UPLOAD_MANIFEST" "$PRE_VERIFY_MANIFEST" >/dev/null 2>&1; then
-  echo "FAIL: the tree moved between the upload and the proof. Uploaded from commit $UPLOAD_COMMIT; HEAD is $(git rev-parse HEAD) now." >&2
-  echo "FAIL: the bytes that are live are the uploaded ones, so a proof against this tree would be a statement about bytes nobody published. The files that changed after the upload:" >&2
+  echo "NOTE: main moved after the upload. Uploaded from commit $UPLOAD_COMMIT; HEAD is $(git rev-parse HEAD) now." >&2
+  echo "NOTE: this proof is about the uploaded bytes, and the live check below compares against the manifest written before the upload. The files that differ in this tree:" >&2
   diff "$UPLOAD_MANIFEST" "$PRE_VERIFY_MANIFEST" | grep -E '^[<>]' | head -10 >&2 || true
-  echo "FAIL: nothing is retried here - the eight attempts below could not have succeeded, and a retry that cannot succeed is a minute of noise over a fact already measured." >&2
-  beat "failed: the tree moved after the upload"
-  exit 1
 fi
 _vattempt=1
 while :; do

@@ -259,6 +259,22 @@ python3 tools/provenance.py --lang-dir lang --index lang/index.json \
 # the ship then commits with the stamp.
 node tools/files-list.mjs
 fi
+
+# THE WRITERS MUST AGREE WITH THE REPOSITORY. Measured 2026-12-24, two deploys in a row: tools/provenance.py
+# writes lang/index.json with a trailing newline the commit did not carry, so the ship moved a deployed file
+# before grading it, check-build-id derived 5953429b6018 against carriers saying f3ed43629af4, and no commit
+# could have matched - the tree the ship grades was never the tree that was committed. tools/provenance-
+# baseline.json carries the same trap one layer quieter: it lives under tools/, which the id derivation skips,
+# so a drift there rewrites a tracked file at ship time and no derivation would ever say so. So the three
+# writers are held to the commit: whatever they write, the repository must already hold, and every path that
+# moved is named. This is a fact about the writers, not about one file - a sixth writer added later is covered.
+_moved=$(git diff --name-only)
+if [ -n "$_moved" ]; then
+  echo "ship: the writers that run before the grade moved tracked files this commit does not carry:"
+  printf '%s\n' "$_moved" | sed 's/^/ship:   /'
+  echo "ship: commit the bytes the ship writes and ship again - a writer whose output the repository does not hold makes the tree this ship grades one no commit can match"
+  exit 1
+fi
 # The index has to describe the tree it ships, and it has to still carry the fields the generators above do
 # not compute. Both are checked here rather than assumed, on both calls: a generator that rebuilds a tracked
 # file from what it knows deletes whatever a person added to it, which is how lang/index.json lost its

@@ -408,6 +408,14 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   // One line that names the lag per pack, so "French is showing English group names" arrives as
   // "fr 118" instead of as a hundred lines of missing keys, or as a bug report from a screenshot.
   const lag = packs.map((c) => [c, seenBy[c].miss || 0]).filter((x) => x[1] > 0).sort((x, y) => y[1] - x[1]);
+  /* THE RECOUNT, PRINTED BESIDE THE LEDGER. The ceiling compares a recorded list to a recorded list: the
+     baseline is a claim about what is missing, and until 2026-12-24 no number on this line was measured. A
+     reader took the ledger for the measurement, recounted the packs without the plural rule, read 15,333
+     against 10,293, and reported this gate as 5,040 short of the truth. The gate was right: a language owes no
+     form for a category it does not distinguish, and those cells are the difference. So the recount is printed
+     with the ledger, the rule that reconciles them is named, and a difference is called a defect instead of
+     waiting for a reader to discover it. */
+  const measured = packs.reduce((n, c) => n + (seenBy[c].miss || 0), 0);
   /* Plurals are their own shape of gap: a count falls through to the plain key or to English, and it only shows
      when the number takes the plural path, so a test machine with one of everything never sees it. Printed as
      its own number, per pack, next to the lag. */
@@ -820,7 +828,9 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     // number, in both directions, and the reason for any raise is written in the file it raises.
     fails.push('the language gap list is down to ' + total + ' entries but the ceiling still says ' + lim0 + ' - lower the ' + refN + ' entry to ' + total + ' in tools/lang-gaps-limit.json in this same commit, so a batch that lands always brings the number down with it');
   } else {
-    console.log('check-tree: lang gaps ' + total + ' entries across ' + packs.length + ' packs, at the ceiling of ' + lim0 + ' for a ' + refN + '-key reference - nothing may be added');
+    console.log('check-tree: lang gaps ' + total + ' entries across ' + packs.length + ' packs, at the ceiling of ' + lim0 + ' for a ' + refN + '-key reference - nothing may be added'
+      + ' | recount ' + measured + ' cell(s) by the same rule: a language owes no plural form for a category it does not distinguish'
+      + (measured === total ? ', so the ledger and the packs agree' : ' - THE LEDGER AND THE PACKS DISAGREE BY ' + Math.abs(measured - total) + ', and whichever is stale is a defect'));
   }
 }
 

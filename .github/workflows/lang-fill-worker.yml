@@ -31,21 +31,18 @@ jobs:
       - name: The worker's own guard tests
         working-directory: workers/lang-fill
         run: node test/guard.test.mjs
-      - name: The path comes from the secret, or this run mints one and says so
-        id: path
-        env:
-          SECRET_PATH: ${{ secrets.LANG_FILL_PATH }}
+      - name: Mint the token the door will verify
+        id: oidc
         run: |
-          if [ -n "$SECRET_PATH" ]; then
-            printf '%s' "$SECRET_PATH" | grep -Eq '^[0-9a-f]{24}$' || { echo "FAIL: LANG_FILL_PATH is not a 12-byte hex segment." >&2; exit 1; }
-            echo "path=from-secret" >> "$GITHUB_OUTPUT"
-            echo "the fill path is the repository secret; it is not printed"
-          else
-            MINTED=$(python3 -c "import secrets;print(secrets.token_hex(12))")
-            echo "path=$MINTED" >> "$GITHUB_OUTPUT"
-            echo "::warning::LANG_FILL_PATH is not set as a repository secret, so this run minted a path and prints it below. It is therefore in this run's log, which is public. Set the secret and re-run to move it out of the log."
-            echo "MINTED PATH (rotate it by setting the secret and re-running): $MINTED"
-          fi
+          set -euo pipefail
+          token=$(curl -sS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=orion-lang-fill.aethongroup.workers.dev" \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin).get("value",""))')
+          [ -n "$token" ] || { echo "FAIL: GitHub minted no OIDC token for this run." >&2; exit 1; }
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+          echo "an OIDC token was minted for this run; it is masked and not printed"
+
       - name: The KV namespace, created once and reused
         id: kv
         env:
@@ -76,21 +73,29 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '958e5017e0e74e6858938ea978382ae9' }}
-          FILL_PATH: ${{ steps.path.outputs.path }}
+          OIDC: ${{ steps.oidc.outputs.token }}
         working-directory: workers/lang-fill
         run: |
           set -e
-          OUT=$(npx --yes wrangler@3 deploy --var FILL_PATH:"$FILL_PATH" 2>&1)
+          OUT=$(npx --yes wrangler@3 deploy 2>&1)
           printf '%s\n' "$OUT"
           HOST=$(printf '%s' "$OUT" | grep -oE 'https://[a-z0-9.-]+\.workers\.dev' | head -1)
           [ -n "$HOST" ] || { echo "FAIL: wrangler printed no workers.dev address." >&2; exit 1; }
           echo "deployed at $HOST"
-          BODY=$(curl -sS --max-time 20 "$HOST/$FILL_PATH")
-          echo "GET the path answers: $BODY"
+          # THE DOOR MUST REFUSE BEFORE IT ANSWERS. A call with no token is the case that used to be "wrong
+          # path"; a bearer GitHub did not sign is the case that proves the signature is checked rather than the
+          # presence of a header. Both are asserted here, in the run that deployed it, because a door that only
+          # checks that a token is present is not the same door.
+          NONE=$(curl -s -o /tmp/none.json -w '%{http_code}' --max-time 20 "$HOST/fill")
+          echo "GET with no token answers $NONE: $(cat /tmp/none.json)"
+          [ "$NONE" = "401" ] || { echo "FAIL: a call with no token answered $NONE, and a door that does not refuse is not a door." >&2; exit 1; }
+          grep -q '"no_token"' /tmp/none.json || { echo "FAIL: the refusal did not name no_token." >&2; exit 1; }
+          JUNK=$(curl -s -o /tmp/junk.json -w '%{http_code}' --max-time 20 -H 'Authorization: Bearer notajwt' "$HOST/fill")
+          echo "GET with a bearer that is not a JWT answers $JUNK: $(cat /tmp/junk.json)"
+          [ "$JUNK" = "401" ] || { echo "FAIL: a forged bearer answered $JUNK." >&2; exit 1; }
+          BODY=$(curl -sS --max-time 20 -H "Authorization: Bearer $OIDC" "$HOST/fill")
+          echo "GET with this run's token answers: $BODY"
           printf '%s' "$BODY" | python3 -c "import json,sys;d=json.load(sys.stdin);assert d.get('ok') and 'used' in d and 'cap' in d, d;print('usage read ok: used %s of %s on %s' % (d['used'],d['cap'],d['day']))"
-          CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$HOST/deadbeefdeadbeefdeadbeef")
-          [ "$CODE" = "404" ] || { echo "FAIL: a wrong path answered $CODE, so the path is not the only thing keeping it private." >&2; exit 1; }
-          echo "a wrong path answers 404, as it must"
           VER=$(printf '%s' "$OUT" | sed -n 's/.*Current Version ID: *\([0-9a-f-]*\).*/\1/p' | head -1)
           echo "host=$HOST" >> "$GITHUB_OUTPUT"
           echo "version=$VER" >> "$GITHUB_OUTPUT"
@@ -100,13 +105,13 @@ jobs:
       # workers.dev address carries an account subdomain no rule in this repository knows. It was being
       # printed into a log and lost, so the README kept a placeholder and the gap looked like a missing
       # deploy. It is written here, committed through the same retrying record path the Pages deploys use,
-      # and the driver reads it. The fill path is NOT written: it is the LANG_FILL_PATH secret and the only
+      # and the driver reads it. There is no fill path any more: the door verifies the caller's OIDC token, so
       # thing keeping the worker private.
       - name: The address goes where a person and a program both read it
         env:
           HOST: ${{ steps.deploy.outputs.host }}
           VERSION: ${{ steps.deploy.outputs.version }}
-          PATH_OUTPUT: ${{ steps.path.outputs.path }}
+          DOOR_URL: https://orion-lang-fill.aethongroup.workers.dev/fill
         run: |
           set -e
           [ -n "$HOST" ] || { echo "FAIL: the deploy step reported no address, so there is nothing to record." >&2; exit 1; }
@@ -123,7 +128,7 @@ jobs:
               "workflow": "lang-fill-worker.yml",
               "path_source": "secret" if path_output == "from-secret" else "minted",
               "at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
-              "note": "The fill path is deliberately not in this file: it is the LANG_FILL_PATH secret, it is the only thing keeping the worker private, and the driver takes it as --path.",
+              "note": "The door verifies a GitHub Actions OIDC token: audience, repository aethongroup/orion-os, ref main, and GitHub's signature. There is no path secret.",
           }
           with open(os.path.join("workers", "lang-fill", "deploy.json"), "w") as fh:
               fh.write(json.dumps(rec, separators=(",", ":")) + "\n")

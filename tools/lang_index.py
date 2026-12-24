@@ -245,12 +245,25 @@ for code, d in files.items():
     # non-Latin language: there an English value is not a cognate, it is the work not done.
     if latin:
         cognates = len(identical)
-        pending = missing
     else:
         cognates = 0
-        pending = missing + len(identical)
-    done = tot - na - pending
-    pending_total = tot - na - done
+    # PENDING IS A RESIDUAL, NEVER A COUNT OF ITS OWN (owner, 2026-12-24). The number a picker shows is
+    # what still needs a person, and a number that is counted independently can drift from the row it sits
+    # in: two counts of the same gap disagree the moment one rule changes and the other does not. So `done`
+    # is counted here, from the cells, and `pending` is what is left of the keys that apply.
+    #   done = the applicable keys the pack carries as a translation. In a Latin-script pack an English-
+    #          identical value is a cognate the language uses, so it counts (the owner's 2026-12-24 rule);
+    #          in any other script an English value is the work not done, so it does not.
+    done = len(present) - (0 if latin else len(identical))
+    pending = tot - na - done
+    pending_total = pending
+    # ... and the two readings have to agree, or `done` was miscounted. This is the independent count kept
+    # as a check on the residual rather than as the published number: absent keys, plus English-identical
+    # values outside Latin script.
+    independent = missing + (0 if latin else len(identical))
+    if done + pending != tot - na or pending != independent:
+        sys.exit('REFUSING %s: done %d and pending %d do not close on %d applicable key(s), and the '
+                 'independent count of the gap is %d' % (code, done, pending, tot - na, independent))
     # EVERY FIELD BELOW IS COUNTED FROM THE PACK FILE IT NAMES, and the ones that are not had to stop
     # borrowing a name that means the opposite. `blank` carried the count of English keys the pack does
     # not carry - a number about the English set, published under a name that reads as "empty values in
@@ -261,9 +274,20 @@ for code, d in files.items():
     # has to know that pack_keys excludes the keys beginning with _; `translated` is done minus the
     # cognates, so a reader can see the two apart instead of subtracting.
     blank_values = sum(1 for k in d if not k.startswith('_') and not str(d[k]).strip())
+    # WHAT THE PENDING COUNT IS MADE OF, because a person reading "106 pending, 104 blank" is owed the two
+    # (owner, 2026-12-24). `blank` counts empty values in the file and decides nothing; the rest of pending
+    # is cells that are not empty and still do not count as translated - absent keys, and English-identical
+    # values outside Latin script - so the block names each kind and its parts add up to pending - blank.
+    value_not_translated = 0 if latin else len(identical)
+    absent_cells = pending - blank_values - value_not_translated
+    if absent_cells < 0:
+        sys.exit('REFUSING %s: %d empty value(s) and %d untranslated English value(s) are more than the %d '
+                 'pending cell(s), so blank is counting keys this row does not charge'
+                 % (code, blank_values, value_not_translated, pending))
+    explained = {'absent': absent_cells, 'value_not_translated': value_not_translated}
     index[code] = {'pack_keys': pack_keys(d), 'file_entries': len(d), 'tot': tot, 'not_applicable': na,
                    'done': done, 'translated': done - cognates, 'pending': pending,
-                   'pending_total': pending_total,
+                   'pending_total': pending_total, 'explained': explained,
                    'cognates': cognates, 'script': SCRIPT_BY_CODE.get(code) or ('latin' if latin else 'other'),
                    'blank': blank_values, 'missing': missing, 'placeholder_only': len(tokonly),
                    'identical_allowlisted': len(exempt)}
@@ -299,6 +323,12 @@ for code, d in files.items():
     if row['done'] + row['pending'] != row['tot'] - row['not_applicable']:
         wrong.append('done %d + pending %d is not tot %d minus not_applicable %d'
                      % (row['done'], row['pending'], row['tot'], row['not_applicable']))
+    if sum(row['explained'].values()) != row['pending'] - row['blank']:
+        wrong.append('explained %s adds to %d, and pending %d - blank %d = %d'
+                     % (row['explained'], sum(row['explained'].values()), row['pending'], row['blank'],
+                        row['pending'] - row['blank']))
+    if any(v < 0 for v in row['explained'].values()):
+        wrong.append('explained %s carries a negative count' % row['explained'])
     if row['translated'] != row['done'] - row['cognates']:
         wrong.append('translated %d is not done %d minus cognates %d'
                      % (row['translated'], row['done'], row['cognates']))
@@ -311,7 +341,8 @@ for code, d in files.items():
 _en_na = sum(1 for k in ek if not_applicable(k, 'en'))
 index['en'] = {'pack_keys': tot, 'file_entries': len(en), 'tot': tot, 'not_applicable': _en_na, 'done': tot - _en_na,
                'translated': tot - _en_na, 'pending': 0, 'pending_total': 0,
-               'cognates': 0, 'script': 'latin', 'blank': 0, 'missing': 0, 'placeholder_only': 0, 'identical_allowlisted': 0}
+               'cognates': 0, 'script': 'latin', 'blank': 0, 'missing': 0, 'placeholder_only': 0, 'identical_allowlisted': 0,
+               'explained': {'absent': 0, 'value_not_translated': 0}}
 
 # A field this script does not compute is not a field it may delete. lang/index.json also carries a
 # per-locale `provenance` block that tools/provenance.py merges in after this script runs. On 2026-12-22 a
@@ -388,6 +419,12 @@ print('pack_keys = each pack\'s own key count, metadata keys beginning with _ ex
       'the English keys a pack carries are tot - blank')
 print('languages %d, tot %d, token keys %d, complete %d, partial %d, cognates %d'
       % (len(index) - 1, tot, len(token), len(complete), len(partial), cog))
+_exp = {'absent': 0, 'value_not_translated': 0}
+for _c, _v in index.items():
+    for _k, _n in (_v.get('explained') or {}).items():
+        _exp[_k] = _exp.get(_k, 0) + _n
+print('pending explained: absent %(absent)d, value not translated %(value_not_translated)d; blank is a '
+      'diagnostic and decides nothing' % _exp)
 print('exemptions printed on purpose: derived brand tokens %(derived_token)d, reviewed baseline %(reviewed_baseline)d, '
       'explicit allowlist %(explicit)d; placeholder-only strings counted done %(placeholder_only)d' % audit)
 print('weakest:', partial[:5])

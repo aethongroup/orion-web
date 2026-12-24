@@ -350,6 +350,11 @@ node tools/check-walls.mjs --quiet
 # the other two could-not-measure gates in this file: the ship continues, the run ends as
 # could-not-measure, and no tag is written. A red gate still stops the ship here.
 PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_LAUNCHER=1; echo "ship: the launcher grid could not be measured at one or more sizes (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
+# The language picker changes the running system or it restarts it: this presses the picker, asserts
+# nothing navigated, and compares the repainted page string for string against a fresh load of the same
+# language. Exit 3 is the same could-not-measure as the gate above (the page never became a page), and
+# it takes the same path; a page that reloads or leaves words behind is red and stops the ship.
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-lang-switch.py || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_LANGSWITCH=1; echo "ship: the language switch could not be measured (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
 # Clipping, at the two sizes the user named: nothing in any app may be wider than the screen it is in,
 # and no window may scroll sideways. Every app in APPDEF is opened at 1440x900 and 360x740 and the boxes
 # are asked of the browser, because a window that overflows by 40px still looks like a window in a
@@ -862,9 +867,16 @@ done
 # The API measurement is deliberately NOT in this condition. It reports the account, not these bytes, and it is
 # named by announce_unmeasured_api() wherever this run records itself. The launcher grid is in it because that is
 # a measurement of this page and there is no other place it can be taken.
-if [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
-  echo "COULD-NOT-RUN: the launcher grid was not on the page at one size, so the hint was never"
-  echo "               measured there (see check-launcher-scroll exit 3 above)."
+if [ "${UNMEASURED_LAUNCHER:-0}" = 1 ] || [ "${UNMEASURED_LANGSWITCH:-0}" = 1 ]; then
+  if [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
+    echo "COULD-NOT-RUN: the launcher grid was not on the page at one size, so the hint was never"
+    echo "               measured there (see check-launcher-scroll exit 3 above)."
+  fi
+  if [ "${UNMEASURED_LANGSWITCH:-0}" = 1 ]; then
+    echo "COULD-NOT-RUN: the language switch was not measured - the page never became a page inside"
+    echo "               the gate's window (see check-lang-switch exit 3 above), so whether the picker"
+    echo "               repaints or restarts the system is unknown for these bytes."
+  fi
   echo "ship: the bytes at $DEPLOY are live and verify-live passed, but this run did not measure what they"
   echo "      do, so it writes no tag and claims no completed ship. This is not a pass and not a red."
   # The caller has to be able to tell "live and untagged" from "nothing uploaded", because the two need

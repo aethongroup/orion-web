@@ -94,6 +94,12 @@ node tools/check-walls.mjs --quick --quiet >/tmp/gate.log 2>&1 && echo ok || { e
 # contrast-only launcher cells, is the ship's run (ship.sh: node tools/check-walls.mjs --quiet).
 printf 'deploy-preview: %-20s ' check-launcher-scroll
 PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py >/tmp/gate.log 2>&1 && echo ok || { echo FAIL; tail -20 /tmp/gate.log; exit 1; }
+# The language picker changes the running system or it restarts it. This gate presses the picker and
+# asserts that no navigation happened, then compares the repainted page string for string against a
+# fresh load of the same language - so a hole in the repaint is red here instead of being argued
+# about in a comment. Against the page before the change it exits 1 on the first assertion.
+printf 'deploy-preview: %-20s ' check-lang-switch
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-lang-switch.py >/tmp/gate.log 2>&1 && echo ok || { echo FAIL; tail -20 /tmp/gate.log; exit 1; }
 printf 'deploy-preview: %-20s ' check-icon-silhouette
 PYTHONDONTWRITEBYTECODE=1 python3 tools/check-icon-silhouette.py --quiet >/tmp/gate.log 2>&1 && echo ok || { echo FAIL; tail -20 /tmp/gate.log; exit 1; }
 # Skipped, and named here so the two paths cannot look the same again: lang_index.py and provenance.py

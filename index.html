@@ -4825,6 +4825,17 @@ function chromeRelabel(){
   const sx=document.getElementById('sx');if(sx)sx.setAttribute('aria-label',t('sh_full'));
   const bs=document.getElementById('bs');if(bs){bs.setAttribute('aria-label',t('shelf'));bs.setAttribute('title',t('shelf'))}
   const sc=document.getElementById('sc');if(sc){sc.setAttribute('aria-label',t('close'));sc.setAttribute('title',t('close'))}
+  /* The controls that are built once and outlive a repaint: the dock's start and sound buttons, the
+     window nav bar's three, and the global more button. Each was labelled at boot from a key and kept
+     that language through a switch - measured, not guessed: tools/check-lang-switch.py found exactly
+     these five still in English on an Arabic desktop. Each row names the control and the key, so the
+     label cannot drift from the string table. */
+  const once=[['#mdock','apps'],['#mdock .tb-start .mdk.sp','apps'],['#tb-sound','qs_vol'],['#gmore','more'],
+              ['#anav button[data-nv="back"]','back'],['#anav button[data-nv="home"]','br_home'],
+              ['#anav button[data-nv="apps"]','apps']];
+  for(let i=0;i<once.length;i++){const e=document.querySelector(once[i][0]);if(!e)continue;
+   const v=t(once[i][1]);if(!v||v===once[i][1])continue;
+   e.setAttribute('aria-label',v);if(e.hasAttribute('title'))e.setAttribute('title',v)}
  }catch(e){}
  datumRelabel();
 }
@@ -7175,13 +7186,21 @@ function _relangNow(){
     }
     _rlState.sc=sc;_rlState.snap=snap;_rlState.on=true;_rlState.until=Date.now()+3000;
     buildChrome();
-    for(const w of WINS){var tt=w.el.querySelector('.tt');if(tt)tt.textContent=w.title();w.render()}
+    for(const w of WINS){/* every face's title element: the looks draw the title in .tt, .wht or
+       .wmsht, and relabelling only one of them left the other two in the old language. */
+      var ttl=w.el.querySelectorAll('.tt,.wht,.wmsht');
+      for(var qi=0;qi<ttl.length;qi++)ttl[qi].textContent=w.title();
+      w.render()}
     _rlRestore();
     if(typeof requestAnimationFrame==='function')requestAnimationFrame(_rlRestore);
     setTimeout(_rlRestore,60);setTimeout(_rlRestore,260);setTimeout(_rlRestore,600);setTimeout(_rlRestore,1200);
     setTimeout(function(){_rlState.on=false},3200);
     if(typeof SF!=='undefined'&&SF&&SF.mode!=='pill'){SF.detail=null;renderBody()}
     if($('#shelf')){closeShelf();setTimeout(openShelf,260)}
+    /* the launcher's palette is built once when it opens: an open one keeps its old words
+       through a switch unless it is drawn again. Reopening it is the same thing the shelf
+       does, and it keeps its search field empty rather than half-translated. */
+    if($('#launcher')){closeLauncher();setTimeout(function(){try{openLauncher()}catch(e){}},0)}
     if(typeof updTitle==='function')updTitle();
   }finally{
     _rlBusy=false;
@@ -9260,7 +9279,7 @@ function winMenuBuild(w,host){try{
  if(faceOf()==='android'){
   var all=[];menus.forEach(function(m){m.items.forEach(function(it){all.push(it)})});
   var ov=document.createElement('button');ov.type='button';ov.className='wmbtn aovf';ov.textContent='\u22EE';
-  ov.setAttribute('aria-label','More');
+  ov.setAttribute('aria-label',t('more'));
   ov.onclick=function(e){e.stopPropagation();
    openMenuAt(ov,all.map(function(it){return [it.label,function(){
     try{if(it.run)it.run();else if(it.el)it.el.click()}catch(er){}}]}))};
@@ -10274,7 +10293,9 @@ setTimeout(()=>{
         var pg=win.__pg[T.id];
         if(pg&&!pg.isConnected){delete win.__pg[T.id];pg=null}
         if(!pg){pg=document.createElement('div');pg.className='bpg';win.__pg[T.id]=pg;pages.appendChild(pg)}
-        if(!T.u){if(pg.dataset.mode!=='start'){pg.dataset.mode='start';pg.innerHTML=startHTML();wireStart(pg)}}
+        /* the cache key carries the language: the start page is static markup built from the
+           string table, and keyed by mode alone it kept the language it was first drawn in. */
+        if(!T.u){var smk='start:'+S.lang;if(pg.dataset.mode!==smk){pg.dataset.mode=smk;pg.innerHTML=startHTML();wireStart(pg)}}
         else{
           if(pg.dataset.mode!=='web'){pg.dataset.mode='web';pg.innerHTML='<iframe referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" allow="clipboard-write; fullscreen; camera; microphone"></iframe>';wireFrame(pg,T)}
           var fr=pg.querySelector('iframe');
@@ -10808,17 +10829,22 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
     if(!L[c]){langLoad(c).then(function(){langSet2(c)});return}
     langSet2(c);
   }
-  /* Picking a language persists the choice and reloads. Repainting the DOM leaves the static markup
-     (headers, button labels, placeholders, dialog titles) in the previous language - a hole no repaint
-     path closes reliably - so the page is repainted by construction instead, and the address carries
-     the choice so a shared link opens in the same language. */
+  /* Picking a language repaints the running system. It used to reload, and the comment here argued
+     that a repaint leaves the static markup (headers, button labels, placeholders, dialog titles) in
+     the previous language - which is an argument for repainting the static markup too, not for
+     restarting the system to change a word. Windows does not restart to change language, and this is
+     the same repaint the `lang` command and the quick toggles already used: relangAll() rebuilds the
+     bar, re-renders every open window and the surface, and carries focus, scroll and typed values
+     across it. The address is still updated, without a navigation, so a shared link opens in the
+     language that was picked. tools/check-lang-switch.py compares this repaint against a fresh load
+     of the same language, so a hole in it is a red gate rather than a thing to reload around. */
   function langSet2(c){
     S.lang=c;try{hostLang()}catch(e){}
-    /* this reload is a preference change, not a boot: mark it so the opening is skipped */
-    try{sessionStorage.setItem('orion.lang.switch','1')}catch(e){}
     try{save()}catch(e){}
-    try{var u=new URL(location.href);u.searchParams.set('lang',c);location.replace(u.toString());return}catch(e){}
-    try{location.reload()}catch(e){}
+    try{var u=new URL(location.href);u.searchParams.set('lang',c);history.replaceState(null,'',u.toString())}catch(e){}
+    try{applyLang()}catch(e){}          /* direction and lang attribute; the wrapper above repaints */
+    try{relangAll()}catch(e){}
+    try{toast(t('lang_toast'))}catch(e){}
   }
   function openLangPicker(){
     var old=document.getElementById('lngpick');if(old)old.remove();

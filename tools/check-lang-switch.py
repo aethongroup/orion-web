@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Does the language picker change the running system, or restart it?
+
+He asked for translation that works like Windows: the whole system changes at once, including
+windows already open, with no relaunch. The picker used to reload the page, and the comment in the
+source argued for it: a repaint, it said, leaves the static markup - headers, button labels,
+placeholders, dialog titles - in the previous language. That is an argument for repainting the
+static markup too. So this gate measures both halves of the claim, in one run, on the page itself:
+
+  1. no navigation. A value written into the page before the picker is used is still there after
+     the switch. A reload destroys it, which is the thing being ruled out.
+  2. no hole. The repainted page's text is compared, string for string, against a fresh load of
+     the same language - the ground truth for what that language looks like. Every string the
+     repaint left behind in the old language is a line in this gate's output.
+
+What it excludes, and why: the clock, the date, the battery, the network, toasts, the picker
+itself and the account chip are not strings the language switch owns, and a gate that fails on the
+minute changing is a gate everybody learns to ignore. Everything else on screen is compared.
+
+  python3 tools/check-lang-switch.py [--dir DIR] [--shots DIR]
+
+--dir serves a different tree, which is how this gate is proven able to fail: against the page
+before the fix it exits 1 at the first assertion, because the picker reloads.
+
+Exit codes: 0 both assertions held; 1 the picker reloaded, or the repaint left strings behind;
+3 the page never became a page, so nothing was measured - which is not the same fact as a pass.
+"""
+import argparse
+import collections
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from cdp import Chrome
+
+READY = ("(function(){try{return typeof S!=='undefined'&&!!S&&!!document.getElementById('wins')"
+         "&&!!document.querySelector('#tbar')}catch(e){return false}})()")
+
+# The signature of what the page says. Leaf text, placeholders, aria-labels and titles, with the
+# nodes the switch does not own left out by name.
+SIG = r"""
+(function(){
+  var SKIP=['#tclk','#wc','#wd','#tbat','#tnet','.toast','#lngpick','#daHost','#datumAccountBtn',
+            '#tupd','.wg','#surf','#boot','#orionopen','#orionopen-static','.st3ctl','#lngq'];
+  function skip(el){for(var i=0;i<SKIP.length;i++){try{if(el.closest(SKIP[i]))return true}catch(e){}}return false}
+  var out=[];
+  /* A value that is only a number is not a word the language switch owns: the widget's uptime, the
+     shelf's free space and a badge's count all change between the repaint and the fresh load, and a
+     gate that fails on those is a gate everybody learns to ignore. */
+  var NUMONLY=/^[\d\u0660-\u0669\u06f0-\u06f9.,:\/\u066b\u066c\s-]+([A-Za-z%]{0,3}|[KMGT]B|B)$/;
+  document.querySelectorAll('body *').forEach(function(el){
+    if(skip(el))return;
+    if(el.children.length)return;
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+    if(!t||t.length>200)return;
+    if(NUMONLY.test(t))return;
+    var k=el.tagName.toLowerCase();
+    if(el.id)k+='#'+el.id;
+    if(el.className&&typeof el.className==='string')k+='.'+el.className.trim().split(/\s+/).join('.');
+    out.push(k+' | '+t);
+  });
+  document.querySelectorAll('[placeholder]').forEach(function(e){if(!skip(e))out.push('placeholder | '+e.getAttribute('placeholder'))});
+  document.querySelectorAll('[aria-label]').forEach(function(e){if(!skip(e))out.push('aria-label | '+e.getAttribute('aria-label'))});
+  document.querySelectorAll('[title]').forEach(function(e){if(!skip(e))out.push('title | '+e.getAttribute('title'))});
+  out.push('doctitle | '+document.title);
+  return out;
+})()
+"""
+
+# What is on screen while the two signatures are taken: Settings, the browser app and the launcher.
+# One window would prove one window; the claim is that the whole system changes at once, so the
+# surface being compared has to be more than one app's worth of static markup.
+OPEN_SURFACE = ("(function(){try{openSettings(null)}catch(e){}\n"
+                " try{openApp('browse')}catch(e){}\n"
+                " try{openLauncher(1)}catch(e){}\n"
+                " return 'opened'})()")
+CLOSE_PICKER = "(function(){var p=document.getElementById('lngpick');if(p)p.remove();" \
+               "document.querySelectorAll('.toast').forEach(function(t){t.remove()});return 1})()"
+
+
+def free_port():
+    s = socket.socket()
+    s.bind(('127.0.0.1', 0))
+    p = s.getsockname()[1]
+    s.close()
+    return p
+
+
+def ready(c, tries=60):
+    for _ in range(tries):
+        if c.js(READY):
+            return True
+        time.sleep(0.25)
+    return False
+
+
+def settle(c, seconds=1.6):
+    """The repaint runs in stages: _relangNow rebuilds now, then restores focus and scroll at 0,
+    60, 260, 600 and 1200 ms. Reading before the last of those measures a half-painted page."""
+    time.sleep(seconds)
+
+
+def signature(c):
+    c.js(CLOSE_PICKER)
+    settle(c, 0.4)
+    got = c.js(SIG)
+    if not isinstance(got, list):
+        return None
+    return got
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dir', default=os.path.dirname(HERE))
+    ap.add_argument('--shots', default='')
+    a = ap.parse_args()
+    root = os.path.abspath(a.dir)
+    if not os.path.isfile(os.path.join(root, 'index.html')):
+        print('check-lang-switch FAILED: no index.html under %s' % root)
+        return 1
+
+    port = free_port()
+    srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'],
+                           cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    base = 'http://127.0.0.1:%d/index.html' % port
+    c = None
+    try:
+        time.sleep(1.0)
+        c = Chrome(port=9931, width=1440, height=900, dpr=1)
+        c.viewport(1440, 900, dpr=1, mobile=False)
+
+        # ---- the switch, through the picker a person uses ----
+        c.goto(base + '?theme=dark&lang=en', wait=1.0)
+        if not ready(c):
+            print('check-lang-switch UNMEASURED: the page never became a page (no S, no #wins, no '
+                  'bar) within 15s of load, so nothing was measured')
+            return 3
+        c.js(OPEN_SURFACE)
+        settle(c, 1.6)
+        before = signature(c)
+        if before is None:
+            print('check-lang-switch UNMEASURED: the page answered no signature before the switch')
+            return 3
+        if a.shots:
+            c.shot(os.path.join(a.shots, 'lang-switch-before.png'))
+        c.js("window.__sw=1;'set'")
+        clicked = c.js("(function(){try{openLangPicker();var r=document.querySelector('#lngpick "
+                       ".lngrow[data-c=\"ar\"]');if(!r)return 'no:row';r.click();return 'clicked'}"
+                       "catch(e){return 'ERR '+e.message}})()")
+        if clicked != 'clicked':
+            print('check-lang-switch FAILED: the picker had no Arabic row to press (%s)' % clicked)
+            return 1
+        settle(c, 2.0)
+        alive = c.js("window.__sw===1")
+        lang = c.js("document.documentElement.lang")
+        direction = c.js("document.documentElement.dir")
+        if not alive:
+            print('check-lang-switch FAILED: pressing a language reloaded the page - the system was '
+                  'restarted to change a word, which is the defect this gate exists for '
+                  '(a value written before the press was gone after it)')
+            return 1
+        if a.shots:
+            c.shot(os.path.join(a.shots, 'lang-switch-after.png'))
+        after = signature(c)
+
+        # ---- the ground truth: the same language, loaded fresh ----
+        c.goto(base + '?theme=dark&lang=ar', wait=1.0)
+        if not ready(c):
+            print('check-lang-switch UNMEASURED: the fresh Arabic load never became a page')
+            return 3
+        c.js(OPEN_SURFACE)
+        settle(c, 1.6)
+        truth = signature(c)
+        if truth is None:
+            print('check-lang-switch UNMEASURED: the page answered no signature after a fresh load')
+            return 3
+
+        # ---- compare ----
+        got, want = collections.Counter(after), collections.Counter(truth)
+        left = list((got - want).elements())      # still in the old language, or missing
+        lost = list((want - got).elements())      # what the fresh page has and the repaint does not
+        compared = sum(want.values())
+        print('check-lang-switch: dir=%s lang=%s, no reload, %d strings compared against a fresh '
+              'Arabic load' % (direction, lang, compared))
+        if lang != 'ar' or direction != 'rtl':
+            print('  FAIL the page says lang=%r dir=%r after choosing Arabic' % (lang, direction))
+            return 1
+        if left or lost:
+            print('  FAIL %d string(s) the repaint left in the previous language or did not draw:'
+                  % len(left))
+            for s in left[:12]:
+                print('    still there: %s' % s)
+            for s in lost[:12]:
+                print('    missing:     %s' % s)
+            return 1
+        print('  ok every string on the repainted page matches a fresh load of the same language')
+        return 0
+    finally:
+        if c is not None:
+            c.close()
+        srv.terminate()
+        try:
+            srv.wait(timeout=5)
+        except Exception:
+            srv.kill()
+
+
+if __name__ == '__main__':
+    sys.exit(main())

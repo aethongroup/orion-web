@@ -640,7 +640,18 @@ jobs:
               echo "the ship step's own last words:"
               printf '%s\n' "$said" | sed 's/^/  /'
             else
-              echo "the ship step wrote no FAIL or COULD-NOT-RUN line to $shiplog, so read its full log - this summary cannot say why it stopped"
+              # A REASON WITHOUT A VERDICT WORD IS STILL A REASON. Measured 2026-12-24 on run 51670305877: the
+              # ship had written its cause in full - "ship: the writers that run before the grade moved tracked
+              # files this commit does not carry: manifest-files.json" - and this branch called the log silent
+              # because that line carried no verdict word. So the last ship: line is read before saying the
+              # summary is blind, and only a log with neither is reported as silent.
+              said_ship=$(grep -aE '^ship: ' "$shiplog" 2>/dev/null | tail -2)
+              if [ -n "$said_ship" ]; then
+                echo "::error::the ship stopped before a verdict word; its own last lines are:"
+                printf '%s\n' "$said_ship" | sed 's/^/  /'
+              else
+                echo "the ship step wrote no FAIL, COULD-NOT-RUN or ship: line to $shiplog, so read its full log - this summary cannot say why it stopped"
+              fi
             fi
           fi
           echo "build  $(node -e 'process.stdout.write(require("./version.json").build)')"

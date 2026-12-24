@@ -279,7 +279,12 @@ _moved=$(git diff --name-only)
 if [ -n "$_moved" ]; then
   echo "ship: the writers that run before the grade moved tracked files this commit does not carry:"
   printf '%s\n' "$_moved" | sed 's/^/ship:   /'
-  echo "ship: commit the bytes the ship writes and ship again - a writer whose output the repository does not hold makes the tree this ship grades one no commit can match"
+  # A VERDICT WORD, BECAUSE A REASON NOBODY CAN GREP IS A SILENT FAILURE. Measured 2026-12-24 on run
+  # 51670305877: this reason was written here in full, and the workflow's summary step still reported "the ship
+  # step wrote no FAIL or COULD-NOT-RUN line, so this summary cannot say why it stopped" - because the line
+  # began with "ship:" and the summary looks for a verdict. The reason now carries the word, so the summary
+  # reads the same sentence the log does instead of declaring itself blind.
+  echo "REFUSED: ship: commit the bytes the ship writes and ship again - a writer whose output the repository does not hold makes the tree this ship grades one no commit can match"
   exit 1
 fi
 # The index has to describe the tree it ships, and it has to still carry the fields the generators above do

@@ -73,8 +73,19 @@ jobs:
           # run 51601700920: a banner made this line die on "Expecting value: line 2 column 1", and the run
           # reported "no LANG_FILL_CAP namespace id and none could be created" when the truth was that nobody
           # had read the list.
+          # STDERR IS KEPT, NOT THROWN AWAY. It was discarded here and the first run of this step reported only
+          # "no JSON array in the output", which says nothing about WHY - the answer was in the line wrangler had
+          # already printed: a User API Token that cannot read what it needs. A check that hides the reason is the
+          # same defect as one that reports the wrong one.
           set +e
-          ID=$(npx --yes wrangler@3 kv namespace list 2>/dev/null | node tools/kv-id.mjs LANG_FILL_CAP)
+          OUT=$(npx --yes wrangler@3 kv namespace list 2>&1)
+          LIST_RC=$?
+          printf '%s\n' "$OUT" | grep -viE '^\s*$' | tail -6
+          if [ "$LIST_RC" -ne 0 ]; then
+            echo "FAIL: the namespace list command itself exited $LIST_RC - the lines above are its own words" >&2
+            exit 1
+          fi
+          ID=$(printf '%s' "$OUT" | node tools/kv-id.mjs LANG_FILL_CAP)
           RC=$?
           set -e
           case "$RC" in

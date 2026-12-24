@@ -165,7 +165,7 @@ jobs:
             echo "::error title=COULD-NOT-RUN::the newest tags could not be read (desktop '$D', android '$A'), so whether a surface trails the newest release was not measured"
             exit 3
           fi
-          printf '{"desktop":"%s","android":"%s'\n'}' "$D" "$A" > /tmp/newest-releases.json
+          printf '{"desktop":"%s","android":"%s"}\n' "$D" "$A" > /tmp/newest-releases.json
           echo "newest published: desktop $D, android $A"
           node tools/check-version-surfaces.mjs --file version.json --releases /tmp/newest-releases.json
 

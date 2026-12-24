@@ -100,6 +100,10 @@
   "boot_merge": "agent",
   "boot_ready": "agent",
   "boot_sys": "machine",
+  "br_back": "machine",
+  "br_close": "english-copy",
+  "br_delete": "machine",
+  "br_downloads": "authored",
   "br_ext": "machine",
   "br_ext_btn": "machine",
   "br_ext_d": "machine",
@@ -107,6 +111,7 @@
   "br_frame_note": "machine",
   "br_go": "machine",
   "br_hint": "machine",
+  "br_home": "authored",
   "br_title": "machine",
   "browser": "machine",
   "c_clear": "english-copy",
@@ -318,6 +323,8 @@
   "icf_9_d": "agent",
   "icf_9_n": "agent",
   "icf_foot": "agent",
+  "icf_ink_d": "machine",
+  "icf_ink_n": "machine",
   "icf_orion_d": "english-copy",
   "icf_orion_n": "english-copy",
   "icf_w18_d": "agent",
@@ -1099,9 +1106,7 @@
   "you_are_offline_so_this_app_cannot_l": "machine",
   "you_are_online": "machine",
   "your_files_notes_and_settings_stay_a": "machine",
-  "your_installed_system_is_erased": "machine",
-  "icf_ink_n": "machine",
-  "icf_ink_d": "machine"
+  "your_installed_system_is_erased": "machine"
  },
  "reviewed": []
 }

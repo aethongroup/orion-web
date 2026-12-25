@@ -37,9 +37,9 @@
   {
    "surface": "android",
    "source": "android-build.json",
-   "version": "0.6.32",
+   "version": "0.6.22",
    "build": "7138bfd83dc6",
-   "date": null,
+   "date": "2026-12-24T23:58:43Z",
    "release": null,
    "status": "read"
   }

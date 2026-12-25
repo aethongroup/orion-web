@@ -1268,5 +1268,7 @@
  "m_paste": "Paste",
  "m_refresh": "Refresh",
  "s3_out": "Output device",
- "s3_mixer": "Sound server"
+ "s3_mixer": "Sound server",
+ "s3_nobatt": "No battery in this machine",
+ "s3_nonet": "No network interface"
 }

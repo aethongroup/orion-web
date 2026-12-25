@@ -538,6 +538,24 @@
    "key": "br_home",
    "token": "home",
    "reason": "Hawaiian keeps Home for this action; the ceiling note records Home as a loanword in ceb, haw, it and tl, and the browser label takes that same word rather than a coinage."
+  },
+  {
+   "lang": "it",
+   "key": "mac_m_file",
+   "token": "file",
+   "reason": "File is the Italian word for the menu, not an English copy: Italian software names this menu File."
+  },
+  {
+   "lang": "nl",
+   "key": "mac_m_help",
+   "token": "help",
+   "reason": "Help is the Dutch word for this menu; Dutch software uses Help and a Dutch reader expects it."
+  },
+  {
+   "lang": "id",
+   "key": "mac_m_edit",
+   "token": "edit",
+   "reason": "Edit is the Indonesian word for this menu; Indonesian software uses Edit rather than a coinage."
   }
  ]
 }

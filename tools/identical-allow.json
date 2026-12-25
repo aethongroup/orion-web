@@ -23,5 +23,8 @@
  "fy::br_downloads": "Frisian keeps Downloads, as tools/dir-labels-source.csv records for the folder name; the browser label takes the pack's own word rather than a Frisian coinage nobody says.",
  "lb::br_downloads": "Luxembourgish keeps Downloads, recorded as a loanword for the folder name in tools/dir-labels-source.csv; the browser label uses the same word.",
  "nl::br_downloads": "Dutch keeps Downloads, recorded as a loanword for the folder name in tools/dir-labels-source.csv; the browser label uses the same word.",
- "haw::br_home": "Hawaiian keeps Home for this action; the ceiling note records Home as a loanword in ceb, haw, it and tl, and the browser label takes that same word rather than a coinage."
+ "haw::br_home": "Hawaiian keeps Home for this action; the ceiling note records Home as a loanword in ceb, haw, it and tl, and the browser label takes that same word rather than a coinage.",
+ "it::mac_m_file": "File is the Italian word for the menu, not an English copy: Italian software names this menu File.",
+ "nl::mac_m_help": "Help is the Dutch word for this menu; Dutch software uses Help and a Dutch reader expects it.",
+ "id::mac_m_edit": "Edit is the Indonesian word for this menu; Indonesian software uses Edit rather than a coinage."
 }

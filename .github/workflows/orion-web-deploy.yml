@@ -518,7 +518,20 @@ jobs:
           fi
           if [ "$rc" = 3 ]; then
             if [ -s "$outcome" ]; then
-              echo "::error::ship ended as could-not-measure: the bytes ARE LIVE AND UNTAGGED at $(cat "$outcome"), because one measurement was never taken (see the COULD-NOT-RUN lines above). The site serves this build and no tag names it."
+              # A DEPLOYMENT THAT EXISTS IS NOT A BUILD THAT IS LIVE. Measured 2026-12-25 on the deploy for c3def08:
+              # the poll could not see the tree's build within 600s, the summary still said "the bytes ARE LIVE AND
+              # UNTAGGED at deployment https://35906245.orion-2t5.pages.dev", and that URL served the PREVIOUS build
+              # 625d4f5a332e, not the tree's b4f6be8383df. A could-not-measure must not be dressed as a result, least
+              # of all inside the instrument that enforces it - the next reader goes looking for a tag to add and
+              # finds nothing on the edge. So the deployment is read here before anything is called live.
+              dep=$(cat "$outcome")
+              want=$(python3 -c 'import json;print(json.load(open("build.json")).get("build",""))' 2>/dev/null || true)
+              got=$(curl -fsS --max-time 30 "$dep/version.json" 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("build",""))' 2>/dev/null || true)
+              if [ -n "$want" ] && [ "$got" = "$want" ]; then
+                echo "::error::ship ended as could-not-measure AFTER the upload: deployment $dep does serve this tree's build $want, and a measurement was still never taken (see the COULD-NOT-RUN lines above). The build is live and no tag names it."
+              else
+                echo "::error::ship ended as could-not-measure: deployment $dep serves ${got:-nothing readable}, NOT this tree's build ${want:-unknown}, so NOTHING IS KNOWN TO BE LIVE and nothing was tagged. Read the COULD-NOT-RUN lines above for what could not be measured."
+              fi
             else
               echo "::error::ship ended as could-not-measure BEFORE anything was uploaded: NOTHING WAS DEPLOYED and nothing was tagged (see the COULD-NOT-RUN lines above)."
             fi

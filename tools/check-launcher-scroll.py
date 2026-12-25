@@ -199,41 +199,64 @@ def main():
                     print('%-10s UNMEASURED - the page did not define its own state within 10s of load, so nothing was written to it' % ('%dx%d' % (w, h)))
                     unmeasured.append('%dx%d: unmeasured - the page never became a page (no S, no login card, no grid) within 10s of load' % (w, h))
                     continue
-                c.js("S.installed=true;S.user={name:'k',full:'Kotb'};save(true)")
-                c.goto(url, wait=1.2)
-                c.js("(function(){var b=document.querySelector('#login button, .lcard button');if(b)b.click();return !!b})()")
-                time.sleep(2.2)
-                c.js('1')  # force a round trip so the frame after the last timer has landed
                 tag = '%dx%d' % (w, h)
-                # The grid is built by the page's own script, and on the runner's first load the page pulls
-                # 1,757 files cold. Ten reads over 2.5s was measured against a warm local tree and called a
-                # good cut broken when the runner was slower: on 2026-12-19 that read produced "no visible
-                # .homegrid" at 684x412 while six local runs of this same gate measured 250px in 250px at
-                # that size. A window that is shorter than a cold boot does not measure the page, it measures
-                # the machine. This waits MEASURE_WINDOW_S and, when the grid never arrives, says so as a
-                # failure of the instrument rather than of the page - see the exit code at the end.
-                d = json.loads(c.js(JS))
-                t0, reads, clicks = time.time(), 1, 1
-                while (not d.get('grid') or d.get('clientH', 0) <= 0) and (time.time() - t0) < MEASURE_WINDOW_S:
-                    time.sleep(.25)
-                    # The launcher only builds its grid once the page is past the login card, and the one
-                    # click above can land before that button exists on a cold boot - which reads exactly
-                    # like a page with no grid at all. Asking again while the window is open costs nothing
-                    # and turns that miss into a measurement instead of a false verdict.
-                    if (time.time() - t0) > 2.0 * clicks:
-                        c.js("(function(){var b=document.querySelector('#login button, .lcard button');if(b)b.click();return !!b})()")
-                        clicks += 1
+
+                # ONE MEASUREMENT ATTEMPT, AS ONE UNIT, because a size now gets two of them and a second copy
+                # of this sequence is a second copy that drifts. The install is written before the reload so the
+                # page's own save() carries it; the reload is what makes the write take effect.
+                def probe():
+                    c.js("S.installed=true;S.user={name:'k',full:'Kotb'};save(true)")
+                    c.goto(url, wait=1.2)
+                    c.js("(function(){var b=document.querySelector('#login button, .lcard button');if(b)b.click();return !!b})()")
+                    time.sleep(2.2)
+                    c.js('1')  # force a round trip so the frame after the last timer has landed
+                    # The grid is built by the page's own script, and on the runner's first load the page pulls
+                    # 1,757 files cold. Ten reads over 2.5s was measured against a warm local tree and called a
+                    # good cut broken when the runner was slower: on 2026-12-19 that read produced "no visible
+                    # .homegrid" at 684x412 while six local runs of this same gate measured 250px in 250px at
+                    # that size. A window that is shorter than a cold boot does not measure the page, it measures
+                    # the machine. This waits MEASURE_WINDOW_S and, when the grid never arrives, says so as a
+                    # failure of the instrument rather than of the page - see the exit code at the end.
                     d = json.loads(c.js(JS))
-                    reads += 1
-                waited = time.time() - t0
+                    t0, reads, clicks = time.time(), 1, 1
+                    while (not d.get('grid') or d.get('clientH', 0) <= 0) and (time.time() - t0) < MEASURE_WINDOW_S:
+                        time.sleep(.25)
+                        # The launcher only builds its grid once the page is past the login card, and the one
+                        # click above can land before that button exists on a cold boot - which reads exactly
+                        # like a page with no grid at all. Asking again while the window is open costs nothing
+                        # and turns that miss into a measurement instead of a false verdict.
+                        if (time.time() - t0) > 2.0 * clicks:
+                            c.js("(function(){var b=document.querySelector('#login button, .lcard button');if(b)b.click();return !!b})()")
+                            clicks += 1
+                        d = json.loads(c.js(JS))
+                        reads += 1
+                    return d, time.time() - t0, reads, clicks
+
+                d, waited, reads, clicks = probe()
                 if not d.get('grid') or d.get('clientH', 0) <= 0:
-                    unmeasured.append('%s: unmeasured - the launcher grid was not on the page after %.1fs, %d '
-                                      'reads and %d login clicks. Nothing was measured at this size, so this says '
-                                      'nothing about the page: it is the harness that could not see it.'
-                                      % (tag, waited, reads, clicks))
-                    print('%-10s UNMEASURED after %.1fs (%d reads, %d login clicks) - no launcher grid in the document'
-                          % (tag, waited, reads, clicks))
-                    continue
+                    # A KNOWN SIGNATURE THAT RECURS IS A HARNESS BUG, NOT WEATHER. This shape - the grid never
+                    # arriving, about eleven login clicks, about eighty reads - is on the record twice now: on
+                    # 2026-12-21 at 844x364 (the note above) and on 2026-12-25 at 360x740, where it cost a whole
+                    # deploy: the ship ended could-not-measure and wrote no tag for bytes that were live and
+                    # verified. Both times the cause is a page loaded while the server is still feeding the
+                    # previous browser, so a second attempt is the right answer and the size is not. One retry,
+                    # said out loud, and only then is the size unmeasured.
+                    first = (waited, reads, clicks)
+                    print('%-10s RETRYING once - no launcher grid after %.1fs, %d reads and %d login clicks, the '
+                          'cold-boot signature this gate has seen before' % (tag, waited, reads, clicks))
+                    d, waited, reads, clicks = probe()
+                    if not d.get('grid') or d.get('clientH', 0) <= 0:
+                        unmeasured.append('%s: unmeasured - the launcher grid was not on the page after %.1fs, %d '
+                                          'reads and %d login clicks, and again after one retry (%.1fs, %d reads, '
+                                          '%d login clicks). Nothing was measured at this size, so this says '
+                                          'nothing about the page: it is the harness that could not see it.'
+                                          % (tag, first[0], first[1], first[2], waited, reads, clicks))
+                        print('%-10s UNMEASURED after one retry (%.1fs, %d reads, %d login clicks; first attempt '
+                              '%.1fs, %d reads, %d login clicks) - no launcher grid in the document'
+                              % (tag, waited, reads, clicks, first[0], first[1], first[2]))
+                        continue
+                    print('%-10s the retry measured it - the first attempt saw no grid after %.1fs (%d reads, %d '
+                          'login clicks), the second saw it' % (tag, first[0], first[1], first[2]))
                 compared += 1
                 ch = d['chevron']
                 if ch is None:

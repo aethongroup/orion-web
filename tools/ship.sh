@@ -746,7 +746,13 @@ if [ -z "$DEPLOY" ]; then echo "ship: no deployment URL in the deploy output - r
 # made the record step refuse to record a deployment that had shipped, been proved and been tagged - run
 # 49960382373: "the newest deployment on orion is ... on commit 289462d3d481, and this run is for 1224c21ae1c4 -
 # nothing was recorded", exit 3. Neither number is wrong. Comparing them without saying which is which is.
-printf 'deployment %s\ncommit %s\n' "$DEPLOY" "$COMMIT" > "${SHIP_OUTCOME_FILE:-${TMPDIR:-/tmp}/ship-outcome}" 2>/dev/null || true
+#
+# FIELD ONE IS THE STATE, IN BOTH SHAPES. This file has two writers - "deployed <url>" here and
+# "bytes-live-untagged <url>" at the could-not-measure exit - and until 2026-12-25 the first said "deployment".
+# Both shapes happened to put the URL in field two, so every reader that used awk survived and only the one
+# that used cat broke; and the shape it broke on is written exclusively on a red path, so no successful ship
+# ever exercised it. Two shapes with the same field order is luck, not a contract. State first, always.
+printf 'deployed %s\ncommit %s\n' "$DEPLOY" "$COMMIT" > "${SHIP_OUTCOME_FILE:-${TMPDIR:-/tmp}/ship-outcome}" 2>/dev/null || true
 echo "ship: deployment $DEPLOY"
 # --- the deployment record, written here and not after this script returns ---------------------
 # A deployment that is live is attributable whether or not the proof that follows passes. This line used to
@@ -964,6 +970,8 @@ if [ "${UNMEASURED_LAUNCHER:-0}" = 1 ] || [ "${UNMEASURED_LANGSWITCH:-0}" = 1 ];
   # The caller has to be able to tell "live and untagged" from "nothing uploaded", because the two need
   # different reactions. The file is written outside the tree on purpose: ship.sh refuses a tree holding
   # a file no commit names, and the next run would refuse this one's leavings.
+  # State first, as in the other shape above: "bytes-live-untagged <url>". A reader can take field one for the
+  # state and field two for the deployment without knowing which shape it was handed.
   printf 'bytes-live-untagged %s\n' "$DEPLOY" > "${SHIP_OUTCOME_FILE:-${TMPDIR:-/tmp}/ship-outcome}" 2>/dev/null || true
   beat "could-not-measure: live at $DEPLOY, no tag"
   exit 3

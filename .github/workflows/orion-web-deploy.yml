@@ -159,8 +159,17 @@ jobs:
       # those writers in the ship's order so a lane can commit the right paths; this fixture proves the two
       # halves still line up, and proves the refusal by running the ship's OWN block out of tools/ship.sh
       # rather than a copy. A command that drifted from the ship would be worse than none.
+      #
+      # The second fixture holds the sentence this job's own ship step prints when ship.sh exits 3. On
+      # 2026-12-25 that sentence described a live, verified, untagged build as "serves nothing readable,
+      # NOT this tree's build ... NOTHING IS KNOWN TO BE LIVE", because the caller read the outcome file's
+      # "bytes-live-untagged <url>" line as a bare URL and curl refused it. A reader quotes that sentence to
+      # prove a deploy failed, so it is held to its four states here. It shares this step rather than taking
+      # one of its own, so the job's step list is unchanged.
       - name: The writers' command and the ship's own refusal agree
-        run: node tools/ci/prepare-site-commit.test.mjs
+        run: |
+          node tools/ci/prepare-site-commit.test.mjs
+          sh tools/tests/caller-unmeasured-sentence.sh
 
       - name: Every surface this page offers is this product's own asset, at a published release
         env:
@@ -530,13 +539,39 @@ jobs:
               # 625d4f5a332e, not the tree's b4f6be8383df. A could-not-measure must not be dressed as a result, least
               # of all inside the instrument that enforces it - the next reader goes looking for a tag to add and
               # finds nothing on the edge. So the deployment is read here before anything is called live.
-              dep=$(cat "$outcome")
+              # THE OUTCOME FILE IS A STATE WORD AND A URL, NOT A URL. ship.sh writes "bytes-live-untagged <deployment>"
+              # (tools/ship.sh), and tools/tests/ship-unmeasured.sh:60 reads it in that shape. This read the whole line
+              # into $dep, so on 2026-12-25 the caller fetched "bytes-live-untagged https://21b5b62e.orion-2t5.pages.dev/
+              # version.json", curl refused the URL, and the sentence below reported "serves nothing readable" about a
+              # deployment that verify-live had just proved byte-identical across 1,754 files and whose commit
+              # check-deploy-commit had read. A live, verified, untagged build was described as an unreadable one, and
+              # that is the sentence somebody quotes later to prove the deploy failed. Read the two fields separately,
+              # and never let a failed read become a statement about the bytes.
+              # The first line only: the success shape carries a second line ("commit <sha>"), and awk over the
+              # whole file would answer with one field per line and hand back "deployed\ncommit".
+              state=$(head -1 "$outcome" | awk '{print $1}')
+              dep=$(head -1 "$outcome" | awk '{$1=""; sub(/^ /,""); print}')
               want=$(python3 -c 'import json;print(json.load(open("build.json")).get("build",""))' 2>/dev/null || true)
               got=$(curl -fsS --max-time 30 "$dep/version.json" 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("build",""))' 2>/dev/null || true)
-              if [ -n "$want" ] && [ "$got" = "$want" ]; then
-                echo "::error::ship ended as could-not-measure AFTER the upload: deployment $dep does serve this tree's build $want, and a measurement was still never taken (see the COULD-NOT-RUN lines above). The build is live and no tag names it."
+              # Which measurement did not run, and at which size: the gate that stopped the ship names the size in its
+              # own UNMEASURED line, and ship.sh says the rest in the COULD-NOT-RUN lines. The annotation carries that
+              # rather than a second, vaguer account of it.
+              missed=$(grep -oE '[0-9]+x[0-9]+: unmeasured - [^,]*' "$log" 2>/dev/null | paste -sd';' - | sed 's/;/; /g' || true)
+              if [ "$state" != "bytes-live-untagged" ]; then
+                # Field one is the state in both shapes (tools/ship.sh writes "deployed <url>" on success and
+                # "bytes-live-untagged <url>" at this exit), so a state this branch does not know means the file
+                # and the exit code disagree. Name the state it found rather than guess at a deployment.
+                echo "::error::ship ended as could-not-measure but its outcome file begins with '$state', not bytes-live-untagged, so this step will not name a deployment from it and no tag was written. Read the COULD-NOT-RUN lines above."
+              elif [ -n "$want" ] && [ "$got" = "$want" ]; then
+                if [ -n "$missed" ]; then
+                  echo "::error::ship ended as could-not-measure AFTER the upload: the deployment $dep is live and its bytes are verified - it serves this tree's build $want. The measurement that did not run: $missed. No tag was written."
+                else
+                  echo "::error::ship ended as could-not-measure AFTER the upload: the deployment $dep is live and its bytes are verified - it serves this tree's build $want. The measurement that did not run is named in the COULD-NOT-RUN lines above. No tag was written."
+                fi
+              elif [ -z "$got" ]; then
+                echo "::error::ship ended as could-not-measure AFTER the upload: the deployment $dep could not be read back (its version.json returned nothing), so whether it serves this tree's build $want was not measured either. No tag was written. Read the COULD-NOT-RUN lines above."
               else
-                echo "::error::ship ended as could-not-measure: deployment $dep serves ${got:-nothing readable}, NOT this tree's build ${want:-unknown}, so NOTHING IS KNOWN TO BE LIVE and nothing was tagged. Read the COULD-NOT-RUN lines above for what could not be measured."
+                echo "::error::ship ended as could-not-measure AFTER the upload: the deployment $dep serves build $got, NOT this tree's build $want, so nothing is known to be live and no tag was written. Read the COULD-NOT-RUN lines above."
               fi
             else
               echo "::error::ship ended as could-not-measure BEFORE anything was uploaded: NOTHING WAS DEPLOYED and nothing was tagged (see the COULD-NOT-RUN lines above)."

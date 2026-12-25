@@ -76,7 +76,9 @@ if (existsSync(apath)) {
   try { a = JSON.parse(readFileSync(apath, 'utf8')); } catch (e) { fail.push('android-build.json is not readable JSON'); }
   if (a) {
     if (!a.build && !a.buildId) fail.push('android-build.json carries no build id, so its version names no bytes');
-    const date = a.date || a.built;
+    /* The cut writes built_at, not date or built. Reading only the two names the cut does not use is how this
+       check refused a file that carried a date all along. */
+    const date = a.date || a.built || a.built_at;
     if (!date) fail.push('android-build.json carries no build date, so it cannot be told from a stale one');
     if (date) {
       try {

@@ -4195,15 +4195,9 @@ inkSoon();
    (ar-EG finds ar), and English only if neither matches. A stored choice still wins, because the
    stored state replaces this default wholesale. */
 const LANGCODES=["en", "af", "am", "ar", "az", "be", "bg", "bn", "bs", "ca", "ceb", "cs", "cy", "da", "de", "el", "eo", "es", "et", "eu", "fa", "fi", "fr", "fy", "ga", "gl", "gu", "ha", "haw", "he", "hi", "hr", "ht", "hu", "hy", "id", "ig", "is", "it", "ja", "ka", "kk", "km", "kn", "ko", "ku", "ky", "la", "lb", "lo", "lt", "lv", "mg", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "nl", "no", "ny", "pa", "pl", "ps", "pt", "ro", "ru", "rw", "sd", "si", "sk", "sl", "sm", "sn", "so", "sq", "sr", "sv", "sw", "ta", "te", "tg", "th", "tl", "tr", "uk", "ur", "uz", "vi", "xh", "yi", "yo", "zh-CN", "zh-TW", "zu"];
-function devLang(a){a=a||((typeof navigator!=='undefined'&&navigator.languages)||(typeof navigator!=='undefined'&&navigator.language?[navigator.language]:['en']));
- for(var i=0;i<a.length;i++){var t=String(a[i]||'').toLowerCase();if(!t)continue;
-  for(var j=0;j<LANGCODES.length;j++)if(LANGCODES[j].toLowerCase()===t)return LANGCODES[j];
-  /* Chinese is the case where a base-tag match is worse than English: Hant and Hans are different
-     scripts, and landing a Traditional reader in Simplified is wrong in a way they notice at once. */
-  if(t.indexOf('zh')===0){if(/hant|tw|hk|mo/.test(t))return 'zh-TW';return 'zh-CN'}
-  var b=t.split('-')[0];
-  for(var j=0;j<LANGCODES.length;j++){var c=LANGCODES[j].toLowerCase();if(c===b||c.split('-')[0]===b)return LANGCODES[j]}}
- return 'en'}
+/* The answer is the default: nothing here reads navigator, so a device in Hebrew, Arabic or anything
+   else opens in English (his rule, 2026-12-25). */
+function devLang(){return 'en'}
 /* The default wallpaper is 411, in both themes - he named it, and he named it again on 18 Dec when the
    shell still said 208. wall:0 means "whichever theme is showing", so a fresh shell and an untouched one
    both land on 411, and the picker's current mark follows the theme instead of being frozen at boot.
@@ -10152,7 +10146,7 @@ registerStrings({
    const css=CSS&&CSS.supports&&CSS.supports('backdrop-filter','blur(2px)')&&CSS.supports('display','grid');
    row(t('pf_css'),css?'ok':'warn',css?t('pf_css_ok'):t('pf_css_bad'));
    row(t('pf_net'),'ok',navigator.onLine?t('pf_net_on'):t('pf_net_off'));
-   row(t('pf_lang'),'ok',navigator.language||'n/a');
+   row(t('pf_lang'),'ok',document.documentElement.getAttribute('lang')||'en');
    $('#pfn').textContent=blocked?t('pf_blocked'):'';
    foot(t('install'),!blocked);
   };

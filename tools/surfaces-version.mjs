@@ -76,7 +76,20 @@ function androidSurface(root) {
   if (!version) {
     return { ...base, status: 'could-not-read', reason: ANDROID_FILE + ' carries no version' };
   }
-  return { ...base, version, build, date: date || null, release: str(j.release) || null, status: 'read' };
+  /* A ROW THAT NAMES NOTHING IS NOT A ROW. version.json's android entry is read as "here is the Android build
+     you can download", and a release and a date are what make that true: without them the row offers a version
+     with nothing behind it. Measured on 2026-12-25: android-build.json carried 0.6.36 and its build id and no
+     release and no date, and the live page published "0.6.36 / release null / date null" - a download that goes
+     nowhere. The file still appears, with the reason, because an absent row reads as "there is no Android build"
+     and that is a different lie. */
+  const release = str(j.release || j.tag);
+  if (!release || !date) {
+    const missing = [!release ? 'no release' : null, !date ? 'no date' : null].filter(Boolean).join(' and ');
+    return { ...base, status: 'could-not-read',
+             reason: ANDROID_FILE + ' names ' + version + ' but carries ' + missing +
+                     ', so the row would offer a version with nothing to download' };
+  }
+  return { ...base, version, build, date, release, status: 'read' };
 }
 
 /* the block, in a fixed order, every surface present */

@@ -46,10 +46,19 @@ for(const [w,h] of SIZES){
   for(const [p,name] of POSITIONS){
     await ev(`(function(){try{S.settings.pos=${p};save();apApply();return 1}catch(e){return 0}})()`);
     await sleep(900);
-    const r=await ev(`(function(){var vw=innerWidth,vh=innerHeight;var d=document.getElementById('mdock');var dr=d?d.getBoundingClientRect():null;var g=document.getElementById('homegrid');var ic=g?g.querySelectorAll('.hg'):[];var first=ic[0]?ic[0].getBoundingClientRect():null;var last=ic.length?ic[ic.length-1].getBoundingClientRect():null;var inside=function(x){return !!x&&x.top>=-1&&x.left>=-1&&x.bottom<=vh+1&&x.right<=vw+1};return JSON.stringify({pos:document.documentElement.dataset.pos,vw:vw,vh:vh,dock:dr?{top:Math.round(dr.top),bottom:Math.round(dr.bottom),left:Math.round(dr.left),right:Math.round(dr.right)}:null,dockInside:inside(dr),icons:ic.length,firstInside:inside(first),lastInside:inside(last),first:first?{x:Math.round(first.x),y:Math.round(first.y)}:null})})()`);
+    const r=await ev(`(function(){var vw=innerWidth,vh=innerHeight;var d=document.getElementById('mdock');var dr=d?d.getBoundingClientRect():null;var g=document.getElementById('homegrid');var ic=g?g.querySelectorAll('.hg'):[];var first=ic[0]?ic[0].getBoundingClientRect():null;var last=ic.length?ic[ic.length-1].getBoundingClientRect():null;var inside=function(x){return !!x&&x.top>=-1&&x.left>=-1&&x.bottom<=vh+1&&x.right<=vw+1};
+var seen=function(el){if(!el)return false;var r=el.getBoundingClientRect();var x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);var hit=document.elementFromPoint(x,y);return !!hit&&(el===hit||el.contains(hit)||hit.contains(el))};return JSON.stringify({pos:document.documentElement.dataset.pos,vw:vw,vh:vh,dock:dr?{top:Math.round(dr.top),bottom:Math.round(dr.bottom),left:Math.round(dr.left),right:Math.round(dr.right)}:null,dockInside:inside(dr),icons:ic.length,firstInside:inside(first)&&seen(ic[0]),lastInside:inside(last)&&seen(ic[ic.length-1]),gridH:Math.round(g.getBoundingClientRect().height),gridVisible:seen(ic[0]),first:first?{x:Math.round(first.x),y:Math.round(first.y)}:null})})()`);
     const o=JSON.parse(r);
-    const ok=o.dockInside&&o.firstInside&&o.lastInside&&o.icons>0;
-    console.log((ok?"ok   ":"FAIL ")+`${w}x${h} pos=${name} -> ${o.pos} icons=${o.icons} dock=${o.dockInside?"inside":"OUT"} first=${o.firstInside?"inside":"OUT"} last=${o.lastInside?"inside":"OUT"} first@${o.first?o.first.x+","+o.first.y:"-"}`);
+    /* THE POSITION MUST MOVE THE DOCK. Read from the rect, not from the inline style: the inline style is
+       what lied - it said top:64px while the dock's computed top was 816px. */
+    const d=o.dock||{};
+    let moved=true, why='';
+    if(name==='top'&&!(d.top<o.vh/3)){moved=false;why=` dock top ${d.top} not in the top third of ${o.vh}`}
+    if(name==='bottom'&&!(d.bottom>o.vh*2/3)){moved=false;why=` dock bottom ${d.bottom} not in the bottom third of ${o.vh}`}
+    if(name==='left'&&!(d.left<o.vw/3)){moved=false;why=` dock left ${d.left} not in the left third of ${o.vw}`}
+    if(name==='right'&&!(d.right>o.vw*2/3)){moved=false;why=` dock right ${d.right} not in the right third of ${o.vw}`}
+    const ok=o.dockInside&&o.firstInside&&o.lastInside&&o.icons>0&&moved;
+    console.log((ok?"ok   ":"FAIL ")+`${w}x${h} pos=${name} -> ${o.pos} icons=${o.icons} dock=${o.dockInside?"inside":"OUT"} first=${o.firstInside?"inside":"OUT"} last=${o.lastInside?"inside":"OUT"} first@${o.first?o.first.x+","+o.first.y:"-"}${moved?"":" MOVED:"+why}`);
     if(!ok)fails.push(`${w}x${h}/${name}`);
   }
 }

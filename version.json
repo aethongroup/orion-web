@@ -1,6 +1,6 @@
 {
- "version": "0.6.32",
- "build": "7138bfd83dc6",
+ "version": "0.6.33",
+ "build": "53d8e3cc0871",
  "notes": [
   {
    "en": "The home screen is the app list now: eight apps, and each one opens. The dock keeps the four you use most, so the same five no longer appear twice. Long names wrap onto a second line instead of shrinking, so every label is one size.",
@@ -8,29 +8,29 @@
   }
  ],
  "exe": {
-  "version": "0.6.22",
-  "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.22/ORION-0.6.22-x64.exe"
+  "version": "0.6.32",
+  "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.32/ORION-0.6.32-x64.exe"
  },
- "indexSha256": "953ce2450c0566dd48ddd7dba6c5780a9e1a1ef610388773b521345bb2738f20",
+ "indexSha256": "f85aec80ced3198afe2a02f3a692cc9e008ba50093e26df4412a66571bc1dc87",
  "indexBytes": 1893689,
- "stamp": "orion-web-v855",
- "buildDigest": "7138bfd83dc6",
- "updated": "2026-12-25T05:24:43.748Z",
+ "stamp": "orion-web-v856",
+ "buildDigest": "53d8e3cc0871",
+ "updated": "2026-12-25T06:30:49.475Z",
  "surfaces": [
   {
    "surface": "web",
-   "version": "0.6.32",
-   "build": "7138bfd83dc6",
-   "stamp": "orion-web-v855",
-   "updated": "2026-12-25T05:24:43.748Z",
+   "version": "0.6.33",
+   "build": "53d8e3cc0871",
+   "stamp": "orion-web-v856",
+   "updated": "2026-12-25T06:30:49.475Z",
    "source": "derived from this build",
    "status": "read"
   },
   {
    "surface": "simulator",
-   "version": "0.6.22",
+   "version": "0.6.32",
    "build": null,
-   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.22/ORION-0.6.22-x64.exe",
+   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.32/ORION-0.6.32-x64.exe",
    "source": "version.json exe.version (aethon-desktop release)",
    "status": "read"
   },
@@ -39,8 +39,8 @@
    "source": "android-build.json",
    "version": "0.6.22",
    "build": "9739c91ca344",
-   "date": null,
-   "release": null,
+   "date": "2026-12-24T23:58:43Z",
+   "release": "orion-android-v0.6.22",
    "status": "read"
   }
  ]

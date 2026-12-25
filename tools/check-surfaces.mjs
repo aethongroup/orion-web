@@ -66,7 +66,14 @@ for (const name of NEEDED) {
     continue;
   }
   if (!e.version || !String(e.version).trim()) fail.push(`${name} reads as read and carries no version`);
-  say(`  ${name}: ${e.version}${e.build ? ' build ' + e.build : ''} - from ${e.source || 'no source named'}`);
+  /* A READ ROW MUST NAME THE RELEASE IT READ. A row with a version, a build and no release is the shape the
+     Android entry had on 2026-12-25: version 0.6.32, build 7138bfd83dc6, date null, release null. Nothing in
+     it was false and nothing in it told a reader where the number came from, so it could not be checked
+     against a release and nobody noticed that it never had been. */
+  if (name === 'android' && !String(e.release || '').trim()) {
+    fail.push(`${name} reads as read and names no release: a number with no release beside it cannot be checked against one`);
+  }
+  say(`  ${name}: ${e.version}${e.build ? ' build ' + e.build : ''}${e.release ? ' release ' + e.release : ''} - from ${e.source || 'no source named'}`);
 }
 
 /* the Android provenance file, if the lane has started writing it */
@@ -76,7 +83,19 @@ if (existsSync(apath)) {
   try { a = JSON.parse(readFileSync(apath, 'utf8')); } catch (e) { fail.push('android-build.json is not readable JSON'); }
   if (a) {
     if (!a.build && !a.buildId) fail.push('android-build.json carries no build id, so its version names no bytes');
-    const date = a.date || a.built;
+    /* THE LANE WRITES built_at AND release_tag. This check read date and built, so on the real file it said
+       "carries no build date" about a file whose built_at was right there - a red about a field name, in a
+       check nothing runs, which is how a wrong red becomes a habit instead of a bug report. */
+    const date = a.date || a.built || a.built_at;
+    if (!a.release && !a.release_tag) fail.push('android-build.json names no release, so its version cannot be checked against one');
+    /* PUBLISHED OR DRAFT, STATED. A draft's version and a published version's build are not the same fact, and
+       a file that says neither cannot be told from one that names a draft. */
+    if (a.published !== true && a.published !== false && !a.published_at && a.draft !== true) {
+      fail.push('android-build.json does not record whether its release was published: it must carry published (true or false), so a draft cannot pass as a release');
+    }
+    if ((a.published === false || a.draft === true) && byName.android && byName.android.status === 'read') {
+      fail.push('android-build.json records a draft and the android surface reads as read: a draft is not a version a reader can download');
+    }
     if (!date) fail.push('android-build.json carries no build date, so it cannot be told from a stale one');
     if (date) {
       try {

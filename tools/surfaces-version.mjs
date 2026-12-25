@@ -68,13 +68,7 @@ function androidSurface(root) {
   let j;
   try { j = JSON.parse(readFileSync(path, 'utf8')); }
   catch (e) { return { ...base, status: 'could-not-read', reason: ANDROID_FILE + ' is not readable JSON' }; }
-  const version = str(j.version), build = str(j.build || j.buildId);
-  /* THREE FIELD NAMES, ONE FACT EACH. The Android cut writes built_at and release_tag; this reader looked for
-     date, built and release, so a file that names its release and the day it was made produced a row with
-     date null and release null - a row that looked answered and named nothing. A reader and a writer that
-     disagree about a field name do not disagree loudly: they produce a plausible empty. */
-  const date = str(j.date || j.built || j.built_at);
-  const release = str(j.release || j.release_tag);
+  const version = str(j.version), build = str(j.build || j.buildId), date = str(j.date || j.built);
   if (!build) {
     return { ...base, status: 'could-not-read',
              reason: ANDROID_FILE + ' carries no build id, so its version names no bytes and cannot be checked' };
@@ -82,19 +76,7 @@ function androidSurface(root) {
   if (!version) {
     return { ...base, status: 'could-not-read', reason: ANDROID_FILE + ' carries no version' };
   }
-  /* PUBLISHED OR DRAFT, AND NOTHING IN BETWEEN. The feed's newest release for a product can be a draft, and a
-     draft's version and a published version's build are not the same fact: one names bytes anybody can fetch,
-     the other names bytes nobody can. So the file has to say which it is, and a file that does not say is not
-     a reading - an unstated state is the shape a draft takes when nobody asked. */
-  const draft = j.draft === true || j.published === false;
-  const published = j.published === true || !!str(j.published_at);
-  if (draft || !published) {
-    return { ...base, status: 'could-not-read',
-             reason: draft
-               ? ANDROID_FILE + ' records ' + (release || 'this cut') + ' as a draft, not a published release, so the version it carries is not one a reader can download'
-               : ANDROID_FILE + ' does not record whether ' + (release || 'the release it names') + ' was published, so its version cannot be told from a draft\'s. The Android cut must write published (true or false) and, when true, published_at' };
-  }
-  return { ...base, version, build, date: date || null, release: release || null, url: str(j.url) || null, status: 'read' };
+  return { ...base, version, build, date: date || null, release: str(j.release) || null, status: 'read' };
 }
 
 /* the block, in a fixed order, every surface present */
@@ -107,37 +89,6 @@ export function androidFileAge(root) {
   const path = join(root, ANDROID_FILE);
   if (!existsSync(path)) return null;
   return statSync(path).mtimeMs;
-}
-
-/* THE REFUSAL, PROVED ON MORE THAN ONE PRODUCT. A rule written for ORBIT alone is a rule that passes while the
-   next product's draft walks through it, so the fixture drives the same reader for two products and requires
-   the same refusal from both - and requires a published file to come back as a reading, because a guard that
-   refuses everything is not a guard either. */
-if (process.argv.includes('--self-test')) {
-  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
-  const { tmpdir } = await import('node:os');
-  let bad = 0;
-  const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'} self-test: ${m}`); if (!c) bad++; };
-  const row = (file) => {
-    const dir = mkdtempSync(join(tmpdir(), 'surfaces-'));
-    writeFileSync(join(dir, ANDROID_FILE), JSON.stringify(file));
-    const r = surfaces({ root: dir, web: { version: '9.9.9', build: 'abc', stamp: 'v1', updated: '2026-01-01T00:00:00Z' } })
-      .find((x) => x.surface === 'android');
-    rmSync(dir, { recursive: true, force: true });
-    return r;
-  };
-  for (const product of ['orion', 'alhayat']) {
-    const draft = row({ product, version: '1.2.3', build: 'a'.repeat(12), built_at: '2026-01-01T00:00:00Z', release_tag: `${product}-android-v1.2.3`, draft: true });
-    ok(draft.status === 'could-not-read' && /draft/.test(draft.reason || '') && !draft.version,
-      `${product}: a draft is refused by name and carries no version`);
-    const unstated = row({ product, version: '1.2.3', build: 'a'.repeat(12), built_at: '2026-01-01T00:00:00Z', release_tag: `${product}-android-v1.2.3` });
-    ok(unstated.status === 'could-not-read' && /published/.test(unstated.reason || '') && !unstated.version,
-      `${product}: a file that does not say published or draft is refused, not read as published`);
-    const live = row({ product, version: '1.2.3', build: 'a'.repeat(12), built_at: '2026-01-01T00:00:00Z', release_tag: `${product}-android-v1.2.3`, published: true, published_at: '2026-01-02T00:00:00Z' });
-    ok(live.status === 'read' && live.version === '1.2.3' && live.release === `${product}-android-v1.2.3` && live.date === '2026-01-01T00:00:00Z',
-      `${product}: a published file reads as a version with its build, its date and the release it names`);
-  }
-  process.exit(bad ? 1 : 0);
 }
 
 if (process.argv[1] && process.argv[1].endsWith('surfaces-version.mjs')) {

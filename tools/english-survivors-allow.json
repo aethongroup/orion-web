@@ -556,6 +556,18 @@
    "key": "mac_m_edit",
    "token": "edit",
    "reason": "Edit is the Indonesian word for this menu; Indonesian software uses Edit rather than a coinage."
+  },
+  {
+   "lang": "cy",
+   "key": "cat_sty",
+   "token": "system",
+   "reason": "Welsh uses system for a computer system, spelled as the English word; the cell is translated, not copied."
+  },
+  {
+   "lang": "fr",
+   "key": "cat_sty",
+   "token": "style",
+   "reason": "Style is the French word, spelled exactly as the English one; the cell reads Style du système and only the noun matches English."
   }
  ]
 }

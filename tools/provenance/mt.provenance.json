@@ -149,6 +149,7 @@
   "cat_perf": "agent",
   "cat_pers": "machine",
   "cat_srch": "machine",
+  "cat_sty": "machine",
   "cat_sys": "agent",
   "cat_win": "machine",
   "cb_clear": "machine",

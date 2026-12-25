@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { arabicIndicCells } from './lib/digits-style.mjs';
 // A ZERO OR DUAL FORM NAMES ITS OWN COUNT. In a language that has those categories the form itself says the number -
 // Arabic لا ملفات for zero, ملفان for two - so it carries no {n}, and cph() renders those two categories at exactly 0
 // and exactly 2, so a numeral-free form there is right in every case it is used. That makes the pair correct by
@@ -984,6 +985,27 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     const worst = Object.entries(perPack).sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0] + ' ' + x[1]).join(', ');
     console.log('check-tree: English-identical values ' + total + ' across ' + Object.keys(perPack).length + ' packs, at the ceiling of ' + Object.values(cel.packs).reduce((a, b) => a + b, 0) + ' (' + worst + '), with ' + exempted + ' declared loan' + (exempted === 1 ? '' : 's') + ' exempted by tools/identical-allow.json (' + Object.keys(allowId).length + ' entries, every one with a written reason)');
   }
+}
+
+// 16c. Arabic reads Latin digits, everywhere, and this keeps it that way. The decision is recorded in
+//      build/arabic-digits-baseline.json and confirmed by the person's own hand (he writes 9, not ٩), so a
+//      cell in an Arabic pack that carries Arabic-Indic digits is drift - a correct Arabic sentence with the
+//      wrong numerals, which no other counter can see. Persian, Kurdish and Pashto keep their own digits and
+//      are not read here. The rule lives in tools/lib/digits-style.mjs with its fixture.
+{
+  let readCells = 0; const drifted = [];
+  for (const fn of readdirSync(join(root, 'lang'))) {
+    if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
+    const code = fn.slice(0, -5);
+    if (!(code === 'ar' || code.startsWith('ar-'))) continue;
+    let d; try { d = JSON.parse(readFileSync(join(root, 'lang', fn), 'utf8')); } catch (e) { fails.push('lang/' + fn + ' is unreadable (' + e.message + ') - the Arabic digits rule read nothing'); continue; }
+    readCells += Object.keys(d).filter((k) => !k.startsWith('_')).length;
+    for (const k of arabicIndicCells(d)) drifted.push(code + ' ' + k);
+  }
+  if (!readCells) fails.push('the Arabic digits rule read no cell at all - a check that reads nothing must not pass');
+  for (const x of drifted) { const [c, k] = x.split(' '); fails.push('lang/' + c + '.json ' + k + ' carries Arabic-Indic digits - Arabic reads Latin digits everywhere; convert the numerals only and change no word'); }
+  console.log('check-tree: Arabic digits - ' + readCells + ' cell(s) read in the Arabic pack(s), ' + drifted.length + ' carrying Arabic-Indic digits'
+    + (drifted.length ? '' : ' - every one Latin, as the decision records; Persian, Kurdish and Pashto keep their own and are not read here'));
 }
 
 // 17. no accessible name in the shell is a bare English literal. A control that announces

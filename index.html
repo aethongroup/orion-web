@@ -5614,6 +5614,7 @@ function placeDock(){
  var vh=innerHeight;
  if(pos==='top'){
   dk.style.bottom='';dk.style.top='';
+
  }else if(pos==='bottom'){dk.style.top='auto';dk.style.bottom='10px';}
  else if(pos==='centre'){dk.style.top='auto';dk.style.bottom='26px';}
  else{dk.style.top='';dk.style.bottom='';}
@@ -5707,6 +5708,25 @@ function placeHomeGrid(){var d=document.getElementById('desktop'),g=document.get
      else{g.style.right='';g.style.left=Math.round(dkr.right+8)+'px'}
     }
    }
+   /* THE WIDGET COLUMN KNOWS WHERE THE DOCK IS, the same way the grid does. It was placed by a
+      stylesheet offset from the top bar, so with the dock at the top it drew under the dock and its
+      cards were cut by the top edge (measured 2026-12-25, pos=top at 1440x900). A floating surface
+      that is half off the screen in a supported position is the same defect as an empty desktop. */
+   try{
+    var m=document.getElementById('mxw');
+    if(m){
+     var mr=m.getBoundingClientRect(),dk2=dk?dk.getBoundingClientRect():null;
+     var overlapsDock=!!(dk2&&dk2.width>0&&mr.width>0&&dk2.bottom>mr.top-2&&dk2.top<mr.bottom+2&&dk2.right>mr.left-2&&dk2.left<mr.right+2);
+     var dockAbove=!!(dk2&&dk2.width>0&&dk2.bottom<innerHeight*0.5);
+     if(dockAbove||overlapsDock){
+      m.style.top=Math.round(edge-dr.top+(innerWidth>560?24:14))+'px';
+      m.style.bottom='auto';
+      /* and it never runs past the bottom band either */
+      var mh=Math.max(120,Math.round(innerHeight-edge-reserve));
+      if(m.getBoundingClientRect().height>mh)m.style.maxHeight=mh+'px';
+     }else if(m.style.top){m.style.top='';m.style.bottom='';m.style.maxHeight=''}
+    }
+   }catch(e){}
    /* The grid was just rebuilt, so its overflow may have just changed. Measured at 1280x691 with a
       full launcher: the box held 604px of content in 502px and the chevron stayed at display:none
       for about 220 ms until the next pass decided it. A screen that hides its own content while it

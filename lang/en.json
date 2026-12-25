@@ -1266,5 +1266,7 @@
  "m_copy": "Copy",
  "m_cut": "Cut",
  "m_paste": "Paste",
- "m_refresh": "Refresh"
+ "m_refresh": "Refresh",
+ "s3_out": "Output device",
+ "s3_mixer": "Sound server"
 }

@@ -8265,7 +8265,7 @@ const MIX3EN={
  s3_fused:'Space used by files',s3_open:'Open',
  s3_capfmt:'Screenshot format',s3_capsave:'Screenshots are saved to',s3_shot:'Take a screenshot',
  s3_capnote:'Screen recording needs a source you pick in the browser prompt. The browser cannot record a window that sits outside this page.',
- s3_bright:'Brightness',s3_night:'Night light',s3_warm:'Warmth',s3_vol:'Volume',s3_snd:'Sound',
+ s3_bright:'Brightness',s3_night:'Night light',s3_warm:'Warmth',s3_vol:'Volume',s3_snd:'Sound',s3_out:'Output device',s3_mixer:'Sound server',
  s3_awake:'Keep the screen awake',s3_awake_d:'Stops the screen from sleeping while the shell is open. Needs a browser that supports a wake lock.',s3_awake_no:'This browser will not keep the screen awake.',
  storage_full:'Storage is full, so that change was not saved.',
  s3_screen:'Screen',s3_screen_d:'The browser reports this size; it cannot change the panel resolution or refresh rate.',
@@ -8430,11 +8430,28 @@ btn('shot','cap','s3_shot','screenshot capture',()=>captureMenu());
 note('capn','cap','s3_capnote');
 
 /* Displays & sound */
-rng('bright','disp','s3_bright','brightness',()=>mx('bright'),v=>mxset('bright',v),40,100,5);
+rng('bright','disp','s3_bright','brightness',sysBrightGet,sysBrightSet,0,100,1);SCTL[SCTL.length-1].dis=function(){return !(SYS.bright&&typeof SYS.bright.percent==='number')};
 tg('night','disp','s3_night','night light',()=>mx('night'),v=>mxset('night',v?1:0));
 tg('awake','disp','s3_awake','keep screen awake wake lock display sleep caffeine',()=>mx('awake'),v=>{mxset('awake',v?1:0);applyWake()},'s3_awake_d');
 rng('warm','disp','s3_warm','warmth colour',()=>mx('warm'),v=>mxset('warm',v),0,100,5);
-rng('vol','disp','s3_vol','volume sound',()=>mx('vol'),v=>mxset('vol',v),0,100,5);
+/* ---- what the machine says, not what the page stored -------------------------------
+   The volume and brightness rows wrote a number in this page's storage and the label said
+   "volume" and "brightness". The host reads the mixer and the backlight, so these rows show
+   that reading and write back through it. When nothing answered, the row says the machine did
+   not answer - it never shows a stored number as if it were the system's. */
+let SYS={sound:null,bright:null,at:0};
+function sysRerender(){try{const w=WINS.find(x=>x.app==='set'&&x.el&&x.el.isConnected);if(w)w.render()}catch(e){}}
+function sysRead(what,path,cb){try{fetch('/api/'+(path||what),{cache:'no-store'}).then(r=>r.ok?r.json():{unavailable:true}).then(d=>{SYS[what]=d||{unavailable:true};cb&&cb(SYS[what]);sysRerender()}).catch(()=>{SYS[what]={unavailable:true};cb&&cb(null);sysRerender()})}catch(e){SYS[what]={unavailable:true};cb&&cb(null)}}
+function sysWrite(what,path,body){try{fetch('/api/'+(path||what),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json()).then(d=>{SYS[what]=d;sysRerender()}).catch(()=>{})}catch(e){}}
+function sysVolGet(){const s=SYS.sound;return (s&&typeof s.volume==='number')?s.volume:0}
+function sysVolSet(v){const n=Math.round(+v);if(!(n>=0&&n<=100))return;sysWrite('sound','sound',{volume:n})}
+function sysBrightGet(){const b=SYS.bright;return (b&&typeof b.percent==='number')?b.percent:0}
+function sysBrightSet(v){const n=Math.round(+v);if(!(n>=0&&n<=100))return;sysWrite('bright','brightness',{percent:n})}
+function sysSinkLabel(){const s=SYS.sound;if(!s||s.unavailable)return t('s3_p_unavail');if(s.sink)return s.sink;const k=(s.sinks||[])[0];if(k)return k.description||k.name;return t('s3_p_unavail')}
+function sysSrcLabel(){const s=SYS.sound;if(!s||s.unavailable)return t('s3_p_unavail');return s.source&&s.source!=='none'?s.source:t('s3_p_unavail')}
+rng('vol','disp','s3_vol','volume sound',sysVolGet,sysVolSet,0,100,1);SCTL[SCTL.length-1].dis=function(){return !(SYS.sound&&typeof SYS.sound.volume==='number')};
+SCTL.push({id:'sink',cat:'disp',k:'s3_out',kw:'output device speaker sink',type:'info',val:sysSinkLabel});
+SCTL.push({id:'sndsrc',cat:'disp',k:'s3_mixer',kw:'sound server mixer source',type:'info',val:sysSrcLabel});
 tg('snd','disp','s3_snd','sounds',()=>mx('snd'),v=>{mxset('snd',v?1:0);if(v)chime(660,880)});
 info('scr','disp','s3_screen','resolution display',()=>innerWidth+' × '+innerHeight+' · DPR '+(window.devicePixelRatio||1),'s3_screen_d');
 
@@ -8696,7 +8713,7 @@ function rowHTML(c,showCat,grp){
  switch(c.type){
   case 'tg':{const on=!!c.get();ctl='<button class="sw3'+(on?' on':'')+'" role="switch" aria-checked="'+(on?'true':'false')+'" data-tg="'+c.id+'" aria-label="'+lab+'"><i></i></button>';break}
   case 'seg':{const v=String(c.get());ctl='<div class="seg3" role="group" aria-label="'+lab+'">'+c.opts.map(o=>'<button data-sg="'+c.id+'" data-v="'+o[0]+'" class="'+(String(o[0])===v?'on':'')+'" aria-pressed="'+(String(o[0])===v?'true':'false')+'">'+esc(segLab(o[1]))+'</button>').join('')+'</div>';break}
-  case 'rng':{ctl='<div class="rng3"><input type="range" data-rg="'+c.id+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+c.get()+'" aria-label="'+lab+'"><b data-rv="'+c.id+'">'+c.get()+'</b></div>';break}
+  case 'rng':{ctl='<div class="rng3"><input type="range"'+(c.dis&&c.dis()?' disabled':'')+' data-rg="'+c.id+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+c.get()+'" aria-label="'+lab+'"><b data-rv="'+c.id+'">'+c.get()+'</b></div>';break}
   case 'btn':ctl='<button class="btn sm" data-bt="'+c.id+'">'+esc(c.bk?t(c.bk):lab)+'</button>';break;
   case 'info':{const v=c.val?(typeof c.val==='function'?c.val():c.val):'';ctl='<span class="st3v" data-iv="'+c.id+'">'+esc(String(v))+'</span>';break}
   case 'runbars':ctl='<div class="bars3">'+RUNSTATES.map(function(x){var on=(+(mx('rstyle'))||1)===x[0];return '<button class="br3'+(on?' on':'')+'" data-rsk="'+x[0]+'" aria-pressed="'+(on?'true':'false')+'"><b>'+x[0]+'</b><span class="brn">'+esc(isAr()?x[2]:x[1])+'</span></button>'}).join('')+'</div>';break;
@@ -8974,6 +8991,7 @@ function stFit(w){try{
     if(want<=w.h)break;
     w.h=want;place(w)}}catch(e){}}
 function openSettings(id){
+ sysRead('sound','sound');sysRead('bright','brightness');
  let w=WINS.find(x=>x.app==='set'&&x.el&&x.el.isConnected);
  if(!w){openApp('set');w=WINS.find(x=>x.app==='set'&&x.el&&x.el.isConnected)}
  if(!w){setTimeout(()=>openSettings(id),150);return}

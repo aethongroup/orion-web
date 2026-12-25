@@ -1270,5 +1270,8 @@
  "s3_out": "Output device",
  "s3_mixer": "Sound server",
  "s3_nobatt": "No battery in this machine",
- "s3_nonet": "No network interface"
+ "s3_nonet": "No network interface",
+ "ab_boot_uefi": "UEFI",
+ "ab_boot_legacy": "Legacy BIOS",
+ "ab_boot_host": "read from the firmware by the system"
 }

@@ -372,7 +372,7 @@ html.light .inp{background:rgba(255,255,255,.7)}
 .mcard canvas{width:100%;height:64px;display:block}
 .kv{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:.88em}
 .kv span:first-child{color:var(--tx2)}
-.kv span:last-child{unicode-bidi:plaintext;text-align:end;overflow-wrap:anywhere}
+.kv span:last-child{unicode-bidi:plaintext;text-align:end;overflow-wrap:break-word;word-break:normal;hyphens:none}
 .bar{height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
 .calc{display:flex;flex-direction:column;height:100%;padding:10px;gap:8px;direction:ltr}
 .calc .scr{background:rgba(0,0,0,.25);border-radius:12px;padding:10px 14px;text-align:right;min-height:68px;overflow:hidden}
@@ -1346,6 +1346,8 @@ html.bigcur,html.bigcur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 /* About's own rows are .kv divs, not .abrow: the window tightens those, and its closing paragraph, so the
    whole page fits the desktop above the dock at 1280x740 instead of scrolling its last line out of sight */
 .win[data-app="about"] .kv{padding-top:2px;padding-bottom:2px}
+.win[data-app="about"] .kv span:first-child{flex:0 0 auto;padding-inline-end:10px}
+.win[data-app="about"] .kv span:last-child{flex:1 1 auto;min-width:96px}
 .win[data-app="about"] .wb p{margin:6px 0 0}
 .win[data-app="about"] .lg{margin-top:6px!important}
 /* A SHORT DESKTOP TIGHTENS THE LAYOUT, NOT THE CONTENT. At 1280x740 the dock leaves 598px and About's page is
@@ -3979,7 +3981,7 @@ const L={en:{
  st_namechg:'Display name',st_passchg:'New password (empty removes it)',st_apply:'Apply',st_saved:'Saved',st_reset:'Reset ORBIT',st_reset_q:'This erases the install, your files, notes and settings, and returns to the installer.',st_reset_s:'Erase everything and start over',
  w_nebula:'Nebula',w_aurora:'Aurora',w_ember:'Ember',w_void:'Void',
  m_cpu:'UI load (event loop delay)',m_ms:'{n} ms',m_ms_max:'max {n} ms',m_mem:'Memory',m_disk:'Disk',m_net:'Network',m_proc:'Processes',m_sys:'System',m_cores:'CPU cores',m_ram:'Device memory',m_heap:'JS heap',m_batt:'Battery',m_up:'Uptime',m_boots:'Boots',m_disk_used:'Used by ORBIT',m_quota:'Browser quota',m_end:'End',m_na:'not available',m_online:'Online',m_offline:'Offline',m_charging:'charging',m_ver:'Version',m_host:'Host',m_pid:'PID',
- ab_sub:'The ORBIT desktop · A Product of DATUM Technology Group',ab_ver:'Version',ab_this:'This machine',ab_req:'Requirements',ab_cores:'Logical cores',ab_mem:'Memory',ab_mem_none:'not reported by this browser',ab_screen:'Screen',ab_engine:'Engine',ab_uptime:'Uptime',ab_store:'Browser storage quota',ab_host:'Installed system',ab_host_yes:'present',ab_host_no:'running in a browser',ab_met:'requirement met',ab_short:'requirement not met',ab_unreadable:'cannot be read here',ab_measuring:'measuring…',ab_disk_note:'available to ORBIT on this device',ab_boot_none:'the firmware’s boot mode is not readable from a page',ab_req_mem:'4 GB RAM, 8 GB recommended',ab_req_disk:'40 GB free disk',ab_req_boot:'UEFI or Legacy BIOS with Secure Boot',ab_build:'Build',ab_real:'A browser-based preview of the ORBIT desktop. It runs entirely on your device.',
+ ab_sub:'The ORBIT desktop · A Product of DATUM Technology Group',ab_ver:'Version',ab_this:'This machine',ab_req:'Requirements',ab_cores:'Logical cores',ab_mem:'Memory',ab_mem_none:'not reported by this browser',ab_screen:'Screen',ab_engine:'Engine',ab_uptime:'Uptime',ab_store:'Browser storage quota',ab_host:'Installed system',ab_host_yes:'present',ab_host_no:'running in a browser',ab_met:'requirement met',ab_short:'requirement not met',ab_unreadable:'cannot be read here',ab_measuring:'measuring…',ab_disk_note:'available to ORBIT on this device',ab_boot_none:'the firmware’s boot mode is not readable from a page',ab_req_mem:'4 GB RAM, 8 GB recommended',ab_req_disk:'40 GB free disk',ab_req_boot:'UEFI or Legacy BIOS with Secure Boot',ab_boot_uefi:'UEFI',ab_boot_legacy:'Legacy BIOS',ab_boot_host:'read from the firmware by the system',ab_build:'Build',ab_real:'A browser-based preview of the ORBIT desktop. It runs entirely on your device.',
  surf_web:'Web build',surf_sim:'Simulator',surf_android:'Android package',privacy:'Privacy',terms:'Terms',guest:'Guest',first_run_toast:'This is the live demo. Setup is in the power menu when you want a real install.',
  c_clear:'C',
  pw_title:'Power',on:'on',off:'off',
@@ -4752,7 +4754,7 @@ const ICONURI={
    worse than a short list. A new app gets a chip by gaining a notify path and this flag, not by existing. */
  files:{k:'a_files',w:560,h:580,r:renderFiles,notif:1},term:{k:'a_term',w:600,h:420,r:renderTerm,notif:1},notes:{k:'a_notes',w:620,h:440,r:renderNotes,notes:true},
  edit:{k:'a_edit',w:560,h:440,r:renderNotes},set:{k:'a_set',w:520,h:520,r:renderSettings,single:true},mon:{k:'a_mon',w:520,h:540,r:renderMon,single:true},
- calc:{k:'a_calc',w:300,h:430,r:renderCalc,single:true},about:{k:'a_about',w:520,h:640,r:renderAbout,single:true},
+ calc:{k:'a_calc',w:300,h:430,r:renderCalc,single:true},about:{k:'a_about',w:600,h:640,r:renderAbout,single:true},
  /* Security is its own app because its three rows answer to three different sources - the page's own
     transport, the shell's own stored data, and the installed host when there is one - and a settings
     pane would have made it look like a preference rather than a report. */
@@ -5493,7 +5495,7 @@ function renderProg(win){
     desktop it has to fit in is shorter than the content - inline padding could only be beaten with !important */
  const row=function(k,vHtml){return '<div class="abrow">'+
   '<div style="min-width:120px;color:var(--tx2);font-size:.9em">'+esc(k)+'</div>'+
-  '<div style="flex:1;word-break:break-all;font-size:.92em">'+vHtml+'</div></div>'};
+  '<div style="flex:1;min-width:0;text-align:end;overflow-wrap:break-word;word-break:normal;hyphens:none;font-size:.92em">'+vHtml+'</div></div>'};
  let openRow='';try{const o=p.opens?String(p.opens):'';if(o){const on=node(o)||node(APPS_D+'/'+o);openRow=on?ltr(o):esc(o)}}catch(e){}
  const kindWord=function(k){const w=String(k||'').toLowerCase();
   const key=w==='cmd'||w==='cli'||w==='tools'?'cmd':w==='media'?'media':w==='system'?'system':w==='app'?'app':'other';
@@ -6408,8 +6410,8 @@ function renderAbout(w){/* the fade is decided after the panel has laid out and 
      navigator.deviceMemory is capped at 8 by the specification, so the figure is written with the >= it really
      carries rather than as an exact number the browser never gave. */
   +row(t('ab_req_mem'), mem?(function(){var v=(mem>=8?'\u2265 8 GB':numF(mem)+' GB');return '<span class="abv">'+esc(v)+'</span> '+(mem>=4?okMark():badMark())})():esc(t('ab_unreadable')))
-  +row(t('ab_req_disk'), '<span id="abdisk">'+esc(t('ab_measuring'))+'</span>')
-  +row(t('ab_req_boot'), esc(t('ab_boot_none')))
+  +row(t('ab_req_disk'), '<span id="abdisk"></span>')
+  +row(t('ab_req_boot'), '<span id="abboot">'+esc(t('ab_boot_none'))+'</span>')
   +'</div>'
   +'<p style="color:var(--tx2);font-size:.84em;margin:10px 0 0">'+esc(t('ab_real'))+'</p>'
   +'<div class="lg" style="display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:.84em"><a href="#" data-lg="privacy" style="color:var(--tx2);text-decoration:underline">'+esc(t('privacy'))+'</a><a href="#" data-lg="terms" style="color:var(--tx2);text-decoration:underline">'+esc(t('terms'))+'</a></div></div>';
@@ -6431,8 +6433,28 @@ function renderAbout(w){/* the fade is decided after the panel has laid out and 
    const el=w.body.querySelector('#abstore');if(el)el.textContent=txt;
    const d=w.body.querySelector('#abdisk');
    if(d)d.innerHTML='<span class="abv">'+esc(txt)+'</span> '+(gb>=40?okMark():badMark())+' <span style="color:var(--tx2)">'+esc(t('ab_disk_note'))+'</span>';
+   try{fitWin(w)}catch(e){}
   }).catch(function(){
    const d=w.body.querySelector('#abdisk');if(d)d.textContent=t('ab_unreadable')})}catch(e){}
+ /* A FIGURE THAT NEVER ARRIVES MUST NOT LEAVE A BLANK. The disk row waits on the browser's own
+    quota read; if that read neither answers nor throws, the row sat empty, which reads as a
+    missing row rather than as an answer. Two seconds, then the honest short phrase. */
+ setTimeout(function(){try{const d=w.body.querySelector('#abdisk');if(d&&!d.textContent.trim())d.textContent=t('ab_unreadable')}catch(e){}},2000);
+ /* THE BOOT ROW ASKS THE FIRMWARE. It said "the firmware's boot mode is not readable from a page",
+    which is true of a page and false of the system the page runs in: the host reads /sys/firmware and
+    answers. Where there is no host the row keeps that sentence, because there it is still true. */
+ /* AND ONLY WHERE THE HOST IS THE ONE SERVING THE PAGE. A browser preview can be handed an
+    answer by anything that replies on its own origin, and a firmware reading in a browser is a
+    reading of nothing. The installed system serves this page from the loopback address, so that
+    is the test: off loopback the row keeps its sentence, whatever answers. */
+ const fromHost=/^(127\.0\.0\.1|localhost|::1|\[::1\])$/.test(location.hostname);
+ if(fromHost)try{fetch('/api/firmware',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(function(f){
+   const el=w.body.querySelector('#abboot');if(!el||!f||!f.mode)return;
+   const mode=t(f.mode==='uefi'?'ab_boot_uefi':'ab_boot_legacy');
+   const sb=(f.mode==='uefi'&&typeof f.secure_boot==='boolean')?(' · '+t('sec_boot')+' '+t(f.secure_boot?'on':'off')):'';
+   el.innerHTML='<span class="abv">'+esc(mode+sb)+'</span> '+((f.mode==='uefi'&&f.secure_boot===true)?okMark():'')+' <span style="color:var(--tx2)">'+esc(t('ab_boot_host'))+'</span>';
+   try{fitWin(w)}catch(e){}
+  }).catch(function(){})}catch(e){}
  try{w.body.querySelectorAll('[data-lg]').forEach(a=>{a.onclick=e=>{e.preventDefault();openLegal(a.getAttribute('data-lg'))}})}catch(e){}}
 
 /* =====================  ORBIT 0.2  =====================

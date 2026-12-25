@@ -14860,6 +14860,54 @@ html #tbar .tb-start .mdk > .ico > svg{
   background:none!important; box-shadow:none!important; border:0!important; border-radius:0!important;
   padding:0!important;
 }
+
+/* WINDOWS' ORDER, AND NOTHING ELSE, ON THE COLOURED DOTS. He corrected the flat Windows buttons that were here:
+   the dots stay as they were, on the left, carrying their meaning in colour alone - red close, yellow minimise,
+   green maximise - with no glyph and no symbol in any state, hover and press included. Only the order changes to
+   Windows': minimise, maximise, close. The colours are ORBIT's own, untouched: the rule below moves the three
+   buttons and paints nothing. The Mac face keeps its own order and is otherwise untouched. */
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot.m{order:1}
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot.x{order:2}
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot.c{order:3}
+html[data-ui="macos"] .win .wctl .dot.c,html[data-face="macos"] .win .wctl .dot.c{order:1}
+html[data-ui="macos"] .win .wctl .dot.m,html[data-face="macos"] .win .wctl .dot.m{order:2}
+html[data-ui="macos"] .win .wctl .dot.x,html[data-face="macos"] .win .wctl .dot.x{order:3}
+/* COLOUR ONLY MEANS NO GLYPH. The linux face's own sheet paints a dash, a square and a cross into these dots with
+   ::after, and a press or hover state anywhere could paint one too, so both pseudo-elements are emptied for every
+   non-Mac face rather than only the face that was noticed. */
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot::before,
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot::after,
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot:hover::before,
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot:hover::after,
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot:active::before,
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot:active::after{
+  content:""!important; background:none!important; border:0!important; display:none!important;
+}
+/* THE TWO ENDS SWAP COLOUR. Close takes the cyan the shell already paints for minimise, and minimise takes the magenta
+   it paints for close; maximise keeps its yellow-green. Both values are the shell's own gradients moved from one
+   button to the other, so no colour is invented here. The Mac face keeps its traffic lights. */
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot.m{
+  background:radial-gradient(circle at 35% 30%,#ff8ae0,#ff2fb8 55%,#a3127a)!important;
+}
+html:not([data-ui="macos"]):not([data-face="macos"]) .win .wctl .dot.c{
+  background:radial-gradient(circle at 35% 30%,#8ff6ff,#2fd8f0 55%,#0d8fa3)!important;
+}
+/* THE LINUX FACE HAD NO WINDOW CONTROLS AT ALL. It hid the live cluster (.wctl display:none) and drew a .dots group
+   the shell no longer paints (.dots display:none, width 0 - measured on the running page, not read off the
+   stylesheet), so a window on that face had nothing to close it with. It now carries the same cluster as the other
+   faces, in the same order and colours. The android face keeps its single close affordance, because it draws a
+   phone screen and a phone has no minimise. */
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .wctl,
+:is(html[data-ui="linux"],html[data-face="linux"]) .win>.wctl{display:flex!important}
+/* and the two that a sheet injected after this one hides there, or the face keeps a lone red dot */
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .wctl .dot.m,
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .wctl .dot.x{display:grid!important}
+/* one size on that face: its own close dot was 32px against a 16px minimise, which reads as a mistake rather than a
+   cluster */
+:is(html[data-ui="linux"],html[data-face="linux"]) .win .wctl .dot{
+  width:16px!important; height:16px!important; min-width:16px!important; flex:0 0 auto!important;
+}
+
 </style>
 </body>
 </html>

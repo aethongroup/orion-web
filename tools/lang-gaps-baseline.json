@@ -7818,6 +7818,7 @@
 "ab_disk_note",
 "ab_measuring",
 "br_addr",
+"br_back",
 "br_bm_off",
 "br_bm_on",
 "br_bookmark",
@@ -7825,8 +7826,10 @@
 "br_clear_bookmarks",
 "br_clear_history",
 "br_cleared",
+"br_close",
 "br_close_tab",
 "br_day_ago",
+"br_delete",
 "br_dl_big",
 "br_dl_cors",
 "br_dl_done",
@@ -7907,11 +7910,11 @@
 "sec_scanning",
 "sec_title",
 "sec_transport",
+"seed_ideas_body",
+"seed_ideas_name",
 "surf_android",
 "surf_sim",
-"surf_web",
-"seed_ideas_body",
-"seed_ideas_name"
+"surf_web"
 ],
 "so": [
 "a_sec",

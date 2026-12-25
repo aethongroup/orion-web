@@ -930,7 +930,26 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
   if (!cel || !cel.packs) {
     fails.push('tools/english-identical-ceiling.json is missing or has no packs - the English-identical count has no ceiling, so a pack can claim a language while carrying English');
   } else {
+    /* THE ALLOWLIST IS THE DEFINITION, NOT A HOLE. A cell whose value is the English source is a gap
+       unless a person wrote down why that language keeps that word; tools/identical-allow.json is that
+       record, and it is the only place a new exception can come from. Reading it here means the number
+       this gate compares to the ceiling is the number of UNDECLARED English copies, per pack, which is
+       what a ceiling should measure: 24 cells were already declared there and were being counted anyway.
+       An entry with no written reason is refused rather than skipped, and the count of exempted cells is
+       printed on every run so an allowance is never silent. */
+    let allowId = {};
+    try {
+      const raw = JSON.parse(readFileSync(join(root, 'tools', 'identical-allow.json'), 'utf8'));
+      for (const [pair, reason] of Object.entries(raw)) {
+        if (pair.startsWith('_') || pair === 'note') continue;
+        if (typeof reason !== 'string' || reason.trim().length < 8) fails.push('tools/identical-allow.json: ' + pair + ' has no written reason - an exemption without a reason is a hole, and this gate will not honour it');
+        else allowId[pair] = reason.trim();
+      }
+    } catch (e) {
+      if (e.code !== 'ENOENT') fails.push('tools/identical-allow.json is unreadable (' + e.message + ') - the English-identical count would then count declared loans as gaps, or skip them without saying so');
+    }
     const perPack = {};
+    let exempted = 0;
     for (const fn of readdirSync(join(root, 'lang'))) {
       if (!fn.endsWith('.json') || fn === 'index.json' || fn === 'en.json') continue;
       const code = fn.slice(0, -5);
@@ -938,10 +957,23 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       let n = 0;
       for (const [k, v] of Object.entries(d)) {
         const e = en[k];
-        if (typeof v === 'string' && typeof e === 'string' && v.trim() && v.trim() === e.trim()) n++;
+        if (typeof v === 'string' && typeof e === 'string' && v.trim() && v.trim() === e.trim()) {
+          if (allowId[code + '::' + k]) { exempted++; continue; }
+          n++;
+        }
       }
       if (n) perPack[code] = n;
     }
+    /* An allowlist entry that no longer matches a cell is a stale decision: the cell was translated and
+       nobody took the entry out, or the key moved. Either way it must be named, not left to rot. */
+    const stale = [];
+    for (const pair of Object.keys(allowId)) {
+      const [code, k] = pair.split('::');
+      let d = null; try { d = JSON.parse(readFileSync(join(root, 'lang', code + '.json'), 'utf8')); } catch (e) { d = null; }
+      if (!d || !Object.prototype.hasOwnProperty.call(d, k)) stale.push(pair + ' (no such key)');
+      else if (typeof d[k] !== 'string' || !en[k] || d[k].trim() !== en[k].trim()) stale.push(pair + ' (no longer identical to English)');
+    }
+    for (const x of stale) fails.push('tools/identical-allow.json still exempts ' + x + ' - delete the entry, or the exemption outlives the reason it was written for');
     if ((process.env.ORBIT_EMIT_CEILINGS || process.env.ORION_EMIT_CEILINGS)) writeFileSync(join((process.env.ORBIT_EMIT_CEILINGS || process.env.ORION_EMIT_CEILINGS), 'english.json'), JSON.stringify(perPack, null, 1));
     for (const c of [...new Set([...Object.keys(perPack), ...Object.keys(cel.packs)])]) {
       const now = perPack[c] || 0, was = cel.packs[c] || 0;
@@ -950,7 +982,7 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
     }
     const total = Object.values(perPack).reduce((a, b) => a + b, 0);
     const worst = Object.entries(perPack).sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0] + ' ' + x[1]).join(', ');
-    console.log('check-tree: English-identical values ' + total + ' across ' + Object.keys(perPack).length + ' packs, at the ceiling of ' + Object.values(cel.packs).reduce((a, b) => a + b, 0) + ' (' + worst + ')');
+    console.log('check-tree: English-identical values ' + total + ' across ' + Object.keys(perPack).length + ' packs, at the ceiling of ' + Object.values(cel.packs).reduce((a, b) => a + b, 0) + ' (' + worst + '), with ' + exempted + ' declared loan' + (exempted === 1 ? '' : 's') + ' exempted by tools/identical-allow.json (' + Object.keys(allowId).length + ' entries, every one with a written reason)');
   }
 }
 

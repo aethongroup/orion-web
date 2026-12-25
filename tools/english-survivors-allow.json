@@ -508,6 +508,36 @@
    "token": "Start",
    "class": "loan",
    "reason": "Norwegian says \"Start fra\" for this control; \"start\" is the Norwegian verb and the English word at once, and the Norwegian one is what a reader expects"
+  },
+  {
+   "lang": "de",
+   "key": "br_downloads",
+   "token": "downloads",
+   "reason": "Downloads is the German word for the browser's download list and for the folder; tools/dir-labels-source.csv records it as a loanword and the ceiling note already counts de Downloads as one. The browser label takes the same word the pack uses for the folder rather than a coined noun."
+  },
+  {
+   "lang": "fy",
+   "key": "br_downloads",
+   "token": "downloads",
+   "reason": "Frisian keeps Downloads, as tools/dir-labels-source.csv records for the folder name; the browser label takes the pack's own word rather than a Frisian coinage nobody says."
+  },
+  {
+   "lang": "lb",
+   "key": "br_downloads",
+   "token": "downloads",
+   "reason": "Luxembourgish keeps Downloads, recorded as a loanword for the folder name in tools/dir-labels-source.csv; the browser label uses the same word."
+  },
+  {
+   "lang": "nl",
+   "key": "br_downloads",
+   "token": "downloads",
+   "reason": "Dutch keeps Downloads, recorded as a loanword for the folder name in tools/dir-labels-source.csv; the browser label uses the same word."
+  },
+  {
+   "lang": "haw",
+   "key": "br_home",
+   "token": "home",
+   "reason": "Hawaiian keeps Home for this action; the ceiling note records Home as a loanword in ceb, haw, it and tl, and the browser label takes that same word rather than a coinage."
   }
  ]
 }

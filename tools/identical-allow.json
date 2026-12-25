@@ -18,5 +18,10 @@
  "note": "English-identical values a person decided to keep. Key is \"locale::key\", value is the written reason. tools/lang_index.py refuses an entry with no reason, and prints how many it exempted on every run.",
  "ro::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
  "sv::ab_ver": "Version is the Swedish word; the spelling matches English and the cell is translated, not copied.",
- "tl::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun."
+ "tl::ab_build": "Build is the word this pack already uses for this label, and the standing decision is that Build stays the loanword where the pack already uses it rather than a coined noun.",
+ "de::br_downloads": "Downloads is the German word for the browser's download list and for the folder; tools/dir-labels-source.csv records it as a loanword and the ceiling note already counts de Downloads as one. The browser label takes the same word the pack uses for the folder rather than a coined noun.",
+ "fy::br_downloads": "Frisian keeps Downloads, as tools/dir-labels-source.csv records for the folder name; the browser label takes the pack's own word rather than a Frisian coinage nobody says.",
+ "lb::br_downloads": "Luxembourgish keeps Downloads, recorded as a loanword for the folder name in tools/dir-labels-source.csv; the browser label uses the same word.",
+ "nl::br_downloads": "Dutch keeps Downloads, recorded as a loanword for the folder name in tools/dir-labels-source.csv; the browser label uses the same word.",
+ "haw::br_home": "Hawaiian keeps Home for this action; the ceiling note records Home as a loanword in ceb, haw, it and tl, and the browser label takes that same word rather than a coinage."
 }

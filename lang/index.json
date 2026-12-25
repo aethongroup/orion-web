@@ -395,19 +395,19 @@
 "tot": 1257,
 "not_applicable": 56,
 "done": 1102,
-"translated": 1054,
+"translated": 1055,
 "pending": 99,
 "pending_total": 99,
 "explained": {
 "absent": 99,
 "value_not_translated": 0
 },
-"cognates": 48,
+"cognates": 47,
 "script": "latin",
 "blank": 0,
 "missing": 99,
 "placeholder_only": 0,
-"identical_allowlisted": 3,
+"identical_allowlisted": 4,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -665,19 +665,19 @@
 "tot": 1257,
 "not_applicable": 56,
 "done": 1102,
-"translated": 1007,
+"translated": 1008,
 "pending": 99,
 "pending_total": 99,
 "explained": {
 "absent": 99,
 "value_not_translated": 0
 },
-"cognates": 95,
+"cognates": 94,
 "script": "latin",
 "blank": 0,
 "missing": 99,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
+"identical_allowlisted": 1,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -815,19 +815,19 @@
 "tot": 1257,
 "not_applicable": 56,
 "done": 1102,
-"translated": 1022,
+"translated": 1023,
 "pending": 99,
 "pending_total": 99,
 "explained": {
 "absent": 99,
 "value_not_translated": 0
 },
-"cognates": 80,
+"cognates": 79,
 "script": "latin",
 "blank": 0,
 "missing": 99,
 "placeholder_only": 0,
-"identical_allowlisted": 0,
+"identical_allowlisted": 1,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1385,14 +1385,14 @@
 "tot": 1257,
 "not_applicable": 56,
 "done": 1102,
-"translated": 987,
+"translated": 988,
 "pending": 99,
 "pending_total": 99,
 "explained": {
 "absent": 99,
 "value_not_translated": 0
 },
-"cognates": 115,
+"cognates": 114,
 "script": "latin",
 "blank": 0,
 "missing": 99,
@@ -1415,19 +1415,19 @@
 "tot": 1257,
 "not_applicable": 56,
 "done": 1102,
-"translated": 998,
+"translated": 999,
 "pending": 99,
 "pending_total": 99,
 "explained": {
 "absent": 99,
 "value_not_translated": 0
 },
-"cognates": 104,
+"cognates": 103,
 "script": "latin",
 "blank": 0,
 "missing": 99,
 "placeholder_only": 0,
-"identical_allowlisted": 2,
+"identical_allowlisted": 3,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -1805,19 +1805,19 @@
 "tot": 1257,
 "not_applicable": 56,
 "done": 1102,
-"translated": 1001,
+"translated": 1002,
 "pending": 99,
 "pending_total": 99,
 "explained": {
 "absent": 99,
 "value_not_translated": 0
 },
-"cognates": 101,
+"cognates": 100,
 "script": "latin",
 "blank": 0,
 "missing": 99,
 "placeholder_only": 0,
-"identical_allowlisted": 2,
+"identical_allowlisted": 3,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -2250,22 +2250,22 @@
 }
 },
 "sn": {
-"pack_keys": 1107,
-"file_entries": 1108,
+"pack_keys": 1104,
+"file_entries": 1105,
 "tot": 1257,
 "not_applicable": 56,
-"done": 1102,
+"done": 1099,
 "translated": 813,
-"pending": 99,
-"pending_total": 99,
+"pending": 102,
+"pending_total": 102,
 "explained": {
-"absent": 99,
+"absent": 102,
 "value_not_translated": 0
 },
-"cognates": 289,
+"cognates": 286,
 "script": "latin",
 "blank": 0,
-"missing": 99,
+"missing": 102,
 "placeholder_only": 0,
 "identical_allowlisted": 0,
 "provenance": {

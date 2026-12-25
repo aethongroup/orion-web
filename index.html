@@ -8447,12 +8447,13 @@ function sysVolGet(){const s=SYS.sound;return (s&&typeof s.volume==='number')?s.
 function sysVolSet(v){const n=Math.round(+v);if(!(n>=0&&n<=100))return;sysWrite('sound','sound',{volume:n})}
 function sysBrightGet(){const b=SYS.bright;return (b&&typeof b.percent==='number')?b.percent:0}
 function sysBrightSet(v){const n=Math.round(+v);if(!(n>=0&&n<=100))return;sysWrite('bright','brightness',{percent:n})}
-function sysSinkLabel(){const s=SYS.sound;if(!s||s.unavailable)return t('s3_p_unavail');if(s.sink)return s.sink;const k=(s.sinks||[])[0];if(k)return k.description||k.name;return t('s3_p_unavail')}
+function sysLtr(x){return '\u2066'+x+'\u2069'}
+function sysSinkLabel(){const s=SYS.sound;if(!s||s.unavailable)return t('s3_p_unavail');if(s.sink)return sysLtr(s.sink);const k=(s.sinks||[])[0];if(k)return sysLtr(k.description||k.name);return t('s3_p_unavail')}
 function sysSrcLabel(){const s=SYS.sound;if(!s||s.unavailable)return t('s3_p_unavail');return s.source&&s.source!=='none'?s.source:t('s3_p_unavail')}
 rng('vol','disp','s3_vol','volume sound',sysVolGet,sysVolSet,0,100,1);SCTL[SCTL.length-1].dis=function(){return !(SYS.sound&&typeof SYS.sound.volume==='number')};
-function sysNetLabel(){const n=SYS.net;if(!n||n.unavailable)return t('s3_p_unavail');const up=(n.interfaces||[]).filter(i=>i.up).map(i=>i.name);const w=(n.wifi||[]).filter(x=>x.active).map(x=>x.ssid);if(!up.length&&!w.length)return t('s3_nonet');return (w.length?w.join(', ')+' · ':'')+up.join(', ')}
-function sysBattLabel(){const b=SYS.power;if(!b||b.unavailable)return t('s3_p_unavail');if(!b.present)return t('s3_nobatt');return (typeof b.level==='number'?b.level+'%':'')+(b.status?' · '+b.status:'')}
-function sysDiskLabel(){const d=SYS.disks;if(!d||d.unavailable)return t('s3_p_unavail');const m=(d.devices||[]).filter(x=>x.mountpoint);if(!m.length)return t('s3_p_unavail');const root=m.find(x=>x.mountpoint==='/')||m[0];return root.name+' '+root.size+(m.length>1?' · '+m.length:'');}
+function sysNetLabel(){const n=SYS.net;if(!n||n.unavailable)return t('s3_p_unavail');const up=(n.interfaces||[]).filter(i=>i.up).map(i=>i.name);const w=(n.wifi||[]).filter(x=>x.active).map(x=>x.ssid);if(!up.length&&!w.length)return t('s3_nonet');return sysLtr((w.length?w.join(', ')+' · ':'')+up.join(', '))}
+function sysBattLabel(){const b=SYS.power;if(!b||b.unavailable)return t('s3_p_unavail');if(!b.present)return t('s3_nobatt');return sysLtr((typeof b.level==='number'?b.level+'%':'')+(b.status?' · '+b.status:''))}
+function sysDiskLabel(){const d=SYS.disks;if(!d||d.unavailable)return t('s3_p_unavail');const m=(d.devices||[]).filter(x=>x.mountpoint);if(!m.length)return t('s3_p_unavail');const root=m.find(x=>x.mountpoint==='/')||m[0];return sysLtr(root.name+' '+root.size+(m.length>1?' · '+m.length:''));}
 SCTL.push({id:'sink',cat:'disp',k:'s3_out',kw:'output device speaker sink',type:'info',val:sysSinkLabel});
 SCTL.push({id:'net0',cat:'sys',k:'m_net',kw:'network interface wifi connection',type:'info',val:sysNetLabel});
 SCTL.push({id:'batt0',cat:'sys',k:'m_batt',kw:'battery power level',type:'info',val:sysBattLabel});

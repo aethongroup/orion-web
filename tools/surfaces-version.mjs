@@ -26,6 +26,7 @@
  *   const block = surfaces({ root, web: { version, build, stamp, updated } });
  */
 import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readAndroidFields } from './android-fields.mjs';
 import { join } from 'node:path';
 
 export const ANDROID_FILE = 'android-build.json';
@@ -68,12 +69,10 @@ function androidSurface(root) {
   let j;
   try { j = JSON.parse(readFileSync(path, 'utf8')); }
   catch (e) { return { ...base, status: 'could-not-read', reason: ANDROID_FILE + ' is not readable JSON' }; }
-  /* TWO NAMES FOR TWO FACTS, AND NOTHING JOINED THEM. The Android cut (aethon-desktop's orion-android.yml) writes
-     "built_at" and "release_tag"; this reader looked for "date"/"built" and "release"/"tag". So the live row read
-     0.6.36 with release null and date null while the file carried both facts under other names - the same shape as
-     a guard nothing calls. The reader accepts either spelling; the cut keeps writing its own. */
-  const version = str(j.version), build = str(j.build || j.buildId);
-  const date = str(j.date || j.built || j.built_at);
+  /* The names each fact may be written under live in tools/android-fields.mjs, with a test that either
+     spelling reads the same. The cut writes built_at and release_tag; this reader asks that module. */
+  const f = readAndroidFields(j);
+  const version = f.version, build = f.build, date = f.date;
   if (!build) {
     return { ...base, status: 'could-not-read',
              reason: ANDROID_FILE + ' carries no build id, so its version names no bytes and cannot be checked' };
@@ -87,7 +86,7 @@ function androidSurface(root) {
      release and no date, and the live page published "0.6.36 / release null / date null" - a download that goes
      nowhere. The file still appears, with the reason, because an absent row reads as "there is no Android build"
      and that is a different lie. */
-  const release = str(j.release || j.tag || j.release_tag);
+  const release = f.release;
   if (!release || !date) {
     const missing = [!release ? 'no release' : null, !date ? 'no date' : null].filter(Boolean).join(' and ');
     return { ...base, status: 'could-not-read',

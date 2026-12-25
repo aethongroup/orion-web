@@ -5603,6 +5603,27 @@ function buildHomeGrid(){
    with the floating bar: 94x4 at 1003,663, the rail's reserve and the old 14px band) and the only way
    to re-place it destroyed the list. This writes the box and nothing else, so it is safe to call on
    every dock measure, and calling it twice in a row produces the same box. */
+/* THE DOCK IS PLACED FROM THE SCREEN, like the grid. A position that only exists in a stylesheet
+   left the dock at the bottom while data-pos said 'top' (measured 2026-12-25: pos=top, dock at
+   y 816-886, and the grid was then placed below it at 910 on a 900px screen). So the position is
+   applied here as a box, and clamped inside the viewport whatever it asked for. */
+function placeDock(){
+ var dk=document.getElementById('mdock');if(!dk)return null;
+ var pos=document.documentElement.dataset.pos;
+ var bar=document.getElementById('tbar');
+ var vh=innerHeight;
+ if(pos==='top'){
+  var bt=bar?bar.getBoundingClientRect().bottom:0;
+  dk.style.bottom='auto';dk.style.top=Math.round(bt+10)+'px';
+ }else if(pos==='bottom'){dk.style.top='auto';dk.style.bottom='10px';}
+ else if(pos==='centre'){dk.style.top='auto';dk.style.bottom='26px';}
+ else{dk.style.top='';dk.style.bottom='';}
+ var r=dk.getBoundingClientRect();
+ if(r.height&&r.bottom>vh-4){dk.style.top=Math.max(4,Math.round(vh-4-r.height))+'px';dk.style.bottom='auto';}
+ r=dk.getBoundingClientRect();
+ if(r.height&&r.top<4){dk.style.top='4px';dk.style.bottom='auto';}
+ return dk.getBoundingClientRect();
+}
 function placeHomeGrid(){var d=document.getElementById('desktop'),g=document.getElementById('homegrid');if(!d||!g)return;
 
    var bar=document.getElementById('tbar');
@@ -5614,6 +5635,7 @@ function placeHomeGrid(){var d=document.getElementById('desktop'),g=document.get
        lower of the two measured edges. Measured, not derived: the dock's height comes from its skin and
        its top from the strip, so only its own box knows where it ends. */
     var dk=document.getElementById('mdock');
+    placeDock();
     var edge=br.bottom;
     var dkr=dk?dk.getBoundingClientRect():null;
     /* A FLOATING DOCK OWNS THE CORNER IT SITS IN, whatever data-pos says. At 390 data-pos reads 'centre'
@@ -5633,7 +5655,19 @@ function placeHomeGrid(){var d=document.getElementById('desktop'),g=document.get
        466, which is the rail's bottom plus 24. The grid already clears a rail sideways through
        --railw/--railwr, so its top has to stay under the strip. Same rail test as shellMeasureBar. */
     var rail=!!(dkr&&dkr.height>dkr.width+8);
-    if(dkr&&!rail&&(document.documentElement.dataset.pos==='top'||cluster)){edge=Math.max(edge,dkr.bottom)}
+    /* A DOCK THAT IS ABOVE THE GRID IS THE ONLY ONE THAT MOVES ITS TOP. The old rule took any dock
+       while data-pos said 'top', so a dock that had stayed at the bottom pushed the grid to its
+       bottom edge and off the screen (measured 2026-12-25 at three sizes: first icon at y 910 on a
+       900px viewport). Measured, not assumed: the dock counts as above only if its own box ends in
+       the top half of the screen. */
+    if(dkr&&!rail&&dkr.bottom<innerHeight*0.5){edge=Math.max(edge,dkr.bottom)}
+    /* the bottom band is the dock's height plus the gap it keeps from the edge, measured after it
+       was placed - and the grid is capped there, so no position can put a row under the dock or
+       past the bottom of the screen */
+    var dockRect=dk?dk.getBoundingClientRect():null;
+    var reserve=(dockRect&&dockRect.top>innerHeight*0.5)?(innerHeight-dockRect.top+12):12;
+    g.style.maxHeight=Math.max(80,Math.round(innerHeight-edge-reserve))+'px';
+    g.style.overflowY='auto';
     if(innerWidth>560){
      g.style.top=Math.round(edge-dr.top+24)+'px';
      /* the widget column is anchored to the right edge and its left edge moves with the window, so the

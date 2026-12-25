@@ -1,13 +1,6 @@
 {
  "stamps": [
   {
-   "n": 667,
-   "build": "0c33f93497c9",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-18T10:50:02.014Z"
-  },
-  {
    "n": 668,
    "build": "3fe5a9d7de04",
    "by": "local",
@@ -1593,6 +1586,14 @@
    "evidence": "deployment caf7d0c8-caad-48e9-acd0-32025037d56d from run 51792425684 at commit 7e816e9af4da, read from the host",
    "at": "2026-12-25T13:28:25.353Z",
    "proved_at": "2026-12-25T13:44:14.710Z"
+  },
+  {
+   "n": 866,
+   "build": "458b2fa5ec30",
+   "version": "0.6.42",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-25T16:41:16.650Z"
   }
  ]
 }

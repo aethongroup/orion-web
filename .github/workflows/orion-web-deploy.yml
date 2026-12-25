@@ -83,6 +83,12 @@ on:
       - '.github/**'
       - '**/*.md'
       - 'requirements.txt'
+      # THE HEADER ABOVE HAS SAID "the gates and release scripts in tools/" SINCE THE FILTER LANDED, AND THIS
+      # LIST DID NOT CARRY IT. Measured 2026-12-25: a commit that touched only
+      # tools/brand-terms-parity-runner.mjs (ae666d65) started a deploy, and a deploy re-stamps the page - so a
+      # change no page reads moved the version a second time for one page change. A comment that names a rule
+      # the config does not implement is the same defect as a check that grades its own inputs.
+      - 'tools/**'
   workflow_dispatch:
     inputs:
       note:

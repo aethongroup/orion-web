@@ -933,6 +933,8 @@
   "s3_name": "authored",
   "s3_nclear": "authored",
   "s3_night": "authored",
+  "s3_nobatt": "authored",
+  "s3_nonet": "authored",
   "s3_off": "authored",
   "s3_open": "authored",
   "s3_out": "authored",

@@ -40,7 +40,7 @@ const arg = (name, dflt) => {
    own cases ran the live audit instead: it went red on a new anonymous deployment and three later steps reported
    failures that said nothing about the instrument. A case step that can quietly become the audit is worse than no
    case step, because the run still looks like it checked something. */
-const KNOWN_FLAGS = new Set(['--content-type', '--history', '--json', '--project', '--self-test', '--write-baseline']);
+const KNOWN_FLAGS = new Set(['--content-type', '--deployments', '--history', '--json', '--project', '--self-test', '--write-baseline']);
 const unknownFlags = args.filter((a) => a.startsWith('--') && !KNOWN_FLAGS.has(a));
 if (unknownFlags.length) {
   console.error(`audit-deployments: unknown flag(s): ${unknownFlags.join(', ')}. This script knows ${[...KNOWN_FLAGS].join(', ')}.`);
@@ -89,6 +89,24 @@ if (args.includes('--self-test')) {
     { bl: { projects: blX.projects, explained: { p: [{ id: 'other' }] } }, project: 'p', wantNew: true }]);
 
   let bad = 0;
+  /* THE DEPLOYMENT LIST IS THE THING THAT ANSWERS "WHO WROTE IT", SO IT IS PROVED HERE TOO. These are direct
+     assertions rather than table rows: the table below judges a deployment record with judgeNewest(), and these
+     ask about the line this audit prints and the read it makes. */
+  const expect = (cond, name) => {
+    if (!cond) { bad++; console.error(`self-test FAILED: ${name}`); }
+    else console.log(`self-test ok: ${name}`);
+  };
+  const anon = deploymentLine({ id: 'dde7a089', created_on: '2026-12-24T20:25:01Z', deployment_trigger: { type: 'ad_hoc', metadata: {} } });
+  expect(/commit=NONE/.test(anon), 'a deployment with no commit prints NONE rather than an empty field');
+  expect(/who=-/.test(anon), 'a deployment whose record names no author prints - rather than a guess');
+  const named = deploymentLine({ id: 'abc', created_on: '2026-12-25T00:00:00Z', author: 'someone@example.com', deployment_trigger: { type: 'ad_hoc', metadata: { branch: 'main', commit_hash: 'f'.repeat(40), commit_dirty: true, commit_message: 'a commit' } } });
+  expect(/who=someone@example\.com/.test(named), 'a deployment that names its author prints it');
+  expect(/dirty=yes/.test(named), 'a dirty upload says so');
+  const unreadable = await deploymentList('p', { getImpl: async () => { throw new Error('HTTP 403'); }, account: 'acct' });
+  expect(unreadable.ok === false && /403/.test(unreadable.why), 'a deployment list that cannot be read is not a pass');
+  const readList = await deploymentList('p', { getImpl: async () => [{ id: 'x' }], account: 'acct' });
+  expect(readList.ok === true && readList.rows.length === 1, 'a deployment list that reads comes back as rows');
+
   for (const [name, r, want, nw] of cases) {
     if (nw) {
       const got = isNewUnexplained(nw.bl, nw.project, r);
@@ -302,6 +320,54 @@ for (let i = 0; i < catchAll.length; i += 8) {
   }));
 }
 
+/* One deployment, as a line a person can act on. Every field here comes from the record; a field the record
+   does not carry is printed as '-' and never guessed. */
+export function deploymentLine(d) {
+  const meta = (d.deployment_trigger && d.deployment_trigger.metadata) || {};
+  const commit = (meta.commit_hash || '').trim();
+  const who = d.author || d.creator || (meta.author) || (d.source && d.source.name) || null;
+  return [
+    d.id || '?',
+    d.created_on || '?',
+    'trigger=' + ((d.deployment_trigger && d.deployment_trigger.type) || '-'),
+    'branch=' + (meta.branch || '-'),
+    'commit=' + (commit ? commit.slice(0, 12) : 'NONE'),
+    'dirty=' + (meta.commit_dirty ? 'yes' : 'no'),
+    'who=' + (who || '-'),
+    'msg=' + JSON.stringify(String(meta.commit_message || '').split('\n')[0].slice(0, 80)),
+  ].join(' ');
+}
+
+/* The project's own deployment list, or a reason it could not be read. */
+export async function deploymentList(project, { getImpl = get, account = ACCOUNT } = {}) {
+  try {
+    const res = await getImpl(`/accounts/${account}/pages/projects/${encodeURIComponent(project)}/deployments?per_page=10`);
+    const rows = Array.isArray(res) ? res : (res && res.deployments) || [];
+    if (!Array.isArray(rows)) return { ok: false, why: 'the deployments response carries no list' };
+    return { ok: true, rows };
+  } catch (e) {
+    return { ok: false, why: e.message };
+  }
+}
+
+/* ON DEMAND: name a project and get its deployment list, without waiting for it to be the thing that is new and
+   unexplained. This is the read the 2026-12-25 question needed - "what is deploying alhayat-room" - and answering
+   it took a run list and an inference; here it is one call. */
+const wantDeployments = (() => {
+  const i = args.indexOf('--deployments');
+  return i >= 0 ? args[i + 1] : null;
+})();
+if (wantDeployments) {
+  const list = await deploymentList(wantDeployments);
+  if (!list.ok) {
+    console.log(`deployments for ${wantDeployments}: COULD-NOT-RUN - ${list.why}`);
+    process.exit(3);
+  }
+  console.log(`deployments for ${wantDeployments} (newest ${list.rows.length}):`);
+  for (const d of list.rows) console.log('  ' + deploymentLine(d));
+  process.exit(0);
+}
+
 if (args.includes('--json')) {
   console.log(JSON.stringify({ account: ACCOUNT, projects: rows, catch_all: { probed, answers_200: catchAll.map((r) => r.project).sort(), redirects: redirecting.map((r) => r.project).sort(), json_at_version_json: jsonOk.sort(), html_at_version_json: opaque.sort() } }, null, 1));
 } else {
@@ -333,6 +399,32 @@ if (args.includes('--json')) {
     if (catchAll.length) {
       console.log(`catch-all, probeable: ${jsonOk.length} of ${catchAll.length} answer /version.json with JSON, so a file missing there still reads as missing: ${jsonOk.sort().join(', ') || 'none'}`);
       console.log(`catch-all, opaque: ${opaque.length} of ${catchAll.length} answer /version.json with HTML too, so no probe can tell a served file from a missing one: ${opaque.sort().join(', ') || 'none'}`);
+    }
+  }
+  /* WHO WROTE IT, FROM THE DEPLOYMENT RECORDS THEMSELVES.
+   *
+   * Measured 2026-12-25: the alarm named `alhayat` (dde7a089-966e-4697-9fba-2488958bf706 at
+   * 2026-12-24T20:25:01Z) and the question the next person asked was "who deployed that" - which this audit
+   * could not answer, because it printed the newest deployment only. The run list could be read, but that is a
+   * scoped answer: it says what the WORKFLOWS deployed, not what the project received. So when something is new
+   * and unexplained, the project's own deployment list is printed beside it - id, time, trigger type, branch,
+   * commit, message, and the deployment's own source/author when the record carries one - from the same
+   * credential this audit already holds. Then "nothing was deployed outside the workflow" is measured instead of
+   * inferred.
+   *
+   * A list that cannot be read says so and is not a pass: an audit that prints nothing here would read as
+   * "nothing to see", which is the defect it exists to avoid.
+   */
+  if (fresh.length) {
+    console.log('');
+    for (const r of fresh) {
+      const list = await deploymentList(r.project);
+      if (!list.ok) {
+        console.log(`deployments for ${r.project}: COULD-NOT-RUN - ${list.why}. Nothing is claimed about who deployed it.`);
+        continue;
+      }
+      console.log(`deployments for ${r.project} (newest ${list.rows.length}):`);
+      for (const d of list.rows) console.log('  ' + deploymentLine(d));
     }
   }
   if (fresh.length) {

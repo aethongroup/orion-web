@@ -142,9 +142,9 @@
 "default": "machine",
 "origin": {
 "english-copy": 53,
-"authored": 11,
-"machine": 963,
-"agent": 80
+"authored": 10,
+"machine": 962,
+"agent": 82
 },
 "reviewed_person": 0
 }
@@ -323,8 +323,8 @@
 "origin": {
 "english-copy": 67,
 "authored": 11,
-"machine": 956,
-"agent": 84
+"machine": 954,
+"agent": 86
 },
 "reviewed_person": 0
 }
@@ -383,8 +383,8 @@
 "origin": {
 "english-copy": 94,
 "authored": 11,
-"machine": 930,
-"agent": 83
+"machine": 929,
+"agent": 84
 },
 "reviewed_person": 0
 }

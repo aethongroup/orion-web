@@ -44,6 +44,30 @@ const PAGES = ['index.html', 'boot.html', 'opening.html', 'motion.html'];
 // moved the URL one line up into a variable. That is the same fail-open shape this file exists for.
 const URL_LITERAL = /['"`]([^'"`\s]+)['"`]/g;
 
+/* A LITERAL THAT ENDS AT A SLASH AND IS CONCATENATED NAMES A DIRECTORY, NOT AN ENDPOINT.
+ *
+ * Measured 2026-12-25 on run 51816242494: index.html builds the host's paths as fetch('/api/'+(path||what)),
+ * so the quoted literal is '/api/'. This check read it as the endpoint '/api', asked for functions/api/.js,
+ * found nothing and reded the page - while functions/api/[[path]].js was sitting there serving every path
+ * under /api/. A prefix followed by a concatenation is a directory, and the question a directory asks is
+ * whether this tree holds ANY handler that can serve a path under it.
+ *
+ * Only a catch-all can: functions/api/probe.js serves /api/probe and cannot answer /api/anything-else, so a
+ * directory holding one named handler is still a red for a page that appends a path to it. [[path]] and
+ * [...path] are the two shapes Pages treats as a catch-all under a directory.
+ */
+function directoryHandler(apiDir) {
+  const dir = path.join(ROOT, 'functions', apiDir.replace(/^\/+/, '').replace(/\/+$/, ''));
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return null;
+  // [[path]] is a catch-all that also matches the directory itself; [...path] is a catch-all that needs at
+  // least one segment. Either answers a path the page appends. A named handler beside them does not.
+  const CATCH_ALL = /^(\[\[[^\]]+\]\]|\[\.\.\.[^\]]+\])\.js$/;
+  for (const name of fs.readdirSync(dir).sort()) {
+    if (CATCH_ALL.test(name)) return path.join(dir, name);
+  }
+  return null;
+}
+
 function handlerFor(apiPath) {
   const clean = apiPath.split('?')[0].replace(/\/+$/, '');
   const rel = clean.replace(/^\/+/, '');            // api/apps
@@ -55,6 +79,7 @@ function handlerFor(apiPath) {
 }
 
 const seen = new Map();      // apiPath -> [files that call it]
+const prefixes = new Map();  // apiDir  -> [files that append a path to it]
 const elsewhere = [];
 let read = 0;
 
@@ -80,6 +105,17 @@ for (const page of PAGES) {
       continue;
     }
     if (!url.startsWith('/api')) continue;
+    // A directory prefix: the literal ends at a slash and the source continues with a concatenation, or it
+    // is a template whose variable is still inside the literal. Both name a path the page builds at runtime.
+    const after = text.slice(m.index + m[0].length);
+    const concatenated = url.endsWith('/') && /^\s*\+/.test(after);
+    const templated = /^\/api\//.test(url) && url.includes('${');
+    if (concatenated || templated) {
+      const dir = url.split('${')[0].replace(/\/+$/, '') || '/api';
+      if (!prefixes.has(dir)) prefixes.set(dir, []);
+      prefixes.get(dir).push(page);
+      continue;
+    }
     if (!seen.has(url)) seen.set(url, []);
     seen.get(url).push(page);
   }
@@ -92,7 +128,18 @@ if (read === 0) {
 
 for (const e of elsewhere) console.log(`  elsewhere: ${e} (another project's handler, not required here)`);
 
-let missing = 0, byHost = 0, byHandler = 0;
+let missing = 0, byHost = 0, byHandler = 0, byDirectory = 0;
+for (const [apiDir, pages] of [...prefixes].sort()) {
+  const handler = directoryHandler(apiDir);
+  if (handler) {
+    byDirectory++;
+    console.log(`  ok   ${apiDir}/ + a path <- ${path.relative(ROOT, handler)} (called from ${pages.join(', ')}): the page appends a path to this directory, and that handler answers any path under it`);
+  } else {
+    missing++;
+    console.log(`  MISSING ${apiDir}/ + a path (called from ${pages.join(', ')}): the page appends a path to this directory and no handler under functions${apiDir}/ can answer one - there is no [[path]] or [...path] catch-all there, so the deploy would answer every path under it with the 404 document`);
+  }
+}
+
 for (const [apiPath, pages] of [...seen].sort()) {
   const handler = handlerFor(apiPath);
   const hostPath = HOST_PATHS[apiPath.split('?')[0].replace(/\/+$/, '')];
@@ -110,7 +157,7 @@ for (const [apiPath, pages] of [...seen].sort()) {
   }
 }
 
-if (seen.size === 0) {
+if (seen.size === 0 && prefixes.size === 0) {
   console.log('  no relative /api path is called by any deployed page');
 }
 if (process.argv.includes('--self-test')) {
@@ -132,12 +179,36 @@ if (process.argv.includes('--self-test')) {
   let noPages;
   try { execFileSync(process.execPath, [path.join(ROOT, 'tools/check-api-handlers.mjs')], { cwd: blank, stdio: 'pipe' }); noPages = 0; }
   catch (e) { noPages = e.status; }
+  /* THE DIRECTORY CASE, IN BOTH DIRECTIONS, AND ONE CASE THAT KEEPS THE RULE FROM BEING A BLANKET PASS.
+     A page that appends a path to '/api/' is served by a catch-all under functions/api/ and by nothing else,
+     so a directory holding one named handler must still be a red - otherwise this fix would let a page build
+     paths nothing answers, which is the defect the file exists for. */
+  const concat = (html, files) => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'apih-dir-'));
+    fs.writeFileSync(path.join(d, 'index.html'), html);
+    for (const [rel, body] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(d, rel)), { recursive: true });
+      fs.writeFileSync(path.join(d, rel), body);
+    }
+    try { execFileSync(process.execPath, [path.join(ROOT, 'tools/check-api-handlers.mjs')], { cwd: d, stdio: 'pipe' }); return 0; }
+    catch (e) { return e.status; }
+  };
+  const APPENDS = "<script>function sysRead(what,path){return fetch('/api/'+(path||what),{cache:'no-store'})}</script>";
+  const CATCH_ALL = 'export function onRequest(){return new Response("{}")}';
+  const NAMED = 'export function onRequest(){return new Response("{}")}';
+  const dirServed = concat(APPENDS, { 'functions/api/[[path]].js': CATCH_ALL });
+  const dirBare = concat(APPENDS, {});
+  const dirNamedOnly = concat(APPENDS, { 'functions/api/probe.js': NAMED });
+  // And a page that calls one specific endpoint is still refused when only the directory is served.
+  const namedMissing = concat("<script>fetch('/api/apps',{method:'POST'})</script>", { 'functions/api/[[path]].js': CATCH_ALL });
   console.log(`  self-test: page with no handler -> ${red} (want 1); with the handler -> ${green} (want 0); no pages at all -> ${noPages} (want 3)`);
-  process.exit(red === 1 && green === 0 && noPages === 3 ? 0 : 1);
+  console.log(`  self-test: '/api/' + a path with a catch-all -> ${dirServed} (want 0); the same page with no functions/api -> ${dirBare} (want 1); with only a named handler there -> ${dirNamedOnly} (want 1); a specific endpoint against only a catch-all -> ${namedMissing} (want 1)`);
+  const good = red === 1 && green === 0 && noPages === 3 && dirServed === 0 && dirBare === 1 && dirNamedOnly === 1 && namedMissing === 1;
+  process.exit(good ? 0 : 1);
 }
 
 if (missing) {
   console.log(`FAIL: ${missing} API path(s) called by the page have no handler in this tree. Write the handler, or point the call at the project that serves it.`);
   process.exit(1);
 }
-console.log(`PASS: every relative API path the pages call (${seen.size}) is accounted for - ${byHandler} by a handler in this tree, ${byHost} by the installed host`);
+console.log(`PASS: every relative API path the pages call (${seen.size + prefixes.size}) is accounted for - ${byHandler} by a handler in this tree, ${byDirectory} by a directory handler, ${byHost} by the installed host`);

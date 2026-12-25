@@ -63,13 +63,36 @@ if (at >= 0) {
 
 const url = `https://raw.githubusercontent.com/aethongroup/aethon-desktop/${ref}/${SHARED_PATH}`;
 
+/* THREE ATTEMPTS, BECAUSE ONE 503 IS NOT A DISAGREEMENT. Measured 2026-12-25 on run 51779578431: the
+ * raw.githubusercontent fetch answered 503, the runner said "COULD NOT RUN ... HTTP 503" and exited 3, and
+ * the job went red on a step that had measured nothing. The step is right to be red - a could-not-run must
+ * not pass - but it should not be reachable from a single transient answer. Three tries, a short backoff
+ * between them, and the last error is what the sentence carries. A 404 still stops on the first try: a
+ * missing file will not appear on a retry. */
+const ATTEMPTS = 3;
+const BACKOFF_MS = [500, 1500];
 let source;
-try {
-  const res = await fetch(url, { signal: AbortSignal.timeout(TAKEN) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  source = await res.text();
-} catch (e) {
-  console.log(`COULD NOT RUN: could not fetch the shared check from aethon-desktop@${ref}: ${e.message}`);
+let lastError = '';
+for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(TAKEN) });
+    if (!res.ok) {
+      lastError = `HTTP ${res.status}`;
+      if (res.status === 404) break;
+      throw new Error(lastError);
+    }
+    source = await res.text();
+    if (attempt > 1) console.log(`the shared check answered on attempt ${attempt} of ${ATTEMPTS}`);
+    break;
+  } catch (e) {
+    lastError = e.message || String(e);
+    if (attempt === ATTEMPTS) break;
+    console.log(`fetch of aethon-desktop@${ref} attempt ${attempt}/${ATTEMPTS} failed (${lastError}); retrying`);
+    await new Promise((r) => setTimeout(r, BACKOFF_MS[attempt - 1] ?? 1500));
+  }
+}
+if (source === undefined) {
+  console.log(`COULD NOT RUN: could not fetch the shared check from aethon-desktop@${ref} after ${ATTEMPTS} attempt(s): ${lastError}`);
   process.exit(3);
 }
 if (!/^#!|^import |^const /m.test(source)) {

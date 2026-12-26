@@ -89,7 +89,16 @@ if (argv.includes('--self-test')) {
   process.exit(failed ? 1 : 0);
 }
 
-const version = JSON.parse(fs.readFileSync(VERSION_JSON, 'utf8')).version;
+/* THE NUMBER COMPARED HERE IS THE PRODUCT'S, NOT THE WEB BUILD'S. version.json carries both: `version`
+   is the web build's number, which the stamp moves on every deploy, and `product.version` is the newest
+   published installer, resolved from these same feeds by tools/resolve-product-version.mjs. Comparing the
+   web number to an installer was the drift this file exists to catch, and it could never pass. */
+const doc = JSON.parse(fs.readFileSync(VERSION_JSON, 'utf8'));
+const version = (doc.product && doc.product.version) || doc.version;
+if (!doc.product || !doc.product.version) {
+  console.log('COULD-NOT-RUN: version.json carries no product.version, so there is no resolved product number to compare against the feeds - run node tools/resolve-product-version.mjs');
+  process.exit(3);
+}
 const { behind, unread } = await judge(version, PLATFORMS, fetchFeed, headUrl);
 for (const u of unread) console.log('COULD-NOT-RUN: ' + u);
 for (const b of behind) console.log('FAIL: ' + b);

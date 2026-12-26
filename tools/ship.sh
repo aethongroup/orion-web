@@ -322,6 +322,12 @@ python3 tools/provenance.py --lang-dir lang --index lang/index.json \
 # it that has no origin fails the ship above, and it is rewritten only when a cell in it gets recorded, which
 # the ship then commits with the stamp.
 node tools/files-list.mjs
+# THE PRODUCT'S NUMBER IS READ, NOT DECIDED. version.json's `version` is this web build's number and the stamp
+# moves it on every deploy; the installers have their own numbers and their own feed. This writes
+# version.json's `product` block from those feeds so the page carries a number a person can actually download,
+# and leaves `version` alone because the stamp and orion-desktop.yml both derive from it. Idempotent: when the
+# numbers have not moved it writes nothing, so the writers check above stays honest.
+node tools/resolve-product-version.mjs
 fi
 
 # THE WRITERS MUST AGREE WITH THE REPOSITORY. Measured 2026-12-24, two deploys in a row: tools/provenance.py

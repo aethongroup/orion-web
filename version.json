@@ -1,47 +1,68 @@
 {
- "version": "0.6.62",
- "build": "a91017ce0250",
- "notes": [
-  {
-   "en": "The home screen is the app list now: eight apps, and each one opens. The dock keeps the four you use most, so the same five no longer appear twice. Long names wrap onto a second line instead of shrinking, so every label is one size.",
-   "ar": "الشاشة الرئيسية صارت قائمة التطبيقات: ثمانية تطبيقات، وكل واحد منها يفتح. ويحتفظ الشريط السفلي بالأربعة الأكثر استخدامًا، فلم تبقَ الخمسة نفسها مكرّرة. والأسماء الطويلة تنزل إلى سطر ثانٍ بدل أن تصغر، فصار حجم كل اسم واحدًا."
-  }
- ],
- "exe": {
-  "version": "0.6.42",
-  "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.42/ORION-0.6.42-x64.exe"
- },
- "indexSha256": "81a4822d2f4a45d0aa9fbd50b5c60d02809c4721ee3a97a84c2b00f8c30696bb",
- "indexBytes": 1974684,
- "stamp": "orion-web-v887",
- "buildDigest": "a91017ce0250",
- "updated": "2026-12-26T14:48:24.968Z",
- "surfaces": [
-  {
-   "surface": "web",
-   "version": "0.6.62",
-   "build": "a91017ce0250",
-   "stamp": "orion-web-v887",
-   "updated": "2026-12-26T14:48:24.968Z",
-   "source": "derived from this build",
-   "status": "read"
+  "version": "0.6.62",
+  "build": "a91017ce0250",
+  "notes": [
+    {
+      "en": "The home screen is the app list now: eight apps, and each one opens. The dock keeps the four you use most, so the same five no longer appear twice. Long names wrap onto a second line instead of shrinking, so every label is one size.",
+      "ar": "الشاشة الرئيسية صارت قائمة التطبيقات: ثمانية تطبيقات، وكل واحد منها يفتح. ويحتفظ الشريط السفلي بالأربعة الأكثر استخدامًا، فلم تبقَ الخمسة نفسها مكرّرة. والأسماء الطويلة تنزل إلى سطر ثانٍ بدل أن تصغر، فصار حجم كل اسم واحدًا."
+    }
+  ],
+  "exe": {
+    "version": "0.6.42",
+    "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.42/ORION-0.6.42-x64.exe"
   },
-  {
-   "surface": "simulator",
-   "version": "0.6.42",
-   "build": null,
-   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.42/ORION-0.6.42-x64.exe",
-   "source": "version.json exe.version (aethon-desktop release)",
-   "status": "read"
-  },
-  {
-   "surface": "android",
-   "source": "android-build.json",
-   "version": "0.6.37",
-   "build": "5ff188b375e1",
-   "date": "2026-12-25T11:24:07Z",
-   "release": "orion-android-v0.6.37",
-   "status": "read"
+  "indexSha256": "81a4822d2f4a45d0aa9fbd50b5c60d02809c4721ee3a97a84c2b00f8c30696bb",
+  "indexBytes": 1974684,
+  "stamp": "orion-web-v887",
+  "buildDigest": "a91017ce0250",
+  "updated": "2026-12-26T14:48:24.968Z",
+  "surfaces": [
+    {
+      "surface": "web",
+      "version": "0.6.62",
+      "build": "a91017ce0250",
+      "stamp": "orion-web-v887",
+      "updated": "2026-12-26T14:48:24.968Z",
+      "source": "derived from this build",
+      "status": "read"
+    },
+    {
+      "surface": "simulator",
+      "version": "0.6.42",
+      "build": null,
+      "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.42/ORION-0.6.42-x64.exe",
+      "source": "version.json exe.version (aethon-desktop release)",
+      "status": "read"
+    },
+    {
+      "surface": "android",
+      "source": "android-build.json",
+      "version": "0.6.37",
+      "build": "5ff188b375e1",
+      "date": "2026-12-25T11:24:07Z",
+      "release": "orion-android-v0.6.37",
+      "status": "read"
+    }
+  ],
+  "product": {
+    "version": "0.6.42",
+    "resolved_at": "2026-12-26T14:53:49.104Z",
+    "sources": {
+      "windows": {
+        "version": "0.6.42",
+        "tag": "orion-desktop-v0.6.42",
+        "file": "ORION-0.6.42-x64.exe"
+      },
+      "linux": {
+        "version": "0.6.42",
+        "tag": "orion-desktop-v0.6.42",
+        "file": "ORION-0.6.42-x86_64.AppImage"
+      },
+      "android": {
+        "version": "0.6.37",
+        "tag": "orion-android-v0.6.37",
+        "file": "ORION-Android-0.6.37-release.apk"
+      }
+    }
   }
- ]
 }

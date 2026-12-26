@@ -215,6 +215,13 @@ SHIPLOG=${ORBIT_SHIP_LOG:-${ORION_SHIP_LOG:-/tmp/orion-ship-$(date -u +%Y%m%dT%H
 beat() {
   printf '{"pid":%s,"step":"%s","at":"%s","log":"%s","head":"%s"}\n' \
     "$$" "$1" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$SHIPLOG" "$SHIP_HEAD" > "$HEARTBEAT" 2>/dev/null || true
+  # AND INTO THE JOB SUMMARY, WHILE THE SHIP IS STILL RUNNING. A run in progress has no log a reader can
+  # fetch - GitHub answers BlobNotFound until the job ends - so on 2026-12-26 three ships were invisible
+  # while they were the only thing worth watching. The summary is written as each phase begins, so the
+  # phase a ship died in (or is stuck in) can be read from the run page without the log.
+  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+    printf '<!-- ship-phase -->**ship phase:** %s at %s\n\n' "$1" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+  fi
 }
 if [ "${ORBIT_SHIP_DETACHED:-0}" != "1" ]; then
   : > "$SHIPLOG"
@@ -789,10 +796,30 @@ UPLOAD_COMMIT=$(git rev-parse HEAD)
 UPLOAD_MANIFEST="${RUNNER_TEMP:-/tmp}/orion-upload-manifest.txt"
 node tools/verify-live.mjs --write-manifest "$UPLOAD_MANIFEST"
 test -s "$UPLOAD_MANIFEST" || { echo "ship: the upload manifest was not written to $UPLOAD_MANIFEST, so the proof that follows would have nothing to compare against - refusing to upload" >&2; exit 1; }
+# THE UPLOAD IS THE ONE COMMAND IN THIS SCRIPT WITH NO CEILING OF ITS OWN, AND IT IS WHERE THREE SHIPS HUNG.
+# 2026-12-26: runs 51951138585, 51952971036 and 51953605637 each sat inside this step past the 600s the live
+# proof allows, the host never changed, and none of them wrote a line saying why - because wrangler was still
+# running. npx can also spend unbounded time fetching the package before it starts. So the upload is bounded
+# and its timeout is a could-not-run with a sentence, not a silence: 124 is the fleet's timeout code, and the
+# bytes are not claimed to have reached the host because the command was stopped before it said so.
+UPLOAD_TIMEOUT_SECONDS=${UPLOAD_TIMEOUT_SECONDS:-900}
+OUT=""
+_urc=0
 if [ "$COMMIT_DIRTY" = "1" ]; then
-  OUT=$(npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" --commit-dirty=true 2>&1)
+  OUT=$(timeout "$UPLOAD_TIMEOUT_SECONDS" npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" --commit-dirty=true 2>&1) || _urc=$?
 else
-  OUT=$(npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" 2>&1)
+  OUT=$(timeout "$UPLOAD_TIMEOUT_SECONDS" npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" 2>&1) || _urc=$?
+fi
+if [ "$_urc" = "124" ]; then
+  printf '%s\n' "$OUT" | tail -4 >&2
+  echo "COULD-NOT-RUN: the upload did not finish within ${UPLOAD_TIMEOUT_SECONDS}s, so wrangler was stopped and nothing here says what reached the host. This is not a failed deploy and not a pass." >&2
+  beat "could-not-run: the upload hit its ${UPLOAD_TIMEOUT_SECONDS}s ceiling"
+  exit 3
+elif [ "$_urc" != "0" ]; then
+  printf '%s\n' "$OUT" | tail -4 >&2
+  echo "ship: wrangler exited $_urc, so the upload did not complete" >&2
+  beat "failed: the upload exited $_urc"
+  exit "$_urc"
 fi
 printf '%s\n' "$OUT" | tail -4
 DEPLOY=$(printf '%s\n' "$OUT" | grep -o 'https://[a-z0-9]*\.orion-2t5\.pages\.dev' | tail -1)

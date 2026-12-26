@@ -480,6 +480,11 @@ jobs:
       - name: Ship - gates, upload, live proof, deployment record, tag, push
         id: ship
         if: steps.guard.outputs.skip != 'true'
+        # A SHIP THAT CANNOT TIME OUT IS NOT A SHIP. Three runs on 2026-12-26 sat inside this step past the
+        # 600s its live proof allows - 51951138585, 51952971036 and 51953605637 - and the job's own 45-minute
+        # ceiling was the only thing that would ever have ended them. The step now ends itself well inside
+        # that, so a hang becomes a red a reader can see rather than a run that sits there.
+        timeout-minutes: 25
         shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}

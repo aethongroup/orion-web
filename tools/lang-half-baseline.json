@@ -62,7 +62,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "no": [
    "fs_missing",
@@ -142,7 +143,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "fy": [
    "gfx_fallback_note",
@@ -162,7 +164,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "lt": [
    "fs_missing",
@@ -198,7 +201,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "haw": [
    "fs_missing",
@@ -222,7 +226,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "vi": [
    "fs_missing",
@@ -243,7 +248,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "da": [
    "prog_no_registry",
@@ -330,7 +336,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "xh": [
    "fs_missing",
@@ -352,7 +359,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "hr": [
    "prog_no_registry",
@@ -453,7 +461,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "it": [
    "fs_missing",
@@ -514,7 +523,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "la": [
    "fs_missing",
@@ -537,7 +547,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "ro": [
    "fs_missing",
@@ -579,7 +590,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "sk": [
    "fs_missing",
@@ -621,7 +633,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "ca": [
    "prog_no_registry",
@@ -741,7 +754,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "mg": [
    "fs_missing",
@@ -765,7 +779,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "tr": [
    "fs_missing",
@@ -907,7 +922,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "et": [
    "prog_no_registry",
@@ -984,7 +1000,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "id": [
    "gfx_fallback_note",
@@ -1064,7 +1081,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "rw": [
    "fs_missing",
@@ -1086,7 +1104,8 @@
    "s3_p_state_d",
    "s3_p_turbline_d",
    "s3_p_unread",
-   "ab_sub"
+   "ab_sub",
+   "ab_boot_host"
   ],
   "uz": [
    "fs_missing",

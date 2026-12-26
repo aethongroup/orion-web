@@ -28,8 +28,18 @@ const has = (n) => argv.includes('--' + n);
 
 /* The asset families a product's own downloads are named with, and the families that belong to somebody
    else in the same repository. Derived from the product's own name, never typed per call site. */
+/* THE NAME, NOT WHATEVER `product` HAPPENS TO BE. Measured 2026-12-26 on run 52004764020: version.json
+   carries `product` as the whole resolved document (version, resolved_at, sources...), so
+   String(product).replace(...) built the pattern "^objectObject[-_.]" and every real asset failed its own
+   family test - the page's exe and the Simulator row were both refused, and the finding printed the object
+   instead of a product name. A field that may be a string or a document is read for its name, and the name is
+   what the finding prints. */
+const productName = (product) => (typeof product === 'string' && product)
+  || (product && typeof product === 'object' && (product.name || product.label || product.id))
+  || 'ORION';
 const PRODUCT_TOKENS = (product) => ({
-  own: new RegExp('^' + String(product).replace(/[^A-Za-z0-9]/g, '') + '[-_.]', 'i'),
+  name: productName(product),
+  own: new RegExp('^' + String(productName(product)).replace(/[^A-Za-z0-9]/g, '') + '[-_.]', 'i'),
   foreign: [/Simulator/i, /^LUCID/i, /^CORTEX/i, /^FORGE/i, /^PRISM/i, /^REDLINE/i, /^EON/i, /^IDENT/i]
 });
 
@@ -44,7 +54,7 @@ const assetOf = (url) => (String(url || '').split('/').pop() || '');
 
 function check(doc, newest = {}) {
   const fails = [], warns = [];
-  const product = doc.product || 'ORION';
+  const product = productName(doc.product);
   const tok = PRODUCT_TOKENS(product);
   const version = String(doc.version || '');
   if (!version) fails.push('version.json carries no version, so nothing here can agree with anything');
@@ -121,6 +131,12 @@ if (has('self-test')) {
   // And the wound from tonight, from the other side: the android row names a build whose release is still a draft.
   const r5 = check({ version: '0.6.23', exe: { version: '0.6.22', url: 'https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.22/ORION-0.6.22-x64.exe' }, surfaces: [{ surface: 'android', version: '0.6.22', url: 'https://github.com/aethongroup/aethon-desktop/releases/download/orion-android-v0.6.22/ORION-Android-0.6.22-release.apk' }] }, { desktop: '0.6.22', android: '0.6.9' });
   if (!r5.fails.some((f) => /android: says 0\.6\.22 while the newest published release is 0\.6\.9/.test(f))) failures.push('a surface ahead of its published release was not refused: ' + JSON.stringify(r5.fails));
+  /* PLANTED: THE SHAPE THAT WAS LIVE TONIGHT. version.json names `product` as the whole resolved document, and
+     the family pattern was built from it, so every real asset was refused and the message printed the object.
+     This case fails if productName stops reading a document for its name. */
+  const r6 = check({ version: '0.6.42', product: { version: '0.6.42', resolved_at: '2026-12-26T14:53:49.104Z', sources: {} }, exe: { version: '0.6.42', url: 'https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.42/ORION-0.6.42-x64.exe' }, surfaces: [] }, { desktop: '0.6.42' });
+  if (r6.fails.length) failures.push('a document whose `product` is the resolved document refused its own asset: ' + JSON.stringify(r6.fails));
+  if (!/ORION/.test(productName({ version: '0.6.42' }))) failures.push('a document product fell back to something other than the product name: ' + productName({ version: '0.6.42' }));
   if (failures.length) { for (const f of failures) console.error('FAIL self-test: ' + f); process.exit(1); }
   console.log('check-version-surfaces self-test: the Simulator behind the button is refused as another product, a surface behind OR ahead of its newest published release is refused, a page where every surface agrees passes, and a page whose own build number is ahead of every published surface is clean');
   process.exit(0);

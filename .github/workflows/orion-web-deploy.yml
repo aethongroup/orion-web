@@ -477,6 +477,68 @@ jobs:
           echo "commit: $(git rev-parse HEAD)"
           DIRTY=$(git status --porcelain)
           if [ -z "$DIRTY" ]; then echo "clean: every file here is the commit's"; else echo "not the commit:"; printf '%s\n' "$DIRTY"; fi
+      # THE WRITERS BELONG IN THE BUILD, BEFORE THE COMMIT THE SHIP GRADES.
+      #
+      # tools/ship.sh runs four writers before it grades the tree, and refuses when their output is not in the
+      # commit: "commit the bytes the ship writes and ship again". That refusal is right and it stays - on
+      # 2026-12-26 it caught exactly the defect it was written for, a ship that would have graded a tree no
+      # commit could match. What it left was no path forward inside CI: the writers' output had to be produced
+      # by a person on a clone, so every ORBIT deploy after a lane added a site file refused, and everything
+      # already landed - 0006, the language cells, both index.html fixes - sat unshipped on main.
+      #
+      # So the build runs the writers and commits what they write, before the ship grades. Three constraints:
+      #   - the commit names every path it carries, in the message and in the log, so a writer that starts
+      #     emitting something different shows up as a changed file rather than hiding inside a stamp;
+      #   - the writers run a SECOND time on the committed tree and must produce nothing, which is what makes
+      #     "same inputs, same bytes" a fact instead of a hope: a writer that is not deterministic would
+      #     otherwise commit on every run and the ship would never settle;
+      #   - a failure anywhere is exit 3 with the writer named, never a ship that proceeds on a half-written
+      #     tree.
+      - name: The writers' output, in the commit the ship grades
+        id: writers
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'ORBIT'
+          git config user.email 'dev@aethongroup.example'
+          if ! sh tools/prepare-site-commit.sh; then
+            echo "COULD-NOT-RUN: the writers' own command failed, so this tree is part-written and the ship has nothing to grade. The writer that failed is named above."
+            exit 3
+          fi
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "writers: the commit already carries their output, so the ship grades this commit"
+            exit 0
+          fi
+          git status --porcelain | sed 's/^/writers moved: /'
+          : > /tmp/writers-msg.txt
+          {
+            echo "the writers' output, committed before the ship grades the tree"
+            echo
+            echo "tools/prepare-site-commit.sh ran the four writers in the ship's order (lang/index.json, lang"
+            echo "provenance, files.txt and the manifest, then the build stamp) and these paths moved:"
+            echo
+            git status --porcelain | sed 's/^/  /'
+            echo
+            echo "The ship refuses a tree whose writers' output is not in the commit, because it would be"
+            echo "grading a tree no commit can match. This commit is that output, produced by the build rather"
+            echo "than by a person on a clone."
+          } > /tmp/writers-msg.txt
+          git add -u
+          git status --porcelain | awk '$1=="??"{print $2}' | while IFS= read -r f; do [ -n "$f" ] && git add -- "$f"; done
+          git commit -q -F /tmp/writers-msg.txt
+          echo "writers: committed $(git rev-parse HEAD)"
+          # THE SECOND RUN IS THE DETERMINISM PROOF. Same tree, same writers, nothing may move.
+          if ! sh tools/prepare-site-commit.sh; then
+            echo "COULD-NOT-RUN: the writers failed on the committed tree, so whether they are deterministic was not measured"
+            exit 3
+          fi
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "REFUSED: the writers moved files again on the tree they had just written, so they are not deterministic and a commit would be produced on every run. Nothing is pushed and nothing ships."
+            git status --porcelain | sed 's/^/writers moved again: /'
+            exit 1
+          fi
+          git push origin HEAD:main
+          echo "writers: pushed $(git rev-parse HEAD); the ship below grades this commit"
       - name: Ship - gates, upload, live proof, deployment record, tag, push
         id: ship
         if: steps.guard.outputs.skip != 'true'

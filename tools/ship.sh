@@ -361,6 +361,23 @@ python3 tools/lang_index.py --check || { echo "ship: lang/index.json does not de
 # stale copy is a report quoting the wrong tree. It runs here, after the manifest, because the manifest
 # is the last writer of a copy.
 node tools/check-build-id.mjs
+# A POINTER IS ONLY MEANINGFUL IF EVERY DOOR BEHIND IT OPENS. version.json names the ORBIT this page is,
+# and the installers are separate releases served by the per-platform feed. Measured on 2026-12-26: the page
+# said 0.6.58 while windows and linux were 0.6.42 and android 0.6.37, and it had run ahead twice in one day
+# with no cut in between. The page is the version owner - orion-desktop.yml resolves a desktop cut's version
+# from it - so a page naming a version with no installer behind it hands the next cut a number nobody
+# published. It exits 3 when a feed cannot be read, because "could not check" is the state that let this
+# through twice.
+#
+# REPORTING, NOT BLOCKING, UNTIL THE NUMBER IS HONEST - main's ruling, 2026-12-26. Armed as a gate it fails
+# on all three platforms today (the page's 0.6.62 against installers at 0.6.42 and 0.6.37) and would freeze
+# the host at a version that has no installers either: a rule that can only be satisfied by three cuts it is
+# simultaneously blocking is a deadlock, and a deadlock gets routed around by the first person who needs to
+# ship. The cause is that version.json's `version` is the web build's number while the installers have their
+# own; the fix is to make it the product's number, resolved from the per-platform feeds. Until that lands
+# this prints what it measured and the ship carries on, and its first green run will be the one that means
+# something.
+if node tools/check-installer-parity.mjs; then :; else _parity=$?; echo "::warning::installer parity: the page's version and the installers disagree (exit $_parity) - reported, not blocking, until version.json carries the product's number rather than the web build's"; fi
 node tools/gen-walls.mjs --check
 node tools/check-tree.mjs
 # every flag this ship, or a workflow, passes to a script under tools/ must be a flag that script lists. A script

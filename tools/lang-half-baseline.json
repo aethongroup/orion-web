@@ -42,8 +42,6 @@
    "s3_p_unread"
   ],
   "sm": [
-   "ab_boot_host",
-   "ab_sub",
    "fs_missing",
    "gfx_fallback_note",
    "lng_prov_agent",
@@ -124,8 +122,6 @@
    "s3_p_unread"
   ],
   "ny": [
-   "ab_boot_host",
-   "ab_sub",
    "fs_missing",
    "gfx_fallback_note",
    "lng_prov_agent",
@@ -165,8 +161,7 @@
    "s3_p_prof_d",
    "s3_p_state_d",
    "s3_p_turbline_d",
-   "s3_p_unread",
-   "ab_sub"
+   "s3_p_unread"
   ],
   "lt": [
    "fs_missing",
@@ -201,12 +196,9 @@
    "s3_p_prof_d",
    "s3_p_state_d",
    "s3_p_turbline_d",
-   "s3_p_unread",
-   "ab_sub"
+   "s3_p_unread"
   ],
   "haw": [
-   "ab_boot_host",
-   "ab_sub",
    "fs_missing",
    "lng_prov_agent",
    "md_open_hint",
@@ -248,8 +240,7 @@
    "s3_p_prof_d",
    "s3_p_state_d",
    "s3_p_turbline_d",
-   "s3_p_unread",
-   "ab_sub"
+   "s3_p_unread"
   ],
   "da": [
    "prog_no_registry",
@@ -316,7 +307,6 @@
    "s3_p_unread"
   ],
   "so": [
-   "ab_sub",
    "fs_missing",
    "gfx_fallback_note",
    "lng_prov_agent",
@@ -340,7 +330,6 @@
    "s3_p_unread"
   ],
   "xh": [
-   "ab_sub",
    "fs_missing",
    "lng_prov_agent",
    "md_open_hint",
@@ -460,8 +449,7 @@
    "s3_p_prof_d",
    "s3_p_state_d",
    "s3_p_turbline_d",
-   "s3_p_unread",
-   "ab_sub"
+   "s3_p_unread"
   ],
   "it": [
    "fs_missing",
@@ -503,7 +491,6 @@
    "s3_p_unread"
   ],
   "yo": [
-   "ab_sub",
    "fs_missing",
    "gfx_fallback_note",
    "lng_prov_agent",
@@ -545,8 +532,7 @@
    "s3_p_prof_d",
    "s3_p_state_d",
    "s3_p_turbline_d",
-   "s3_p_unread",
-   "ab_sub"
+   "s3_p_unread"
   ],
   "ro": [
    "fs_missing",
@@ -569,8 +555,6 @@
    "s3_p_unread"
   ],
   "sn": [
-   "ab_boot_host",
-   "ab_sub",
    "fs_missing",
    "gfx_fallback_note",
    "lng_prov_agent",
@@ -631,8 +615,7 @@
    "s3_p_prof_d",
    "s3_p_state_d",
    "s3_p_turbline_d",
-   "s3_p_unread",
-   "ab_sub"
+   "s3_p_unread"
   ],
   "ca": [
    "prog_no_registry",
@@ -751,11 +734,9 @@
    "s3_p_prof_d",
    "s3_p_state_d",
    "s3_p_turbline_d",
-   "s3_p_unread",
-   "ab_sub"
+   "s3_p_unread"
   ],
   "mg": [
-   "ab_sub",
    "fs_missing",
    "gfx_fallback_note",
    "lng_prov_agent",
@@ -902,7 +883,6 @@
    "s3_p_unread"
   ],
   "ha": [
-   "ab_sub",
    "lng_prov_agent",
    "prog_no_registry",
    "s3_accent_d",
@@ -978,7 +958,6 @@
    "s3_p_unread"
   ],
   "zu": [
-   "ab_sub",
    "fs_missing",
    "lng_prov_agent",
    "md_open_hint",
@@ -1056,7 +1035,6 @@
    "s3_p_unread"
   ],
   "ig": [
-   "ab_sub",
    "fs_missing",
    "gfx_fallback_note",
    "lng_prov_agent",
@@ -1082,8 +1060,6 @@
    "s3_p_unread"
   ],
   "rw": [
-   "ab_boot_host",
-   "ab_sub",
    "fs_missing",
    "gfx_fallback_note",
    "lng_prov_agent",
@@ -1133,71 +1109,50 @@
    "s3_snapmake_d"
   ],
   "am": [
-   "ab_sub",
    "lng_prov_agent"
   ],
   "gu": [
-   "ab_sub"
   ],
   "km": [
-   "ab_sub"
   ],
   "kn": [
-   "ab_sub"
   ],
   "ku": [
-   "ab_sub",
    "lng_prov_agent"
   ],
   "ky": [
-   "ab_sub"
   ],
   "lo": [
-   "ab_sub"
   ],
   "ml": [
-   "ab_sub"
   ],
   "mn": [
-   "ab_sub",
    "lng_prov_agent"
   ],
   "mr": [
-   "ab_sub"
   ],
   "my": [
-   "ab_sub"
   ],
   "ne": [
-   "ab_sub",
    "lng_prov_agent"
   ],
   "pa": [
-   "ab_sub"
   ],
   "ps": [
-   "ab_sub"
   ],
   "sd": [
-   "ab_sub"
   ],
   "si": [
-   "ab_sub"
   ],
   "ta": [
-   "ab_sub"
   ],
   "te": [
-   "ab_sub"
   ],
   "tg": [
-   "ab_sub"
   ],
   "th": [
-   "ab_sub"
   ],
   "yi": [
-   "ab_sub"
   ]
  },
  "allowHalf": {

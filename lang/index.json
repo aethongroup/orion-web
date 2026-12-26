@@ -30,22 +30,22 @@
 }
 },
 "am": {
-"pack_keys": 1167,
-"file_entries": 1168,
+"pack_keys": 1166,
+"file_entries": 1167,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1160,
-"translated": 1160,
-"pending": 60,
-"pending_total": 60,
+"done": 1159,
+"translated": 1159,
+"pending": 61,
+"pending_total": 61,
 "explained": {
-"absent": 58,
+"absent": 59,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 58,
+"missing": 59,
 "placeholder_only": 0,
 "identical_allowlisted": 49,
 "provenance": {
@@ -210,22 +210,22 @@
 }
 },
 "bs": {
-"pack_keys": 1211,
-"file_entries": 1212,
+"pack_keys": 1210,
+"file_entries": 1211,
 "tot": 1276,
 "not_applicable": 42,
-"done": 1206,
-"translated": 1135,
-"pending": 28,
-"pending_total": 28,
+"done": 1205,
+"translated": 1134,
+"pending": 29,
+"pending_total": 29,
 "explained": {
-"absent": 28,
+"absent": 29,
 "value_not_translated": 0
 },
 "cognates": 71,
 "script": "latin",
 "blank": 0,
-"missing": 28,
+"missing": 29,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -270,22 +270,22 @@
 }
 },
 "ceb": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1110,
+"file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 907,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 906,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 114,
+"absent": 115,
 "value_not_translated": 0
 },
 "cognates": 199,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 115,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -660,22 +660,22 @@
 }
 },
 "fy": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1110,
+"file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1012,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 1011,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 114,
+"absent": 115,
 "value_not_translated": 0
 },
 "cognates": 94,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 115,
 "placeholder_only": 0,
 "identical_allowlisted": 2,
 "provenance": {
@@ -750,22 +750,22 @@
 }
 },
 "gu": {
-"pack_keys": 1112,
-"file_entries": 1113,
+"pack_keys": 1111,
+"file_entries": 1112,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 1105,
-"pending": 115,
-"pending_total": 115,
+"done": 1104,
+"translated": 1104,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 113,
+"absent": 114,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 113,
+"missing": 114,
 "placeholder_only": 0,
 "identical_allowlisted": 46,
 "provenance": {
@@ -780,22 +780,22 @@
 }
 },
 "ha": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1110,
+"file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1032,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 1031,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 114,
+"absent": 115,
 "value_not_translated": 0
 },
 "cognates": 74,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 115,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -810,22 +810,22 @@
 }
 },
 "haw": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1109,
+"file_entries": 1110,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1025,
-"pending": 114,
-"pending_total": 114,
+"done": 1104,
+"translated": 1024,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 114,
+"absent": 116,
 "value_not_translated": 0
 },
-"cognates": 81,
+"cognates": 80,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 116,
 "placeholder_only": 0,
 "identical_allowlisted": 2,
 "provenance": {
@@ -930,22 +930,22 @@
 }
 },
 "ht": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1110,
+"file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1040,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 1039,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 114,
+"absent": 115,
 "value_not_translated": 0
 },
 "cognates": 66,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 115,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -1050,22 +1050,22 @@
 }
 },
 "ig": {
-"pack_keys": 1174,
-"file_entries": 1175,
+"pack_keys": 1173,
+"file_entries": 1174,
 "tot": 1276,
 "not_applicable": 70,
-"done": 1169,
-"translated": 1090,
-"pending": 37,
-"pending_total": 37,
+"done": 1168,
+"translated": 1089,
+"pending": 38,
+"pending_total": 38,
 "explained": {
-"absent": 37,
+"absent": 38,
 "value_not_translated": 0
 },
 "cognates": 79,
 "script": "latin",
 "blank": 0,
-"missing": 37,
+"missing": 38,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -1230,22 +1230,22 @@
 }
 },
 "km": {
-"pack_keys": 1159,
-"file_entries": 1160,
+"pack_keys": 1158,
+"file_entries": 1159,
 "tot": 1276,
 "not_applicable": 70,
-"done": 1152,
-"translated": 1152,
-"pending": 54,
-"pending_total": 54,
+"done": 1151,
+"translated": 1151,
+"pending": 55,
+"pending_total": 55,
 "explained": {
-"absent": 52,
+"absent": 53,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 52,
+"missing": 53,
 "placeholder_only": 0,
 "identical_allowlisted": 52,
 "provenance": {
@@ -1260,22 +1260,22 @@
 }
 },
 "kn": {
-"pack_keys": 1112,
-"file_entries": 1113,
+"pack_keys": 1111,
+"file_entries": 1112,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 1105,
-"pending": 115,
-"pending_total": 115,
+"done": 1104,
+"translated": 1104,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 113,
+"absent": 114,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 113,
+"missing": 114,
 "placeholder_only": 0,
 "identical_allowlisted": 49,
 "provenance": {
@@ -1320,22 +1320,22 @@
 }
 },
 "ku": {
-"pack_keys": 1110,
-"file_entries": 1111,
+"pack_keys": 1109,
+"file_entries": 1110,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1102,
-"translated": 1102,
-"pending": 118,
-"pending_total": 118,
+"done": 1101,
+"translated": 1101,
+"pending": 119,
+"pending_total": 119,
 "explained": {
-"absent": 115,
+"absent": 116,
 "value_not_translated": 3
 },
 "cognates": 0,
 "script": "latin",
 "blank": 0,
-"missing": 115,
+"missing": 116,
 "placeholder_only": 0,
 "identical_allowlisted": 62,
 "provenance": {
@@ -1350,22 +1350,22 @@
 }
 },
 "ky": {
-"pack_keys": 1112,
-"file_entries": 1113,
+"pack_keys": 1111,
+"file_entries": 1112,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 1105,
-"pending": 115,
-"pending_total": 115,
+"done": 1104,
+"translated": 1104,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 113,
+"absent": 114,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 113,
+"missing": 114,
 "placeholder_only": 0,
 "identical_allowlisted": 51,
 "provenance": {
@@ -1380,22 +1380,22 @@
 }
 },
 "la": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1110,
+"file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 992,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 991,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 114,
+"absent": 115,
 "value_not_translated": 0
 },
 "cognates": 114,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 115,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -1440,22 +1440,22 @@
 }
 },
 "lo": {
-"pack_keys": 1155,
-"file_entries": 1156,
+"pack_keys": 1154,
+"file_entries": 1155,
 "tot": 1276,
 "not_applicable": 70,
-"done": 1148,
-"translated": 1148,
-"pending": 58,
-"pending_total": 58,
+"done": 1147,
+"translated": 1147,
+"pending": 59,
+"pending_total": 59,
 "explained": {
-"absent": 56,
+"absent": 57,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 56,
+"missing": 57,
 "placeholder_only": 0,
 "identical_allowlisted": 53,
 "provenance": {
@@ -1530,22 +1530,22 @@
 }
 },
 "mg": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1110,
+"file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1029,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 1028,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 114,
+"absent": 115,
 "value_not_translated": 0
 },
 "cognates": 77,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 115,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -1590,66 +1590,6 @@
 }
 },
 "ml": {
-"pack_keys": 1113,
-"file_entries": 1114,
-"tot": 1276,
-"not_applicable": 56,
-"done": 1106,
-"translated": 1106,
-"pending": 114,
-"pending_total": 114,
-"explained": {
-"absent": 112,
-"value_not_translated": 2
-},
-"cognates": 0,
-"script": "other",
-"blank": 0,
-"missing": 112,
-"placeholder_only": 0,
-"identical_allowlisted": 47,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 57,
-"authored": 11,
-"machine": 964,
-"agent": 81
-},
-"reviewed_person": 0
-}
-},
-"mn": {
-"pack_keys": 1112,
-"file_entries": 1113,
-"tot": 1276,
-"not_applicable": 56,
-"done": 1104,
-"translated": 1104,
-"pending": 116,
-"pending_total": 116,
-"explained": {
-"absent": 113,
-"value_not_translated": 3
-},
-"cognates": 0,
-"script": "other",
-"blank": 0,
-"missing": 113,
-"placeholder_only": 0,
-"identical_allowlisted": 51,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 63,
-"authored": 11,
-"machine": 956,
-"agent": 82
-},
-"reviewed_person": 0
-}
-},
-"mr": {
 "pack_keys": 1112,
 "file_entries": 1113,
 "tot": 1276,
@@ -1666,6 +1606,66 @@
 "script": "other",
 "blank": 0,
 "missing": 113,
+"placeholder_only": 0,
+"identical_allowlisted": 47,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 57,
+"authored": 11,
+"machine": 964,
+"agent": 81
+},
+"reviewed_person": 0
+}
+},
+"mn": {
+"pack_keys": 1111,
+"file_entries": 1112,
+"tot": 1276,
+"not_applicable": 56,
+"done": 1103,
+"translated": 1103,
+"pending": 117,
+"pending_total": 117,
+"explained": {
+"absent": 114,
+"value_not_translated": 3
+},
+"cognates": 0,
+"script": "other",
+"blank": 0,
+"missing": 114,
+"placeholder_only": 0,
+"identical_allowlisted": 51,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 63,
+"authored": 11,
+"machine": 956,
+"agent": 82
+},
+"reviewed_person": 0
+}
+},
+"mr": {
+"pack_keys": 1111,
+"file_entries": 1112,
+"tot": 1276,
+"not_applicable": 56,
+"done": 1104,
+"translated": 1104,
+"pending": 116,
+"pending_total": 116,
+"explained": {
+"absent": 114,
+"value_not_translated": 2
+},
+"cognates": 0,
+"script": "other",
+"blank": 0,
+"missing": 114,
 "placeholder_only": 0,
 "identical_allowlisted": 49,
 "provenance": {
@@ -1740,22 +1740,22 @@
 }
 },
 "my": {
-"pack_keys": 1150,
-"file_entries": 1151,
+"pack_keys": 1149,
+"file_entries": 1150,
 "tot": 1276,
 "not_applicable": 70,
-"done": 1142,
-"translated": 1142,
-"pending": 64,
-"pending_total": 64,
+"done": 1141,
+"translated": 1141,
+"pending": 65,
+"pending_total": 65,
 "explained": {
-"absent": 61,
+"absent": 62,
 "value_not_translated": 3
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 61,
+"missing": 62,
 "placeholder_only": 1,
 "identical_allowlisted": 146,
 "provenance": {
@@ -1770,22 +1770,22 @@
 }
 },
 "ne": {
-"pack_keys": 1113,
-"file_entries": 1114,
+"pack_keys": 1112,
+"file_entries": 1113,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1106,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 1105,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 112,
+"absent": 113,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 112,
+"missing": 113,
 "placeholder_only": 0,
 "identical_allowlisted": 50,
 "provenance": {
@@ -1860,22 +1860,22 @@
 }
 },
 "ny": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1109,
+"file_entries": 1110,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1017,
-"pending": 114,
-"pending_total": 114,
+"done": 1104,
+"translated": 1016,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 114,
+"absent": 116,
 "value_not_translated": 0
 },
-"cognates": 89,
+"cognates": 88,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 116,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -1890,22 +1890,22 @@
 }
 },
 "pa": {
-"pack_keys": 1112,
-"file_entries": 1113,
+"pack_keys": 1111,
+"file_entries": 1112,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 1105,
-"pending": 115,
-"pending_total": 115,
+"done": 1104,
+"translated": 1104,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 113,
+"absent": 114,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 113,
+"missing": 114,
 "placeholder_only": 0,
 "identical_allowlisted": 47,
 "provenance": {
@@ -1950,22 +1950,22 @@
 }
 },
 "ps": {
-"pack_keys": 1112,
-"file_entries": 1113,
+"pack_keys": 1111,
+"file_entries": 1112,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 1105,
-"pending": 115,
-"pending_total": 115,
+"done": 1104,
+"translated": 1104,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 113,
+"absent": 114,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 113,
+"missing": 114,
 "placeholder_only": 0,
 "identical_allowlisted": 47,
 "provenance": {
@@ -2070,22 +2070,22 @@
 }
 },
 "rw": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1109,
+"file_entries": 1110,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1041,
-"pending": 114,
-"pending_total": 114,
+"done": 1104,
+"translated": 1040,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 114,
+"absent": 116,
 "value_not_translated": 0
 },
-"cognates": 65,
+"cognates": 64,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 116,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2100,6 +2100,36 @@
 }
 },
 "sd": {
+"pack_keys": 1110,
+"file_entries": 1111,
+"tot": 1276,
+"not_applicable": 56,
+"done": 1103,
+"translated": 1103,
+"pending": 117,
+"pending_total": 117,
+"explained": {
+"absent": 115,
+"value_not_translated": 2
+},
+"cognates": 0,
+"script": "other",
+"blank": 0,
+"missing": 115,
+"placeholder_only": 0,
+"identical_allowlisted": 52,
+"provenance": {
+"default": "machine",
+"origin": {
+"english-copy": 61,
+"authored": 11,
+"machine": 958,
+"agent": 81
+},
+"reviewed_person": 0
+}
+},
+"si": {
 "pack_keys": 1111,
 "file_entries": 1112,
 "tot": 1276,
@@ -2116,36 +2146,6 @@
 "script": "other",
 "blank": 0,
 "missing": 114,
-"placeholder_only": 0,
-"identical_allowlisted": 52,
-"provenance": {
-"default": "machine",
-"origin": {
-"english-copy": 61,
-"authored": 11,
-"machine": 958,
-"agent": 81
-},
-"reviewed_person": 0
-}
-},
-"si": {
-"pack_keys": 1112,
-"file_entries": 1113,
-"tot": 1276,
-"not_applicable": 56,
-"done": 1105,
-"translated": 1105,
-"pending": 115,
-"pending_total": 115,
-"explained": {
-"absent": 113,
-"value_not_translated": 2
-},
-"cognates": 0,
-"script": "other",
-"blank": 0,
-"missing": 113,
 "placeholder_only": 0,
 "identical_allowlisted": 49,
 "provenance": {
@@ -2220,22 +2220,22 @@
 }
 },
 "sm": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1109,
+"file_entries": 1110,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1017,
-"pending": 114,
-"pending_total": 114,
+"done": 1104,
+"translated": 1016,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 114,
+"absent": 116,
 "value_not_translated": 0
 },
-"cognates": 89,
+"cognates": 88,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 116,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2250,22 +2250,22 @@
 }
 },
 "sn": {
-"pack_keys": 1108,
-"file_entries": 1109,
+"pack_keys": 1106,
+"file_entries": 1107,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1103,
-"translated": 815,
-"pending": 117,
-"pending_total": 117,
+"done": 1101,
+"translated": 814,
+"pending": 119,
+"pending_total": 119,
 "explained": {
-"absent": 117,
+"absent": 119,
 "value_not_translated": 0
 },
-"cognates": 288,
+"cognates": 287,
 "script": "latin",
 "blank": 0,
-"missing": 117,
+"missing": 119,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2280,22 +2280,22 @@
 }
 },
 "so": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1110,
+"file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1025,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 1024,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 114,
+"absent": 115,
 "value_not_translated": 0
 },
 "cognates": 81,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 115,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2430,22 +2430,22 @@
 }
 },
 "ta": {
-"pack_keys": 1123,
-"file_entries": 1124,
+"pack_keys": 1122,
+"file_entries": 1123,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1116,
-"translated": 1116,
-"pending": 104,
-"pending_total": 104,
+"done": 1115,
+"translated": 1115,
+"pending": 105,
+"pending_total": 105,
 "explained": {
-"absent": 102,
+"absent": 103,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 102,
+"missing": 103,
 "placeholder_only": 0,
 "identical_allowlisted": 48,
 "provenance": {
@@ -2460,22 +2460,22 @@
 }
 },
 "te": {
-"pack_keys": 1112,
-"file_entries": 1113,
+"pack_keys": 1111,
+"file_entries": 1112,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 1105,
-"pending": 115,
-"pending_total": 115,
+"done": 1104,
+"translated": 1104,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 113,
+"absent": 114,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 113,
+"missing": 114,
 "placeholder_only": 0,
 "identical_allowlisted": 46,
 "provenance": {
@@ -2490,22 +2490,22 @@
 }
 },
 "tg": {
-"pack_keys": 1112,
-"file_entries": 1113,
+"pack_keys": 1111,
+"file_entries": 1112,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 1105,
-"pending": 115,
-"pending_total": 115,
+"done": 1104,
+"translated": 1104,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 113,
+"absent": 114,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 113,
+"missing": 114,
 "placeholder_only": 0,
 "identical_allowlisted": 46,
 "provenance": {
@@ -2520,22 +2520,22 @@
 }
 },
 "th": {
-"pack_keys": 1181,
-"file_entries": 1182,
+"pack_keys": 1180,
+"file_entries": 1181,
 "tot": 1276,
 "not_applicable": 70,
-"done": 1174,
-"translated": 1174,
-"pending": 32,
-"pending_total": 32,
+"done": 1173,
+"translated": 1173,
+"pending": 33,
+"pending_total": 33,
 "explained": {
-"absent": 30,
+"absent": 31,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 30,
+"missing": 31,
 "placeholder_only": 0,
 "identical_allowlisted": 51,
 "provenance": {
@@ -2550,22 +2550,22 @@
 }
 },
 "tl": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1110,
+"file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 965,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 964,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 114,
+"absent": 115,
 "value_not_translated": 0
 },
 "cognates": 141,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 115,
 "placeholder_only": 0,
 "identical_allowlisted": 2,
 "provenance": {
@@ -2700,22 +2700,22 @@
 }
 },
 "vi": {
-"pack_keys": 1185,
-"file_entries": 1186,
+"pack_keys": 1184,
+"file_entries": 1185,
 "tot": 1276,
 "not_applicable": 70,
-"done": 1180,
-"translated": 1128,
-"pending": 26,
-"pending_total": 26,
+"done": 1179,
+"translated": 1127,
+"pending": 27,
+"pending_total": 27,
 "explained": {
-"absent": 26,
+"absent": 27,
 "value_not_translated": 0
 },
 "cognates": 52,
 "script": "latin",
 "blank": 0,
-"missing": 26,
+"missing": 27,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2730,22 +2730,22 @@
 }
 },
 "xh": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1110,
+"file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1045,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 1044,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 114,
+"absent": 115,
 "value_not_translated": 0
 },
 "cognates": 61,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 115,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2760,22 +2760,22 @@
 }
 },
 "yi": {
-"pack_keys": 1109,
-"file_entries": 1110,
+"pack_keys": 1108,
+"file_entries": 1109,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1102,
-"translated": 1102,
-"pending": 118,
-"pending_total": 118,
+"done": 1101,
+"translated": 1101,
+"pending": 119,
+"pending_total": 119,
 "explained": {
-"absent": 116,
+"absent": 117,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 116,
+"missing": 117,
 "placeholder_only": 0,
 "identical_allowlisted": 50,
 "provenance": {
@@ -2790,22 +2790,22 @@
 }
 },
 "yo": {
-"pack_keys": 1175,
-"file_entries": 1176,
+"pack_keys": 1174,
+"file_entries": 1175,
 "tot": 1276,
 "not_applicable": 70,
-"done": 1170,
-"translated": 1101,
-"pending": 36,
-"pending_total": 36,
+"done": 1169,
+"translated": 1100,
+"pending": 37,
+"pending_total": 37,
 "explained": {
-"absent": 36,
+"absent": 37,
 "value_not_translated": 0
 },
 "cognates": 69,
 "script": "latin",
 "blank": 0,
-"missing": 36,
+"missing": 37,
 "placeholder_only": 0,
 "identical_allowlisted": 0,
 "provenance": {
@@ -2880,22 +2880,22 @@
 }
 },
 "zu": {
-"pack_keys": 1111,
-"file_entries": 1112,
+"pack_keys": 1110,
+"file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1106,
-"translated": 1050,
-"pending": 114,
-"pending_total": 114,
+"done": 1105,
+"translated": 1049,
+"pending": 115,
+"pending_total": 115,
 "explained": {
-"absent": 114,
+"absent": 115,
 "value_not_translated": 0
 },
 "cognates": 56,
 "script": "latin",
 "blank": 0,
-"missing": 114,
+"missing": 115,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {

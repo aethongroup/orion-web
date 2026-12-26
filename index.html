@@ -1954,6 +1954,8 @@ body.wx11 .win .wctl .pmenu .btn{width:var(--wctl-menu);height:var(--wctl-menu);
    dot as soon as the cluster narrowed. The slot is the cluster's own width plus an 8px gap, computed from
    the same four tokens the cluster is built from. */
 body.wx11 .win .tb .tt{padding-inline-start:calc(var(--wctl-pad) + var(--wctl-dot) * 3 + var(--wctl-gap) * 3 + var(--wctl-menu) + 8px)}
+/* the app's name in the menu row carries the same slot, set by winMenuPlace from the measured cluster */
+.wmsht{margin-inline-start:var(--wctl-reserve,0px)}
 /* the menu button joins the same family as the controls: the same gloss as a small chip, in the strip's
    ink, so it belongs to them without adding a fourth colour to a three-colour set */
 body.wx11 .win .tb .pmenu .btn{border:0;color:rgb(var(--winac-ink,255,255,255));padding:2px 4px;opacity:1;border-radius:7px;
@@ -9536,6 +9538,20 @@ function winMenuPlace(w){
   try{var seen=0;[].slice.call(w.el.querySelectorAll('.pmenu')).forEach(function(el){
     if(el===pm)return; if(seen++>=0)el.remove();})}catch(e){}
   if(pm.parentElement!==want)want.appendChild(pm);
+  /* THE TITLE'S SLOT, MEASURED RATHER THAN ASSUMED. The cluster is a zero-height overlay, so the app's
+     name has to be kept clear of it by hand - and the number that used to do that went stale the moment a
+     control was resized, which put the name under the last dot. Measured here, after the menu is in place,
+     so the slot follows whatever the look makes the controls; the reserve is cleared before it is read so
+     a second placement cannot measure its own previous answer and collapse to the gap. */
+  try{
+    var ttl=w.el.querySelector('.wmsht');
+    if(ctl&&ttl&&ctl.getBoundingClientRect().width){
+      ttl.style.setProperty('--wctl-reserve','0px');
+      var cr=ctl.getBoundingClientRect(), tr=ttl.getBoundingClientRect();
+      var need=Math.round(cr.right-tr.left+8);
+      ttl.style.setProperty('--wctl-reserve',(need>0?need:0)+'px');
+    }
+  }catch(e){}
   return 'in-'+(pm.parentElement===tb?'strip':'bar');
  }catch(e){return 'ERR '+e}}
 function dockStyle(n){document.body.className=document.body.className.replace(/\bdk\d+\b/g,'').trim();document.body.classList.add('dk'+(n||1));winTopStyle()}

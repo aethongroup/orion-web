@@ -2057,7 +2057,7 @@
 "blank": 0,
 "missing": 129,
 "placeholder_only": 0,
-"identical_allowlisted": 50,
+"identical_allowlisted": 13,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -2627,7 +2627,7 @@
 "blank": 0,
 "missing": 129,
 "placeholder_only": 0,
-"identical_allowlisted": 51,
+"identical_allowlisted": 13,
 "provenance": {
 "default": "machine",
 "origin": {

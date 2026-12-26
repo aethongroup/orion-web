@@ -17,6 +17,14 @@
  * A gate that reds on UEFI in a Thai pack is a gate people turn off, so the exemption is the design, not a
  * compromise.
  *
+ * WHAT A PENDING ROW COSTS, WRITTEN WHERE THE NEXT PERSON FINDS IT. The four rows pending on 2027-01-09 are
+ * the provenance marker still in English in am, ku, mn and ne, because no route can translate them and no
+ * reader of those four languages has written them. On that day this gate fails, and because check-tree runs it
+ * on every build, the failure stops EVERY lane's push, not only the language lane's. That is the intended
+ * shape - a gate that only fails the lane that caused it is not a gate - but it means the deadline is felt
+ * outside this lane, and it stays red until a person reads those four strings. A marker that went silent
+ * instead would say "nothing to report", which is a lie in a different direction.
+ *
  * usage: node tools/check-pack-script.mjs [--root .] [--self-test]
  * exit: 0 clean, 1 findings (pack, key, value named), 3 could not run.
  */

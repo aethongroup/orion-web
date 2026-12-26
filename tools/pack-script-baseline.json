@@ -1,5 +1,5 @@
 {
- "why": "Every value already recorded as a Latin sentence inside a pack that is not Latin, measured when the gate landed on 2026-12-26. This list may only come down: a new leak fails the gate, and a filled one has to be removed here in the same commit that fills it. The gate prints how many recorded values are gone so the number cannot sit above the tree. A token (UEFI, BIOS, ORBIT) is not a leak and a local-language sentence that names a Latin brand is not a leak, so neither is in this list.",
+ "why": "Every value already recorded as a Latin sentence inside a pack that is not Latin, measured when the gate landed on 2026-12-26. This list may only come down: a new leak fails the gate, and a filled one has to be removed here in the same commit that fills it. The gate prints how many recorded values are gone so the number cannot sit above the tree. A token (UEFI, BIOS, ORBIT) is not a leak and a local-language sentence that names a Latin brand is not a leak, so neither is in this list. A `pending` row is a cell that is still English for a reason somebody wrote down, with the day it has to be gone by; the gate refuses a row whose day has passed and a row that is no longer needed, so the list can only shrink and no row can go quiet.",
  "recorded_at": "2026-12-26T08:22:14.304Z",
  "count": 1210,
  "ids": [
@@ -1213,5 +1213,23 @@
   "yi::s3_p_unread",
   "yi::s3_runstyle",
   "yi::s3_sbnav"
- ]
+ ],
+ "pending": {
+  "am::lng_prov_agent": {
+   "why": "the marker sentence is still English in Amharic: the instruct route answered \"የተመሠረተ ፎቶ ፎቶ ...\" (a repetition loop) and m2m100 answered a sentence that says nothing about being unread, so neither is a translation and no Amharic reader has written one",
+   "gone_by": "2027-01-09"
+  },
+  "ku::lng_prov_agent": {
+   "why": "the route answers Kurdish only in Kurmanji Latin (\"Nivîsî ye alîkar\"), which is the wrong variety for a pack that is 831 cells of Arabic script, and target ckb returns nothing at all",
+   "gone_by": "2027-01-09"
+  },
+  "mn::lng_prov_agent": {
+   "why": "llama returned \"Нийтэлсэн асистент · Нийтлэгдсэн хүн\" - \"published assistant, published person\" - which drops the half that says nobody has read it",
+   "gone_by": "2027-01-09"
+  },
+  "ne::lng_prov_agent": {
+   "why": "the instruct route lost the {n} placeholder and m2m100 answered with a Nepali date, so neither answer can be used",
+   "gone_by": "2027-01-09"
+  }
+ }
 }

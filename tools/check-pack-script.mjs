@@ -68,6 +68,22 @@ export function findings(packs, english, allow) {
   return out;
 }
 
+function packNames(root) {
+  try { return JSON.parse(readFileSync(join(root, 'tools', 'lang-endonyms.json'), 'utf8')); }
+  catch (e) { return {}; }
+}
+
+/** A pending row is a promise with a date on it. Two ways it fails: the day has come and the value is still
+    English, or the value has been translated and the row is still sitting there claiming work to do. */
+export function pendingVerdict(ids, pending, today) {
+  const expired = [], stale = [];
+  for (const [id, r] of Object.entries(pending || {})) {
+    if (!ids.includes(id)) { stale.push(id); continue; }
+    if (!r || !r.why || !r.gone_by || String(r.gone_by) < today) expired.push([id, r]);
+  }
+  return { expired, stale };
+}
+
 function load(root) {
   const langDir = join(root, 'lang');
   const enPath = join(langDir, 'en.json');
@@ -106,8 +122,14 @@ if (has('self-test')) {
   const allowed = findings({ th: thaiPack }, {}, new Set(['th::c']));
   ok(allowed.length === 0, 'a recorded loan was still refused');
   ok(findings({ en: latinPack }, {}, new Set()).length === 0, 'English itself was refused');
+  const pv = pendingVerdict(['th::c'], { 'th::c': { why: 'waiting on a Thai reader', gone_by: '2099-01-01' } }, '2026-12-26');
+  ok(pv.expired.length === 0 && pv.stale.length === 0, 'a pending row inside its day was refused');
+  ok(pendingVerdict(['th::c'], { 'th::c': { why: 'waiting on a Thai reader', gone_by: '2026-12-25' } }, '2026-12-26').expired.length === 1, 'a pending row past its day was not refused');
+  ok(pendingVerdict(['th::c'], { 'th::c': { why: 'waiting', gone_by: '2099-01-01' } }, '2026-12-26').stale.length === 0, 'a pending row for a value still English was called stale');
+  ok(pendingVerdict([], { 'th::c': { why: 'waiting', gone_by: '2099-01-01' } }, '2026-12-26').stale.length === 1, 'a pending row for a value that is no longer a leak was not refused');
+  ok(pendingVerdict(['th::c'], { 'th::c': { why: '', gone_by: '2099-01-01' } }, '2026-12-26').expired.length === 1, 'a pending row with no reason was not refused');
   if (checks.length) { for (const c of checks) console.error('FAIL self-test: ' + c); process.exit(1); }
-  console.log('self-test PASS: a Latin sentence in a non-Latin pack is refused and named; UEFI is not; a recorded loan is not; English is not');
+  console.log('self-test PASS: a Latin sentence in a non-Latin pack is refused and named; UEFI is not; a recorded loan is not; English is not; a pending row is refused once its day passes, when it carries no reason, and when the value it names is no longer a leak');
   process.exit(0);
 }
 
@@ -127,19 +149,36 @@ try {
     process.exit(0);
   }
   const basePath = join(root, 'tools', 'pack-script-baseline.json');
-  let recorded = null;
-  try { recorded = new Set(JSON.parse(readFileSync(basePath, 'utf8')).ids || []); }
+  let base = null;
+  try { base = JSON.parse(readFileSync(basePath, 'utf8')); }
   catch (e) { console.error('COULD-NOT-RUN: tools/pack-script-baseline.json could not be read (' + e.message + '), so which leaks are already recorded was not measured'); process.exit(3); }
+  const recorded = new Set(base.ids || []);
+  /* A row that is waiting on a person says what it is waiting for and the day it has to be gone by. The day
+     is enforced here rather than written down and forgotten: a waiver that never expires is a baseline with
+     better manners, and this file exists because a number sat above the tree for hours with nothing looking. */
+  const pending = base.pending || {};
+  const today = new Date().toISOString().slice(0, 10);
   const ids = f.map((x) => x.pack + '::' + x.key);
-  const fresh = f.filter((x) => !recorded.has(x.pack + '::' + x.key));
+  const fresh = f.filter((x) => !recorded.has(x.pack + '::' + x.key) && !(x.pack + '::' + x.key in pending));
   const fixed = [...recorded].filter((id) => !ids.includes(id));
+  const { expired, stale } = pendingVerdict(ids, pending, today);
   for (const x of fresh) console.error(`FAIL ${x.pack}::${x.key} reads as a Latin sentence inside a pack that is not Latin: ${x.value}`);
-  if (fresh.length) {
-    console.error(`FAIL: ${fresh.length} new value(s) across ${new Set(fresh.map((x) => x.pack)).size} pack(s) - fill them, or record them in tools/pack-script-baseline.json in a commit that says why`);
+  for (const [id, r] of expired) console.error(`FAIL ${id} was recorded as pending a translation and its day has come (${(r && r.gone_by) || 'no date'}) - translate it, or say why it is still English in a new row with a new day`);
+  for (const id of stale) console.error(`FAIL ${id} is recorded as pending a translation but no longer reads as a Latin sentence - remove the row so the list only shrinks`);
+  if (fresh.length || expired.length || stale.length) {
+    console.error(`FAIL: ${fresh.length} new value(s) across ${new Set(fresh.map((x) => x.pack)).size} pack(s), ${expired.length} pending row(s) out of time, ${stale.length} pending row(s) no longer needed - fill them, or record them in tools/pack-script-baseline.json in a commit that says why and until when`);
     process.exit(1);
   }
   const nonLatin = Object.entries(packs).filter(([c, p]) => c !== 'en' && scriptOf(p) === 'non-latin').length;
-  console.log(`ok: ${nonLatin} non-Latin pack(s), no NEW Latin sentence in any of them; ${recorded.size} recorded, ${f.length} still present` +
+  /* Read nothing, refuse to pass. On 2026-12-26 this gate answered "ok, 0 non-Latin pack(s)" for a directory
+     it had not read, which is the shape of every silent pass: the file it compares against was there, the
+     packs were not, and nothing was measured. */
+  if (!nonLatin) {
+    console.error(`COULD-NOT-RUN: read ${Object.keys(packs).length} pack(s) of the ${Object.keys(packNames(root)).length} the language list names, and none of them is non-Latin - there is nothing to judge`);
+    process.exit(3);
+  }
+  console.log(`ok: ${nonLatin} non-Latin pack(s) read of ${Object.keys(packNames(root)).length} listed (${Object.keys(packs).length} pack file(s) opened), no NEW Latin sentence in any of them; ${recorded.size} recorded, ${f.length} still present` +
+    (Object.keys(pending).length ? `, ${Object.keys(pending).length} pending a person (${Object.keys(pending).join(', ')})` : '') +
     (fixed.length ? `, and ${fixed.length} recorded value(s) are gone - lower the baseline in this commit` : ''));
   process.exit(0);
 } catch (e) {

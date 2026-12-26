@@ -67,3 +67,10 @@ jobs:
       # compared, rather than trusted, and the check names the keys that moved.
       - name: The drawn-key list still describes this shell
         run: node tools/check-asked-for-keys.mjs
+
+      # A value that is not in the pack's own script is a leak that no count catches: an English sentence pasted
+      # into a Thai pack is neither a missing key nor an English-identical one, so nothing saw it until this gate
+      # was written. It stayed green only because nothing ran it, and it was red on origin/main when it was first
+      # run by hand. It reads every pack, so it runs on every push that can move one.
+      - name: No pack carries a sentence in a script it does not write
+        run: node tools/check-pack-script.mjs --self-test && node tools/check-pack-script.mjs

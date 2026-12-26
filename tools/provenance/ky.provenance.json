@@ -21,6 +21,7 @@
 "a_term": "machine",
 "a_view": "machine",
 "a_weather": "machine",
+"ab_boot_legacy": "agent",
 "ab_boot_uefi": "agent",
 "ab_build": "agent",
 "ab_cores": "agent",
@@ -411,7 +412,7 @@
 "lng_change": "machine",
 "lng_close": "machine",
 "lng_cover": "machine",
-"lng_prov_agent": "english-copy",
+"lng_prov_agent": "agent",
 "lng_prov_english_copy": "agent",
 "lng_prov_machine": "agent",
 "lng_prov_reviewed": "agent",
@@ -1110,8 +1111,7 @@
 "you_are_offline_so_this_app_cannot_l": "machine",
 "you_are_online": "machine",
 "your_files_notes_and_settings_stay_a": "machine",
-"your_installed_system_is_erased": "machine",
-"ab_boot_legacy": "agent"
+"your_installed_system_is_erased": "machine"
 },
 "reviewed": []
 }

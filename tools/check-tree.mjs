@@ -825,6 +825,22 @@ if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLeg
       fails.push('a corrected English string has not reached every pack: ' + (line || 'tools/check-stale-copy.mjs did not run, and a check that skips is a gate that lies'));
     }
   }
+  /* A value that is not in the pack's script is a leak, and until now nothing on a push ran the gate that says so.
+     tools/check-pack-script.mjs was green while it was dispatched by hand and red on origin/main the moment it was
+     run, which is the same disease the ORBIT migration gate had: the answer was not hard, nobody was asking. It
+     judges every pack, so it belongs on every build. */
+  {
+    let out = '';
+    try {
+      out = execFileSync(process.execPath, [join(root, 'tools', 'check-pack-script.mjs'), '--root', root], { encoding: 'utf8', maxBuffer: 1 << 24 });
+      console.log('check-tree: ' + out.trim().split('\n').pop());
+    } catch (e) {
+      out = String((e && e.stderr) || '') + String((e && e.stdout) || '');
+      const lines = out.trim().split('\n').filter(Boolean);
+      for (const l of lines.slice(0, 4)) console.log('check-tree: ' + l.trim());
+      fails.push('a value in a pack is not in that pack\'s script: ' + (lines[0] || 'tools/check-pack-script.mjs did not run, and a check that skips is a gate that lies'));
+    }
+  }
   const carriesWhole = (c) => { try { const d = JSON.parse(readFileSync(join(root, 'lang', c + '.json'), 'utf8')); return PL0.some((k) => typeof d[k + '_whole'] === 'string' && d[k + '_whole'].trim()); } catch (e) { return false; } };
   const noZero = packs.filter((c) => hasZero(c) && !carriesWhole(c) && PL0.some((k) => (allowedBy[c] || []).includes(k)));
   const unread = packs.filter((c) => !(PLR_RULES && PLR_RULES[c]));

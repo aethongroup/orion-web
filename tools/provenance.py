@@ -87,7 +87,7 @@ def _allow_tokens():
 ALLOW_TOKENS = _allow_tokens()
 DEFAULT_TEXT = {
     'authored': None,                   # nothing shown: written for the app, which is the default
-    'agent': None,                      # nothing shown yet: the packs carry no label copy for it
+    'agent': 'Written by an assistant · {n} not read by a person',  # the packs carry this label copy now
     'machine': 'Machine translation',
     'english-copy': 'English, same word in this language',
 }

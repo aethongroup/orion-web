@@ -5603,27 +5603,6 @@ function buildHomeGrid(){
    with the floating bar: 94x4 at 1003,663, the rail's reserve and the old 14px band) and the only way
    to re-place it destroyed the list. This writes the box and nothing else, so it is safe to call on
    every dock measure, and calling it twice in a row produces the same box. */
-/* THE DOCK IS PLACED FROM THE SCREEN, like the grid. A position that only exists in a stylesheet
-   left the dock at the bottom while data-pos said 'top' (measured 2026-12-25: pos=top, dock at
-   y 816-886, and the grid was then placed below it at 910 on a 900px screen). So the position is
-   applied here as a box, and clamped inside the viewport whatever it asked for. */
-function placeDock(){
- var dk=document.getElementById('mdock');if(!dk)return null;
- var pos=document.documentElement.dataset.pos;
- var bar=document.getElementById('tbar');
- var vh=innerHeight;
- if(pos==='top'){
-  dk.style.bottom='';dk.style.top='';
-
- }else if(pos==='bottom'){dk.style.top='auto';dk.style.bottom='10px';}
- else if(pos==='centre'){dk.style.top='auto';dk.style.bottom='26px';}
- else{dk.style.top='';dk.style.bottom='';}
- var r=dk.getBoundingClientRect();
- if(r.height&&r.bottom>vh-4){dk.style.top=Math.max(4,Math.round(vh-4-r.height))+'px';dk.style.bottom='auto';}
- r=dk.getBoundingClientRect();
- if(r.height&&r.top<4){dk.style.top='4px';dk.style.bottom='auto';}
- return dk.getBoundingClientRect();
-}
 function placeHomeGrid(){var d=document.getElementById('desktop'),g=document.getElementById('homegrid');if(!d||!g)return;
 
    var bar=document.getElementById('tbar');
@@ -5635,7 +5614,6 @@ function placeHomeGrid(){var d=document.getElementById('desktop'),g=document.get
        lower of the two measured edges. Measured, not derived: the dock's height comes from its skin and
        its top from the strip, so only its own box knows where it ends. */
     var dk=document.getElementById('mdock');
-    placeDock();
     var edge=br.bottom;
     var dkr=dk?dk.getBoundingClientRect():null;
     /* A FLOATING DOCK OWNS THE CORNER IT SITS IN, whatever data-pos says. At 390 data-pos reads 'centre'
@@ -5655,28 +5633,7 @@ function placeHomeGrid(){var d=document.getElementById('desktop'),g=document.get
        466, which is the rail's bottom plus 24. The grid already clears a rail sideways through
        --railw/--railwr, so its top has to stay under the strip. Same rail test as shellMeasureBar. */
     var rail=!!(dkr&&dkr.height>dkr.width+8);
-    /* A DOCK THAT IS ABOVE THE GRID IS THE ONLY ONE THAT MOVES ITS TOP. The old rule took any dock
-       while data-pos said 'top', so a dock that had stayed at the bottom pushed the grid to its
-       bottom edge and off the screen (measured 2026-12-25 at three sizes: first icon at y 910 on a
-       900px viewport). Measured, not assumed: the dock counts as above only if its own box ends in
-       the top half of the screen. */
-    if(dkr&&!rail&&dkr.bottom<innerHeight*0.5){edge=Math.max(edge,dkr.bottom)}
-    /* the bottom band is the dock's height plus the gap it keeps from the edge, measured after it
-       was placed - and the grid is capped there, so no position can put a row under the dock or
-       past the bottom of the screen */
-    var dockRect=dk?dk.getBoundingClientRect():null;
-    var reserve=(dockRect&&dockRect.top>innerHeight*0.5)?(innerHeight-dockRect.top+12):12;
-    /* ONE OWNER. placeHomeGrid states the box; the launcher's snap pass reads it and no longer writes
-       a height of its own (it asks by leaving g.dataset.hbox alone). Before this, the snap cleared the
-       height the owner had set, the box collapsed to 4px at the top position, and the desktop was blank
-       while every tile's rect was still inside the viewport. */
-    g.dataset.hbox='1';
-    /* the band the grid sits in: from its own top edge (the top band plus the gap) to the bottom band */
-    var gapTop=(innerWidth>560?24:14);
-    var bandH=Math.max(80,Math.round(innerHeight-(edge-dr.top+gapTop)-reserve));
-    g.style.height=bandH+'px';
-    g.style.maxHeight=bandH+'px';
-    g.style.overflowY='auto';
+    if(dkr&&!rail&&(document.documentElement.dataset.pos==='top'||cluster)){edge=Math.max(edge,dkr.bottom)}
     if(innerWidth>560){
      g.style.top=Math.round(edge-dr.top+24)+'px';
      /* the widget column is anchored to the right edge and its left edge moves with the window, so the
@@ -5693,8 +5650,7 @@ function placeHomeGrid(){var d=document.getElementById('desktop'),g=document.get
     }else if(railEdge&&railPos==='right'){
      g.style.insetInlineStart='';g.style.insetInlineEnd='';
      g.style.left='12px';g.style.right=Math.round(innerWidth-railEdge.left+12)+'px';
-    }else if(innerWidth>560){
-     g.style.left='';g.style.right='';g.style.insetInlineStart='28px';g.style.insetInlineEnd='28px'}
+    }else if(innerWidth>560){g.style.left='';g.style.right='';g.style.insetInlineStart='28px'}
     else{g.style.left='';g.style.right='';g.style.insetInlineStart=''}
     /* and it keeps out of the cluster's column, so no tile or label sits under the dock or the launcher
        circle in that corner */
@@ -5708,25 +5664,6 @@ function placeHomeGrid(){var d=document.getElementById('desktop'),g=document.get
      else{g.style.right='';g.style.left=Math.round(dkr.right+8)+'px'}
     }
    }
-   /* THE WIDGET COLUMN KNOWS WHERE THE DOCK IS, the same way the grid does. It was placed by a
-      stylesheet offset from the top bar, so with the dock at the top it drew under the dock and its
-      cards were cut by the top edge (measured 2026-12-25, pos=top at 1440x900). A floating surface
-      that is half off the screen in a supported position is the same defect as an empty desktop. */
-   try{
-    var m=document.getElementById('mxw');
-    if(m){
-     var mr=m.getBoundingClientRect(),dk2=dk?dk.getBoundingClientRect():null;
-     var overlapsDock=!!(dk2&&dk2.width>0&&mr.width>0&&dk2.bottom>mr.top-2&&dk2.top<mr.bottom+2&&dk2.right>mr.left-2&&dk2.left<mr.right+2);
-     var dockAbove=!!(dk2&&dk2.width>0&&dk2.bottom<innerHeight*0.5);
-     if(dockAbove||overlapsDock){
-      m.style.top=Math.round(edge-dr.top+(innerWidth>560?24:14))+'px';
-      m.style.bottom='auto';
-      /* and it never runs past the bottom band either */
-      var mh=Math.max(120,Math.round(innerHeight-edge-reserve));
-      if(m.getBoundingClientRect().height>mh)m.style.maxHeight=mh+'px';
-     }else if(m.style.top){m.style.top='';m.style.bottom='';m.style.maxHeight=''}
-    }
-   }catch(e){}
    /* The grid was just rebuilt, so its overflow may have just changed. Measured at 1280x691 with a
       full launcher: the box held 604px of content in 502px and the chevron stayed at display:none
       for about 220 ms until the next pass decided it. A screen that hides its own content while it
@@ -13577,10 +13514,7 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
       clear of the widget strip. Shrinking it to exactly the rows removed that tail: at 1440x900 the strip
       floated over the grid and About ORBIT had no scroll position that cleared it (measured by
       check-walls: trapped 1, tail 63px). The box is left to the stylesheet; only the snap is skipped. */
-   /* unless the box has an owner: placeHomeGrid states the grid's box from the viewport and the dock's
-      rect, and this pass reads it. Removing the owner's height here is what left the grid 4px tall with
-      every tile below its edge (measured 2026-12-25, dock at the top). */
-   if(!(g.dataset&&g.dataset.hbox==='1'))g.style.removeProperty('height');
+   g.style.removeProperty('height');
    /* THE TILE FOLLOWS THE ROW. A 100px tile in an 87px row overhangs it by 13px, so at 1366x768 the last
       row's bottom sat 8px below the box and the chevron claimed content that was on screen (measured: max
       tile bottom 680 against a 672 edge). The tile is set to the row's height, and the mark shrinks with
@@ -13604,10 +13538,7 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
     var need=Math.round(gr.bottom-xr.top+8);if(need>0)want=need+'px';
    }
   }
-  /* the widget reserve is scroll padding, not padding: as padding it made the box taller than the screen
-     it is measured against, and the next pass read that back as the height (measured 2026-12-25: a 754px
-     box reported as 2413px, the last tile at y 1058 on a 900px screen) */
-  if(g._pb!==want){g.style.scrollPaddingBottom=want;g.style.paddingBottom='';g._pb=want}
+  if(g._pb!==want){g.style.paddingBottom=want;g._pb=want}
  }catch(e){}}
  /* Only an app row below the visible grid edge earns a hint. scrollHeight includes the empty
     space reserved for widgets: a five-tile grid can scroll that padding with no app below it. */
@@ -13680,9 +13611,7 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
      written back afterwards and the scroll position was not, so every scroll event put the last row
      84px below the box and no wheel, drag or key could reach it (684x412: 62px, 1440x841: 38px). The
      position is carried across the clear and put back once the box has its final height again. */
-  /* the box has one owner: when placeHomeGrid set it, this pass reads it and does not clear it */
-  var _owned=(g.dataset&&g.dataset.hbox==='1');
-  var _kt=0;try{if(!_owned&&g.style.height){_kt=g.scrollTop;g.style.height=''}}catch(e){}
+  var _kt=0;try{if(g.style.height){_kt=g.scrollTop;g.style.height=''}}catch(e){}
   /* THE LAYOUT IS COMPUTED AGAINST THE BOX THE STYLESHEET GIVES, NOT THE ONE THE LAST PASS WROTE. It used
      to run inside fitLauncher, before this line cleared the snapped height, so it measured its own last
      answer: at 1366x768 two runs gave the box 614 and then 537, and at 537 seven 87px rows (609) did not
@@ -13707,9 +13636,9 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
      bottom, so the two have to be decided together. Cleared the moment there is nothing below, so the
      stylesheet owns the height again as soon as the grid fits. */
   try{
-   var sh=(_owned||g._lay)?0:(tall?snapRows(g):0);
+   var sh=(g._lay?0:(tall?snapRows(g):0));
    if(sh>0){g.style.height=Math.round(sh)+'px';g.classList.add('hgsnap')}
-   else{if(!_owned&&g.style.height)g.style.height='';g.classList.remove('hgsnap')}
+   else{if(g.style.height)g.style.height='';g.classList.remove('hgsnap')}
   }catch(e){}
   try{if(_kt&&g.scrollTop<_kt)g.scrollTop=_kt}catch(e){}
   /* measured once the box has its final height and the scroll position is back, so the answer
@@ -14162,7 +14091,7 @@ html[data-ui="mix"] #mdock{background:var(--ly-band,linear-gradient(180deg,rgba(
 /* Measured 2026-12-21: this rule set left:50% and then inset-inline:auto, which resets the
    inline axis and left the dock at left:0 with translateX(-50%) - half of it off the left edge of
    the desktop, visible as a white pill in the corner. The declaration is gone; the dock centres. */
-html[data-tbfloat="1"] #mdock{left:50%;right:auto;width:auto!important;max-width:min(94vw,720px)!important;bottom:14px;margin:0!important;transform:translateX(-50%);top:auto;border-radius:20px;border:1px solid var(--line)!important;background:var(--glass2)!important;box-shadow:0 18px 44px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);height:auto!important;min-height:56px!important;justify-content:center!important;gap:4px!important;padding:6px 10px!important}
+html[data-tbfloat="1"] #mdock{left:50%!important;right:auto!important;width:auto!important;max-width:min(94vw,720px)!important;bottom:14px!important;margin:0!important;transform:translateX(-50%)!important;top:auto!important;border-radius:20px;border:1px solid var(--line)!important;background:var(--glass2)!important;box-shadow:0 18px 44px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);height:auto!important;min-height:56px!important;justify-content:center!important;gap:4px!important;padding:6px 10px!important}
 :is(html[data-ui="windows"],html[data-face="windows"]) #mdock .mdk{border-radius:4px;padding:4px}
 :is(html[data-ui="windows"],html[data-face="windows"]) #mdock .mdk[data-s=launcher]{order:-1}
 :is(html[data-ui="windows"],html[data-face="windows"]) #mdock .msep2,:is(html[data-ui="windows"],html[data-face="windows"]) #mdock .msep{background:var(--line)}

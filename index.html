@@ -1908,13 +1908,13 @@ body.wx11 .win.hasfr .pload{inset:0}
    controls and the menu float at the window's top-left with ZERO layout height: they take no space, the
    app's content still starts at the top edge, and they are removed the moment the app says it draws its
    own. They are a floor, not the design. */
-body.wx11 .win .wctl{position:absolute;left:0;top:0;height:0;display:flex;align-items:flex-start;gap:6px;
+body.wx11 .win .wctl{position:absolute;left:0;top:0;height:0;display:flex;align-items:flex-start;gap:7px;
  padding:7px 9px;z-index:6;pointer-events:none}
 body.wx11 .win .wctl>*{pointer-events:auto}
 body.wx11 .win .wctl .dot{border-radius:50%;flex:0 0 auto;
  box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.75),0 1px 2px rgba(0,0,0,.25)}
-body.wx11 .win .wctl .dot.c{width:18px;height:18px;background:radial-gradient(circle at 35% 30%,#ff8ae0,#ff2fb8 55%,#a3127a)}
-body.wx11 .win .wctl .dot.m{width:16px;height:16px;background:radial-gradient(circle at 35% 30%,#8ff6ff,#2fd8f0 55%,#0d8fa3)}
+body.wx11 .win .wctl .dot.c{width:14px;height:14px;background:radial-gradient(circle at 35% 30%,#ff8ae0,#ff2fb8 55%,#a3127a)}
+body.wx11 .win .wctl .dot.m{width:14px;height:14px;background:radial-gradient(circle at 35% 30%,#8ff6ff,#2fd8f0 55%,#0d8fa3)}
 body.wx11 .win .wctl .dot.x{width:14px;height:14px;background:radial-gradient(circle at 35% 30%,#f2ff8a,#d6f02f 55%,#8fa30d)}
 /* A shell app's own header row gives the controls their corner: the controls are 90px wide with their
    gaps, so the row that owns the top of the app starts 96px in. Files' header (back button and path) is
@@ -1933,7 +1933,12 @@ body.wx11 .win .whdr{flex-wrap:nowrap;min-height:49px}
 /* Settings' row is 40 at every width: it holds the controls and, on a phone, the way back, and nothing else,
    so its vertical padding is zero and a 40px button fits inside the 40px row instead of pushing it open. */
 body.wx11 .win .whdr-set{min-height:40px;padding-top:0;padding-bottom:0;align-items:center}
-body.wx11 .win .wctl .wcm{border-radius:7px;padding:2px 5px;line-height:1;
+/* One size for the three controls, chosen by him on 26 Dec: he picked the shipped look at the size of
+   option 2's controls and then asked for it a little larger so it reads. 14 for every dot and 7 between
+   them, so the rhythm grows with the discs instead of closing up; the drawing is untouched - the same
+   radial gradients, the same three colours, the same insets. */
+body.wx11 .win .wctl .wcm{border-radius:7px;width:26px;height:26px;padding:0;display:flex;
+ align-items:center;justify-content:center;line-height:1;
  background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.05));
  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.18);color:#fff}
 body.wx11 .win .tb .pmenu{order:3;margin-inline-start:6px;flex:0 0 auto}

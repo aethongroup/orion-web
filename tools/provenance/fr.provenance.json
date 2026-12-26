@@ -415,6 +415,7 @@
 "lng_change": "machine",
 "lng_close": "machine",
 "lng_cover": "machine",
+"lng_prov_agent": "agent",
 "lng_prov_english_copy": "agent",
 "lng_prov_machine": "agent",
 "lng_prov_reviewed": "agent",

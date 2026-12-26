@@ -10972,6 +10972,12 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
     if(!p||!p.origin)return null;
     var best='',bn=0,total=0,k;
     for(k in p.origin)total+=p.origin[k]||0;
+    /* THE UNREAD MARK COMES FIRST AND HAS NO THRESHOLD. "Nobody has read this" is a fact about the
+       language, not a share of it: a pack with three strings a student can meet unread still has three
+       strings nobody has checked. The fifth-of-the-pack rule below is right for "machine translation",
+       which describes most of a pack or is not worth saying, and wrong for this, so it does not apply. */
+    var unread=(p.origin.agent||0)-(p.reviewed_person||0);
+    if(unread>0)return {mark:'agent',n:unread};
     ['machine','english-copy'].forEach(function(mk){var n=p.origin[mk]||0;if(n>bn){bn=n;best=mk}});
     /* A label describes the language, not a footnote in it: four English words in a pack of eleven
        hundred do not make the language machine translated, and a row that says so would be the kind of
@@ -10984,7 +10990,9 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
     var p=langProv(c);if(!p)return '';
     var k='lng_prov_'+p.mark.replace(/-/g,'_');
     var v=t(k);
-    return v===k?'':v;
+    if(v===k)return '';
+    /* the count is part of the sentence, not a number bolted on: the copy carries {n} */
+    return v.replace('{n}',String(p.n));
   }
   /* The second fact, and it never stands in for the first: a person checked these strings. Nothing in
      the fleet carries it today, so no row shows it - the marker exists so that when somebody does check
@@ -11103,7 +11111,7 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
   registerStrings({en:{lng_title:'Language',lng_close:'Close',lng_search:'Search languages',
       lng_total:'{n} · {m} with a translation',lng_total2:'{n} · {f} complete · {p} partial',lng_source:'Source language',
       lng_cover:'{n} of {m} strings translated',lng_set:'Language set to {l}',lng_change:'Change language',
-      lng_prov_machine:'Machine translation',lng_prov_reviewed:'Reviewed by a person',
+      lng_prov_machine:'Machine translation',lng_prov_agent:'Written by an assistant · {n} not read by a person',lng_prov_reviewed:'Reviewed by a person',
       lng_prov_english_copy:'English, same word in this language'},
     ar:{lng_title:'اللغة',lng_close:'إغلاق',lng_search:'البحث في اللغات',
       lng_total:'{n} · منها {m} مترجمة',lng_total2:'{n} · مكتملة: {f} · جزئية: {p}',lng_source:'اللغة المصدر',

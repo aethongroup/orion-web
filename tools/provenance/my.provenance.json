@@ -1147,7 +1147,9 @@
 "seed_ideas_name": "agent",
 "pf_store_bad": "agent",
 "simulated_network_orbit_does_not_con": "agent",
-"st_note": "agent"
+"st_note": "agent",
+"ab_boot_host": "agent",
+"ab_boot_legacy": "agent"
 },
 "reviewed": []
 }

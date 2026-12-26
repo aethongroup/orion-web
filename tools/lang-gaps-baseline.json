@@ -38,7 +38,6 @@
  ],
  "am": [
   "ab_boot_host",
-  "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
   "ab_measuring",
@@ -97,7 +96,6 @@
   "surf_web",
   "br_search_ph"
  ],
- "ar": [],
  "az": [
   "ab_measuring",
   "br_bookmark",
@@ -1815,7 +1813,6 @@
  ],
  "gu": [
   "a_sec",
-  "ab_boot_host",
   "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
@@ -3023,7 +3020,6 @@
  ],
  "kn": [
   "a_sec",
-  "ab_boot_host",
   "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
@@ -3181,7 +3177,6 @@
  "ku": [
   "a_sec",
   "ab_boot_host",
-  "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
   "ab_measuring",
@@ -3299,7 +3294,6 @@
  "ky": [
   "a_sec",
   "ab_boot_host",
-  "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
   "ab_measuring",
@@ -4025,8 +4019,6 @@
  ],
  "ml": [
   "a_sec",
-  "ab_boot_host",
-  "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
   "ab_measuring",
@@ -4141,7 +4133,6 @@
  ],
  "mn": [
   "a_sec",
-  "ab_boot_host",
   "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
@@ -4257,7 +4248,6 @@
  ],
  "mr": [
   "a_sec",
-  "ab_boot_host",
   "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
@@ -4555,8 +4545,6 @@
   "surf_web"
  ],
  "my": [
-  "ab_boot_host",
-  "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
   "ab_measuring",
@@ -4621,8 +4609,6 @@
  ],
  "ne": [
   "a_sec",
-  "ab_boot_host",
-  "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
   "ab_measuring",
@@ -4987,7 +4973,6 @@
  ],
  "pa": [
   "a_sec",
-  "ab_boot_host",
   "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
@@ -5235,7 +5220,6 @@
  "ps": [
   "a_sec",
   "ab_boot_host",
-  "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
   "ab_measuring",
@@ -5947,7 +5931,6 @@
  ],
  "si": [
   "a_sec",
-  "ab_boot_host",
   "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
@@ -7102,7 +7085,6 @@
  ],
  "ta": [
   "a_sec",
-  "ab_boot_host",
   "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
@@ -7207,7 +7189,6 @@
  ],
  "te": [
   "a_sec",
-  "ab_boot_host",
   "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
@@ -7324,7 +7305,6 @@
  "tg": [
   "a_sec",
   "ab_boot_host",
-  "ab_boot_legacy",
   "ab_boot_none",
   "ab_disk_note",
   "ab_measuring",
@@ -7438,7 +7418,6 @@
   "surf_web"
  ],
  "th": [
-  "ab_boot_legacy",
   "ab_disk_note",
   "ab_measuring",
   "br_bm_off",

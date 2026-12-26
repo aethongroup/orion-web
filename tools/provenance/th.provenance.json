@@ -1179,7 +1179,8 @@
 "sec_scanning": "agent",
 "sec_title": "agent",
 "sec_transport": "agent",
-"seed_ideas_name": "agent"
+"seed_ideas_name": "agent",
+"ab_boot_legacy": "agent"
 },
 "reviewed": []
 }

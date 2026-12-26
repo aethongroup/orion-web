@@ -1933,15 +1933,18 @@ body.wx11 .win .whdr{flex-wrap:nowrap;min-height:49px}
 /* Settings' row is 40 at every width: it holds the controls and, on a phone, the way back, and nothing else,
    so its vertical padding is zero and a 40px button fits inside the 40px row instead of pushing it open. */
 body.wx11 .win .whdr-set{min-height:40px;padding-top:0;padding-bottom:0;align-items:center}
-/* One size for the three controls, chosen by him on 26 Dec: he picked the shipped look at the size of
-   option 2's controls and then asked for it a little larger so it reads. 14 for every dot and 7 between
-   them, so the rhythm grows with the discs instead of closing up; the drawing is untouched - the same
-   radial gradients, the same three colours, the same insets. */
-body.wx11 .win .wctl .wcm{border-radius:7px;width:26px;height:26px;padding:0;display:flex;
- align-items:center;justify-content:center;line-height:1;
+body.wx11 .win .wctl .wcm{border-radius:7px;padding:2px 5px;line-height:1;
  background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.05));
  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.18);color:#fff}
 body.wx11 .win .tb .pmenu{order:3;margin-inline-start:6px;flex:0 0 auto}
+/* The menu control is the fourth thing in the cluster on PRISM's window, and it is a .pmenu holding a
+   .btn: measured 37x32 with 5px 10px padding before this rule. He asked for it at 26x26, a little larger
+   than option 2's 24 so it reads; the padding goes to zero and the glyph centres, which is what makes a
+   small square a control rather than a wide chip. The pill's own material - radius, gloss, ink - is
+   untouched. */
+body.wx11 .win .wctl .pmenu{width:26px;height:26px;flex:0 0 auto}
+body.wx11 .win .wctl .pmenu .btn{width:26px;height:26px;padding:0;display:flex;align-items:center;
+ justify-content:center}
 /* the menu button joins the same family as the controls: the same gloss as a small chip, in the strip's
    ink, so it belongs to them without adding a fourth colour to a three-colour set */
 body.wx11 .win .tb .pmenu .btn{border:0;color:rgb(var(--winac-ink,255,255,255));padding:2px 4px;opacity:1;border-radius:7px;

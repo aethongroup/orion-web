@@ -116,7 +116,13 @@
     "USB",
     "SIM",
     "IMEI",
-    "MAC"
+    "MAC",
+    "scaling_available_governors",
+    "scaling_governor",
+    "scaling_available",
+    "scaling",
+    "scaling_max_freq",
+    "cpuinfo_max_freq"
    ]
   },
   "command_names_and_flags": {

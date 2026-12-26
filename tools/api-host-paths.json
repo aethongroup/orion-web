@@ -4,6 +4,7 @@
     "/api/browse": "POST /api/browse is the browser's engine hand-off: it asks the installed host to open a URL in the image's own Chromium, because a page cannot start a program. It belongs to orion_host.py and not to a Pages Function - a web build has no engine to launch. The endpoint is not in orion_host.py yet; the page calls it only after /api/health answered as the host, and any answer that is not {ok:true} falls back to opening the page in a tab, so a host without the endpoint costs a fallback and not a broken browser.",
     "/api/fs/list": "served by orion_host.py",
     "/api/fs/read": "served by orion_host.py",
+    "/api/firmware": "GET /api/firmware is asked for at index.html:6514 only when /api/health has already answered as the host, inside an if(fromHost) guard, and the answer is tested with r.ok before it is read, so a web origin that gets the 404 document costs the firmware rows and nothing else. The host side is not in this repository - it is orion_host.py in aethongroup/orion-os - and this tree cannot say whether that file serves it yet. Only the installed system has firmware facts to report; a web origin has none.",
     "/api/health": "GET /api/health is served by orion_host.py and answers {\"orion_host\":1}. The same path on another project is that project's own handler.",
     "/api/net": "GET /api/net is the same shape as /api/power: the host's own network source, named in the same comment, guarded by r.ok. A web origin has no network state to report.",
     "/api/open": "served by orion_host.py",

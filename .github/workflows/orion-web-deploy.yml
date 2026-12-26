@@ -595,9 +595,49 @@ jobs:
       # stale working copy sat in main while a different page was live, and only a byte-for-byte fetch of /
       # caught it - so it runs here, after the upload, with retries because an edge can serve the previous
       # deployment for a few seconds.
-      - name: The page the host serves is the page in this commit
+      - name: The page the host serves is the page this run shipped
+        # WHICH PAGE, NAMED, BECAUSE THE DEFAULT WAS THE WRONG ONE. This compared the host against the index.html in
+        # the working tree, which is the commit the run was created for - and the ship stamps and pushes, so the
+        # page it uploads belongs to a later commit. Run 51924221519 was told "the host never served the page in
+        # this commit" for eight attempts about a page the host was serving from a commit that same run had just
+        # pushed. The comparison was real; the pair was wrong. The ship writes the commit it uploaded to its
+        # outcome file, so that is what this reads, and the tool is given that page by name and prints it in every
+        # sentence it fails with.
+        #
+        # Bounded, and its ending named: 8 attempts, 6 seconds apart, so at most about a minute - it cannot sit
+        # for twenty and then exit 1 with nothing to say. Every ending is one of three: the page matches (0), the
+        # host serves something else and both hashes are printed (1), or there was nothing to compare against (3).
+        id: page
         if: steps.ship.outcome == 'success'
-        run: node tools/check-served-page.mjs --url https://orion-2t5.pages.dev --retries 8 --delay 6
+        shell: bash
+        env:
+          RUNNER_TEMP_DIR: ${{ runner.temp }}
+        run: |
+          set -uo pipefail
+          outcome="${RUNNER_TEMP:-/tmp}/ship-outcome"
+          commit="$GITHUB_SHA"
+          if [ -s "$outcome" ] && grep -q '^commit ' "$outcome"; then
+            commit=$(awk '/^commit /{print $2; exit}' "$outcome")
+            echo "comparing the host against $commit, the commit the ship uploaded (this run was created for $GITHUB_SHA)"
+          else
+            echo "COULD-NOT-RUN: the ship wrote no outcome file naming the commit it uploaded, so which page the host should serve is unknown. Nothing was compared, and this is not a pass."
+            exit 3
+          fi
+          shipped="${RUNNER_TEMP:-/tmp}/shipped-index.html"
+          if ! git show "$commit:index.html" > "$shipped" 2>"${RUNNER_TEMP:-/tmp}/git-show.err"; then
+            echo "COULD-NOT-RUN: index.html at $commit could not be read out of the repository ($(head -1 "${RUNNER_TEMP:-/tmp}/git-show.err")), so there is nothing to compare the host against. This is not a pass."
+            exit 3
+          fi
+          echo "the page this run shipped: $shipped, $(wc -c < "$shipped") bytes, sha256 $(sha256sum "$shipped" | cut -d' ' -f1)"
+          started=$(date +%s)
+          rc=0
+          node tools/check-served-page.mjs --url https://orion-2t5.pages.dev --retries 8 --delay 6 --expect "$shipped" || rc=$?
+          echo "the comparison ran for $(( $(date +%s) - started ))s and ended $rc (0 match, 1 the host serves another page, 2 could not measure)"
+          if [ "$rc" = 2 ]; then
+            echo "COULD-NOT-RUN: the host could not be read, so whether it serves this run's page was not measured. This is not a pass."
+            exit 3
+          fi
+          exit "$rc"
 
       - name: Point 2 and 3 - hash the tree again after the ship and name what moved
         if: always()
@@ -625,11 +665,22 @@ jobs:
           echo "--- is anything in the deployed paths ignored by git?"
           git status --porcelain --ignored | grep -E '^!!' | head -20 || echo "    nothing ignored in this tree"
       - name: Record it, so provenance can trace this surface to this run
-        if: steps.guard.outputs.skip != 'true'
+        # ALWAYS, AND THAT IS THE POINT. This step used to be skipped whenever any earlier step failed, so on
+        # 2026-12-26 a deployment that really happened - the ship went out, the site moved to 0.6.50 at
+        # 872a4d816a27 - was left out of the record because a check about whether the page was right had failed.
+        # A deploy whose page check disagrees with it is the most interesting row in the file, not one to omit:
+        # the record is what makes a deployment attributable, and an unattributable deployment is the state this
+        # whole surface has been in for a day. The row carries the run, the commit the ship uploaded and, in the
+        # log above it, the page check's verdict.
+        if: always() && steps.guard.outputs.skip != 'true'
         shell: bash
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '958e5017e0e74e6858938ea978382ae9' }}
+          # The page check's own verdict, which goes INTO the row. A deployment that happened and whose page
+          # check disagreed with it is the row a reader most needs, and a row that says "success" about a run
+          # whose page check failed is the record lying in the safe-looking direction.
+          PAGE_OUTCOME: ${{ steps.page.outcome }}
         run: |
           set -euo pipefail
           # The ship writes this line immediately after the upload returns (tools/ship.sh), so this step
@@ -649,10 +700,20 @@ jobs:
             commit=$(awk '/^commit /{print $2; exit}' "$outcome")
             echo "recording the commit the ship uploaded ($commit); this run was created for $GITHUB_SHA"
           else
-            echo "the ship wrote no outcome file, so this step falls back to the run's own commit $GITHUB_SHA and says so"
+            # No outcome file means the ship never got as far as uploading. There is no deployment to record, and
+            # recording the run's own commit here would attribute somebody else's deployment to this run.
+            echo "nothing to record: the ship wrote no outcome file, so this run uploaded nothing. The host's newest deployment is not this run's, and no row is written for it."
+            exit 0
+          fi
+          # The page check's verdict travels in the row, not only in this log: the record is what a reader six
+          # weeks from now will have.
+          extra=()
+          if [ "${PAGE_OUTCOME:-}" = "failure" ]; then
+            extra=(--run-conclusion failure --failed-step "the page the host serves is the page this run shipped")
+            echo "the page check failed for this deployment, and that verdict goes into the row"
           fi
           node tools/ci/record-deployment.mjs --surface orion-2t5 --project orion --from-host \
-            --commit "$commit" --run-id "$GITHUB_RUN_ID" --workflow orion-web-deploy.yml --verify-only
+            --commit "$commit" --run-id "$GITHUB_RUN_ID" --workflow orion-web-deploy.yml --verify-only "${extra[@]}"
 
       # The shell moved, so the pin in the image repository is now behind the site, and the
       # update channel is behind the shell. Both live in aethongroup/orion-os, and the only
@@ -662,7 +723,10 @@ jobs:
       #
       # Not fatal: a dispatch that cannot be sent must not fail a deploy that already shipped.
       - name: Tell the image repository the shell moved
-        if: steps.guard.outputs.skip != 'true'
+        # The shell moved if the ship went out, and that fact does not stop being true because a later check
+        # about the page disagreed with it. So this runs whenever the ship succeeded, whatever came after it -
+        # on 2026-12-26 it was skipped by the page check's failure and the pin stayed behind for the tick.
+        if: always() && steps.ship.outcome == 'success' && steps.guard.outputs.skip != 'true'
         shell: bash
         env:
           # A workflow's own GITHUB_TOKEN is scoped to THIS repository and cannot POST a

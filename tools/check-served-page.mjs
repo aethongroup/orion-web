@@ -8,8 +8,15 @@
  * on main while a different page was live, and only a byte-for-byte fetch of / caught it.
  *
  *   node tools/check-served-page.mjs --url https://orion-2t5.pages.dev [--retries 8] [--delay 6]
+ *   node tools/check-served-page.mjs --url ... --expect /tmp/shipped-index.html   # against a named file
  *   node tools/check-served-page.mjs --file /tmp/captured.html     # compare a captured copy, no network
  *   node tools/check-served-page.mjs --selftest
+ *
+ * --expect exists because the default is the index.html in the working tree, and the working tree is the commit
+ * the run was created for, not the commit the ship uploaded. The ship stamps and pushes, so on 2026-12-26 run
+ * 51924221519 was told "the host never served the page in this commit" about a page the host was serving from a
+ * later commit that the same run had just pushed. The comparison was real and the pair was wrong: a run's SHA is
+ * what it was created for, and the commit it shipped is in the ship's own outcome file.
  *
  * Exit 0 when the served bytes hash to the tree's index.html, 1 when they do not, 2 when it cannot measure
  * (a check that cannot read its input is not a pass). Retries exist because an edge can serve the previous
@@ -28,6 +35,10 @@ const has = (k) => argv.includes('--' + k);
 
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 
+/* Which page this run is comparing the host against, named in every sentence that reports a mismatch. A reader
+   who cannot tell what the local side was will read a wrong pair as a product failure. */
+const EXPECT_LABEL = opt('expect') || 'this commit';
+
 function stampOf(text) {
   return {
     stamp: (text.match(/<meta name="stamp" content="([^"]+)">/) || [])[1] || '',
@@ -44,28 +55,35 @@ export function compare(localBytes, servedBytes) {
     ok: false,
     local: a,
     served: b,
-    why: `the host serves ${b} (${servedBytes.length} bytes, ${stampOf(servedBytes.toString('utf8')).stamp || 'no stamp'}) and this commit's index.html is ${a} (${localBytes.length} bytes, ${stampOf(localBytes.toString('utf8')).stamp || 'no stamp'})`,
+    why: `the host serves ${b} (${servedBytes.length} bytes, ${stampOf(servedBytes.toString('utf8')).stamp || 'no stamp'}) and the page this run compares it against, ${EXPECT_LABEL}, is ${a} (${localBytes.length} bytes, ${stampOf(localBytes.toString('utf8')).stamp || 'no stamp'})`,
   };
 }
 
 if (has('selftest')) {
   const a = Buffer.from('<meta name="stamp" content="orion-web-v1">A');
   const b = Buffer.from('<meta name="stamp" content="orion-web-v2">B');
-  const bad = [];
-  if (!compare(a, Buffer.from(a)).ok) bad.push('the same bytes must pass');
+  const cases = [];
+  const check = (name, cond) => { cases.push({ name, ok: !!cond }); };
+  check('the same bytes must pass', compare(a, Buffer.from(a)).ok);
   const m = compare(a, b);
-  if (m.ok) bad.push('different bytes must fail');
-  if (!/orion-web-v2/.test(m.why || '')) bad.push('the failure must name the stamp the host served');
+  check('different bytes must fail', !m.ok);
+  check('the failure must name the stamp the host served', /orion-web-v2/.test(m.why || ''));
+  // The pair, named. Without this a reader cannot tell which local page was compared, which is how a wrong pair
+  // reads as a product failure.
+  check('the failure must name which page it compared against', (m.why || '').includes(EXPECT_LABEL));
+  const expectCases = 4;
+  const bad = cases.filter((c) => !c.ok).map((c) => c.name);
+  if (cases.length !== expectCases) bad.push(`${cases.length} cases ran and ${expectCases} are named`);
   if (bad.length) { console.error('check-served-page selftest: FAILED - ' + bad.join('; ')); process.exit(1); }
-  console.log('check-served-page selftest: ok (3 cases)');
+  console.log(`check-served-page selftest: ok (${expectCases} cases)`);
   process.exit(0);
 }
 
 let localBytes;
 try {
-  localBytes = fs.readFileSync(path.join(ROOT, 'index.html'));
+  localBytes = fs.readFileSync(opt('expect') ? path.resolve(opt('expect')) : path.join(ROOT, 'index.html'));
 } catch (e) {
-  console.error(`check-served-page: cannot read index.html: ${e.message}`);
+  console.error(`check-served-page: cannot read ${EXPECT_LABEL} (${e.message}), so there is nothing to compare the host against - that is a could-not-measure, not a page that differs`);
   process.exit(2);
 }
 

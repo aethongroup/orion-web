@@ -163,7 +163,8 @@
     "USB-C",
     "SIM",
     "iPhone",
-    "iPad"
+    "iPad",
+    "turbo"
    ]
   },
   "file_extensions_and_placeholders": {

@@ -1200,10 +1200,12 @@
  },
  "allowHalf": {
   "zh-CN": {
-   "i_read_the_window_in_front_of_yo": "intentional bilingual gloss: each command is named in Chinese and in English"
+   "i_read_the_window_in_front_of_yo": "intentional bilingual gloss: each command is named in Chinese and in English",
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
   },
   "zh-TW": {
-   "i_read_the_window_in_front_of_yo": "intentional bilingual gloss: each command is named in Chinese and in English"
+   "i_read_the_window_in_front_of_yo": "intentional bilingual gloss: each command is named in Chinese and in English",
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
   },
   "ceb": {
    "i_read_the_window_in_front_of_yo": "the pack's own dark_mode chip is untranslated, so composing the list would copy that defect",

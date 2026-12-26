@@ -103,6 +103,12 @@ if (same) {
   console.log(`product version: ${r.version} already recorded in ${FILE} with the same per-platform numbers, so nothing was written`);
   process.exit(0);
 }
+/* THE FILE'S OWN INDENTATION, NOT ONE THIS TOOL PREFERS. version.json is written by the stamp with a
+   one-space indent, and a writer that re-serialised it in two would move every line of a tracked file before
+   the ship's "the writers moved tracked files this commit does not carry" check - which would refuse the ship
+   for a change nobody made. The indent is read from the file and handed back to it. */
+const raw = fs.readFileSync(FILE, 'utf8');
+const indent = (raw.match(/^\{\n(\s+)"/) || [, ' '])[1];
 doc.product = block;
-fs.writeFileSync(FILE, JSON.stringify(doc, null, 2) + '\n');
+fs.writeFileSync(FILE, JSON.stringify(doc, null, indent) + '\n');
 console.log(`product version: ${r.version} written to ${FILE} from ${PLATFORMS.join(', ')} (${Object.entries(r.sources).map(([k, v]) => k + ' ' + v.version).join(', ')}); the web's own number in \`version\` is untouched`);

@@ -1,6 +1,6 @@
 {
- "version": "0.6.42",
- "build": "458b2fa5ec30",
+ "version": "0.6.43",
+ "build": "b87fab885e09",
  "notes": [
   {
    "en": "The home screen is the app list now: eight apps, and each one opens. The dock keeps the four you use most, so the same five no longer appear twice. Long names wrap onto a second line instead of shrinking, so every label is one size.",
@@ -11,18 +11,18 @@
   "version": "0.6.42",
   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.42/ORION-0.6.42-x64.exe"
  },
- "indexSha256": "3b834413dcfe7a66f4e4aa04efca009ba2ba880116153f78979d0ad22abf746a",
- "indexBytes": 1902911,
- "stamp": "orion-web-v866",
- "buildDigest": "458b2fa5ec30",
- "updated": "2026-12-25T16:41:16.728Z",
+ "indexSha256": "7d8c9e92cbdc629e54f47cea00d465bc8b52ff654d55d4ebc86573b436ae2e47",
+ "indexBytes": 1905054,
+ "stamp": "orion-web-v867",
+ "buildDigest": "b87fab885e09",
+ "updated": "2026-12-26T08:08:15.609Z",
  "surfaces": [
   {
    "surface": "web",
-   "version": "0.6.42",
-   "build": "458b2fa5ec30",
-   "stamp": "orion-web-v866",
-   "updated": "2026-12-25T16:41:16.728Z",
+   "version": "0.6.43",
+   "build": "b87fab885e09",
+   "stamp": "orion-web-v867",
+   "updated": "2026-12-26T08:08:15.609Z",
    "source": "derived from this build",
    "status": "read"
   },

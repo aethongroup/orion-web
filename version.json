@@ -8,8 +8,8 @@
   }
  ],
  "exe": {
-  "version": "0.6.32",
-  "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.32/ORION-0.6.32-x64.exe"
+  "version": "0.6.42",
+  "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.42/ORION-0.6.42-x64.exe"
  },
  "indexSha256": "3b834413dcfe7a66f4e4aa04efca009ba2ba880116153f78979d0ad22abf746a",
  "indexBytes": 1902911,
@@ -28,9 +28,9 @@
   },
   {
    "surface": "simulator",
-   "version": "0.6.32",
+   "version": "0.6.42",
    "build": null,
-   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.32/ORION-0.6.32-x64.exe",
+   "url": "https://github.com/aethongroup/aethon-desktop/releases/download/orion-desktop-v0.6.42/ORION-0.6.42-x64.exe",
    "source": "version.json exe.version (aethon-desktop release)",
    "status": "read"
   },

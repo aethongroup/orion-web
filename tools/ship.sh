@@ -805,10 +805,20 @@ test -s "$UPLOAD_MANIFEST" || { echo "ship: the upload manifest was not written 
 UPLOAD_TIMEOUT_SECONDS=${UPLOAD_TIMEOUT_SECONDS:-900}
 OUT=""
 _urc=0
+_ustart=$(date +%s)
 if [ "$COMMIT_DIRTY" = "1" ]; then
   OUT=$(timeout "$UPLOAD_TIMEOUT_SECONDS" npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" --commit-dirty=true 2>&1) || _urc=$?
 else
   OUT=$(timeout "$UPLOAD_TIMEOUT_SECONDS" npx --yes wrangler@3.90.0 pages deploy . --project-name=orion --branch=main --commit-hash "$COMMIT" 2>&1) || _urc=$?
+fi
+_udur=$(( $(date +%s) - _ustart ))
+# THE UPLOAD'S OWN NUMBER, IN THE LOG AND IN THE SUMMARY. Thirteen minutes is normal for this repository, and
+# on 2026-12-26 three runs were called hung because nobody could see that the upload was still working: the
+# step had been in progress for longer than the live proof's window, and the window only starts when the
+# upload returns. A reader needs the upload's duration as its own number, not as a step that overran.
+echo "ship: the upload took ${_udur}s (ceiling ${UPLOAD_TIMEOUT_SECONDS}s)"
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  printf '**upload:** %ss (ceiling %ss)\n\n' "$_udur" "$UPLOAD_TIMEOUT_SECONDS" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 fi
 if [ "$_urc" = "124" ]; then
   printf '%s\n' "$OUT" | tail -4 >&2

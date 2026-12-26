@@ -22,7 +22,7 @@
 "a_view": "machine",
 "a_weather": "machine",
 "ab_boot_host": "agent",
-"ab_boot_legacy": "agent",
+"ab_boot_legacy": "english-copy",
 "ab_boot_uefi": "agent",
 "ab_build": "agent",
 "ab_cores": "agent",

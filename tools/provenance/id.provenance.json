@@ -1181,7 +1181,6 @@
 "br_retry": "agent",
 "br_saved_to": "agent",
 "br_search_for": "agent",
-"br_search_ph": "agent",
 "sec_boot": "agent",
 "sec_found": "agent",
 "sec_fw": "agent",

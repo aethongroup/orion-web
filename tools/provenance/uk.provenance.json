@@ -780,20 +780,16 @@
 "s3_p_busy": "agent",
 "s3_p_cam": "machine",
 "s3_p_ceilline": "agent",
-"s3_p_ceilline_d": "agent",
 "s3_p_check": "machine",
 "s3_p_checking": "agent",
 "s3_p_clip": "agent",
 "s3_p_cores": "machine",
 "s3_p_cores_d": "agent",
 "s3_p_cpuline": "agent",
-"s3_p_cpuline_d": "agent",
 "s3_p_denied": "english-copy",
 "s3_p_geo": "machine",
 "s3_p_govaline": "agent",
-"s3_p_govaline_d": "agent",
 "s3_p_govline": "english-copy",
-"s3_p_govline_d": "agent",
 "s3_p_granted": "english-copy",
 "s3_p_hw": "agent",
 "s3_p_max": "machine",
@@ -1123,7 +1119,11 @@
 "you_are_offline_so_this_app_cannot_l": "machine",
 "you_are_online": "machine",
 "your_files_notes_and_settings_stay_a": "machine",
-"your_installed_system_is_erased": "machine"
+"your_installed_system_is_erased": "machine",
+"s3_p_cpuline_d": "agent",
+"s3_p_ceilline_d": "agent",
+"s3_p_govaline_d": "agent",
+"s3_p_govline_d": "agent"
 },
 "reviewed": []
 }

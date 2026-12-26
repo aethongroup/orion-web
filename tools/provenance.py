@@ -70,6 +70,21 @@ import argparse, glob, json, os, re, sys
 
 ORIGINS = ('english-copy', 'authored', 'machine', 'agent')
 PLACEHOLDER = re.compile(r'\{[a-zA-Z0-9_]+\}')
+
+def _allow_tokens():
+    """Every word tools/lang-allow.json declares English on purpose."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lang-allow.json')
+    try:
+        rec = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return set()
+    out = set()
+    for v in rec.values():
+        if isinstance(v, list):
+            out.update(x for x in v if isinstance(x, str))
+    return out
+
+ALLOW_TOKENS = _allow_tokens()
 DEFAULT_TEXT = {
     'authored': None,                   # nothing shown: written for the app, which is the default
     'agent': None,                      # nothing shown yet: the packs carry no label copy for it
@@ -143,7 +158,14 @@ def check_locale(locale, pack, en, rec, strict):
                 violations.append(('placeholder_only_authored', '%s: value is only %r but is marked authored' % (key, value)))
         if locale != 'en' and en.get(key) is not None and value == en.get(key):
             counts['identical'] += 1
-            if mark in ('authored', 'machine', 'agent'):
+            # A word the tree already declares English on purpose - a brand, a command keyword, a
+            # technical term - is identical in every language because that is what it is. tools/lang-allow.json
+            # is that list and check-tree already reads it for the half-string rule; reading the same list
+            # here stops this warning from being a wall of acronyms nobody reads.
+            if value.strip() in ALLOW_TOKENS:
+                counts.setdefault('identical_allowed', 0)
+                counts['identical_allowed'] += 1
+            elif mark in ('authored', 'machine', 'agent'):
                 warnings.append(('identical_marked_written', '%s: value is byte-identical to English but marked %s' % (key, mark)))
         if key in reviewed:
             counts['reviewed_person'] += 1

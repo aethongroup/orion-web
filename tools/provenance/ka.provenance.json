@@ -21,7 +21,6 @@
 "a_term": "machine",
 "a_view": "machine",
 "a_weather": "machine",
-"ab_boot_host": "agent",
 "ab_boot_uefi": "agent",
 "ab_build": "agent",
 "ab_cores": "agent",
@@ -1158,7 +1157,6 @@
 "br_retry": "agent",
 "br_saved_to": "agent",
 "br_search_for": "agent",
-"br_search_ph": "agent",
 "qs_batpct": "agent",
 "qs_game": "agent",
 "sec_boot": "agent",
@@ -1168,11 +1166,11 @@
 "sec_no_host": "agent",
 "sec_not_yet": "agent",
 "sec_reading": "agent",
-"sec_scanned": "agent",
 "sec_scanning": "agent",
 "sec_title": "agent",
 "sec_transport": "agent",
-"seed_ideas_name": "agent"
+"seed_ideas_name": "agent",
+"ab_boot_host": "agent"
 },
 "reviewed": []
 }

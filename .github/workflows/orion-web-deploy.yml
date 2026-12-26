@@ -497,6 +497,9 @@ jobs:
           # record line to carry. Outside the tree on purpose: ship.sh refuses a tree holding files no
           # commit names, and the upload is the whole directory.
           SHIP_UNMEASURED_FILE: ${{ runner.temp }}/ship-unmeasured.json
+          # The same file this step tees the ship's output into. ship.sh's exit trap reads it to put the
+          # refusing gate's own sentence in the job summary, which is readable without the log host.
+          SHIP_LOG: ${{ runner.temp }}/ship.log
         run: |
           # A could-not-measure is neither a pass nor a red, and it must not be read as either. Since
           # 2026-12-16 the ship stops before the tag when a measurement of ITS OWN BYTES could not run: the
@@ -595,6 +598,20 @@ jobs:
       # stale working copy sat in main while a different page was live, and only a byte-for-byte fetch of /
       # caught it - so it runs here, after the upload, with retries because an edge can serve the previous
       # deployment for a few seconds.
+      - name: The ship log, kept when the ship refused
+        # THE SUMMARY IS THE PART THAT NEEDS NO TOKEN; THIS IS THE PART THAT KEEPS THE DETAIL. On
+        # 2026-12-26 three ships refused in the gates and the lane could not open any of the three logs:
+        # productionresultssa2 refused its browser route with ERR_TUNNEL_CONNECTION_FAILED, web_fetch
+        # truncated before the failure, and the API wanted a token. A refusal whose log nobody can read
+        # costs a round of guessing instead of a two-minute fix, so the log rides with the run.
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ship-log
+          path: ${{ runner.temp }}/ship.log
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: The page the host serves is the page this run shipped
         # WHICH PAGE, NAMED, BECAUSE THE DEFAULT WAS THE WRONG ONE. This compared the host against the index.html in
         # the working tree, which is the commit the run was created for - and the ship stamps and pushes, so the

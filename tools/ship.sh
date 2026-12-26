@@ -36,6 +36,63 @@ on_ship_exit() {
     fi
     exit 0
   fi
+  # A REFUSAL THAT EXISTS ONLY IN A BLOB-HOSTED LOG IS A REFUSAL NOBODY CAN ACT ON. Three ships on
+  # 2026-12-26 stopped in the gates and each one cost a round of guessing: the log host refused the lane's
+  # browser route (ERR_TUNNEL_CONNECTION_FAILED), web_fetch truncated before the failure, and the API wants
+  # a token for logs. The gates were right every time; what was wrong was that the sentence saying which
+  # gate and why was only reachable by opening a log the reader could not open. A job summary is on the run
+  # page and needs no token and no blob host, so a refusal writes itself there too. The log is unchanged
+  # and still the full record - this is the readable copy, not a replacement.
+  if [ "$rc" -ne 0 ] && [ "${PUBLISHED:-0}" != "1" ]; then
+    phase_line=""
+    refusal=""
+    if [ -n "${SHIP_LOG:-}" ] && [ -r "${SHIP_LOG:-}" ]; then
+      phase_line=$(grep -oE '^ship: (order: the gates|uploading commit|deployment |the remote carries|pushed the build)' "$SHIP_LOG" 2>/dev/null | tail -1)
+      # A LINE THAT ENDS IN A COLON IS A HEADING FOR WHAT FOLLOWS. "check-tree FAILED:" is the word; the
+      # sentence that says which gate and why is the line under it. Carrying only the first is how a summary
+      # reproduces the very problem it exists to fix, so the next non-empty line rides along when the
+      # matched line ends in a colon.
+      refusal=$(awk '
+        /FAIL|REFUS|COULD-NOT-RUN|REFUSED/ { want=NR; line=$0 }
+        { buf[NR]=$0 }
+        END {
+          if (!want) exit
+          out=line
+          if (line ~ /:[[:space:]]*$/) {
+            for (i=want+1; i<=NR; i++) if (buf[i] !~ /^[[:space:]]*$/) { out=out "\n" buf[i]; break }
+          }
+          print out
+        }' "$SHIP_LOG" 2>/dev/null)
+      if [ -z "$refusal" ]; then
+        # NOT EVERY REFUSAL SAYS "FAIL". The clean-tree check refuses with "ship: the tree has uncommitted
+        # changes before anything is stamped, so what would upload is not a commit" - a refusal in plain
+        # words that none of the four words appears in, and a summary that fell back to "no line matched"
+        # would have hidden the one sentence the reader needs. So the fallback is the last line the ship
+        # printed, and the block says that is what it is rather than dressing it as a matched failure.
+        refusal=$(grep -v '^[[:space:]]*$' "$SHIP_LOG" 2>/dev/null | tail -1)
+        refusal_how="the last line the ship printed (no line carried FAIL, REFUS, COULD-NOT-RUN or REFUSED)"
+      fi
+    fi
+    if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+      {
+        echo "### Ship: refused, nothing published"
+        echo
+        echo "This ship exited $rc before anything was published, so nothing was uploaded, proved, recorded or tagged. The gate is right; this block exists so the refusal can be read without the log host."
+        echo
+        echo "- stage: \`${SHIP_STAGE:-start}\`"
+        echo "- phase marker: ${phase_line:-none printed, so it stopped before the gates finished}"
+        echo "- commit: \`${GITHUB_SHA:-unknown}\`"
+        echo "- run: ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
+        echo
+        echo "Refused with, verbatim - the wording is what tells a reader which fix to make${refusal_how:+ (${refusal_how})}:"
+        echo
+        echo '```'
+        echo "${refusal:-the ship log could not be read, so no sentence was captured - the log is attached to this run as an artifact}"
+        echo '```'
+      } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+    fi
+    exit "$rc"
+  fi
   exit "$rc"
 }
 trap on_ship_exit EXIT

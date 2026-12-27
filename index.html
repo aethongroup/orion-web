@@ -1437,7 +1437,7 @@ kbd{font:inherit;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px so
    floating pill about 22% of the screen wide, tiles about 22px with ~6px between them, a full radius and
    its own padding, sitting clear of the bottom edge. What ORBIT had was a 97%-wide strip carrying a
    clock, a network readout and a tray, which is a different object rather than a different finish. */
-#mdock.shell-bar{width:auto;max-width:min(94vw,640px);height:var(--barh,84px);padding:10px 14px;border-radius:26px;gap:4px;align-items:center}
+#mdock.shell-bar{width:auto;height:var(--barh,84px);padding:10px 14px;border-radius:26px;gap:4px;align-items:center}
 #mdock.shell-bar .mdk{width:var(--dsz);height:var(--dsz);border-radius:16px;padding:0;display:grid;place-items:center}
 #mdock.shell-bar .mdk svg,#mdock.shell-bar .mdk .ico{width:78%;height:78%}
 #mdock.shell-bar .tb-lab{display:none}
@@ -9524,44 +9524,12 @@ function winMenuPlace(w){
  }catch(e){return 'ERR '+e}}
 function dockStyle(n){document.body.className=document.body.className.replace(/\bdk\d+\b/g,'').trim();document.body.classList.add('dk'+(n||1));winTopStyle()}
 window.dockStyle=dockStyle;
-function renderDock(){const d=$('#mdock');if(!d)return;dockStyle(mx('dstyle')||1);
- const run=[...new Set(WINS.map(w=>w.app))];const P=pins().filter(id=>SPECIAL[id]||APPDEF[id]);const ids=[...P,...run.filter(x=>!P.includes(x)&&APPDEF[x])];
- (function(){const _ds=Number(mx('dsize'))||48;d.style.setProperty('--dscale',String(Math.max(.5,Math.min(2,_ds/48)).toFixed(3)));d.style.setProperty('--dsz','var(--d6tile)')})();
- let h='<button class="mdk sp" data-s="launcher" data-i18n-aria="launcher" aria-label="'+esc(t('launcher'))+'" title="'+esc(t('launcher'))+'">'+SPECIAL.launcher.icon()+'</button><span class="msep"></span>';
- let sepDone=false;
- ids.forEach(id=>{const sp=SPECIAL[id];const _runOnly=!P.includes(id)&&WINS.some(w=>w.app===id);if(_runOnly&&!sepDone){sepDone=true;h+='<span class="msep2" aria-hidden="true"></span>'}const ws=WINS.filter(w=>w.app===id);const nm=sp?sp.label():t(APPDEF[id].k);const b=sp?0:badgeFor(id);const pinned=P.includes(id);
-  h+='<button class="mdk'+(ws.length?' run':'')+(ws.length&&ws.every(w=>w.min)?' min':'')+(ws.some(w=>w===focused)?' foc':'')+'" draggable="'+(pinned?'true':'false')+'" data-a="'+id+'" aria-label="'+esc(nm)+'" title="'+esc(nm)+'">'+(sp?sp.icon():aic(id))+(b?'<i class="mbd">'+(b>9?'9+':b)+'</i>':'')+'</button>'});
- h+='<button class="mtrash" data-i18n-aria="jl_unpin" aria-label="'+esc(t('jl_unpin'))+'" title="'+esc(t('jl_unpin'))+'">'+sv('x',16)+'</button>';
-
- d.innerHTML=h;setTimeout(()=>{if(typeof layoutBand==='function')layoutBand()},0);
- /* The status cluster is appended to the bar after it is built, because the bar is rebuilt into its
-    shell-bar parts after the string above is composed and a span inside that string does not survive.
-    It carries the reading once per screen: CSS hides it under the picks whose system keeps these
-    numbers elsewhere, so macOS and Linux show them in the top bar and nothing is printed twice. */
- try{
-  if(!d.querySelector('.tbstat')){
-   var st=document.createElement('span');st.className='tbstat';
-   st.innerHTML='<span class="stt" data-stat="net"></span><span class="stt" data-stat="bat"></span><span class="tclk2" id="tclk2"></span>';
-   d.appendChild(st);
-  }
-  if(typeof paintBar==='function')paintBar();
- }catch(e){}
- d.querySelector('[data-s=launcher]').onclick=()=>SPECIAL.launcher.run();
- const tr=d.querySelector('.mtrash');
- if(tr){tr.ondragover=e=>{e.preventDefault();tr.classList.add('hot')};tr.ondragleave=()=>tr.classList.remove('hot');
-  tr.ondrop=e=>{e.preventDefault();tr.classList.remove('hot');const id=e.dataTransfer.getData('text/plain');if(!id)return;const p=pins().filter(x=>x!==id);mxset('pins',p);toast(t('jl_unpin'))};
-  tr.onclick=()=>toast(t('jl_unpin'))}
- d.querySelectorAll('[data-a]').forEach(b=>{const id=b.dataset.a;
-  b.onclick=()=>{closeLauncher();if(SPECIAL[id])return SPECIAL[id].run();const ws=WINS.filter(w=>w.app===id);if(!ws.length)return openApp(id);
-   const cur=ws.filter(w=>w.ws===curWs);const pool=cur.length?cur:ws;const f=focused&&pool.includes(focused)?focused:null;
-   if(f){if(pool.length===1){minimize(f)}else{const i=pool.indexOf(f);const n=pool[(i+1)%pool.length];n.min?restore(n):focus(n)}}else{const w=pool[pool.length-1];w.min?restore(w):focus(w)}};
-  b.oncontextmenu=e=>{e.preventDefault();jumpList(id,b)};
-  b.onkeydown=e=>{if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){e.preventDefault();jumpList(id,b)}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const l=[...d.querySelectorAll('.mdk')];const i=l.indexOf(b);const n=l[i+(e.key==='ArrowRight'?1:-1)*(document.documentElement.dir==='rtl'?-1:1)];if(n){e.preventDefault();n.focus()}}};
-  b.ondragstart=e=>{e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move'};
-  b.ondragover=e=>{e.preventDefault()};
-  b.ondrop=e=>{e.preventDefault();const from=e.dataTransfer.getData('text/plain');if(!from||from===id)return;const p=pins().slice();const i=p.indexOf(from),j=p.indexOf(id);if(i<0||j<0)return;p.splice(i,1);p.splice(j,0,from);mxset('pins',p)}});
- /* window preview on hover is the overview; keep the dock light */
-}
+/* A SECOND renderDock STOOD HERE, AND THE ONE BELOW SILENTLY REPLACED IT. Read on 2026-12-27: this
+   function and the renderDock=function at the shell bar were both in this file, and the later assignment
+   won, so everything above ran for nobody. It was not a fallback and nothing switched to it; it was dead
+   code that cost every reader the work of deciding which one runs. Removed rather than renamed, because a
+   kept copy invites the next reader to wire it up. tests/duplicate-definitions.test.mjs now fails when any
+   one file defines a name twice without the later definition saving the earlier one first. */
 function jumpList(id,el){const r=el.getBoundingClientRect();const items=[];const sp=SPECIAL[id];const nm=sp?sp.label():t(APPDEF[id].k);const ws=WINS.filter(w=>w.app===id);
  items.push([nm+(ws.length?'':''),()=>{sp?sp.run():openApp(id)}]);
  if(!sp&&!APPDEF[id].single)items.push([t('jl_new'),()=>openApp(id)]);
@@ -11739,7 +11707,7 @@ SPECIAL.launcher.icon=()=>'<span class="ico dkl"><img class="omk-img" alt="" dra
  const clock=d.querySelector('.tb-clock');const widget=$('#desktop > .widget');if(clock&&widget){clock.replaceChildren(widget);widget.classList.add('tb-clock-display')}
  if(tray&&!tray.querySelector('#tb-sound')){const b=document.createElement('button');b.id='tb-sound';b.className='tbtn';b.setAttribute('data-i18n','qs_vol');b.setAttribute('aria-label',t('qs_vol'));b.title=t('qs_vol');b.innerHTML=sv('vol',18);b.onclick=()=>{if(typeof toggleQS==='function')toggleQS();else openSettings('disp')};tray.prepend(b)}
 }
-renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();try{d.setAttribute('aria-label',t('launcher'))}catch(e){}dockStyle(SKINBAR());try{applyRunStyle()}catch(e){}d.classList.add('shell-bar');
+function renderDock(){const d=$('#mdock');if(!d)return;skinAttrs();try{d.setAttribute('aria-label',t('launcher'))}catch(e){}dockStyle(SKINBAR());try{applyRunStyle()}catch(e){}d.classList.add('shell-bar');
  /* THE ROW IS LAID OUT TO FIT, WHICH IS THE ONLY PLACE THIS HOLDS. Measured 2026-12-27: with an app open the dock
     went from 332px to 382px at a 360px window and hung 11px off each edge, failing 22 of 29 surfaces and freezing
     the ship for a day. A cap written in the stylesheet does not reach this element in this state, and a cap written
@@ -11748,14 +11716,14 @@ renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();try{d.setAttr
     until the row fits the window, and if it still cannot fit the row scrolls rather than hanging off. Measured in
     layout pixels against clientWidth, not vw and not a rect, because this shell lays the desktop out at one width
     and renders it at another below 360 (measured: desktop computed 359.996px, rect 320 at a 320 window). */
+ /* This used to shrink the tiles and then, if that was not enough, write an inline max-width and scroll the
+    row. Both are gone: the row is sized in renderDock, where the tiles are built. What is left is the check
+    that the build got it right, and one rebuild if a resize outran the last build - so a row that no longer
+    fits is corrected by rebuilding it, not by a second rule for its width. */
  window.fitDock=function(){const d=document.getElementById('mdock');if(!d)return;
   const avail=document.documentElement.clientWidth-16;
-  let t=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--d6tile'))||56;
-  d.style.setProperty('--d6tile',t+'px');
-  let guard=0;
-  while(d.offsetWidth>avail&&t>34&&guard++<40){t-=2;d.style.setProperty('--d6tile',t+'px')}
-  if(d.offsetWidth>avail){d.style.maxWidth=avail+'px';d.style.overflowX='auto';d.style.scrollbarWidth='none'}
-  else{d.style.maxWidth='';d.style.overflowX=''}};
+  let t=parseFloat(getComputedStyle(d).getPropertyValue('--d6tile'))||56, guard=0;
+  while(d.offsetWidth>avail&&t>30&&guard++<60){t-=2;d.style.setProperty('--d6tile',t+'px')}};
  try{requestAnimationFrame(()=>{try{window.fitDock()}catch(e){}})}catch(e){}/* The launcher tile is the one tile the app-icon helper never made: it carries the ORBIT mark as a bare
    image, so under the plate it kept its own colours and read as the odd tile in the row. Wrapping it in
    the same .ico span the pins use gives every tile one structure and lets one rule serve them all. */
@@ -11782,7 +11750,23 @@ renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();try{d.setAttr
  /* Six at rest, the rest behind one overflow tile. Measured on the reference: its dock carries six app
     tiles and no more; a row that grows until it fills the screen is a bar, which is what this replaces. */
  const _all=[..._pinned,..._extra];
- const _CAP=6;
+ /* THE WIDTH OF THE ROW IS DECIDED HERE, ONCE, IN THE CODE THAT BUILDS THE TILES. Measured 2026-12-27 at
+    360x800 with openApp('eon'): DIV.glass.shell-bar computed max-width 338.4px from the stylesheet, no inline
+    max-width, scrollWidth 360 = clientWidth 360, so nothing overflowed that day - but an earlier report saw a
+    382px dock in a window-open state, and a width that CSS, an inline style and a post-render shrink pass can
+    each change is a width nobody owns. So the row is sized from the tiles outwards: the tile size is reduced
+    from the stylesheet's size towards a 34px floor until the row fits, and only if it still cannot fit are
+    tiles moved behind the overflow tile. Nothing below writes a max-width, because a cap that has to agree
+    with this arithmetic is the second place the width comes from. */
+ const _avail=Math.max(0,(document.documentElement.clientWidth||innerWidth)-16);
+ const _pad=28,_gap=4,_stat=84,_slack=4;   /* _stat: the status cluster the bar appends after its tiles; _slack: rounding */
+ let _tile=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--d6tile'))||56;
+ let _slots=Math.min(6,_all.length);
+ const _rowW=(t,slots)=>_pad+(1+slots+(_all.length>slots?1:0))*(t+_gap)+_stat+_slack;
+ while(_rowW(_tile,_slots)>_avail&&_tile>34)_tile-=2;
+ while(_rowW(_tile,_slots)>_avail&&_slots>1)_slots--;
+ d.style.setProperty('--d6tile',_tile+'px');
+ const _CAP=Math.min(6,_slots);
  const _shown=_all.length>_CAP?_all.slice(0,_CAP):_all;
  const _overflow=_all.length>_CAP?_all.length-_CAP:0;
  p.innerHTML=_shown.map(id=>{const sp=SPECIAL[id],name=sp?sp.label():t(APPDEF[id].k);
@@ -11817,7 +11801,7 @@ renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();try{d.setAttr
  tasks.innerHTML='';
  tasks.querySelectorAll('[data-window-id]').forEach(b=>{b.onclick=()=>{const w=WINS.find(w=>String(w.id)===b.dataset.windowId);if(!w)return;if(w.min)restore(w);else if(focused===w)minimize(w);else focus(w)};b.oncontextmenu=e=>{e.preventDefault();const w=WINS.find(w=>String(w.id)===b.dataset.windowId);if(w)jumpList(w.app,b)}});
  shellRelocateTray();shellMeasureBar();
-};
+}
 buildDockRun=function(){renderDock()};
 const shellChromeBase=buildChrome;
 buildChrome=function(){shellChromeBase.apply(this,arguments);shellRelocateTray();shellMeasureBar();try{orionTrayExtras()}catch(e){}};

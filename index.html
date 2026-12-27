@@ -12605,13 +12605,7 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
    else if(e.key==='ArrowRight'){e.preventDefault();var f=wrap.querySelector('[data-a],[data-note],[data-lucid]');if(f)f.focus()}
    else if(e.key==='Escape'){e.stopPropagation();closeLauncher()}
   });
-  /* the shared DATUM script fills the legal slot once, when it runs; the drawer is rebuilt on every
-     open, so the slot has to be refilled after each render or the row comes back empty */
-  function datumLegalSync(){
-   function fill(){try{if(window.DatumAccount&&typeof window.DatumAccount.legalRow==='function')window.DatumAccount.legalRow()}catch(e){}}
-   fill();setTimeout(fill,300);setTimeout(fill,900);
-  }
-  drawRail();draw();datumLegalSync();
+  drawRail();draw();
   l.querySelector('#smshelf').onclick=function(){closeLauncher();openShelf()};
   l.querySelector('#smset').onclick=function(){closeLauncher();openApp('set')};
   l.querySelector('#smlock').onclick=function(){closeLauncher();login()};
@@ -12819,7 +12813,6 @@ html.light #launcher .smfoot{background:linear-gradient(180deg,rgba(15,23,42,.03
   /* icons created after load also get the new art */
   window.__premIcon=prem;
   try{ICONURI.about='orion-mark-96.png?v=893'}catch(e){}   /* ORBIT's own mark: the four orbs alone, no plate, the same artwork the PWA icon uses */ }catch(e){} try{if(typeof renderDock==='function')renderDock()}catch(e){}try{if(typeof chromeRelabel==='function')chromeRelabel()}catch(e){} try{if(typeof drawWidgets==='function')drawWidgets()}catch(e){} try{if(document.getElementById('launcher'))buildLauncher()}catch(e){}})();</script><style id="v32css">/* ===== v32: start menu rebuilt (search, rail, pinned tiles, two-column all-apps, user card) ===== */#launcher .sm{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:14px 16px var(--smbottom,96px)}
-#launcher .smlegal{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 12px 11px;font-size:11.5px;color:var(--tx2);border-top:1px solid var(--line);flex-wrap:wrap}.smlegal a{color:var(--tx2);text-decoration:none}.smlegal a:hover{color:var(--tx)}
 .smcard{width:min(712px,100%);height:auto;max-height:calc(100% - var(--smbottom,84px) - 8px);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
 #launcher .smhead{display:flex;align-items:center;gap:11px;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.075);flex:0 0 auto}
 #launcher .smhead .mag{opacity:.7;display:grid;place-items:center;flex:0 0 auto}

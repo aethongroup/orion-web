@@ -13485,9 +13485,14 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
       what the box holds and the columns are added to the right; only when the columns run out of width do
       the rows grow and the grid scroll. Computing the rows from the tile count instead gave 5+4 in a
       746px box, which is the same tiles in a shape he did not choose. */
-   var n=tiles.length, cols, rows, needCols=Math.ceil(n/rowsFit);
-   if(needCols<=colsFit){cols=needCols;rows=rowsFit}
-   else{cols=colsFit;rows=Math.ceil(n/cols)}
+   /* ONE COLUMN, AND NOTHING WRAPS. His rule in his own words on 2026-12-14: "ايقونات برنامج الديسكتوب
+      تكون تحت بعض مش جمب بعض" - desktop icons one under another, not side by side. A 7-then-2 wrap was
+      added on 2026-12-22 (ad73f016, 0aa660e3) on the strength of a comment claiming he had picked that
+      split; no message of his states it, and the column rule does. So the rows are the tiles and the
+      column is one: the row gives way until every tile clears the dock, rather than growing sideways. */
+   var n=tiles.length, cols=1, rows=n;
+   var fitRow=Math.floor((boxH-padTop)/Math.max(1,n));
+   if(fitRow>0)rowH=Math.max(44,Math.min(rowH,fitRow));
    /* important, because the column rule in the stylesheet sets one column with !important and an inline
       declaration loses to it: without this the items were placed into an implicit 1314px second column
       while the explicit grid stayed 86px wide (measured 2026-12-22). */

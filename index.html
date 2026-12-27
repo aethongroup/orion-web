@@ -2319,6 +2319,17 @@ html.light .homegrid .hg,html.light .homegrid .hg span{color:#0b0d12;text-shadow
    black halo - the halo existed to make the wrong ink legible in a screenshot, and it measured 1.1:1.
    Do not re-add a halo to fix a label: fix the ink. A faint light halo stays for busy wallpapers. */
 html.light .homegrid .hg span{color:var(--tx);text-shadow:0 1px 2px rgba(255,255,255,.55)}
+/* THE LABEL HOLDS ON ANY WALLPAPER, AND IT IS THE LABEL THAT CARRIES IT, NOT A TILE BEHIND THE MARK.
+   Bare marks are his rule, and with the tile gone the label was white 11px text on a pale wallpaper:
+   measured on the served page at 1440x813 on 2026-12-27, "System Monitor" and "Security" sat at the
+   edge of legibility on the purple wall, which is the first thing anyone would say about the frame.
+   The scrim is a faint pill behind the TEXT ONLY - not behind the icon, which stays bare on the
+   wallpaper - plus a dark halo on the ink. Checked against a pale wall and a dark one before it
+   shipped: white on the pill reads on both, where ink that followed the theme read on neither. */
+.homegrid .hg span,html.light .homegrid .hg span,html:not(.light) .homegrid .hg span{color:#fff;
+  background:rgba(10,12,20,.42);border-radius:8px;padding:1px 7px;box-shadow:0 1px 4px rgba(0,0,0,.4);
+  text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .homegrid[data-inkpending] .hg span{visibility:hidden}
 /* look 2's top bar is a dark glass pill; over a light wallpaper it read as a grey slab and its
    title text (--tx2, dark in light theme) disappeared into it. Same pill, light fill, in light theme. */

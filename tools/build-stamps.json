@@ -1,13 +1,6 @@
 {
  "stamps": [
   {
-   "n": 693,
-   "build": "49b78b6db1d8",
-   "by": "local",
-   "evidence": "local run, not deployed",
-   "at": "2026-12-18T16:29:37.092Z"
-  },
-  {
    "n": 694,
    "build": "745c5efea570",
    "by": "local",
@@ -1613,6 +1606,14 @@
    "by": "local",
    "evidence": "local run, not deployed",
    "at": "2026-12-27T15:02:04.459Z"
+  },
+  {
+   "n": 892,
+   "build": "1ac54eefaa0a",
+   "version": "0.6.67",
+   "by": "local",
+   "evidence": "local run, not deployed",
+   "at": "2026-12-27T15:17:08.964Z"
   }
  ]
 }

@@ -5222,11 +5222,6 @@ function battUpdate(){netUpdate();battWatch();hostWatch()}
 /* the host can change without an event the page hears (a cable, a charger, a battery going down a step),
    so the installed system is re-read on a slow timer; a browser is not polled because it pushes. */
 setInterval(()=>{if(DEV.host)hostWatch()},15000);
-function buildDock(){
- const d=$('#dock');if(!d)return;const run=[...new Set(WINS.map(w=>w.app))];const ids=[...PIN,...run.filter(x=>!PIN.includes(x))];
- d.innerHTML='<button class="dk" id="dkl" data-i18n-aria="launcher" aria-label="'+esc(t('launcher'))+'" style="background:rgba(124,140,255,.25)"><span style="width:26px;height:26px;color:var(--tx)">'+orionMark(26)+'</span></button><span class="dk sep"></span>'+ids.map(id=>{const ws=WINS.filter(w=>w.app===id);return '<button class="dk '+(ws.length?'run':'')+(ws.length&&ws.every(w=>w.min)?' min':'')+'" data-a="'+id+'" aria-label="'+esc(t(APPDEF[id].k))+'">'+appIcon(id)+'</button>'}).join('');
- $('#dkl').onclick=toggleLauncher;
- d.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const id=b.dataset.a;const ws=WINS.filter(w=>w.app===id);closeLauncher();if(!ws.length)return openApp(id);const w=ws[ws.length-1];if(w.min)restore(w);else if(w===focused&&ws.length===1)minimize(w);else focus(w)})}
 function updTitle(){const e=$('#tt');if(e)e.textContent=focused&&!focused.min?focused.title():'';
  /* The strip's menus follow the focused program, so they are rebuilt wherever the title is. */
  try{if(typeof uiMenuLift==='function')uiMenuLift()}catch(e2){}}

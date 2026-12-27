@@ -1,6 +1,5 @@
 {
   "index.html:modal": "modal defined twice at top level (measured 2026-12-27 on 1dd04932); the later signature wins and the earlier is dead",
-  "index.html:relangAll": "relangAll defined twice at top level (measured 2026-12-27 on 1dd04932); the later one wins and the earlier is dead",
   "index.html:buildDockRun": "buildDockRun defined twice at top level (measured 2026-12-27 on 1dd04932); the later one wins and the earlier is dead",
   "index.html:layoutBand": "layoutBand defined twice at top level (measured 2026-12-27 on 1dd04932); the later one wins and the earlier is dead",
   "index.html:walkFiles": "walkFiles defined twice at top level with two different signatures (measured 2026-12-27 on 1dd04932); the later one wins and the earlier is dead"

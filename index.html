@@ -5247,13 +5247,6 @@ function relabelAria(root){
   const v=t(k); if(v&&v!==k&&v!==cur)el.setAttribute('aria-label',v);
  });
 }
-function relangAll(){
- buildChrome();for(const w of WINS){w.el.querySelector('.tt').textContent=w.title();w.render();try{relabelAria(w.el)}catch(e){}}
- /* the bar has just been rebuilt, so its controls are new and were labelled in whatever language was in
-    force when they were created: sweep them now, and again on every pack change, which is what this is. */
- try{chromeRelabel()}catch(e){}
- try{relabelAria()}catch(e){}
-}
 /* launcher */
 function toggleLauncher(){if($('#launcher'))closeLauncher();else openLauncher()}
 function closeLauncher(){const l=$('#launcher');if(l)l.remove()}

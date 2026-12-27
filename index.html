@@ -4429,13 +4429,6 @@ function toastWhenFree(msg,where){
  };
  fire();
 }
-function modal({title,body,input,val,ok,cancel,danger}){return new Promise(res=>{const m=$('#modal');m.classList.remove('hidden');
- m.innerHTML='<div class="mbox glass" role="dialog"><h3></h3>'+(body?'<p></p>':'')+(input?'<input class="inp" id="mi">':'')+'<div class="acts"></div></div>';
- $('h3',m).textContent=title||'';if(body)$('p',m).textContent=body;const inp=$('#mi',m);if(inp){inp.value=val||'';setTimeout(()=>inp.focus(),30)}
- const acts=$('.acts',m);const done=v=>{m.classList.add('hidden');m.innerHTML='';res(v)};
- if(cancel!==false){const c=document.createElement('button');c.className='btn';c.textContent=cancel||t('cancel');c.onclick=()=>done(null);acts.appendChild(c)}
- const o=document.createElement('button');o.className='btn '+(danger?'bad':'pri');o.textContent=ok||t('ok');o.onclick=()=>done(inp?inp.value:true);acts.appendChild(o);
- if(inp)inp.onkeydown=e=>{if(e.key==='Enter')o.click();if(e.key==='Escape')done(null)}})}
 function menu(x,y,items){closeMenu();const m=document.createElement('div');m.id='menu';m.className='glass';
  for(const [lab,fn] of items){const b=document.createElement('button');b.textContent=lab;b.onclick=()=>{closeMenu();fn()};m.appendChild(b)}
  $('#os').appendChild(m);const r=m.getBoundingClientRect();m.style.left=Math.max(6,Math.min(x,innerWidth-r.width-6))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-r.height-6))+'px';

@@ -6774,7 +6774,7 @@ function entIcon(e){if(e.mark)return '<span class="eic">'+markImg(e.mark)+'</spa
 function fileEntity(p){const n=node(p);if(!n)return null;const nm=p.split('/').pop();const isN=p.startsWith(home()+'/Notes/');
  const kind=n.t==='d'?'folder':isN?'note':isImg(n,nm)?'img':'file';
  return {id:'file:'+p,kind,title:nm,sub:p.replace(home(),'~'),path:p,ic:iconEnt[kind],node:n}}
-function walkFiles(root,out,depth){const n=node(root);if(!n||n.t!=='d')return;for(const k of Object.keys(n.c).sort()){const p=root+'/'+k;out.push(p);if(n.c[k].t==='d'&&depth<4)walkFiles(p,out,depth+1)}}
+function walkPaths(root,out,depth){const n=node(root);if(!n||n.t!=='d')return;for(const k of Object.keys(n.c).sort()){const p=root+'/'+k;out.push(p);if(n.c[k].t==='d'&&depth<4)walkPaths(p,out,depth+1)}}
 function allEntities(){const out=[];
  /* One entry per product. When the image has installed the real program of the same name, that program is
     the entry and the built-in card steps aside; with no installed program the card is shown as before.
@@ -6784,7 +6784,7 @@ function allEntities(){const out=[];
  for(const p of PRODUCTS){if(installed.has(norm(p.id))||installed.has(norm(p.name)))continue;out.push({id:'prod:'+p.id,kind:'product',title:p.name,sub:t('company_app'),mark:p.id,prod:p})}
  for(const a of appIds())out.push({id:'app:'+a,kind:'app',title:t(APPDEF[a].k),sub:t('app_2'),app:a});
  for(const [k,en,ar] of [['look','Looks and theme','المظهر والسمة'],['lang','Language','اللغة'],['acct','Account','الحساب'],['upd','Updates','التحديثات'],['reset','Reset ORBIT','إعادة ضبط ORBIT']])out.push({id:'set:'+k,kind:'setting',title:tr(en,ar),sub:t('setting_2'),ic:'set'});
- const f=[];walkFiles(home(),f,0);for(const p of f){const e=fileEntity(p);if(e)out.push(e)}
+ const f=[];walkPaths(home(),f,0);for(const p of f){const e=fileEntity(p);if(e)out.push(e)}
  for(const w of WINS)out.push({id:'win:'+w.id,kind:'window',title:w.title(),sub:t('running_window'),app:w.app==='prod'?null:w.app,mark:w.app==='prod'?w.opts.pid:null,win:w});
  return out}
 function entById(id){if(id.startsWith('file:'))return fileEntity(id.slice(5));return allEntities().find(e=>e.id===id)}

@@ -4779,7 +4779,7 @@ const ICONURI={
  /* Security is its own app because its three rows answer to three different sources - the page's own
     transport, the shell's own stored data, and the installed host when there is one - and a settings
     pane would have made it look like a preference rather than a report. */
- sec:{k:'a_sec',w:560,h:600,r:renderSec,single:true},legal:{k:'privacy',w:860,h:660,r:renderLegal}};
+ sec:{k:'a_sec',w:560,h:600,r:renderSec,single:true}};
 const PIN=['files','term','notes','set'];
 /* what each app is for. The launcher groups by this, so a new app is placed by adding one word here,
    not by editing the grid. Same four categories in every language. */
@@ -6270,36 +6270,6 @@ function renderCalc(w){
   else if(k==='='){try{const r=Function('"use strict";return ('+st.e+')')();st.r=String(+r.toPrecision(12));st.e=st.r==='Infinity'?'':st.r}catch(x){st.r='Error';st.e=''}}
   else{st.e+=k;st.r=st.e}draw()})}
 /* ---------- About ---------- */
-const LEGAL_URLS={privacy:'https://datum-legal.pages.dev/orion/privacy',terms:'https://datum-legal.pages.dev/orion/terms'};
-function renderLegal(w){const u0=w.opts.url||((typeof LEGAL_URLS==='object'&&LEGAL_URLS&&LEGAL_URLS.privacy)||'https://datum-legal.pages.dev/orion/privacy');let u=u0;try{if(typeof isAr==='function'&&isAr()&&!/[?&]lang=/.test(u))u+=((u.indexOf('?')>=0)?'&':'?')+'lang=ar'}catch(e){}/* the shell's theme travels with the address: the embedded document is cross-origin, so a query
-   string is the only way it can know which theme it was opened in */
-try{var _th=(document.documentElement.classList.contains('light')||(typeof S==='object'&&S&&S.settings&&S.settings.theme==='light'))?'light':'dark';if(!/[?&]theme=/.test(u))u+=((u.indexOf('?')>=0)?'&':'?')+'theme='+_th;if(!/[?&]embed=/.test(u))u+=((u.indexOf('?')>=0)?'&':'?')+'embed=1'}catch(e){}const ttl=w.opts.title||t('privacy');w.title=function(){return ttl};const tt=w.el.querySelector('.tt');if(tt)tt.textContent=ttl;const b=w.body;b.style.overflow='hidden';
- b.innerHTML='<div class="pbarh"><span class="sp"></span><button class="btn sm" id="lob">'+esc(t('browser'))+'</button></div><div class="lgdoc" id="lgd"><div class="pload" id="lpl">'+esc(tf('loading',{v1:ttl}))+'</div></div>';
- /* The policy lives on another origin that sends frame-ancestors 'self', so the embedded frame never
-    showed the document: the window sat on a blank pane with the loading line already gone, on every
-    device and in both themes. The host does send access-control-allow-origin: *, so the window fetches
-    the document and sets it as text in ORBIT's own surface. Scripts, styles, frames, images and form
-    controls are stripped before anything is inserted, and a fetch that fails says so with the address
-    still readable rather than leaving the pane empty. */
- const gd=$('#lgd',b);
- const lgFail=()=>{if(!gd)return;gd.innerHTML='<div class="lgfail"><b>'+esc(t('m_offline'))+'</b><div class="lgfail-u">'+esc(u)+'</div></div>'};
- try{
-  fetch(u,{mode:'cors',cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('status '+r.status);return r.text()}).then(html=>{
-   const d=new DOMParser().parseFromString(html,'text/html');
-   const wantAr=(typeof isAr==='function'&&isAr());
-   /* the document carries both languages in two sections and the host's own stylesheet picks one; with
-      the stylesheet gone, take the section for this language and leave the other out entirely */
-   const sec=d.querySelector(wantAr?'section[lang="ar"]':'section[lang="en"]')||d.querySelector('main')||d.body;
-   if(!sec)throw new Error('no document');
-   sec.querySelectorAll('script,style,link,iframe,object,embed,form,input,button,img,noscript,nav').forEach(n=>{n.remove()});
-   Array.prototype.forEach.call(sec.querySelectorAll('a'),a=>{a.replaceWith(document.createTextNode(a.textContent||''))});
-   Array.prototype.forEach.call(sec.querySelectorAll('*'),n=>{Array.prototype.slice.call(n.attributes).forEach(a=>{if(/^on/i.test(a.name)||a.name==='style'||a.name==='class')n.removeAttribute(a.name)})});
-   const dd=wantAr?'rtl':'ltr';
-   if(gd)gd.innerHTML='<div class="lgtext" dir="'+dd+'">'+sec.innerHTML+'</div>';
-  }).catch(lgFail);
- }catch(e){lgFail()}
- const ob=$('#lob',b);if(ob)ob.onclick=()=>openExternal(u);}
-function openLegal(kind){openApp('legal',{url:LEGAL_URLS[kind]||LEGAL_URLS.privacy,title:t(kind==='terms'?'terms':'privacy')})}
 /* ============  SECURITY  ============
    Three rows, three sources, and a row that cannot read its fact says so in its own words rather than
    wearing a green tick. The transport is the page's own; the scan is the shell's own stored data, walked
@@ -6453,7 +6423,7 @@ function renderAbout(w){/* the fade is decided after the panel has laid out and 
   +row(t('ab_req_boot'), esc(t('ab_boot_none')))
   +'</div>'
   +'<p style="color:var(--tx2);font-size:.84em;margin:10px 0 0">'+esc(t('ab_real'))+'</p>'
-  +'<div class="lg" style="display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:.84em"><a href="#" data-lg="privacy" style="color:var(--tx2);text-decoration:underline">'+esc(t('privacy'))+'</a><a href="#" data-lg="terms" style="color:var(--tx2);text-decoration:underline">'+esc(t('terms'))+'</a></div></div>';
+  +'</div>';
  /* THE WINDOW SIZES TO ITS OWN CONTENT, because About grew and nothing told the frame: at 1280x740 the last
    paragraph's painted bottom sat 24px below the body's bottom edge, so the closing line was cut through the
    middle and the footer fell out of the frame while the body scrolled. A window that has to be scrolled to
@@ -6474,7 +6444,7 @@ function renderAbout(w){/* the fade is decided after the panel has laid out and 
    if(d)d.innerHTML='<span class="abv">'+esc(txt)+'</span> '+(gb>=40?okMark():badMark())+' <span style="color:var(--tx2)">'+esc(t('ab_disk_note'))+'</span>';
   }).catch(function(){
    const d=w.body.querySelector('#abdisk');if(d)d.textContent=t('ab_unreadable')})}catch(e){}
- try{w.body.querySelectorAll('[data-lg]').forEach(a=>{a.onclick=e=>{e.preventDefault();openLegal(a.getAttribute('data-lg'))}})}catch(e){}}
+}
 
 /* =====================  ORBIT 0.2  =====================
    command surface, entities, LUCID, company products, updates, motion  */
@@ -8704,8 +8674,6 @@ custom('pw','acct','s3_pw','password account','pw','s3_pw_d');
 btn('lock','acct','s3_lock','lock screen',()=>login());
 btn('signout','acct','s3_signout','sign out',()=>login());
 custom('perm','acct','s3_perm','permissions camera microphone','perm','s3_perm_d');
-btn('legalp','acct','privacy','privacy policy legal personal data',()=>openLegal('privacy'),null,'s3_open');
-btn('legalt','acct','terms','terms of use legal agreement',()=>openLegal('terms'),null,'s3_open');
 
 /* Accessibility */
 tg('hc','acc','s3_hc','contrast',()=>mx('hc'),v=>mxset('hc',v?1:0));
@@ -12534,7 +12502,7 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
     '<div class="smacts"><button class="btn" id="smshelf">'+esc(t('shelf'))+'</button>'+'<button class="btn" id="smset">'+esc(t('a_set'))+'</button>'+
      '<button class="btn" id="smlock">'+esc(t('lock'))+'</button>'+
      '<button class="btn" id="smpow">'+esc(t('shutdown'))+'</button></div></div>'+
-   '<div class="smlegal"><span data-datum-legal="orion"></span></div>'+
+
   '</div></div>';
   function placeMenu(){try{var dk=document.getElementById('mdock');var top=dk?dk.getBoundingClientRect().top:innerHeight-84;var lr=l.getBoundingClientRect();var gap=Math.max(8,Math.round(lr.bottom-top+10));l.style.setProperty('--smbottom',gap+'px');
    /* v361: with the palette open the toast lane leaves the panel entirely and sits on the dock band.
@@ -12556,19 +12524,6 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
    if(tl){var cur=parseFloat(getComputedStyle(tl).bottom)||0;var d=Math.round(tl.getBoundingClientRect().bottom-want);
     if(Math.abs(d)>1)document.documentElement.style.setProperty('--lbot',Math.round(cur+d)+'px')}}catch(e){}}
   placeMenu();requestAnimationFrame(placeMenu);setTimeout(placeMenu,400);setTimeout(placeMenu,900);window.addEventListener('resize',placeMenu);try{document.body.classList.add('smopen')}catch(e){}
-  /* The legal line in this footer is filled by the shared account script the host serves. A packaged
-     app never loads that script, so the line is simply blank there - a visible string that existed
-     only because a host injected it. Fill it from this app's own bundle when the host has not, and
-     leave the host's version untouched when it has. */
-  try{
-   setTimeout(function(){
-    if(!l.isConnected)return;
-    var host=l.querySelector('[data-datum-legal]');
-    if(!host||(host.textContent||'').trim())return;
-    host.innerHTML='<span>DATUM Technology Group</span><a href="#" data-lg="privacy">'+esc(t('privacy'))+'</a><span>&middot;</span><a href="#" data-lg="terms">'+esc(t('terms'))+'</a>';
-    host.querySelectorAll('[data-lg]').forEach(function(a){a.onclick=function(e){e.preventDefault();closeLauncher();openLegal(a.getAttribute('data-lg'))}});
-   },700);
-  }catch(e){}
   var q='';
   var rail=l.querySelector('#smrail'), wrap=l.querySelector('#smwrap'), sb=l.querySelector('#lsb');
   function counts(){

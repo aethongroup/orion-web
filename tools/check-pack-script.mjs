@@ -35,15 +35,27 @@ const argv = process.argv.slice(2);
 const arg = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : d; };
 const has = (n) => argv.includes('--' + n);
 
+/* A hand-typed list of scripts is a whitelist with holes in it, and every hole is a pack this gate calls Latin
+ * and never looks at. On 2026-12-26 that list had six: it carried Thai but not Lao, Telugu but not Kannada,
+ * Malayalam but not Sinhala, and nothing at all for Greek, Myanmar or Gurmukhi - so el, kn, lo, my, si and pa
+ * were exempt from the one check written to catch an English sentence in them. The question "is this letter
+ * Latin" is answered by Unicode, not by a list somebody maintained, so it is asked that way now. */
+const LATIN_LETTER = /\p{Script=Latin}/u;
+const LETTER = /[\p{L}\p{M}]/u;   // a combining mark is part of the word it sits on, so it counts as writing
 const LATIN = /[A-Za-z]/;
-const NON_LATIN = /[\u0400-\u04FF\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u0900-\u097F\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\u10A0-\u10FF\u0530-\u058F\u0A80-\u0AFF\u0980-\u09FF\u0B80-\u0BFF\u0C00-\u0C7F\u0D00-\u0D7F\u1200-\u137F\u13A0-\u13FF\u1680-\u169F\u1780-\u17FF\u1C80-\u1C8F]/;
+/** A single character: is this writing that is not Latin? */
+const nonLatinChar = (ch) => LETTER.test(ch) && !LATIN_LETTER.test(ch);
+/** A whole value: does it carry any writing of its own, or is it Latin from end to end? Testing the string with
+    the character test above was the bug that made this change red 6,564 cells: /\p{Script=Latin}/u is not
+    anchored, so "ስለ ORBIT" answered "Latin" because the brand name in it is Latin. */
+const hasNonLatin = (v) => [...String(v)].some(nonLatinChar);
 
 /** A pack's own script, decided from its values rather than its name: the script most of its letters are in. */
 export function scriptOf(pack) {
   let latin = 0, other = 0;
   for (const v of Object.values(pack)) {
     if (typeof v !== 'string') continue;
-    for (const ch of v) { if (LATIN.test(ch)) latin++; else if (NON_LATIN.test(ch)) other++; }
+    for (const ch of v) { if (!LETTER.test(ch)) continue; if (LATIN_LETTER.test(ch)) latin++; else other++; }
   }
   if (latin === 0 && other === 0) return 'unknown';
   return other > latin ? 'non-latin' : 'latin';
@@ -68,7 +80,7 @@ export function findings(packs, english, allow) {
       // Latin letters in it are a name, and the sentence is not English. A leak is a sentence with NO
       // character of the pack's script in it at all, which is what an English sentence pasted into a
       // non-Latin pack looks like.
-      if (NON_LATIN.test(v)) continue;
+      if (hasNonLatin(v)) continue;
       if (allow.has(code + '::' + k)) continue; // a loan somebody wrote a reason for
       out.push({ pack: code, key: k, value: v.slice(0, 80) });
     }

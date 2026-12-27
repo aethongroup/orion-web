@@ -568,6 +568,30 @@
    "key": "cat_sty",
    "token": "style",
    "reason": "Style is the French word, spelled exactly as the English one; the cell reads Style du système and only the noun matches English."
+  },
+  {
+   "lang": "sk",
+   "key": "plf_mins_one",
+   "token": "min",
+   "reason": "Slovak writes the minute abbreviation \"min\" exactly as English does; it is the word the language uses, not an English word left in a translation"
+  },
+  {
+   "lang": "sk",
+   "key": "plf_mins_few",
+   "token": "min",
+   "reason": "Slovak writes the minute abbreviation \"min\" exactly as English does; it is the word the language uses, not an English word left in a translation"
+  },
+  {
+   "lang": "sk",
+   "key": "plf_mins_many",
+   "token": "min",
+   "reason": "Slovak writes the minute abbreviation \"min\" exactly as English does; it is the word the language uses, not an English word left in a translation"
+  },
+  {
+   "lang": "sk",
+   "key": "plf_mins_other",
+   "token": "min",
+   "reason": "Slovak writes the minute abbreviation \"min\" exactly as English does; it is the word the language uses, not an English word left in a translation"
   }
  ]
 }

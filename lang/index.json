@@ -1,21 +1,21 @@
 {
 "af": {
-"pack_keys": 1190,
-"file_entries": 1191,
+"pack_keys": 1196,
+"file_entries": 1197,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1185,
-"translated": 1116,
-"pending": 35,
-"pending_total": 35,
+"done": 1191,
+"translated": 1122,
+"pending": 29,
+"pending_total": 29,
 "explained": {
-"absent": 35,
+"absent": 29,
 "value_not_translated": 0
 },
 "cognates": 69,
 "script": "latin",
 "blank": 0,
-"missing": 35,
+"missing": 29,
 "placeholder_only": 0,
 "identical_allowlisted": 0,
 "provenance": {
@@ -24,28 +24,28 @@
 "english-copy": 78,
 "authored": 11,
 "machine": 949,
-"agent": 152
+"agent": 158
 },
 "reviewed_person": 0
 }
 },
 "am": {
-"pack_keys": 1166,
-"file_entries": 1167,
+"pack_keys": 1180,
+"file_entries": 1181,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1159,
-"translated": 1159,
-"pending": 61,
-"pending_total": 61,
+"done": 1173,
+"translated": 1173,
+"pending": 47,
+"pending_total": 47,
 "explained": {
-"absent": 59,
+"absent": 45,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 59,
+"missing": 45,
 "placeholder_only": 0,
 "identical_allowlisted": 49,
 "provenance": {
@@ -54,7 +54,7 @@
 "english-copy": 60,
 "authored": 11,
 "machine": 961,
-"agent": 134
+"agent": 148
 },
 "reviewed_person": 0
 }
@@ -90,22 +90,22 @@
 }
 },
 "az": {
-"pack_keys": 1179,
-"file_entries": 1180,
+"pack_keys": 1192,
+"file_entries": 1193,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1174,
-"translated": 1117,
-"pending": 46,
-"pending_total": 46,
+"done": 1187,
+"translated": 1130,
+"pending": 33,
+"pending_total": 33,
 "explained": {
-"absent": 46,
+"absent": 33,
 "value_not_translated": 0
 },
 "cognates": 57,
 "script": "latin",
 "blank": 0,
-"missing": 46,
+"missing": 33,
 "placeholder_only": 1,
 "identical_allowlisted": 1,
 "provenance": {
@@ -114,7 +114,7 @@
 "english-copy": 68,
 "authored": 11,
 "machine": 950,
-"agent": 150
+"agent": 163
 },
 "reviewed_person": 0
 }
@@ -150,22 +150,22 @@
 }
 },
 "bg": {
-"pack_keys": 1169,
-"file_entries": 1170,
+"pack_keys": 1198,
+"file_entries": 1199,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1160,
-"translated": 1160,
-"pending": 60,
-"pending_total": 60,
+"done": 1189,
+"translated": 1189,
+"pending": 31,
+"pending_total": 31,
 "explained": {
-"absent": 56,
+"absent": 27,
 "value_not_translated": 4
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 56,
+"missing": 27,
 "placeholder_only": 0,
 "identical_allowlisted": 44,
 "provenance": {
@@ -174,7 +174,7 @@
 "english-copy": 56,
 "authored": 11,
 "machine": 967,
-"agent": 135
+"agent": 164
 },
 "reviewed_person": 0
 }
@@ -240,22 +240,22 @@
 }
 },
 "ca": {
-"pack_keys": 1216,
-"file_entries": 1217,
+"pack_keys": 1217,
+"file_entries": 1218,
 "tot": 1276,
 "not_applicable": 42,
-"done": 1211,
-"translated": 1154,
-"pending": 23,
-"pending_total": 23,
+"done": 1212,
+"translated": 1155,
+"pending": 22,
+"pending_total": 22,
 "explained": {
-"absent": 23,
+"absent": 22,
 "value_not_translated": 0
 },
 "cognates": 57,
 "script": "latin",
 "blank": 0,
-"missing": 23,
+"missing": 22,
 "placeholder_only": 0,
 "identical_allowlisted": 2,
 "provenance": {
@@ -264,28 +264,28 @@
 "english-copy": 67,
 "authored": 9,
 "machine": 959,
-"agent": 181
+"agent": 182
 },
 "reviewed_person": 0
 }
 },
 "ceb": {
-"pack_keys": 1110,
-"file_entries": 1111,
+"pack_keys": 1166,
+"file_entries": 1167,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 906,
-"pending": 115,
-"pending_total": 115,
+"done": 1161,
+"translated": 962,
+"pending": 59,
+"pending_total": 59,
 "explained": {
-"absent": 115,
+"absent": 59,
 "value_not_translated": 0
 },
 "cognates": 199,
 "script": "latin",
 "blank": 0,
-"missing": 115,
+"missing": 59,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -294,7 +294,7 @@
 "english-copy": 217,
 "authored": 10,
 "machine": 803,
-"agent": 80
+"agent": 136
 },
 "reviewed_person": 0
 }
@@ -330,22 +330,22 @@
 }
 },
 "cy": {
-"pack_keys": 1173,
-"file_entries": 1174,
+"pack_keys": 1174,
+"file_entries": 1175,
 "tot": 1276,
 "not_applicable": 0,
-"done": 1164,
-"translated": 1097,
-"pending": 112,
-"pending_total": 112,
+"done": 1165,
+"translated": 1098,
+"pending": 111,
+"pending_total": 111,
 "explained": {
-"absent": 112,
+"absent": 111,
 "value_not_translated": 0
 },
 "cognates": 67,
 "script": "latin",
 "blank": 0,
-"missing": 112,
+"missing": 111,
 "placeholder_only": 0,
 "identical_allowlisted": 0,
 "provenance": {
@@ -354,7 +354,7 @@
 "english-copy": 77,
 "authored": 11,
 "machine": 954,
-"agent": 131
+"agent": 132
 },
 "reviewed_person": 0
 }
@@ -437,14 +437,14 @@
 "blank": 0,
 "missing": 33,
 "placeholder_only": 0,
-"identical_allowlisted": 45,
+"identical_allowlisted": 18,
 "provenance": {
 "default": "machine",
 "origin": {
-"english-copy": 55,
+"english-copy": 28,
 "authored": 11,
 "machine": 969,
-"agent": 157
+"agent": 184
 },
 "reviewed_person": 0
 }
@@ -1277,14 +1277,14 @@
 "blank": 0,
 "missing": 114,
 "placeholder_only": 0,
-"identical_allowlisted": 49,
+"identical_allowlisted": 25,
 "provenance": {
 "default": "machine",
 "origin": {
-"english-copy": 58,
+"english-copy": 34,
 "authored": 11,
 "machine": 960,
-"agent": 82
+"agent": 106
 },
 "reviewed_person": 0
 }
@@ -1457,35 +1457,35 @@
 "blank": 0,
 "missing": 57,
 "placeholder_only": 0,
-"identical_allowlisted": 53,
+"identical_allowlisted": 46,
 "provenance": {
 "default": "machine",
 "origin": {
-"english-copy": 64,
+"english-copy": 57,
 "authored": 11,
 "machine": 951,
-"agent": 128
+"agent": 135
 },
 "reviewed_person": 0
 }
 },
 "lt": {
-"pack_keys": 1124,
-"file_entries": 1125,
+"pack_keys": 1221,
+"file_entries": 1222,
 "tot": 1276,
 "not_applicable": 28,
-"done": 1119,
-"translated": 1066,
-"pending": 129,
-"pending_total": 129,
+"done": 1216,
+"translated": 1163,
+"pending": 32,
+"pending_total": 32,
 "explained": {
-"absent": 129,
+"absent": 32,
 "value_not_translated": 0
 },
 "cognates": 53,
 "script": "latin",
 "blank": 0,
-"missing": 129,
+"missing": 32,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -1494,7 +1494,7 @@
 "english-copy": 62,
 "authored": 11,
 "machine": 967,
-"agent": 84
+"agent": 181
 },
 "reviewed_person": 0
 }
@@ -1757,14 +1757,14 @@
 "blank": 0,
 "missing": 62,
 "placeholder_only": 1,
-"identical_allowlisted": 146,
+"identical_allowlisted": 101,
 "provenance": {
 "default": "machine",
 "origin": {
-"english-copy": 162,
+"english-copy": 117,
 "authored": 11,
 "machine": 546,
-"agent": 430
+"agent": 475
 },
 "reviewed_person": 0
 }
@@ -1907,35 +1907,35 @@
 "blank": 0,
 "missing": 114,
 "placeholder_only": 0,
-"identical_allowlisted": 47,
+"identical_allowlisted": 15,
 "provenance": {
 "default": "machine",
 "origin": {
-"english-copy": 55,
+"english-copy": 23,
 "authored": 11,
 "machine": 963,
-"agent": 82
+"agent": 114
 },
 "reviewed_person": 0
 }
 },
 "pl": {
-"pack_keys": 1124,
-"file_entries": 1125,
+"pack_keys": 1212,
+"file_entries": 1213,
 "tot": 1276,
 "not_applicable": 28,
-"done": 1119,
-"translated": 1052,
-"pending": 129,
-"pending_total": 129,
+"done": 1207,
+"translated": 1140,
+"pending": 41,
+"pending_total": 41,
 "explained": {
-"absent": 129,
+"absent": 41,
 "value_not_translated": 0
 },
 "cognates": 67,
 "script": "latin",
 "blank": 0,
-"missing": 129,
+"missing": 41,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -1944,7 +1944,7 @@
 "english-copy": 76,
 "authored": 11,
 "machine": 953,
-"agent": 84
+"agent": 172
 },
 "reviewed_person": 0
 }
@@ -2040,22 +2040,22 @@
 }
 },
 "ru": {
-"pack_keys": 1124,
-"file_entries": 1125,
+"pack_keys": 1208,
+"file_entries": 1209,
 "tot": 1276,
 "not_applicable": 28,
-"done": 1117,
-"translated": 1117,
-"pending": 131,
-"pending_total": 131,
+"done": 1201,
+"translated": 1201,
+"pending": 47,
+"pending_total": 47,
 "explained": {
-"absent": 129,
+"absent": 45,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 129,
+"missing": 45,
 "placeholder_only": 0,
 "identical_allowlisted": 13,
 "provenance": {
@@ -2064,7 +2064,7 @@
 "english-copy": 18,
 "authored": 11,
 "machine": 970,
-"agent": 125
+"agent": 209
 },
 "reviewed_person": 0
 }
@@ -2147,35 +2147,35 @@
 "blank": 0,
 "missing": 114,
 "placeholder_only": 0,
-"identical_allowlisted": 49,
+"identical_allowlisted": 17,
 "provenance": {
 "default": "machine",
 "origin": {
-"english-copy": 59,
+"english-copy": 27,
 "authored": 11,
 "machine": 959,
-"agent": 82
+"agent": 114
 },
 "reviewed_person": 0
 }
 },
 "sk": {
-"pack_keys": 1124,
-"file_entries": 1125,
+"pack_keys": 1218,
+"file_entries": 1219,
 "tot": 1276,
 "not_applicable": 28,
-"done": 1119,
-"translated": 1053,
-"pending": 129,
-"pending_total": 129,
+"done": 1213,
+"translated": 1147,
+"pending": 35,
+"pending_total": 35,
 "explained": {
-"absent": 129,
+"absent": 35,
 "value_not_translated": 0
 },
 "cognates": 66,
 "script": "latin",
 "blank": 0,
-"missing": 129,
+"missing": 35,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2184,28 +2184,28 @@
 "english-copy": 75,
 "authored": 11,
 "machine": 954,
-"agent": 84
+"agent": 178
 },
 "reviewed_person": 0
 }
 },
 "sl": {
-"pack_keys": 1124,
-"file_entries": 1125,
+"pack_keys": 1216,
+"file_entries": 1217,
 "tot": 1276,
 "not_applicable": 28,
-"done": 1119,
-"translated": 1058,
-"pending": 129,
-"pending_total": 129,
+"done": 1211,
+"translated": 1150,
+"pending": 37,
+"pending_total": 37,
 "explained": {
-"absent": 129,
+"absent": 37,
 "value_not_translated": 0
 },
 "cognates": 61,
 "script": "latin",
 "blank": 0,
-"missing": 129,
+"missing": 37,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2214,7 +2214,7 @@
 "english-copy": 70,
 "authored": 11,
 "machine": 960,
-"agent": 83
+"agent": 175
 },
 "reviewed_person": 0
 }
@@ -2610,22 +2610,22 @@
 }
 },
 "uk": {
-"pack_keys": 1124,
-"file_entries": 1125,
+"pack_keys": 1187,
+"file_entries": 1188,
 "tot": 1276,
 "not_applicable": 28,
-"done": 1117,
-"translated": 1117,
-"pending": 131,
-"pending_total": 131,
+"done": 1180,
+"translated": 1180,
+"pending": 68,
+"pending_total": 68,
 "explained": {
-"absent": 129,
+"absent": 66,
 "value_not_translated": 2
 },
 "cognates": 0,
 "script": "other",
 "blank": 0,
-"missing": 129,
+"missing": 66,
 "placeholder_only": 0,
 "identical_allowlisted": 13,
 "provenance": {
@@ -2634,7 +2634,7 @@
 "english-copy": 20,
 "authored": 11,
 "machine": 967,
-"agent": 126
+"agent": 189
 },
 "reviewed_person": 0
 }

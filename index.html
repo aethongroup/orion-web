@@ -11771,7 +11771,24 @@ SPECIAL.launcher.icon=()=>'<span class="ico dkl"><img class="omk-img" alt="" dra
  const clock=d.querySelector('.tb-clock');const widget=$('#desktop > .widget');if(clock&&widget){clock.replaceChildren(widget);widget.classList.add('tb-clock-display')}
  if(tray&&!tray.querySelector('#tb-sound')){const b=document.createElement('button');b.id='tb-sound';b.className='tbtn';b.setAttribute('data-i18n','qs_vol');b.setAttribute('aria-label',t('qs_vol'));b.title=t('qs_vol');b.innerHTML=sv('vol',18);b.onclick=()=>{if(typeof toggleQS==='function')toggleQS();else openSettings('disp')};tray.prepend(b)}
 }
-renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();try{d.setAttribute('aria-label',t('launcher'))}catch(e){}dockStyle(SKINBAR());try{applyRunStyle()}catch(e){}d.classList.add('shell-bar');/* The launcher tile is the one tile the app-icon helper never made: it carries the ORBIT mark as a bare
+renderDock=function(){const d=$('#mdock');if(!d)return;skinAttrs();try{d.setAttribute('aria-label',t('launcher'))}catch(e){}dockStyle(SKINBAR());try{applyRunStyle()}catch(e){}d.classList.add('shell-bar');
+ /* THE ROW IS LAID OUT TO FIT, WHICH IS THE ONLY PLACE THIS HOLDS. Measured 2026-12-27: with an app open the dock
+    went from 332px to 382px at a 360px window and hung 11px off each edge, failing 22 of 29 surfaces and freezing
+    the ship for a day. A cap written in the stylesheet does not reach this element in this state, and a cap written
+    inline on it reads back as computed max-width:none - so neither the sheet nor the element's own style is the
+    place to decide it. The tiles' size is, because that is what the row's width is made of: the size is reduced
+    until the row fits the window, and if it still cannot fit the row scrolls rather than hanging off. Measured in
+    layout pixels against clientWidth, not vw and not a rect, because this shell lays the desktop out at one width
+    and renders it at another below 360 (measured: desktop computed 359.996px, rect 320 at a 320 window). */
+ window.fitDock=function(){const d=document.getElementById('mdock');if(!d)return;
+  const avail=document.documentElement.clientWidth-16;
+  let t=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--d6tile'))||56;
+  d.style.setProperty('--d6tile',t+'px');
+  let guard=0;
+  while(d.offsetWidth>avail&&t>34&&guard++<40){t-=2;d.style.setProperty('--d6tile',t+'px')}
+  if(d.offsetWidth>avail){d.style.maxWidth=avail+'px';d.style.overflowX='auto';d.style.scrollbarWidth='none'}
+  else{d.style.maxWidth='';d.style.overflowX=''}};
+ try{requestAnimationFrame(()=>{try{window.fitDock()}catch(e){}})}catch(e){}/* The launcher tile is the one tile the app-icon helper never made: it carries the ORBIT mark as a bare
    image, so under the plate it kept its own colours and read as the odd tile in the row. Wrapping it in
    the same .ico span the pins use gives every tile one structure and lets one rule serve them all. */
 (function(){const st=d.querySelector('.tb-start');const md=st&&st.querySelector('.mdk');if(!md)return;

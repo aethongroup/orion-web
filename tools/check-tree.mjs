@@ -213,16 +213,28 @@ if (!/if \(!anyScreen\(\)\) handOver\(\)/.test(openJs)) fails.push('orion-open.j
 if (/if \(!desktopShown\(\)\) handOver\(\)/.test(openJs)) fails.push('orion-open.js still hands over on "desktop not shown", which skips the login screen');
 
 
-// 8. the legal row: one shared slot with the exact slug, the shared script included exactly once,
-//    and the row refilled after every drawer render - the drawer is rebuilt on each open, so a
-//    fill-once script leaves the row empty and deletes a link the person can see.
-if ((html.match(/data-datum-legal="orion"/g) || []).length !== 1) fails.push('the legal row is not exactly one <span data-datum-legal="orion"> - a wrong slug builds a 404 and an empty attribute falls back to the parent company document');
-if (/data-datum-legal="(?!orion")/.test(html)) fails.push('a legal slot carries a slug other than "orion"');
-if (!/class="smlegal"><span data-datum-legal="orion"><\/span>/.test(html)) fails.push('the drawer legal row is not the shared slot - hand-written labels must not come back');
-if ((html.match(/datum-account\.js/g) || []).length !== 1) fails.push('the shared DATUM account script is referenced more than once - two copies run two observers and overwrite window.DatumAccount');
+// 8. NO LEGAL ROW IN THE SHELL. His rule of 12 December: no product carries a privacy or terms line
+//    inside it. The documents stay live at datum-legal.pages.dev for store listings and legal pages, and
+//    that is where a store points; what the app itself shows is his call.
+//
+//    This rule required the opposite until 2026-12-27 - exactly one shared slot with the exact slug, the
+//    shared script referenced once, and the row refilled after every drawer render - and it was still
+//    enforcing that policy after 1dd0493 removed the slot, d77376d stopped the filler and edbb293 took
+//    the last of it out of the other stylesheet and the probe. A rule that outlives the decision it
+//    encodes is a rule that will eventually be satisfied by putting the thing back, which is what a gate
+//    must never do. The direction is reversed here, and every case lives in tools/legal-row.mjs with a
+//    fixture that must fail it (node tools/legal-row.mjs --self-test).
+//
+//    probe.html is scanned too: it is a full copy of the shell, so the rule has to hold it - and it was
+//    the half-removal that this rule found still carrying the slot when index.html was already clean.
+{
+  const { legalFindings } = await import('./legal-row.mjs');
+  for (const f of legalFindings(html, 'index.html')) fails.push(f);
+  try {
+    for (const f of legalFindings(readFileSync(join(root, 'probe.html'), 'utf8'), 'probe.html')) fails.push(f);
+  } catch (e) { /* a tree with no probe.html is not a failure of this rule */ }
+}
 if (/<script[^>]+datum-account\.js/.test(html)) fails.push('the shared script is added as a static tag as well as the guarded loader');
-if (!/DatumAccount\.legalRow/.test(html)) fails.push('nothing calls DatumAccount.legalRow() - the legal row goes empty on every drawer re-render');
-if (!/drawRail\(\);draw\(\);datumLegalSync\(\)/.test(html)) fails.push('datumLegalSync() is not called after the drawer render');
 
 
 // 9. every app in the registry must have an Arabic name of its own. A missing one renders the raw

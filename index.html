@@ -5005,6 +5005,11 @@ function datumCss(){
     '#mdock .da-host{width:var(--dsz);height:var(--dsz);justify-content:center}'+
     '#mdock .da-host:hover{background:color-mix(in srgb,currentColor 12%,transparent)}'+
     '#mdock .da-host .datum-account-btn{width:100%;height:100%;max-width:none;padding:0;border:0;background:none;border-radius:inherit;justify-content:center}'+
+    /* THE DOCK'S LABEL IS READABLE ON ANY WALLPAPER TOO. Measured 2026-12-27 on the served page over a
+       dark wall: "Sign in" was rgb(75,88,120) at 9.6px on a translucent bar over dark blue - the same
+       fault as the desktop labels, one surface over. The dock keeps its tiles and its own glass; only
+       the label takes the faint pill and white ink, which reads on a pale wall and on a dark one. */
+    '#mdock .da-host .datum-account-btn .lbl{color:#fff;background:rgba(10,12,20,.42);border-radius:7px;padding:1px 6px;text-shadow:0 1px 2px rgba(0,0,0,.9)}'+
     '@media (max-width:420px){.da-host .datum-account-btn{padding:0;justify-content:center}'+
     '.da-host .datum-account-btn .lbl{display:none}.da-host .datum-account-btn .dot{width:10px;height:10px}}'+
     '.aam{--bg:var(--bg2);--fg:var(--tx);--mut:var(--tx2);--bd:var(--line);--c1:var(--ac);--c2:var(--ac);--c3:var(--tx);--card:color-mix(in srgb,var(--tx) 7%,transparent);--r:var(--orion-r,16px);font:inherit}'+

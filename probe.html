@@ -11360,7 +11360,6 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
     '<div class="smacts"><button class="btn" id="smshelf">'+esc(t('shelf'))+'</button>'+'<button class="btn" id="smset">'+esc(t('a_set'))+'</button>'+
      '<button class="btn" id="smlock">'+esc(t('lock'))+'</button>'+
      '<button class="btn" id="smpow">'+esc(t('shutdown'))+'</button></div></div>'+
-   '<div class="smlegal"><span data-datum-legal="orion"></span></div>'+
   '</div></div>';
   function placeMenu(){try{var dk=document.getElementById('mdock');var top=dk?dk.getBoundingClientRect().top:innerHeight-84;var lr=l.getBoundingClientRect();var gap=Math.max(8,Math.round(lr.bottom-top+10));l.style.setProperty('--smbottom',gap+'px');
    /* v361: with the palette open the toast lane leaves the panel entirely and sits on the dock band.
@@ -11382,19 +11381,6 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
    if(tl){var cur=parseFloat(getComputedStyle(tl).bottom)||0;var d=Math.round(tl.getBoundingClientRect().bottom-want);
     if(Math.abs(d)>1)document.documentElement.style.setProperty('--lbot',Math.round(cur+d)+'px')}}catch(e){}}
   placeMenu();requestAnimationFrame(placeMenu);setTimeout(placeMenu,400);setTimeout(placeMenu,900);window.addEventListener('resize',placeMenu);try{document.body.classList.add('smopen')}catch(e){}
-  /* The legal line in this footer is filled by the shared account script the host serves. A packaged
-     app never loads that script, so the line is simply blank there - a visible string that existed
-     only because a host injected it. Fill it from this app's own bundle when the host has not, and
-     leave the host's version untouched when it has. */
-  try{
-   setTimeout(function(){
-    if(!l.isConnected)return;
-    var host=l.querySelector('[data-datum-legal]');
-    if(!host||(host.textContent||'').trim())return;
-    host.innerHTML='<span>DATUM Technology Group</span><a href="#" data-lg="privacy">'+esc(t('privacy'))+'</a><span>&middot;</span><a href="#" data-lg="terms">'+esc(t('terms'))+'</a>';
-    host.querySelectorAll('[data-lg]').forEach(function(a){a.onclick=function(e){e.preventDefault();closeLauncher();openLegal(a.getAttribute('data-lg'))}});
-   },700);
-  }catch(e){}
   var q='';
   var rail=l.querySelector('#smrail'), wrap=l.querySelector('#smwrap'), sb=l.querySelector('#lsb');
   function counts(){
@@ -11508,13 +11494,7 @@ html.light #launcher .smrail button:hover,html.light #launcher .lapp:hover,html.
    else if(e.key==='ArrowRight'){e.preventDefault();var f=wrap.querySelector('[data-a],[data-note],[data-lucid]');if(f)f.focus()}
    else if(e.key==='Escape'){e.stopPropagation();closeLauncher()}
   });
-  /* the shared DATUM script fills the legal slot once, when it runs; the drawer is rebuilt on every
-     open, so the slot has to be refilled after each render or the row comes back empty */
-  function datumLegalSync(){
-   function fill(){try{if(window.DatumAccount&&typeof window.DatumAccount.legalRow==='function')window.DatumAccount.legalRow()}catch(e){}}
-   fill();setTimeout(fill,300);setTimeout(fill,900);
-  }
-  drawRail();draw();datumLegalSync();
+  drawRail();draw();
   l.querySelector('#smshelf').onclick=function(){closeLauncher();openShelf()};
   l.querySelector('#smset').onclick=function(){closeLauncher();openApp('set')};
   l.querySelector('#smlock').onclick=function(){closeLauncher();login()};
@@ -11732,7 +11712,6 @@ html.light #launcher .smfoot{background:linear-gradient(180deg,rgba(15,23,42,.03
 <style id="v32css">
 /* ===== v32: start menu rebuilt (search, rail, pinned tiles, two-column all-apps, user card) ===== */
 #launcher .sm{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:14px 16px var(--smbottom,96px)}
-#launcher .smlegal{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 12px 11px;font-size:11.5px;color:var(--tx2);border-top:1px solid var(--line);flex-wrap:wrap}.smlegal a{color:var(--tx2);text-decoration:none}.smlegal a:hover{color:var(--tx)}
 .smcard{width:min(712px,100%);height:auto;max-height:calc(100% - var(--smbottom,84px) - 8px);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
 #launcher .smhead{display:flex;align-items:center;gap:11px;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.075);flex:0 0 auto}
 #launcher .smhead .mag{opacity:.7;display:grid;place-items:center;flex:0 0 auto}

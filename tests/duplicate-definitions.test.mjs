@@ -54,8 +54,11 @@ function definitions(text) {
 }
 
 function savesEarlier(lines, name, at) {
+  // Anywhere above, not just the line before: applyLang's wrapper saves its predecessor at 7385 and
+  // redefines at 7396, eleven lines later, with the explanatory comment in between. A three-line
+  // window called that a duplicate on 2026-12-27 and was wrong.
   const re = new RegExp('(?:const|let|var)\\s+[\\w$]+\\s*=\\s*' + name + '\\b');
-  for (let k = Math.max(0, at - 4); k < at - 1; k++) if (re.test(lines[k])) return true;
+  for (let k = 0; k < at - 1; k++) if (re.test(lines[k])) return true;
   return false;
 }
 

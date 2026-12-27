@@ -1,9 +1,8 @@
 {
-  "index.html:applyLang": "applyLang defined at 4191 and 7396, measured 2026-12-27 against main@1dd04932; the later one wins and the earlier is dead",
-  "index.html:modal": "modal defined at 4432 and 6717, measured 2026-12-27 against main@1dd04932; the later signature wins and the earlier is dead",
-  "index.html:buildDock": "buildDock defined at 5225 and 6747, measured 2026-12-27 against main@1dd04932; the later one wins and the earlier is dead",
-  "index.html:relangAll": "relangAll defined at 5255 and 7246, measured 2026-12-27 against main@1dd04932; the later one wins and the earlier is dead",
-  "index.html:buildDockRun": "buildDockRun defined at 6004 and 11808, measured 2026-12-27 against main@1dd04932; the later one wins and the earlier is dead",
-  "index.html:walkFiles": "walkFiles defined at 6790 and 8186, measured 2026-12-27 against main@1dd04932; two different signatures, the later one wins",
-  "index.html:layoutBand": "layoutBand defined at 9545 and 11867, measured 2026-12-27 against main@1dd04932; the later one wins and the earlier is dead"
+  "index.html:modal": "modal defined twice at top level (measured 2026-12-27 on 1dd04932); the later signature wins and the earlier is dead",
+  "index.html:buildDock": "buildDock defined twice at top level (measured 2026-12-27 on 1dd04932); the later one wins and the earlier is dead",
+  "index.html:relangAll": "relangAll defined twice at top level (measured 2026-12-27 on 1dd04932); the later one wins and the earlier is dead",
+  "index.html:buildDockRun": "buildDockRun defined twice at top level (measured 2026-12-27 on 1dd04932); the later one wins and the earlier is dead",
+  "index.html:layoutBand": "layoutBand defined twice at top level (measured 2026-12-27 on 1dd04932); the later one wins and the earlier is dead",
+  "index.html:walkFiles": "walkFiles defined twice at top level with two different signatures (measured 2026-12-27 on 1dd04932); the later one wins and the earlier is dead"
 }

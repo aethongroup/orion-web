@@ -1050,22 +1050,22 @@
 }
 },
 "ig": {
-"pack_keys": 1173,
-"file_entries": 1174,
+"pack_keys": 1172,
+"file_entries": 1173,
 "tot": 1276,
 "not_applicable": 70,
-"done": 1168,
-"translated": 1089,
-"pending": 38,
-"pending_total": 38,
+"done": 1167,
+"translated": 1088,
+"pending": 39,
+"pending_total": 39,
 "explained": {
-"absent": 38,
+"absent": 39,
 "value_not_translated": 0
 },
 "cognates": 79,
 "script": "latin",
 "blank": 0,
-"missing": 38,
+"missing": 39,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2280,22 +2280,22 @@
 }
 },
 "so": {
-"pack_keys": 1110,
-"file_entries": 1111,
+"pack_keys": 1109,
+"file_entries": 1110,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 1024,
-"pending": 115,
-"pending_total": 115,
+"done": 1104,
+"translated": 1023,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 115,
+"absent": 116,
 "value_not_translated": 0
 },
 "cognates": 81,
 "script": "latin",
 "blank": 0,
-"missing": 115,
+"missing": 116,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2730,22 +2730,22 @@
 }
 },
 "xh": {
-"pack_keys": 1110,
-"file_entries": 1111,
+"pack_keys": 1109,
+"file_entries": 1110,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 1044,
-"pending": 115,
-"pending_total": 115,
+"done": 1104,
+"translated": 1043,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 115,
+"absent": 116,
 "value_not_translated": 0
 },
 "cognates": 61,
 "script": "latin",
 "blank": 0,
-"missing": 115,
+"missing": 116,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {
@@ -2880,22 +2880,22 @@
 }
 },
 "zu": {
-"pack_keys": 1110,
-"file_entries": 1111,
+"pack_keys": 1109,
+"file_entries": 1110,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1105,
-"translated": 1049,
-"pending": 115,
-"pending_total": 115,
+"done": 1104,
+"translated": 1048,
+"pending": 116,
+"pending_total": 116,
 "explained": {
-"absent": 115,
+"absent": 116,
 "value_not_translated": 0
 },
 "cognates": 56,
 "script": "latin",
 "blank": 0,
-"missing": 115,
+"missing": 116,
 "placeholder_only": 0,
 "identical_allowlisted": 1,
 "provenance": {

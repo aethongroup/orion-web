@@ -21,7 +21,6 @@
   "a_term": "machine",
   "a_view": "machine",
   "a_weather": "machine",
-  "ab_boot_host": "agent",
   "ab_boot_legacy": "agent",
   "ab_boot_uefi": "agent",
   "ab_build": "agent",

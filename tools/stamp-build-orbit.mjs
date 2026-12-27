@@ -474,6 +474,15 @@ version.indexBytes = finalBytes.length;
    is the label standing still while the bytes move, one field down. It is blanked out of the id (build-id.mjs
    DERIVED), so writing it cannot move the id. */
 version.updated = new Date().toISOString();
+/* AND THE SAME CLOCK UNDER THE NAME THE REST OF THE ESTATE READS. Measured 2026-12-27: the feed can compare a
+ * row against the version this document states but could not date it, because every reader in
+ * tools/release looks for builtAt / deployedAt / generated / date and this file has only ever written
+ * `updated` - so ORBIT's page was undatable while its own document knew exactly when it was written. Two names
+ * for one fact is a second thing to drift, but `updated` is read by consumers this lane does not own, so it
+ * stays and builtAt is written beside it in the same statement rather than instead of it. Both are in
+ * tools/build-id.mjs's blank list in the same commit: an unblanked clock in the hashed content would move the
+ * build id on every stamp, which is the one thing the id must not do. */
+version.builtAt = version.updated;
 if (!version.notes) version.notes = [];
 /* EVERY SURFACE, EACH WITH ITS OWN NUMBER AND ITS OWN SOURCE. One number cannot be true for a web build, a
    simulator release and an Android package cut by three lanes on three days; what is single is this call,

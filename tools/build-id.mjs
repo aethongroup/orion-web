@@ -45,7 +45,7 @@ const DERIVED = {
      simulator's release, the Android package's build), and the web id must name the web bytes. Hashed, an
      Android cut that only rewrote android-build.json would move the web build id without a byte of the web
      tree changing. */
-  'version.json': ['build', 'stamp', 'buildDigest', 'indexSha256', 'indexBytes', 'updated', 'version', 'surfaces'],
+  'version.json': ['build', 'stamp', 'buildDigest', 'indexSha256', 'indexBytes', 'updated', 'builtAt', 'version', 'surfaces'],
   'build.json': ['stamp', 'build', 'files', 'digest', 'bytes'],
 };
 

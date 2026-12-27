@@ -5989,7 +5989,6 @@ function place(w){
  }
  const s=w.el.style;s.left=w.x+'px';s.top=w.y+'px';s.width=w.w+'px';s.height=w.h+'px';s.zIndex=w.z||10}
 function focus(w){zTop++;w.z=zTop;WINS.forEach(o=>o.el.classList.toggle('focus',o===w));w.el.style.zIndex=zTop;focused=w;if(w.min){}updTitle();buildDockRun()}
-function buildDockRun(){buildDock()}
 function minimize0(w){w.min=true;w.el.classList.add('mini');if(focused===w){const o=[...WINS].filter(x=>!x.min&&x.ws==curWs).sort((a,b)=>b.z-a.z)[0];focused=o||null;if(o)focus(o)}updTitle();buildDock()}
 function restore0(w){w.min=false;w.el.classList.remove('mini');focus(w);buildDock()}
 function toggleMax(w){const B=bounds();w.el.classList.add('anim');if(w.snap&&typeof unsnapMark==='function'){const p=w.prev;unsnapMark(w);w.prev=p;w.x=p.x;w.y=p.y;w.w=p.w;w.h=p.h}
@@ -11790,7 +11789,7 @@ function renderDock(){const d=$('#mdock');if(!d)return;skinAttrs();try{d.setAttr
  tasks.querySelectorAll('[data-window-id]').forEach(b=>{b.onclick=()=>{const w=WINS.find(w=>String(w.id)===b.dataset.windowId);if(!w)return;if(w.min)restore(w);else if(focused===w)minimize(w);else focus(w)};b.oncontextmenu=e=>{e.preventDefault();const w=WINS.find(w=>String(w.id)===b.dataset.windowId);if(w)jumpList(w.app,b)}});
  shellRelocateTray();shellMeasureBar();
 }
-buildDockRun=function(){renderDock()};
+function buildDockRun(){renderDock()}
 const shellChromeBase=buildChrome;
 buildChrome=function(){shellChromeBase.apply(this,arguments);shellRelocateTray();shellMeasureBar();try{orionTrayExtras()}catch(e){}};
 /* The tray extras (notification bell, workspace indicator) are mounted here, after relocation, because

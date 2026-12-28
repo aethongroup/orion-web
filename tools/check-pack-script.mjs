@@ -67,11 +67,35 @@ export function isSentence(v) {
   return words.length >= 2;
 }
 
+/** A pack that is written in two scripts on purpose. ku holds Kurmanji in Latin letters and Sorani in Arabic
+    letters; neither is a stray. In such a pack the script cannot decide, so the question becomes "is every
+    word of this Latin sentence an English word this tree already ships?" - which is what an English string
+    pasted into a Kurdish pack is, and what a Kurmanji sentence is not. */
+export const MIXED_PACKS = new Set(['ku']);
+
+export function englishWords(en) {
+  const out = new Set();
+  for (const v of Object.values(en || {})) {
+    if (typeof v !== 'string') continue;
+    for (const w of v.match(/[A-Za-z][A-Za-z'-]+/g) || []) out.add(w.toLowerCase());
+  }
+  return out;
+}
+
+/** Every word is an English word the tree ships. One unknown word is enough to say "not English". */
+export function readsAsEnglish(v, vocab) {
+  const words = (String(v).match(/[A-Za-z][A-Za-z'-]+/g) || []).map((w) => w.toLowerCase());
+  if (!words.length) return false;
+  return words.every((w) => vocab.has(w));
+}
+
 export function findings(packs, english, allow) {
   const out = [];
+  const vocab = englishWords(english);
   for (const [code, pack] of Object.entries(packs)) {
     if (code === 'en') continue;
-    if (scriptOf(pack) !== 'non-latin') continue;
+    // A mixed pack is scanned whatever its majority script is: which half is bigger is not a rule.
+    if (scriptOf(pack) !== 'non-latin' && !MIXED_PACKS.has(code)) continue;
     for (const [k, v] of Object.entries(pack)) {
       if (typeof v !== 'string' || !v) continue;
       if (!LATIN.test(v)) continue;
@@ -81,6 +105,8 @@ export function findings(packs, english, allow) {
       // character of the pack's script in it at all, which is what an English sentence pasted into a
       // non-Latin pack looks like.
       if (hasNonLatin(v)) continue;
+      // A mixed pack is judged by its words, not by its script: Kurmanji is Latin letters and is not a leak.
+      if (MIXED_PACKS.has(code) && !readsAsEnglish(v, vocab)) continue;
       if (allow.has(code + '::' + k)) continue; // a loan somebody wrote a reason for
       out.push({ pack: code, key: k, value: v.slice(0, 80) });
     }
@@ -131,7 +157,17 @@ function load(root) {
 if (has('self-test')) {
   const latinPack = { a: 'The quick brown fox jumps', b: 'UEFI' };
   const thaiPack = { a: 'ระบบอ่านข้อมูลจากเฟิร์มแวร์ของเครื่องนี้', b: 'UEFI', c: 'read from the firmware by the system', d: 'የ ORBIT ዴስክቶፕ' };
+  // a mixed pack: Kurmanji is Latin letters and is not a leak; an English sentence in the same pack still is
+  const en = { k1: 'The filesystem is missing, so there is nothing to show here.', k2: 'Airplane mode' };
+  const kuPack = { a: 'Pergala pelan winda ye, ji ber vê yekê tiştek tune', b: 'Moda balafirê',
+                   c: 'The filesystem is missing, so there is nothing to show here.',
+                   d: 'پەرگەلا پەلان وێندا یە' };   // the Sorani half is what makes this pack mixed
+  const kuFound = findings({ ku: kuPack }, en, new Set()).map((f) => f.key);
+  const mixedChecks = [];
+  if (kuFound.includes('a') || kuFound.includes('b')) mixedChecks.push('a Kurmanji sentence was called a leak');
+  if (!kuFound.includes('c')) mixedChecks.push('an English sentence in the mixed pack was not called a leak');
   const checks = [];
+  checks.push(...mixedChecks);
   const ok = (c, m) => { if (!c) checks.push(m); };
   ok(scriptOf(latinPack) === 'latin', 'a Latin pack was not read as Latin');
   ok(scriptOf(thaiPack) === 'non-latin', 'a Thai pack was not read as non-Latin');

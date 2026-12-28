@@ -1324,20 +1324,20 @@
 "file_entries": 1111,
 "tot": 1276,
 "not_applicable": 56,
-"done": 1102,
-"translated": 1102,
-"pending": 118,
-"pending_total": 118,
+"done": 1103,
+"translated": 1103,
+"pending": 117,
+"pending_total": 117,
 "explained": {
 "absent": 115,
-"value_not_translated": 3
+"value_not_translated": 2
 },
 "cognates": 0,
 "script": "latin",
 "blank": 0,
 "missing": 115,
 "placeholder_only": 0,
-"identical_allowlisted": 62,
+"identical_allowlisted": 8,
 "provenance": {
 "default": "machine",
 "origin": {

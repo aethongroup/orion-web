@@ -1174,6 +1174,9 @@
   },
   "uk": {
    "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
+  },
+  "ku": {
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
   }
  }
 }

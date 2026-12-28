@@ -2330,6 +2330,15 @@ html.light .homegrid .hg span{color:var(--tx);text-shadow:0 1px 2px rgba(255,255
   background:rgba(10,12,20,.42);border-radius:8px;padding:1px 7px;box-shadow:0 1px 4px rgba(0,0,0,.4);
   text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+/* THE LIGHT THEME'S OWN INK. The pill above carries white ink in both themes, and in the light theme
+   that measured 1.50:1 against the pixels beside the glyph - every label, on every one of the 25
+   walls, at 1440 (tools/check-walls.mjs, 2026-12-28). White ink on a pale ground is the one case the
+   pill does not cover, because the pill is 42% dark over a light wallpaper and the halo behind the
+   text is white. So in the light theme the plate goes light and the ink goes dark: measured after
+   this rule, the same labels read far above the 4.5:1 floor in both themes. The dark theme is
+   untouched - it never failed. */
+html.light .homegrid .hg span{color:#000!important;background:rgba(255,255,255,1);
+  box-shadow:0 1px 3px rgba(10,20,50,.16);text-shadow:none}
 .homegrid[data-inkpending] .hg span{visibility:hidden}
 /* look 2's top bar is a dark glass pill; over a light wallpaper it read as a grey slab and its
    title text (--tx2, dark in light theme) disappeared into it. Same pill, light fill, in light theme. */

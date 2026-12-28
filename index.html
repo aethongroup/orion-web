@@ -13248,7 +13248,7 @@ html[data-icol="col"] .homegrid .hg img,html[data-icol="col"] .homegrid .hg svg{
 /* A label wraps at a space, never inside a word: a mid-word break with no hyphen reads as a typo.
    A single word that will not fit shrinks with the viewport down to a 10px floor on the narrowest
    phones, and only at that floor does it end in an ellipsis. */
-.homegrid .hg span{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:none;font-size:11px;line-height:14px;height:auto;max-height:34px;display:block;overflow:hidden;text-align:center;unicode-bidi:plaintext;text-overflow:ellipsis}
+.homegrid .hg span{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:none;font-size:11px;line-height:14px;height:auto;max-height:34px;display:block;flex:0 0 auto;overflow:hidden;text-align:center;unicode-bidi:plaintext;text-overflow:ellipsis}
 /* the floor: a label that still will not fit at 10px ends in an ellipsis on one line, never mid-word */
 .homegrid .hg span.tight{white-space:nowrap;max-height:14px}
 
@@ -13644,7 +13644,7 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
       tile bottom 680 against a 672 edge). The tile is set to the row's height, and the mark shrinks with
       it so the label still fits: 40px at a 100px row, 36px at 87. */
    g.style.setProperty('--hg-row',rowH+'px');
-   g.style.setProperty('--hg-ico',Math.min(40,rowH-51)+'px');
+   if(!markOverride)g.style.setProperty('--hg-ico',Math.min(40,rowH-51)+'px');   /* the scaled look sets its own mark; without this guard the row fit overwrote it back to 40 and the 140px tile carried a 40px icon */
    for(var i=0;i<n;i++){tiles[i].style.gridColumn=String(Math.floor(i/rows)+1);tiles[i].style.gridRow=String((i%rows)+1)}
    g._lay=1;
   }catch(e){}
@@ -15306,7 +15306,11 @@ html[data-ui][data-look="12"] .homegrid .hg{width:64px!important;height:64px!imp
  align-items:center!important;justify-content:center!important;gap:2px!important}
 html[data-ui][data-look="12"] .homegrid .hg span{font-size:9px!important;line-height:1.05!important;
  display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;
- width:60px!important;max-width:60px!important;white-space:normal!important;text-align:center!important}
+ width:60px!important;max-width:60px!important;white-space:normal!important;text-align:center!important;
+ /* the plate's 3px vertical padding does not fit a 64px tile with a 40px mark and a two-line name:
+    40 + 2 gap + 19 of two lines + 6 of padding is 67 in a 64px tile, so the label sat 2px below the
+    tile's bottom edge. The padding goes in this look only; the mark and the tile stay where they are. */
+ padding:0 4px!important}
 /* "System Monitor" read as "System": the label was a 2-line clamp box that laid the name out on one line
    and clipped the rest, so the only app whose name is two words lost half of it. Measured 2026-12-26 at
    1440x900: the span was 60x8 - one line - inside a 64x64 tile with a 40px icon. It is a block now, it
@@ -15322,7 +15326,7 @@ html[data-ui][data-look="14"] .homegrid .hg{width:76px!important;height:76px!imp
  border-radius:0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important}
 html[data-ui][data-look="14"] .homegrid .hg span{font-size:9.5px!important;letter-spacing:.06em!important;text-transform:uppercase!important;
  display:block!important;flex:0 0 auto!important;overflow:visible!important;-webkit-line-clamp:unset!important;
- line-height:1.05!important;max-width:70px!important;text-align:center!important}
+ line-height:1.05!important;max-width:72px!important;text-align:center!important}
 /* the same defect as 2: the monospace uppercase label needed two lines and the flex column shrank it to
    one, so "SYSTEM MONITOR" showed only "SYSTEM". Measured 2026-12-26: span scrollHeight 28 against a 17px
    box. The span takes its own height now and the gap under the icon is 3px. */

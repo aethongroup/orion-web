@@ -574,6 +574,26 @@ if [ -n "$STRAY" ]; then
   exit 1
 fi
 }
+
+# THE CHECK-ONLY DOOR, BECAUSE THE ONLY TWO DOORS WERE "RUN EACH GATE BY HAND IN AN ORDER YOU HAVE TO KNOW" AND
+# "SHIP". Measured 2026-12-28: a careful lane reproduced every gate on a clean clone, ran tools/prepare-site-commit.sh
+# first because that is what a person reaches for, and the writers repaired lang/index.json - so lang_index.py --check
+# passed for it while the same check was red on the runner, and the lane reported a red run as locally green. The
+# repair was the bug: a script that runs the writers cannot be used to check a tree whose writers were not re-run.
+#
+# So this runs the ship's own gate list, in the ship's own order, out of the ship's own function - there is no second
+# list to drift - with GATES_ONLY=1 so none of the four writers runs, and it exits before anything is stamped,
+# committed, uploaded or tagged. Under `set -e` the first gate that refuses ends this script with that gate's own
+# sentence and that gate's own exit code, so what a person sees locally is line for line what the runner sees.
+#
+# tools/tests/ship-checks-only.sh holds it to that: red on a tree whose lang/index.json is stale, green once the
+# writer has been run, and never a writer invocation on any path it takes.
+if [ "${SHIP_CHECKS_ONLY:-0}" = "1" ]; then
+  echo "ship: checks only - the gates run in the ship's order with no writer, and nothing is stamped, committed, uploaded or tagged"
+  GATES_ONLY=1 prepare_and_gate
+  echo "checks-only: every gate above passed on this tree. No writer ran, nothing was stamped, nothing was uploaded."
+  exit 0
+fi
 while :; do
 if [ "${SKIP_STAMP:-0}" = "1" ]; then
   COMMIT=$(git rev-parse HEAD)

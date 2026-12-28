@@ -1,0 +1,12 @@
+{
+ "_what": "The one string the Performance panel's stale state added to en and ar on 2026-12-28, with the value each pack carries, so an `agent` mark on it points at the words rather than at an assertion about them.",
+ "_proves": "That this cell was written for the panel's stale state, by an assistant, and what it says in both languages. It does not prove a person has read it; the records keep reviewed=[] for that reason.",
+ "cells": {
+  "en": {
+   "s3_p_stale": "read earlier by the machine, not now"
+  },
+  "ar": {
+   "s3_p_stale": "قُرئت سابقًا على الجهاز، لا الآن"
+  }
+ }
+}

@@ -8559,7 +8559,7 @@ registerStrings({
   s3_p_mem:'Memory',s3_p_mem_d:'this browser\'s number for the device, not a reading of the machine',
   s3_p_verify:'Verify state',s3_p_check:'Check now',s3_p_checking:'Checking the computer',
   s3_p_online:'online',s3_p_parked:'some cores parked',s3_p_unavail:'unavailable',
-  s3_p_nofile:'no reading offered',s3_p_hw:'hardware maximum',s3_p_set:'set',
+  s3_p_nofile:'no reading offered',s3_p_stale:'read earlier by the machine, not now',s3_p_hw:'hardware maximum',s3_p_set:'set',
   s3_p_below:'below the hardware maximum:',s3_p_nohost:'this app build does not report the processor',
   s3_p_badhost:'the app answered with something that is not a reading',
   s3_p_cpuline:'Processors online',s3_p_cpuline_d:'read from /sys/devices/system/cpu/online on the device',
@@ -8635,7 +8635,7 @@ function perfNohost(){return (window.__orionShell||document.documentElement.clas
    the page booted with (window.ORION_PERF, the perf.js written beside the shell) is the answer only
    where there is no host at all, which is a browser tab and the deployed site. */
 function perfFromHost(){
- const settle=(data,why)=>{PERF.data=data;PERF.why=why;PERF.loaded=true;refreshSettings()};
+ const settle=(data,why)=>{PERF.data=data;PERF.why=why;PERF.cached=false;PERF.loaded=true;refreshSettings()};
  /* A COPY IS NOT A READING. The copy perf.js wrote at boot is offered as a cache: marked, with the reason
     the machine was not asked or did not answer, and with the time the machine itself read it. This used to
     settle the copy with an empty reason, which is a copy wearing a live reading's face - measured on the
@@ -8673,11 +8673,46 @@ function perfLoad(tryNo){
  PERF.waiting=false;
  const raw=(r.state==='ok'&&typeof r.value==='string'&&r.value)?r.value:null;
  if(raw){
-  try{PERF.data=JSON.parse(raw);PERF.why='';PERF.loaded=true;refreshSettings();return}
-  catch(e){PERF.data=null;PERF.why=t('s3_p_badhost');PERF.loaded=true;refreshSettings();return}
+  try{
+   const j=JSON.parse(raw);
+   /* THE BRIDGE CARRIES THE HOST'S ANSWER, NOT THE READING. This parsed the answer and put the whole
+      envelope in PERF.data, so a running service with a fresh file drew "unavailable: no reading
+      offered" - the panel looked for cpu on a wrapper that keeps it under data - and a stopped
+      service put present:false in PERF.data, which is a reading-shaped object with no reading in it.
+      Measured by build/perf-states.mjs in orion-os on 2026-12-28: five of five states wrong, all five
+      from this one line. Unwrap it the way perfFromHost already does, so both paths agree. */
+   if(j&&j.orion_host){
+    const stale=!!j.stale;
+    if(j.present&&j.data&&typeof j.data==='object'){
+     PERF.data=j.data;PERF.cached=stale;
+     PERF.why=stale?String(j.why||t('s3_p_stale')):'';
+     PERF.loaded=true;refreshSettings();return;
+    }
+    /* present:false - the service wrote no file, or the file is not a reading. The host's own
+       sentence is the answer, and the boot copy is offered only as a copy, marked. */
+    const why=String((j&&j.why)||t('s3_p_nofile'));
+    if(window.ORION_PERF&&typeof window.ORION_PERF==='object'){
+     PERF.cached=true;PERF.data=window.ORION_PERF;PERF.why=why;PERF.loaded=true;refreshSettings();return;
+    }
+    PERF.cached=false;PERF.data=null;PERF.why=why;PERF.loaded=true;refreshSettings();return;
+   }
+   /* an older wrapper that injected the reading itself rather than the host's answer */
+   PERF.data=j;PERF.cached=false;PERF.why='';PERF.loaded=true;refreshSettings();return;
+  }catch(e){PERF.data=null;PERF.cached=false;PERF.why=t('s3_p_badhost');PERF.loaded=true;refreshSettings();return}
  }
- /* no wrapper reading: ask the machine. Not the boot copy - see perfFromHost. */
- perfFromHost();
+ /* NO BRIDGE ANSWER: SHOW WHAT IS ALREADY HERE, THEN ASK. A wrapper with no perfJson used to leave the
+    panel blank until a fetch came back, and a fetch that never comes back leaves it blank for good.
+    The boot copy is offered now, marked and with the time the machine read it, and the machine is
+    still asked: an answer replaces the copy and drops the mark. settle() clears cached for exactly
+    that reason - without it a live reading inherited the copy's mark. */
+ if(window.ORION_PERF&&typeof window.ORION_PERF==='object'){
+  PERF.cached=true;PERF.data=window.ORION_PERF;PERF.why=t('s3_p_nohost');PERF.loaded=true;refreshSettings();
+ }else{
+  PERF.cached=false;PERF.data=null;PERF.why=t('s3_p_reading');PERF.loaded=false;refreshSettings();
+ }
+ try{perfFromHost()}catch(e){
+  if(!PERF.data){PERF.cached=false;PERF.data=null;PERF.why=t('s3_p_nohost');PERF.loaded=true;refreshSettings()}
+ }
 }
 function perfGhz(khz){return khz?numF((khz/1e6).toFixed(2))+' GHz':''}
 function perfWhy(w){return w?String(w):t('s3_p_nofile')}

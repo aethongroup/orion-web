@@ -15,7 +15,8 @@
   "lng_filter_all": "agent",
   "lng_filter_installed": "agent",
   "lng_none_installed": "agent",
-  "lng_needs_link": "agent"
+  "lng_needs_link": "agent",
+  "s3_p_stale": "agent"
  },
  "reviewed": [],
  "refs": {
@@ -82,6 +83,10 @@
   "lng_needs_link": {
    "doc": "lang-install-cells",
    "key": "cells.en.lng_needs_link"
+  },
+  "s3_p_stale": {
+   "doc": "perf-stale-cell",
+   "key": "cells.en.s3_p_stale"
   }
  }
 }

@@ -21,6 +21,11 @@
    "path": "tools/provenance/evidence/lang-install-cells.json",
    "sha256": "51b470fb5cd82e629cfa9aa297d7b52ec0e4638daa77754606bd305846ff6d29",
    "what": "the thirteen strings the language-install surface and its All/Installed filter added to en and ar, with their values"
+  },
+  "perf-stale-cell": {
+   "path": "tools/provenance/evidence/perf-stale-cell.json",
+   "sha256": "e974f1eecccc97aefe750a38897953dbeb8084d5e02b747bb47b9be4bc76812d",
+   "what": "the one string the Performance panel stale state added to en and ar, with its values"
   }
  }
 }

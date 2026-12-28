@@ -597,6 +597,11 @@ fi
 # writer has been run, and never a writer invocation on any path it takes.
 if [ "${SHIP_CHECKS_ONLY:-0}" = "1" ]; then
   echo "ship: checks only - the gates run in the ship's order with no writer, and nothing is stamped, committed, uploaded or tagged"
+  # WHAT THIS DOOR CANNOT ANSWER, SAID BEFORE IT ANSWERS ANYTHING. It runs no writer and no stamp, so on a tree whose
+  # bytes have moved since the last stamp it will stop at check-build-id with "the id is derived from N deployed files"
+  # - and that is not a finding about the tree: the ship stamps before that gate, so the ship would pass it. Saying so
+  # here is the difference between a door a person trusts and a door that teaches them to ignore its reds.
+  echo "ship: checks only - if this stops at check-build-id, the tree has not been stamped since its bytes moved: the ship stamps before that gate, so the ship would pass it and this door cannot. That red is not a finding about the tree. Every other red is."
   GATES_ONLY=1 prepare_and_gate
   echo "checks-only: every gate above passed on this tree. No writer ran, nothing was stamped, nothing was uploaded."
   exit 0

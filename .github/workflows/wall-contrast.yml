@@ -24,8 +24,18 @@ permissions:
 
 jobs:
   contrast:
+    # ONE JOB PER WIDTH, BECAUSE THE SWEEP OUTGREW A SINGLE JOB'S BUDGET. Measured 2026-12-28: run 52199436865
+    # measured all seven widths in one job, started 01:04:01Z and was ended by its own 40-minute ceiling at
+    # 01:44:13Z with conclusion "cancelled", no verdict and not one failing label named. A cancelled job reads
+    # as a red and is not one: nothing was measured, so nothing may say the walls fail or pass. Splitting by
+    # width puts the same measurements in seven parallel jobs, so the wall clock is one width's worth and no
+    # single ceiling has to cover the whole sweep.
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [360, 390, 732, 844, 1280, 1440, 1920]
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,7 +56,7 @@ jobs:
           google-chrome --version
       # --contrast=all is what a wallpaper change has to pass: the default form only checks the default
       # wall's contrast, and this tree now offers 31 directions.
-      - name: Every wallpaper, both themes, two widths, every launcher label
+      - name: Every wallpaper, both themes, this width, every launcher label
         run: |
           set -uo pipefail
           rc=0
@@ -55,7 +65,7 @@ jobs:
           # that cut them off in a local run is how the desktop cells went ungraded in the first place.
           # --sizes filters by width, so naming 1440 covers both of its entries. Unmeasured is not passing, so
           # the widths are stated here rather than left to a default that a later edit could narrow.
-          node tools/check-walls.mjs --contrast=all --sizes=360,390,732,844,1280,1440,1920 --json > /tmp/walls.json 2>/tmp/walls.err || rc=$?
+          node tools/check-walls.mjs --contrast=all --sizes=${{ matrix.width }} --json > /tmp/walls.json 2>/tmp/walls.err || rc=$?
           sed -n '1,120p' /tmp/walls.err
           # A CRASH EXITS 1, THE SAME CODE A FAILING LABEL USES, so the exit code alone cannot tell "a label is
           # below 4.5:1" from "the gate never ran". On 2026-12-28 the first run of this workflow died on
@@ -83,7 +93,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: wall-contrast
+          name: wall-contrast-${{ matrix.width }}
           path: |
             /tmp/walls.json
             /tmp/walls.err

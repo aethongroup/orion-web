@@ -29,8 +29,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        # 22, NOT 20, AND FOR A REASON THE FIRST RUN PROVED. The gate's CDP client is the built-in WebSocket
+        # (check-walls.mjs says so in its own header), and a global WebSocket is Node 21+. On Node 20 the gate
+        # died at check-walls.mjs:158 with "ReferenceError: WebSocket is not defined" before it shot a single
+        # wall, and the step below read that crash as a label failure because a crash exits 1, the same code a
+        # failing label uses. Nothing was measured in that run and nothing may say it was.
         with:
-          node-version: '20'
+          node-version: '22'
       # THE BROWSER THE GATE LOOKS FOR, NAMED AND PROVED BEFORE THE GATE RUNS. A runner image that stops
       # shipping google-chrome would otherwise reach the gate as "could not measure", which is the right
       # answer but a worse sentence than the one this step can give.
@@ -47,9 +52,21 @@ jobs:
           rc=0
           node tools/check-walls.mjs --contrast=all --json > /tmp/walls.json 2>/tmp/walls.err || rc=$?
           sed -n '1,120p' /tmp/walls.err
+          # A CRASH EXITS 1, THE SAME CODE A FAILING LABEL USES, so the exit code alone cannot tell "a label is
+          # below 4.5:1" from "the gate never ran". On 2026-12-28 the first run of this workflow died on
+          # "WebSocket is not defined" and this step printed WALLS FAILED - a crash reported as a measurement.
+          # The gate's own JSON is the only thing that can say a measurement happened: it is written when the
+          # gate reaches its verdict, and a crash leaves no file. So exit 1 is a label failure only when that
+          # JSON parses and says so; otherwise nothing was measured, whatever the exit code was.
           case "$rc" in
             0) echo "WALLS: every launcher label reaches 4.5:1 against the pixels behind it, in both themes at both widths" ;;
-            1) echo "WALLS FAILED: a label is below 4.5:1 and is named above. The fix is the wallpaper, not the baseline." ;;
+            1) if node -e 'JSON.parse(require("fs").readFileSync("/tmp/walls.json","utf8"))' 2>/dev/null; then
+                 echo "WALLS FAILED: a label is below 4.5:1 and is named above. The fix is the wallpaper, not the baseline."
+               else
+                 echo "COULD-NOT-MEASURE: check-walls exited 1 and left no verdict document, which is how this gate crashes - nothing was measured and nothing here says the walls pass."
+                 rc=3
+               fi ;;
+            2) echo "COULD-NOT-MEASURE: the gate refused a flag this workflow passed, so it measured nothing."; rc=3 ;;
             3) echo "COULD-NOT-MEASURE: the gate could not run here (no browser, or it could not serve the tree). Nothing here says the walls pass." ;;
             *) echo "COULD-NOT-MEASURE: check-walls exited $rc. Nothing here says the walls pass."; rc=3 ;;
           esac

@@ -1,0 +1,92 @@
+name: A gate changed, so the ship that gate guards runs
+
+# THE GATE IMPROVED AND COULD NOT PROVE IT. Measured 2026-12-28: lang-baseline-trim (7c279ae) took check-tree from
+# 1,141 complaints to 5, and nothing shipped - because the trim touches only tools/, and the deploy's own path filter
+# ignores tools/**. So the gate got better and the ship that runs it never started. That is the same fault as a check
+# sitting in the wrong position, one level up: at the trigger.
+#
+# The rule this workflow implements: when a commit touches a gate's own files, the deploy that gate guards runs.
+# Not "always run everything" - the path filter exists so a record edit does not re-stamp the page - but a gate
+# changing is itself a reason to grade a real tree, because a gate that has never run on this tree is a claim.
+#
+# THE FIXTURE IS THE FIRST STEP, AND IT FAILS IN THE DIRECTION THAT MATTERS. Before dispatching anything this run
+# reads the deploy workflow's paths-ignore list and asserts that every path named below is ALSO ignored there. If a
+# path here is not ignored there, the deploy already starts on that path by itself, and dispatching again would
+# re-stamp the page for a commit that was going to ship anyway - the exact cost the filter exists to avoid. So the
+# overlap is asserted, not assumed, and the assertion is what a reader can check.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/*.mjs'
+      - 'tools/*.py'
+      - 'tools/*.sh'
+      - 'tools/**baseline**.json'
+      - 'tools/*ceiling*.json'
+      - 'tools/*exemptions*.json'
+      - 'tools/identical-allow.json'
+      - 'tools/gate-reds.json'
+      - 'tools/ship.sh'
+      - 'tools/prepare-site-commit.sh'
+      - 'tools/tests/**'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: gate-changed-ship
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every path this workflow fires on is a path the deploy ignores
+        # The overlap is the whole premise: these are files the deploy skips, which is why a commit touching only
+        # them ships nothing. If one of them stops being ignored, this step fails and names it, rather than the
+        # workflow quietly double-deploying a tree that was already going to ship.
+        #
+        # The comparison is glob against glob, not string against string: the deploy ignores tools/**, this workflow
+        # fires on tools/*.mjs, and those two are the same territory said differently. So each path here is expanded
+        # to one concrete file it would match and then matched against the ignored patterns the way fnmatch reads
+        # them - a check that only compared strings would pass on nothing and fail on everything.
+        run: |
+          python3 - <<'PY'
+          import fnmatch, re, sys
+          deploy = open('.github/workflows/orion-web-deploy.yml', encoding='utf-8').read()
+          m = re.search(r'paths-ignore:\n((?:\s*-\s*.+\n|\s*#.*\n)+)', deploy)
+          if not m:
+              print('CANNOT MEASURE exit 3: orion-web-deploy.yml carries no paths-ignore list, so this workflow cannot know what the deploy already skips.'); sys.exit(3)
+          ignored = []
+          for raw in m.group(1).split('\n'):
+              raw = raw.strip()
+              if not raw or raw.startswith('#') or not raw.startswith('- '):
+                  continue
+              ignored.append(raw[2:].strip().strip("'\""))
+          wf = open('.github/workflows/gate-changed-ship-runs.yml', encoding='utf-8').read()
+          block = wf.split('\non:\n', 1)[1].split('workflow_dispatch')[0]
+          mine = re.findall(r"-\s*'([^']+)'\s*$", block, re.M)
+          if not mine:
+              print('CANNOT MEASURE exit 3: this workflow own paths list could not be read, so nothing was compared.'); sys.exit(3)
+          def sample(g):
+              return g.replace('**', 'x').replace('*', 'x')
+          bad = [p for p in mine if not any(fnmatch.fnmatch(sample(p), pat) for pat in ignored)]
+          print('deploy ignores: ' + ', '.join(ignored))
+          print('this workflow fires on: ' + ', '.join(mine))
+          if bad:
+              print('FAIL: ' + ', '.join(bad) + ' is not covered by the deploy paths-ignore list, so the deploy already runs on it - dispatching here would re-stamp the page for a commit that was going to ship anyway.')
+              sys.exit(1)
+          print('ok: every path this workflow fires on is one the deploy ignores, so a gate-only commit ships nothing without this run.')
+          PY
+      - name: Dispatch the ship this gate guards
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh workflow run orion-web-deploy.yml --repo "$GITHUB_REPOSITORY" \
+            -f note="a gate's own files changed in $GITHUB_SHA, so the ship that runs that gate is dispatched by gate-changed-ship-runs.yml"
+          echo "dispatched orion-web-deploy.yml for $GITHUB_SHA"

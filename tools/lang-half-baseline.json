@@ -69,7 +69,6 @@
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -81,8 +80,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "ga": [
    "fs_missing",
@@ -108,7 +106,6 @@
    "prog_no_registry",
    "s3_awake_d",
    "s3_awake_no",
-   "s3_p_badhost",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
    "s3_p_cpuline_d",
@@ -118,8 +115,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "ny": [
    "fs_missing",
@@ -144,25 +140,7 @@
    "s3_p_turbline_d",
    "s3_p_unread"
   ],
-  "fy": [
-   "gfx_fallback_note",
-   "md_open_hint",
-   "prog_no_registry",
-   "s3_awake_d",
-   "s3_awake_no",
-   "s3_p_badhost",
-   "s3_p_ceilline_d",
-   "s3_p_cores_d",
-   "s3_p_cpuline_d",
-   "s3_p_govline_d",
-   "s3_p_mem_d",
-   "s3_p_nohost",
-   "s3_p_note",
-   "s3_p_prof_d",
-   "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
-  ],
+  "fy": [],
   "lt": [
    "fs_missing",
    "prog_no_registry",
@@ -183,21 +161,7 @@
    "s3_p_turbline_d",
    "s3_p_unread"
   ],
-  "bs": [
-   "prog_no_registry",
-   "s3_p_badhost",
-   "s3_p_ceilline_d",
-   "s3_p_cores_d",
-   "s3_p_cpuline_d",
-   "s3_p_govline_d",
-   "s3_p_mem_d",
-   "s3_p_nohost",
-   "s3_p_note",
-   "s3_p_prof_d",
-   "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
-  ],
+  "bs": [],
   "haw": [
    "fs_missing",
    "lng_prov_agent",
@@ -242,21 +206,7 @@
    "s3_p_turbline_d",
    "s3_p_unread"
   ],
-  "da": [
-   "prog_no_registry",
-   "s3_p_badhost",
-   "s3_p_ceilline_d",
-   "s3_p_cores_d",
-   "s3_p_cpuline_d",
-   "s3_p_govline_d",
-   "s3_p_mem_d",
-   "s3_p_nohost",
-   "s3_p_note",
-   "s3_p_prof_d",
-   "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
-  ],
+  "da": [],
   "mt": [
    "fs_missing",
    "gfx_fallback_note",
@@ -265,7 +215,6 @@
    "s3_awake_d",
    "s3_awake_no",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -278,7 +227,6 @@
    "s3_p_prof_d",
    "s3_p_state_d",
    "s3_p_turbline_d",
-   "s3_p_unread",
    "s3_perm_d",
    "s3_pw_d",
    "s3_repair_d",
@@ -314,7 +262,6 @@
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -326,8 +273,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "xh": [
    "fs_missing",
@@ -355,7 +301,6 @@
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -367,8 +312,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "lv": [
    "fs_missing",
@@ -415,7 +359,6 @@
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -427,8 +370,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "ht": [
    "prog_no_registry",
@@ -451,26 +393,7 @@
    "s3_p_turbline_d",
    "s3_p_unread"
   ],
-  "it": [
-   "fs_missing",
-   "prog_no_registry",
-   "s3_accent_d",
-   "s3_p_ask_d",
-   "s3_p_badhost",
-   "s3_p_busy",
-   "s3_p_ceilline_d",
-   "s3_p_cores_d",
-   "s3_p_cpuline_d",
-   "s3_p_govline_d",
-   "s3_p_mem_d",
-   "s3_p_nodev",
-   "s3_p_nohost",
-   "s3_p_note",
-   "s3_p_prof_d",
-   "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
-  ],
+  "it": [],
   "hu": [
    "prog_no_registry",
    "s3_accent_d",
@@ -539,7 +462,6 @@
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -551,8 +473,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "sn": [
    "fs_missing",
@@ -576,33 +497,13 @@
    "s3_p_turbline_d",
    "s3_p_unread"
   ],
-  "sk": [
-   "fs_missing",
-   "prog_no_registry",
-   "s3_accent_d",
-   "s3_p_ask_d",
-   "s3_p_badhost",
-   "s3_p_busy",
-   "s3_p_ceilline_d",
-   "s3_p_cores_d",
-   "s3_p_cpuline_d",
-   "s3_p_govline_d",
-   "s3_p_mem_d",
-   "s3_p_nodev",
-   "s3_p_nohost",
-   "s3_p_note",
-   "s3_p_prof_d",
-   "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
-  ],
+  "sk": [],
   "tl": [
    "fs_missing",
    "gfx_fallback_note",
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -614,8 +515,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "ca": [
    "prog_no_registry",
@@ -632,22 +532,7 @@
    "s3_p_turbline_d",
    "s3_p_unread"
   ],
-  "af": [
-   "prog_no_registry",
-   "s3_p_badhost",
-   "s3_p_ceilline_d",
-   "s3_p_cores_d",
-   "s3_p_cpuline_d",
-   "s3_p_govline_d",
-   "s3_p_mem_d",
-   "s3_p_nodev",
-   "s3_p_nohost",
-   "s3_p_note",
-   "s3_p_prof_d",
-   "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
-  ],
+  "af": [],
   "fi": [
    "prog_no_registry",
    "s3_p_badhost",
@@ -665,7 +550,6 @@
   ],
   "cs": [
    "prog_no_registry",
-   "s3_p_badhost",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
    "s3_p_cpuline_d",
@@ -675,8 +559,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "gl": [
    "prog_no_registry",
@@ -698,7 +581,6 @@
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -710,8 +592,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "fr": [
    "prog_no_registry"
@@ -733,8 +614,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "mg": [
    "fs_missing",
@@ -785,7 +665,6 @@
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -797,30 +676,9 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
-  "sw": [
-   "fs_missing",
-   "md_open_hint",
-   "prog_no_registry",
-   "s3_accent_d",
-   "s3_p_ask_d",
-   "s3_p_badhost",
-   "s3_p_busy",
-   "s3_p_ceilline_d",
-   "s3_p_cores_d",
-   "s3_p_cpuline_d",
-   "s3_p_govline_d",
-   "s3_p_mem_d",
-   "s3_p_nodev",
-   "s3_p_nohost",
-   "s3_p_note",
-   "s3_p_prof_d",
-   "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
-  ],
+  "sw": [],
   "lb": [
    "fs_missing",
    "md_open_hint",
@@ -829,7 +687,6 @@
    "s3_awake_d",
    "s3_awake_no",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -841,8 +698,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "sr": [
    "fs_missing",
@@ -935,28 +791,7 @@
    "s3_p_turbline_d",
    "s3_p_unread"
   ],
-  "nl": [
-   "fs_missing",
-   "gfx_fallback_note",
-   "md_open_hint",
-   "prog_no_registry",
-   "s3_accent_d",
-   "s3_p_ask_d",
-   "s3_p_badhost",
-   "s3_p_busy",
-   "s3_p_ceilline_d",
-   "s3_p_cores_d",
-   "s3_p_cpuline_d",
-   "s3_p_govline_d",
-   "s3_p_mem_d",
-   "s3_p_nodev",
-   "s3_p_nohost",
-   "s3_p_note",
-   "s3_p_prof_d",
-   "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
-  ],
+  "nl": [],
   "zu": [
    "fs_missing",
    "lng_prov_agent",
@@ -984,7 +819,6 @@
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -996,15 +830,13 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "pl": [
    "fs_missing",
    "prog_no_registry",
    "s3_accent_d",
    "s3_p_ask_d",
-   "s3_p_badhost",
    "s3_p_busy",
    "s3_p_ceilline_d",
    "s3_p_cores_d",
@@ -1016,8 +848,7 @@
    "s3_p_note",
    "s3_p_prof_d",
    "s3_p_state_d",
-   "s3_p_turbline_d",
-   "s3_p_unread"
+   "s3_p_turbline_d"
   ],
   "eo": [
    "prog_no_registry",
@@ -1176,6 +1007,30 @@
    "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
   },
   "ku": {
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
+  },
+  "af": {
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
+  },
+  "bs": {
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
+  },
+  "da": {
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
+  },
+  "fy": {
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
+  },
+  "it": {
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
+  },
+  "nl": {
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
+  },
+  "sk": {
+   "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
+  },
+  "sw": {
    "s3_p_cpuline_d": "the sentence names a filesystem path (/sys/devices/system/cpu/online); a path is literal and translating it would send a reader looking for a file that does not exist"
   }
  }

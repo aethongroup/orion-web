@@ -374,6 +374,12 @@
     "Terminal-",
     "dock-"
    ]
+  },
+  "url_schemes": {
+   "reason": "a URL scheme is a code value the browser parses, not a word: translating vbscript: would stop it being the scheme it names",
+   "tokens": [
+    "vbscript:"
+   ]
   }
  },
  "_not_exempt": {

@@ -385,10 +385,6 @@ jobs:
         # changed. It reds against the old ship.sh and reds when one gate is moved out.
         run: bash tools/tests/ship-skip-gates.sh
 
-      - name: The clipping gate sees a dock that hangs off the screen
-        # 2026-12-21: v780 shipped the floating taskbar 175px off the left edge and check-clipping reported
-        # 116 surfaces, 0 failing - it measured the dock's top and never its left. This plants that exact
-        # shift in a copy of the tree and requires the gate to call it.
       - name: The browser this ship's clipping gate needs, named before the gate runs
         # 2026-12-28: this workflow installed librsvg2-bin and never asked for a browser, and tools/cdp.py answers a
         # missing one by exiting non-zero - which the selftest below read as "the unmodified tree is red". The gate
@@ -401,6 +397,10 @@ jobs:
             exit 3
           fi
           google-chrome --version
+      - name: The clipping gate sees a dock that hangs off the screen
+        # 2026-12-21: v780 shipped the floating taskbar 175px off the left edge and check-clipping reported
+        # 116 surfaces, 0 failing - it measured the dock's top and never its left. This plants that exact
+        # shift in a copy of the tree and requires the gate to call it.
         run: bash tools/tests/clipping-dock.sh
       - name: A 429 from a sibling product does not stop the ship, and one from this site still does
         # 2026-12-22: the ship stopped for hours because sentrix.aethongroup.workers.dev answered 429 while

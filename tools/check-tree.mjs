@@ -1,5 +1,7 @@
 // Pre-deploy gate. Fails the ship if the tree cannot possibly work.
 // A string replace that deletes a chunk of the shell must not be deployable.
+import { isExempt as isExemptToken, normalizeToken } from './lang-latin-token.mjs';
+import { parseCells, cellLines } from './lang-survivor-cells.mjs';
 import { readFileSync, writeFileSync, mkdtempSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -768,8 +770,25 @@ if (/<script[^>]+datum-account\.js/.test(html)) fails.push('the shared script is
         for (const [name, s] of Object.entries(d.perSurface)) {
           const now = s.whole + s.partial, was = cel.surfaces[name];
           if (was === undefined) fails.push('tools/english-survivors-ceiling.json has no ceiling for surface "' + name + '" - add it with the number and the reason');
-          else if (now > was) fails.push('surface "' + name + '" now carries ' + now + ' values with English in them, above its recorded ' + was + ' - translate them, or raise the entry in tools/english-survivors-ceiling.json with the reason written in the file');
-          else if (now < was) fails.push('surface "' + name + '" is down to ' + now + ' from ' + was + ' - lower that entry in tools/english-survivors-ceiling.json in this same commit');
+          else if (now !== was) {
+            fails.push(now > was
+              ? 'surface "' + name + '" now carries ' + now + ' values with English in them, above its recorded ' + was + ' - translate them, or raise the entry in tools/english-survivors-ceiling.json with the reason written in the file'
+              : 'surface "' + name + '" is down to ' + now + ' from ' + was + ' - lower that entry in tools/english-survivors-ceiling.json in this same commit');
+            /* AND THE CELLS. A number with no cells in it sends the next person to translate a class of labels
+               until the count falls under a line they cannot see; the instrument already knows which cells they
+               are, so the gate asks it and prints them beside the number it just failed on. */
+            try {
+              const keys = (JSON.parse(readFileSync(join(root, 'tools', 'surfaces.json'), 'utf8'))[name] || []).join(',');
+              if (keys) {
+                const text = execFileSync(process.execPath, [join(root, 'tools', 'lang-english-survivors.mjs'), '--packs', join(root, 'lang'), '--base', join(root, 'lang', 'en.json'), '--keys', keys, ...histArgs, '--allow', join(root, 'tools', 'english-survivors-allow.json')], { encoding: 'utf8', maxBuffer: 1 << 28 });
+                const cells = parseCells(text);
+                if (cells.length) {
+                  console.log('check-tree: the cells behind surface "' + name + '" (' + now + ' now, ' + was + ' recorded):');
+                  for (const line of cellLines(cells)) console.log(line);
+                } else fails.push('surface "' + name + '" failed on a number and the instrument named no cells - a count with no cells is the defect this print exists to stop');
+              }
+            } catch (e) { fails.push('surface "' + name + '" failed and the cells could not be read back: ' + e.message); }
+          }
         }
         for (const name of Object.keys(cel.surfaces)) if (!d.perSurface[name]) fails.push('tools/english-survivors-ceiling.json names surface "' + name + '" and tools/surfaces.json no longer has it - delete the ceiling or restore the surface');
         /* The per-surface run only selects the named keys, so the whole-shell number is measured on its own:
@@ -1369,8 +1388,12 @@ if (/<script[^>]+datum-account\.js/.test(html)) fails.push('the shared script is
           words.push(mm[0]);
         }
         for (const m of words) {
-          if (exempt.has(m) || exemptLower.has(m.toLowerCase())) continue;
-          flagged.push(f.replace('.json', '') + '|' + k + '|' + m);
+          // A WORD FOLLOWED BY A COMMA IS STILL THAT WORD. The run is captured with the punctuation around it,
+          // so "vbscript:." and "Windows." never matched an exemption that holds "vbscript" and "Windows" -
+          // three Belarusian flags from one defect, none of them a word to translate. Internal punctuation is
+          // kept, because it belongs to the word (Wi-Fi, scaling_max_freq).
+          if (isExemptToken(m, exempt, exemptLower)) continue;
+          flagged.push(f.replace('.json', '') + '|' + k + '|' + (normalizeToken(m) || m));
         }
       }
     }

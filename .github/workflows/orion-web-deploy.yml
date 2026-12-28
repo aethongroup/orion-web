@@ -385,15 +385,36 @@ jobs:
         # changed. It reds against the old ship.sh and reds when one gate is moved out.
         run: bash tools/tests/ship-skip-gates.sh
 
-      - name: The browser this ship's clipping gate needs, named before the gate runs
-        # 2026-12-28: this workflow installed librsvg2-bin and never asked for a browser, and tools/cdp.py answers a
-        # missing one by exiting non-zero - which the selftest below read as "the unmodified tree is red". The gate
-        # cannot look without a browser, and a gate that cannot look reports no verdict. Absent browser is exit 3
-        # with its own sentence, the same contract tools/release/gate-exit.sh enforces elsewhere.
+      - name: The browser this ship's clipping gate needs, installed here or named missing
+        # 2026-12-28: this workflow installed librsvg2-bin and never asked for a browser. tools/cdp.py answers a
+        # missing one by exiting non-zero, and the clipping selftest below read that as "the unmodified tree is red" -
+        # the product's layout reported broken because the instrument was blind. Two things are fixed here and they
+        # stay independent: the selftest now maps a browser that will not come up to exit 3 with its own sentence,
+        # and this step tries to make sure there is one.
+        #
+        # WHY GOOGLE CHROME AND NOT CHROMIUM: the deploy job runs ubuntu-22.04, and chromium on that image is a snap
+        # transitional package - apt installs a stub that cannot start on a runner. tools/cdp.py launches the binary
+        # by name, google-chrome, so the honest install is the one Google ships as a .deb. That the image is
+        # ubuntu-22.04 rather than ubuntu-latest is the fact that cost us an afternoon: another workflow's comment
+        # says google-chrome is on ubuntu-latest, which is true there and was never true here.
+        #
+        # IF THE INSTALL FAILS THE SHIP STILL DOES NOT GET A VERDICT: the last check in this step is the same
+        # command -v the selftest's exit-3 branch rests on, so a failed install reaches the gate as could-not-measure
+        # and never as a clipped tree.
         run: |
           set -uo pipefail
+          if command -v google-chrome >/dev/null 2>&1; then
+            google-chrome --version
+            exit 0
+          fi
+          echo "no google-chrome on this image (the deploy job runs ubuntu-22.04): installing Google Chrome, the binary tools/cdp.py drives."
+          sudo install -d -m 0755 /etc/apt/keyrings
+          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg
+          echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq google-chrome-stable || echo "the google-chrome-stable install failed; the check below decides what this run may say"
           if ! command -v google-chrome >/dev/null 2>&1; then
-            echo "CANNOT MEASURE exit 3: google-chrome is not on this runner, so the clipping gate cannot render the page and must not report a verdict about it."
+            echo "CANNOT MEASURE exit 3: google-chrome is not on this runner and could not be installed, so the clipping gate cannot render the page and must not report a verdict about it."
             exit 3
           fi
           google-chrome --version

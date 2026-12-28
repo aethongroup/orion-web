@@ -12,6 +12,12 @@
  *                    still the answer, which is the behaviour that was already there.
  *   5. fresh       - the host changes its answer between two calls and the panel follows it,
  *                    which is what "no caching" has to mean to be worth anything.
+ *   6. bridge      - the answer arrives through the wrapper's own perfJson bridge rather than the
+ *                    fetch, which is the path the INSTALLED system takes and the one the browser
+ *                    cases above cannot reach. Added 2026-12-28: the bridge path put the host's
+ *                    envelope in the reading and drew "unavailable: no reading offered" on a
+ *                    machine with a fresh file, and every case above stayed green because a plain
+ *                    browser has no bridge at all.
  *
  * Usage: node tools/check-perf-panel.mjs [--shots DIR]
  */
@@ -95,20 +101,46 @@ await send("Page.addScriptToEvaluateOnNewDocument", {
 const results = [];
 function record(name, ok, detail) { results.push({ name, ok, detail }); console.log((ok ? "PASS " : "FAIL ") + name + " :: " + detail); }
 
+/* THE ROWS, NOT THE WHOLE WINDOW. This read w.body.innerText - the settings window's entire text,
+   sidebar and all - and matched phrases against it. On 2026-12-28 that read came back without the
+   panel's rows while the screenshot of the same moment showed "4 / 4 online · turbo on" on screen,
+   so "value" and "corrupt" failed on a read the pixels contradicted. The panel's own rows element is
+   the thing under test; the window body stays as a fallback so a page without that element is still
+   measured rather than silently passing. */
 async function openPanel() {
   seen.delete("Page.loadEventFired");
   await send("Page.navigate", { url: base + "/index.html?app=settings&t=" + Date.now() });
   for (let i = 0; i < 150 && !seen.has("Page.loadEventFired"); i++) await sleep(120);
   await sleep(900);
   await ev("(function(){try{openSettings('pcpu')}catch(e){}return 1})()");
-  await sleep(900);
-  return await ev(`(function(){try{var w=WINS.find(x=>x.app==='set'&&x.el&&x.el.isConnected);return w?w.body.innerText:''}catch(e){return 'ERR '+e.message}})()`);
+  /* The panel fills from a fetch, so the rows arrive after the window does: wait for the row text to
+     stop changing rather than for a fixed number of milliseconds. */
+  let last = "";
+  for (let i = 0; i < 40; i++) {
+    await sleep(150);
+    const t = await ev(`(function(){var el=document.querySelector('#st3rows');if(el&&el.innerText.trim())return el.innerText;try{var w=WINS.find(x=>x.app==='set'&&x.el&&x.el.isConnected);return w?w.body.innerText:''}catch(e){return ''}})()`);
+    if (t && t === last) return t;
+    last = t || "";
+  }
+  return last;
 }
 async function shot(name) {
   if (!shots) return;
   mkdirSync(shots, { recursive: true });
   const cap = await send("Page.captureScreenshot", { format: "png" });
   if (cap && cap.data) writeFileSync(join(shots, name + ".png"), Buffer.from(cap.data, "base64"));
+}
+
+/* THE BRIDGE THE WRAPPER PROVIDES, injected before the page runs. ORION_HOST.perfJson returns the
+   host's own answer as a string; the page's hostCall reads exactly this. */
+let bridgeScript = null;
+async function setBridge(answer) {
+  if (bridgeScript) { await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: bridgeScript }); bridgeScript = null; }
+  if (!answer) return;
+  const r = await send("Page.addScriptToEvaluateOnNewDocument", {
+    source: `window.ORION_HOST=${JSON.stringify({ perfJson: "__ANSWER__" }).replace('"__ANSWER__"', "function(){return " + JSON.stringify(JSON.stringify(answer)) + "}")};`,
+  });
+  bridgeScript = r && r.identifier ? r.identifier : null;
 }
 
 /* 1. the host has a reading */
@@ -120,14 +152,22 @@ await shot("perf-value");
 /* 2. the host has no file, the page carries a stale one: no reading, never the stale number */
 mode = "absent";
 text = await openPanel();
-record("absent", /no reading/i.test(text) && !/8\s*\/\s*8/.test(text),
-  "no reading: " + /no reading/i.test(text) + ", stale 8/8 shown: " + /8\s*\/\s*8/.test(text));
+/* THE HOST'S OWN SENTENCE IS THE REFUSAL. This required the words "no reading", which was the
+   page's generic phrase before it started carrying the host's reason; the panel now says
+   "no /run/orion/performance.json (No such file or directory)", which is more use to a person and
+   is what build/perf-states.mjs in orion-os expects too. Either is a refusal to show a number; the
+   number itself is the thing that must not appear. */
+const absentRefusal = /no reading/i.test(text) || /No such file or directory/i.test(text);
+record("absent", absentRefusal && !/8\s*\/\s*8/.test(text),
+  "refused: " + absentRefusal + " (" + (text.match(/no reading[^.]*|no \/run\/orion[^)]*\)/i) || [""])[0].slice(0, 60) + "), stale 8/8 shown: " + /8\s*\/\s*8/.test(text));
 await shot("perf-absent");
 
 /* 3. the file is there and is not JSON: the host's reason does not become a number */
 mode = "corrupt";
 text = await openPanel();
-record("corrupt", /no reading/i.test(text) && !/8\s*\/\s*8/.test(text), "panel says: " + text.replace(/\s+/g, " ").slice(0, 140));
+const corruptRefusal = /no reading/i.test(text) || /not JSON/i.test(text);
+record("corrupt", corruptRefusal && !/8\s*\/\s*8/.test(text),
+  "refused: " + corruptRefusal + ", panel says: " + text.replace(/\s+/g, " ").slice(0, 140));
 
 /* 4. no route at all: the boot copy is still the answer (deployed site, browser tab) */
 mode = "noroute";
@@ -144,6 +184,30 @@ await sleep(900);
 text = await ev(`(function(){try{var w=WINS.find(x=>x.app==='set'&&x.el&&x.el.isConnected);return w?w.body.innerText:''}catch(e){return ''}})()`);
 record("fresh", first && /6\s*\/\s*6/.test(text) && !/2\s*\/\s*2/.test(text),
   "first read 2/2: " + first + ", after the host changed, 6/6: " + /6\s*\/\s*6/.test(text) + ", old 2/2 gone: " + !/2\s*\/\s*2/.test(text));
+
+/* 6. the bridge: the installed system's path, where the host's answer arrives as a string */
+mode = "value";
+await setBridge({ orion_host: 1, present: true, path: "/run/orion/performance.json",
+  data: { cpu: { online_count: 4, logical_total: 4 }, cpufreq: { policies: [{ governor: "performance" }], turbo: true } } });
+text = await openPanel();
+/* The CPU row, not the whole panel: the fixture carries no available_governors, so the Governors
+   offered row says "unavailable" on purpose and that is not this case's business. */
+const cpuRow = (text.split("\n").find((l) => /Processors online/i.test(l) === false && /4\s*\/\s*4/.test(l)) || "");
+record("bridge", /4\s*\/\s*4/.test(text) && !/unavailable[^\n]*no reading offered[\s\S]{0,40}4\s*\/\s*4/.test(text),
+  "bridge reading shown: " + /4\s*\/\s*4/.test(text) + ", row: " + cpuRow.slice(0, 80));
+
+/* 6b. the bridge answers "no file" while the page carries a stale copy: the copy must not be the answer */
+await setBridge({ orion_host: 1, present: false, path: "/run/orion/performance.json",
+  why: "no /run/orion/performance.json (No such file or directory)" });
+text = await openPanel();
+/* A COPY IS ALLOWED HERE, BUT ONLY AS A COPY: the bridge said there is no file, so the boot copy may
+   be offered - marked, with the host's reason and the time it was read in the same sentence as the
+   numbers. What must never appear is the copy's numbers standing alone as the reading. */
+const marked = /8\s*\/\s*8[^\n]*No such file or directory|No such file or directory[^\n]*8\s*\/\s*8/.test(text);
+const bare = /8\s*\/\s*8/.test(text) && !marked;
+record("bridge-absent", marked && !bare,
+  "copy marked with the host's reason: " + marked + ", numbers standing alone: " + bare);
+await setBridge(null);
 
 if (errors.length) record("no page errors", false, errors.slice(0, 3).join(" | "));
 else record("no page errors", true, "none");

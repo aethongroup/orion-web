@@ -13,7 +13,7 @@
   },
   "contested-cells": {
    "path": "tools/provenance/evidence/contested-cells.json",
-   "sha256": "1ebc908fe0bb687261786fe7ffc8eedf5b9eb367cca5264fb0fbf44801aa637d",
+   "sha256": "6f5388205bc1a89018b46e00b2e672058a0ea4a28c76794ce7aea95d5a08e991",
    "what": "the cells the store and i18n-fill-record.json disagree about: both claims per cell, and the value the pack carries. It records the disagreement and asserts no provenance.",
    "contested": true
   }

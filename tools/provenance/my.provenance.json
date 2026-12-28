@@ -1153,9 +1153,893 @@
 },
 "reviewed": [],
 "refs": {
+"a_sec": {
+"doc": "agent-passes",
+"key": "cells.my.a_sec"
+},
+"ab_boot_host": {
+"doc": "agent-passes",
+"key": "cells.my.ab_boot_host"
+},
+"ab_boot_legacy": {
+"doc": "agent-passes",
+"key": "cells.my.ab_boot_legacy"
+},
+"ab_boot_uefi": {
+"doc": "agent-passes",
+"key": "cells.my.ab_boot_uefi"
+},
+"ab_build": {
+"doc": "agent-passes",
+"key": "cells.my.ab_build"
+},
+"ab_cores": {
+"doc": "agent-passes",
+"key": "cells.my.ab_cores"
+},
+"ab_engine": {
+"doc": "agent-passes",
+"key": "cells.my.ab_engine"
+},
+"ab_host": {
+"doc": "agent-passes",
+"key": "cells.my.ab_host"
+},
+"ab_host_no": {
+"doc": "agent-passes",
+"key": "cells.my.ab_host_no"
+},
+"ab_host_yes": {
+"doc": "agent-passes",
+"key": "cells.my.ab_host_yes"
+},
+"ab_mem": {
+"doc": "agent-passes",
+"key": "cells.my.ab_mem"
+},
+"ab_mem_none": {
+"doc": "agent-passes",
+"key": "cells.my.ab_mem_none"
+},
+"ab_met": {
+"doc": "agent-passes",
+"key": "cells.my.ab_met"
+},
+"ab_req": {
+"doc": "agent-passes",
+"key": "cells.my.ab_req"
+},
+"ab_req_boot": {
+"doc": "agent-passes",
+"key": "cells.my.ab_req_boot"
+},
+"ab_req_disk": {
+"doc": "agent-passes",
+"key": "cells.my.ab_req_disk"
+},
+"ab_req_mem": {
+"doc": "agent-passes",
+"key": "cells.my.ab_req_mem"
+},
+"ab_screen": {
+"doc": "agent-passes",
+"key": "cells.my.ab_screen"
+},
+"ab_short": {
+"doc": "agent-passes",
+"key": "cells.my.ab_short"
+},
+"ab_store": {
+"doc": "agent-passes",
+"key": "cells.my.ab_store"
+},
+"ab_this": {
+"doc": "agent-passes",
+"key": "cells.my.ab_this"
+},
+"ab_unreadable": {
+"doc": "agent-passes",
+"key": "cells.my.ab_unreadable"
+},
+"ab_uptime": {
+"doc": "agent-passes",
+"key": "cells.my.ab_uptime"
+},
+"ap_advanced": {
+"doc": "agent-passes",
+"key": "cells.my.ap_advanced"
+},
+"ap_all_sixteen": {
+"doc": "agent-passes",
+"key": "cells.my.ap_all_sixteen"
+},
+"ap_glass": {
+"doc": "agent-passes",
+"key": "cells.my.ap_glass"
+},
+"ap_grouping": {
+"doc": "agent-passes",
+"key": "cells.my.ap_grouping"
+},
+"ap_orbit_window": {
+"doc": "agent-passes",
+"key": "cells.my.ap_orbit_window"
+},
+"ap_show_fewer": {
+"doc": "agent-passes",
+"key": "cells.my.ap_show_fewer"
+},
+"ap_start_from": {
+"doc": "agent-passes",
+"key": "cells.my.ap_start_from"
+},
+"ap_taskbar_position": {
+"doc": "agent-passes",
+"key": "cells.my.ap_taskbar_position"
+},
+"ap_taskbar_skin": {
+"doc": "agent-passes",
+"key": "cells.my.ap_taskbar_skin"
+},
+"ap_window_interior": {
+"doc": "agent-passes",
+"key": "cells.my.ap_window_interior"
+},
+"arc_defl": {
+"doc": "agent-passes",
+"key": "cells.my.arc_defl"
+},
+"boot_load": {
+"doc": "agent-passes",
+"key": "cells.my.boot_load"
+},
+"boot_merge": {
+"doc": "agent-passes",
+"key": "cells.my.boot_merge"
+},
+"boot_ready": {
+"doc": "agent-passes",
+"key": "cells.my.boot_ready"
+},
+"br_addr": {
+"doc": "agent-passes",
+"key": "cells.my.br_addr"
+},
+"br_bookmark": {
+"doc": "agent-passes",
+"key": "cells.my.br_bookmark"
+},
+"br_cleared": {
+"doc": "agent-passes",
+"key": "cells.my.br_cleared"
+},
+"br_dl_done": {
+"doc": "agent-passes",
+"key": "cells.my.br_dl_done"
+},
+"br_engine_silent": {
+"doc": "agent-passes",
+"key": "cells.my.br_engine_silent"
+},
+"br_failed": {
+"doc": "agent-passes",
+"key": "cells.my.br_failed"
+},
+"br_fwd": {
+"doc": "agent-passes",
+"key": "cells.my.br_fwd"
+},
+"br_history": {
+"doc": "agent-passes",
+"key": "cells.my.br_history"
+},
+"br_none_closed": {
+"doc": "agent-passes",
+"key": "cells.my.br_none_closed"
+},
+"br_now": {
+"doc": "agent-passes",
+"key": "cells.my.br_now"
+},
+"br_recent": {
+"doc": "agent-passes",
+"key": "cells.my.br_recent"
+},
+"br_reload": {
+"doc": "agent-passes",
+"key": "cells.my.br_reload"
+},
+"br_retry": {
+"doc": "agent-passes",
+"key": "cells.my.br_retry"
+},
+"br_saved_to": {
+"doc": "agent-passes",
+"key": "cells.my.br_saved_to"
+},
+"br_search_for": {
+"doc": "agent-passes",
+"key": "cells.my.br_search_for"
+},
 "cat_sty": {
 "doc": "shell-fill-cells",
 "key": "cells.my.cat_sty"
+},
+"commands": {
+"doc": "agent-passes",
+"key": "cells.my.commands"
+},
+"f_none": {
+"doc": "agent-passes",
+"key": "cells.my.f_none"
+},
+"f_off": {
+"doc": "agent-passes",
+"key": "cells.my.f_off"
+},
+"f_on": {
+"doc": "agent-passes",
+"key": "cells.my.f_on"
+},
+"f_places": {
+"doc": "agent-passes",
+"key": "cells.my.f_places"
+},
+"files_is_showing_the_image": {
+"doc": "agent-passes",
+"key": "cells.my.files_is_showing_the_image"
+},
+"first_run_toast": {
+"doc": "agent-passes",
+"key": "cells.my.first_run_toast"
+},
+"fs_missing_how": {
+"doc": "agent-passes",
+"key": "cells.my.fs_missing_how"
+},
+"grp_system": {
+"doc": "agent-passes",
+"key": "cells.my.grp_system"
+},
+"grp_tools": {
+"doc": "agent-passes",
+"key": "cells.my.grp_tools"
+},
+"grp_work": {
+"doc": "agent-passes",
+"key": "cells.my.grp_work"
+},
+"i_do_not_understand_that_i_am_a": {
+"doc": "agent-passes",
+"key": "cells.my.i_do_not_understand_that_i_am_a"
+},
+"i_read_the_window_in_front_of_yo": {
+"doc": "agent-passes",
+"key": "cells.my.i_read_the_window_in_front_of_yo"
+},
+"icf_10_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_10_d"
+},
+"icf_10_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_10_n"
+},
+"icf_1_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_1_d"
+},
+"icf_1_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_1_n"
+},
+"icf_2_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_2_d"
+},
+"icf_2_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_2_n"
+},
+"icf_3_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_3_d"
+},
+"icf_3_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_3_n"
+},
+"icf_4_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_4_d"
+},
+"icf_4_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_4_n"
+},
+"icf_4b_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_4b_d"
+},
+"icf_4b_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_4b_n"
+},
+"icf_5_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_5_d"
+},
+"icf_5_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_5_n"
+},
+"icf_6_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_6_d"
+},
+"icf_6_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_6_n"
+},
+"icf_7_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_7_d"
+},
+"icf_7_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_7_n"
+},
+"icf_8_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_8_d"
+},
+"icf_8_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_8_n"
+},
+"icf_9_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_9_d"
+},
+"icf_9_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_9_n"
+},
+"icf_foot": {
+"doc": "agent-passes",
+"key": "cells.my.icf_foot"
+},
+"icf_w18_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_w18_d"
+},
+"icf_w18_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_w18_n"
+},
+"icf_w6_d": {
+"doc": "agent-passes",
+"key": "cells.my.icf_w6_d"
+},
+"icf_w6_n": {
+"doc": "agent-passes",
+"key": "cells.my.icf_w6_n"
+},
+"icons": {
+"doc": "agent-passes",
+"key": "cells.my.icons"
+},
+"is_showing_its_info_panel_the_ap": {
+"doc": "agent-passes",
+"key": "cells.my.is_showing_its_info_panel_the_ap"
+},
+"lim_r1": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r1"
+},
+"lim_r1d": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r1d"
+},
+"lim_r2": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r2"
+},
+"lim_r2d": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r2d"
+},
+"lim_r3": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r3"
+},
+"lim_r3d": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r3d"
+},
+"lim_r4d": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r4d"
+},
+"lim_r5": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r5"
+},
+"lim_r5d": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r5d"
+},
+"lim_r6": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r6"
+},
+"lim_r6d": {
+"doc": "agent-passes",
+"key": "cells.my.lim_r6d"
+},
+"lim_y1": {
+"doc": "agent-passes",
+"key": "cells.my.lim_y1"
+},
+"lim_y1d": {
+"doc": "agent-passes",
+"key": "cells.my.lim_y1d"
+},
+"lim_y2": {
+"doc": "agent-passes",
+"key": "cells.my.lim_y2"
+},
+"lim_y4d": {
+"doc": "agent-passes",
+"key": "cells.my.lim_y4d"
+},
+"lim_y5d": {
+"doc": "agent-passes",
+"key": "cells.my.lim_y5d"
+},
+"listening_this_browser_sends_audio_t": {
+"doc": "agent-passes",
+"key": "cells.my.listening_this_browser_sends_audio_t"
+},
+"lng_prov_agent": {
+"doc": "agent-passes",
+"key": "cells.my.lng_prov_agent"
+},
+"lng_prov_english_copy": {
+"doc": "agent-passes",
+"key": "cells.my.lng_prov_english_copy"
+},
+"lng_prov_machine": {
+"doc": "agent-passes",
+"key": "cells.my.lng_prov_machine"
+},
+"lng_prov_reviewed": {
+"doc": "agent-passes",
+"key": "cells.my.lng_prov_reviewed"
+},
+"looks_and_theme": {
+"doc": "agent-passes",
+"key": "cells.my.looks_and_theme"
+},
+"lucid_desktop_empty": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_desktop_empty"
+},
+"lucid_desktop_recents": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_desktop_recents"
+},
+"lucid_files_empty": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_files_empty"
+},
+"lucid_files_many": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_files_many"
+},
+"lucid_files_one": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_files_one"
+},
+"lucid_monitor": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_monitor"
+},
+"lucid_no_error": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_no_error"
+},
+"lucid_settings": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_settings"
+},
+"lucid_storage": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_storage"
+},
+"lucid_term_idle": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_term_idle"
+},
+"lucid_term_last": {
+"doc": "agent-passes",
+"key": "cells.my.lucid_term_last"
+},
+"m_ms_max": {
+"doc": "agent-passes",
+"key": "cells.my.m_ms_max"
+},
+"md_none": {
+"doc": "agent-passes",
+"key": "cells.my.md_none"
+},
+"md_open_hint": {
+"doc": "agent-passes",
+"key": "cells.my.md_open_hint"
+},
+"n_net_b": {
+"doc": "agent-passes",
+"key": "cells.my.n_net_b"
+},
+"n_net_off": {
+"doc": "agent-passes",
+"key": "cells.my.n_net_off"
+},
+"net_none": {
+"doc": "agent-passes",
+"key": "cells.my.net_none"
+},
+"no_voice_is_installed_on_this_device": {
+"doc": "agent-passes",
+"key": "cells.my.no_voice_is_installed_on_this_device"
+},
+"not_reported_by_this_browser": {
+"doc": "agent-passes",
+"key": "cells.my.not_reported_by_this_browser"
+},
+"note": {
+"doc": "agent-passes",
+"key": "cells.my.note"
+},
+"nothing_happens_until_you_choose_luc": {
+"doc": "agent-passes",
+"key": "cells.my.nothing_happens_until_you_choose_luc"
+},
+"on_the_server": {
+"doc": "agent-passes",
+"key": "cells.my.on_the_server"
+},
+"open_2": {
+"doc": "agent-passes",
+"key": "cells.my.open_2"
+},
+"open_windows_are_closed_by_the_resta": {
+"doc": "agent-passes",
+"key": "cells.my.open_windows_are_closed_by_the_resta"
+},
+"opening": {
+"doc": "agent-passes",
+"key": "cells.my.opening"
+},
+"orbit_downloads_the_new_build_and_re": {
+"doc": "agent-passes",
+"key": "cells.my.orbit_downloads_the_new_build_and_re"
+},
+"orbit_has_been_running_for_this": {
+"doc": "agent-passes",
+"key": "cells.my.orbit_has_been_running_for_this"
+},
+"pdf_blocked": {
+"doc": "agent-passes",
+"key": "cells.my.pdf_blocked"
+},
+"pdf_none": {
+"doc": "agent-passes",
+"key": "cells.my.pdf_none"
+},
+"pdf_open": {
+"doc": "agent-passes",
+"key": "cells.my.pdf_open"
+},
+"pdf_title": {
+"doc": "agent-passes",
+"key": "cells.my.pdf_title"
+},
+"perm_https": {
+"doc": "agent-passes",
+"key": "cells.my.perm_https"
+},
+"pf_blocked": {
+"doc": "agent-passes",
+"key": "cells.my.pf_blocked"
+},
+"pf_css": {
+"doc": "agent-passes",
+"key": "cells.my.pf_css"
+},
+"pf_css_bad": {
+"doc": "agent-passes",
+"key": "cells.my.pf_css_bad"
+},
+"pf_css_ok": {
+"doc": "agent-passes",
+"key": "cells.my.pf_css_ok"
+},
+"pf_fail": {
+"doc": "agent-passes",
+"key": "cells.my.pf_fail"
+},
+"pf_lang": {
+"doc": "agent-passes",
+"key": "cells.my.pf_lang"
+},
+"pf_net_off": {
+"doc": "agent-passes",
+"key": "cells.my.pf_net_off"
+},
+"pf_net_on": {
+"doc": "agent-passes",
+"key": "cells.my.pf_net_on"
+},
+"pf_ok": {
+"doc": "agent-passes",
+"key": "cells.my.pf_ok"
+},
+"pf_quota": {
+"doc": "agent-passes",
+"key": "cells.my.pf_quota"
+},
+"pf_quota_d": {
+"doc": "agent-passes",
+"key": "cells.my.pf_quota_d"
+},
+"pf_rerun": {
+"doc": "agent-passes",
+"key": "cells.my.pf_rerun"
+},
+"pf_stage": {
+"doc": "agent-passes",
+"key": "cells.my.pf_stage"
+},
+"pf_stage_bad": {
+"doc": "agent-passes",
+"key": "cells.my.pf_stage_bad"
+},
+"pf_stage_ok": {
+"doc": "agent-passes",
+"key": "cells.my.pf_stage_ok"
+},
+"pf_store": {
+"doc": "agent-passes",
+"key": "cells.my.pf_store"
+},
+"pf_store_bad": {
+"doc": "agent-passes",
+"key": "cells.my.pf_store_bad"
+},
+"pf_store_ok": {
+"doc": "agent-passes",
+"key": "cells.my.pf_store_ok"
+},
+"pf_sub": {
+"doc": "agent-passes",
+"key": "cells.my.pf_sub"
+},
+"pf_title": {
+"doc": "agent-passes",
+"key": "cells.my.pf_title"
+},
+"pf_warn": {
+"doc": "agent-passes",
+"key": "cells.my.pf_warn"
+},
+"pl_cores_one": {
+"doc": "agent-passes",
+"key": "cells.my.pl_cores_one"
+},
+"pl_cores_other": {
+"doc": "agent-passes",
+"key": "cells.my.pl_cores_other"
+},
+"pl_cores_zero": {
+"doc": "agent-passes",
+"key": "cells.my.pl_cores_zero"
+},
+"pl_f_items_one": {
+"doc": "agent-passes",
+"key": "cells.my.pl_f_items_one"
+},
+"pl_f_items_other": {
+"doc": "agent-passes",
+"key": "cells.my.pl_f_items_other"
+},
+"pl_f_items_zero": {
+"doc": "agent-passes",
+"key": "cells.my.pl_f_items_zero"
+},
+"pl_n_chars_one": {
+"doc": "agent-passes",
+"key": "cells.my.pl_n_chars_one"
+},
+"pl_n_chars_other": {
+"doc": "agent-passes",
+"key": "cells.my.pl_n_chars_other"
+},
+"pl_n_chars_zero": {
+"doc": "agent-passes",
+"key": "cells.my.pl_n_chars_zero"
+},
+"pl_ws_windows_one": {
+"doc": "agent-passes",
+"key": "cells.my.pl_ws_windows_one"
+},
+"pl_ws_windows_other": {
+"doc": "agent-passes",
+"key": "cells.my.pl_ws_windows_other"
+},
+"pl_ws_windows_zero": {
+"doc": "agent-passes",
+"key": "cells.my.pl_ws_windows_zero"
+},
+"plf_apps_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_apps_other"
+},
+"plf_boots_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_boots_other"
+},
+"plf_chars_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_chars_other"
+},
+"plf_cores_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_cores_other"
+},
+"plf_files_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_files_other"
+},
+"plf_folders_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_folders_other"
+},
+"plf_items_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_items_other"
+},
+"plf_langs_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_langs_other"
+},
+"plf_lines_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_lines_other"
+},
+"plf_mins_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_mins_other"
+},
+"plf_secs_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_secs_other"
+},
+"plf_strings_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_strings_other"
+},
+"plf_words_other": {
+"doc": "agent-passes",
+"key": "cells.my.plf_words_other"
+},
+"prod_none": {
+"doc": "agent-passes",
+"key": "cells.my.prod_none"
+},
+"prog_bad_builtin": {
+"doc": "agent-passes",
+"key": "cells.my.prog_bad_builtin"
+},
+"prog_bad_no_id": {
+"doc": "agent-passes",
+"key": "cells.my.prog_bad_no_id"
+},
+"prog_bad_no_name": {
+"doc": "agent-passes",
+"key": "cells.my.prog_bad_no_name"
+},
+"prog_bad_not_file": {
+"doc": "agent-passes",
+"key": "cells.my.prog_bad_not_file"
+},
+"prog_bad_not_json": {
+"doc": "agent-passes",
+"key": "cells.my.prog_bad_not_json"
+},
+"prog_bad_not_object": {
+"doc": "agent-passes",
+"key": "cells.my.prog_bad_not_object"
+},
+"prog_bad_not_on_disk": {
+"doc": "agent-passes",
+"key": "cells.my.prog_bad_not_on_disk"
+},
+"prog_bad_title": {
+"doc": "agent-passes",
+"key": "cells.my.prog_bad_title"
+},
+"prog_exec": {
+"doc": "agent-passes",
+"key": "cells.my.prog_exec"
+},
+"prog_gone": {
+"doc": "agent-passes",
+"key": "cells.my.prog_gone"
+},
+"prog_installed": {
+"doc": "agent-passes",
+"key": "cells.my.prog_installed"
+},
+"prog_kind": {
+"doc": "agent-passes",
+"key": "cells.my.prog_kind"
+},
+"prog_kind_cmd": {
+"doc": "agent-passes",
+"key": "cells.my.prog_kind_cmd"
+},
+"prog_kind_media": {
+"doc": "agent-passes",
+"key": "cells.my.prog_kind_media"
+},
+"prog_kind_other": {
+"doc": "agent-passes",
+"key": "cells.my.prog_kind_other"
+},
+"prog_kind_system": {
+"doc": "agent-passes",
+"key": "cells.my.prog_kind_system"
+},
+"prog_launch_elsewhere": {
+"doc": "agent-passes",
+"key": "cells.my.prog_launch_elsewhere"
+},
+"prog_launch_failed": {
+"doc": "agent-passes",
+"key": "cells.my.prog_launch_failed"
+},
+"prog_no_registry": {
+"doc": "agent-passes",
+"key": "cells.my.prog_no_registry"
+},
+"prog_open_folder": {
+"doc": "agent-passes",
+"key": "cells.my.prog_open_folder"
+},
+"prog_opens": {
+"doc": "agent-passes",
+"key": "cells.my.prog_opens"
+},
+"prog_run": {
+"doc": "agent-passes",
+"key": "cells.my.prog_run"
+},
+"prog_runs_elsewhere": {
+"doc": "agent-passes",
+"key": "cells.my.prog_runs_elsewhere"
+},
+"prog_size": {
+"doc": "agent-passes",
+"key": "cells.my.prog_size"
+},
+"pw_perf": {
+"doc": "agent-passes",
+"key": "cells.my.pw_perf"
+},
+"pw_saver": {
+"doc": "agent-passes",
+"key": "cells.my.pw_saver"
 },
 "qs_air_on": {
 "doc": "shell-fill-cells",
@@ -1165,13 +2049,257 @@
 "doc": "shell-fill-cells",
 "key": "cells.my.qs_airplane"
 },
+"qs_batpct": {
+"doc": "agent-passes",
+"key": "cells.my.qs_batpct"
+},
+"qs_motion": {
+"doc": "agent-passes",
+"key": "cells.my.qs_motion"
+},
+"qs_night": {
+"doc": "agent-passes",
+"key": "cells.my.qs_night"
+},
+"qs_nobatt": {
+"doc": "agent-passes",
+"key": "cells.my.qs_nobatt"
+},
 "qs_saver": {
 "doc": "shell-fill-cells",
 "key": "cells.my.qs_saver"
 },
+"qs_title": {
+"doc": "agent-passes",
+"key": "cells.my.qs_title"
+},
+"rc_norm": {
+"doc": "agent-passes",
+"key": "cells.my.rc_norm"
+},
+"rc_norm_d": {
+"doc": "agent-passes",
+"key": "cells.my.rc_norm_d"
+},
+"rc_open": {
+"doc": "agent-passes",
+"key": "cells.my.rc_open"
+},
+"rc_reset": {
+"doc": "agent-passes",
+"key": "cells.my.rc_reset"
+},
+"rc_reset_d": {
+"doc": "agent-passes",
+"key": "cells.my.rc_reset_d"
+},
+"rc_reset_q": {
+"doc": "agent-passes",
+"key": "cells.my.rc_reset_q"
+},
+"rc_safe": {
+"doc": "agent-passes",
+"key": "cells.my.rc_safe"
+},
+"rc_safe_d": {
+"doc": "agent-passes",
+"key": "cells.my.rc_safe_d"
+},
+"reading": {
+"doc": "agent-passes",
+"key": "cells.my.reading"
+},
+"reads_the_window_in_front_of_you": {
+"doc": "agent-passes",
+"key": "cells.my.reads_the_window_in_front_of_you"
+},
+"recent_things": {
+"doc": "agent-passes",
+"key": "cells.my.recent_things"
+},
+"remove": {
+"doc": "agent-passes",
+"key": "cells.my.remove"
+},
+"resetting_orbit": {
+"doc": "agent-passes",
+"key": "cells.my.resetting_orbit"
+},
+"restart_into_the_installer": {
+"doc": "agent-passes",
+"key": "cells.my.restart_into_the_installer"
+},
+"result": {
+"doc": "agent-passes",
+"key": "cells.my.result"
+},
+"rp_draft": {
+"doc": "agent-passes",
+"key": "cells.my.rp_draft"
+},
+"rp_fixed": {
+"doc": "agent-passes",
+"key": "cells.my.rp_fixed"
+},
+"rp_home": {
+"doc": "agent-passes",
+"key": "cells.my.rp_home"
+},
+"rp_need": {
+"doc": "agent-passes",
+"key": "cells.my.rp_need"
+},
+"rp_none": {
+"doc": "agent-passes",
+"key": "cells.my.rp_none"
+},
+"rp_notes": {
+"doc": "agent-passes",
+"key": "cells.my.rp_notes"
+},
+"rp_ok": {
+"doc": "agent-passes",
+"key": "cells.my.rp_ok"
+},
+"rp_run": {
+"doc": "agent-passes",
+"key": "cells.my.rp_run"
+},
+"rp_set": {
+"doc": "agent-passes",
+"key": "cells.my.rp_set"
+},
+"rp_store": {
+"doc": "agent-passes",
+"key": "cells.my.rp_store"
+},
+"rp_title": {
+"doc": "agent-passes",
+"key": "cells.my.rp_title"
+},
+"rp_win": {
+"doc": "agent-passes",
+"key": "cells.my.rp_win"
+},
+"rule_engine_not_a_language_model": {
+"doc": "agent-passes",
+"key": "cells.my.rule_engine_not_a_language_model"
+},
+"running": {
+"doc": "agent-passes",
+"key": "cells.my.running"
+},
+"running_window": {
+"doc": "agent-passes",
+"key": "cells.my.running_window"
+},
+"s3_acc": {
+"doc": "agent-passes",
+"key": "cells.my.s3_acc"
+},
+"s3_accent_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_accent_d"
+},
+"s3_accnote": {
+"doc": "agent-passes",
+"key": "cells.my.s3_accnote"
+},
+"s3_assist": {
+"doc": "agent-passes",
+"key": "cells.my.s3_assist"
+},
+"s3_assist_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_assist_d"
+},
+"s3_awake": {
+"doc": "agent-passes",
+"key": "cells.my.s3_awake"
+},
+"s3_awake_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_awake_d"
+},
+"s3_awake_no": {
+"doc": "agent-passes",
+"key": "cells.my.s3_awake_no"
+},
+"s3_badges": {
+"doc": "agent-passes",
+"key": "cells.my.s3_badges"
+},
+"s3_capfmt": {
+"doc": "agent-passes",
+"key": "cells.my.s3_capfmt"
+},
+"s3_capnote": {
+"doc": "agent-passes",
+"key": "cells.my.s3_capnote"
+},
+"s3_capsave": {
+"doc": "agent-passes",
+"key": "cells.my.s3_capsave"
+},
+"s3_cbclear": {
+"doc": "agent-passes",
+"key": "cells.my.s3_cbclear"
+},
+"s3_chk": {
+"doc": "agent-passes",
+"key": "cells.my.s3_chk"
+},
+"s3_clk24": {
+"doc": "agent-passes",
+"key": "cells.my.s3_clk24"
+},
+"s3_dev_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_dev_d"
+},
 "s3_dockstyle": {
 "doc": "shell-fill-cells",
 "key": "cells.my.s3_dockstyle"
+},
+"s3_keys_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_keys_d"
+},
+"s3_kpress": {
+"doc": "agent-passes",
+"key": "cells.my.s3_kpress"
+},
+"s3_look_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_look_d"
+},
+"s3_minws_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_minws_d"
+},
+"s3_mixer": {
+"doc": "agent-passes",
+"key": "cells.my.s3_mixer"
+},
+"s3_name": {
+"doc": "agent-passes",
+"key": "cells.my.s3_name"
+},
+"s3_nclear": {
+"doc": "agent-passes",
+"key": "cells.my.s3_nclear"
+},
+"s3_night": {
+"doc": "agent-passes",
+"key": "cells.my.s3_night"
+},
+"s3_off": {
+"doc": "agent-passes",
+"key": "cells.my.s3_off"
+},
+"s3_out": {
+"doc": "agent-passes",
+"key": "cells.my.s3_out"
 },
 "s3_p_ask": {
 "doc": "shell-fill-cells",
@@ -1184,6 +2312,10 @@
 "s3_p_ceilline": {
 "doc": "shell-fill-cells",
 "key": "cells.my.s3_p_ceilline"
+},
+"s3_p_check": {
+"doc": "agent-passes",
+"key": "cells.my.s3_p_check"
 },
 "s3_p_checking": {
 "doc": "shell-fill-cells",
@@ -1200,6 +2332,10 @@
 "s3_p_denied": {
 "doc": "shell-fill-cells",
 "key": "cells.my.s3_p_denied"
+},
+"s3_p_govaline": {
+"doc": "agent-passes",
+"key": "cells.my.s3_p_govaline"
 },
 "s3_p_granted": {
 "doc": "shell-fill-cells",
@@ -1261,9 +2397,765 @@
 "doc": "shell-fill-cells",
 "key": "cells.my.s3_p_unread"
 },
+"s3_p_verify": {
+"doc": "agent-passes",
+"key": "cells.my.s3_p_verify"
+},
+"s3_perm_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_perm_d"
+},
+"s3_pw_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_pw_d"
+},
+"s3_reset_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_reset_d"
+},
+"s3_rm": {
+"doc": "agent-passes",
+"key": "cells.my.s3_rm"
+},
 "s3_runstyle": {
 "doc": "shell-fill-cells",
 "key": "cells.my.s3_runstyle"
+},
+"s3_sbnav": {
+"doc": "agent-passes",
+"key": "cells.my.s3_sbnav"
+},
+"s3_snapmake_d": {
+"doc": "agent-passes",
+"key": "cells.my.s3_snapmake_d"
+},
+"s3_src_win": {
+"doc": "agent-passes",
+"key": "cells.my.s3_src_win"
+},
+"s3_test": {
+"doc": "agent-passes",
+"key": "cells.my.s3_test"
+},
+"saved": {
+"doc": "agent-passes",
+"key": "cells.my.saved"
+},
+"saving_a_note": {
+"doc": "agent-passes",
+"key": "cells.my.saving_a_note"
+},
+"sc_alt": {
+"doc": "agent-passes",
+"key": "cells.my.sc_alt"
+},
+"sc_bl": {
+"doc": "agent-passes",
+"key": "cells.my.sc_bl"
+},
+"sc_br": {
+"doc": "agent-passes",
+"key": "cells.my.sc_br"
+},
+"sc_cat_cap": {
+"doc": "agent-passes",
+"key": "cells.my.sc_cat_cap"
+},
+"sc_cat_sys": {
+"doc": "agent-passes",
+"key": "cells.my.sc_cat_sys"
+},
+"sc_cat_win": {
+"doc": "agent-passes",
+"key": "cells.my.sc_cat_win"
+},
+"sc_cat_ws": {
+"doc": "agent-passes",
+"key": "cells.my.sc_cat_ws"
+},
+"sc_clip": {
+"doc": "agent-passes",
+"key": "cells.my.sc_clip"
+},
+"sc_close": {
+"doc": "agent-passes",
+"key": "cells.my.sc_close"
+},
+"sc_desk": {
+"doc": "agent-passes",
+"key": "cells.my.sc_desk"
+},
+"sc_help": {
+"doc": "agent-passes",
+"key": "cells.my.sc_help"
+},
+"sc_max": {
+"doc": "agent-passes",
+"key": "cells.my.sc_max"
+},
+"sc_min": {
+"doc": "agent-passes",
+"key": "cells.my.sc_min"
+},
+"sc_mvn": {
+"doc": "agent-passes",
+"key": "cells.my.sc_mvn"
+},
+"sc_mvnext": {
+"doc": "agent-passes",
+"key": "cells.my.sc_mvnext"
+},
+"sc_mvprev": {
+"doc": "agent-passes",
+"key": "cells.my.sc_mvprev"
+},
+"sc_overview": {
+"doc": "agent-passes",
+"key": "cells.my.sc_overview"
+},
+"sc_qs": {
+"doc": "agent-passes",
+"key": "cells.my.sc_qs"
+},
+"sc_shot": {
+"doc": "agent-passes",
+"key": "cells.my.sc_shot"
+},
+"sc_snapl": {
+"doc": "agent-passes",
+"key": "cells.my.sc_snapl"
+},
+"sc_snapr": {
+"doc": "agent-passes",
+"key": "cells.my.sc_snapr"
+},
+"sc_super": {
+"doc": "agent-passes",
+"key": "cells.my.sc_super"
+},
+"sc_switch": {
+"doc": "agent-passes",
+"key": "cells.my.sc_switch"
+},
+"sc_t1": {
+"doc": "agent-passes",
+"key": "cells.my.sc_t1"
+},
+"sc_t2": {
+"doc": "agent-passes",
+"key": "cells.my.sc_t2"
+},
+"sc_t3": {
+"doc": "agent-passes",
+"key": "cells.my.sc_t3"
+},
+"sc_title": {
+"doc": "agent-passes",
+"key": "cells.my.sc_title"
+},
+"sc_tl": {
+"doc": "agent-passes",
+"key": "cells.my.sc_tl"
+},
+"sc_tr": {
+"doc": "agent-passes",
+"key": "cells.my.sc_tr"
+},
+"sc_wsn": {
+"doc": "agent-passes",
+"key": "cells.my.sc_wsn"
+},
+"sc_wsnext": {
+"doc": "agent-passes",
+"key": "cells.my.sc_wsnext"
+},
+"sc_wsprev": {
+"doc": "agent-passes",
+"key": "cells.my.sc_wsprev"
+},
+"search_or_ask_lucid": {
+"doc": "agent-passes",
+"key": "cells.my.search_or_ask_lucid"
+},
+"search_run_or_ask": {
+"doc": "agent-passes",
+"key": "cells.my.search_run_or_ask"
+},
+"sec_boot": {
+"doc": "agent-passes",
+"key": "cells.my.sec_boot"
+},
+"sec_clean": {
+"doc": "agent-passes",
+"key": "cells.my.sec_clean"
+},
+"sec_found": {
+"doc": "agent-passes",
+"key": "cells.my.sec_found"
+},
+"sec_no_host": {
+"doc": "agent-passes",
+"key": "cells.my.sec_no_host"
+},
+"sec_not_yet": {
+"doc": "agent-passes",
+"key": "cells.my.sec_not_yet"
+},
+"sec_reading": {
+"doc": "agent-passes",
+"key": "cells.my.sec_reading"
+},
+"seed_ideas_name": {
+"doc": "agent-passes",
+"key": "cells.my.seed_ideas_name"
+},
+"seed_music": {
+"doc": "agent-passes",
+"key": "cells.my.seed_music"
+},
+"seed_note": {
+"doc": "agent-passes",
+"key": "cells.my.seed_note"
+},
+"seed_note_name": {
+"doc": "agent-passes",
+"key": "cells.my.seed_note_name"
+},
+"seed_week_body": {
+"doc": "agent-passes",
+"key": "cells.my.seed_week_body"
+},
+"seed_week_name": {
+"doc": "agent-passes",
+"key": "cells.my.seed_week_name"
+},
+"seed_welcome": {
+"doc": "agent-passes",
+"key": "cells.my.seed_welcome"
+},
+"setting": {
+"doc": "agent-passes",
+"key": "cells.my.setting"
+},
+"setting_2": {
+"doc": "agent-passes",
+"key": "cells.my.setting_2"
+},
+"settings": {
+"doc": "agent-passes",
+"key": "cells.my.settings"
+},
+"settings_return_to_defaults_and_you": {
+"doc": "agent-passes",
+"key": "cells.my.settings_return_to_defaults_and_you"
+},
+"sh_area": {
+"doc": "agent-passes",
+"key": "cells.my.sh_area"
+},
+"sh_delay": {
+"doc": "agent-passes",
+"key": "cells.my.sh_delay"
+},
+"sh_full": {
+"doc": "agent-passes",
+"key": "cells.my.sh_full"
+},
+"sh_none": {
+"doc": "agent-passes",
+"key": "cells.my.sh_none"
+},
+"sh_note": {
+"doc": "agent-passes",
+"key": "cells.my.sh_note"
+},
+"sh_win": {
+"doc": "agent-passes",
+"key": "cells.my.sh_win"
+},
+"shelf": {
+"doc": "agent-passes",
+"key": "cells.my.shelf"
+},
+"shut_down": {
+"doc": "agent-passes",
+"key": "cells.my.shut_down"
+},
+"simulated_network_orbit_does_not_con": {
+"doc": "agent-passes",
+"key": "cells.my.simulated_network_orbit_does_not_con"
+},
+"sn_assist": {
+"doc": "agent-passes",
+"key": "cells.my.sn_assist"
+},
+"sn_bl": {
+"doc": "agent-passes",
+"key": "cells.my.sn_bl"
+},
+"sn_br": {
+"doc": "agent-passes",
+"key": "cells.my.sn_br"
+},
+"sn_c3": {
+"doc": "agent-passes",
+"key": "cells.my.sn_c3"
+},
+"sn_l3": {
+"doc": "agent-passes",
+"key": "cells.my.sn_l3"
+},
+"sn_lay": {
+"doc": "agent-passes",
+"key": "cells.my.sn_lay"
+},
+"sn_left": {
+"doc": "agent-passes",
+"key": "cells.my.sn_left"
+},
+"sn_max": {
+"doc": "agent-passes",
+"key": "cells.my.sn_max"
+},
+"sn_none": {
+"doc": "agent-passes",
+"key": "cells.my.sn_none"
+},
+"sn_r3": {
+"doc": "agent-passes",
+"key": "cells.my.sn_r3"
+},
+"sn_restored": {
+"doc": "agent-passes",
+"key": "cells.my.sn_restored"
+},
+"sn_right": {
+"doc": "agent-passes",
+"key": "cells.my.sn_right"
+},
+"sn_saved": {
+"doc": "agent-passes",
+"key": "cells.my.sn_saved"
+},
+"sn_title": {
+"doc": "agent-passes",
+"key": "cells.my.sn_title"
+},
+"sn_tl": {
+"doc": "agent-passes",
+"key": "cells.my.sn_tl"
+},
+"sn_tr": {
+"doc": "agent-passes",
+"key": "cells.my.sn_tr"
+},
+"sn_unsnap": {
+"doc": "agent-passes",
+"key": "cells.my.sn_unsnap"
+},
+"sn_when": {
+"doc": "agent-passes",
+"key": "cells.my.sn_when"
+},
+"sp_act": {
+"doc": "agent-passes",
+"key": "cells.my.sp_act"
+},
+"sp_clip": {
+"doc": "agent-passes",
+"key": "cells.my.sp_clip"
+},
+"sp_cmd": {
+"doc": "agent-passes",
+"key": "cells.my.sp_cmd"
+},
+"sp_conv": {
+"doc": "agent-passes",
+"key": "cells.my.sp_conv"
+},
+"sp_copyres": {
+"doc": "agent-passes",
+"key": "cells.my.sp_copyres"
+},
+"sp_hint": {
+"doc": "agent-passes",
+"key": "cells.my.sp_hint"
+},
+"sp_none": {
+"doc": "agent-passes",
+"key": "cells.my.sp_none"
+},
+"sp_ph": {
+"doc": "agent-passes",
+"key": "cells.my.sp_ph"
+},
+"sp_runterm": {
+"doc": "agent-passes",
+"key": "cells.my.sp_runterm"
+},
+"sp_win": {
+"doc": "agent-passes",
+"key": "cells.my.sp_win"
+},
+"speaking": {
+"doc": "agent-passes",
+"key": "cells.my.speaking"
+},
+"speech_recognition_could_not_reach_i": {
+"doc": "agent-passes",
+"key": "cells.my.speech_recognition_could_not_reach_i"
+},
+"speech_recognition_error": {
+"doc": "agent-passes",
+"key": "cells.my.speech_recognition_error"
+},
+"speech_recognition_is_blocked_in_thi": {
+"doc": "agent-passes",
+"key": "cells.my.speech_recognition_is_blocked_in_thi"
+},
+"speech_recognition_is_not_available": {
+"doc": "agent-passes",
+"key": "cells.my.speech_recognition_is_not_available"
+},
+"spoken_replies_are_on": {
+"doc": "agent-passes",
+"key": "cells.my.spoken_replies_are_on"
+},
+"st_note": {
+"doc": "agent-passes",
+"key": "cells.my.st_note"
+},
+"st_pin": {
+"doc": "agent-passes",
+"key": "cells.my.st_pin"
+},
+"st_rollback": {
+"doc": "agent-passes",
+"key": "cells.my.st_rollback"
+},
+"st_search": {
+"doc": "agent-passes",
+"key": "cells.my.st_search"
+},
+"st_stage_bad": {
+"doc": "agent-passes",
+"key": "cells.my.st_stage_bad"
+},
+"stg_none": {
+"doc": "agent-passes",
+"key": "cells.my.stg_none"
+},
+"stg_quota": {
+"doc": "agent-passes",
+"key": "cells.my.stg_quota"
+},
+"stg_total": {
+"doc": "agent-passes",
+"key": "cells.my.stg_total"
+},
+"storage_full": {
+"doc": "agent-passes",
+"key": "cells.my.storage_full"
+},
+"summarize_this": {
+"doc": "agent-passes",
+"key": "cells.my.summarize_this"
+},
+"sw_title": {
+"doc": "agent-passes",
+"key": "cells.my.sw_title"
+},
+"switch_orbit_to_dark_mode": {
+"doc": "agent-passes",
+"key": "cells.my.switch_orbit_to_dark_mode"
+},
+"switch_orbit_to_light_mode": {
+"doc": "agent-passes",
+"key": "cells.my.switch_orbit_to_light_mode"
+},
+"switch_to_arabic": {
+"doc": "agent-passes",
+"key": "cells.my.switch_to_arabic"
+},
+"switch_to_english": {
+"doc": "agent-passes",
+"key": "cells.my.switch_to_english"
+},
+"switching_to_dark_mode": {
+"doc": "agent-passes",
+"key": "cells.my.switching_to_dark_mode"
+},
+"switching_to_light_mode": {
+"doc": "agent-passes",
+"key": "cells.my.switching_to_light_mode"
+},
+"system": {
+"doc": "agent-passes",
+"key": "cells.my.system"
+},
+"system_monitor": {
+"doc": "agent-passes",
+"key": "cells.my.system_monitor"
+},
+"tb_search": {
+"doc": "agent-passes",
+"key": "cells.my.tb_search"
+},
+"terminal": {
+"doc": "agent-passes",
+"key": "cells.my.terminal"
+},
+"that_deletes_i_need_your_approva": {
+"doc": "agent-passes",
+"key": "cells.my.that_deletes_i_need_your_approva"
+},
+"that_failed": {
+"doc": "agent-passes",
+"key": "cells.my.that_failed"
+},
+"that_is": {
+"doc": "agent-passes",
+"key": "cells.my.that_is"
+},
+"the_file_is_removed_from_orbit_stora": {
+"doc": "agent-passes",
+"key": "cells.my.the_file_is_removed_from_orbit_stora"
+},
+"the_largest_file_here_is": {
+"doc": "agent-passes",
+"key": "cells.my.the_largest_file_here_is"
+},
+"the_last_error_was": {
+"doc": "agent-passes",
+"key": "cells.my.the_last_error_was"
+},
+"the_super_form_is_fixed_this_one_is": {
+"doc": "agent-passes",
+"key": "cells.my.the_super_form_is_fixed_this_one_is"
+},
+"there_are_no_files_here_only_fol": {
+"doc": "agent-passes",
+"key": "cells.my.there_are_no_files_here_only_fol"
+},
+"there_is_no_text_in_front_of_me": {
+"doc": "agent-passes",
+"key": "cells.my.there_is_no_text_in_front_of_me"
+},
+"things": {
+"doc": "agent-passes",
+"key": "cells.my.things"
+},
+"this_browser_does_not_report_bat": {
+"doc": "agent-passes",
+"key": "cells.my.this_browser_does_not_report_bat"
+},
+"this_browser_has_no_speech_output": {
+"doc": "agent-passes",
+"key": "cells.my.this_browser_has_no_speech_output"
+},
+"this_cannot_be_undone": {
+"doc": "agent-passes",
+"key": "cells.my.this_cannot_be_undone"
+},
+"this_exe_is_the_latest_published": {
+"doc": "agent-passes",
+"key": "cells.my.this_exe_is_the_latest_published"
+},
+"try": {
+"doc": "agent-passes",
+"key": "cells.my.try"
+},
+"up_to_date_matches_the_server_ch": {
+"doc": "agent-passes",
+"key": "cells.my.up_to_date_matches_the_server_ch"
+},
+"upd_go": {
+"doc": "agent-passes",
+"key": "cells.my.upd_go"
+},
+"upd_later": {
+"doc": "agent-passes",
+"key": "cells.my.upd_later"
+},
+"upd_manual": {
+"doc": "agent-passes",
+"key": "cells.my.upd_manual"
+},
+"upd_ready": {
+"doc": "agent-passes",
+"key": "cells.my.upd_ready"
+},
+"upd_sub": {
+"doc": "agent-passes",
+"key": "cells.my.upd_sub"
+},
+"update": {
+"doc": "agent-passes",
+"key": "cells.my.update"
+},
+"update_and_restart": {
+"doc": "agent-passes",
+"key": "cells.my.update_and_restart"
+},
+"update_available_installed": {
+"doc": "agent-passes",
+"key": "cells.my.update_available_installed"
+},
+"update_failed": {
+"doc": "agent-passes",
+"key": "cells.my.update_failed"
+},
+"update_now": {
+"doc": "agent-passes",
+"key": "cells.my.update_now"
+},
+"update_orbit": {
+"doc": "agent-passes",
+"key": "cells.my.update_orbit"
+},
+"update_recents": {
+"doc": "agent-passes",
+"key": "cells.my.update_recents"
+},
+"updated_to_orbit": {
+"doc": "agent-passes",
+"key": "cells.my.updated_to_orbit"
+},
+"updating_orbit": {
+"doc": "agent-passes",
+"key": "cells.my.updating_orbit"
+},
+"use_ctrl_or_alt_so_the_shortcut_neve": {
+"doc": "agent-passes",
+"key": "cells.my.use_ctrl_or_alt_so_the_shortcut_neve"
+},
+"v_actual": {
+"doc": "agent-passes",
+"key": "cells.my.v_actual"
+},
+"v_none": {
+"doc": "agent-passes",
+"key": "cells.my.v_none"
+},
+"v_title": {
+"doc": "agent-passes",
+"key": "cells.my.v_title"
+},
+"verify_it": {
+"doc": "agent-passes",
+"key": "cells.my.verify_it"
+},
+"waiting_for_you": {
+"doc": "agent-passes",
+"key": "cells.my.waiting_for_you"
+},
+"wants_to_do_this": {
+"doc": "agent-passes",
+"key": "cells.my.wants_to_do_this"
+},
+"welcome_back": {
+"doc": "agent-passes",
+"key": "cells.my.welcome_back"
+},
+"what_is_on_screen": {
+"doc": "agent-passes",
+"key": "cells.my.what_is_on_screen"
+},
+"window": {
+"doc": "agent-passes",
+"key": "cells.my.window"
+},
+"windows_that_have_it_open_keep_their": {
+"doc": "agent-passes",
+"key": "cells.my.windows_that_have_it_open_keep_their"
+},
+"working": {
+"doc": "agent-passes",
+"key": "cells.my.working"
+},
+"ws_add": {
+"doc": "agent-passes",
+"key": "cells.my.ws_add"
+},
+"ws_move": {
+"doc": "agent-passes",
+"key": "cells.my.ws_move"
+},
+"ws_n": {
+"doc": "agent-passes",
+"key": "cells.my.ws_n"
+},
+"ws_none": {
+"doc": "agent-passes",
+"key": "cells.my.ws_none"
+},
+"ws_ov": {
+"doc": "agent-passes",
+"key": "cells.my.ws_ov"
+},
+"ws_search": {
+"doc": "agent-passes",
+"key": "cells.my.ws_search"
+},
+"wx_fail": {
+"doc": "agent-passes",
+"key": "cells.my.wx_fail"
+},
+"wx_feels": {
+"doc": "agent-passes",
+"key": "cells.my.wx_feels"
+},
+"wx_fog": {
+"doc": "agent-passes",
+"key": "cells.my.wx_fog"
+},
+"wx_hum": {
+"doc": "agent-passes",
+"key": "cells.my.wx_hum"
+},
+"wx_loading": {
+"doc": "agent-passes",
+"key": "cells.my.wx_loading"
+},
+"wx_rain": {
+"doc": "agent-passes",
+"key": "cells.my.wx_rain"
+},
+"wx_showers": {
+"doc": "agent-passes",
+"key": "cells.my.wx_showers"
+},
+"wx_snow": {
+"doc": "agent-passes",
+"key": "cells.my.wx_snow"
+},
+"wx_storm": {
+"doc": "agent-passes",
+"key": "cells.my.wx_storm"
+},
+"wx_wind": {
+"doc": "agent-passes",
+"key": "cells.my.wx_wind"
+},
+"you_are_offline_orbit_itself_sti": {
+"doc": "agent-passes",
+"key": "cells.my.you_are_offline_orbit_itself_sti"
+},
+"you_are_offline_so_this_app_cannot_l": {
+"doc": "agent-passes",
+"key": "cells.my.you_are_offline_so_this_app_cannot_l"
+},
+"you_are_online": {
+"doc": "agent-passes",
+"key": "cells.my.you_are_online"
+},
+"your_files_notes_and_settings_stay_a": {
+"doc": "agent-passes",
+"key": "cells.my.your_files_notes_and_settings_stay_a"
+},
+"your_installed_system_is_erased": {
+"doc": "agent-passes",
+"key": "cells.my.your_installed_system_is_erased"
 }
 }
 }

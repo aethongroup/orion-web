@@ -1184,9 +1184,269 @@
 },
 "reviewed": [],
 "refs": {
+"ab_boot_legacy": {
+"doc": "agent-passes",
+"key": "cells.am.ab_boot_legacy"
+},
+"ab_boot_uefi": {
+"doc": "agent-passes",
+"key": "cells.am.ab_boot_uefi"
+},
+"ab_host_yes": {
+"doc": "agent-passes",
+"key": "cells.am.ab_host_yes"
+},
+"ab_req_boot": {
+"doc": "agent-passes",
+"key": "cells.am.ab_req_boot"
+},
+"ab_req_disk": {
+"doc": "agent-passes",
+"key": "cells.am.ab_req_disk"
+},
+"ab_req_mem": {
+"doc": "agent-passes",
+"key": "cells.am.ab_req_mem"
+},
+"ap_all_sixteen": {
+"doc": "agent-passes",
+"key": "cells.am.ap_all_sixteen"
+},
+"ap_taskbar_position": {
+"doc": "agent-passes",
+"key": "cells.am.ap_taskbar_position"
+},
+"ap_taskbar_skin": {
+"doc": "agent-passes",
+"key": "cells.am.ap_taskbar_skin"
+},
+"ap_window_interior": {
+"doc": "agent-passes",
+"key": "cells.am.ap_window_interior"
+},
+"br_dl_done": {
+"doc": "agent-passes",
+"key": "cells.am.br_dl_done"
+},
+"br_dl_page": {
+"doc": "agent-passes",
+"key": "cells.am.br_dl_page"
+},
 "cat_sty": {
 "doc": "shell-fill-cells",
 "key": "cells.am.cat_sty"
+},
+"lucid_files_one": {
+"doc": "agent-passes",
+"key": "cells.am.lucid_files_one"
+},
+"pl_cores_zero": {
+"doc": "agent-passes",
+"key": "cells.am.pl_cores_zero"
+},
+"pl_f_items_zero": {
+"doc": "agent-passes",
+"key": "cells.am.pl_f_items_zero"
+},
+"pl_n_chars_zero": {
+"doc": "agent-passes",
+"key": "cells.am.pl_n_chars_zero"
+},
+"pl_ws_windows_zero": {
+"doc": "agent-passes",
+"key": "cells.am.pl_ws_windows_zero"
+},
+"plf_apps_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_apps_one"
+},
+"plf_apps_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_apps_other"
+},
+"plf_boots_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_boots_one"
+},
+"plf_boots_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_boots_other"
+},
+"plf_chars_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_chars_one"
+},
+"plf_chars_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_chars_other"
+},
+"plf_cores_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_cores_one"
+},
+"plf_cores_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_cores_other"
+},
+"plf_files_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_files_one"
+},
+"plf_files_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_files_other"
+},
+"plf_folders_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_folders_one"
+},
+"plf_folders_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_folders_other"
+},
+"plf_items_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_items_one"
+},
+"plf_items_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_items_other"
+},
+"plf_langs_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_langs_one"
+},
+"plf_langs_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_langs_other"
+},
+"plf_lines_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_lines_one"
+},
+"plf_lines_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_lines_other"
+},
+"plf_mins_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_mins_one"
+},
+"plf_mins_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_mins_other"
+},
+"plf_secs_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_secs_one"
+},
+"plf_secs_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_secs_other"
+},
+"plf_strings_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_strings_one"
+},
+"plf_strings_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_strings_other"
+},
+"plf_windows_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_windows_one"
+},
+"plf_windows_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_windows_other"
+},
+"plf_words_one": {
+"doc": "agent-passes",
+"key": "cells.am.plf_words_one"
+},
+"plf_words_other": {
+"doc": "agent-passes",
+"key": "cells.am.plf_words_other"
+},
+"prog_bad_builtin": {
+"doc": "agent-passes",
+"key": "cells.am.prog_bad_builtin"
+},
+"prog_bad_no_id": {
+"doc": "agent-passes",
+"key": "cells.am.prog_bad_no_id"
+},
+"prog_bad_no_name": {
+"doc": "agent-passes",
+"key": "cells.am.prog_bad_no_name"
+},
+"prog_bad_not_json": {
+"doc": "agent-passes",
+"key": "cells.am.prog_bad_not_json"
+},
+"prog_bad_not_object": {
+"doc": "agent-passes",
+"key": "cells.am.prog_bad_not_object"
+},
+"prog_bad_not_on_disk": {
+"doc": "agent-passes",
+"key": "cells.am.prog_bad_not_on_disk"
+},
+"prog_kind_media": {
+"doc": "agent-passes",
+"key": "cells.am.prog_kind_media"
+},
+"prog_kind_other": {
+"doc": "agent-passes",
+"key": "cells.am.prog_kind_other"
+},
+"prog_kind_system": {
+"doc": "agent-passes",
+"key": "cells.am.prog_kind_system"
+},
+"prog_launch_elsewhere": {
+"doc": "agent-passes",
+"key": "cells.am.prog_launch_elsewhere"
+},
+"prog_launch_failed": {
+"doc": "agent-passes",
+"key": "cells.am.prog_launch_failed"
+},
+"prog_open_folder": {
+"doc": "agent-passes",
+"key": "cells.am.prog_open_folder"
+},
+"prog_runs_elsewhere": {
+"doc": "agent-passes",
+"key": "cells.am.prog_runs_elsewhere"
+},
+"s3_mixer": {
+"doc": "agent-passes",
+"key": "cells.am.s3_mixer"
+},
+"s3_out": {
+"doc": "agent-passes",
+"key": "cells.am.s3_out"
+},
+"seed_ideas_name": {
+"doc": "agent-passes",
+"key": "cells.am.seed_ideas_name"
+},
+"seed_week_body": {
+"doc": "agent-passes",
+"key": "cells.am.seed_week_body"
+},
+"seed_week_name": {
+"doc": "agent-passes",
+"key": "cells.am.seed_week_name"
+},
+"seed_welcome": {
+"doc": "agent-passes",
+"key": "cells.am.seed_welcome"
+},
+"tb_search": {
+"doc": "agent-passes",
+"key": "cells.am.tb_search"
 }
 }
 }

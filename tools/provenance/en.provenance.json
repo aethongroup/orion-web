@@ -4,5 +4,19 @@
 "ab_boot_legacy": "agent",
 "ab_boot_uefi": "agent"
 },
-"reviewed": []
+"reviewed": [],
+"refs": {
+"ab_boot_host": {
+"doc": "agent-passes",
+"key": "cells.en.ab_boot_host"
+},
+"ab_boot_legacy": {
+"doc": "agent-passes",
+"key": "cells.en.ab_boot_legacy"
+},
+"ab_boot_uefi": {
+"doc": "agent-passes",
+"key": "cells.en.ab_boot_uefi"
+}
+}
 }

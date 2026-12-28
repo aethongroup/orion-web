@@ -1129,6 +1129,150 @@
 },
 "reviewed": [],
 "refs": {
+"ab_boot_host": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_boot_host"
+},
+"ab_boot_legacy": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_boot_legacy"
+},
+"ab_boot_uefi": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_boot_uefi"
+},
+"ab_build": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_build"
+},
+"ab_cores": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_cores"
+},
+"ab_engine": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_engine"
+},
+"ab_host": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_host"
+},
+"ab_host_no": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_host_no"
+},
+"ab_host_yes": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_host_yes"
+},
+"ab_mem": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_mem"
+},
+"ab_mem_none": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_mem_none"
+},
+"ab_met": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_met"
+},
+"ab_req": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_req"
+},
+"ab_req_boot": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_req_boot"
+},
+"ab_req_disk": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_req_disk"
+},
+"ab_req_mem": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_req_mem"
+},
+"ab_screen": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_screen"
+},
+"ab_short": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_short"
+},
+"ab_store": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_store"
+},
+"ab_this": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_this"
+},
+"ab_unreadable": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_unreadable"
+},
+"ab_uptime": {
+"doc": "agent-passes",
+"key": "cells.sw.ab_uptime"
+},
+"ap_advanced": {
+"doc": "agent-passes",
+"key": "cells.sw.ap_advanced"
+},
+"ap_all_sixteen": {
+"doc": "agent-passes",
+"key": "cells.sw.ap_all_sixteen"
+},
+"ap_glass": {
+"doc": "agent-passes",
+"key": "cells.sw.ap_glass"
+},
+"ap_grouping": {
+"doc": "agent-passes",
+"key": "cells.sw.ap_grouping"
+},
+"ap_orbit_window": {
+"doc": "agent-passes",
+"key": "cells.sw.ap_orbit_window"
+},
+"ap_show_fewer": {
+"doc": "agent-passes",
+"key": "cells.sw.ap_show_fewer"
+},
+"ap_start_from": {
+"doc": "agent-passes",
+"key": "cells.sw.ap_start_from"
+},
+"ap_taskbar_position": {
+"doc": "agent-passes",
+"key": "cells.sw.ap_taskbar_position"
+},
+"ap_taskbar_skin": {
+"doc": "agent-passes",
+"key": "cells.sw.ap_taskbar_skin"
+},
+"ap_window_interior": {
+"doc": "agent-passes",
+"key": "cells.sw.ap_window_interior"
+},
+"boot_load": {
+"doc": "agent-passes",
+"key": "cells.sw.boot_load"
+},
+"boot_merge": {
+"doc": "agent-passes",
+"key": "cells.sw.boot_merge"
+},
+"boot_ready": {
+"doc": "agent-passes",
+"key": "cells.sw.boot_ready"
+},
+"f_places": {
+"doc": "agent-passes",
+"key": "cells.sw.f_places"
+},
 "fs_missing": {
 "doc": "shell-fill-cells",
 "key": "cells.sw.fs_missing"
@@ -1136,6 +1280,102 @@
 "fs_missing_how": {
 "doc": "shell-fill-cells",
 "key": "cells.sw.fs_missing_how"
+},
+"icf_w18_d": {
+"doc": "agent-passes",
+"key": "cells.sw.icf_w18_d"
+},
+"icf_w18_n": {
+"doc": "agent-passes",
+"key": "cells.sw.icf_w18_n"
+},
+"icf_w6_d": {
+"doc": "agent-passes",
+"key": "cells.sw.icf_w6_d"
+},
+"icf_w6_n": {
+"doc": "agent-passes",
+"key": "cells.sw.icf_w6_n"
+},
+"int_code": {
+"doc": "agent-passes",
+"key": "cells.sw.int_code"
+},
+"int_company": {
+"doc": "agent-passes",
+"key": "cells.sw.int_company"
+},
+"int_numbers": {
+"doc": "agent-passes",
+"key": "cells.sw.int_numbers"
+},
+"int_write": {
+"doc": "agent-passes",
+"key": "cells.sw.int_write"
+},
+"lic_1": {
+"doc": "agent-passes",
+"key": "cells.sw.lic_1"
+},
+"lic_2": {
+"doc": "agent-passes",
+"key": "cells.sw.lic_2"
+},
+"lic_3": {
+"doc": "agent-passes",
+"key": "cells.sw.lic_3"
+},
+"lic_4": {
+"doc": "agent-passes",
+"key": "cells.sw.lic_4"
+},
+"lic_5": {
+"doc": "agent-passes",
+"key": "cells.sw.lic_5"
+},
+"lic_6": {
+"doc": "agent-passes",
+"key": "cells.sw.lic_6"
+},
+"lng_prov_agent": {
+"doc": "agent-passes",
+"key": "cells.sw.lng_prov_agent"
+},
+"lng_prov_english_copy": {
+"doc": "agent-passes",
+"key": "cells.sw.lng_prov_english_copy"
+},
+"lng_prov_machine": {
+"doc": "agent-passes",
+"key": "cells.sw.lng_prov_machine"
+},
+"lng_prov_reviewed": {
+"doc": "agent-passes",
+"key": "cells.sw.lng_prov_reviewed"
+},
+"lucid_files_one": {
+"doc": "agent-passes",
+"key": "cells.sw.lucid_files_one"
+},
+"m_copy": {
+"doc": "agent-passes",
+"key": "cells.sw.m_copy"
+},
+"m_cut": {
+"doc": "agent-passes",
+"key": "cells.sw.m_cut"
+},
+"m_ms_max": {
+"doc": "agent-passes",
+"key": "cells.sw.m_ms_max"
+},
+"m_paste": {
+"doc": "agent-passes",
+"key": "cells.sw.m_paste"
+},
+"m_refresh": {
+"doc": "agent-passes",
+"key": "cells.sw.m_refresh"
 },
 "m_up": {
 "doc": "shell-fill-cells",
@@ -1145,13 +1385,129 @@
 "doc": "shell-fill-cells",
 "key": "cells.sw.md_open_hint"
 },
+"perm_https": {
+"doc": "agent-passes",
+"key": "cells.sw.perm_https"
+},
 "pl_cores_other": {
 "doc": "shell-fill-cells",
 "key": "cells.sw.pl_cores_other"
 },
+"pl_cores_zero": {
+"doc": "agent-passes",
+"key": "cells.sw.pl_cores_zero"
+},
+"pl_f_items_zero": {
+"doc": "agent-passes",
+"key": "cells.sw.pl_f_items_zero"
+},
+"pl_n_chars_zero": {
+"doc": "agent-passes",
+"key": "cells.sw.pl_n_chars_zero"
+},
+"pl_ws_windows_zero": {
+"doc": "agent-passes",
+"key": "cells.sw.pl_ws_windows_zero"
+},
+"prod_none": {
+"doc": "agent-passes",
+"key": "cells.sw.prod_none"
+},
+"prog_bad_builtin": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_bad_builtin"
+},
+"prog_bad_no_id": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_bad_no_id"
+},
+"prog_bad_no_name": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_bad_no_name"
+},
+"prog_bad_not_file": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_bad_not_file"
+},
+"prog_bad_not_json": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_bad_not_json"
+},
+"prog_bad_not_object": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_bad_not_object"
+},
+"prog_bad_not_on_disk": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_bad_not_on_disk"
+},
+"prog_bad_title": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_bad_title"
+},
+"prog_exec": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_exec"
+},
+"prog_gone": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_gone"
+},
+"prog_installed": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_installed"
+},
+"prog_kind": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_kind"
+},
+"prog_kind_cmd": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_kind_cmd"
+},
+"prog_kind_media": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_kind_media"
+},
+"prog_kind_other": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_kind_other"
+},
+"prog_kind_system": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_kind_system"
+},
+"prog_launch_elsewhere": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_launch_elsewhere"
+},
+"prog_launch_failed": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_launch_failed"
+},
 "prog_no_registry": {
 "doc": "shell-fill-cells",
 "key": "cells.sw.prog_no_registry"
+},
+"prog_open_folder": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_open_folder"
+},
+"prog_opens": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_opens"
+},
+"prog_run": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_run"
+},
+"prog_runs_elsewhere": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_runs_elsewhere"
+},
+"prog_size": {
+"doc": "agent-passes",
+"key": "cells.sw.prog_size"
 },
 "qs_air_on": {
 "doc": "shell-fill-cells",
@@ -1165,6 +1521,18 @@
 "doc": "shell-fill-cells",
 "key": "cells.sw.qs_saver"
 },
+"rc_reset": {
+"doc": "agent-passes",
+"key": "cells.sw.rc_reset"
+},
+"rc_reset_d": {
+"doc": "agent-passes",
+"key": "cells.sw.rc_reset_d"
+},
+"rc_reset_q": {
+"doc": "agent-passes",
+"key": "cells.sw.rc_reset_q"
+},
 "s3_accent_d": {
 "doc": "shell-fill-cells",
 "key": "cells.sw.s3_accent_d"
@@ -1172,6 +1540,22 @@
 "s3_dockstyle": {
 "doc": "shell-fill-cells",
 "key": "cells.sw.s3_dockstyle"
+},
+"s3_mixer": {
+"doc": "agent-passes",
+"key": "cells.sw.s3_mixer"
+},
+"s3_nobatt": {
+"doc": "shell-fill-cells",
+"key": "cells.sw.s3_nobatt"
+},
+"s3_nonet": {
+"doc": "shell-fill-cells",
+"key": "cells.sw.s3_nonet"
+},
+"s3_out": {
+"doc": "agent-passes",
+"key": "cells.sw.s3_out"
 },
 "s3_p_ask": {
 "doc": "shell-fill-cells",
@@ -1341,13 +1725,17 @@
 "doc": "shell-fill-cells",
 "key": "cells.sw.s3_uptime"
 },
-"s3_nobatt": {
-"doc": "shell-fill-cells",
-"key": "cells.sw.s3_nobatt"
+"seed_week_body": {
+"doc": "agent-passes",
+"key": "cells.sw.seed_week_body"
 },
-"s3_nonet": {
-"doc": "shell-fill-cells",
-"key": "cells.sw.s3_nonet"
+"seed_week_name": {
+"doc": "agent-passes",
+"key": "cells.sw.seed_week_name"
+},
+"tb_search": {
+"doc": "agent-passes",
+"key": "cells.sw.tb_search"
 }
 }
 }

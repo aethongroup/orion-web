@@ -35,6 +35,8 @@ file list for no product gain. The pack stays exactly what the app reads.
 
 What this fails on, and why each one is a real defect rather than tidiness:
     missing_entry              a string ships with no record of where it came from
+    ref_missing                a cell marked `agent` names no document holding it: an assistant wrote this
+                               is a claim, and a claim with nothing behind it is what this store exists to stop
     unknown_origin             an origin the product cannot label
     stale_entry                a record for a key the pack does not carry, or carries blank
     placeholder_only_authored  a value that is only a token ("{n}") marked as written for the app:
@@ -185,8 +187,9 @@ def resolve_cell(document, where):
 def check_refs(rec, evidence):
     """A REFERENCE IS A CLAIM THE STORE CAN CHECK. Each ref names a document the store's own header carries and a
     key inside it, and three things are refused: a document nobody named, a document whose bytes moved since the
-    header recorded them, and a key that document does not hold. A ref is optional; a cell with no kind is still
-    refused by check_locale, so nothing here can make an origin-less cell pass."""
+    header recorded them, and a key that document does not hold. What this cannot see is a cell with NO ref, so
+    check_locale refuses a cell marked `agent` that names no document - that is the fourth refusal, and it is
+    where a dropped reference is caught."""
     out = []
     for key, ref in sorted((rec.get('refs') or {}).items()):
         if not isinstance(ref, dict):
@@ -230,6 +233,14 @@ def check_locale(locale, pack, en, rec, strict):
             violations.append(('unknown_origin', '%s: %r is not one of %s' % (key, mark, ', '.join(ORIGINS))))
             continue
         counts[mark] += 1
+        # A CELL THAT SAYS AN ASSISTANT WROTE IT HAS TO SAY WHICH DOCUMENT HOLDS IT. The three refusals in
+        # check_refs() judge the references a record HAS, so a cell with no reference was never a violation
+        # there: a later writer could drop one and keep the gate green, which is the failure this store exists
+        # to close. `agent` is the one origin that cannot be re-derived from the tree - `machine` has an engine
+        # run, `english-copy` is the English bytes, `authored` is a person - so it is the one that must name a
+        # document, and a cell whose mark names nothing is refused here rather than in check_refs().
+        if mark == 'agent' and key not in (rec.get('refs') or {}):
+            violations.append(('ref_missing', '%s: says an assistant wrote it and names no document that holds it' % key))
         value = pack[key]
         if placeholder_only(value):
             counts['placeholder_only'] += 1

@@ -5,6 +5,11 @@
    "path": "tools/provenance/evidence/shell-fill-cells.json",
    "sha256": "f503cfec2812cc9a5eafabef434f115e604cfc33b4cf2def466fb94cb2d89588",
    "what": "the fills applied to the shell's packs by key: origin agent, every cell by locale and key, with the route and model it came from"
+  },
+  "agent-passes": {
+   "path": "tools/provenance/evidence/agent-passes.json",
+   "sha256": "c6a7a65ee9813611e5e8d78806c2a0f99b7f1fb5d731acde00183009494ce6a6",
+   "what": "the pass that first recorded each `agent` cell, by locale and key: the commit, its date and its subject, so a reader can check the claim with git"
   }
  }
 }

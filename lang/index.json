@@ -137,7 +137,7 @@
 "blank": 0,
 "missing": 27,
 "placeholder_only": 0,
-"identical_allowlisted": 31,
+"identical_allowlisted": 16,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -395,19 +395,19 @@
 "tot": 1276,
 "not_applicable": 56,
 "done": 1171,
-"translated": 1122,
+"translated": 1129,
 "pending": 49,
 "pending_total": 49,
 "explained": {
 "absent": 49,
 "value_not_translated": 0
 },
-"cognates": 49,
+"cognates": 42,
 "script": "latin",
 "blank": 0,
 "missing": 49,
 "placeholder_only": 0,
-"identical_allowlisted": 4,
+"identical_allowlisted": 11,
 "provenance": {
 "default": "machine",
 "origin": {
@@ -635,19 +635,19 @@
 "tot": 1276,
 "not_applicable": 42,
 "done": 1213,
-"translated": 1170,
+"translated": 1177,
 "pending": 21,
 "pending_total": 21,
 "explained": {
 "absent": 21,
 "value_not_translated": 0
 },
-"cognates": 43,
+"cognates": 36,
 "script": "latin",
 "blank": 0,
 "missing": 21,
 "placeholder_only": 0,
-"identical_allowlisted": 2,
+"identical_allowlisted": 9,
 "provenance": {
 "default": "machine",
 "origin": {

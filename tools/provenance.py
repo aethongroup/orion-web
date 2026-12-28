@@ -14,6 +14,13 @@ app. So the record carries both facts and the product shows them separately: a m
 only where origin=machine, a reviewed line appears only where reviewed=person, and the absence of the
 machine label means exactly one thing - this was not translated by a machine.
 
+Why a fifth origin. `agent` cannot tell two very different histories apart: a cell an assistant wrote
+because no person ever had, and a cell a person wrote and an assistant later replaced. Measured 2026-12-28:
+three of the Arabic About-panel strings were reworded by an assistant on 26 Dec in a commit whose subject
+said it was labelling assistant-written Arabic, and the record called them `agent` like any other, so the
+rewrite was invisible. `rewritten` says a person wrote this and an assistant changed it, and it cannot be
+set without a record naming the commit, the author and the value that was replaced.
+
 Why a fourth origin. `machine` means a translation engine wrote the value. When a lane writes a batch by
 hand because the engine is out of allocation, marking those cells `machine` makes the record nearly
 right, and a provenance field that is nearly right is worse than one that is absent: the next person
@@ -70,7 +77,7 @@ Exit codes: 0 clean, 1 violations, 2 unusable input, 3 nothing checked.
 """
 import argparse, glob, hashlib, json, os, re, sys
 
-ORIGINS = ('english-copy', 'authored', 'machine', 'agent')
+ORIGINS = ('english-copy', 'authored', 'machine', 'agent', 'rewritten')
 PLACEHOLDER = re.compile(r'\{[a-zA-Z0-9_]+\}')
 
 def _allow_tokens():
@@ -90,6 +97,9 @@ ALLOW_TOKENS = _allow_tokens()
 DEFAULT_TEXT = {
     'authored': None,                   # nothing shown: written for the app, which is the default
     'agent': 'Written by an assistant · {n} not read by a person',  # the packs carry this label copy now
+    # A cell a person wrote and an assistant later changed reads to the product exactly as agent does, because
+    # what a reader sees IS an assistant's words. The difference lives in the record, which is where it matters.
+    'rewritten': 'Written by an assistant · {n} not read by a person',
     'machine': 'Machine translation',
     'english-copy': 'English, same word in this language',
 }
@@ -223,12 +233,15 @@ def check_refs(rec, evidence):
 
 def check_locale(locale, pack, en, rec, strict):
     violations, warnings = [], []
-    counts = {'strings': 0, 'english-copy': 0, 'authored': 0, 'machine': 0, 'agent': 0,
+    counts = {'strings': 0, 'english-copy': 0, 'authored': 0, 'machine': 0, 'agent': 0, 'rewritten': 0,
               'reviewed_person': 0, 'unrecorded': 0, 'identical': 0, 'placeholder_only': 0}
     if rec is None:
         violations.append(('unrecorded', 'no record for %s: the whole pack ships unlabelled' % locale))
         rec = {'origin': {}, 'reviewed': []}
     origin, reviewed = rec['origin'], set(rec['reviewed'])
+    for key in (rec.get('rewritten') or {}):
+        if key not in pack:
+            violations.append(('stale_rewrite', '%s: a rewrite is recorded for a key this pack does not carry' % key))
     ids = [k for k, v in pack.items() if written(v)]
     counts['strings'] = len(ids)
     for key in ids:
@@ -249,6 +262,20 @@ def check_locale(locale, pack, en, rec, strict):
         # document, and a cell whose mark names nothing is refused here rather than in check_refs().
         if mark == 'agent' and key not in (rec.get('refs') or {}):
             violations.append(('ref_missing', '%s: says an assistant wrote it and names no document that holds it' % key))
+        # A CELL MARKED rewritten SAYS SOMETHING STRONGER THAN agent: that a person wrote this first and an
+        # assistant replaced it. Measured 2026-12-28: three cells of hand-written Arabic (ab_met, ab_short,
+        # ab_mem_none) were reworded on 2026-12-26 in a commit whose subject said it was LABELLING assistant
+        # Arabic, and nothing in the tree recorded that the words were ever his. So the mark is not allowed to
+        # exist without the three facts that make it checkable: which commit changed it, who changed it, and
+        # what it said before.
+        if mark == 'rewritten':
+            hist = (rec.get('rewritten') or {}).get(key)
+            if not isinstance(hist, dict):
+                violations.append(('rewrite_unnamed', '%s: says a person wrote this and an assistant replaced it, and names no commit, no author and no replaced value' % key))
+            else:
+                missing = [f for f in ('commit', 'by', 'replaced') if not str(hist.get(f) or '').strip()]
+                if missing:
+                    violations.append(('rewrite_unnamed', '%s: the rewrite record is missing %s' % (key, ', '.join(missing))))
         value = pack[key]
         if placeholder_only(value):
             counts['placeholder_only'] += 1
@@ -550,7 +577,10 @@ def main():
             entry = idx.get(locale) or {}
             entry['provenance'] = {
                 'default': order[0] if counts.get(order[0]) else 'machine',
-                'origin': {m: counts.get(m, 0) for m in ORIGINS},
+                # A count of zero is printed for the four origins every locale has always carried, so an index
+                # reader sees the same shape it always did. `rewritten` appears only where it is non-zero: a
+                # history that no locale in the fleet has yet should not add a line to 97 index entries.
+                'origin': {m: counts.get(m, 0) for m in ORIGINS if m != 'rewritten' or counts.get(m, 0)},
                 'reviewed_person': counts.get('reviewed_person', 0),
             }
             idx[locale] = entry
@@ -565,7 +595,7 @@ def main():
         labels = {}
         for locale in locales:
             counts = counts_by_locale[locale]
-            labels[locale] = {'origin': {m: counts.get(m, 0) for m in ORIGINS},
+            labels[locale] = {'origin': {m: counts.get(m, 0) for m in ORIGINS if m != 'rewritten' or counts.get(m, 0)},
                               'reviewed_person': counts.get('reviewed_person', 0),
                               'label': label_text(counts)}
         with open(args.labels, 'w', encoding='utf-8') as fh:

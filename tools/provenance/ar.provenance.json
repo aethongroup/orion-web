@@ -35,15 +35,15 @@
 "ab_host_yes": "agent",
 "ab_measuring": "agent",
 "ab_mem": "agent",
-"ab_mem_none": "agent",
-"ab_met": "agent",
+"ab_mem_none": "authored",
+"ab_met": "authored",
 "ab_real": "authored",
 "ab_req": "agent",
 "ab_req_boot": "agent",
 "ab_req_disk": "agent",
 "ab_req_mem": "agent",
 "ab_screen": "agent",
-"ab_short": "agent",
+"ab_short": "authored",
 "ab_store": "agent",
 "ab_sub": "authored",
 "ab_this": "agent",
@@ -1865,5 +1865,10 @@
 "doc": "agent-passes",
 "key": "cells.ar.surf_web"
 }
+},
+"rewritten": {
+"ab_met": {"commit": "2d0791b", "by": "Instinct", "replaced": "مستوفى", "restored": "restored to the hand-written value in this commit"},
+"ab_short": {"commit": "2d0791b", "by": "Instinct", "replaced": "غير مستوفى", "restored": "restored to the hand-written value in this commit"},
+"ab_mem_none": {"commit": "2d0791b", "by": "Instinct", "replaced": "لا يبلّغ عنه هذا المتصفح", "restored": "restored to the hand-written value in this commit"}
 }
 }

@@ -1,0 +1,68 @@
+name: The wallpapers' own gate - every label against the pixels behind it, in both themes
+# WHY THIS RUNS HERE. tools/check-walls.mjs loads every wallpaper the picker can offer, in both themes at a
+# phone width and a desktop width, reads the launcher labels out of the painted screenshot and refuses any
+# label that does not reach 4.5:1 against the pixels actually behind it. It needs a browser, and on
+# 2026-12-28 it was killed twice by a per-call time limit while it was still shooting walls - so the gate
+# was NOT MEASURED, which is not the same fact as passing and must never be reported as one.
+#
+# A runner has the browser (google-chrome is on ubuntu-latest), no timeout is imposed by a tool call, and
+# the verdict lands on the run. The gate itself exits 3 when it cannot measure, 1 when a label fails and 0
+# when every label passes, and this workflow does not translate any of those into something else: the
+# step's exit code is the verdict, and the JSON is uploaded so the measurement outlives the log.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'wall/**'
+      - 'tools/check-walls.mjs'
+      - 'tools/wall-contrast-baseline.json'
+      - '.github/workflows/wall-contrast.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # THE BROWSER THE GATE LOOKS FOR, NAMED AND PROVED BEFORE THE GATE RUNS. A runner image that stops
+      # shipping google-chrome would otherwise reach the gate as "could not measure", which is the right
+      # answer but a worse sentence than the one this step can give.
+      - name: The browser the gate needs, named and proved
+        run: |
+          set -euo pipefail
+          command -v google-chrome >/dev/null || { echo "FAIL: google-chrome is not on this runner, so the walls cannot be measured here"; exit 3; }
+          google-chrome --version
+      # --contrast=all is what a wallpaper change has to pass: the default form only checks the default
+      # wall's contrast, and this tree now offers 31 directions.
+      - name: Every wallpaper, both themes, two widths, every launcher label
+        run: |
+          set -uo pipefail
+          rc=0
+          node tools/check-walls.mjs --contrast=all --json > /tmp/walls.json 2>/tmp/walls.err || rc=$?
+          sed -n '1,120p' /tmp/walls.err
+          case "$rc" in
+            0) echo "WALLS: every launcher label reaches 4.5:1 against the pixels behind it, in both themes at both widths" ;;
+            1) echo "WALLS FAILED: a label is below 4.5:1 and is named above. The fix is the wallpaper, not the baseline." ;;
+            3) echo "COULD-NOT-MEASURE: the gate could not run here (no browser, or it could not serve the tree). Nothing here says the walls pass." ;;
+            *) echo "COULD-NOT-MEASURE: check-walls exited $rc. Nothing here says the walls pass."; rc=3 ;;
+          esac
+          if [ -s /tmp/walls.json ]; then
+            node -e 'const j=require("/tmp/walls.json"); const bad=(j.failures||j.failed||[]); if (bad.length) { console.log("FAILING LABELS: "+bad.length); for (const b of bad.slice(0,40)) console.log("  "+JSON.stringify(b)); } else { console.log("failures: 0"); }' 2>/dev/null || head -c 2000 /tmp/walls.json
+          fi
+          exit "$rc"
+      - name: Keep the measurement
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wall-contrast
+          path: |
+            /tmp/walls.json
+            /tmp/walls.err
+          if-no-files-found: warn

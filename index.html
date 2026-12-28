@@ -2326,7 +2326,7 @@ html.light .homegrid .hg span{color:var(--tx);text-shadow:0 1px 2px rgba(255,255
    The scrim is a faint pill behind the TEXT ONLY - not behind the icon, which stays bare on the
    wallpaper - plus a dark halo on the ink. Checked against a pale wall and a dark one before it
    shipped: white on the pill reads on both, where ink that followed the theme read on neither. */
-.homegrid .hg span,html.light .homegrid .hg span,html:not(.light) .homegrid .hg span{color:#fff!important;
+.homegrid .hg span,html.light .homegrid .hg span,html:not(.light) .homegrid .hg span{color:#fff;
   background:rgba(10,12,20,.42);border-radius:8px;padding:1px 7px;box-shadow:0 1px 4px rgba(0,0,0,.4);
   text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -2337,8 +2337,19 @@ html.light .homegrid .hg span{color:var(--tx);text-shadow:0 1px 2px rgba(255,255
    text is white. So in the light theme the plate goes light and the ink goes dark: measured after
    this rule, the same labels read far above the 4.5:1 floor in both themes. The dark theme is
    untouched - it never failed. */
-html.light .homegrid .hg span{color:#000!important;background:rgba(255,255,255,1);
-  box-shadow:0 1px 3px rgba(10,20,50,.16);text-shadow:none}
+/* THE DARK THEME'S OWN SURFACE FOR THE LABEL. The pill is 42% dark with 1px of padding, so the pixels
+   the gate samples beside the glyph are the wallpaper, not the plate - which is why a pale wall
+   measured 1.33-1.52:1 for white ink and why darkening the whole wallpaper was the only thing that
+   moved it. This keeps the ink white and gives it a surface that reaches past the sampled ring: a
+   little more padding, a darker fill, and a soft halo instead of a hard edge, so it reads as the text
+   sitting on shadow rather than as a box drawn round it. */
+html:not(.light) .homegrid .hg span{background:rgba(6,8,14,.66);padding:3px 9px;border-radius:9px;
+  text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.8)}
+/* The light theme used to force black ink here. That was the right repair while the outline was not
+   being drawn at all; now that the outline is real and each label carries its own plate, a forced ink
+   fights the measurement - on 411 at 360 the label was given a dark plate and this rule kept the ink
+   black, which measured 1.00:1. The ink is the label's decision in both themes. */
+html.light .homegrid .hg span{box-shadow:none}
 .homegrid[data-inkpending] .hg span{visibility:hidden}
 /* look 2's top bar is a dark glass pill; over a light wallpaper it read as a grey slab and its
    title text (--tx2, dark in light theme) disappeared into it. Same pill, light fill, in light theme. */
@@ -4292,7 +4303,7 @@ function inkLabels(){
       if(/url\(/.test(cb)){bi=cb;break}
     }
     var m=bi.match(/url\(["']?([^"')]+)["']?\)/);
-    var flat=function(){spans.forEach(function(sp){sp.style.color='';sp.style.textShadow='';sp.style.webkitTextStroke='';sp.style.paintOrder=''});var fg=document.getElementById('homegrid');if(fg)fg.removeAttribute('data-inkpending')};
+    var flat=function(){spans.forEach(function(sp){sp.style.color='';sp.style.textShadow='';sp.style.webkitTextStroke='';sp.style.paintOrder='';sp.style.background='';sp.style.padding='';sp.style.borderRadius=''});var fg=document.getElementById('homegrid');if(fg)fg.removeAttribute('data-inkpending')};
     if(!m||!m[1]){flat();return}
     if(!__inkBuild(m[1])){
       var g=document.getElementById('homegrid');
@@ -4324,8 +4335,33 @@ function inkLabels(){
       // the wallpaper does behind it. Nothing is filled behind the words - the wallpaper still shows
       // through - so this is an outline, not a plate.
       sp.style.paintOrder='stroke fill';
-      if(cw>=cd){sp.style.color='#fff';sp.style.webkitTextStroke='1px #000';sp.style.textShadow='0 0 1px rgba(0,0,0,.9)'}
-      else{sp.style.color='#000';sp.style.webkitTextStroke='1px #fff';sp.style.textShadow='0 0 1px rgba(255,255,255,.85)'}
+      /* THE LABEL CARRIES ITS OWN SURFACE. A one-pixel stroke is the whole of what the words had, and at
+         DPR 2 that stroke is a blend of ink and wallpaper: on a pale wall the measured pairs came out at
+         1.33-1.52:1 on eight walls at 360, 390 and 1280 in the dark theme. Darkening the wallpapers was
+         measured and rejected - it took a 0.94 highlight to 0.14 and the picture died. So the words get a
+         soft plate instead of a rectangle: a radial gradient that is strongest under the text and fades to
+         nothing at its edge, which is a shadow under the words rather than a box drawn round them. The
+         gradient is sized in padding, so it follows the text instead of the grid. */
+      if(cw>=cd){
+        sp.style.color='#fff';
+        /* THE OUTLINE WAS NEVER DRAWN. `sp.style.webkitTextStroke='1px #000'` is not a property name a
+           style object accepts - the dashed names have to go through setProperty - so it was dropped
+           silently and the computed stroke stayed 1px of currentColor: a white outline on white ink.
+           That is why every pale-wall label measured 1.33-1.52:1: the words had no edge at all, and the
+           mechanism built to give them one had been writing nothing. Measured at 360 dark on wall 201:
+           color rgb(255,255,255), stroke '1px rgb(255,255,255)'. */
+        sp.style.setProperty('-webkit-text-stroke','1px #000');
+        sp.style.setProperty('-webkit-text-stroke-color','#000');
+        sp.style.textShadow='0 0 1px rgba(0,0,0,.9)';
+        sp.style.background='radial-gradient(115% 150% at 50% 50%,rgba(4,6,12,.88) 0%,rgba(4,6,12,.80) 58%,rgba(4,6,12,.42) 82%,rgba(4,6,12,0) 100%)';
+      }else{
+        sp.style.color='#000';
+        sp.style.setProperty('-webkit-text-stroke','1px #fff');
+        sp.style.setProperty('-webkit-text-stroke-color','#fff');
+        sp.style.textShadow='0 0 1px rgba(255,255,255,.85)';
+        sp.style.background='radial-gradient(115% 150% at 50% 50%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.86) 58%,rgba(255,255,255,.46) 82%,rgba(255,255,255,0) 100%)';
+      }
+      sp.style.padding='3px 9px';sp.style.borderRadius='10px'
     });
     var dg=document.getElementById('homegrid');if(dg)dg.removeAttribute('data-inkpending');
   }catch(e){}finally{__inkBusy=false}

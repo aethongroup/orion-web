@@ -223,7 +223,14 @@ beat() {
     printf '<!-- ship-phase -->**ship phase:** %s at %s\n\n' "$1" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
   fi
 }
-if [ "${ORBIT_SHIP_DETACHED:-0}" != "1" ]; then
+# THE CHECK-ONLY DOOR DOES NOT DETACH. Detaching exists because a ship takes four and a half minutes and a caller's
+# command window kills it mid-gate; a check-only run is the gates and nothing else, and it exists to be READ, so its
+# exit code and its sentence have to come back to whoever ran it. Detached, it printed "this exit means the ship
+# STARTED" and exited 0 on a tree whose gates refused - the same three-to-zero the bypass lint exists for, in a door
+# built to prevent exactly that. Measured 2026-12-28 on the first run of SHIP_CHECKS_ONLY=1.
+if [ "${SHIP_CHECKS_ONLY:-0}" = "1" ]; then
+  echo "ship: checks only - not detaching, so the gate that refuses is the code you get back"
+elif [ "${ORBIT_SHIP_DETACHED:-0}" != "1" ]; then
   : > "$SHIPLOG"
   ORBIT_SHIP_DETACHED=1 ORBIT_SHIP_LOG="$SHIPLOG" ORBIT_SHIP_HEARTBEAT="$HEARTBEAT" \
     setsid nohup sh "$0" "$@" >>"$SHIPLOG" 2>&1 </dev/null &

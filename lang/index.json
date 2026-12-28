@@ -275,14 +275,14 @@
 "tot": 1276,
 "not_applicable": 56,
 "done": 1162,
-"translated": 983,
+"translated": 985,
 "pending": 58,
 "pending_total": 58,
 "explained": {
 "absent": 58,
 "value_not_translated": 0
 },
-"cognates": 179,
+"cognates": 177,
 "script": "latin",
 "blank": 0,
 "missing": 58,

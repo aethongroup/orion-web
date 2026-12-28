@@ -8548,6 +8548,25 @@ registerStrings({
      cpufreq.turbo (true/false/null), cpufreq.turbo_why, cpufreq.why */
 const PERF={data:null,loaded:false,why:'',waiting:false,since:0};
 function perfNohost(){return (window.__orionShell||document.documentElement.classList.contains('shell'))?t('s3_p_nohost'):t('s3_p_unread')}
+/* The machine's own reading, asked for now. /api/perf is the installed system's route: it opens
+   /run/orion/performance.json on every call and answers present:false with the reason when the boot
+   service wrote no file, so a stopped service reads as no reading rather than as the numbers from the
+   boot that wrote it. A host that answers ends the search even when it answers "nothing" - the copy
+   the page booted with (window.ORION_PERF, the perf.js written beside the shell) is the answer only
+   where there is no host at all, which is a browser tab and the deployed site. */
+function perfFromHost(){
+ const settle=(data,why)=>{PERF.data=data;PERF.why=why;PERF.loaded=true;refreshSettings()};
+ const fallback=()=>{
+  if(window.ORION_PERF&&typeof window.ORION_PERF==='object')settle(window.ORION_PERF,'');
+  else settle(null,perfNohost());
+ };
+ return fetch('/api/perf',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+  if(j&&j.orion_host){
+   if(j.present&&j.data&&typeof j.data==='object')settle(j.data,'');
+   else settle(null,t('s3_p_nofile'));   /* the host's own reason stays in the answer, for a log */
+  }else fallback();
+ }).catch(fallback);
+}
 function perfLoad(tryNo){
  tryNo=tryNo||0;
  const r=hostCall('perfJson');
@@ -8565,10 +8584,12 @@ function perfLoad(tryNo){
  PERF.since=0;
  PERF.waiting=false;
  const raw=(r.state==='ok'&&typeof r.value==='string'&&r.value)?r.value:null;
- if(raw){try{PERF.data=JSON.parse(raw);PERF.why=''}catch(e){PERF.data=null;PERF.why=t('s3_p_badhost')}}
- else if((window.ORBIT_PERF||window.ORION_PERF)&&typeof (window.ORBIT_PERF||window.ORION_PERF)==='object'){PERF.data=window.ORBIT_PERF||window.ORION_PERF;PERF.why=''}
- else{PERF.data=null;PERF.why=perfNohost()}
- PERF.loaded=true;refreshSettings();
+ if(raw){
+  try{PERF.data=JSON.parse(raw);PERF.why='';PERF.loaded=true;refreshSettings();return}
+  catch(e){PERF.data=null;PERF.why=t('s3_p_badhost');PERF.loaded=true;refreshSettings();return}
+ }
+ /* no wrapper reading: ask the machine. Not the boot copy - see perfFromHost. */
+ perfFromHost();
 }
 function perfGhz(khz){return khz?numF((khz/1e6).toFixed(2))+' GHz':''}
 function perfWhy(w){return w?String(w):t('s3_p_nofile')}

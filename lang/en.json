@@ -1283,5 +1283,9 @@
  "lng_remove_fail": "Could not remove that language",
  "lng_installed_toast": "{l} is installed on this device",
  "lng_installed_n": "{n} of {m} installed",
- "lng_builtin": "Built in"
+ "lng_builtin": "Built in",
+ "lng_filter_all": "All",
+ "lng_filter_installed": "Installed",
+ "lng_none_installed": "No language is installed yet. Install one and it stays on this device.",
+ "lng_needs_link": "{l} needs a connection until it is installed"
 }

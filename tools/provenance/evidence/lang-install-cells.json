@@ -1,5 +1,5 @@
 {
- "_what": "The nine strings the language-install surface added to en and ar on 2026-12-28, with the value each pack carries, so an `agent` mark on them points at the words themselves rather than at an assertion about them.",
+ "_what": "The thirteen strings the language-install surface added to en and ar on 2026-12-28 by the install surface and its All/Installed filter, with the value each pack carries, so an `agent` mark on them points at the words themselves rather than at an assertion about them.",
  "_proves": "That these cells were written for this feature, by an assistant, and what each one says in both languages. It does not prove a person has read them; the records keep reviewed=[] for that reason.",
  "cells": {
   "en": {
@@ -11,7 +11,11 @@
    "lng_remove_fail": "Could not remove that language",
    "lng_installed_toast": "{l} is installed on this device",
    "lng_installed_n": "{n} of {m} installed",
-   "lng_builtin": "Built in"
+   "lng_builtin": "Built in",
+   "lng_filter_all": "All",
+   "lng_filter_installed": "Installed",
+   "lng_none_installed": "No language is installed yet. Install one and it stays on this device.",
+   "lng_needs_link": "{l} needs a connection until it is installed"
   },
   "ar": {
    "lng_install": "تثبيت",
@@ -22,7 +26,11 @@
    "lng_remove_fail": "تعذّر إزالة هذه اللغة",
    "lng_installed_toast": "تم تثبيت {l} على هذا الجهاز",
    "lng_installed_n": "مثبَّتة: {n} من {m}",
-   "lng_builtin": "مدمجة"
+   "lng_builtin": "مدمجة",
+   "lng_filter_all": "الكل",
+   "lng_filter_installed": "المثبَّتة",
+   "lng_none_installed": "لا توجد لغة مثبَّتة بعد. ثبّت لغة لتبقى على هذا الجهاز.",
+   "lng_needs_link": "{l} تحتاج اتصالًا حتى تُثبَّت"
   }
  }
 }

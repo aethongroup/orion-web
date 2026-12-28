@@ -10119,13 +10119,22 @@ setTimeout(()=>{
    '.lngline .lngrow .ln5{grid-column:1 / span 2;grid-row:3}'+
    '.lngline .lngrow{border-bottom:0;flex:1 1 auto;min-height:56px}'+
    '.lngline.on{background:rgba(var(--acRGB),.10)}'+
-   '.lngbtn{width:104px;min-width:104px;min-height:44px;margin:6px 10px;align-self:center;border:1px solid var(--line);border-radius:10px;background:var(--glass2);color:var(--tx);font:inherit;font-size:.82em;cursor:pointer;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+   '.lngbtn{display:flex;align-items:center;justify-content:center;width:104px;min-width:104px;min-height:44px;margin:6px 10px;align-self:center;border:1px solid var(--line);border-radius:10px;background:var(--glass2);color:var(--tx);font:inherit;font-size:.82em;line-height:1.1;cursor:pointer;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
    '.lngbtn:hover,.lngbtn:focus-visible{border-color:rgba(var(--acRGB),.7)}'+
    '.lngbtn[disabled]{opacity:.6;cursor:default}'+
+   '.lngchips{display:flex;gap:8px;padding:10px 12px 0}'+
+   '.lngchip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--tx);font:inherit;font-size:.82em;cursor:pointer}'+
+   '.lngchip b{font-weight:600;opacity:.75;margin-inline-start:2px}'+
+   '.lngchip.on{background:rgba(var(--acRGB),.18);border-color:rgba(var(--acRGB),.6)}'+
+   '.lngchip:hover,.lngchip:focus-visible{border-color:rgba(var(--acRGB),.7)}'+
+   '.lngnote{padding:6px 14px 0;color:var(--warn);font-size:.78em}'+
+   '.lngempty{display:flex;align-items:center;justify-content:center;min-height:100%;padding:28px 22px;text-align:center;line-height:1.5}'+
+   '.lngempty span{max-width:26em}'+
    '.lngst{display:flex;align-items:center;gap:8px;padding-inline-end:10px;color:var(--tx2);font-size:.78em;white-space:nowrap}'+
    '.lngok{color:var(--tx2)}'+
    '@media (max-width:700px){.lngbox{width:100%;max-height:100%;height:100%;border-radius:0}'+
-   '.lngline .lngrow{min-height:64px}.lngbtn{width:116px;min-width:116px;min-height:48px;margin-inline:8px}}'+
+   '.lngline .lngrow{min-height:64px}.lngbtn{width:116px;min-width:116px;min-height:48px;margin-inline:8px}'+
+   '.lngchip{min-height:44px}}'+
    '.lngrow.part .ln1:after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warn);margin-inline-start:6px;vertical-align:middle}'+
    /* the warning amber is a dark-surface colour: on the light picker it measured 1.76:1, so the
       light theme takes a deeper amber for the same meaning (6.6:1 on the light glass) */
@@ -11138,9 +11147,15 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
       '<div class="lngh"><b>'+esc(t('lng_title'))+'</b>'+
       '<button class="btn sm" id="lngx">'+esc(t('lng_close'))+'</button></div>'+
       '<div class="lngsum" id="lngsum">'+esc(sum)+'</div>'+
+      '<div class="lngnote" id="lngnote"></div>'+
+      '<div class="lngchips" id="lngchips">'+
+        '<button class="lngchip on" data-m="all">'+esc(t('lng_filter_all'))+'</button>'+
+        '<button class="lngchip" data-m="installed">'+esc(t('lng_filter_installed'))+' <b id="lnginstn">'+numF(langInstalledCount())+'</b></button>'+
+      '</div>'+
       '<div class="lngs"><input id="lngq" type="search" placeholder="'+esc(t('lng_search'))+'"></div>'+
       '<div class="lngl" id="lngl"></div></div>';
     document.body.appendChild(o);
+    var mode='all';
     function paint(q){
       q=(q||'').toLowerCase();
       /* The summary counts what is installed, and an install happens while this sheet is open: a
@@ -11148,9 +11163,27 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
       var sm=o.querySelector('#lngsum');
       if(sm)sm.textContent=tn('lng_total2',{n:codes.length,f:full,p:part})+' · '+tn('lng_installed_n',{n:numF(langInstalledCount()),m:numF(codes.length)});
       var list=codes.filter(function(c){
+        if(mode==='installed'&&c!=='en'&&!langInstalled(c))return false;
         return !q||c.toLowerCase().indexOf(q)>=0||langNative(c).toLowerCase().indexOf(q)>=0||langEnglish(c).toLowerCase().indexOf(q)>=0;
       });
+      /* The counts on the chips and the note under the summary are recomputed here for the same
+         reason the summary is: an install happens while this sheet is open. */
+      var cn=o.querySelector('#lnginstn'); if(cn)cn.textContent=numF(langInstalledCount());
+      o.querySelectorAll('.lngchip').forEach(function(ch){ch.classList.toggle('on',ch.dataset.m===mode)});
+      var note=o.querySelector('#lngnote');
+      if(note){
+        var cur=S.lang||'en';
+        note.textContent=(cur!=='en'&&!langInstalled(cur))?tn('lng_needs_link',{l:langNative(cur)}):'';
+        note.style.display=note.textContent?'block':'none';
+      }
       var host=o.querySelector('#lngl');
+      /* Nothing installed yet is not a list of one: English is built in and always available, so a
+         filter that showed only English would look like an empty result that had found something.
+         The words say what the state is, and they are the whole body until a pack is installed. */
+      if(mode==='installed'&&langInstalledCount()===0&&!q){
+        host.innerHTML='<div class="cnone lngempty"><span>'+esc(t('lng_none_installed'))+'</span></div>';
+        return;
+      }
       host.innerHTML=list.length?list.map(function(c){
         var s=langStats(c),rtl=langIsRtl(c);
         var inst=c==='en'||langInstalled(c);
@@ -11164,7 +11197,7 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
           (c==='en'?'<span class="lngst">'+esc(t('lng_builtin'))+'</span>'
             :inst?'<span class="lngst"><span class="lngok">'+esc(t('lng_installed'))+'</span><button class="lngbtn lngrm" data-rm="'+c+'">'+esc(t('lng_remove'))+'</button></span>'
             :'<button class="lngbtn lngin" data-in="'+c+'">'+esc(t('lng_install'))+'</button>')+
-          '</div>'}).join(''):'<div class="dim cnone">'+esc(t('sp_none'))+'</div>';
+          '</div>'}).join(''):'<div class="dim cnone">'+esc(mode==='installed'&&!q?t('lng_none_installed'):t('sp_none'))+'</div>';
       host.querySelectorAll('.lngrow').forEach(function(b){b.onclick=function(){langSet(b.dataset.c)}});
       /* Install keeps the pack on the device, and the row is repainted from the store afterwards, so
          what is on screen is the state in the store rather than the one the click assumed. A failed
@@ -11181,6 +11214,7 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
         var c=b.dataset.rm;
         langRemove(c).then(function(){paint(q)},function(){try{toast(t('lng_remove_fail'))}catch(_){}});
       }});
+      o.querySelectorAll('.lngchip').forEach(function(ch){ch.onclick=function(){mode=ch.dataset.m;paint(q)}});
     }
     paint('');
     o.querySelector('#lngq').oninput=function(){paint(this.value)};
@@ -11202,7 +11236,9 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
       lng_install:'Install',lng_installing:'Installing…',lng_installed:'Installed',lng_remove:'Remove',
       lng_install_fail:'Could not install that language',lng_remove_fail:'Could not remove that language',
       lng_installed_toast:'{l} is installed on this device',lng_installed_n:'{n} of {m} installed',
-      lng_builtin:'Built in'},
+      lng_builtin:'Built in',lng_filter_all:'All',lng_filter_installed:'Installed',
+      lng_none_installed:'No language is installed yet. Install one and it stays on this device.',
+      lng_needs_link:'{l} needs a connection until it is installed'},
     ar:{lng_title:'اللغة',lng_close:'إغلاق',lng_search:'البحث في اللغات',
       lng_total:'{n} · منها {m} مترجمة',lng_total2:'{n} · مكتملة: {f} · جزئية: {p}',lng_source:'اللغة المصدر',
       lng_cover:'ترجمة {n} من {m}',lng_set:'تم ضبط اللغة على {l}',lng_change:'تغيير اللغة',
@@ -11211,7 +11247,9 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
       lng_install:'تثبيت',lng_installing:'جارٍ التثبيت…',lng_installed:'مثبَّتة',lng_remove:'إزالة',
       lng_install_fail:'تعذّر تثبيت هذه اللغة',lng_remove_fail:'تعذّر إزالة هذه اللغة',
       lng_installed_toast:'تم تثبيت {l} على هذا الجهاز',lng_installed_n:'مثبَّتة: {n} من {m}',
-      lng_builtin:'مدمجة'}});
+      lng_builtin:'مدمجة',lng_filter_all:'الكل',lng_filter_installed:'المثبَّتة',
+      lng_none_installed:'لا توجد لغة مثبَّتة بعد. ثبّت لغة لتبقى على هذا الجهاز.',
+      lng_needs_link:'{l} تحتاج اتصالًا حتى تُثبَّت'}});
 
 
   /* ---------- language data: loaded on demand, English fallback ---------- */

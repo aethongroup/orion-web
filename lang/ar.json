@@ -2495,5 +2495,9 @@
  "lng_remove_fail": "تعذّر إزالة هذه اللغة",
  "lng_installed_toast": "تم تثبيت {l} على هذا الجهاز",
  "lng_installed_n": "مثبَّتة: {n} من {m}",
- "lng_builtin": "مدمجة"
+ "lng_builtin": "مدمجة",
+ "lng_filter_all": "الكل",
+ "lng_filter_installed": "المثبَّتة",
+ "lng_none_installed": "لا توجد لغة مثبَّتة بعد. ثبّت لغة لتبقى على هذا الجهاز.",
+ "lng_needs_link": "{l} تحتاج اتصالًا حتى تُثبَّت"
 }

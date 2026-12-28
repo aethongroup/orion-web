@@ -19,8 +19,8 @@
   },
   "lang-install-cells": {
    "path": "tools/provenance/evidence/lang-install-cells.json",
-   "sha256": "822af03e0a4c3af7da92737e3b5a9e41827853664b3feaf49088019deb856513",
-   "what": "the nine strings the language-install surface added to en and ar, with their values"
+   "sha256": "51b470fb5cd82e629cfa9aa297d7b52ec0e4638daa77754606bd305846ff6d29",
+   "what": "the thirteen strings the language-install surface and its All/Installed filter added to en and ar, with their values"
   }
  }
 }

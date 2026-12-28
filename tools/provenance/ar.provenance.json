@@ -1322,7 +1322,11 @@
   "lng_remove_fail": "agent",
   "lng_installed_toast": "agent",
   "lng_installed_n": "agent",
-  "lng_builtin": "agent"
+  "lng_builtin": "agent",
+  "lng_filter_all": "agent",
+  "lng_filter_installed": "agent",
+  "lng_none_installed": "agent",
+  "lng_needs_link": "agent"
  },
  "reviewed": [],
  "refs": {
@@ -1909,6 +1913,22 @@
   "lng_builtin": {
    "doc": "lang-install-cells",
    "key": "cells.ar.lng_builtin"
+  },
+  "lng_filter_all": {
+   "doc": "lang-install-cells",
+   "key": "cells.ar.lng_filter_all"
+  },
+  "lng_filter_installed": {
+   "doc": "lang-install-cells",
+   "key": "cells.ar.lng_filter_installed"
+  },
+  "lng_none_installed": {
+   "doc": "lang-install-cells",
+   "key": "cells.ar.lng_none_installed"
+  },
+  "lng_needs_link": {
+   "doc": "lang-install-cells",
+   "key": "cells.ar.lng_needs_link"
   }
  },
  "rewritten": {

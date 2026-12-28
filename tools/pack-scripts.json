@@ -1,0 +1,796 @@
+{
+ "_what": "Each pack's script, declared once and checked against the pack's own bytes. Without this file the gate falls back to a set in its own source, which a reader has to open the source to find and which nothing compares with the packs it describes.",
+ "_rule": "latin: the pack's letters are majority Latin. non-latin: majority are another script, and a Latin sentence in it is a leak. mixed: the pack writes in two scripts by value, so a Latin-only value is judged on its words. tools/check-pack-script.mjs re-measures every pack and refuses a latin/non-latin entry the bytes contradict, refuses a mixed entry with no reason or with no second script, and stops (exit 3) on a pack with no entry.",
+ "_how": "node tools/pack-scripts.mjs --write regenerates the measured entries; a mixed entry is a person's decision and is kept as written. Measured 2026-12-28.",
+ "counts": {
+  "af": {
+   "latin_letters": 25355,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1198,
+   "values_other_only": 0
+  },
+  "am": {
+   "latin_letters": 2494,
+   "other_letters": 14363,
+   "latin_share_pct": 14.8,
+   "values_latin_only": 58,
+   "values_other_only": 944
+  },
+  "ar": {
+   "latin_letters": 939,
+   "other_letters": 21114,
+   "latin_share_pct": 4.3,
+   "values_latin_only": 5,
+   "values_other_only": 1068
+  },
+  "az": {
+   "latin_letters": 25939,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1194,
+   "values_other_only": 0
+  },
+  "be": {
+   "latin_letters": 1969,
+   "other_letters": 25113,
+   "latin_share_pct": 7.3,
+   "values_latin_only": 23,
+   "values_other_only": 987
+  },
+  "bg": {
+   "latin_letters": 2185,
+   "other_letters": 25069,
+   "latin_share_pct": 8,
+   "values_latin_only": 55,
+   "values_other_only": 959
+  },
+  "bn": {
+   "latin_letters": 2339,
+   "other_letters": 21645,
+   "latin_share_pct": 9.8,
+   "values_latin_only": 51,
+   "values_other_only": 926
+  },
+  "bs": {
+   "latin_letters": 26493,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1212,
+   "values_other_only": 0
+  },
+  "ca": {
+   "latin_letters": 27794,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1219,
+   "values_other_only": 0
+  },
+  "ceb": {
+   "latin_letters": 26898,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1167,
+   "values_other_only": 0
+  },
+  "cs": {
+   "latin_letters": 25940,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1236,
+   "values_other_only": 0
+  },
+  "cy": {
+   "latin_letters": 26358,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1262,
+   "values_other_only": 0
+  },
+  "da": {
+   "latin_letters": 25205,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1208,
+   "values_other_only": 0
+  },
+  "de": {
+   "latin_letters": 29060,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1176,
+   "values_other_only": 0
+  },
+  "el": {
+   "latin_letters": 1640,
+   "other_letters": 28994,
+   "latin_share_pct": 5.4,
+   "values_latin_only": 27,
+   "values_other_only": 970
+  },
+  "en": {
+   "latin_letters": 23747,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1276,
+   "values_other_only": 0
+  },
+  "eo": {
+   "latin_letters": 24736,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1116,
+   "values_other_only": 0
+  },
+  "es": {
+   "latin_letters": 28938,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1239,
+   "values_other_only": 0
+  },
+  "et": {
+   "latin_letters": 25348,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1202,
+   "values_other_only": 0
+  },
+  "eu": {
+   "latin_letters": 27657,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1126,
+   "values_other_only": 0
+  },
+  "fa": {
+   "latin_letters": 2289,
+   "other_letters": 20360,
+   "latin_share_pct": 10.1,
+   "values_latin_only": 53,
+   "values_other_only": 953
+  },
+  "fi": {
+   "latin_letters": 26934,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1204,
+   "values_other_only": 0
+  },
+  "fr": {
+   "latin_letters": 29630,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1218,
+   "values_other_only": 0
+  },
+  "fy": {
+   "latin_letters": 24466,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1113,
+   "values_other_only": 0
+  },
+  "ga": {
+   "latin_letters": 28056,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1244,
+   "values_other_only": 0
+  },
+  "gl": {
+   "latin_letters": 27433,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1199,
+   "values_other_only": 0
+  },
+  "gu": {
+   "latin_letters": 2368,
+   "other_letters": 20616,
+   "latin_share_pct": 10.3,
+   "values_latin_only": 53,
+   "values_other_only": 893
+  },
+  "ha": {
+   "latin_letters": 24350,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1111,
+   "values_other_only": 0
+  },
+  "haw": {
+   "latin_letters": 24541,
+   "other_letters": 1765,
+   "latin_share_pct": 93.3,
+   "values_latin_only": 459,
+   "values_other_only": 0
+  },
+  "he": {
+   "latin_letters": 2228,
+   "other_letters": 16225,
+   "latin_share_pct": 12.1,
+   "values_latin_only": 51,
+   "values_other_only": 907
+  },
+  "hi": {
+   "latin_letters": 2434,
+   "other_letters": 21422,
+   "latin_share_pct": 10.2,
+   "values_latin_only": 51,
+   "values_other_only": 961
+  },
+  "hr": {
+   "latin_letters": 25351,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1126,
+   "values_other_only": 0
+  },
+  "ht": {
+   "latin_letters": 21698,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1111,
+   "values_other_only": 0
+  },
+  "hu": {
+   "latin_letters": 27219,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1204,
+   "values_other_only": 0
+  },
+  "hy": {
+   "latin_letters": 2692,
+   "other_letters": 24382,
+   "latin_share_pct": 9.9,
+   "values_latin_only": 60,
+   "values_other_only": 915
+  },
+  "id": {
+   "latin_letters": 26789,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1196,
+   "values_other_only": 0
+  },
+  "ig": {
+   "latin_letters": 23018,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1173,
+   "values_other_only": 0
+  },
+  "is": {
+   "latin_letters": 24841,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1204,
+   "values_other_only": 0
+  },
+  "it": {
+   "latin_letters": 27054,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1126,
+   "values_other_only": 0
+  },
+  "ja": {
+   "latin_letters": 1001,
+   "other_letters": 13498,
+   "latin_share_pct": 6.9,
+   "values_latin_only": 18,
+   "values_other_only": 965
+  },
+  "ka": {
+   "latin_letters": 2623,
+   "other_letters": 24250,
+   "latin_share_pct": 9.8,
+   "values_latin_only": 62,
+   "values_other_only": 919
+  },
+  "kk": {
+   "latin_letters": 2620,
+   "other_letters": 24134,
+   "latin_share_pct": 9.8,
+   "values_latin_only": 59,
+   "values_other_only": 937
+  },
+  "km": {
+   "latin_letters": 2634,
+   "other_letters": 24192,
+   "latin_share_pct": 9.8,
+   "values_latin_only": 60,
+   "values_other_only": 906
+  },
+  "kn": {
+   "latin_letters": 1796,
+   "other_letters": 26308,
+   "latin_share_pct": 6.4,
+   "values_latin_only": 33,
+   "values_other_only": 908
+  },
+  "ko": {
+   "latin_letters": 1011,
+   "other_letters": 10273,
+   "latin_share_pct": 9,
+   "values_latin_only": 17,
+   "values_other_only": 959
+  },
+  "ku": {
+   "latin_letters": 6774,
+   "other_letters": 17917,
+   "latin_share_pct": 27.4,
+   "values_latin_only": 278,
+   "values_other_only": 698
+  },
+  "ky": {
+   "latin_letters": 2559,
+   "other_letters": 23490,
+   "latin_share_pct": 9.8,
+   "values_latin_only": 60,
+   "values_other_only": 878
+  },
+  "la": {
+   "latin_letters": 24475,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1111,
+   "values_other_only": 0
+  },
+  "lb": {
+   "latin_letters": 27128,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1191,
+   "values_other_only": 0
+  },
+  "lo": {
+   "latin_letters": 2427,
+   "other_letters": 21474,
+   "latin_share_pct": 10.2,
+   "values_latin_only": 56,
+   "values_other_only": 893
+  },
+  "lt": {
+   "latin_letters": 27374,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1223,
+   "values_other_only": 0
+  },
+  "lv": {
+   "latin_letters": 25467,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1130,
+   "values_other_only": 0
+  },
+  "mg": {
+   "latin_letters": 28774,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1111,
+   "values_other_only": 0
+  },
+  "mk": {
+   "latin_letters": 2590,
+   "other_letters": 24700,
+   "latin_share_pct": 9.5,
+   "values_latin_only": 56,
+   "values_other_only": 935
+  },
+  "ml": {
+   "latin_letters": 2432,
+   "other_letters": 26916,
+   "latin_share_pct": 8.3,
+   "values_latin_only": 55,
+   "values_other_only": 891
+  },
+  "mn": {
+   "latin_letters": 2569,
+   "other_letters": 22431,
+   "latin_share_pct": 10.3,
+   "values_latin_only": 61,
+   "values_other_only": 886
+  },
+  "mr": {
+   "latin_letters": 2581,
+   "other_letters": 20690,
+   "latin_share_pct": 11.1,
+   "values_latin_only": 56,
+   "values_other_only": 889
+  },
+  "ms": {
+   "latin_letters": 26813,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1189,
+   "values_other_only": 0
+  },
+  "mt": {
+   "latin_letters": 25719,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1166,
+   "values_other_only": 0
+  },
+  "my": {
+   "latin_letters": 3829,
+   "other_letters": 25640,
+   "latin_share_pct": 13,
+   "values_latin_only": 92,
+   "values_other_only": 852
+  },
+  "ne": {
+   "latin_letters": 2505,
+   "other_letters": 22291,
+   "latin_share_pct": 10.1,
+   "values_latin_only": 58,
+   "values_other_only": 886
+  },
+  "nl": {
+   "latin_letters": 27329,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1198,
+   "values_other_only": 0
+  },
+  "no": {
+   "latin_letters": 24086,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1126,
+   "values_other_only": 0
+  },
+  "ny": {
+   "latin_letters": 27653,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1110,
+   "values_other_only": 0
+  },
+  "pa": {
+   "latin_letters": 1527,
+   "other_letters": 21397,
+   "latin_share_pct": 6.7,
+   "values_latin_only": 22,
+   "values_other_only": 924
+  },
+  "pl": {
+   "latin_letters": 26891,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1214,
+   "values_other_only": 0
+  },
+  "ps": {
+   "latin_letters": 2529,
+   "other_letters": 18179,
+   "latin_share_pct": 12.2,
+   "values_latin_only": 55,
+   "values_other_only": 888
+  },
+  "pt": {
+   "latin_letters": 26201,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1126,
+   "values_other_only": 0
+  },
+  "ro": {
+   "latin_letters": 25972,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1126,
+   "values_other_only": 0
+  },
+  "ru": {
+   "latin_letters": 956,
+   "other_letters": 25761,
+   "latin_share_pct": 3.6,
+   "values_latin_only": 7,
+   "values_other_only": 986
+  },
+  "rw": {
+   "latin_letters": 25622,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1110,
+   "values_other_only": 0
+  },
+  "sd": {
+   "latin_letters": 2602,
+   "other_letters": 18323,
+   "latin_share_pct": 12.4,
+   "values_latin_only": 59,
+   "values_other_only": 884
+  },
+  "si": {
+   "latin_letters": 1498,
+   "other_letters": 21929,
+   "latin_share_pct": 6.4,
+   "values_latin_only": 25,
+   "values_other_only": 916
+  },
+  "sk": {
+   "latin_letters": 26232,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1220,
+   "values_other_only": 0
+  },
+  "sl": {
+   "latin_letters": 25699,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1218,
+   "values_other_only": 0
+  },
+  "sm": {
+   "latin_letters": 24349,
+   "other_letters": 111,
+   "latin_share_pct": 99.5,
+   "values_latin_only": 1070,
+   "values_other_only": 0
+  },
+  "sn": {
+   "latin_letters": 25754,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1107,
+   "values_other_only": 0
+  },
+  "so": {
+   "latin_letters": 26252,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1110,
+   "values_other_only": 0
+  },
+  "sq": {
+   "latin_letters": 26168,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1126,
+   "values_other_only": 0
+  },
+  "sr": {
+   "latin_letters": 19320,
+   "other_letters": 5577,
+   "latin_share_pct": 77.6,
+   "values_latin_only": 807,
+   "values_other_only": 279
+  },
+  "sv": {
+   "latin_letters": 24465,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1126,
+   "values_other_only": 0
+  },
+  "sw": {
+   "latin_letters": 26164,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1126,
+   "values_other_only": 0
+  },
+  "ta": {
+   "latin_letters": 2411,
+   "other_letters": 27112,
+   "latin_share_pct": 8.2,
+   "values_latin_only": 56,
+   "values_other_only": 900
+  },
+  "te": {
+   "latin_letters": 2391,
+   "other_letters": 24087,
+   "latin_share_pct": 9,
+   "values_latin_only": 54,
+   "values_other_only": 891
+  },
+  "tg": {
+   "latin_letters": 2388,
+   "other_letters": 23821,
+   "latin_share_pct": 9.1,
+   "values_latin_only": 55,
+   "values_other_only": 892
+  },
+  "th": {
+   "latin_letters": 2657,
+   "other_letters": 22155,
+   "latin_share_pct": 10.7,
+   "values_latin_only": 58,
+   "values_other_only": 927
+  },
+  "tl": {
+   "latin_letters": 27415,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1111,
+   "values_other_only": 0
+  },
+  "tr": {
+   "latin_letters": 25509,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1203,
+   "values_other_only": 0
+  },
+  "uk": {
+   "latin_letters": 1021,
+   "other_letters": 25286,
+   "latin_share_pct": 3.9,
+   "values_latin_only": 19,
+   "values_other_only": 951
+  },
+  "ur": {
+   "latin_letters": 2491,
+   "other_letters": 20297,
+   "latin_share_pct": 10.9,
+   "values_latin_only": 56,
+   "values_other_only": 950
+  },
+  "uz": {
+   "latin_letters": 27688,
+   "other_letters": 69,
+   "latin_share_pct": 99.8,
+   "values_latin_only": 1136,
+   "values_other_only": 0
+  },
+  "vi": {
+   "latin_letters": 23596,
+   "other_letters": 7,
+   "latin_share_pct": 100,
+   "values_latin_only": 1183,
+   "values_other_only": 0
+  },
+  "xh": {
+   "latin_letters": 27858,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1110,
+   "values_other_only": 0
+  },
+  "yi": {
+   "latin_letters": 2368,
+   "other_letters": 22538,
+   "latin_share_pct": 9.5,
+   "values_latin_only": 58,
+   "values_other_only": 895
+  },
+  "yo": {
+   "latin_letters": 22636,
+   "other_letters": 142,
+   "latin_share_pct": 99.4,
+   "values_latin_only": 1115,
+   "values_other_only": 0
+  },
+  "zh-CN": {
+   "latin_letters": 1078,
+   "other_letters": 8030,
+   "latin_share_pct": 11.8,
+   "values_latin_only": 18,
+   "values_other_only": 966
+  },
+  "zh-TW": {
+   "latin_letters": 1076,
+   "other_letters": 8076,
+   "latin_share_pct": 11.8,
+   "values_latin_only": 16,
+   "values_other_only": 967
+  },
+  "zu": {
+   "latin_letters": 28728,
+   "other_letters": 0,
+   "latin_share_pct": 100,
+   "values_latin_only": 1110,
+   "values_other_only": 0
+  }
+ },
+ "packs": {
+  "af": "latin",
+  "am": "non-latin",
+  "ar": "non-latin",
+  "az": "latin",
+  "be": "non-latin",
+  "bg": "non-latin",
+  "bn": "non-latin",
+  "bs": "latin",
+  "ca": "latin",
+  "ceb": "latin",
+  "cs": "latin",
+  "cy": "latin",
+  "da": "latin",
+  "de": "latin",
+  "el": "non-latin",
+  "en": "latin",
+  "eo": "latin",
+  "es": "latin",
+  "et": "latin",
+  "eu": "latin",
+  "fa": "non-latin",
+  "fi": "latin",
+  "fr": "latin",
+  "fy": "latin",
+  "ga": "latin",
+  "gl": "latin",
+  "gu": "non-latin",
+  "ha": "latin",
+  "haw": "latin",
+  "he": "non-latin",
+  "hi": "non-latin",
+  "hr": "latin",
+  "ht": "latin",
+  "hu": "latin",
+  "hy": "non-latin",
+  "id": "latin",
+  "ig": "latin",
+  "is": "latin",
+  "it": "latin",
+  "ja": "non-latin",
+  "ka": "non-latin",
+  "kk": "non-latin",
+  "km": "non-latin",
+  "kn": "non-latin",
+  "ko": "non-latin",
+  "ku": {
+   "script": "mixed",
+   "why": "The pack writes in two scripts by value: 278 of its values are Kurmanji in Latin letters ('Şêwaza pergalê') and 698 are Sorani in Arabic letters ('وێبگەڕ'). tools/check-pack-script.mjs judged it by its majority script and refused its Kurmanji values as leaked English; the language lane then rewrote the 57 values that really were English (22dd5c34). The declaration keeps that decision where a person can read and check it: a Latin-only value in ku is refused only when every one of its words is an English word this tree ships."
+  },
+  "ky": "non-latin",
+  "la": "latin",
+  "lb": "latin",
+  "lo": "non-latin",
+  "lt": "latin",
+  "lv": "latin",
+  "mg": "latin",
+  "mk": "non-latin",
+  "ml": "non-latin",
+  "mn": "non-latin",
+  "mr": "non-latin",
+  "ms": "latin",
+  "mt": "latin",
+  "my": "non-latin",
+  "ne": "non-latin",
+  "nl": "latin",
+  "no": "latin",
+  "ny": "latin",
+  "pa": "non-latin",
+  "pl": "latin",
+  "ps": "non-latin",
+  "pt": "latin",
+  "ro": "latin",
+  "ru": "non-latin",
+  "rw": "latin",
+  "sd": "non-latin",
+  "si": "non-latin",
+  "sk": "latin",
+  "sl": "latin",
+  "sm": "latin",
+  "sn": "latin",
+  "so": "latin",
+  "sq": "latin",
+  "sr": "latin",
+  "sv": "latin",
+  "sw": "latin",
+  "ta": "non-latin",
+  "te": "non-latin",
+  "tg": "non-latin",
+  "th": "non-latin",
+  "tl": "latin",
+  "tr": "latin",
+  "uk": "non-latin",
+  "ur": "non-latin",
+  "uz": "latin",
+  "vi": "latin",
+  "xh": "latin",
+  "yi": "non-latin",
+  "yo": "latin",
+  "zh-CN": "non-latin",
+  "zh-TW": "non-latin",
+  "zu": "latin"
+ }
+}

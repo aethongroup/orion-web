@@ -3,6 +3,14 @@
  "_rule": "For a cell whose English carries a term as a whole word, the translation must contain that same term, unchanged and in Latin letters. A case ending attached to the name is allowed (fi ORBITiin, cs ORBITu, am ORBITን) because the name itself is untouched. A cell whose English is the bare name must come back as the bare name: an inflected bare label (it ORBITE, eo ORBITO, fr LUCIDE) is the name rewritten, and fails.",
  "_not_terms": "Compound forms need no entry of their own: DATUM TECHNOLOGY GROUP, DATUM HQ, ORBIT OS and LUCID AI are each covered by their first word, and the rest of the line localises. APK is a format, not a name, and stays out.",
  "_mirror": "aethon-desktop carries the same names in tools/release/i18n-invariant-tokens.json for the product trees (prism, cortex, forge-site). Adding a name means adding it in both files; they are two repos and cannot read each other at check time.",
+ "_names": "Whole names, not terms: a value that IS one of these names, in any pack, is the product's name and not prose, so the script gate does not judge it as a leaked sentence. A term above is a word that must survive inside a longer translated line; a name here is a line that is entirely the name. One list; the next product name goes here.",
+ "names": [
+  {
+   "name": "ORBIT Browser",
+   "kind": "product",
+   "note": "the browser product line. A pack that translates it has shipped a different product, and a pack that carries it has not leaked English - so the script gate reads this list rather than refusing the name as a sentence."
+  }
+ ],
  "terms": [
   {
    "name": "DATUM",

@@ -28,7 +28,7 @@
  * usage: node tools/check-pack-script.mjs [--root .] [--self-test]
  * exit: 0 clean, 1 findings (pack, key, value named), 3 could not run.
  */
-import { readFileSync, existsSync, writeFileSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const argv = process.argv.slice(2);
@@ -73,6 +73,51 @@ export function isSentence(v) {
     pasted into a Kurdish pack is, and what a Kurmanji sentence is not. */
 export const MIXED_PACKS = new Set(['ku']);
 
+/** THE SCRIPT IS DECLARED IN A FILE AND THEN CHECKED AGAINST THE PACK. MIXED_PACKS above is the fallback a tree
+    without a declaration still gets, but a set in this file cannot be reviewed by a person who is not reading
+    this file, and it cannot be wrong out loud: nothing compares it with the packs it describes. tools/
+    pack-scripts.json carries one entry per pack, this gate re-measures every pack, and a declaration the bytes
+    contradict is refused by name. A pack with no entry stops the gate rather than being skipped - the same shape
+    as the "read nothing, refuse to pass" guard below. */
+export function loadDeclarations(root) {
+  const path = join(root, 'tools', 'pack-scripts.json');
+  if (!existsSync(path)) return null;   // no declaration file: the MIXED_PACKS fallback is all this tree has
+  const doc = JSON.parse(readFileSync(path, 'utf8'));
+  const out = {};
+  for (const [code, v] of Object.entries(doc.packs || {})) {
+    out[code] = typeof v === 'string' ? { script: v, why: '' } : { script: v.script, why: v.why || '' };
+  }
+  return out;
+}
+
+/** A declaration the pack's own bytes contradict, or a pack nobody declared. */
+export function declarationProblems(packs, decl) {
+  if (!decl) return [];
+  const out = [];
+  for (const [code, pack] of Object.entries(packs)) {
+    if (code === 'en') continue;
+    const measured = scriptOf(pack);
+    const d = decl[code];
+    if (!d) { out.push({ pack: code, problem: 'none', says: 'no declared script in tools/pack-scripts.json, so nothing judged this pack' }); continue; }
+    if (d.script === 'mixed') {
+      let latin = 0, other = 0;
+      for (const v of Object.values(pack)) {
+        if (typeof v !== 'string') continue;
+        for (const ch of v) { if (!LETTER.test(ch)) continue; if (LATIN_LETTER.test(ch)) latin++; else other++; }
+      }
+      const share = latin / ((latin + other) || 1);
+      if (!d.why) out.push({ pack: code, problem: 'mixed', says: 'declared mixed and says no reason' });
+      else if (share < 0.2 || share > 0.8) out.push({ pack: code, problem: 'mixed', says: `declared mixed but ${(share * 100).toFixed(1)}% of its letters are Latin, so it is not a two-script pack` });
+    } else if (d.script !== measured) {
+      out.push({ pack: code, problem: d.script, says: `declared ${d.script} and its own bytes are ${measured}` });
+    }
+  }
+  return out;
+}
+
+/** A product name as written: trimmed, spaces collapsed, case folded. */
+export const normName = (v) => String(v).trim().replace(/\s+/g, ' ').toLowerCase();
+
 export function englishWords(en) {
   const out = new Set();
   for (const v of Object.values(en || {})) {
@@ -89,16 +134,20 @@ export function readsAsEnglish(v, vocab) {
   return words.every((w) => vocab.has(w));
 }
 
-export function findings(packs, english, allow) {
+export function findings(packs, english, allow, opts = {}) {
+  const decl = opts.decl || null;
+  const names = opts.names || new Set();
   const out = [];
   const vocab = englishWords(english);
   for (const [code, pack] of Object.entries(packs)) {
     if (code === 'en') continue;
+    const script = (decl && decl[code] && decl[code].script) || (MIXED_PACKS.has(code) ? 'mixed' : scriptOf(pack));
     // A mixed pack is scanned whatever its majority script is: which half is bigger is not a rule.
-    if (scriptOf(pack) !== 'non-latin' && !MIXED_PACKS.has(code)) continue;
+    if (script === 'latin') continue;
     for (const [k, v] of Object.entries(pack)) {
       if (typeof v !== 'string' || !v) continue;
       if (!LATIN.test(v)) continue;
+      if (names.has(normName(v))) continue;    // a product name is the same words in every language
       if (!isSentence(v)) continue;            // UEFI, BIOS, ORBIT: a token, not a leaked sentence
       // THE VALUE'S OWN SCRIPT, NOT THE PACK'S. "ስለ ORBIT" is an Amharic sentence that names a brand; the
       // Latin letters in it are a name, and the sentence is not English. A leak is a sentence with NO
@@ -106,7 +155,7 @@ export function findings(packs, english, allow) {
       // non-Latin pack looks like.
       if (hasNonLatin(v)) continue;
       // A mixed pack is judged by its words, not by its script: Kurmanji is Latin letters and is not a leak.
-      if (MIXED_PACKS.has(code) && !readsAsEnglish(v, vocab)) continue;
+      if (script === 'mixed' && !readsAsEnglish(v, vocab)) continue;
       if (allow.has(code + '::' + k)) continue; // a loan somebody wrote a reason for
       out.push({ pack: code, key: k, value: v.slice(0, 80) });
     }
@@ -151,7 +200,13 @@ function load(root) {
       for (const k of (Array.isArray(keys) ? keys : [])) allow.add(code + '::' + k);
     }
   } catch (e) { /* an absent allow file is an empty one, and the gate says nothing about loans */ }
-  return { packs, english, allow };
+  const decl = loadDeclarations(root);
+  const productNames = new Set();
+  try {
+    const doc = JSON.parse(readFileSync(join(root, 'tools', 'brand-terms.json'), 'utf8'));
+    for (const n of (doc.names || [])) productNames.add(normName(typeof n === 'string' ? n : n.name));
+  } catch (e) { /* no name list is an empty one: every value is judged as prose, which is the stricter answer */ }
+  return { packs, english, allow, decl, names: productNames };
 }
 
 if (has('self-test')) {
@@ -178,6 +233,17 @@ if (has('self-test')) {
   const allowed = findings({ th: thaiPack }, {}, new Set(['th::c']));
   ok(allowed.length === 0, 'a recorded loan was still refused');
   ok(findings({ en: latinPack }, {}, new Set()).length === 0, 'English itself was refused');
+  /* THE DECLARATION IS CHECKED, NOT TRUSTED: a pack declared Latin that writes Thai is refused, a pack nobody
+     declared is refused, and a mixed entry with no reason is refused. */
+  ok(declarationProblems({ th: thaiPack }, { th: { script: 'non-latin', why: '' } }).length === 0, 'a declaration its bytes support was refused');
+  const dp = declarationProblems({ th: thaiPack }, { th: { script: 'latin', why: '' } });
+  ok(dp.length === 1 && dp[0].says.includes('declared latin'), 'a pack declared Latin while it writes Thai was not refused: ' + JSON.stringify(dp));
+  const dn = declarationProblems({ th: thaiPack }, {});
+  ok(dn.length === 1 && dn[0].problem === 'none', 'a pack with no declared script was judged instead of refused');
+  ok(declarationProblems({ ku: { a: 'Şêwaza pergalê', b: 'وێبگەڕ', c: 'کاتژمێر' } }, { ku: { script: 'mixed', why: '' } }).length === 1, 'a mixed declaration with no reason was accepted');
+  /* A PRODUCT NAME IS NOT A LEAK, and a sentence carrying one still is. */
+  const named = findings({ th: { a: 'ORBIT Browser', b: 'ORBIT Browser is ready for you' } }, {}, new Set(), { decl: { th: { script: 'non-latin' } }, names: new Set([normName('ORBIT Browser')]) });
+  ok(named.length === 1 && named[0].key === 'b', 'a product name was refused, or a sentence carrying one was exempted: ' + JSON.stringify(named));
   const pv = pendingVerdict(['th::c'], { 'th::c': { why: 'waiting on a Thai reader', gone_by: '2099-01-01' } }, '2026-12-26');
   ok(pv.expired.length === 0 && pv.stale.length === 0, 'a pending row inside its day was refused');
   ok(pendingVerdict(['th::c'], { 'th::c': { why: 'waiting on a Thai reader', gone_by: '2026-12-25' } }, '2026-12-26').expired.length === 1, 'a pending row past its day was not refused');
@@ -185,14 +251,36 @@ if (has('self-test')) {
   ok(pendingVerdict([], { 'th::c': { why: 'waiting', gone_by: '2099-01-01' } }, '2026-12-26').stale.length === 1, 'a pending row for a value that is no longer a leak was not refused');
   ok(pendingVerdict(['th::c'], { 'th::c': { why: '', gone_by: '2099-01-01' } }, '2026-12-26').expired.length === 1, 'a pending row with no reason was not refused');
   if (checks.length) { for (const c of checks) console.error('FAIL self-test: ' + c); process.exit(1); }
-  console.log('self-test PASS: a Latin sentence in a non-Latin pack is refused and named; UEFI is not; a recorded loan is not; English is not; a pending row is refused once its day passes, when it carries no reason, and when the value it names is no longer a leak');
+  console.log('self-test PASS: a Latin sentence in a non-Latin pack is refused and named; UEFI is not; a recorded loan is not; English is not; a pending row is refused once its day passes, when it carries no reason, and when the value it names is no longer a leak; a declaration its bytes contradict is refused and so is a pack with none; a mixed entry with no reason is refused; a product name is not a leak and a sentence carrying one still is');
   process.exit(0);
 }
 
 try {
   const root = arg('root', '.');
-  const { packs, english, allow } = load(root);
-  const f = findings(packs, english, allow);
+  const { packs, english, allow, decl, names } = load(root);
+  /* A PACK FILE NOBODY LISTED IS A PACK NOBODY JUDGED. load() reads the packs tools/lang-endonyms.json names, so
+     a lang/*.json added without an endonym is skipped in silence - the same shape as the gate that once answered
+     "0 non-Latin pack(s)" for a directory it had not read. */
+  const listed = new Set(Object.keys(packNames(root)));
+  const unlisted = readdirSync(join(root, 'lang')).filter((n) => n.endsWith('.json') && n !== 'index.json' && !listed.has(n.replace(/\.json$/, '')));
+  if (unlisted.length) {
+    console.error(`COULD-NOT-RUN: lang/ carries ${unlisted.length} pack file(s) tools/lang-endonyms.json does not list (${unlisted.slice(0, 6).join(', ')}${unlisted.length > 6 ? ', ...' : ''}), so nothing read them`);
+    process.exit(3);
+  }
+  /* A DECLARATION IS CHECKED BEFORE IT IS TRUSTED: a pack whose bytes contradict its entry, or a pack with no
+     entry, has not been judged, and a verdict about it would be a guess wearing a pass. */
+  const problems = declarationProblems(packs, decl);
+  const undeclared = problems.filter((x) => x.problem === 'none');
+  if (undeclared.length) {
+    console.error(`COULD-NOT-RUN: ${undeclared.length} pack(s) have no declared script in tools/pack-scripts.json (${undeclared.slice(0, 6).map((x) => x.pack).join(', ')}${undeclared.length > 6 ? ', ...' : ''}), so nothing judged them`);
+    process.exit(3);
+  }
+  for (const x of problems) console.error(`FAIL ${x.pack} declares its script and ${x.says}`);
+  if (problems.length) {
+    console.error(`FAIL: ${problems.length} pack(s) declare a script their own bytes do not support - fix the declaration or the pack, in tools/pack-scripts.json`);
+    process.exit(1);
+  }
+  const f = findings(packs, english, allow, { decl, names });
   if (has('write-baseline')) {
     const doc = {
       why: 'Every value already recorded as a Latin sentence inside a pack that is not Latin, measured when the gate landed on 2026-12-26. This list may only come down: a new leak fails the gate, and a filled one has to be removed here in the same commit that fills it. The gate prints how many recorded values are gone so the number cannot sit above the tree. A token (UEFI, BIOS, ORBIT) is not a leak and a local-language sentence that names a Latin brand is not a leak, so neither is in this list.',

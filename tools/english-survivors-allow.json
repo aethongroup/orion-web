@@ -592,6 +592,36 @@
    "key": "plf_mins_other",
    "token": "min",
    "reason": "Slovak writes the minute abbreviation \"min\" exactly as English does; it is the word the language uses, not an English word left in a translation"
+  },
+  {
+   "lang": "cy",
+   "key": "cat_sys",
+   "token": "System",
+   "reason": "System is this language's own word, spelled the same as the English one: the cell is correct as it stands, not tolerated. It is not an exemption from translating - the answer happens to be the same word."
+  },
+  {
+   "lang": "da",
+   "key": "cat_sys",
+   "token": "System",
+   "reason": "System is this language's own word, spelled the same as the English one: the cell is correct as it stands, not tolerated. It is not an exemption from translating - the answer happens to be the same word."
+  },
+  {
+   "lang": "de",
+   "key": "cat_sys",
+   "token": "System",
+   "reason": "System is this language's own word, spelled the same as the English one: the cell is correct as it stands, not tolerated. It is not an exemption from translating - the answer happens to be the same word."
+  },
+  {
+   "lang": "no",
+   "key": "cat_sys",
+   "token": "System",
+   "reason": "System is this language's own word, spelled the same as the English one: the cell is correct as it stands, not tolerated. It is not an exemption from translating - the answer happens to be the same word."
+  },
+  {
+   "lang": "sv",
+   "key": "cat_sys",
+   "token": "System",
+   "reason": "System is this language's own word, spelled the same as the English one: the cell is correct as it stands, not tolerated. It is not an exemption from translating - the answer happens to be the same word."
   }
  ]
 }

@@ -811,7 +811,16 @@ if (!GRID_ONLY && missing.length) {
   console.error('check-walls: INCOMPLETE - never reached wall ' + missing.join(', '));
   process.exit(1);
 }
-console.log(`check-walls: ok (${report.checks} wallpaper resolutions across ${WALLS.length} walls, ${report.contrast.length} contrast passes, ` +
+/* A PASS IS NEVER PRINTED FOR WALLS THIS RUN DID NOT OPEN. Measured 2026-12-28: the cheap form grades one
+   wall's contrast (208) and printed the same "check-walls: ok" as a full sweep, so a lane reading the line
+   reported the walls as passing while twenty-nine directions had not been looked at. The count of what was
+   graded is now in the sentence, and the word "ok" is reserved for a run that graded every wall - a subset
+   says PASSED THE WALLS IT GRADED and names how many that is, so no reader can mistake it for the surface. */
+const contrastWalls = new Set(report.contrast.map((c) => c.wall)).size;
+const fullSweep = CONTRAST === 'all' && contrastWalls >= WALLS.length;
+console.log(`check-walls: ${fullSweep ? 'ok' : 'PASSED THE WALLS IT GRADED, NOT THE SURFACE'} ` +
+  `(${report.checks} wallpaper resolutions across ${WALLS.length} walls, ${report.contrast.length} contrast passes on ` +
+  `${contrastWalls} of ${WALLS.length} wall(s)${fullSweep ? '' : ' - --contrast=all grades every one, and this run did not'}, ` +
   `${report.known.length} known label${report.known.length === 1 ? '' : 's'} pending a look decision, ` +
   `${report.contrast.length} passes at ${new Set(report.contrast.map((c) => c.width)).size} widths: ` +
   `${[...new Set(report.contrast.map((c) => c.width))].sort((a, b) => a - b).join('/')})`);

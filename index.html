@@ -2355,14 +2355,16 @@ html.light .homegrid .hg span{box-shadow:none}
    white on a mid-grey plate: measured 2026-12-28 with tools/check-launcher-contrast.mjs (which samples the
    surface behind the glyph), white on rgba(10,12,20,.42) over a pale wall measured 3.5-4.5:1 on 47 of 180
    labels. Dark ink on a white plate measures 13:1 or better. The dark theme is untouched: 8.44:1 or better
-   on every look.
-   THE 53-OF-180 / 1.06:1 FIGURE THIS COMMENT CARRIED WAS WRONG and is replaced here: it came from the
-   pre-0004 sampler, which measured the wallpaper at the tile corner rather than the plate behind the
-   glyph. The rule it justified is still the right rule - 47 of 180 between 3.5:1 and 4.5:1 is white ink
-   on a mid-grey plate, which is why this stays. */
+   on every look. (The 53-of-180 / 1.06:1 figure this comment carried before 2026-12-28 came from the
+   pre-0004 sampler, which measured the wallpaper at the tile corner rather than the plate behind the glyph.) */
 html.light .homegrid .hg span{color:var(--tx)!important;text-shadow:0 1px 0 rgba(255,255,255,.6)!important;
-  /* the plate goes light with the ink, which is what the pair needs: dark ink over the old 42%-dark plate
-     measured 4.29:1 on the two labels that landed on the palest part of a wall (look 11 light, 2026-12-28). */
+  /* AND THE OUTLINE FOLLOWS THE PLATE, NOT THE PER-LABEL DECISION. The per-label ink system draws its 1px
+     outline in the opposite ink, so a label it decided to render white carried a BLACK outline: on the dark
+     ink this rule forces over a white plate that is a dark ring round dark glyphs, and wall 411 @360 light
+     measured 1.57:1 on the one label it happened to (2026-12-28). Dropping the outline entirely was worse -
+     1.76:1 on two labels, because the gate's rule carries a label either by its fill against the surface or
+     by its outline against it. The outline is white here, which is the plate's own colour. */
+  -webkit-text-stroke:1px rgba(255,255,255,.9)!important;paint-order:stroke!important;
   background:rgba(255,255,255,.74)!important}
 .homegrid[data-inkpending] .hg span{visibility:hidden}
 /* look 2's top bar is a dark glass pill; over a light wallpaper it read as a grey slab and its

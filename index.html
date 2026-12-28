@@ -7282,6 +7282,11 @@ function _relangNow(){
     setTimeout(function(){_rlState.on=false},3200);
     if(typeof SF!=='undefined'&&SF&&SF.mode!=='pill'){SF.detail=null;renderBody()}
     if($('#shelf')){closeShelf();setTimeout(openShelf,260)}
+    /* The language picker is a surface too, and it was the one the switch left in the old language:
+       measured after pressing Arabic, the bar read Arabic and rtl while the dialog still said
+       "Language / Close / Search languages". It is rebuilt here for the same reason the shelf is -
+       its rows, its counts and its search field are drawn by the same t() the rest of the page uses. */
+    if(document.getElementById('lngpick')){try{openLangPicker()}catch(e){}}
     /* the launcher's palette is built once when it opens: an open one keeps its old words
        through a switch unless it is drawn again. Reopening it is the same thing the shelf
        does, and it keeps its search field empty rather than half-translated. */

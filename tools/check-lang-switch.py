@@ -46,8 +46,11 @@ READY = ("(function(){try{return typeof S!=='undefined'&&!!S&&!!document.getElem
 # nodes the switch does not own left out by name.
 SIG = r"""
 (function(){
-  var SKIP=['#tclk','#wc','#wd','#tbat','#tnet','.toast','#lngpick','#daHost','#datumAccountBtn',
-            '#tupd','.wg','#surf','#boot','#orionopen','#orionopen-static','.st3ctl','#lngq'];
+  /* The picker is NOT skipped any more. It was, and the exclusion was a hole: the dialog kept its
+     English words through a switch to Arabic while everything behind it changed, and the gate that
+     exists to catch exactly that had been told not to look at it. */
+  var SKIP=['#tclk','#wc','#wd','#tbat','#tnet','.toast','#daHost','#datumAccountBtn',
+            '#tupd','.wg','#surf','#boot','#orionopen','#orionopen-static','.st3ctl'];
   /* USER DATA IS NOT A LABEL, and a gate that treats it as one fails on the person's own files.
      The note widget's row is a button whose text is the note's FILE NAME (data-n). The desk seeds
      'Ideas.txt' in the language of the first boot, and an Arabic first boot also seeds 'أفكار.txt',
@@ -124,8 +127,10 @@ OPEN_SURFACE = ("(function(){var m=[];try{if(!WINS.find(function(x){return x.app
                 "try{if(WINS.find(function(x){return x.app==='browse'&&x.el&&x.el.isConnected}))have.push('browse')}catch(e){}"
                 "try{if(document.getElementById('launcher'))have.push('launcher')}catch(e){}"
                 "return (have.length===3?'opened':'missing '+(['settings','browse','launcher'].filter(function(k){return have.indexOf(k)<0}).join(',')))+(m.length?' errs:'+m.join(';'):'')})()")
-CLOSE_PICKER = "(function(){var p=document.getElementById('lngpick');if(p)p.remove();" \
-               "document.querySelectorAll('.toast').forEach(function(t){t.remove()});return 1})()"
+# The picker stays open for the signature now that its words are compared: a dialog that keeps the
+# old language is a surface, and removing it before the read is how it stayed invisible.
+OPEN_PICKER = ("(function(){try{if(!document.getElementById('lngpick')&&typeof openLangPicker==='function')openLangPicker()}"
+               "catch(e){};document.querySelectorAll('.toast').forEach(function(t){t.remove()});return 1})()")
 
 
 def free_port():
@@ -160,7 +165,7 @@ def signature(c):
     only state in which comparing two pages means anything. A page that never settles is not
     measured rather than passed.
     """
-    c.js(CLOSE_PICKER)
+    c.js(OPEN_PICKER)
     settle(c, 0.4)
     prev = None
     for _ in range(15):

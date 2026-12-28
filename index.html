@@ -6214,7 +6214,11 @@ function renderNotes(w){
  const stat=k=>{sts.textContent=t(k)+' · '+cnt(ta.value.length,'n_chars')};stat('n_saved');
  const doSave=()=>{if(!st.path||ro)return;st.text=ta.value;writeFile(st.path,ta.value);save();stat('n_saved');try{orionDirty(false)}catch(e){}};
  let tm=0;ta.oninput=()=>{st.text=ta.value;stat('n_unsaved');try{orionDirty(true)}catch(e){}clearTimeout(tm);tm=setTimeout(()=>{stat('n_saving');doSave()},700)};
- ta.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();doSave()}};
+ /* THE SHORTCUT IS THE KEY, NOT THE LETTER THE LAYOUT MAKES OF IT. On an Arabic layout Ctrl+S arrives as
+   Ctrl+س with code KeyS, and this compared e.key, so save was the one command a keyboard could not reach
+   on the layout the app is mostly used in. Measured on the live site before this change: Ctrl+s was
+   handled and Ctrl+س was not. e.code is the physical key and is the same in every layout. */
+ ta.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyS'){e.preventDefault();doSave()}};
  $('#ns',b).onclick=()=>{doSave();toast(t('saved_toast'))};
  w.onClose=()=>{clearTimeout(tm);if(st.path&&!ro&&node(st.path)&&ta.isConnected&&node(st.path).d!==ta.value)writeFile(st.path,ta.value),save()};
  const ro2=new ResizeObserver(()=>ed.classList.toggle('compact',b.clientWidth<480));ro2.observe(b);w.clean.push(()=>ro2.disconnect());
@@ -6844,7 +6848,7 @@ function surfKey(e){
 function hilite(){document.querySelectorAll('#sbody .res').forEach((r,i)=>r.classList.toggle('sel',i===SF.sel));const r=document.querySelectorAll('#sbody .res')[SF.sel];if(r)r.scrollIntoView({block:'nearest'})}
 /* the top bar's empty middle looked like a search field and answered nothing: it opens the launcher, which is the search it looks like */
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest||!t.closest('#tbar'))return;if(t.closest('button,a,input,textarea,select,.task,.pin,.pins,.tray'))return;try{toggleLauncher()}catch(x){}});
-document.addEventListener('keydown',e=>{if(!loggedIn)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd('')}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='l'){e.preventDefault();openLucid()}});
+PLACEHOLDER2
 /* ---------- entities ---------- */
 const iconEnt={file:'doc',folder:'folder',note:'notes',img:'img'};
 function entIcon(e){if(e.mark)return '<span class="eic">'+markImg(e.mark)+'</span>';if(e.app)return '<span class="eic">'+appIcon(e.app)+'</span>';return '<span class="eic g">'+svg(e.ic||'doc',20,1.7)+'</span>'}

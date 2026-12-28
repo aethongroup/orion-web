@@ -110,10 +110,20 @@ ROW_CHECK = r"""
 })()
 """
 
-OPEN_SURFACE = ("(function(){try{openSettings(null)}catch(e){}\n"
-                " try{openApp('browse')}catch(e){}\n"
-                " try{openLauncher(1)}catch(e){}\n"
-                " return 'opened'})()")
+# The same three surfaces on both sides of the comparison, and idempotent: the first version
+# called openLauncher every time, so a side where the launcher had already been closed by the
+# switch came out with the launcher's strings missing while the fresh load had them - a mismatch
+# that read as a repaint defect and was the probe's own state. Each surface is opened only when it
+# is not already there, and the result says which ones are missing, so a surface that never opened
+# fails the run instead of quietly comparing two different pages.
+OPEN_SURFACE = ("(function(){var m=[];try{if(!WINS.find(function(x){return x.app==='set'&&x.el&&x.el.isConnected}))openSettings(null)}catch(e){m.push('settings:'+e.message)}"
+                "try{if(!WINS.find(function(x){return x.app==='browse'&&x.el&&x.el.isConnected}))openApp('browse')}catch(e){m.push('browse:'+e.message)}"
+                "try{if(!document.getElementById('launcher'))openLauncher(1)}catch(e){m.push('launcher:'+e.message)}"
+                "var have=[];"
+                "try{if(WINS.find(function(x){return x.app==='set'&&x.el&&x.el.isConnected}))have.push('settings')}catch(e){}"
+                "try{if(WINS.find(function(x){return x.app==='browse'&&x.el&&x.el.isConnected}))have.push('browse')}catch(e){}"
+                "try{if(document.getElementById('launcher'))have.push('launcher')}catch(e){}"
+                "return (have.length===3?'opened':'missing '+(['settings','browse','launcher'].filter(function(k){return have.indexOf(k)<0}).join(',')))+(m.length?' errs:'+m.join(';'):'')})()")
 CLOSE_PICKER = "(function(){var p=document.getElementById('lngpick');if(p)p.remove();" \
                "document.querySelectorAll('.toast').forEach(function(t){t.remove()});return 1})()"
 
@@ -141,12 +151,46 @@ def settle(c, seconds=1.6):
 
 
 def signature(c):
+    """The page's strings, once the page has stopped changing.
+
+    A single read measured whatever had been built by then. The launcher fills itself from the
+    program registry after the desktop draws, so a fresh load read a second early compared as
+    "missing" the tiles the repainted page already had - two of three runs failed on the same tree
+    for that reason alone. The signature is now read until two reads in a row agree, which is the
+    only state in which comparing two pages means anything. A page that never settles is not
+    measured rather than passed.
+    """
     c.js(CLOSE_PICKER)
     settle(c, 0.4)
-    got = c.js(SIG)
-    if not isinstance(got, list):
-        return None
-    return got
+    prev = None
+    for _ in range(15):
+        got = c.js(SIG)
+        if not isinstance(got, list):
+            return None
+        if prev is not None and got == prev:
+            return got
+        prev = got
+        time.sleep(0.4)
+    return None
+
+
+def open_surface(c, tries=3):
+    """Put the page in the state both sides are compared in, and say so when it will not.
+
+    Two runs of this gate disagreed on the same tree: one compared 176 strings and failed, the
+    next compared 215 and passed. The difference was the launcher - the first side had it open
+    and the second did not - so the comparison was between two different pages. This returns
+    True only when all three surfaces are on screen.
+    """
+    for _ in range(tries):
+        got = c.js(OPEN_SURFACE)
+        settle(c, 0.8)
+        if got == 'opened':
+            return True
+        last = got
+    print('check-lang-switch UNMEASURED: the surfaces the comparison needs would not open (%s), '
+          'so the two sides are not the same page and nothing was compared' % last)
+    return False
 
 
 def main():
@@ -175,8 +219,8 @@ def main():
             print('check-lang-switch UNMEASURED: the page never became a page (no S, no #wins, no '
                   'bar) within 15s of load, so nothing was measured')
             return 3
-        c.js(OPEN_SURFACE)
-        settle(c, 1.6)
+        if not open_surface(c):
+            return 3
         # The picker's rows, before the switch, in English: the number each row shows against the
         # number the file says it should show. The picker has to be open for its rows to exist, and
         # the first version of this read them before opening it and compared nothing (0 rows) - a
@@ -217,6 +261,8 @@ def main():
             return 1
         if a.shots:
             c.shot(os.path.join(a.shots, 'lang-switch-after.png'))
+        if not open_surface(c):
+            return 3
         after = signature(c)
 
         # ---- the ground truth: the same language, loaded fresh ----
@@ -224,8 +270,8 @@ def main():
         if not ready(c):
             print('check-lang-switch UNMEASURED: the fresh Arabic load never became a page')
             return 3
-        c.js(OPEN_SURFACE)
-        settle(c, 1.6)
+        if not open_surface(c):
+            return 3
         truth = signature(c)
         if truth is None:
             print('check-lang-switch UNMEASURED: the page answered no signature after a fresh load')

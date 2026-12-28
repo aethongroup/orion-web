@@ -622,6 +622,24 @@
    "key": "cat_sys",
    "token": "System",
    "reason": "System is this language's own word, spelled the same as the English one: the cell is correct as it stands, not tolerated. It is not an exemption from translating - the answer happens to be the same word."
+  },
+  {
+   "lang": "fr",
+   "key": "cat_cap",
+   "token": "Capture",
+   "reason": "Capture is the French noun for this, spelled the same as English: the cell is the French word, not an English leftover."
+  },
+  {
+   "lang": "fr",
+   "key": "cat_perf",
+   "token": "Performance",
+   "reason": "Performance is the French noun for this, spelled the same as English: the cell is the French word."
+  },
+  {
+   "lang": "fr",
+   "key": "cat_notif",
+   "token": "focus",
+   "reason": "Judgment, not a fact: French UI copy uses the anglicism focus for this, and a French reviewer could prefer concentration. Recorded as a judgment so it can be overruled with a translation."
   }
  ]
 }

@@ -1,0 +1,43 @@
+name: Every key English ships is carried, or recorded as a gap
+# THE HOLE THIS CLOSES, measured 2026-12-28. English grew fourteen keys for the language-install surface and no
+# pack carried any of them. check-tree caught it - at deploy time, after the tree had been pushed, and the ship
+# step then said PUSHED, NOT SHIPPED. The drawn-key side of the same question is already checked at commit:
+# tools/check-asked-for-keys.mjs proves the committed drawn-key list matches the shell. The pack side was only
+# checked at ship, so a key could land in English alone and nothing refused it until the deploy ran.
+#
+# So this runs the same gate on every push and every pull request. It is the same check-tree the deploy runs, not
+# a second imitation of it: a rule written to imitate a gate is not the gate, and two programs that disagree about
+# a count is how a lane ends up fixing the wrong one.
+#
+# It is deliberately cheap - one node process, no build, no deploy credentials - so it cannot be the job somebody
+# disables to get a push through.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lang-pack-coverage-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check-tree:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # check-tree reads the tree it is given and exits 3 when it could not look; a could-not-look is not a pass,
+      # so the step fails on anything but 0 and prints the gate's own line either way.
+      - name: check-tree
+        run: |
+          set -o pipefail
+          node tools/check-tree.mjs 2>&1 | tee check-tree.log
+      - name: keep the gate's own words
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-tree-log
+          path: check-tree.log
+          if-no-files-found: ignore

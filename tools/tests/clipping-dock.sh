@@ -20,6 +20,14 @@ echo "SELFTEST: case 1 - the tree as committed, $SIZE, must be green"
 python3 "$GATE" --dir "$TMP" --sizes "$SIZE" >"$TMP/clean.log" 2>&1
 clean_rc=$?
 tail -3 "$TMP/clean.log" | sed 's/^/SELFTEST:   /'
+# COULD NOT LOOK IS NOT A VERDICT ABOUT THE TREE. On 2026-12-28 this selftest ran on a runner where the browser
+# never came up, and it printed "the unmodified tree is red" - the product's layout reported broken because the
+# instrument was blind. A missing browser exits 3 and says so by name; only a gate that looked and found the tree
+# clipped may call the tree red.
+if [ $clean_rc -eq 3 ] || grep -q 'chrome did not come up' "$TMP/clean.log"; then
+  echo "SELFTEST: CANNOT MEASURE exit 3 - the browser did not come up, so this run cannot say whether the tree is clipped. Nothing about the tree was measured."
+  exit 3
+fi
 if [ $clean_rc -ne 0 ]; then
   echo "SELFTEST: FAIL the unmodified tree is red, so a red below would prove nothing"
   exit 1
@@ -44,6 +52,10 @@ planted_rc=$?
 grep -c 'hangs off the left edge' "$TMP/planted.log" | sed 's/^/SELFTEST: left-edge violations reported: /'
 grep 'hangs off the left edge' "$TMP/planted.log" | head -2 | sed 's/^/SELFTEST:   /'
 tail -1 "$TMP/planted.log" | sed 's/^/SELFTEST:   /'
+if [ $planted_rc -eq 3 ] || grep -q 'chrome did not come up' "$TMP/planted.log"; then
+  echo "SELFTEST: CANNOT MEASURE exit 3 - the browser did not come up for the planted case either, so this run proves nothing about the gate."
+  exit 3
+fi
 if [ $planted_rc -ne 1 ]; then
   echo "SELFTEST: FAIL the gate did not go red on a dock that hangs off the left edge (exit $planted_rc)"
   exit 1

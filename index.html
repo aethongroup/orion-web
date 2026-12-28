@@ -13579,7 +13579,14 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
       column is one: the row gives way until every tile clears the dock, rather than growing sideways. */
    var n=tiles.length, cols=1, rows=n;
    var fitRow=Math.floor((boxH-padTop)/Math.max(1,n));
-   if(fitRow>0)rowH=Math.max(44,Math.min(rowH,fitRow));
+   /* THE ROW IS AS TALL AS ITS TILE, AND THE GRID SCROLLS INSTEAD OF SQUEEZING. The floor here was 44px,
+      so a nine-tile column in a 574px box got 63px rows and the mark shrank to 12px to fit one
+      (--hg-ico = min(40, rowH-51)): measured at 1280x740 the tile was 86x63 with a 12x12 icon while the
+      same tile at 360 and 1920 was 86x100 with a 40x40 one. A tile that holds a 40px mark and a label
+      needs its 100px, so the row keeps that floor and the tiles that do not fit are scrolled to rather
+      than shrunk - the box already falls back to the stylesheet's height when the rows overflow, which
+      is the scroll this needs. */
+   if(fitRow>0)rowH=Math.max(100,Math.min(rowH,fitRow));
    /* important, because the column rule in the stylesheet sets one column with !important and an inline
       declaration loses to it: without this the items were placed into an implicit 1314px second column
       while the explicit grid stayed 86px wide (measured 2026-12-22). */

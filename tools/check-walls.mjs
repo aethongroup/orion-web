@@ -338,6 +338,24 @@ async function measureLabels(img, labels) {
       }
     }
     if (F.length < 20) continue;
+    /* A PIXEL THAT IS A BLEND OF THE INK AND THE OUTLINE IS THE GLYPH'S OWN EDGE, NOT THE SURFACE BEHIND IT.
+       blendTol only drops pixels within 45 of the ink, so the half-way pixels of a glyph - about
+       rgb(119,123,139) for dark ink with a white outline - were counted as wallpaper and graded against the
+       ink: that returns 4.27:1 for any label with a strong outline, whatever it is drawn on, and it is the
+       number wall 201 @732 light reported while the frame showed the label plainly legible on a white plate.
+       Every pixel on the straight line between the ink and the outline colour is dropped as an edge. A band
+       behind the label that is genuinely darker or paler is off that line and still counts. */
+    if (O.length && L.sw > 0) {
+      const d = [L.s[0] - L.c[0], L.s[1] - L.c[1], L.s[2] - L.c[2]];
+      const dd = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+      if (dd) for (let i = O.length - 1; i >= 0; i--) {
+        const q = px(img, O[i][0], O[i][1]);
+        const t = ((q[0] - L.c[0]) * d[0] + (q[1] - L.c[1]) * d[1] + (q[2] - L.c[2]) * d[2]) / dd;
+        if (t <= 0.04 || t >= 0.96) continue;
+        const e0 = L.c[0] + t * d[0] - q[0], e1 = L.c[1] + t * d[1] - q[1], e2 = L.c[2] + t * d[2] - q[2];
+        if (Math.abs(e0) < 14 && Math.abs(e1) < 14 && Math.abs(e2) < 14) O.splice(i, 1);
+      }
+    }
     const inBox = (x, y) => x >= ax && y >= ay && x <= bx && y <= by;
     // the stroke that survived the outline: a fill pixel is part of a stroke when a 4-neighbour is fill too
     const fset = new Set(F.map(([x, y]) => y * 100000 + x));

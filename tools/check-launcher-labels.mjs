@@ -22,6 +22,13 @@ import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 const dir=process.argv[2];
+/* A missing shell directory used to be served as 404 for every file, so the page never booted, every look
+ * read back null, and the check printed COULD-NOT-RUN - a harness asking a question the page could not
+ * hear. Refuse before the browser starts instead. */
+if(!dir||!(()=>{try{return readFileSync(join(dir,"index.html")).length>0}catch{return false}})()){
+ console.error("COULD-NOT-MEASURE: no shell directory. Pass the directory that holds index.html, e.g.");
+ console.error("  node tools/check-launcher-labels.mjs .");
+ console.error("This is not a pass."); process.exit(3); }
 const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".png":"image/png",".svg":"image/svg+xml",".woff2":"font/woff2",".jpg":"image/jpeg",".webp":"image/webp",".ico":"image/x-icon"};
 const srv=createServer((q,r)=>{const rel=decodeURIComponent(q.url.split("?")[0]).replace(/^\/+/,"")||"index.html";
  try{const b=readFileSync(join(dir,rel));r.writeHead(200,{"content-type":types[extname(rel)]||"application/octet-stream"});r.end(b)}catch(e){r.writeHead(404);r.end("no")}});

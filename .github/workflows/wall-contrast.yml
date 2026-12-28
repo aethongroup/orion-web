@@ -75,10 +75,16 @@ jobs:
           # JSON parses and says so; otherwise nothing was measured, whatever the exit code was.
           case "$rc" in
             0) echo "WALLS: every launcher label reaches 4.5:1 against the pixels behind it, in both themes at both widths" ;;
-            1) if node -e 'JSON.parse(require("fs").readFileSync("/tmp/walls.json","utf8"))' 2>/dev/null; then
+            1) # THE GATE WRITES ITS FAILURES TO STDERR AND EXITS 1 WITHOUT A VERDICT DOCUMENT, so the document
+               # alone cannot tell a measured failure from a crash - measured 2026-12-28, when three width jobs
+               # reddened with a real list of labels below 4.5:1 and this step called all three
+               # COULD-NOT-MEASURE because /tmp/walls.json was absent. The gate's own "check-walls FAILED:"
+               # block, on stderr, is the evidence that it measured; without that block and without a
+               # document, nothing was measured.
+               if node -e 'JSON.parse(require("fs").readFileSync("/tmp/walls.json","utf8"))' 2>/dev/null                   || grep -q '^check-walls FAILED:' /tmp/walls.err 2>/dev/null; then
                  echo "WALLS FAILED: a label is below 4.5:1 and is named above. The fix is the wallpaper, not the baseline."
                else
-                 echo "COULD-NOT-MEASURE: check-walls exited 1 and left no verdict document, which is how this gate crashes - nothing was measured and nothing here says the walls pass."
+                 echo "COULD-NOT-MEASURE: check-walls exited 1 with no verdict document and no 'check-walls FAILED:' block, which is how this gate crashes - nothing was measured and nothing here says the walls pass."
                  rc=3
                fi ;;
             2) echo "COULD-NOT-MEASURE: the gate refused a flag this workflow passed, so it measured nothing."; rc=3 ;;

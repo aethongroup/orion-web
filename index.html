@@ -2350,6 +2350,16 @@ html:not(.light) .homegrid .hg span{background:rgba(6,8,14,.66);padding:3px 9px;
    fights the measurement - on 411 at 360 the label was given a dark plate and this rule kept the ink
    black, which measured 1.00:1. The ink is the label's decision in both themes. */
 html.light .homegrid .hg span{box-shadow:none}
+/* THE LIGHT THEME'S INK, FOR EVERY LOOK. The plate rule above sets white ink for all three selectors, and
+   six of the ten system looks carry no light-theme ink rule of their own, so in the day state they drew
+   white on a near-white plate: measured 2026-12-28 with tools/check-launcher-contrast.mjs, 53 of 180
+   labels under 4.5:1, worst 1.06:1 (white on rgb(248,248,249)) in looks 11, 12, 14, 15, 16 and 21. In the
+   light theme the ink follows the theme now, which is what the look's own --tx is for. The dark theme is
+   untouched: it measured 8.44:1 or better on every look. */
+html.light .homegrid .hg span{color:var(--tx)!important;text-shadow:0 1px 0 rgba(255,255,255,.6)!important;
+  /* the plate goes light with the ink, which is what the pair needs: dark ink over the old 42%-dark plate
+     measured 4.29:1 on the two labels that landed on the palest part of a wall (look 11 light, 2026-12-28). */
+  background:rgba(255,255,255,.74)!important}
 .homegrid[data-inkpending] .hg span{visibility:hidden}
 /* look 2's top bar is a dark glass pill; over a light wallpaper it read as a grey slab and its
    title text (--tx2, dark in light theme) disappeared into it. Same pill, light fill, in light theme. */

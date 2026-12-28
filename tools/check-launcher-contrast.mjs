@@ -119,9 +119,19 @@ const PROBE = String.raw`(function(){
     var ink = parse(cs.color); if (!ink) return;
     ink.a = ink.a * (isNaN(op) ? 1 : op);
     var r = t.getBoundingClientRect();
-    /* a point inside the tile and away from the glyphs: the tile's own top-left corner, 5px in */
+    /* THE GROUND IS THE SURFACE BEHIND THE GLYPH, NOT THE WALLPAPER. This used to sample the tile's own
+       top-left corner, 5px in - which is the wallpaper beside the icon, a surface no glyph sits on. A
+       label that carries its own plate was therefore graded against the picture behind the tile: look 11
+       in the day state measured 4.29:1 for dark ink on the pale wall while the same ink sat on a white
+       plate at 13:1. The sample points are inside the label's own box, at its padded left and right
+       edges and its top and bottom centre, where the plate is and no glyph is. */
+    var sr = s.getBoundingClientRect();
     var pt = { x: Math.round(r.left + 5), y: Math.round(r.top + 5) };
-    out.push({ n: s.textContent, pt: pt, ink: { r: ink.r, g: ink.g, b: ink.b, a: ink.a } });
+    var pts = [{ x: Math.round(sr.left + 3), y: Math.round(sr.top + sr.height / 2) },
+               { x: Math.round(sr.right - 4), y: Math.round(sr.top + sr.height / 2) },
+               { x: Math.round(sr.left + sr.width / 2), y: Math.round(sr.top + 2) },
+               { x: Math.round(sr.left + sr.width / 2), y: Math.round(sr.bottom - 3) }];
+    out.push({ n: s.textContent, pt: pt, pts: pts, ink: { r: ink.r, g: ink.g, b: ink.b, a: ink.a } });
   });
   return JSON.stringify({ tiles: out.length, labels: out });
 })()`;
@@ -148,8 +158,16 @@ for (const look of LOOKS) for (const theme of ["dark", "light"]) {
   const res = JSON.parse(raw), png = readPNG(Buffer.from(shot.data, "base64"));
   checked++;
   const bad = [];
+  const groundOf = l => {
+    const pts = (l.pts && l.pts.length ? l.pts : [l.pt]).filter(p => p.x >= 0 && p.y >= 0 && p.x < png.w && p.y < png.h);
+    if (!pts.length) return null;
+    const cs = pts.map(p => png.px(p.x, p.y));
+    return { r: Math.round(cs.reduce((a, c) => a + c.r, 0) / cs.length),
+             g: Math.round(cs.reduce((a, c) => a + c.g, 0) / cs.length),
+             b: Math.round(cs.reduce((a, c) => a + c.b, 0) / cs.length) };
+  };
   for (const l of res.labels){
-    let g; try { g = png.px(Math.min(l.pt.x, png.w - 1), Math.min(l.pt.y, png.h - 1)); } catch { continue; }
+    let g; try { g = groundOf(l); if (!g) continue; } catch { continue; }
     const a = l.ink.a;
     const inkOn = { r: l.ink.r * a + g.r * (1 - a), g: l.ink.g * a + g.g * (1 - a), b: l.ink.b * a + g.b * (1 - a) };
     const L1 = lum(inkOn), L2 = lum(g);
@@ -159,7 +177,7 @@ for (const look of LOOKS) for (const theme of ["dark", "light"]) {
   }
   let worst = null;
   for (const l of res.labels){
-    const g = png.px(Math.min(l.pt.x, png.w - 1), Math.min(l.pt.y, png.h - 1));
+    const g = groundOf(l); if (!g) continue;
     const a = l.ink.a;
     const inkOn = { r: l.ink.r * a + g.r * (1 - a), g: l.ink.g * a + g.g * (1 - a), b: l.ink.b * a + g.b * (1 - a) };
     const L1 = lum(inkOn), L2 = lum(g);

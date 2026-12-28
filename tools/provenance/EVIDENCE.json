@@ -16,6 +16,11 @@
    "sha256": "6f5388205bc1a89018b46e00b2e672058a0ea4a28c76794ce7aea95d5a08e991",
    "what": "the cells the store and i18n-fill-record.json disagree about: both claims per cell, and the value the pack carries. It records the disagreement and asserts no provenance.",
    "contested": true
+  },
+  "lang-install-cells": {
+   "path": "tools/provenance/evidence/lang-install-cells.json",
+   "sha256": "822af03e0a4c3af7da92737e3b5a9e41827853664b3feaf49088019deb856513",
+   "what": "the nine strings the language-install surface added to en and ar, with their values"
   }
  }
 }

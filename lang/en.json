@@ -1274,5 +1274,14 @@
  "ab_boot_uefi": "UEFI",
  "ab_boot_legacy": "Legacy BIOS",
  "ab_boot_host": "read from the firmware by the system",
- "lng_prov_agent": "Written by an assistant · {n} not read by a person"
+ "lng_prov_agent": "Written by an assistant · {n} not read by a person",
+ "lng_install": "Install",
+ "lng_installing": "Installing…",
+ "lng_installed": "Installed",
+ "lng_remove": "Remove",
+ "lng_install_fail": "Could not install that language",
+ "lng_remove_fail": "Could not remove that language",
+ "lng_installed_toast": "{l} is installed on this device",
+ "lng_installed_n": "{n} of {m} installed",
+ "lng_builtin": "Built in"
 }

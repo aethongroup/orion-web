@@ -10106,6 +10106,26 @@ setTimeout(()=>{
    '.lngrow .ln4{grid-column:1;color:var(--tx2);font-size:.72em;opacity:.9}'+
    '.lngrow .ln5{grid-column:1;color:var(--tx2);font-size:.72em;opacity:.9}'+
    '.lngrow.part .ln3{color:var(--warn)}'+
+   /* A row is a language and its state side by side: the row picks the language, the button installs
+      it. 56px rows and a 44px button are the thumb sizes, and at 390 the sheet takes the whole screen
+      instead of a 560px box rather than shrinking the targets to fit. */
+   '.lngline{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}'+
+   /* The coverage line sits under the language instead of in a column beside it: beside it, it shared
+      the width with the install button and wrapped to two lines in a 170px gutter. */
+   '.lngline .lngrow{grid-template-columns:1fr auto;align-content:center;gap:2px 8px;padding:9px 14px}'+
+   '.lngline .lngrow .ln1{grid-column:1;grid-row:1}'+
+   '.lngline .lngrow .ln2{grid-column:2;grid-row:1;align-self:center}'+
+   '.lngline .lngrow .ln3{grid-column:1 / span 2;grid-row:2;text-align:start;max-width:none;line-height:1.35}'+
+   '.lngline .lngrow .ln5{grid-column:1 / span 2;grid-row:3}'+
+   '.lngline .lngrow{border-bottom:0;flex:1 1 auto;min-height:56px}'+
+   '.lngline.on{background:rgba(var(--acRGB),.10)}'+
+   '.lngbtn{width:104px;min-width:104px;min-height:44px;margin:6px 10px;align-self:center;border:1px solid var(--line);border-radius:10px;background:var(--glass2);color:var(--tx);font:inherit;font-size:.82em;cursor:pointer;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+   '.lngbtn:hover,.lngbtn:focus-visible{border-color:rgba(var(--acRGB),.7)}'+
+   '.lngbtn[disabled]{opacity:.6;cursor:default}'+
+   '.lngst{display:flex;align-items:center;gap:8px;padding-inline-end:10px;color:var(--tx2);font-size:.78em;white-space:nowrap}'+
+   '.lngok{color:var(--tx2)}'+
+   '@media (max-width:700px){.lngbox{width:100%;max-height:100%;height:100%;border-radius:0}'+
+   '.lngline .lngrow{min-height:64px}.lngbtn{width:116px;min-width:116px;min-height:48px;margin-inline:8px}}'+
    '.lngrow.part .ln1:after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warn);margin-inline-start:6px;vertical-align:middle}'+
    /* the warning amber is a dark-surface colour: on the light picker it measured 1.76:1, so the
       light theme takes a deeper amber for the same meaning (6.6:1 on the light glass) */
@@ -11111,31 +11131,56 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
     var codes=langCodes().sort(function(a,b){return langNative(a).localeCompare(langNative(b))});
     var full=0,part=0;
     codes.forEach(function(c){var st=langStats(c)||{};(st.pending?part++:full++)});
-    var sum=tn('lng_total2',{n:codes.length,f:full,p:part});
+    var sum=tn('lng_total2',{n:codes.length,f:full,p:part})+' · '+tn('lng_installed_n',{n:numF(langInstalledCount()),m:numF(codes.length)});
     var o=document.createElement('div');o.id='lngpick';o.className='lngov';o.setAttribute('role','dialog');
     o.setAttribute('aria-label',t('lng_title'));
     o.innerHTML='<div class="lngbox glass">'+
       '<div class="lngh"><b>'+esc(t('lng_title'))+'</b>'+
       '<button class="btn sm" id="lngx">'+esc(t('lng_close'))+'</button></div>'+
-      '<div class="lngsum">'+esc(sum)+'</div>'+
+      '<div class="lngsum" id="lngsum">'+esc(sum)+'</div>'+
       '<div class="lngs"><input id="lngq" type="search" placeholder="'+esc(t('lng_search'))+'"></div>'+
       '<div class="lngl" id="lngl"></div></div>';
     document.body.appendChild(o);
     function paint(q){
       q=(q||'').toLowerCase();
+      /* The summary counts what is installed, and an install happens while this sheet is open: a
+         summary computed once at open would still say 0 after the first pack landed. */
+      var sm=o.querySelector('#lngsum');
+      if(sm)sm.textContent=tn('lng_total2',{n:codes.length,f:full,p:part})+' · '+tn('lng_installed_n',{n:numF(langInstalledCount()),m:numF(codes.length)});
       var list=codes.filter(function(c){
         return !q||c.toLowerCase().indexOf(q)>=0||langNative(c).toLowerCase().indexOf(q)>=0||langEnglish(c).toLowerCase().indexOf(q)>=0;
       });
       var host=o.querySelector('#lngl');
       host.innerHTML=list.length?list.map(function(c){
         var s=langStats(c),rtl=langIsRtl(c);
-        return '<button class="lngrow'+(c===S.lang?' on':'')+(c!=='en'&&s.pending>0?' part':'')+'" data-c="'+c+'">'+
+        var inst=c==='en'||langInstalled(c);
+        return '<div class="lngline'+(c===S.lang?' on':'')+'">'+
+          '<button class="lngrow'+(c===S.lang?' on':'')+(c!=='en'&&s.pending>0?' part':'')+'" data-c="'+c+'">'+
           '<span class="ln1" data-tr="endonym" dir="'+(rtl?'rtl':'ltr')+'">'+esc(langNative(c))+'</span>'+
           '<span class="ln2">'+(rtl?'RTL':'')+'</span>'+
           (langReviewedText(c)?'<span class="ln5">'+esc(langReviewedText(c))+'</span>':'')+
           '<span class="ln3">'+esc(c==='en'?t('lng_source'):(s.tot?tn('lng_cover',{n:numF(s.tr),m:numF(s.tot)}):''))+'</span>'+
-          '</button>'}).join(''):'<div class="dim cnone">'+esc(t('sp_none'))+'</div>';
+          '</button>'+
+          (c==='en'?'<span class="lngst">'+esc(t('lng_builtin'))+'</span>'
+            :inst?'<span class="lngst"><span class="lngok">'+esc(t('lng_installed'))+'</span><button class="lngbtn lngrm" data-rm="'+c+'">'+esc(t('lng_remove'))+'</button></span>'
+            :'<button class="lngbtn lngin" data-in="'+c+'">'+esc(t('lng_install'))+'</button>')+
+          '</div>'}).join(''):'<div class="dim cnone">'+esc(t('sp_none'))+'</div>';
       host.querySelectorAll('.lngrow').forEach(function(b){b.onclick=function(){langSet(b.dataset.c)}});
+      /* Install keeps the pack on the device, and the row is repainted from the store afterwards, so
+         what is on screen is the state in the store rather than the one the click assumed. A failed
+         install puts the button back and says so; it never leaves a row that looks installed. */
+      host.querySelectorAll('[data-in]').forEach(function(b){b.onclick=function(e){
+        if(e&&e.stopPropagation)e.stopPropagation();
+        var c=b.dataset.in,label=b.textContent;
+        b.disabled=true;b.textContent=t('lng_installing');
+        langInstall(c).then(function(){paint(q);try{toast(tn('lng_installed_toast',{l:langNative(c)}))}catch(_){}},
+          function(){b.disabled=false;b.textContent=label;try{toast(t('lng_install_fail'))}catch(_){}});
+      }});
+      host.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(e){
+        if(e&&e.stopPropagation)e.stopPropagation();
+        var c=b.dataset.rm;
+        langRemove(c).then(function(){paint(q)},function(){try{toast(t('lng_remove_fail'))}catch(_){}});
+      }});
     }
     paint('');
     o.querySelector('#lngq').oninput=function(){paint(this.value)};
@@ -11153,12 +11198,20 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
       lng_total:'{n} · {m} with a translation',lng_total2:'{n} · {f} complete · {p} partial',lng_source:'Source language',
       lng_cover:'{n} of {m} strings translated',lng_set:'Language set to {l}',lng_change:'Change language',
       lng_prov_machine:'Machine translation',lng_prov_reviewed:'Reviewed by a person',
-      lng_prov_english_copy:'English, same word in this language'},
+      lng_prov_english_copy:'English, same word in this language',
+      lng_install:'Install',lng_installing:'Installing…',lng_installed:'Installed',lng_remove:'Remove',
+      lng_install_fail:'Could not install that language',lng_remove_fail:'Could not remove that language',
+      lng_installed_toast:'{l} is installed on this device',lng_installed_n:'{n} of {m} installed',
+      lng_builtin:'Built in'},
     ar:{lng_title:'اللغة',lng_close:'إغلاق',lng_search:'البحث في اللغات',
       lng_total:'{n} · منها {m} مترجمة',lng_total2:'{n} · مكتملة: {f} · جزئية: {p}',lng_source:'اللغة المصدر',
       lng_cover:'ترجمة {n} من {m}',lng_set:'تم ضبط اللغة على {l}',lng_change:'تغيير اللغة',
       lng_prov_machine:'ترجمة آلية',lng_prov_reviewed:'راجعها إنسان',
-      lng_prov_english_copy:'بالإنجليزية، الكلمة نفسها في هذه اللغة'}});
+      lng_prov_english_copy:'بالإنجليزية، الكلمة نفسها في هذه اللغة',
+      lng_install:'تثبيت',lng_installing:'جارٍ التثبيت…',lng_installed:'مثبَّتة',lng_remove:'إزالة',
+      lng_install_fail:'تعذّر تثبيت هذه اللغة',lng_remove_fail:'تعذّر إزالة هذه اللغة',
+      lng_installed_toast:'تم تثبيت {l} على هذا الجهاز',lng_installed_n:'مثبَّتة: {n} من {m}',
+      lng_builtin:'مدمجة'}});
 
 
   /* ---------- language data: loaded on demand, English fallback ---------- */
@@ -11200,17 +11253,64 @@ Object.assign(L.ar,{br_engine_refused:"محرك ORBIT لم يفتحه: {v1}",br_
     if(out.indexOf('ar')<0)out.push('ar');
     return out;
   }
+  /* ---- installed language packs ------------------------------------------------------------
+     Every pack is served with the site, and until now every switch fetched it again: the picker
+     could use any of the 98 on a network and none of them survived a reload or worked on a machine
+     with no link. Install keeps the bytes on the device - Cache API, the only store here that takes
+     57 KB x 98 without meeting a 5 MB quota - and records code, size and date in localStorage.
+     langLoad reads the store first, so an installed pack costs no request and works offline. */
+  var LANG_STORE='orion-lang-v1', LANG_INDEX='orion.lang.installed';
+  function langIndexRead(){try{return JSON.parse(localStorage.getItem(LANG_INDEX)||'{}')||{}}catch(e){return{}}}
+  function langIndexWrite(o){try{localStorage.setItem(LANG_INDEX,JSON.stringify(o))}catch(e){}}
+  function langInstalled(c){return !!langIndexRead()[c]}
+  function langInstalledCount(){return Object.keys(langIndexRead()).length}
+  function langCacheOpen(){return (window.caches&&caches.open)?caches.open(LANG_STORE):Promise.resolve(null)}
+  function langStoreGet(c){
+    return langCacheOpen().then(function(k){
+      if(!k)return null;
+      return k.match('lang/'+c+'.json').then(function(r){return r?r.json():null});
+    }).catch(function(){return null});
+  }
+  /* An install is a download that is kept, and a pack is parsed before it is kept: a file that is
+     not JSON is refused here rather than stored and then drawn as an empty dictionary later. */
+  function langInstall(c){
+    if(c==='en'||langInstalled(c))return Promise.resolve(true);
+    return fetch('lang/'+c+'.json',{cache:'no-store'}).then(function(r){
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      var ct=(r.headers&&r.headers.get&&r.headers.get('content-type'))||'';
+      if(ct.indexOf('json')<0)throw new Error('not a language pack: '+ct);
+      return r.text().then(function(txt){
+        var d=JSON.parse(txt);
+        if(!d||typeof d!=='object')throw new Error('bad language file');
+        return langCacheOpen().then(function(k){
+          if(k)return k.put('lang/'+c+'.json',new Response(txt,{headers:{'content-type':'application/json'}}));
+        }).then(function(){
+          var ix=langIndexRead();ix[c]={bytes:txt.length,at:Date.now()};langIndexWrite(ix);return true;
+        });
+      });
+    });
+  }
+  function langRemove(c){
+    var ix=langIndexRead();delete ix[c];langIndexWrite(ix);
+    return langCacheOpen().then(function(k){return k?k.delete('lang/'+c+'.json'):null}).catch(function(){});
+  }
+
   function langLoad(code){
     if(code==='en')return Promise.resolve(true);
     if(LANGLOADED[code])return Promise.resolve(true);
     var inline=(window.ORBIT_LANG&&window.ORBIT_LANG[code])||null;
-    var get=inline?Promise.resolve(inline):fetch('lang/'+code+'.json',{cache:'no-store'})
+    /* An installed pack is read from the device first. The network path is unchanged for a pack
+       that was never installed, so this adds offline use without taking the old route away. */
+    var get=inline?Promise.resolve(inline):langStoreGet(code).then(function(kept){
+      if(kept)return kept;
+      return fetch('lang/'+code+'.json',{cache:'no-store'})
       .then(function(r){
         if(!r.ok)throw new Error('HTTP '+r.status);
         var ct=(r.headers&&r.headers.get&&r.headers.get('content-type'))||'';
         if(ct.indexOf('json')<0)throw new Error('not a language pack: '+ct);
         return r.json();
       });
+    });
     return get
       .then(function(d){
         if(!d||typeof d!=='object')throw new Error('bad language file');

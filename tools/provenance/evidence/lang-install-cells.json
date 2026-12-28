@@ -1,0 +1,28 @@
+{
+ "_what": "The nine strings the language-install surface added to en and ar on 2026-12-28, with the value each pack carries, so an `agent` mark on them points at the words themselves rather than at an assertion about them.",
+ "_proves": "That these cells were written for this feature, by an assistant, and what each one says in both languages. It does not prove a person has read them; the records keep reviewed=[] for that reason.",
+ "cells": {
+  "en": {
+   "lng_install": "Install",
+   "lng_installing": "Installing…",
+   "lng_installed": "Installed",
+   "lng_remove": "Remove",
+   "lng_install_fail": "Could not install that language",
+   "lng_remove_fail": "Could not remove that language",
+   "lng_installed_toast": "{l} is installed on this device",
+   "lng_installed_n": "{n} of {m} installed",
+   "lng_builtin": "Built in"
+  },
+  "ar": {
+   "lng_install": "تثبيت",
+   "lng_installing": "جارٍ التثبيت…",
+   "lng_installed": "مثبَّتة",
+   "lng_remove": "إزالة",
+   "lng_install_fail": "تعذّر تثبيت هذه اللغة",
+   "lng_remove_fail": "تعذّر إزالة هذه اللغة",
+   "lng_installed_toast": "تم تثبيت {l} على هذا الجهاز",
+   "lng_installed_n": "مثبَّتة: {n} من {m}",
+   "lng_builtin": "مدمجة"
+  }
+ }
+}

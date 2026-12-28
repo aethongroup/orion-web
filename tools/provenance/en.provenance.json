@@ -1,22 +1,67 @@
 {
-"origin": {
-"ab_boot_host": "agent",
-"ab_boot_legacy": "agent",
-"ab_boot_uefi": "agent"
-},
-"reviewed": [],
-"refs": {
-"ab_boot_host": {
-"doc": "agent-passes",
-"key": "cells.en.ab_boot_host"
-},
-"ab_boot_legacy": {
-"doc": "agent-passes",
-"key": "cells.en.ab_boot_legacy"
-},
-"ab_boot_uefi": {
-"doc": "agent-passes",
-"key": "cells.en.ab_boot_uefi"
-}
-}
+ "origin": {
+  "ab_boot_host": "agent",
+  "ab_boot_legacy": "agent",
+  "ab_boot_uefi": "agent",
+  "lng_install": "agent",
+  "lng_installing": "agent",
+  "lng_installed": "agent",
+  "lng_remove": "agent",
+  "lng_install_fail": "agent",
+  "lng_remove_fail": "agent",
+  "lng_installed_toast": "agent",
+  "lng_installed_n": "agent",
+  "lng_builtin": "agent"
+ },
+ "reviewed": [],
+ "refs": {
+  "ab_boot_host": {
+   "doc": "agent-passes",
+   "key": "cells.en.ab_boot_host"
+  },
+  "ab_boot_legacy": {
+   "doc": "agent-passes",
+   "key": "cells.en.ab_boot_legacy"
+  },
+  "ab_boot_uefi": {
+   "doc": "agent-passes",
+   "key": "cells.en.ab_boot_uefi"
+  },
+  "lng_install": {
+   "doc": "lang-install-cells",
+   "key": "cells.en.lng_install"
+  },
+  "lng_installing": {
+   "doc": "lang-install-cells",
+   "key": "cells.en.lng_installing"
+  },
+  "lng_installed": {
+   "doc": "lang-install-cells",
+   "key": "cells.en.lng_installed"
+  },
+  "lng_remove": {
+   "doc": "lang-install-cells",
+   "key": "cells.en.lng_remove"
+  },
+  "lng_install_fail": {
+   "doc": "lang-install-cells",
+   "key": "cells.en.lng_install_fail"
+  },
+  "lng_remove_fail": {
+   "doc": "lang-install-cells",
+   "key": "cells.en.lng_remove_fail"
+  },
+  "lng_installed_toast": {
+   "doc": "lang-install-cells",
+   "key": "cells.en.lng_installed_toast"
+  },
+  "lng_installed_n": {
+   "doc": "lang-install-cells",
+   "key": "cells.en.lng_installed_n"
+  },
+  "lng_builtin": {
+   "doc": "lang-install-cells",
+   "key": "cells.en.lng_builtin"
+  }
+ }
 }

@@ -2486,5 +2486,14 @@
  "ab_boot_uefi": "UEFI",
  "ab_boot_legacy": "BIOS تقليدي",
  "ab_boot_host": "مقروء من البرنامج الثابت بواسطة النظام",
- "lng_prov_agent": "مكتوب بواسطة مساعد · {n} لم يقرأها أحد"
+ "lng_prov_agent": "مكتوب بواسطة مساعد · {n} لم يقرأها أحد",
+ "lng_install": "تثبيت",
+ "lng_installing": "جارٍ التثبيت…",
+ "lng_installed": "مثبَّتة",
+ "lng_remove": "إزالة",
+ "lng_install_fail": "تعذّر تثبيت هذه اللغة",
+ "lng_remove_fail": "تعذّر إزالة هذه اللغة",
+ "lng_installed_toast": "تم تثبيت {l} على هذا الجهاز",
+ "lng_installed_n": "مثبَّتة: {n} من {m}",
+ "lng_builtin": "مدمجة"
 }

@@ -66,7 +66,7 @@ fleet, and the marker exists so that when one does, the product can say so.
 
 Exit codes: 0 clean, 1 violations, 2 unusable input, 3 nothing checked.
 """
-import argparse, glob, json, os, re, sys
+import argparse, glob, hashlib, json, os, re, sys
 
 ORIGINS = ('english-copy', 'authored', 'machine', 'agent')
 PLACEHOLDER = re.compile(r'\{[a-zA-Z0-9_]+\}')
@@ -127,8 +127,87 @@ def load_record(path):
     if not isinstance(rec, dict):
         return {'origin': {}, 'reviewed': []}
     if 'origin' in rec or 'reviewed' in rec:
-        return {'origin': rec.get('origin') or {}, 'reviewed': list(rec.get('reviewed') or [])}
+        out = {'origin': rec.get('origin') or {}, 'reviewed': list(rec.get('reviewed') or [])}
+        # A REFERENCE IS PART OF THE RECORD, NOT A COMMENT BESIDE IT. Dropped here, every ref would read as absent
+        # and the three refusals below could never fire - a loader that silently forgets the evidence is the same
+        # defect as a check that reads the wrong object.
+        if rec.get('refs'):
+            out['refs'] = rec['refs']
+        return out
     return {'origin': rec, 'reviewed': []}
+
+
+def load_evidence(provdir, root):
+    """The documents a record's refs may point into: id -> (path, wanted sha256, parsed document or an error)."""
+    p = os.path.join(provdir, 'EVIDENCE.json')
+    if not os.path.exists(p):
+        return {}
+    try:
+        head = json.load(open(p, encoding='utf-8'))
+    except Exception as exc:  # noqa: BLE001
+        return {'': (p, None, 'EVIDENCE.json is not readable (%s)' % exc)}
+    out = {}
+    for name, row in (head.get('documents') or {}).items():
+        rel = row.get('path') or ''
+        want = row.get('sha256') or ''
+        full = rel if os.path.isabs(rel) else os.path.join(root, rel)
+        try:
+            blob = open(full, 'rb').read()
+        except Exception as exc:  # noqa: BLE001
+            out[name] = (full, want, 'the document it names could not be read (%s)' % exc)
+            continue
+        got = hashlib.sha256(blob).hexdigest()
+        if got != want:
+            out[name] = (full, want, 'the document has changed since the store named it: sha256 is %s and EVIDENCE.json records %s' % (got[:12], want[:12]))
+            continue
+        try:
+            out[name] = (full, want, json.loads(blob.decode('utf-8')))
+        except Exception as exc:  # noqa: BLE001
+            out[name] = (full, want, 'the document is not JSON (%s)' % exc)
+    return out
+
+
+def resolve_cell(document, where):
+    """Walk a dotted path into the evidence document. Returns (found, value)."""
+    cur = document
+    for part in str(where or '').split('.'):
+        if not part:
+            continue
+        if isinstance(cur, dict) and part in cur:
+            cur = cur[part]
+        elif isinstance(cur, list) and part.isdigit() and int(part) < len(cur):
+            cur = cur[int(part)]
+        else:
+            return False, None
+    return True, cur
+
+
+def check_refs(rec, evidence):
+    """A REFERENCE IS A CLAIM THE STORE CAN CHECK. Each ref names a document the store's own header carries and a
+    key inside it, and three things are refused: a document nobody named, a document whose bytes moved since the
+    header recorded them, and a key that document does not hold. A ref is optional; a cell with no kind is still
+    refused by check_locale, so nothing here can make an origin-less cell pass."""
+    out = []
+    for key, ref in sorted((rec.get('refs') or {}).items()):
+        if not isinstance(ref, dict):
+            out.append(('ref_malformed', '%s: its reference is not an object' % key))
+            continue
+        doc, where = ref.get('doc'), ref.get('key')
+        if not doc or not where:
+            out.append(('ref_malformed', '%s: a reference needs both a document and the key inside it' % key))
+            continue
+        row = evidence.get(doc)
+        if row is None:
+            out.append(('ref_doc_unknown', '%s: points into %r, which the store does not name in EVIDENCE.json' % (key, doc)))
+            continue
+        path, _want, docobj = row
+        if isinstance(docobj, str):
+            out.append(('ref_hash_mismatch', '%s: %s' % (key, docobj)))
+            continue
+        found, _value = resolve_cell(docobj, where)
+        if not found:
+            out.append(('ref_key_absent', '%s: %s does not hold %r' % (key, doc, where)))
+    return out
 
 
 def check_locale(locale, pack, en, rec, strict):
@@ -266,8 +345,12 @@ def main():
 
     def save(locale, rec):
         with open(rec_path(locale), 'w', encoding='utf-8') as fh:
-            json.dump({'origin': dict(sorted(rec['origin'].items())), 'reviewed': sorted(rec['reviewed'])},
-                      fh, ensure_ascii=False, indent=0)
+            body = {'origin': dict(sorted(rec['origin'].items())), 'reviewed': sorted(rec['reviewed'])}
+            # A REFERENCE THE STORE CANNOT WRITE IS A REFERENCE IT CANNOT CHECK. Dropped here, the next run would
+            # refuse the cell it belonged to for having no evidence at all - so the field is carried, not lost.
+            if rec.get('refs'):
+                body['refs'] = dict(sorted(rec['refs'].items()))
+            json.dump(body, fh, ensure_ascii=False, indent=0)
             fh.write('\n')
 
     if args.mark_agent:
@@ -324,6 +407,10 @@ def main():
     report = {'lang_dir': args.lang_dir, 'locales': {}, 'violations': [], 'warnings': []}
     records, counts_by_locale = {}, {}
     total_strings = total_violations = 0
+    # THE STORE'S OWN EVIDENCE, READ ONCE. EVIDENCE.json names each document a cell's origin can point into and
+    # the sha256 it must still have; load_evidence() reads and hashes them, so a ref is a claim this run checks
+    # rather than a sentence it repeats.
+    evidence = load_evidence(provdir, os.path.dirname(os.path.dirname(os.path.abspath(provdir))))
     for locale in locales:
         if locale not in packs:
             print('UNUSABLE: no %s.json in %s' % (locale, args.lang_dir))
@@ -332,6 +419,11 @@ def main():
         rec = load_record(rec_path(locale))
         records[locale] = rec or {'origin': {}, 'reviewed': []}
         violations, warnings, counts = check_locale(locale, pack, en, rec, args.strict)
+        # A REF THAT CANNOT BE CHECKED IS A VIOLATION, NOT A NOTE. The point of naming the document is that the
+        # store can prove the claim itself; a cell with no kind is still refused by check_locale above, so
+        # nothing here can make an origin-less cell pass.
+        if rec is not None:
+            violations = violations + check_refs(rec, evidence)
         total_strings += counts['strings']
         total_violations += len(violations)
         counts_by_locale[locale] = counts

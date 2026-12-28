@@ -1,0 +1,10 @@
+{
+ "note": "The documents a cell's origin can point into. Each is named once here with the hash it must still have, and a record's refs name a document and the cell's key inside it, so the store carries its own evidence instead of asserting it.",
+ "documents": {
+  "shell-fill-cells": {
+   "path": "tools/provenance/evidence/shell-fill-cells.json",
+   "sha256": "f503cfec2812cc9a5eafabef434f115e604cfc33b4cf2def466fb94cb2d89588",
+   "what": "the fills applied to the shell's packs by key: origin agent, every cell by locale and key, with the route and model it came from"
+  }
+ }
+}

@@ -770,6 +770,8 @@
 "s3_name": "machine",
 "s3_nclear": "machine",
 "s3_night": "machine",
+"s3_nobatt": "agent",
+"s3_nonet": "agent",
 "s3_off": "machine",
 "s3_open": "machine",
 "s3_out": "agent",
@@ -1125,5 +1127,123 @@
 "your_files_notes_and_settings_stay_a": "machine",
 "your_installed_system_is_erased": "machine"
 },
-"reviewed": []
+"reviewed": [],
+"refs": {
+"qs_air_on": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.qs_air_on"
+},
+"qs_airplane": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.qs_airplane"
+},
+"qs_saver": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.qs_saver"
+},
+"s3_dockstyle": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_dockstyle"
+},
+"s3_p_ask": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_ask"
+},
+"s3_p_badhost": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_badhost"
+},
+"s3_p_below": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_below"
+},
+"s3_p_ceilline": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_ceilline"
+},
+"s3_p_checking": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_checking"
+},
+"s3_p_clip": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_clip"
+},
+"s3_p_cpuline": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_cpuline"
+},
+"s3_p_denied": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_denied"
+},
+"s3_p_govline": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_govline"
+},
+"s3_p_granted": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_granted"
+},
+"s3_p_hw": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_hw"
+},
+"s3_p_na": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_na"
+},
+"s3_p_nofile": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_nofile"
+},
+"s3_p_off": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_off"
+},
+"s3_p_on": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_on"
+},
+"s3_p_parked": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_parked"
+},
+"s3_p_prompt": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_prompt"
+},
+"s3_p_scr": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_scr"
+},
+"s3_p_set": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_set"
+},
+"s3_p_state": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_state"
+},
+"s3_p_unavail": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_unavail"
+},
+"s3_p_unread": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_p_unread"
+},
+"s3_runstyle": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_runstyle"
+},
+"s3_nobatt": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_nobatt"
+},
+"s3_nonet": {
+"doc": "shell-fill-cells",
+"key": "cells.pt.s3_nonet"
+}
+}
 }

@@ -150,6 +150,7 @@
 "cat_perf": "machine",
 "cat_pers": "machine",
 "cat_srch": "machine",
+"cat_sty": "agent",
 "cat_sys": "machine",
 "cat_win": "machine",
 "cb_clear": "machine",
@@ -757,6 +758,8 @@
 "s3_name": "machine",
 "s3_nclear": "machine",
 "s3_night": "machine",
+"s3_nobatt": "agent",
+"s3_nonet": "agent",
 "s3_off": "machine",
 "s3_open": "machine",
 "s3_out": "agent",
@@ -1112,5 +1115,19 @@
 "your_files_notes_and_settings_stay_a": "machine",
 "your_installed_system_is_erased": "machine"
 },
-"reviewed": []
+"reviewed": [],
+"refs": {
+"cat_sty": {
+"doc": "shell-fill-cells",
+"key": "cells.pa.cat_sty"
+},
+"s3_nobatt": {
+"doc": "shell-fill-cells",
+"key": "cells.pa.s3_nobatt"
+},
+"s3_nonet": {
+"doc": "shell-fill-cells",
+"key": "cells.pa.s3_nonet"
+}
+}
 }

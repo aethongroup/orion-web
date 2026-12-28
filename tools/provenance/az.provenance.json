@@ -184,6 +184,7 @@
 "cat_perf": "machine",
 "cat_pers": "machine",
 "cat_srch": "machine",
+"cat_sty": "agent",
 "cat_sys": "machine",
 "cat_win": "machine",
 "cb_clear": "machine",
@@ -821,6 +822,7 @@
 "s3_name": "machine",
 "s3_nclear": "machine",
 "s3_night": "machine",
+"s3_nonet": "agent",
 "s3_off": "machine",
 "s3_open": "machine",
 "s3_out": "agent",
@@ -1191,7 +1193,22 @@
 "you_are_offline_so_this_app_cannot_l": "machine",
 "you_are_online": "machine",
 "your_files_notes_and_settings_stay_a": "machine",
-"your_installed_system_is_erased": "machine"
+"your_installed_system_is_erased": "machine",
+"s3_nobatt": "agent"
 },
-"reviewed": []
+"reviewed": [],
+"refs": {
+"cat_sty": {
+"doc": "shell-fill-cells",
+"key": "cells.az.cat_sty"
+},
+"s3_nonet": {
+"doc": "shell-fill-cells",
+"key": "cells.az.s3_nonet"
+},
+"s3_nobatt": {
+"doc": "shell-fill-cells",
+"key": "cells.az.s3_nobatt"
+}
+}
 }

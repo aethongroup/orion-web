@@ -168,6 +168,7 @@
 "cat_perf": "machine",
 "cat_pers": "machine",
 "cat_srch": "machine",
+"cat_sty": "agent",
 "cat_sys": "machine",
 "cat_win": "machine",
 "cb_clear": "machine",
@@ -1155,5 +1156,11 @@
 "your_files_notes_and_settings_stay_a": "machine",
 "your_installed_system_is_erased": "machine"
 },
-"reviewed": []
+"reviewed": [],
+"refs": {
+"cat_sty": {
+"doc": "shell-fill-cells",
+"key": "cells.lo.cat_sty"
+}
+}
 }

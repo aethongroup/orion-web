@@ -15,6 +15,7 @@
 "a_notes": "machine",
 "a_pdf": "machine",
 "a_prod": "machine",
+"a_sec": "agent",
 "a_set": "machine",
 "a_shot": "machine",
 "a_store": "machine",
@@ -23,13 +24,16 @@
 "a_weather": "machine",
 "ab_boot_host": "agent",
 "ab_boot_legacy": "agent",
+"ab_boot_none": "agent",
 "ab_boot_uefi": "agent",
 "ab_build": "agent",
 "ab_cores": "agent",
+"ab_disk_note": "agent",
 "ab_engine": "agent",
 "ab_host": "agent",
 "ab_host_no": "agent",
 "ab_host_yes": "agent",
+"ab_measuring": "agent",
 "ab_mem": "agent",
 "ab_mem_none": "agent",
 "ab_met": "agent",
@@ -103,18 +107,62 @@
 "boot_merge": "agent",
 "boot_ready": "agent",
 "boot_sys": "machine",
+"br_addr": "agent",
 "br_back": "machine",
+"br_bm_off": "agent",
+"br_bm_on": "agent",
+"br_bookmark": "agent",
+"br_bookmarks": "agent",
+"br_clear_bookmarks": "agent",
+"br_clear_history": "agent",
+"br_cleared": "agent",
 "br_close": "machine",
+"br_close_tab": "agent",
+"br_day_ago": "agent",
 "br_delete": "machine",
+"br_dl_big": "agent",
+"br_dl_cors": "agent",
+"br_dl_done": "agent",
+"br_dl_http": "agent",
+"br_dl_page": "agent",
 "br_downloads": "authored",
+"br_engine_refused": "agent",
+"br_engine_silent": "agent",
 "br_ext": "machine",
 "br_ext_btn": "machine",
 "br_ext_d": "machine",
 "br_ext_h": "machine",
+"br_failed": "agent",
+"br_filter": "agent",
 "br_frame_note": "machine",
+"br_fwd": "agent",
 "br_go": "machine",
+"br_hidden_tabs": "agent",
 "br_hint": "machine",
+"br_history": "agent",
 "br_home": "authored",
+"br_hr_ago": "agent",
+"br_menu": "agent",
+"br_min_ago": "agent",
+"br_new_tab": "agent",
+"br_no_bookmarks": "agent",
+"br_no_downloads": "agent",
+"br_no_history": "agent",
+"br_none_closed": "agent",
+"br_note_engine": "agent",
+"br_note_web": "agent",
+"br_now": "agent",
+"br_open_engine": "agent",
+"br_open_tab": "agent",
+"br_recent": "agent",
+"br_reload": "agent",
+"br_reopen": "agent",
+"br_retry": "agent",
+"br_saved_to": "agent",
+"br_search_engine": "agent",
+"br_search_for": "agent",
+"br_search_ph": "agent",
+"br_start_title": "english-copy",
 "br_title": "machine",
 "browser": "machine",
 "c_clear": "machine",
@@ -606,6 +654,48 @@
 "pl_ws_windows_one": "agent",
 "pl_ws_windows_other": "agent",
 "pl_ws_windows_zero": "agent",
+"plf_apps_many": "agent",
+"plf_apps_one": "agent",
+"plf_apps_other": "agent",
+"plf_boots_many": "agent",
+"plf_boots_one": "agent",
+"plf_boots_other": "agent",
+"plf_chars_many": "agent",
+"plf_chars_one": "agent",
+"plf_chars_other": "agent",
+"plf_cores_many": "agent",
+"plf_cores_one": "agent",
+"plf_cores_other": "agent",
+"plf_files_many": "agent",
+"plf_files_one": "agent",
+"plf_files_other": "agent",
+"plf_folders_many": "agent",
+"plf_folders_one": "agent",
+"plf_folders_other": "agent",
+"plf_items_many": "agent",
+"plf_items_one": "agent",
+"plf_items_other": "agent",
+"plf_langs_many": "agent",
+"plf_langs_one": "agent",
+"plf_langs_other": "agent",
+"plf_lines_many": "agent",
+"plf_lines_one": "agent",
+"plf_lines_other": "agent",
+"plf_mins_many": "english-copy",
+"plf_mins_one": "english-copy",
+"plf_mins_other": "english-copy",
+"plf_secs_many": "english-copy",
+"plf_secs_one": "english-copy",
+"plf_secs_other": "english-copy",
+"plf_strings_many": "agent",
+"plf_strings_one": "agent",
+"plf_strings_other": "agent",
+"plf_windows_many": "agent",
+"plf_windows_one": "agent",
+"plf_windows_other": "agent",
+"plf_words_many": "agent",
+"plf_words_one": "agent",
+"plf_words_other": "agent",
 "power_on": "machine",
 "privacy": "machine",
 "prod_none": "agent",
@@ -646,11 +736,13 @@
 "q_yes": "machine",
 "qs_air_on": "english-copy",
 "qs_airplane": "english-copy",
+"qs_batpct": "agent",
 "qs_batt": "machine",
 "qs_bri": "machine",
 "qs_charging": "machine",
 "qs_clip": "machine",
 "qs_dnd": "machine",
+"qs_game": "agent",
 "qs_lock": "machine",
 "qs_motion": "machine",
 "qs_net": "machine",
@@ -770,6 +862,8 @@
 "s3_name": "machine",
 "s3_nclear": "machine",
 "s3_night": "machine",
+"s3_nobatt": "agent",
+"s3_nonet": "agent",
 "s3_off": "machine",
 "s3_open": "machine",
 "s3_out": "agent",
@@ -923,6 +1017,24 @@
 "search": "machine",
 "search_or_ask_lucid": "machine",
 "search_run_or_ask": "machine",
+"sec_boot": "agent",
+"sec_clean": "agent",
+"sec_found": "agent",
+"sec_fw": "agent",
+"sec_host_none": "agent",
+"sec_no_firmware": "agent",
+"sec_no_host": "agent",
+"sec_not_yet": "agent",
+"sec_note": "agent",
+"sec_reading": "agent",
+"sec_scan": "agent",
+"sec_scan_now": "agent",
+"sec_scanned": "agent",
+"sec_scanning": "agent",
+"sec_title": "agent",
+"sec_transport": "agent",
+"seed_ideas_body": "agent",
+"seed_ideas_name": "english-copy",
 "seed_music": "agent",
 "seed_note": "agent",
 "seed_note_name": "agent",
@@ -1020,6 +1132,9 @@
 "stg_total": "machine",
 "storage_full": "agent",
 "summarize_this": "machine",
+"surf_android": "agent",
+"surf_sim": "agent",
+"surf_web": "agent",
 "sw_title": "machine",
 "switch_orbit_to_dark_mode": "machine",
 "switch_orbit_to_light_mode": "machine",
@@ -1125,5 +1240,579 @@
 "your_files_notes_and_settings_stay_a": "machine",
 "your_installed_system_is_erased": "machine"
 },
-"reviewed": []
+"reviewed": [],
+"refs": {
+"a_sec": {
+"doc": "shell-fill-cells",
+"key": "cells.es.a_sec"
+},
+"ab_boot_none": {
+"doc": "shell-fill-cells",
+"key": "cells.es.ab_boot_none"
+},
+"ab_disk_note": {
+"doc": "shell-fill-cells",
+"key": "cells.es.ab_disk_note"
+},
+"ab_measuring": {
+"doc": "shell-fill-cells",
+"key": "cells.es.ab_measuring"
+},
+"br_addr": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_addr"
+},
+"br_bm_off": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_bm_off"
+},
+"br_bm_on": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_bm_on"
+},
+"br_bookmark": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_bookmark"
+},
+"br_bookmarks": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_bookmarks"
+},
+"br_clear_bookmarks": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_clear_bookmarks"
+},
+"br_clear_history": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_clear_history"
+},
+"br_cleared": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_cleared"
+},
+"br_close_tab": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_close_tab"
+},
+"br_day_ago": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_day_ago"
+},
+"br_dl_big": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_dl_big"
+},
+"br_dl_cors": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_dl_cors"
+},
+"br_dl_done": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_dl_done"
+},
+"br_dl_http": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_dl_http"
+},
+"br_dl_page": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_dl_page"
+},
+"br_engine_refused": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_engine_refused"
+},
+"br_engine_silent": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_engine_silent"
+},
+"br_failed": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_failed"
+},
+"br_filter": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_filter"
+},
+"br_fwd": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_fwd"
+},
+"br_hidden_tabs": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_hidden_tabs"
+},
+"br_history": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_history"
+},
+"br_hr_ago": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_hr_ago"
+},
+"br_menu": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_menu"
+},
+"br_min_ago": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_min_ago"
+},
+"br_new_tab": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_new_tab"
+},
+"br_no_bookmarks": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_no_bookmarks"
+},
+"br_no_downloads": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_no_downloads"
+},
+"br_no_history": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_no_history"
+},
+"br_none_closed": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_none_closed"
+},
+"br_note_engine": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_note_engine"
+},
+"br_note_web": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_note_web"
+},
+"br_now": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_now"
+},
+"br_open_engine": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_open_engine"
+},
+"br_open_tab": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_open_tab"
+},
+"br_recent": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_recent"
+},
+"br_reload": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_reload"
+},
+"br_reopen": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_reopen"
+},
+"br_retry": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_retry"
+},
+"br_saved_to": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_saved_to"
+},
+"br_search_engine": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_search_engine"
+},
+"br_search_for": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_search_for"
+},
+"br_search_ph": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_search_ph"
+},
+"br_start_title": {
+"doc": "shell-fill-cells",
+"key": "cells.es.br_start_title"
+},
+"plf_apps_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_apps_many"
+},
+"plf_apps_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_apps_one"
+},
+"plf_apps_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_apps_other"
+},
+"plf_boots_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_boots_many"
+},
+"plf_boots_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_boots_one"
+},
+"plf_boots_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_boots_other"
+},
+"plf_chars_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_chars_many"
+},
+"plf_chars_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_chars_one"
+},
+"plf_chars_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_chars_other"
+},
+"plf_cores_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_cores_many"
+},
+"plf_cores_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_cores_one"
+},
+"plf_cores_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_cores_other"
+},
+"plf_files_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_files_many"
+},
+"plf_files_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_files_one"
+},
+"plf_files_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_files_other"
+},
+"plf_folders_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_folders_many"
+},
+"plf_folders_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_folders_one"
+},
+"plf_folders_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_folders_other"
+},
+"plf_items_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_items_many"
+},
+"plf_items_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_items_one"
+},
+"plf_items_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_items_other"
+},
+"plf_langs_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_langs_many"
+},
+"plf_langs_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_langs_one"
+},
+"plf_langs_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_langs_other"
+},
+"plf_lines_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_lines_many"
+},
+"plf_lines_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_lines_one"
+},
+"plf_lines_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_lines_other"
+},
+"plf_mins_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_mins_many"
+},
+"plf_mins_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_mins_one"
+},
+"plf_mins_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_mins_other"
+},
+"plf_secs_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_secs_many"
+},
+"plf_secs_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_secs_one"
+},
+"plf_secs_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_secs_other"
+},
+"plf_strings_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_strings_many"
+},
+"plf_strings_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_strings_one"
+},
+"plf_strings_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_strings_other"
+},
+"plf_windows_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_windows_many"
+},
+"plf_windows_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_windows_one"
+},
+"plf_windows_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_windows_other"
+},
+"plf_words_many": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_words_many"
+},
+"plf_words_one": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_words_one"
+},
+"plf_words_other": {
+"doc": "shell-fill-cells",
+"key": "cells.es.plf_words_other"
+},
+"qs_batpct": {
+"doc": "shell-fill-cells",
+"key": "cells.es.qs_batpct"
+},
+"qs_game": {
+"doc": "shell-fill-cells",
+"key": "cells.es.qs_game"
+},
+"sec_boot": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_boot"
+},
+"sec_clean": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_clean"
+},
+"sec_found": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_found"
+},
+"sec_fw": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_fw"
+},
+"sec_host_none": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_host_none"
+},
+"sec_no_firmware": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_no_firmware"
+},
+"sec_no_host": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_no_host"
+},
+"sec_not_yet": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_not_yet"
+},
+"sec_note": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_note"
+},
+"sec_reading": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_reading"
+},
+"sec_scan": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_scan"
+},
+"sec_scan_now": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_scan_now"
+},
+"sec_scanned": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_scanned"
+},
+"sec_scanning": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_scanning"
+},
+"sec_title": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_title"
+},
+"sec_transport": {
+"doc": "shell-fill-cells",
+"key": "cells.es.sec_transport"
+},
+"seed_ideas_body": {
+"doc": "shell-fill-cells",
+"key": "cells.es.seed_ideas_body"
+},
+"seed_ideas_name": {
+"doc": "shell-fill-cells",
+"key": "cells.es.seed_ideas_name"
+},
+"surf_android": {
+"doc": "shell-fill-cells",
+"key": "cells.es.surf_android"
+},
+"surf_sim": {
+"doc": "shell-fill-cells",
+"key": "cells.es.surf_sim"
+},
+"surf_web": {
+"doc": "shell-fill-cells",
+"key": "cells.es.surf_web"
+},
+"qs_air_on": {
+"doc": "shell-fill-cells",
+"key": "cells.es.qs_air_on"
+},
+"qs_airplane": {
+"doc": "shell-fill-cells",
+"key": "cells.es.qs_airplane"
+},
+"qs_saver": {
+"doc": "shell-fill-cells",
+"key": "cells.es.qs_saver"
+},
+"s3_dockstyle": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_dockstyle"
+},
+"s3_p_ask": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_ask"
+},
+"s3_p_badhost": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_badhost"
+},
+"s3_p_below": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_below"
+},
+"s3_p_ceilline": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_ceilline"
+},
+"s3_p_checking": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_checking"
+},
+"s3_p_clip": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_clip"
+},
+"s3_p_cpuline": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_cpuline"
+},
+"s3_p_denied": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_denied"
+},
+"s3_p_govline": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_govline"
+},
+"s3_p_granted": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_granted"
+},
+"s3_p_hw": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_hw"
+},
+"s3_p_na": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_na"
+},
+"s3_p_nofile": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_nofile"
+},
+"s3_p_off": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_off"
+},
+"s3_p_on": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_on"
+},
+"s3_p_online": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_online"
+},
+"s3_p_parked": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_parked"
+},
+"s3_p_prompt": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_prompt"
+},
+"s3_p_scr": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_scr"
+},
+"s3_p_set": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_set"
+},
+"s3_p_state": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_state"
+},
+"s3_p_unavail": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_unavail"
+},
+"s3_p_unread": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_p_unread"
+},
+"s3_runstyle": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_runstyle"
+},
+"s3_nobatt": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_nobatt"
+},
+"s3_nonet": {
+"doc": "shell-fill-cells",
+"key": "cells.es.s3_nonet"
+}
+}
 }

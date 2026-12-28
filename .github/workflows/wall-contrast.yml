@@ -50,7 +50,12 @@ jobs:
         run: |
           set -uo pipefail
           rc=0
-          node tools/check-walls.mjs --contrast=all --json > /tmp/walls.json 2>/tmp/walls.err || rc=$?
+          # EVERY WIDTH THE GATE KNOWS, NAMED. The full table is 360 and 390 (phone), 1440x900 and 1440x840
+          # (desktop), 1280x740, 732x380, 1920x1080 and 844x390 (the short landscape desktop) - and a window
+          # that cut them off in a local run is how the desktop cells went ungraded in the first place.
+          # --sizes filters by width, so naming 1440 covers both of its entries. Unmeasured is not passing, so
+          # the widths are stated here rather than left to a default that a later edit could narrow.
+          node tools/check-walls.mjs --contrast=all --sizes=360,390,732,844,1280,1440,1920 --json > /tmp/walls.json 2>/tmp/walls.err || rc=$?
           sed -n '1,120p' /tmp/walls.err
           # A CRASH EXITS 1, THE SAME CODE A FAILING LABEL USES, so the exit code alone cannot tell "a label is
           # below 4.5:1" from "the gate never ran". On 2026-12-28 the first run of this workflow died on

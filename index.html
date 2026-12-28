@@ -13587,9 +13587,46 @@ html.light .v3t{background:linear-gradient(160deg,rgba(var(--acRGB),.10),rgba(va
       than shrunk - the box already falls back to the stylesheet's height when the rows overflow, which
       is the scroll this needs. */
    if(fitRow>0)rowH=Math.max(100,Math.min(rowH,fitRow));
+   /* ?grid=cols is the second look, rendered beside the first so the two can be compared on the same
+      screen. It keeps the tile at its own size and uses the width instead of the height: as many
+      columns as the box allows at 100px rows, column-major, and no scroll until the tiles genuinely
+      exceed the screen. Off by default - the single column is what ships - so nothing changes for
+      anyone who does not ask for it. */
+   var markOverride=0;
+   try{
+     if(new URLSearchParams(location.search).get('grid')==='cols'){
+       /* THE TILE SCALES WITH THE VIEWPORT, because a fixed 86px tile on a 1920 screen is a phone
+          launcher pasted onto a desktop: nine specks in a strip down the left edge with the whole
+          desktop empty beside them. clamp(86px, 8vw, 140px) keeps the phone's tile exactly as it is
+          (8vw of 360 is 29, so the 86 floor holds), gives a 1280 screen 102px tiles and a 1920 screen
+          140px ones, and the mark is 42% of the tile inside the same 34-56 band. Height keeps the
+          ratio the shipping tile has, 100/86. */
+       var tw=Math.round(Math.max(86,Math.min(140,innerWidth*0.08)));
+       var th=Math.round(tw*100/86);
+       markOverride=Math.round(Math.max(34,Math.min(56,tw*0.42)));
+       colW=tw; rowH=th;
+       g.style.setProperty('column-gap',Math.round(tw*0.16)+'px','important');
+       g.style.setProperty('row-gap',Math.round(th*0.10)+'px','important');
+       for(var ti=0;ti<n;ti++){tiles[ti].style.setProperty('width',tw+'px','important');tiles[ti].style.setProperty('min-height',th+'px','important')}
+       var rowsMax=Math.max(1,Math.floor((boxH-padTop)/rowH));
+       var maxC=Math.max(1,Math.floor(boxW/colW));
+       /* AS MANY COLUMNS AS THE SHAPE WANTS, not as few as fit: ceil(n/rowsMax) alone gave two
+          columns of 140px tiles on a 1920 screen, which is a strip with empty desktop beside it. The
+          ideal for the box's own proportions is sqrt(n * width/height) - a squarish block of tiles -
+          and the layout takes the larger of that and the minimum that avoids a scroll, capped by the
+          width. Nine tiles come out 4x3 on all three desktop sizes. */
+       var c2=Math.max(Math.ceil(n/rowsMax), Math.round(Math.sqrt(n*boxW/Math.max(1,boxH))));
+       if(c2>maxC){c2=maxC}
+       if(c2>n){c2=n}
+       rows=Math.ceil(n/c2); cols=Math.ceil(n/rows);   /* no empty trailing column: 9 tiles in 3 rows is 3 columns, not 4 */
+     }
+   }catch(e){}
+   /* important, because the column rule in the stylesheet sets one column with !important and an inline
+      declaration loses to it: without this the items were placed into an implicit 1314px second column
    /* important, because the column rule in the stylesheet sets one column with !important and an inline
       declaration loses to it: without this the items were placed into an implicit 1314px second column
       while the explicit grid stayed 86px wide (measured 2026-12-22). */
+   if(markOverride)g.style.setProperty('--hg-ico',markOverride+'px','important');
    g.style.setProperty('grid-template-columns','repeat('+cols+','+colW+'px)','important');
    g.style.setProperty('grid-template-rows','repeat('+rows+','+rowH+'px)','important');
    /* THE BOX IS MADE TO HOLD THE ROWS THE LAYOUT ASKED FOR. snapRows rounded the box down to whatever

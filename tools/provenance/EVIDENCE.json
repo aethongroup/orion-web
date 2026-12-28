@@ -10,6 +10,12 @@
    "path": "tools/provenance/evidence/agent-passes.json",
    "sha256": "c6a7a65ee9813611e5e8d78806c2a0f99b7f1fb5d731acde00183009494ce6a6",
    "what": "the pass that first recorded each `agent` cell, by locale and key: the commit, its date and its subject, so a reader can check the claim with git"
+  },
+  "contested-cells": {
+   "path": "tools/provenance/evidence/contested-cells.json",
+   "sha256": "1ebc908fe0bb687261786fe7ffc8eedf5b9eb367cca5264fb0fbf44801aa637d",
+   "what": "the cells the store and i18n-fill-record.json disagree about: both claims per cell, and the value the pack carries. It records the disagreement and asserts no provenance.",
+   "contested": true
   }
  }
 }

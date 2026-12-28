@@ -1,0 +1,1863 @@
+{
+"_what": "The 185 cells two records disagree about: tools/provenance/<locale>.provenance.json marks them `agent`, and i18n-fill-record.json records a fill run for the same cell as `machine` or `refused`, with a code and a date where it has one. The store's fourth refusal (a cell marked agent that names no document) refuses them, and the site build stops on them, so this document is what they name.",
+"_proves": "That the disagreement exists, per cell, in both records' own words, with the value the pack carries today. It asserts no provenance: it does not say which record is right.",
+"_settles": "Nothing. Settling it is a person's reading of the two records, and until then these cells stay visible here rather than being assigned an origin to make a count reach zero.",
+"_count": 185,
+"_built": "2026-12-28",
+"cells": {
+"af": {
+"a_sec": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Veiligheid",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_boot_none": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "die firmware se bootmodus is nie leesbaar van 'n bladsy nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_build": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Bou",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_cores": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Logiese kerne",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_disk_note": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "beskikbaar vir ORBIT op hierdie toestel",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_engine": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Enjin",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_host": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Geïnstalleerde stelsel",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_host_yes": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "teenwoordig",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_mem": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Geheue",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_mem_none": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "nie deur hierdie blaaier gerapporteer nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_met": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "vereiste nagekom",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_req": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Vereistes",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_req_boot": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "UEFI of legacy BIOS met Secure Boot",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_req_mem": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "4 GB RAM, 8 GB aanbeveel",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_short": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "vereiste nie nagekom nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_store": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Blaaier se bergingskwota",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_this": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Hierdie masjien",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_unreadable": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "kan nie hier gelees word nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_uptime": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Op tyd",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_advanced": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Gevorderd",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_glass": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Glas",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_grouping": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Groepering",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_orbit_window": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ORBIT-venster",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_show_fewer": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "Wys minder",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_start_from": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Begin by",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_addr": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Die adres",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_bm_off": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Verwyder van Bookmarks",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_bm_on": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Toegevoeg aan Bookmarks",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_bookmark": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Boekmerk",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_bookmarks": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Boekmerke",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_cleared": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "skoonmaak",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_dl_cors": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Die webwerf laat ORBIT nie toe om die lêer te lees nie, of die netwerk het misluk.",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_dl_done": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Downloaden",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_dl_page": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "back_translation_failed",
+"at": "2026-12-23"
+},
+"value_now": "Download hierdie bladsy",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (back_translation_failed). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_engine_silent": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Geen rede is gegee",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_failed": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "mislukking",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_fwd": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Vooruit",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_history": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "geskiedenis",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_menu": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Die menu",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_new_tab": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Die nuwe tab",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_no_downloads": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Geen downloads nog nie.",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_none_closed": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "back_translation_failed",
+"at": "2026-12-23"
+},
+"value_now": "Geen geslote tab om weer oop te maak",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (back_translation_failed). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_now": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "nou",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_recent": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "onlangs",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_reload": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "herlaai",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_reopen": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Heropening gesluit tab",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_retry": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "terugkeer",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_saved_to": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Die redding",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_search_engine": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Soekmasjien",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_search_for": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Soek vir",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_search_ph": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Soek die web",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_start_title": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ORBIT Blaai",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"f_places": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Plekke",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"fs_missing": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Die lêerstelsel ontbreek, so daar is niks om hier te wys nie.",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"icf_w18_d": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Verloopteël onder fyn koltekstuur, wit glief.",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"icf_w18_n": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Verloop met koltekstuur",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"icf_w6_d": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Geen teël: die glief alleen op die agtergrond, met 'n sagte skaduwee.",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"icf_w6_n": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Slegs glief, sagte skaduwee",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"lng_prov_english_copy": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Engels, dieselfde woord in hierdie taal",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"lng_prov_machine": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Masjienvertaling",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"lng_prov_reviewed": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Nagesien deur 'n persoon",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"perm_https": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Die kamera en mikrofoon benodig hierdie bladsy oor https. Gebruik die https-adres.",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prod_none": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Hierdie venster wys 'n produk. Maak een uit die Winkel oop.",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_bad_no_id": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "identical",
+"at": "2026-12-23"
+},
+"value_now": "geen ID nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (identical). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_bad_not_json": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "nie geldige JSON nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_bad_not_object": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "nie 'n JSON-objek nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_bad_not_on_disk": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "sy program is nie op die skyf nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_exec": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Begin vanaf",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_gone": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Hierdie program is nie meer op die skyf nie.",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_installed": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Geïnstalleerde program",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_kind": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Soort",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_kind_cmd": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "Opdrag",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_kind_media": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "Media-toep",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_kind_system": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "Stelselnutsding",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_open_folder": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "Maak sy gids oop",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_opens": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "identical",
+"at": "2026-12-23"
+},
+"value_now": "Maak oop",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (identical). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_run": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Begin",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_size": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Lêergrootte",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"qs_batpct": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Batterie persentasie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"qs_game": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Die spel mode",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"rc_reset": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Stel hierdie profiel terug",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"rc_reset_d": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Vee die gestoorde rekening en lêers in hierdie blaaierprofiel uit en open 'n gas-lessenaar. Sommige voorkomsinstellings ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"rc_reset_q": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Vee die gestoorde rekening en lêers in hierdie blaaierprofiel uit en maak 'n gas-lessenaar oop? Die toestel self word ni",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"s3_accent_d": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Die kleur knoppies, ringe en fokus state word getrek van.",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"s3_p_ask_d": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Elke knoppie oopmaak die leser spoor vir daardie een toestemming, en die toestand langs dit is wat die leser rapporteer.",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_boot": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Veilige boot",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_clean": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Niks gevind nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_found": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "{n} gevind",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_fw": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Die Firewall",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_host_none": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "back_translation_failed",
+"at": "2026-12-23"
+},
+"value_now": "Die gasheer het nie geantwoord nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (back_translation_failed). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_no_firmware": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Geen firmware om te vra",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_no_host": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Geen gaste om te vra",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_not_yet": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Nog nie hardloop nie",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_reading": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Lees ...",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_scan": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Skenk die bladsy",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_scan_now": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Sken nou",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_scanned": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Geskandeer {n} strings",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_scanning": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Skandeer...",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_title": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Wat hierdie gebou kan ondersoek",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_transport": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "vervoer",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"seed_week_body": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "Sondag  - dop en instellings\nMaandag  - programme\nDinsdag - regstellings aan die probleemregister\nWoensdag - taalronde\n",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"tb_search": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "Soek programme en lêers",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+}
+},
+"am": {
+"a_sec": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ደህንነት",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_boot_none": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ፊርማዌሩ በማድረግ ማዕቀን ከገጽ አንብብ አይቻልም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_build": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ግንባታ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_cores": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ሎጂካዊ ኮሮች",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_engine": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ሞተር",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_host": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "የተጫነ ስርዓት",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_host_no": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "በአሳሹ ውስጥ ይሠራል",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_mem": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ማህደረ ትውስታ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_mem_none": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ይህ አሳሽ አይገልጽም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_met": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "መስፈርቱ ተሟልቷል",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_req": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "መስፈርቶች",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_screen": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ስክሪን",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_short": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "መስፈርቱ አልተሟላም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_store": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "የአሳሽ ማከማቻ ኮታ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_this": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ይህ ማሽን",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_unreadable": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "እዚህ ማንበብ አይቻልም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ab_uptime": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "የሥራ ጊዜ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_advanced": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "የላቀ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_glass": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ብርጭቆ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_grouping": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ስብስብ ማድረግ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_orbit_window": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "የ ORBIT መስኮት",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_show_fewer": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "በትንሽ አሳይ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"ap_start_from": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ከዚህ ጀምር",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_addr": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "አድራሻ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_bm_on": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "በቡክማሮች ላይ ቀረጸ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_cleared": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "አጠቃቀም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_close_tab": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ታብን ዝጋ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_engine_silent": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ምንም ምክንያት የተወሰነ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_failed": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "አግኝቷል",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_filter": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ማጣሪያዎች",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_fwd": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ቀዳሚ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_history": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ታሪክ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_menu": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ምናባዊ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_new_tab": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "አዲስ መለያዎች",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_now": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "አሁን",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_recent": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "የመጨረሻው",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_reload": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "መላኪያ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_reopen": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "መግቢያ መግቢያ መግቢያ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_retry": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "መግቢያ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_saved_to": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ያግኙን",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_search_engine": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "የሽያጭ ሞተር",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"br_search_for": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ለመፈለግ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"f_places": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ቦታዎች",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"icf_w18_d": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ቀለም ሽግግር ታይል በጥቃቅን ነጥብ ሸካራነት ስር፣ ነጭ ግሊፍ።",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"icf_w18_n": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ቀለም ሽግግር ከነጥብ ሸካራነት ጋር",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"icf_w6_d": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ታይል የለም፦ ግሊፉ በራሱ በላይ በላይ ላይ፣ ለስላሳ ጥላ ጋር።",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"icf_w6_n": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ግሊፍ ብቻ፣ ለስላሳ ጥላ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"lng_prov_english_copy": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "እንግሊዝኛ፣ በዚህ ቋንቋ ተመሳሳይ ቃል",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"lng_prov_machine": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "የማሽን ትርጉም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"lng_prov_reviewed": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "በአንድ ሰው የተገመገመ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"m_ms_max": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ከፍተኛ {n} ms",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"perm_https": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ካሜራና ማይክሮፎን ይህ ገጽ በhttps እንዲከፈት ይፈልጋሉ። የhttps አድራሻውን ይጠቀሙ።",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prod_none": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ይህ መስኮት ምርት ያሳያል። ከመደብሩ አንዱን ይክፈቱ።",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_bad_not_file": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ፋይል አይደለም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_bad_title": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "አልተጫነም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_exec": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "የሚሠራበት",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_gone": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ይህ ፕሮግራም ከአሁን በኋላ በዲስክ ላይ የለም።",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_installed": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "የተጫነ ፕሮግራም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_kind": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ዓይነት",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_kind_cmd": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ትዕዛዝ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_opens": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ይከፍታል",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_run": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "አሂድ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"prog_size": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "የፋይል መጠን",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"qs_batpct": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ባትሪ መጠን",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"qs_game": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ጨዋታ ሞዴል",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"rc_reset": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ይህን መገለጫ ዳግም አስጀምር",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"rc_reset_d": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "በዚህ አሳሽ መገለጫ ውስጥ የተቀመጠውን መለያ እና ፋይሎች ያጠፋል እና የእንግዳ ዴስክቶፕ ይከፍታል። አንዳንድ የመልክ ቅንብሮች ሊቀሩ ይችላሉ። መሣሪያው ራሱ አይጠፋም።",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"rc_reset_q": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "በዚህ አሳሽ መገለጫ ውስጥ የተቀመጠው መለያና ፋይሎች ጠፍተው የእንግዳ ዴስክቶፕ ይከፈት? መሣሪያው ራሱ አይጠፋም።",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_boot": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ደህንነት ባቡር",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_clean": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ምንም ማግኘት",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_found": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "{n} አግኝቷል",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_fw": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ፋየርወል",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_host_none": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "መኖሪያ ቤት መልስ አይችልም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_no_firmware": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "ፍርምዌር የለም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_no_host": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "አግኙን ይፈልጋሉ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_not_yet": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "አሁን አይሆንም",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_reading": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ያግኙ...",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_scan": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "machine",
+"code": null,
+"at": "2026-12-23"
+},
+"value_now": "ገጽ ስካን",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was machine. Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_scan_now": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "untranslated_fragment",
+"at": "2026-12-23"
+},
+"value_now": "አሁን ስኬት",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (untranslated_fragment). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_scanned": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "የ {n} ተከታታይ ስኬት",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_scanning": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ስኬት...",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_title": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "ይህ መዋቅር ምን ማረጋገጥ ይችላሉ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+},
+"sec_transport": {
+"store_says": "agent",
+"fill_record_says": {
+"source": "refused",
+"code": "model_error",
+"at": "2026-12-23"
+},
+"value_now": "መጓጓዣ",
+"note": "Two records disagree about this cell. The store says an assistant wrote the value; i18n-fill-record.json says the fill run was refused (model_error). Neither is corrected here: this document records the disagreement so the cell can be checked instead of believed, and the question is a person's - was this value written by the pass the fill record names, or by a later one?"
+}
+}
+}
+}

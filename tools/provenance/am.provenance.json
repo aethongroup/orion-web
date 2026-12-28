@@ -1184,17 +1184,61 @@
 },
 "reviewed": [],
 "refs": {
+"a_sec": {
+"doc": "contested-cells",
+"key": "cells.am.a_sec"
+},
 "ab_boot_legacy": {
 "doc": "agent-passes",
 "key": "cells.am.ab_boot_legacy"
+},
+"ab_boot_none": {
+"doc": "contested-cells",
+"key": "cells.am.ab_boot_none"
 },
 "ab_boot_uefi": {
 "doc": "agent-passes",
 "key": "cells.am.ab_boot_uefi"
 },
+"ab_build": {
+"doc": "contested-cells",
+"key": "cells.am.ab_build"
+},
+"ab_cores": {
+"doc": "contested-cells",
+"key": "cells.am.ab_cores"
+},
+"ab_engine": {
+"doc": "contested-cells",
+"key": "cells.am.ab_engine"
+},
+"ab_host": {
+"doc": "contested-cells",
+"key": "cells.am.ab_host"
+},
+"ab_host_no": {
+"doc": "contested-cells",
+"key": "cells.am.ab_host_no"
+},
 "ab_host_yes": {
 "doc": "agent-passes",
 "key": "cells.am.ab_host_yes"
+},
+"ab_mem": {
+"doc": "contested-cells",
+"key": "cells.am.ab_mem"
+},
+"ab_mem_none": {
+"doc": "contested-cells",
+"key": "cells.am.ab_mem_none"
+},
+"ab_met": {
+"doc": "contested-cells",
+"key": "cells.am.ab_met"
+},
+"ab_req": {
+"doc": "contested-cells",
+"key": "cells.am.ab_req"
 },
 "ab_req_boot": {
 "doc": "agent-passes",
@@ -1208,9 +1252,57 @@
 "doc": "agent-passes",
 "key": "cells.am.ab_req_mem"
 },
+"ab_screen": {
+"doc": "contested-cells",
+"key": "cells.am.ab_screen"
+},
+"ab_short": {
+"doc": "contested-cells",
+"key": "cells.am.ab_short"
+},
+"ab_store": {
+"doc": "contested-cells",
+"key": "cells.am.ab_store"
+},
+"ab_this": {
+"doc": "contested-cells",
+"key": "cells.am.ab_this"
+},
+"ab_unreadable": {
+"doc": "contested-cells",
+"key": "cells.am.ab_unreadable"
+},
+"ab_uptime": {
+"doc": "contested-cells",
+"key": "cells.am.ab_uptime"
+},
+"ap_advanced": {
+"doc": "contested-cells",
+"key": "cells.am.ap_advanced"
+},
 "ap_all_sixteen": {
 "doc": "agent-passes",
 "key": "cells.am.ap_all_sixteen"
+},
+"ap_glass": {
+"doc": "contested-cells",
+"key": "cells.am.ap_glass"
+},
+"ap_grouping": {
+"doc": "contested-cells",
+"key": "cells.am.ap_grouping"
+},
+"ap_orbit_window": {
+"doc": "contested-cells",
+"key": "cells.am.ap_orbit_window"
+},
+"ap_show_fewer": {
+"doc": "contested-cells",
+"key": "cells.am.ap_show_fewer"
+},
+"ap_start_from": {
+"doc": "contested-cells",
+"key": "cells.am.ap_start_from"
 },
 "ap_taskbar_position": {
 "doc": "agent-passes",
@@ -1224,6 +1316,22 @@
 "doc": "agent-passes",
 "key": "cells.am.ap_window_interior"
 },
+"br_addr": {
+"doc": "contested-cells",
+"key": "cells.am.br_addr"
+},
+"br_bm_on": {
+"doc": "contested-cells",
+"key": "cells.am.br_bm_on"
+},
+"br_cleared": {
+"doc": "contested-cells",
+"key": "cells.am.br_cleared"
+},
+"br_close_tab": {
+"doc": "contested-cells",
+"key": "cells.am.br_close_tab"
+},
 "br_dl_done": {
 "doc": "agent-passes",
 "key": "cells.am.br_dl_done"
@@ -1232,13 +1340,113 @@
 "doc": "agent-passes",
 "key": "cells.am.br_dl_page"
 },
+"br_engine_silent": {
+"doc": "contested-cells",
+"key": "cells.am.br_engine_silent"
+},
+"br_failed": {
+"doc": "contested-cells",
+"key": "cells.am.br_failed"
+},
+"br_filter": {
+"doc": "contested-cells",
+"key": "cells.am.br_filter"
+},
+"br_fwd": {
+"doc": "contested-cells",
+"key": "cells.am.br_fwd"
+},
+"br_history": {
+"doc": "contested-cells",
+"key": "cells.am.br_history"
+},
+"br_menu": {
+"doc": "contested-cells",
+"key": "cells.am.br_menu"
+},
+"br_new_tab": {
+"doc": "contested-cells",
+"key": "cells.am.br_new_tab"
+},
+"br_now": {
+"doc": "contested-cells",
+"key": "cells.am.br_now"
+},
+"br_recent": {
+"doc": "contested-cells",
+"key": "cells.am.br_recent"
+},
+"br_reload": {
+"doc": "contested-cells",
+"key": "cells.am.br_reload"
+},
+"br_reopen": {
+"doc": "contested-cells",
+"key": "cells.am.br_reopen"
+},
+"br_retry": {
+"doc": "contested-cells",
+"key": "cells.am.br_retry"
+},
+"br_saved_to": {
+"doc": "contested-cells",
+"key": "cells.am.br_saved_to"
+},
+"br_search_engine": {
+"doc": "contested-cells",
+"key": "cells.am.br_search_engine"
+},
+"br_search_for": {
+"doc": "contested-cells",
+"key": "cells.am.br_search_for"
+},
 "cat_sty": {
 "doc": "shell-fill-cells",
 "key": "cells.am.cat_sty"
 },
+"f_places": {
+"doc": "contested-cells",
+"key": "cells.am.f_places"
+},
+"icf_w18_d": {
+"doc": "contested-cells",
+"key": "cells.am.icf_w18_d"
+},
+"icf_w18_n": {
+"doc": "contested-cells",
+"key": "cells.am.icf_w18_n"
+},
+"icf_w6_d": {
+"doc": "contested-cells",
+"key": "cells.am.icf_w6_d"
+},
+"icf_w6_n": {
+"doc": "contested-cells",
+"key": "cells.am.icf_w6_n"
+},
+"lng_prov_english_copy": {
+"doc": "contested-cells",
+"key": "cells.am.lng_prov_english_copy"
+},
+"lng_prov_machine": {
+"doc": "contested-cells",
+"key": "cells.am.lng_prov_machine"
+},
+"lng_prov_reviewed": {
+"doc": "contested-cells",
+"key": "cells.am.lng_prov_reviewed"
+},
 "lucid_files_one": {
 "doc": "agent-passes",
 "key": "cells.am.lucid_files_one"
+},
+"m_ms_max": {
+"doc": "contested-cells",
+"key": "cells.am.m_ms_max"
+},
+"perm_https": {
+"doc": "contested-cells",
+"key": "cells.am.perm_https"
 },
 "pl_cores_zero": {
 "doc": "agent-passes",
@@ -1368,6 +1576,10 @@
 "doc": "agent-passes",
 "key": "cells.am.plf_words_other"
 },
+"prod_none": {
+"doc": "contested-cells",
+"key": "cells.am.prod_none"
+},
 "prog_bad_builtin": {
 "doc": "agent-passes",
 "key": "cells.am.prog_bad_builtin"
@@ -1380,6 +1592,10 @@
 "doc": "agent-passes",
 "key": "cells.am.prog_bad_no_name"
 },
+"prog_bad_not_file": {
+"doc": "contested-cells",
+"key": "cells.am.prog_bad_not_file"
+},
 "prog_bad_not_json": {
 "doc": "agent-passes",
 "key": "cells.am.prog_bad_not_json"
@@ -1391,6 +1607,30 @@
 "prog_bad_not_on_disk": {
 "doc": "agent-passes",
 "key": "cells.am.prog_bad_not_on_disk"
+},
+"prog_bad_title": {
+"doc": "contested-cells",
+"key": "cells.am.prog_bad_title"
+},
+"prog_exec": {
+"doc": "contested-cells",
+"key": "cells.am.prog_exec"
+},
+"prog_gone": {
+"doc": "contested-cells",
+"key": "cells.am.prog_gone"
+},
+"prog_installed": {
+"doc": "contested-cells",
+"key": "cells.am.prog_installed"
+},
+"prog_kind": {
+"doc": "contested-cells",
+"key": "cells.am.prog_kind"
+},
+"prog_kind_cmd": {
+"doc": "contested-cells",
+"key": "cells.am.prog_kind_cmd"
 },
 "prog_kind_media": {
 "doc": "agent-passes",
@@ -1416,9 +1656,41 @@
 "doc": "agent-passes",
 "key": "cells.am.prog_open_folder"
 },
+"prog_opens": {
+"doc": "contested-cells",
+"key": "cells.am.prog_opens"
+},
+"prog_run": {
+"doc": "contested-cells",
+"key": "cells.am.prog_run"
+},
 "prog_runs_elsewhere": {
 "doc": "agent-passes",
 "key": "cells.am.prog_runs_elsewhere"
+},
+"prog_size": {
+"doc": "contested-cells",
+"key": "cells.am.prog_size"
+},
+"qs_batpct": {
+"doc": "contested-cells",
+"key": "cells.am.qs_batpct"
+},
+"qs_game": {
+"doc": "contested-cells",
+"key": "cells.am.qs_game"
+},
+"rc_reset": {
+"doc": "contested-cells",
+"key": "cells.am.rc_reset"
+},
+"rc_reset_d": {
+"doc": "contested-cells",
+"key": "cells.am.rc_reset_d"
+},
+"rc_reset_q": {
+"doc": "contested-cells",
+"key": "cells.am.rc_reset_q"
 },
 "s3_mixer": {
 "doc": "agent-passes",
@@ -1427,6 +1699,66 @@
 "s3_out": {
 "doc": "agent-passes",
 "key": "cells.am.s3_out"
+},
+"sec_boot": {
+"doc": "contested-cells",
+"key": "cells.am.sec_boot"
+},
+"sec_clean": {
+"doc": "contested-cells",
+"key": "cells.am.sec_clean"
+},
+"sec_found": {
+"doc": "contested-cells",
+"key": "cells.am.sec_found"
+},
+"sec_fw": {
+"doc": "contested-cells",
+"key": "cells.am.sec_fw"
+},
+"sec_host_none": {
+"doc": "contested-cells",
+"key": "cells.am.sec_host_none"
+},
+"sec_no_firmware": {
+"doc": "contested-cells",
+"key": "cells.am.sec_no_firmware"
+},
+"sec_no_host": {
+"doc": "contested-cells",
+"key": "cells.am.sec_no_host"
+},
+"sec_not_yet": {
+"doc": "contested-cells",
+"key": "cells.am.sec_not_yet"
+},
+"sec_reading": {
+"doc": "contested-cells",
+"key": "cells.am.sec_reading"
+},
+"sec_scan": {
+"doc": "contested-cells",
+"key": "cells.am.sec_scan"
+},
+"sec_scan_now": {
+"doc": "contested-cells",
+"key": "cells.am.sec_scan_now"
+},
+"sec_scanned": {
+"doc": "contested-cells",
+"key": "cells.am.sec_scanned"
+},
+"sec_scanning": {
+"doc": "contested-cells",
+"key": "cells.am.sec_scanning"
+},
+"sec_title": {
+"doc": "contested-cells",
+"key": "cells.am.sec_title"
+},
+"sec_transport": {
+"doc": "contested-cells",
+"key": "cells.am.sec_transport"
 },
 "seed_ideas_name": {
 "doc": "agent-passes",

@@ -139,6 +139,9 @@ def load_record(path):
     return {'origin': rec, 'reviewed': []}
 
 
+CONTESTED_DOCS = {}
+
+
 def load_evidence(provdir, root):
     """The documents a record's refs may point into: id -> (path, wanted sha256, parsed document or an error)."""
     p = os.path.join(provdir, 'EVIDENCE.json')
@@ -166,6 +169,11 @@ def load_evidence(provdir, root):
             out[name] = (full, want, json.loads(blob.decode('utf-8')))
         except Exception as exc:  # noqa: BLE001
             out[name] = (full, want, 'the document is not JSON (%s)' % exc)
+    # A DOCUMENT THAT RECORDS A DISAGREEMENT SAYS SO IN ITS OWN HEADER, and the header is read here so the
+    # count printed below is derived from the store rather than typed into this file.
+    for name, row in (head.get('documents') or {}).items():
+        if row.get('contested') and name in out:
+            CONTESTED_DOCS[name] = row.get('what') or name
     return out
 
 
@@ -524,6 +532,15 @@ def main():
         print('... and %d more warnings' % (len(report['warnings']) - 20))
     print('%d strings compared across %d locales, %d violations, %d warnings'
           % (total_strings, len(locales), total_violations, len(report['warnings'])))
+    # A CONTESTED CELL IS NAMED ON EVERY RUN, PASS OR FAIL. A run that prints "0 violations" and says nothing
+    # about the cells whose provenance two records disagree on reads as clean, and in six weeks nobody would
+    # know they were there. The count comes from the store's own refs and the documents' own headers, so it
+    # cannot drift from what the files say.
+    for doc_name in sorted(CONTESTED_DOCS):
+        named = sum(1 for rec in records.values() for ref in (rec.get('refs') or {}).values()
+                    if isinstance(ref, dict) and ref.get('doc') == doc_name)
+        print('CONTESTED %d cell(s) name %s and it asserts no provenance for them - the disagreement is recorded, '
+              'not settled; 0 asserted' % (named, doc_name))
 
     if args.index and not total_violations:
         idx = load_json(args.index) if os.path.exists(args.index) else {}

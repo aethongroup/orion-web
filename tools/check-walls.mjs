@@ -75,7 +75,12 @@ const ALL_WALLS = (() => {
     const gen = readFileSync(join(here, '..', 'wall', 'walls.gen.js'), 'utf8');
     const m = /window\.WALLPICK\s*=\s*\[([0-9,\s]+)\]/.exec(gen);
     if (!m) return fallback;
-    const ids = m[1].split(',').map((n) => Number(n.trim())).filter((n) => n >= 200 && n < 500);
+    // The upper bound here was 500, and it was invisible: every wallpaper numbered 500 or above was
+    // read out of the manifest and then dropped, so a new direction could be added to the picker and
+    // never measured for contrast. Six of them were, on 2026-12-28 - the gate reported "ok" for walls
+    // it had never opened. Ids are three digits and nothing else in the file uses a range, so the only
+    // filter is the one that has a reason: parked ids below 200 are not in the picker at all.
+    const ids = m[1].split(',').map((n) => Number(n.trim())).filter((n) => n >= 200);
     return ids.length ? ids : fallback;
   } catch { return fallback; }
 })();

@@ -31,12 +31,16 @@ permissions:
 # group, and each dispatch gets its own, so nothing can evict anything: what still serialises is the append,
 # and tools/append-series-line.sh already rebases onto whatever landed while the audit ran.
 #
+# Two buckets, not one per run: dispatches still queue behind each other, because two appends racing is the
+# race this group was introduced for in the first place - one pending dispatch may be superseded by the next,
+# which is a hand asking twice and is fine. What changes is that the cron can no longer be the one superseded.
+#
 # Measured 2026-12-29: the series' newest line was 01:02:46 and the 02:0x and 03:0x hours were missing after an
 # earlier 2h10m gap. Those hours have NO run at all rather than a cancelled one - the scheduler did not fire
 # them - so this key is the half of the trap this file can fix, and the age check below is the half that
 # notices the other half. A dropped cron cannot be prevented from here; it can only be made to shout.
 concurrency:
-  group: deploy-audit-${{ github.event_name == 'schedule' && 'cron' || format('dispatch-{0}', github.run_id) }}
+  group: deploy-audit-${{ github.event_name == 'schedule' && 'cron' || 'dispatch' }}
   cancel-in-progress: false
 jobs:
   audit:

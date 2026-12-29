@@ -1539,7 +1539,28 @@ try {
   if (bj.digest !== ver.indexSha256) fails.push('build.json digest does not match version.json indexSha256');
   if (bj.bytes !== ver.indexBytes) fails.push('build.json bytes ' + bj.bytes + ' does not match version.json indexBytes ' + ver.indexBytes);
   const listed = readFileSync(join(root, 'files.txt'), 'utf8').trim().split('\n').filter(Boolean).length;
-  if (bj.files !== listed) fails.push('build.json files ' + bj.files + ' does not match files.txt (' + listed + ')');
+  if (bj.files !== listed) {
+    // THE TWO NUMBERS COME FROM TWO RUNS, AND THE OLD MESSAGE SAID THE WRONG THING ABOUT WHICH. build.json's count
+    // and files.txt's list are both written by this tree's own tooling (tools/files-list.mjs and
+    // tools/stamp-build-orbit.mjs), but in separate steps that are committed separately - so they can describe two
+    // different trees. Measured 2026-12-29: a run reported "build.json files 1774 does not match files.txt (1761)",
+    // which reads like thirteen missing strings and was a stale pair; files.txt had not changed between the two
+    // commits and only build.json had. So the message names the commit each file came from, because that is the
+    // thing a reader has to act on: regenerate both, or find the writer that is wrong on one tree.
+    const commitOf = (rel) => {
+      try { return execFileSync('git', ['log', '-1', '--format=%h', '--', rel], { cwd: root, encoding: 'utf8' }).trim(); }
+      catch { return ''; }
+    };
+    const cBuild = commitOf('build.json');
+    const cFiles = commitOf('files.txt');
+    if (cBuild && cFiles && cBuild !== cFiles) {
+      fails.push('build.json (files ' + bj.files + ') and files.txt (' + listed + ' lines) came from different runs: build.json was last changed in ' + cBuild + ' and files.txt in ' + cFiles + '. Neither number is wrong on its own tree - the pair is stale, so regenerate both (node tools/files-list.mjs, then node tools/stamp-build-orbit.mjs) rather than editing either.');
+    } else if (cBuild && cFiles) {
+      fails.push('build.json files ' + bj.files + ' does not match files.txt (' + listed + '), and both were last changed in the same commit ' + cBuild + ': the pair is not stale, so one of the two writers is wrong on this tree. Re-run node tools/files-list.mjs first - it writes files.txt and then sets build.json\'s count from the same walk, so if the two still disagree after it, the file edited by hand is the one that changed shape.');
+    } else {
+      fails.push('build.json files ' + bj.files + ' does not match files.txt (' + listed + '), and git could not say which commit each came from, so whether this is a stale pair or a wrong writer is not known from here.');
+    }
+  }
 } catch (e) {
   fails.push('build.json is missing or unreadable: ' + e.message);
 }

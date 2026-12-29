@@ -1,1 +1,2 @@
 2026-12-29T05:43:24+0200 audit-deployments: selftest fixture, not a measurement
+2026-12-29T05:43:24+0200 audit-deployments: SILENT - no audit line since this stamp (210 minutes at 2026-12-29T07:13:58Z); the hourly cron has not fired. Recorded where the gap became true, by aethon-desktop's watcher.

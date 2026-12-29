@@ -1082,6 +1082,9 @@ node tools/assert-pages-api.mjs "$DEPLOY" /api/probe --expect-json || { rc=$?; i
 # and every /api/* path answers as an API, not as the site's own HTML document. On 2026-12-10 this
 # site answered /api/apps with Pages' 404 page (text/html, 762 bytes) on five deploys in a row while
 # its own page called that path: nothing in this script looked, so nothing said anything.
+# ITS OWN CASES FIRST. A gate that cannot tell a slow rollout from a missing bundle produces one red for two
+# facts; the self-test drives the three answers with a realistic stale page rather than a two-byte body.
+node tools/check-api-json.mjs --self-test || { echo "ship: the API gate's own cases do not pass, so its verdict would mean nothing" >&2; exit 1; }
 node tools/check-api-json.mjs --deploy "$DEPLOY" || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_API=1; echo "ship: the /api/* paths could not be measured (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
 # The bytes are live and correct; now the record has to name where they came from.
 node tools/check-deploy-commit.mjs --project orion --account "$CLOUDFLARE_ACCOUNT_ID" --commit "$COMMIT"

@@ -367,6 +367,15 @@ if (/<script[^>]+datum-account\.js/.test(html)) fails.push('the shared script is
   }
 }
 
+// THE RULE THIS GATE ENFORCES, WRITTEN WHERE THE NEXT PERSON ADDS A SENTENCE: a new English string is a new hole
+// in every locale at once. This check counts the keys English ships, so the commit that adds one sentence turns
+// every pack short by one cell in the same moment, and nothing about that commit says so. Measured 2026-12-28: the
+// fourteen language-install keys landed in English alone, this gate refused the deploy, and the ship step reported
+// PUSHED, NOT SHIPPED - the tree was already pushed before anything refused it. Two rules follow: an added or
+// changed English sentence carries its locale queue in the same commit, or its gap is recorded by name in
+// tools/lang-gaps-baseline.json; and a sentence that names a mechanism says which mechanism, because a translator
+// cannot recover a noun the source never named (REDLINE's frame-limiter card shipped "cap" as a hat in most
+// languages until the English said "FPS cap").
 // 15. the mirror of the wrong-script rule: for a language that does not write in Latin, a value that is
 //     byte-identical to its English key is almost certainly untranslated, and the script rules cannot see
 //     it because Latin is always allowed. Known ones live in a baseline that must shrink, not grow.

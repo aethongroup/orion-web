@@ -24,8 +24,19 @@ permissions:
   contents: write
 
 # One audit at a time: two runs appending to the same file would race for the same line.
+#
+# BUT THE CRON MUST NOT SHARE A SLOT WITH A DISPATCH. GitHub keeps exactly one pending run per group, so a
+# dispatch arriving while the hourly run waits takes that slot and the hour writes no line - the series then
+# looks alive while an hour is simply missing, which is the state that hides a real gap. The cron gets its own
+# group, and each dispatch gets its own, so nothing can evict anything: what still serialises is the append,
+# and tools/append-series-line.sh already rebases onto whatever landed while the audit ran.
+#
+# Measured 2026-12-29: the series' newest line was 01:02:46 and the 02:0x and 03:0x hours were missing after an
+# earlier 2h10m gap. Those hours have NO run at all rather than a cancelled one - the scheduler did not fire
+# them - so this key is the half of the trap this file can fix, and the age check below is the half that
+# notices the other half. A dropped cron cannot be prevented from here; it can only be made to shout.
 concurrency:
-  group: deploy-audit-series
+  group: deploy-audit-${{ github.event_name == 'schedule' && 'cron' || format('dispatch-{0}', github.run_id) }}
   cancel-in-progress: false
 jobs:
   audit:
@@ -117,7 +128,12 @@ jobs:
         # is a gap that is found hours later by eye, which is how this one was found.
         run: |
           age='${{ steps.silent.outputs.age_m }}'
-          if [ -n "$age" ] && [ "$age" -gt 120 ]; then
+          # 75, NOT 120. The cron is hourly, so a threshold of two hours needs TWO consecutive misses before it
+          # says anything - which is exactly how a series that drops every other hour reads as healthy: each
+          # run it does fire sees an age just under the line. Measured 2026-12-29: the newest line was 01:02:46
+          # and 02:0x and 03:0x were missing, after an earlier 2h10m gap that the 120-minute rule was written
+          # for. At 75 minutes one missed hour is a red, and a run that fires late by a few minutes is not.
+          if [ -n "$age" ] && [ "$age" -gt 75 ]; then
             echo "SILENT SERIES: the newest line was $((age / 60))h$((age % 60))m old when this run started. This run has written one, so the series is current again, but the time before it is a gap and the steps above are where the reason will be."
             exit 1
           fi

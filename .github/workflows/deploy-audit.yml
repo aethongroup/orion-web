@@ -117,7 +117,11 @@ jobs:
             echo 'COULD-NOT-RUN: the audit printed no summary line, so there is nothing to record'
             exit 3
           fi
-          line="$(TZ=Africa/Cairo date +%Y-%m-%dT%H:%M:%S%z) $summary"
+          # WHICH FIRED IT, IN THE LINE ITSELF. A line written by a watcher's dispatch and a line written by the
+          # hourly cron looked identical, so a series kept alive entirely by forced runs read as a healthy
+          # scheduler - which is the one thing this file exists to be evidence about. Measured 2026-12-29: of
+          # four runs in a day, one was the cron and two were the watcher, and the file could not say so.
+          line="$(TZ=Africa/Cairo date +%Y-%m-%dT%H:%M:%S%z) trigger=${{ github.event_name }} $summary"
           # The append lives in tools/append-series-line.sh, not here. On 2026-12-16 this step wrote the
           # line into the runner's own checkout and pushed after a rebase, so the commit carried "insert
           # at the end of the file as it was when the run started": the file that landed was that older
@@ -137,9 +141,19 @@ jobs:
           # run it does fire sees an age just under the line. Measured 2026-12-29: the newest line was 01:02:46
           # and 02:0x and 03:0x were missing, after an earlier 2h10m gap that the 120-minute rule was written
           # for. At 75 minutes one missed hour is a red, and a run that fires late by a few minutes is not.
+          # A GAP THIS RUN INHERITED IS NOT THIS RUN'S VERDICT. This step used to exit 1 on an inherited gap, and
+          # on 2026-12-29 that made the writer red on 13 of its last 15 runs - every one of them a run whose own
+          # audit printed "audit exit: 0". A writer that is almost always red is a series nobody can read: the
+          # colour stops meaning "this run" and starts meaning "the scheduler is still broken", which the reader
+          # has no way to distinguish from "the audit is broken". So the gap is announced - as an error annotation,
+          # which shows on the run page - and the job's own colour is left to mean what it says. The silence verdict
+          # belongs to aethon-desktop's deploy-audit-series-age.yml, which watches this series from outside and
+          # dispatches a run when it is stale; that watcher still reds, and it is the instrument that can see a
+          # scheduler dropping fires, because a run that never starts cannot report its own absence.
           if [ -n "$age" ] && [ "$age" -gt 75 ]; then
-            echo "SILENT SERIES: the newest line was $((age / 60))h$((age % 60))m old when this run started. This run has written one, so the series is current again, but the time before it is a gap and the steps above are where the reason will be."
-            exit 1
+            echo "::error title=SILENT SERIES BEFORE THIS RUN::the newest line was $((age / 60))h$((age % 60))m old when this run started. This run wrote its own line, so the series is current again; the gap is not this run's verdict, and the watcher (deploy-audit-series-age.yml) is where the silence is red."
+            echo "SILENT SERIES BEFORE THIS RUN: $((age / 60))h$((age % 60))m, and this run's own line is written - the gap belongs to the scheduler, not to this run"
+            exit 0
           fi
           echo "the series was ${age:-unknown} minutes old when this run started"
 

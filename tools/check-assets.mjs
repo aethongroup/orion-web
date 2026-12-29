@@ -31,7 +31,7 @@ const SCAN = new Set(['.html', '.css', '.js', '.mjs', '.json', '.webmanifest']);
 // not evidence of a file, and a gate that fails on prose gets switched off.
 const ASSET = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.svg', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.mp3', '.wav', '.mp4', '.webm', '.json', '.css']);
 
-// A TEST IS NOT THE SHELL. workers/lang-fill/test/refuse.test.mjs names en.json, pack.json, batch.json and
+// A TEST IS NOT THE SHELL. The lang-fill worker's refuse.test.mjs (that worker was removed on 2026-12-29) named en.json, pack.json, batch.json and
 // gaps.json as ARGUMENTS to the tool it exercises, and this census resolved each of them against the test
 // file's own directory and failed the deploy looking for files that are inputs, not assets - run 51456977223
 // on 2026-12-23. A file whose name ends .test.mjs, or one under a fixtures/ directory, is not a page and is

@@ -8715,13 +8715,19 @@ function perfLoad(tryNo){
      PERF.why=stale?String(j.why||t('s3_p_stale')):'';
      PERF.loaded=true;refreshSettings();return;
     }
-    /* present:false - the service wrote no file, or the file is not a reading. The host's own
-       sentence is the answer, and the boot copy is offered only as a copy, marked. */
-    const why=String((j&&j.why)||t('s3_p_nofile'));
-    if(window.ORION_PERF&&typeof window.ORION_PERF==='object'){
-     PERF.cached=true;PERF.data=window.ORION_PERF;PERF.why=why;PERF.loaded=true;refreshSettings();return;
-    }
-    PERF.cached=false;PERF.data=null;PERF.why=why;PERF.loaded=true;refreshSettings();return;
+    /* present:false - the service wrote no file, or the file is not a reading. The host's own sentence
+       is the answer, and NOTHING STANDS BEHIND IT: the boot copy is not offered on this path.
+       A COPY BEHIND AN ABSENCE IS A READING NOBODY TOOK. perf.js is written at boot and outlives the
+       boot; with the file gone, drawing it here put numbers on the panel under the host's own reason,
+       which a person reads as a reading with an excuse. The copy is offered only where no host
+       answered at all - perfFromHost's fallback and the no-bridge block below - and there it is
+       marked cached with the reason and the time the machine read it. Absence renders as absence:
+       every row says the host's sentence, and the sentence names the path it could not read.
+       NOT PROVED BY THE 2026-12-30 BOOT ROW, and said plainly: that row's own line (data:true,
+       cached:false, stale:false) cannot be printed by this branch, so the row is not the evidence
+       for this change. The rule is the evidence: this is the only path that could keep a dataset
+       behind present:false, and after this there is none. */
+    PERF.cached=false;PERF.data=null;PERF.why=String((j&&j.why)||t('s3_p_nofile'));PERF.loaded=true;refreshSettings();return;
    }
    /* an older wrapper that injected the reading itself rather than the host's answer */
    PERF.data=j;PERF.cached=false;PERF.why='';PERF.loaded=true;refreshSettings();return;

@@ -674,7 +674,15 @@ jobs:
               # unmeasured". The gate writes one line per size per run; the helper reads the last verdict for each,
               # and answers "unknown" (rather than silence) when the file is missing, so an absent file is never
               # read as "nothing was unmeasured".
-              missed=$(python3 tools/launcher-measurements.py --results "${RUNNER_TEMP:-/tmp}/launcher-scroll-results.tsv" 2>/dev/null | paste -sd';' - | sed 's/;/; /g' || true)
+              launcher_results="${RUNNER_TEMP:-/tmp}/launcher-scroll-results.tsv"
+              if [ -f "$launcher_results" ]; then
+                missed=$(python3 tools/launcher-measurements.py --results "$launcher_results" 2>/dev/null | paste -sd';' - | sed 's/;/; /g' || true)
+              else
+                # No per-size file: read the ship's own log, still last-per-size. The log carries every gate run in
+                # the job, so it holds both the failure and the later measurement; the first match is what quoted a
+                # measured size as unmeasured on 2026-12-30.
+                missed=$(python3 tools/launcher-measurements.py --log "$log" 2>/dev/null | paste -sd';' - | sed 's/;/; /g' || true)
+              fi
               if [ "$state" != "bytes-live-untagged" ]; then
                 # Field one is the state in both shapes (tools/ship.sh writes "deployed <url>" on success and
                 # "bytes-live-untagged <url>" at this exit), so a state this branch does not know means the file

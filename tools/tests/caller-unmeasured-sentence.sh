@@ -51,6 +51,10 @@ run_case() {
   printf '%s\n' "{\"build\":\"$tree_build\"}" > "$d/build.json"
   printf '%s\n' "$outcome_line" > "$d/outcome"
   printf '360x740: unmeasured - the launcher grid was not on the page after 20.1s, 81 reads and 11 login clicks.\n' > "$d/ship.log"
+  # The branch now reads the log through tools/launcher-measurements.py (last measurement per size, not the first
+  # match), so this sandbox has to hold that tool the way the runner's checkout does. A fixture that ran the branch
+  # without it would be testing a directory, not the caller.
+  mkdir -p "$d/tools" && cp "$here/../launcher-measurements.py" "$d/tools/"
   # The caller's own branch, with curl stubbed. The stub refuses a URL containing a space exactly as
   # curl does, so reading the outcome line as a bare URL fails here the way it failed in the run.
   {

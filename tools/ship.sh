@@ -1190,7 +1190,13 @@ fi
 # 66f82d1f3ec1 while refs/tags/v66f82d1f3ec1 answered 404 - a live build that nothing named. A tag push is
 # not rejected by a branch race, so the name lands first and the tree follows; the retry is the shape
 # tools/ci/commit-record.sh already uses, with the rebase carrying the deploy's dirty tree aside.
-if ! sh tools/ci/push-build-tag.sh "$SHIP_REMOTE" "refs/tags/$TAG"; then
+# THE REASON THE TAG COULD NOT BE WRITTEN IS KEPT, because two refusals that look alike need two answers. A tag push
+# that GitHub refuses because the commit publishes a workflow change ("without `workflows` permission") is not a
+# network fault and not a missing scope we can grant: GITHUB_TOKEN's permission set has no such key, and the Actions
+# app's token is GitHub's. A refusal for any other reason is a real failure and stays one.
+TAG_PUSH_LOG="${TMPDIR:-/tmp}/tag-push-$$.log"
+if ! sh tools/ci/push-build-tag.sh "$SHIP_REMOTE" "refs/tags/$TAG" >"$TAG_PUSH_LOG" 2>&1; then
+  cat "$TAG_PUSH_LOG" >&2 || true
   echo "ship: tag push did not land; the final remote check decides after the tree push"
 fi
 TAGGED=$(git rev-parse "$TAG")
@@ -1224,8 +1230,31 @@ fi
 if ! git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG" | grep -q "refs/tags/$TAG$"; then
   echo "ship: the tag is not on the remote after the pushes; writing it once more"
   git push "$SHIP_REMOTE" "refs/tags/$TAG" || true
-  git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG" | grep -q "refs/tags/$TAG$" \
-    || { echo "FAIL: these bytes are live and nothing on the remote names them. $TAG could not be pushed, so the build is deployed and unrecorded - repair the tag by hand and treat this run as a failure."; exit 1; }
+  if ! git ls-remote --tags "$SHIP_REMOTE" "refs/tags/$TAG" | grep -q "refs/tags/$TAG$"; then
+    # TWO VERDICTS, AND THE SECOND IS ONLY ALLOWED ON EVIDENCE. When GitHub refused the ref because the commit
+    # publishes a workflow change, the tag cannot be written with this token at all - no setting will fix it and no
+    # narrower tag rule is acceptable, because that leaves deploys unnamed. What makes that survivable is that the
+    # bytes are named anyway: build.json on the live surface carries this run's commit, and a reader can find it.
+    # If that document does NOT name this commit, the same condition is a hard failure - the bytes really are unnamed.
+    TAG_SHA="${TAG#v}"
+    if grep -q 'without `workflows` permission' "$TAG_PUSH_LOG" 2>/dev/null; then
+      LIVE_BUILD=$(curl -fsS --max-time 20 "${DEPLOY%/}/build.json" 2>/dev/null || true)
+      case "$LIVE_BUILD" in
+        *"\"build\": \"$TAG_SHA\""*|*"\"build\":\"$TAG_SHA\""*)
+          echo "TAG-REFUSED-WORKFLOW-SCOPE: the tag $TAG could not be written, and the reason is GitHub's: the workflow's own installation token may not create a ref that publishes a workflow change (\"without \`workflows\` permission\"). The bytes are named anyway - ${DEPLOY%/}/build.json carries build $TAG_SHA, and the deployment is $DEPLOY. This is a soft failure, and it is allowed only because that document names this run's commit."
+          printf 'TAG-REFUSED-WORKFLOW-SCOPE: %s names build %s; the deployment is %s; the tag %s was refused for the workflow scope\n' \
+            "${DEPLOY%/}/build.json" "$TAG_SHA" "$DEPLOY" "$TAG" >> "${GITHUB_STEP_SUMMARY:-/dev/null}" 2>/dev/null || true
+          printf 'tag-refused-workflow-scope %s\ncommit %s\n' "$DEPLOY" "$COMMIT" >> "${SHIP_OUTCOME_FILE:-${TMPDIR:-/tmp}/ship-outcome}" 2>/dev/null || true
+          ;;
+        *)
+          echo "FAIL: these bytes are live and nothing on the remote names them. $TAG could not be pushed - GitHub refused it for the workflow scope - and ${DEPLOY%/}/build.json does not carry this run's commit ($COMMIT), so the bytes are unnamed by every document there is. Treat this run as a failure and name the build by hand." >&2
+          exit 1 ;;
+      esac
+    else
+      echo "FAIL: these bytes are live and nothing on the remote names them. $TAG could not be pushed, so the build is deployed and unrecorded - repair the tag by hand and treat this run as a failure."
+      exit 1
+    fi
+  fi
 fi
 if [ "${RECORD_FAILED:-0}" = "1" ]; then
   echo "FAIL: these bytes are live and $TAG names them, and no record line says which run deployed them."

@@ -5866,6 +5866,19 @@ function fitWin(w){try{
  const el=w&&w.el;if(!el)return;
  const b=el.querySelector('.wb');if(!b)return;
  const r=el.getBoundingClientRect(),br=b.getBoundingClientRect();
+ /* A WINDOW TOO NARROW FOR ITS BODY IS THE SAME DEFECT AS ONE TOO SHORT, AND ONLY THE HEIGHT WAS EVER FITTED.
+    Measured by the boot proof at step 77 (2026-12-30): a window opened at 300 px whose body needed 640 px was
+    still 300 px afterwards, so its content was cut horizontally and nothing in the shell said so - the early
+    return below fired because the body fitted vertically, and the width was never looked at. The residual
+    converges for the same reason it does in height: a body whose child is width:100% grows with the window, so
+    the residual is added rather than the absolute content width chased. The right edge stops at the work area,
+    the same rule the height uses at the bottom, so a window cannot be widened under the edge of the screen. */
+ const overX=b.scrollWidth-br.width;
+ if(overX>=1){
+  const availX=innerWidth-r.left-10;
+  const targetW=Math.min(r.width+overX+2,availX);
+  if(Math.abs(targetW-r.width)>=1)el.style.width=Math.round(targetW)+'px';
+ }
  /* a 1px residual is still a scroll: the clipping gate allows the window 2px more room than the body needs,
     so a body that overflows by one pixel while the window could be taller is a sizing defect, and the
     <=1 here is what let About report exactly that. Grow on any residual. */

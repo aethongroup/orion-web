@@ -9,6 +9,22 @@ name: The deployment audit, from the committed tree
 # written even when the audit comes back red - that is the line a reader most needs - and the job then
 # fails with the audit's own exit code, so a red audit still reads as red.
 on:
+  # A PUSH IS THE CLOCK THAT CANNOT BE DROPPED. Measured 2026-12-30: from 2026-12-29T00:17Z to 2026-12-30T12:17Z
+  # there were 37 hourly :17 slots and 29 of them produced no run at all - not a cancelled run, no run - and the
+  # fires that did arrive landed later each time (01:52Z, then 09:20Z). The same account's daily cron on
+  # brand-terms-parity.yml ('23 3 * * *') arrived at 05:13Z and then at 10:57Z, seven and a half hours late, so
+  # this is the account's run queue and not this file. A schedule cannot be made reliable from here. A push fires
+  # when somebody lands work, and a fleet that ships this often has activity far more reliably than it has a clock.
+  #
+  # THE SERIES' OWN COMMIT MUST NOT WAKE THE AUDIT. The writer at the end of this job commits one line back to
+  # this repository. A push authenticated with GITHUB_TOKEN does not start a workflow - GitHub's own rule - but a
+  # push made with a PAT would, and a workflow that appends a line every time it runs would then append forever.
+  # paths-ignore says so in the trigger rather than leaving it to whichever token the checkout happens to carry:
+  # a commit that changes only the series file is the writer's own, and it is the one push that must start nothing.
+  push:
+    branches: [main]
+    paths-ignore:
+      - tools/deploy-audit-series.txt
   workflow_dispatch:
   # And on a clock, because a series that only moves when somebody remembers to dispatch it is not a
   # series. On 2026-12-16 the newest line in tools/deploy-audit-series.txt was seventeen hours old: the
@@ -16,6 +32,11 @@ on:
   # that is supposed to say what the fleet is serving. Hourly at :17 so it does not sit on the hour with
   # everything else the account runs. GitHub's scheduler can lag under load and only runs this on the
   # default branch; both are fine here - a late line is still a line, and the audit is idempotent.
+  #
+  # IT STAYS, NOW THAT A PUSH TRIGGER SITS ABOVE IT. When the queue behaves, hourly is the cheapest way to keep the
+  # series warm, and the push trigger plus the bound in aethon-desktop's deploy-audit-series-age.yml are what carry
+  # it when the queue does not. Do not delete this line to "fix" a gap: a gap is the queue dropping fires, and this
+  # cron is not the thing that is broken.
   schedule:
     - cron: '17 * * * *'
 
@@ -34,6 +55,10 @@ permissions:
 # Two buckets, not one per run: dispatches still queue behind each other, because two appends racing is the
 # race this group was introduced for in the first place - one pending dispatch may be superseded by the next,
 # which is a hand asking twice and is fine. What changes is that the cron can no longer be the one superseded.
+#
+# PUSHES LAND IN THE DISPATCH BUCKET ON PURPOSE. A push that arrives while another run waits may take its slot,
+# and that is the right trade: the audit is idempotent, so the run that happens reads the tree that is there now,
+# and two pushes a minute apart do not need two identical audits of the same fleet.
 #
 # Measured 2026-12-29: the series' newest line was 01:02:46 and the 02:0x and 03:0x hours were missing after an
 # earlier 2h10m gap. Those hours have NO run at all rather than a cancelled one - the scheduler did not fire

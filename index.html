@@ -7203,6 +7203,20 @@ async function desktopFeed(){
  if(f.sha256&&f.sha256_url){try{const sc=await fetch(f.sha256_url);
    if(sc.ok){const t=await sc.text();const m=(t.match(/[0-9a-f]{64}/i)||[''])[0].toLowerCase();
      if(m&&m!==f.sha256)throw new Error('the '+DESK_OS+' feed and its sha256 sidecar disagree about '+f.file)}}catch(e){if(/disagree/.test(e.message))throw e}}
+ /* THE FILE THE FEED NAMES MUST BE THERE BEFORE AN UPDATE IS OFFERED. The feed is a statement about a
+    file, and until now nothing checked that the file it names exists: a feed row whose asset was never
+    uploaded, or was removed, produced an update the app then failed to download - which a person reads as
+    the program being broken rather than as a missing file. One HEAD, not a download, and only a definitive
+    answer refuses. */
+ try{
+  const h=await fetch(f.url,{method:'HEAD',cache:'no-store'});
+  if(h.status===404||h.status===410)throw new Error('the '+DESK_OS+' feed names a file that is not there: '+f.url);
+ }catch(e){
+  if(/is not there/.test(e.message||''))throw e;
+  /* COULD-NOT-CHECK IS NOT ABSENT. A host that refuses HEAD, a CORS answer with no status, or a network
+     that drops the request says nothing about whether the file exists, so the update is still offered -
+     the same rule the deploy guard carries. Only 404 and 410 above are read as a missing file. */
+ }
  return f}
 async function checkUpdate(manual){UP.state='checking';updUI();if(manual)pill.on('work');
  try{if(IS_EXE){const f=await desktopFeed();UP.remote={exe:{version:f.version,url:f.url,sha256:f.sha256,file:f.file,tag:f.tag,published_at:f.published_at}};UP.at=Date.now();

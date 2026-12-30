@@ -12,7 +12,7 @@ Both halves are asserted at every size, because either one alone can be satisfie
 that is always visible passes the first half and tells the user there is more when there is not.
 
 Usage:
-  python3 tools/check-launcher-scroll.py [--dir DIR] [--sizes 1280x691,684x412]
+  python3 tools/check-launcher-scroll.py [--dir DIR] [--sizes 1280x691,684x412] [--results FILE]
 
 --dir serves a different tree, which is how the gate is proven able to fail: point it at a copy of the
 page from before the fix and it must exit 1.
@@ -40,7 +40,12 @@ MEASURE_WINDOW_S = 20.0
 JS = r"""
 (function(){
  var g=document.querySelector('.homegrid'), m=document.getElementById('gmore');
- if(!g) return JSON.stringify({grid:false});
+ // WHEN THERE IS NO GRID, SAY HOW FAR THE PAGE GOT. 2026-12-30, 844x364: 81 reads over 20.1s, twice, and the
+ // gate could only say "no launcher grid" - it never recorded whether the page had booted and lost its grid or
+ // never booted at all. data-look is the attribute the page sets when its look is applied, and check-launcher-
+ // labels.mjs already waits on it, so the next occurrence answers the question instead of repeating it.
+ var look=document.documentElement.getAttribute('data-look');
+ if(!g) return JSON.stringify({grid:false, look:look, ready:document.readyState});
  var cs=getComputedStyle(g), mc=m?getComputedStyle(m):null, r=g.getBoundingClientRect();
  var mr=m?m.getBoundingClientRect():null;
  var vv=window.visualViewport, visH=vv?vv.height:window.innerHeight;
@@ -157,11 +162,48 @@ RESERVE = r"""
 def free_port():
     s = socket.socket(); s.bind(('127.0.0.1', 0)); p = s.getsockname()[1]; s.close(); return p
 
+
+class Measurements:
+    """One line per size, per run: `size<TAB>verdict<TAB>detail`, truncated at the start of every run.
+
+    This is what lets a caller tell a re-measurement from a first attempt. On 2026-12-30 the gates ran twice in
+    one ship: the first run left 844x364 unmeasured, the second measured all five sizes and passed - and the
+    ship still ended could-not-measure, because the flag the first run set was never cleared and the workflow
+    quoted the first run's line out of the shared log. A file that describes THIS run makes the question
+    answerable: five measured lines clear every size, three measured lines leave two unmeasured.
+    """
+    def __init__(self, path):
+        self.path = path
+        self.rows = []
+        if not path:
+            return
+        try:
+            with open(path, 'w', encoding='utf-8') as handle:
+                handle.write('')
+        except OSError as exc:
+            print('COULD-NOT-RUN: the per-size results file %s cannot be written (%s), so nothing downstream can'
+                  ' tell which sizes this run measured' % (path, exc))
+            self.path = None
+
+    def record(self, size, verdict, detail):
+        self.rows.append((size, verdict, detail))
+        if not self.path:
+            return
+        try:
+            with open(self.path, 'a', encoding='utf-8') as handle:
+                handle.write('%s\t%s\t%s\n' % (size, verdict, str(detail).replace('\t', ' ').replace('\n', ' ')))
+        except OSError:
+            pass
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dir', default=os.path.dirname(HERE))
     ap.add_argument('--sizes', default='')
     ap.add_argument('--shots', default='')
+    ap.add_argument('--results', default='',
+                    help='write one line per size (size<TAB>verdict<TAB>detail) to this path, truncated per run; '
+                         'tools/release/launcher-measurements.py reads it, and a caller that reads the log instead '
+                         'cannot tell a re-measurement from a first attempt')
     a = ap.parse_args()
     root = os.path.abspath(a.dir)
     sizes = ([tuple(int(x) for x in s.split('x')) for s in a.sizes.split(',')] if a.sizes else DEFAULT_SIZES)
@@ -171,6 +213,7 @@ def main():
     port = free_port()
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'],
                            cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    m = Measurements(a.results)
     url = 'http://127.0.0.1:%d/index.html?lang=en' % port
     fails, compared, unmeasured = [], 0, []
     cport = 9890
@@ -198,8 +241,10 @@ def main():
                 if not ready:
                     print('%-10s UNMEASURED - the page did not define its own state within 10s of load, so nothing was written to it' % ('%dx%d' % (w, h)))
                     unmeasured.append('%dx%d: unmeasured - the page never became a page (no S, no login card, no grid) within 10s of load' % (w, h))
+                    m.record('%dx%d' % (w, h), 'unmeasured', 'the page never became a page (no S, no login card, no grid) within 10s of load')
                     continue
                 tag = '%dx%d' % (w, h)
+                before = len(fails)
 
                 # ONE MEASUREMENT ATTEMPT, AS ONE UNIT, because a size now gets two of them and a second copy
                 # of this sequence is a second copy that drifts. The install is written before the reload so the
@@ -246,14 +291,20 @@ def main():
                           'cold-boot signature this gate has seen before' % (tag, waited, reads, clicks))
                     d, waited, reads, clicks = probe()
                     if not d.get('grid') or d.get('clientH', 0) <= 0:
+                        boot = ('data-look was %r at the last read' % (d.get('look'),)
+                                if d.get('look') else
+                                'data-look was never set, so the page never applied a look')
                         unmeasured.append('%s: unmeasured - the launcher grid was not on the page after %.1fs, %d '
                                           'reads and %d login clicks, and again after one retry (%.1fs, %d reads, '
-                                          '%d login clicks). Nothing was measured at this size, so this says '
+                                          '%d login clicks); %s. Nothing was measured at this size, so this says '
                                           'nothing about the page: it is the harness that could not see it.'
-                                          % (tag, first[0], first[1], first[2], waited, reads, clicks))
+                                          % (tag, first[0], first[1], first[2], waited, reads, clicks, boot))
                         print('%-10s UNMEASURED after one retry (%.1fs, %d reads, %d login clicks; first attempt '
                               '%.1fs, %d reads, %d login clicks) - no launcher grid in the document'
                               % (tag, waited, reads, clicks, first[0], first[1], first[2]))
+                        m.record(tag, 'unmeasured', 'the launcher grid was not on the page after %.1fs, %d reads and '
+                                 '%d login clicks, and again after one retry (%.1fs, %d reads, %d login clicks); %s'
+                                 % (first[0], first[1], first[2], waited, reads, clicks, boot))
                         continue
                     print('%-10s the retry measured it - the first attempt saw no grid after %.1fs (%d reads, %d '
                           'login clicks), the second saw it' % (tag, first[0], first[1], first[2]))
@@ -261,7 +312,9 @@ def main():
                 ch = d['chevron']
                 if ch is None:
                     fails.append('%s: no #gmore element; the grid scrolls=%s and there is no affordance at all'
-                                 % (tag, d['scrolls'])); print('%-10s CHEVRON MISSING' % tag); continue
+                                 % (tag, d['scrolls'])); print('%-10s CHEVRON MISSING' % tag)
+                    m.record(tag, 'failed', 'no #gmore element; the grid scrolls=%s and there is no affordance at all' % d['scrolls'])
+                    continue
                 shown = ch['display'] != 'none' and ch['opacity'] > 0.9
                 laid_out_but_invisible = ch['display'] != 'none' and ch['opacity'] <= 0.9
                 print('%-10s scrolls=%-5s %dpx in %dpx  chevron display=%s opacity=%.2f  %s'
@@ -360,6 +413,8 @@ def main():
                                  'hidden' if (b or {}).get('display') == 'none' else 'shown',
                                  'shown' if af and vis(af) else 'hidden',
                                  'shown' if st and vis(st) else 'hidden'))
+                m.record(tag, 'failed' if len(fails) > before else 'measured',
+                         fails[before] if len(fails) > before else 'measured: the grid and its hint agree with the browser')
                 if a.shots:
                     c.shot(os.path.join(a.shots, 'launcher-%dx%d.png' % (w, h)))
             finally:

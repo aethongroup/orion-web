@@ -438,6 +438,15 @@ jobs:
         # skips _meta; this proves it still sees a page that names a file that is not there.
         run: bash tools/tests/ship-assets-meta.sh
 
+      - name: A could-not-measure does not survive the measurement that settles it
+        # 2026-12-30, run 52754770899: the ship's gates ran twice. The first left 844x364 unmeasured, the second
+        # measured 5 of 5 and passed - and the ship still ended could-not-measure and wrote no tag, because
+        # UNMEASURED_LAUNCHER was set by the first run and never cleared, and this workflow's annotation then
+        # grepped the shared log and quoted the first run's line. This fixture drives the gate's own per-size
+        # writer and tools/launcher-measurements.py through both orders, and it also runs the old log grep so the
+        # difference between "first match in the log" and "last measurement per size" is measured here.
+        run: bash tools/tests/launcher-measurements-two-runs.sh
+
       - name: The silhouette gate names its renderer, refuses without it, and judges shape
         # On 2026-12-18 the gate printed one program's version while the check read another, and 192 rasters
         # came back red for a delegate twelve minor versions older than the pack's. The fix is only worth
@@ -659,7 +668,13 @@ jobs:
               # Which measurement did not run, and at which size: the gate that stopped the ship names the size in its
               # own UNMEASURED line, and ship.sh says the rest in the COULD-NOT-RUN lines. The annotation carries that
               # rather than a second, vaguer account of it.
-              missed=$(grep -oE '[0-9]+x[0-9]+: unmeasured - [^,]*' "$log" 2>/dev/null | paste -sd';' - | sed 's/;/; /g' || true)
+              # PER SIZE, LAST MEASUREMENT WINS. This grepped the shared log for `NNNxNNN: unmeasured -` and took
+              # the first match, so on 2026-12-30 it quoted the ship's first gate run as the reason for its second -
+              # a size the gate had measured and passed - while the same log held "measured 5 of 5 size(s), 0
+              # unmeasured". The gate writes one line per size per run; the helper reads the last verdict for each,
+              # and answers "unknown" (rather than silence) when the file is missing, so an absent file is never
+              # read as "nothing was unmeasured".
+              missed=$(python3 tools/launcher-measurements.py --results "${RUNNER_TEMP:-/tmp}/launcher-scroll-results.tsv" 2>/dev/null | paste -sd';' - | sed 's/;/; /g' || true)
               if [ "$state" != "bytes-live-untagged" ]; then
                 # Field one is the state in both shapes (tools/ship.sh writes "deployed <url>" on success and
                 # "bytes-live-untagged <url>" at this exit), so a state this branch does not know means the file

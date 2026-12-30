@@ -471,7 +471,16 @@ node tools/check-walls.mjs --quiet
 # window), which is not the same fact as a page that disagrees with itself. It takes the same path as
 # the other two could-not-measure gates in this file: the ship continues, the run ends as
 # could-not-measure, and no tag is written. A red gate still stops the ship here.
-PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py || { rc=$?; if [ "$rc" = 3 ]; then UNMEASURED_LAUNCHER=1; echo "ship: the launcher grid could not be measured at one or more sizes (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
+LAUNCHER_RESULTS="${RUNNER_TEMP:-/tmp}/launcher-scroll-results.tsv"
+PYTHONDONTWRITEBYTECODE=1 python3 tools/check-launcher-scroll.py --results "$LAUNCHER_RESULTS" || { rc=$?; if [ "$rc" = 3 ]; then echo "ship: the launcher grid could not be measured at one or more sizes (exit 3 above); the ship continues and this run will end as could-not-measure"; else exit "$rc"; fi; }
+# THE FLAG TRACKS MEASUREMENTS, NOT RUNS. Until 2026-12-30 this line set UNMEASURED_LAUNCHER=1 on exit 3 and
+# nothing ever cleared it, so a ship whose gates ran twice - the first leaving 844x364 unmeasured, the second
+# measuring all five sizes - ended could-not-measure on a measurement it had made, and wrote no tag for bytes
+# that were live and verified. The gate now writes one line per size per run, truncated at the start of the run,
+# so this reads the last verdict for each size: a run that measured three of five leaves the other two
+# unmeasured, and a run that measured all five clears them all. A missing file is unknown, not clear, so the
+# fallback is 1.
+UNMEASURED_LAUNCHER=$(python3 tools/launcher-measurements.py --results "$LAUNCHER_RESULTS" --flag 2>/dev/null || echo 1)
 # The language picker changes the running system or it restarts it: this presses the picker, asserts
 # nothing navigated, and compares the repainted page string for string against a fresh load of the same
 # language. Exit 3 is the same could-not-measure as the gate above (the page never became a page), and
@@ -1109,8 +1118,10 @@ done
 # a measurement of this page and there is no other place it can be taken.
 if [ "${UNMEASURED_LAUNCHER:-0}" = 1 ] || [ "${UNMEASURED_LANGSWITCH:-0}" = 1 ]; then
   if [ "${UNMEASURED_LAUNCHER:-0}" = 1 ]; then
-    echo "COULD-NOT-RUN: the launcher grid was not on the page at one size, so the hint was never"
-    echo "               measured there (see check-launcher-scroll exit 3 above)."
+    launcher_missing=$(python3 tools/launcher-measurements.py --results "$LAUNCHER_RESULTS" 2>/dev/null | paste -sd';' - | sed 's/;/; /g' || true)
+    [ -n "$launcher_missing" ] || launcher_missing="unknown - the gate wrote no per-size results file, so which sizes it measured is unknown"
+    echo "COULD-NOT-RUN: the launcher grid was not measured at: $launcher_missing"
+    echo "               (see check-launcher-scroll exit 3 above; every other size was measured)."
   fi
   if [ "${UNMEASURED_LANGSWITCH:-0}" = 1 ]; then
     echo "COULD-NOT-RUN: the language switch was not measured - the page never became a page inside"

@@ -26,6 +26,18 @@ on:
     paths-ignore:
       - tools/deploy-audit-series.txt
   workflow_dispatch:
+    # WHO ASKED FOR THIS RUN, IN THE LINE IT WRITES. A watcher in aethon-desktop dispatches this workflow when the
+    # series stops moving, and until 2027-01-01 it sent -f source=watcher-clock, which GitHub refused with
+    # "Unexpected inputs provided: [source]" because this block declared no inputs at all - so the one repair path
+    # that exists had never once fired (run 53117811577, and four before it). The field is recorded, not acted on:
+    # the line still says trigger=workflow_dispatch, so a line a watcher woke can never be mistaken for the
+    # schedule firing, and the scheduled arm of aethon-desktop's age check keeps reading only real clocks.
+    inputs:
+      source:
+        description: 'the clock that asked for this run (watcher-clock, worker-cron), or empty when a person dispatched it'
+        required: false
+        default: ''
+        type: string
   # And on a clock, because a series that only moves when somebody remembers to dispatch it is not a
   # series. On 2026-12-16 the newest line in tools/deploy-audit-series.txt was seventeen hours old: the
   # workflow was dispatch-only, so every hour nobody dispatched it was a silent gap in the one record
@@ -132,6 +144,9 @@ jobs:
         run: bash tools/append-series-line.sh --self-test
 
       - name: Record the line in the series
+        env:
+          # READ, NOT COMPUTED HERE: the input arrives as data and never as shell text.
+          DISPATCH_SOURCE: ${{ inputs.source }}
         run: |
           set -euo pipefail
           # grep is allowed to find nothing: with pipefail a bare command substitution would end the
@@ -146,7 +161,11 @@ jobs:
           # hourly cron looked identical, so a series kept alive entirely by forced runs read as a healthy
           # scheduler - which is the one thing this file exists to be evidence about. Measured 2026-12-29: of
           # four runs in a day, one was the cron and two were the watcher, and the file could not say so.
-          line="$(TZ=Africa/Cairo date +%Y-%m-%dT%H:%M:%S%z) trigger=${{ github.event_name }} $summary"
+          # THE CLOCK THAT ASKED IS A FIELD OF ITS OWN. trigger= stays the event name, because the scheduled arm of
+          # aethon-desktop's deploy-audit-series-age.sh counts lines by trigger= and a dispatched line must never
+          # read as the schedule firing; source= is who asked, and it is empty for a push, the cron and a person.
+          src="${DISPATCH_SOURCE:-}"
+          line="$(TZ=Africa/Cairo date +%Y-%m-%dT%H:%M:%S%z) trigger=${{ github.event_name }}${src:+ source=$src} $summary"
           # The append lives in tools/append-series-line.sh, not here. On 2026-12-16 this step wrote the
           # line into the runner's own checkout and pushed after a rebase, so the commit carried "insert
           # at the end of the file as it was when the run started": the file that landed was that older
